@@ -14,7 +14,7 @@
 | `--toast-br-ratio` | `ToastRegion`, `Toast` | Степень скругления тостов, как `--button-br-ratio`; по умолчанию `--br-ratio`. |
 | `--toast-radius` | `ToastRegion`, `Toast` | Радиус углов тостов; по умолчанию скруглён вокруг кнопки `xs` и её отступа 8px с `--toast-br-ratio`. |
 | `--toast-shadow` | `ToastRegion`, `Toast` | Тень тостов; `--surface-shadow` с более близкой тенью, которая отделяет карточки колоды друг от друга. |
-| `--surface-floating-veil` | `Toast` | Какую долю `--surface-floating-base` сохраняет стекло тостов, `77%`; `100%` при `prefers-reduced-transparency: reduce`; смотрите [плавающие поверхности](../../styling/themes.md#плавающие-поверхности). |
+| `--surface-floating-veil` | `Toast` | Какую долю `--surface-floating-base` сохраняет стекло тостов, `80%`; `100%` при `prefers-reduced-transparency: reduce`; смотрите [плавающие поверхности](../../styling/themes.md#плавающие-поверхности). |
 | `--surface-floating-backdrop` | `Toast` | Размытие содержимого под тостами, `blur(16px)`; `none` при `prefers-reduced-transparency: reduce`. |
 | `--duration-spring` | `Toast` | Длительность пружины, которая двигает, масштабирует и меняет размер тостов. |
 | `--ease-spring` | `Toast` | Кривая пружины этого движения. |

@@ -69,8 +69,8 @@
     --surface-shadow: inset 0 0 0 1px oklch(1 0 0 / 0.07), 0 4px 12px -4px oklch(0 0 0 / 0.5);
     --surface-primary: oklch(0.20 0.014 264);
     --surface-secondary: oklch(0.21 0.012 264);
-    --surface-floating-base: rgb(from color-mix(in srgb, rgb(from var(--fills-tertiary) r g b / calc(alpha / (0.77 - alpha))), var(--background-color)) r g b / 1);
-    --surface-floating-veil: 77%;
+    --surface-floating-base: rgb(from color-mix(in srgb, rgb(from var(--fills-tertiary) r g b / calc(alpha / (0.8 - alpha))), var(--background-color)) r g b / 1);
+    --surface-floating-veil: 80%;
     --surface-floating-backdrop: blur(16px);
 
     /* ============================================

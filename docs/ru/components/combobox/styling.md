@@ -19,7 +19,7 @@
 | --- | --- | --- |
 | `--surface-floating-base` | `ComboboxListbox` | Цвет фона списка, стекла поверх содержимого под ним |
 | `--surface-shadow` | `ComboboxListbox` | Тень списка |
-| `--surface-floating-veil` | `ComboboxListbox` | Какую долю цвета поверхности сохраняет стекло, `77%`; `100%` при `prefers-reduced-transparency: reduce`; смотрите [плавающие поверхности](../../styling/themes.md#плавающие-поверхности) |
+| `--surface-floating-veil` | `ComboboxListbox` | Какую долю цвета поверхности сохраняет стекло, `80%`; `100%` при `prefers-reduced-transparency: reduce`; смотрите [плавающие поверхности](../../styling/themes.md#плавающие-поверхности) |
 | `--surface-floating-backdrop` | `ComboboxListbox` | Размытие содержимого под ним, `blur(16px)`; `none` при `prefers-reduced-transparency: reduce` |
 | `--z-index-popover` | `ComboboxListbox` | Порядок наложения |
 

@@ -10,7 +10,7 @@
 | --- | --- | --- |
 | `--surface-floating-base` | `PopoverContent` | Popover surface color, glass over the content beneath. |
 | `--surface-shadow` | `PopoverContent` | Floating elevation. |
-| `--surface-floating-veil` | `PopoverContent` | How much of the surface color the glass keeps, `77%`; `100%` with `prefers-reduced-transparency: reduce`; see [floating surfaces](../../styling/themes.md#floating-surfaces). |
+| `--surface-floating-veil` | `PopoverContent` | How much of the surface color the glass keeps, `80%`; `100%` with `prefers-reduced-transparency: reduce`; see [floating surfaces](../../styling/themes.md#floating-surfaces). |
 | `--surface-floating-backdrop` | `PopoverContent` | Blur of the content beneath, `blur(16px)`; `none` with `prefers-reduced-transparency: reduce`. |
 
 ## Part-Level Variables

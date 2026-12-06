@@ -14,7 +14,7 @@
 | `--toast-br-ratio` | `ToastRegion`, `Toast` | Roundness of the toasts, like `--button-br-ratio`; `--br-ratio` by default. |
 | `--toast-radius` | `ToastRegion`, `Toast` | Corner radius of the toasts; by default rounded around an `xs` button and its 8px of padding with `--toast-br-ratio`. |
 | `--toast-shadow` | `ToastRegion`, `Toast` | Shadow of the toasts; `--surface-shadow` with a closer shadow that tells the cards of the deck apart. |
-| `--surface-floating-veil` | `Toast` | How much of `--surface-floating-base` the glass of the toasts keeps, `77%`; `100%` with `prefers-reduced-transparency: reduce`; see [floating surfaces](../../styling/themes.md#floating-surfaces). |
+| `--surface-floating-veil` | `Toast` | How much of `--surface-floating-base` the glass of the toasts keeps, `80%`; `100%` with `prefers-reduced-transparency: reduce`; see [floating surfaces](../../styling/themes.md#floating-surfaces). |
 | `--surface-floating-backdrop` | `Toast` | Blur of the content beneath the toasts, `blur(16px)`; `none` with `prefers-reduced-transparency: reduce`. |
 | `--duration-spring` | `Toast` | Duration of the spring that moves, scales and resizes the toasts. |
 | `--ease-spring` | `Toast` | The spring curve of that motion. |

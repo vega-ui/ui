@@ -70,7 +70,7 @@
     --surface-primary: #FFFFFF;
     --surface-secondary: #FFFFFF;
     --surface-floating-base: var(--surface-secondary);
-    --surface-floating-veil: 77%;
+    --surface-floating-veil: 80%;
     --surface-floating-backdrop: blur(16px);
 
     /* ============================================

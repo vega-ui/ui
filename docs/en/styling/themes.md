@@ -32,7 +32,7 @@ These are the main variables application code and component styles should rely o
 | `--surface-primary` | primary container surface | `DialogContent`, `DrawerContent`, `SheetContent` |
 | `--surface-secondary` | floating or transient surface | `Listbox`, the floating surfaces in the light theme |
 | `--surface-floating-base` | color of the floating surfaces under the veil: `--surface-secondary` in the light theme, the text field color solved for the veil in the dark theme | `PopoverContent`, `MenuContent`, `SelectListbox`, `ComboboxListbox`, `TooltipContent`, `Toast` |
-| `--surface-floating-veil` | how much of its surface color a floating surface keeps, `77%` | `PopoverContent`, `MenuContent`, `SelectListbox`, `ComboboxListbox`, `TooltipContent`, `Toast` |
+| `--surface-floating-veil` | how much of its surface color a floating surface keeps, `80%` | `PopoverContent`, `MenuContent`, `SelectListbox`, `ComboboxListbox`, `TooltipContent`, `Toast` |
 | `--surface-floating-backdrop` | `backdrop-filter` of the floating surfaces, `blur(16px)` | `PopoverContent`, `MenuContent`, `SelectListbox`, `ComboboxListbox`, `TooltipContent`, `Toast` |
 | `--border-color` | default structural border | `Card`, `Fieldset`, `TableRow`, `CheckboxCard` |
 | `--border-color-hover` | interactive border emphasis | hover-state border progression for border-driven surfaces |
@@ -181,20 +181,20 @@ Customize semantic variables first. Reach for component-local variables only whe
 
 ## Floating Surfaces
 
-`PopoverContent`, `MenuContent` (in `Menu`, `ContextMenu` and the submenus), `SelectListbox`, `ComboboxListbox`, `TooltipContent` and `Toast` are glass: `--surface-floating-base` kept at `--surface-floating-veil`, `77%`, over the content beneath, blurred by `--surface-floating-backdrop`, `blur(16px)`:
+`PopoverContent`, `MenuContent` (in `Menu`, `ContextMenu` and the submenus), `SelectListbox`, `ComboboxListbox`, `TooltipContent` and `Toast` are glass: `--surface-floating-base` kept at `--surface-floating-veil`, `80%`, over the content beneath, blurred by `--surface-floating-backdrop`, `blur(16px)`:
 
 ```css
 background: color-mix(in srgb, var(--surface-floating-base) var(--surface-floating-veil), transparent);
 backdrop-filter: var(--surface-floating-backdrop);
 ```
 
-In the light theme the base is `--surface-secondary`, white. In the dark theme the floating surfaces take the color of a text field, `--fills-tertiary` over `--background-color`: the base is that color lightened so that at `77%` over the page it gives the field color:
+In the light theme the base is `--surface-secondary`, white. In the dark theme the floating surfaces take the color of a text field, `--fills-tertiary` over `--background-color`: the base is that color lightened so that at `80%` over the page it gives the field color:
 
 ```css
---surface-floating-base: rgb(from color-mix(in srgb, rgb(from var(--fills-tertiary) r g b / calc(alpha / (0.77 - alpha))), var(--background-color)) r g b / 1);
+--surface-floating-base: rgb(from color-mix(in srgb, rgb(from var(--fills-tertiary) r g b / calc(alpha / (0.8 - alpha))), var(--background-color)) r g b / 1);
 ```
 
-Over a uniform page the blur changes nothing, so the surface looks like its solid color; over busy content, like images, 23% of it shows through, blurred. The blur has no `saturate()` on purpose: it would shift the color of the surface.
+Over a uniform page the blur changes nothing, so the surface looks like its solid color; over busy content, like images, 20% of it shows through, blurred. The blur has no `saturate()` on purpose: it would shift the color of the surface.
 
 With `prefers-reduced-transparency: reduce` the theme sets `--surface-floating-veil` to `100%` and `--surface-floating-backdrop` to `none`, and the dark theme sets `--surface-floating-base` to the field color itself, so the surfaces are opaque. Safari does not support that query, so there the glass stays.
 
@@ -211,7 +211,7 @@ To turn the glass off in a theme, set the same values on the theme element, afte
 }
 ```
 
-Put `solid-overlays` on `<html>` next to the theme class. To tune the glass, change the veil or the blur the same way; in the dark theme also put your veil as a number in place of `0.77` in the base, so the surfaces keep the field color. Keep the veil at least 75% so the text stays legible over busy content, and repeat the opaque values under `@media (prefers-reduced-transparency: reduce)`: a value of your own replaces the fallback of the theme too.
+Put `solid-overlays` on `<html>` next to the theme class. To tune the glass, change the veil or the blur the same way; in the dark theme also put your veil as a number in place of `0.8` in the base, so the surfaces keep the field color. Keep the veil at least 75% so the text stays legible over busy content, and repeat the opaque values under `@media (prefers-reduced-transparency: reduce)`: a value of your own replaces the fallback of the theme too.
 
 ## Light vs Dark Behavior
 

@@ -11,7 +11,7 @@
 | `--menu-item-height` | `MenuContent`, пункты | Минимальная высота пункта; `size` задаёт её на содержимом. От неё зависит радиус скругления пунктов и содержимого. |
 | `--menu-max-height` | `MenuContent` | Максимальная высота меню, после которой пункты прокручиваются; 320px, если не задана. |
 | `--surface-floating-base` | `MenuContent` | Цвет поверхности меню, стекла поверх содержимого под ним. |
-| `--surface-floating-veil` | `MenuContent` | Какую долю цвета поверхности сохраняет стекло, `77%`; `100%` при `prefers-reduced-transparency: reduce`; смотрите [плавающие поверхности](../../styling/themes.md#плавающие-поверхности). |
+| `--surface-floating-veil` | `MenuContent` | Какую долю цвета поверхности сохраняет стекло, `80%`; `100%` при `prefers-reduced-transparency: reduce`; смотрите [плавающие поверхности](../../styling/themes.md#плавающие-поверхности). |
 | `--surface-floating-backdrop` | `MenuContent` | Размытие содержимого под ним, `blur(16px)`; `none` при `prefers-reduced-transparency: reduce`. |
 | `--menu-item-background-color` | пункты | Фон пункта в покое; по умолчанию прозрачный. |
 | `--menu-item-background-color-focus` | пункты | Фон пункта в фокусе. |

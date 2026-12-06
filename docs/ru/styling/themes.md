@@ -32,7 +32,7 @@ VegaUI поставляет отдельный слой темы в `@vega-ui/th
 | `--surface-primary` | основная поверхность контейнера | `DialogContent`, `DrawerContent`, `SheetContent` |
 | `--surface-secondary` | плавающая или временная поверхность | `Listbox`, плавающие поверхности в светлой теме |
 | `--surface-floating-base` | цвет плавающих поверхностей под вуалью: `--surface-secondary` в светлой теме, цвет текстового поля, рассчитанный под вуаль, в тёмной | `PopoverContent`, `MenuContent`, `SelectListbox`, `ComboboxListbox`, `TooltipContent`, `Toast` |
-| `--surface-floating-veil` | какую долю цвета своей поверхности сохраняет плавающая поверхность, `77%` | `PopoverContent`, `MenuContent`, `SelectListbox`, `ComboboxListbox`, `TooltipContent`, `Toast` |
+| `--surface-floating-veil` | какую долю цвета своей поверхности сохраняет плавающая поверхность, `80%` | `PopoverContent`, `MenuContent`, `SelectListbox`, `ComboboxListbox`, `TooltipContent`, `Toast` |
 | `--surface-floating-backdrop` | `backdrop-filter` плавающих поверхностей, `blur(16px)` | `PopoverContent`, `MenuContent`, `SelectListbox`, `ComboboxListbox`, `TooltipContent`, `Toast` |
 | `--border-color` | структурная рамка по умолчанию | `Card`, `Fieldset`, `TableRow`, `CheckboxCard` |
 | `--border-color-hover` | акцент рамки при взаимодействии | изменение рамки при наведении у поверхностей, оформленных рамкой |
@@ -181,20 +181,20 @@ body {
 
 ## Плавающие поверхности
 
-`PopoverContent`, `MenuContent` (в `Menu`, `ContextMenu` и подменю), `SelectListbox`, `ComboboxListbox`, `TooltipContent` и `Toast` стеклянные: `--surface-floating-base`, сохранённый на `--surface-floating-veil`, `77%`, поверх содержимого под ними, размытого через `--surface-floating-backdrop`, `blur(16px)`:
+`PopoverContent`, `MenuContent` (в `Menu`, `ContextMenu` и подменю), `SelectListbox`, `ComboboxListbox`, `TooltipContent` и `Toast` стеклянные: `--surface-floating-base`, сохранённый на `--surface-floating-veil`, `80%`, поверх содержимого под ними, размытого через `--surface-floating-backdrop`, `blur(16px)`:
 
 ```css
 background: color-mix(in srgb, var(--surface-floating-base) var(--surface-floating-veil), transparent);
 backdrop-filter: var(--surface-floating-backdrop);
 ```
 
-В светлой теме основа — `--surface-secondary`, белый. В тёмной теме плавающие поверхности берут цвет текстового поля, `--fills-tertiary` поверх `--background-color`: основа — этот цвет, осветлённый так, чтобы на `77%` поверх страницы давать цвет поля:
+В светлой теме основа — `--surface-secondary`, белый. В тёмной теме плавающие поверхности берут цвет текстового поля, `--fills-tertiary` поверх `--background-color`: основа — этот цвет, осветлённый так, чтобы на `80%` поверх страницы давать цвет поля:
 
 ```css
---surface-floating-base: rgb(from color-mix(in srgb, rgb(from var(--fills-tertiary) r g b / calc(alpha / (0.77 - alpha))), var(--background-color)) r g b / 1);
+--surface-floating-base: rgb(from color-mix(in srgb, rgb(from var(--fills-tertiary) r g b / calc(alpha / (0.8 - alpha))), var(--background-color)) r g b / 1);
 ```
 
-Над однородной страницей размытие ничего не меняет, поэтому поверхность выглядит как её сплошной цвет; над пёстрым содержимым, например картинками, проступают 23% его, размытые. В размытии нет `saturate()` намеренно: он сдвинул бы цвет поверхности.
+Над однородной страницей размытие ничего не меняет, поэтому поверхность выглядит как её сплошной цвет; над пёстрым содержимым, например картинками, проступают 20% его, размытые. В размытии нет `saturate()` намеренно: он сдвинул бы цвет поверхности.
 
 При `prefers-reduced-transparency: reduce` тема задаёт `--surface-floating-veil` равным `100%` и `--surface-floating-backdrop` равным `none`, а тёмная тема — `--surface-floating-base` равным самому цвету поля, и поверхности становятся непрозрачными. Safari этот запрос не поддерживает, поэтому там стекло остаётся.
 
@@ -211,7 +211,7 @@ backdrop-filter: var(--surface-floating-backdrop);
 }
 ```
 
-Поставьте `solid-overlays` на `<html>` рядом с классом темы. Чтобы настроить стекло, так же измените вуаль или размытие; в тёмной теме также подставьте свою вуаль числом вместо `0.77` в основе, чтобы поверхности сохранили цвет поля. Оставляйте вуаль хотя бы на 75%, чтобы текст оставался читаемым над пёстрым содержимым, и повторите непрозрачные значения в `@media (prefers-reduced-transparency: reduce)`: ваше значение заменяет и запасной вариант темы.
+Поставьте `solid-overlays` на `<html>` рядом с классом темы. Чтобы настроить стекло, так же измените вуаль или размытие; в тёмной теме также подставьте свою вуаль числом вместо `0.8` в основе, чтобы поверхности сохранили цвет поля. Оставляйте вуаль хотя бы на 75%, чтобы текст оставался читаемым над пёстрым содержимым, и повторите непрозрачные значения в `@media (prefers-reduced-transparency: reduce)`: ваше значение заменяет и запасной вариант темы.
 
 ## Поведение светлой и тёмной темы
 
