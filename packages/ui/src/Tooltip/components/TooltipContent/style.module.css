@@ -6,7 +6,7 @@
     border: none;
     color: inherit;
     overflow: visible;
-    background: color-mix(in srgb, var(--surface-secondary) var(--surface-floating-veil), transparent);
+    background: color-mix(in srgb, var(--surface-floating-base) var(--surface-floating-veil), transparent);
     backdrop-filter: var(--surface-floating-backdrop);
     box-shadow: var(--surface-shadow);
     border-radius: var(--radius-3);

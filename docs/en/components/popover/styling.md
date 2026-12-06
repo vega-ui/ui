@@ -8,10 +8,10 @@
 
 | Variable | Used By | Purpose |
 | --- | --- | --- |
-| `--surface-primary` | `PopoverContent` | Popover surface color, glass over the content beneath. |
+| `--surface-floating-base` | `PopoverContent` | Popover surface color, glass over the content beneath. |
 | `--surface-shadow` | `PopoverContent` | Floating elevation. |
-| `--surface-floating-veil` | `PopoverContent` | How much of the surface color the glass keeps, `88%`; `100%` with `prefers-reduced-transparency: reduce`; see [floating surfaces](../../styling/themes.md#floating-surfaces). |
-| `--surface-floating-backdrop` | `PopoverContent` | Blur of the content beneath, `blur(24px)`; `none` with `prefers-reduced-transparency: reduce`. |
+| `--surface-floating-veil` | `PopoverContent` | How much of the surface color the glass keeps, `80%`; `100%` with `prefers-reduced-transparency: reduce`; see [floating surfaces](../../styling/themes.md#floating-surfaces). |
+| `--surface-floating-backdrop` | `PopoverContent` | Blur of the content beneath, `blur(16px)`; `none` with `prefers-reduced-transparency: reduce`. |
 
 ## Part-Level Variables
 
@@ -26,7 +26,7 @@
 <!-- example: popover/examples.css -->
 ```css
 .brand-theme {
-  --surface-primary: oklch(99.2% 0.006 80);
+  --surface-floating-base: oklch(99.2% 0.006 80);
   --surface-shadow: 0 20px 60px oklch(20% 0.02 60 / 0.14);
 }
 ```

@@ -8,10 +8,10 @@
 
 | Переменная | Где используется | Назначение |
 | --- | --- | --- |
-| `--surface-primary` | `PopoverContent` | Цвет поверхности поповера, стекла поверх содержимого под ним. |
+| `--surface-floating-base` | `PopoverContent` | Цвет поверхности поповера, стекла поверх содержимого под ним. |
 | `--surface-shadow` | `PopoverContent` | Приподнятость плавающего слоя. |
-| `--surface-floating-veil` | `PopoverContent` | Какую долю цвета поверхности сохраняет стекло, `88%`; `100%` при `prefers-reduced-transparency: reduce`; смотрите [плавающие поверхности](../../styling/themes.md#плавающие-поверхности). |
-| `--surface-floating-backdrop` | `PopoverContent` | Размытие содержимого под ним, `blur(24px)`; `none` при `prefers-reduced-transparency: reduce`. |
+| `--surface-floating-veil` | `PopoverContent` | Какую долю цвета поверхности сохраняет стекло, `80%`; `100%` при `prefers-reduced-transparency: reduce`; смотрите [плавающие поверхности](../../styling/themes.md#плавающие-поверхности). |
+| `--surface-floating-backdrop` | `PopoverContent` | Размытие содержимого под ним, `blur(16px)`; `none` при `prefers-reduced-transparency: reduce`. |
 
 ## Переменные частей
 
@@ -26,7 +26,7 @@
 <!-- example: popover/examples.css -->
 ```css
 .brand-theme {
-  --surface-primary: oklch(99.2% 0.006 80);
+  --surface-floating-base: oklch(99.2% 0.006 80);
   --surface-shadow: 0 20px 60px oklch(20% 0.02 60 / 0.14);
 }
 ```

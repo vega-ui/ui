@@ -13,7 +13,7 @@
     padding: var(--spacing-4);
     outline: none;
     box-sizing: border-box;
-    background: color-mix(in srgb, var(--surface-secondary) var(--surface-floating-veil), transparent);
+    background: color-mix(in srgb, var(--surface-floating-base) var(--surface-floating-veil), transparent);
     backdrop-filter: var(--surface-floating-backdrop);
     box-shadow: var(--surface-shadow);
     width: max-content;

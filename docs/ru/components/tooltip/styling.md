@@ -8,10 +8,10 @@
 
 | Переменная | Где используется | Назначение |
 | --- | --- | --- |
-| `--surface-secondary` | `TooltipContent` | Цвет поверхности тултипа, стекла поверх содержимого под ним. |
+| `--surface-floating-base` | `TooltipContent` | Цвет поверхности тултипа, стекла поверх содержимого под ним. |
 | `--surface-shadow` | `TooltipContent` | Приподнятость всплывающего слоя. |
-| `--surface-floating-veil` | `TooltipContent` | Какую долю цвета поверхности сохраняет стекло, `88%`; `100%` при `prefers-reduced-transparency: reduce`; смотрите [плавающие поверхности](../../styling/themes.md#плавающие-поверхности). |
-| `--surface-floating-backdrop` | `TooltipContent` | Размытие содержимого под ним, `blur(24px)`; `none` при `prefers-reduced-transparency: reduce`. |
+| `--surface-floating-veil` | `TooltipContent` | Какую долю цвета поверхности сохраняет стекло, `80%`; `100%` при `prefers-reduced-transparency: reduce`; смотрите [плавающие поверхности](../../styling/themes.md#плавающие-поверхности). |
+| `--surface-floating-backdrop` | `TooltipContent` | Размытие содержимого под ним, `blur(16px)`; `none` при `prefers-reduced-transparency: reduce`. |
 | `--text-color` | `TooltipContent` | Читаемый текст тултипа. |
 
 ## Переменные частей
@@ -28,7 +28,7 @@
 <!-- example: tooltip/examples.css -->
 ```css
 .brand-theme {
-  --surface-secondary: oklch(24% 0.005 285);
+  --surface-floating-base: oklch(24% 0.005 285);
   --text-color: oklch(100% 0 0);
 }
 ```

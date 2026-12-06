@@ -8,10 +8,10 @@
 
 | Variable | Used By | Purpose |
 | --- | --- | --- |
-| `--surface-secondary` | `TooltipContent` | Tooltip surface color, glass over the content beneath. |
+| `--surface-floating-base` | `TooltipContent` | Tooltip surface color, glass over the content beneath. |
 | `--surface-shadow` | `TooltipContent` | Floating elevation. |
-| `--surface-floating-veil` | `TooltipContent` | How much of the surface color the glass keeps, `88%`; `100%` with `prefers-reduced-transparency: reduce`; see [floating surfaces](../../styling/themes.md#floating-surfaces). |
-| `--surface-floating-backdrop` | `TooltipContent` | Blur of the content beneath, `blur(24px)`; `none` with `prefers-reduced-transparency: reduce`. |
+| `--surface-floating-veil` | `TooltipContent` | How much of the surface color the glass keeps, `80%`; `100%` with `prefers-reduced-transparency: reduce`; see [floating surfaces](../../styling/themes.md#floating-surfaces). |
+| `--surface-floating-backdrop` | `TooltipContent` | Blur of the content beneath, `blur(16px)`; `none` with `prefers-reduced-transparency: reduce`. |
 | `--text-color` | `TooltipContent` | Readable tooltip text. |
 
 ## Part-Level Variables
@@ -28,7 +28,7 @@
 <!-- example: tooltip/examples.css -->
 ```css
 .brand-theme {
-  --surface-secondary: oklch(24% 0.005 285);
+  --surface-floating-base: oklch(24% 0.005 285);
   --text-color: oklch(100% 0 0);
 }
 ```
