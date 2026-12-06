@@ -8,8 +8,10 @@
 
 | Переменная | Где используется | Назначение |
 | --- | --- | --- |
-| `--surface-primary` | `PopoverContent` | Поверхность поповера. |
+| `--surface-primary` | `PopoverContent` | Цвет поверхности поповера, стекла поверх содержимого под ним. |
 | `--surface-shadow` | `PopoverContent` | Приподнятость плавающего слоя. |
+| `--surface-floating-veil` | `PopoverContent` | Какую долю цвета поверхности сохраняет стекло, `88%`; `100%` при `prefers-reduced-transparency: reduce`; смотрите [плавающие поверхности](../../styling/themes.md#плавающие-поверхности). |
+| `--surface-floating-backdrop` | `PopoverContent` | Размытие содержимого под ним, `blur(24px)`; `none` при `prefers-reduced-transparency: reduce`. |
 
 ## Переменные частей
 

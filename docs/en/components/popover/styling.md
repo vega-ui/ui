@@ -8,8 +8,10 @@
 
 | Variable | Used By | Purpose |
 | --- | --- | --- |
-| `--surface-primary` | `PopoverContent` | Popover surface. |
+| `--surface-primary` | `PopoverContent` | Popover surface color, glass over the content beneath. |
 | `--surface-shadow` | `PopoverContent` | Floating elevation. |
+| `--surface-floating-veil` | `PopoverContent` | How much of the surface color the glass keeps, `88%`; `100%` with `prefers-reduced-transparency: reduce`; see [floating surfaces](../../styling/themes.md#floating-surfaces). |
+| `--surface-floating-backdrop` | `PopoverContent` | Blur of the content beneath, `blur(24px)`; `none` with `prefers-reduced-transparency: reduce`. |
 
 ## Part-Level Variables
 

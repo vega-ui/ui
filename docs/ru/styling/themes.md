@@ -31,6 +31,8 @@ VegaUI поставляет отдельный слой темы в `@vega-ui/th
 | `--focus-color` | цвет обводки фокуса | кнопки, ссылки, слайдеры, радиокнопки, чекбоксы, сегментированный контрол |
 | `--surface-primary` | основная поверхность контейнера | `DialogContent`, `DrawerContent`, `SheetContent`, `PopoverContent` |
 | `--surface-secondary` | плавающая или временная поверхность | `SelectListbox`, `TooltipContent` |
+| `--surface-floating-veil` | какую долю цвета своей поверхности сохраняет плавающая поверхность, `88%` | `PopoverContent`, `MenuContent`, `SelectListbox`, `ComboboxListbox`, `TooltipContent`, `Toast` |
+| `--surface-floating-backdrop` | `backdrop-filter` плавающих поверхностей, `blur(24px)` | `PopoverContent`, `MenuContent`, `SelectListbox`, `ComboboxListbox`, `TooltipContent`, `Toast` |
 | `--border-color` | структурная рамка по умолчанию | `Card`, `Fieldset`, `TableRow`, `CheckboxCard` |
 | `--border-color-hover` | акцент рамки при взаимодействии | изменение рамки при наведении у поверхностей, оформленных рамкой |
 | `--color-error` | обратная связь о валидации и ошибках | `TextField`, `TextArea`, `PinField`, `Checkbox`, `CheckboxCard`, `Radio`, `Switch`, `Select`, `Slider`, `HelperText` |
@@ -62,6 +64,8 @@ VegaUI поставляет отдельный слой темы в `@vega-ui/th
 | `--surface-primary` | `container-surface` | основная приподнятая поверхность для контейнеров, таких как диалоги или шторки |
 | `--surface-secondary` | `floating-surface` | плавающая поверхность для списков, поповеров и тултипов |
 | `--surface-shadow` | `elevation-shadow` | тень для приподнятых поверхностей |
+| `--surface-floating-veil` | `floating-veil` | непрозрачность плавающих поверхностей над содержимым под ними |
+| `--surface-floating-backdrop` | `floating-backdrop` | размытие содержимого под плавающими поверхностями |
 | `--text-color` | `content-primary` | читаемый цвет содержимого по умолчанию |
 | `--text-color-inverse` | `content-on-accent` | читаемый цвет содержимого на акцентном фоне |
 | `--label-primary` | `label-strong` | цвет выразительной подписи или индикатора |
@@ -172,6 +176,30 @@ body {
 Затем поставьте этот класс на `<html>` так же, как `.light` или `.dark`.
 
 Сначала настраивайте семантические переменные. Обращайтесь к локальным переменным компонентов, только когда изменение должно затронуть одно семейство компонентов, а не всё приложение.
+
+## Плавающие поверхности
+
+`PopoverContent`, `MenuContent` (в `Menu`, `ContextMenu` и подменю), `SelectListbox`, `ComboboxListbox`, `TooltipContent` и `Toast` стеклянные: цвет их поверхности, `--surface-primary` у `PopoverContent` и `--surface-secondary` у остальных, сохранён на `--surface-floating-veil`, `88%`, поверх содержимого под ними, размытого через `--surface-floating-backdrop`, `blur(24px)`:
+
+```css
+background: color-mix(in srgb, var(--surface-secondary) var(--surface-floating-veil), transparent);
+backdrop-filter: var(--surface-floating-backdrop);
+```
+
+Над однородной страницей размытие ничего не меняет, поэтому поверхность выглядит почти как её сплошной цвет; над пёстрым содержимым, например картинками, проступают 12% его, размытые. В размытии нет `saturate()` намеренно: он сдвинул бы цвет поверхности.
+
+При `prefers-reduced-transparency: reduce` тема задаёт `--surface-floating-veil` равным `100%` и `--surface-floating-backdrop` равным `none`, и поверхности становятся непрозрачными. Safari этот запрос не поддерживает, поэтому там стекло остаётся.
+
+Чтобы выключить стекло в теме, задайте те же значения на элементе темы после импорта темы:
+
+```css
+.solid-overlays {
+  --surface-floating-veil: 100%;
+  --surface-floating-backdrop: none;
+}
+```
+
+Поставьте `solid-overlays` на `<html>` рядом с классом темы. Чтобы настроить стекло, так же измените вуаль или размытие. Оставляйте вуаль хотя бы на 75–85%, чтобы текст оставался читаемым над пёстрым содержимым, и повторите непрозрачные значения в `@media (prefers-reduced-transparency: reduce)`: ваше значение заменяет и запасной вариант темы.
 
 ## Поведение светлой и тёмной темы
 

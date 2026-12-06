@@ -5,7 +5,8 @@
     color: inherit;
     text-align: start;
     overflow: visible;
-    background: var(--surface-primary);
+    background: color-mix(in srgb, var(--surface-primary) var(--surface-floating-veil), transparent);
+    backdrop-filter: var(--surface-floating-backdrop);
     border-radius: var(--radius-5);
     width: max-content;
     padding: var(--spacing-8);

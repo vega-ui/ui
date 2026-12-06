@@ -8,8 +8,10 @@
 
 | Переменная | Где используется | Назначение |
 | --- | --- | --- |
-| `--surface-secondary` | `TooltipContent` | Поверхность тултипа. |
+| `--surface-secondary` | `TooltipContent` | Цвет поверхности тултипа, стекла поверх содержимого под ним. |
 | `--surface-shadow` | `TooltipContent` | Приподнятость всплывающего слоя. |
+| `--surface-floating-veil` | `TooltipContent` | Какую долю цвета поверхности сохраняет стекло, `88%`; `100%` при `prefers-reduced-transparency: reduce`; смотрите [плавающие поверхности](../../styling/themes.md#плавающие-поверхности). |
+| `--surface-floating-backdrop` | `TooltipContent` | Размытие содержимого под ним, `blur(24px)`; `none` при `prefers-reduced-transparency: reduce`. |
 | `--text-color` | `TooltipContent` | Читаемый текст тултипа. |
 
 ## Переменные частей

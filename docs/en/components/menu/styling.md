@@ -2,7 +2,7 @@
 
 ## Overview
 
-`MenuContent` is a popover on the secondary surface with the surface shadow, laid out as a column of items. It is placed against the trigger with CSS anchor positioning and `position-area`, flips to the other side when there is no room, and keeps a small gap from the trigger. It scales in from the side of the trigger when it opens and fades out when it closes; with `prefers-reduced-motion: reduce` it only fades. The focused item is highlighted: the pointer moves the focus, so hover and keyboard show the same highlight.
+`MenuContent` is a popover on the secondary surface, glass over the blurred content beneath, with the surface shadow, laid out as a column of items. It is placed against the trigger with CSS anchor positioning and `position-area`, flips to the other side when there is no room, and keeps a small gap from the trigger. It scales in from the side of the trigger when it opens and fades out when it closes; with `prefers-reduced-motion: reduce` it only fades. The focused item is highlighted: the pointer moves the focus, so hover and keyboard show the same highlight.
 
 ## Public CSS Variables
 
@@ -10,6 +10,9 @@
 | --- | --- | --- |
 | `--menu-item-height` | `MenuContent`, items | Minimum height of an item; `size` sets it on the content. The corner radius of the items and of the content follows it. |
 | `--menu-max-height` | `MenuContent` | Maximum height of the menu before its items scroll; 320px when not set. |
+| `--surface-secondary` | `MenuContent` | Menu surface color, glass over the content beneath. |
+| `--surface-floating-veil` | `MenuContent` | How much of the surface color the glass keeps, `88%`; `100%` with `prefers-reduced-transparency: reduce`; see [floating surfaces](../../styling/themes.md#floating-surfaces). |
+| `--surface-floating-backdrop` | `MenuContent` | Blur of the content beneath, `blur(24px)`; `none` with `prefers-reduced-transparency: reduce`. |
 | `--menu-item-background-color` | items | Background of an item at rest; transparent by default. |
 | `--menu-item-background-color-focus` | items | Background of the focused item. |
 | `--menu-item-background-color-active` | items | Background of an item while it is pressed. |

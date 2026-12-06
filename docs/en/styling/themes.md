@@ -31,6 +31,8 @@ These are the main variables application code and component styles should rely o
 | `--focus-color` | focus outline color | buttons, links, sliders, radios, checkboxes, segmented control |
 | `--surface-primary` | primary container surface | `DialogContent`, `DrawerContent`, `SheetContent`, `PopoverContent` |
 | `--surface-secondary` | floating or transient surface | `SelectListbox`, `TooltipContent` |
+| `--surface-floating-veil` | how much of its surface color a floating surface keeps, `88%` | `PopoverContent`, `MenuContent`, `SelectListbox`, `ComboboxListbox`, `TooltipContent`, `Toast` |
+| `--surface-floating-backdrop` | `backdrop-filter` of the floating surfaces, `blur(24px)` | `PopoverContent`, `MenuContent`, `SelectListbox`, `ComboboxListbox`, `TooltipContent`, `Toast` |
 | `--border-color` | default structural border | `Card`, `Fieldset`, `TableRow`, `CheckboxCard` |
 | `--border-color-hover` | interactive border emphasis | hover-state border progression for border-driven surfaces |
 | `--color-error` | validation and error feedback | `TextField`, `TextArea`, `PinField`, `Checkbox`, `CheckboxCard`, `Radio`, `Switch`, `Select`, `Slider`, `HelperText` |
@@ -62,6 +64,8 @@ These are the main variables application code and component styles should rely o
 | `--surface-primary` | `container-surface` | main elevated surface for containers such as dialogs or sheets |
 | `--surface-secondary` | `floating-surface` | floating surface for listboxes, popovers, and tooltips |
 | `--surface-shadow` | `elevation-shadow` | shadow for elevated surfaces |
+| `--surface-floating-veil` | `floating-veil` | opacity of the floating surfaces over the content beneath |
+| `--surface-floating-backdrop` | `floating-backdrop` | blur of the content beneath the floating surfaces |
 | `--text-color` | `content-primary` | default readable content color |
 | `--text-color-inverse` | `content-on-accent` | readable content color on accent-filled backgrounds |
 | `--label-primary` | `label-strong` | strong UI label or indicator color |
@@ -172,6 +176,30 @@ The safest customization path is to define your own theme class and override sem
 Then put that class on `<html>` the same way as `.light` or `.dark`.
 
 Customize semantic variables first. Reach for component-local variables only when the change should affect one component family rather than the whole application.
+
+## Floating Surfaces
+
+`PopoverContent`, `MenuContent` (in `Menu`, `ContextMenu` and the submenus), `SelectListbox`, `ComboboxListbox`, `TooltipContent` and `Toast` are glass: their surface color, `--surface-primary` for `PopoverContent` and `--surface-secondary` for the others, kept at `--surface-floating-veil`, `88%`, over the content beneath, blurred by `--surface-floating-backdrop`, `blur(24px)`:
+
+```css
+background: color-mix(in srgb, var(--surface-secondary) var(--surface-floating-veil), transparent);
+backdrop-filter: var(--surface-floating-backdrop);
+```
+
+Over a uniform page the blur changes nothing, so the surface looks almost like its solid color; over busy content, like images, 12% of it shows through, blurred. The blur has no `saturate()` on purpose: it would shift the color of the surface.
+
+With `prefers-reduced-transparency: reduce` the theme sets `--surface-floating-veil` to `100%` and `--surface-floating-backdrop` to `none`, so the surfaces are opaque. Safari does not support that query, so there the glass stays.
+
+To turn the glass off in a theme, set the same values on the theme element, after the theme import:
+
+```css
+.solid-overlays {
+  --surface-floating-veil: 100%;
+  --surface-floating-backdrop: none;
+}
+```
+
+Put `solid-overlays` on `<html>` next to the theme class. To tune the glass, change the veil or the blur the same way. Keep the veil at least 75–85% so the text stays legible over busy content, and repeat the opaque values under `@media (prefers-reduced-transparency: reduce)`: a value of your own replaces the fallback of the theme too.
 
 ## Light vs Dark Behavior
 
