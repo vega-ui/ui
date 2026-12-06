@@ -10,6 +10,9 @@
 | --- | --- | --- |
 | `--menu-item-height` | `MenuContent`, items | Minimum height of an item; `size` sets it on the content. The corner radius of the items and of the content follows it. |
 | `--menu-max-height` | `MenuContent` | Maximum height of the menu before its items scroll; 320px when not set. |
+| `--surface-secondary` | `MenuContent` | Menu surface color, glass over the content beneath. |
+| `--surface-floating-veil` | `MenuContent` | How much of the surface color the glass keeps, `88%`; `100%` with `prefers-reduced-transparency: reduce`; see [floating surfaces](../../styling/themes.md#floating-surfaces). |
+| `--surface-floating-backdrop` | `MenuContent` | Blur of the content beneath, `blur(24px)`; `none` with `prefers-reduced-transparency: reduce`. |
 | `--menu-item-background-color` | items | Background of an item at rest; transparent by default. |
 | `--menu-item-background-color-focus` | items | Background of the focused item. |
 | `--menu-item-background-color-active` | items | Background of an item while it is pressed. |

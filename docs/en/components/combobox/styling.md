@@ -17,8 +17,10 @@ The list also reads global tokens:
 
 | Token | Used By | Purpose |
 | --- | --- | --- |
-| `--surface-secondary` | `ComboboxListbox` | List background |
+| `--surface-secondary` | `ComboboxListbox` | List background color, glass over the content beneath |
 | `--surface-shadow` | `ComboboxListbox` | List shadow |
+| `--surface-floating-veil` | `ComboboxListbox` | How much of the surface color the glass keeps, `88%`; `100%` with `prefers-reduced-transparency: reduce`; see [floating surfaces](../../styling/themes.md#floating-surfaces) |
+| `--surface-floating-backdrop` | `ComboboxListbox` | Blur of the content beneath, `blur(24px)`; `none` with `prefers-reduced-transparency: reduce` |
 | `--z-index-popover` | `ComboboxListbox` | Stacking order |
 
 ## Part-Level Variables

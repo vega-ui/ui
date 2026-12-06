@@ -6,7 +6,7 @@
 }
 
 .notifications > [role='alert'] {
-  background: color-mix(in oklch, var(--color-error) 10%, var(--surface-primary));
+  background: linear-gradient(color-mix(in oklch, var(--color-error) 10%, transparent) 0 0) color-mix(in srgb, var(--surface-secondary) var(--surface-floating-veil), transparent);
 }
 
 .notifications > [data-swiping='true'] {
