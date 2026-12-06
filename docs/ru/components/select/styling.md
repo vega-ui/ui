@@ -83,9 +83,9 @@
 - `--select-listbox-br-ratio`
 - общие `--select-size` и `--select-br-ratio`
 
-Также он зависит от глобальных токенов поверхности. Список стеклянный: `--surface-secondary`, сохранённый на `--surface-floating-veil`, поверх содержимого под ним, размытого через `--surface-floating-backdrop`; смотрите [плавающие поверхности](../../styling/themes.md#плавающие-поверхности):
+Также он зависит от глобальных токенов поверхности. Список стеклянный: `--surface-floating-base`, сохранённый на `--surface-floating-veil`, поверх содержимого под ним, размытого через `--surface-floating-backdrop`; смотрите [плавающие поверхности](../../styling/themes.md#плавающие-поверхности):
 
-- `--surface-secondary`
+- `--surface-floating-base`
 - `--surface-shadow`
 - `--surface-floating-veil`
 - `--surface-floating-backdrop`

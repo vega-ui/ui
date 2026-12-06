@@ -2,7 +2,7 @@
 
 ## Overview
 
-`ToastRegion` places the toasts: in the top-right corner, or centered at the top on a screen up to 40rem wide, 22rem wide and inset from the edges and the safe area. `Toast` is a compact card on the surface of the floating components, `--surface-secondary` glass like `Menu` and `Tooltip`, with `--toast-shadow`, with 8px of padding, 16px before the text and corners rounded around an `xs` button; the layout inside it is yours, like a flex row of a title, an action and a dismiss button. The toasts stack as a deck: the front toast in full, the older ones scaled down behind it with only their edges peeking out, until the pointer or the focus on the toasts expands them into a list. They move with springs, follow a swipe and fall back to a fade with reduced motion. `ToastClose` has no look of its own: render your own `Button` inside it with `asChild`.
+`ToastRegion` places the toasts: in the top-right corner, or centered at the top on a screen up to 40rem wide, 22rem wide and inset from the edges and the safe area. `Toast` is a compact card on the surface of the floating components, `--surface-floating-base` glass like `Menu` and `Tooltip`, with `--toast-shadow`, with 8px of padding, 16px before the text and corners rounded around an `xs` button; the layout inside it is yours, like a flex row of a title, an action and a dismiss button. The toasts stack as a deck: the front toast in full, the older ones scaled down behind it with only their edges peeking out, until the pointer or the focus on the toasts expands them into a list. They move with springs, follow a swipe and fall back to a fade with reduced motion. `ToastClose` has no look of its own: render your own `Button` inside it with `asChild`.
 
 ## Public CSS Variables
 
@@ -14,8 +14,8 @@
 | `--toast-br-ratio` | `ToastRegion`, `Toast` | Roundness of the toasts, like `--button-br-ratio`; `--br-ratio` by default. |
 | `--toast-radius` | `ToastRegion`, `Toast` | Corner radius of the toasts; by default rounded around an `xs` button and its 8px of padding with `--toast-br-ratio`. |
 | `--toast-shadow` | `ToastRegion`, `Toast` | Shadow of the toasts; `--surface-shadow` with a closer shadow that tells the cards of the deck apart. |
-| `--surface-floating-veil` | `Toast` | How much of `--surface-secondary` the glass of the toasts keeps, `88%`; `100%` with `prefers-reduced-transparency: reduce`; see [floating surfaces](../../styling/themes.md#floating-surfaces). |
-| `--surface-floating-backdrop` | `Toast` | Blur of the content beneath the toasts, `blur(24px)`; `none` with `prefers-reduced-transparency: reduce`. |
+| `--surface-floating-veil` | `Toast` | How much of `--surface-floating-base` the glass of the toasts keeps, `77%`; `100%` with `prefers-reduced-transparency: reduce`; see [floating surfaces](../../styling/themes.md#floating-surfaces). |
+| `--surface-floating-backdrop` | `Toast` | Blur of the content beneath the toasts, `blur(16px)`; `none` with `prefers-reduced-transparency: reduce`. |
 | `--duration-spring` | `Toast` | Duration of the spring that moves, scales and resizes the toasts. |
 | `--ease-spring` | `Toast` | The spring curve of that motion. |
 | `--duration-exit` | `Toast` | Duration of the exit of a toast, and of the fade with reduced motion. |
@@ -58,7 +58,7 @@ Pass `className='notifications'` to `ToastRegion` for more room around and betwe
 }
 
 .notifications > [role='alert'] {
-  background: linear-gradient(color-mix(in oklch, var(--color-error) 10%, transparent) 0 0) color-mix(in srgb, var(--surface-secondary) var(--surface-floating-veil), transparent);
+  background: linear-gradient(color-mix(in oklch, var(--color-error) 10%, transparent) 0 0) color-mix(in srgb, var(--surface-floating-base) var(--surface-floating-veil), transparent);
 }
 
 .notifications > [data-swiping='true'] {

@@ -1,13 +1,13 @@
 :root {
     --site-mono: ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, monospace;
-    --site-bg: oklch(100% 0 0);
-    --site-surface: oklch(97.6% 0 0);
-    --site-surface-raised: oklch(94.5% 0 0);
-    --site-line: oklch(91.5% 0 0);
-    --site-text: oklch(20.5% 0 0);
-    --site-muted: oklch(48% 0 0);
+    --site-bg: var(--background-color);
+    --site-surface: rgb(from color-mix(in srgb, rgb(from var(--fills-tertiary) r g b / calc(alpha / (1 - alpha))), var(--background-color)) r g b / 1);
+    --site-surface-raised: rgb(from color-mix(in srgb, rgb(from var(--fills-secondary) r g b / calc(alpha / (1 - alpha))), var(--background-color)) r g b / 1);
+    --site-line: var(--separator-opaque);
+    --site-text: var(--label-primary);
+    --site-muted: var(--label-secondary);
     --site-link: oklch(from var(--color-primary-500) min(l, 0.5) c h);
-    --site-faint: oklch(54% 0 0);
+    --site-faint: var(--label-tertiary);
     --site-display-size: 56px;
     --site-display-leading: 60px;
     --site-large-title-size: 32px;
@@ -45,14 +45,7 @@
 }
 
 html.dark {
-    --site-bg: oklch(14.5% 0 0);
-    --site-surface: oklch(18.5% 0 0);
-    --site-surface-raised: oklch(23% 0 0);
-    --site-line: oklch(100% 0 0 / 9%);
-    --site-text: oklch(97% 0 0);
-    --site-muted: oklch(71% 0 0);
     --site-link: oklch(from var(--color-primary-500) max(l, 0.78) c h);
-    --site-faint: oklch(62% 0 0);
     color-scheme: dark;
 }
 

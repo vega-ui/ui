@@ -2,7 +2,7 @@
 
 ## Обзор
 
-`ToastRegion` располагает тосты: в правом верхнем углу, а на экране шириной до 40rem — по центру сверху, шириной 22rem и с отступом от краёв и безопасной зоны. `Toast` — компактная карточка на поверхности всплывающих компонентов, стекле из `--surface-secondary`, как у `Menu` и `Tooltip`, с тенью `--toast-shadow`, с отступом 8px, 16px перед текстом и углами, скруглёнными вокруг кнопки `xs`; раскладка внутри неё ваша, например flex-строка из заголовка, действия и кнопки закрытия. Тосты складываются в колоду: передний тост целиком, а старые уменьшены за ним, и выглядывают только их края, пока указатель или фокус на тостах не раскроют их в список. Они движутся на пружинах, следуют за свайпом и при уменьшенном движении переходят на проявление. У `ToastClose` своего вида нет: рендерите в нём свою `Button` через `asChild`.
+`ToastRegion` располагает тосты: в правом верхнем углу, а на экране шириной до 40rem — по центру сверху, шириной 22rem и с отступом от краёв и безопасной зоны. `Toast` — компактная карточка на поверхности всплывающих компонентов, стекле из `--surface-floating-base`, как у `Menu` и `Tooltip`, с тенью `--toast-shadow`, с отступом 8px, 16px перед текстом и углами, скруглёнными вокруг кнопки `xs`; раскладка внутри неё ваша, например flex-строка из заголовка, действия и кнопки закрытия. Тосты складываются в колоду: передний тост целиком, а старые уменьшены за ним, и выглядывают только их края, пока указатель или фокус на тостах не раскроют их в список. Они движутся на пружинах, следуют за свайпом и при уменьшенном движении переходят на проявление. У `ToastClose` своего вида нет: рендерите в нём свою `Button` через `asChild`.
 
 ## Публичные CSS-переменные
 
@@ -14,8 +14,8 @@
 | `--toast-br-ratio` | `ToastRegion`, `Toast` | Степень скругления тостов, как `--button-br-ratio`; по умолчанию `--br-ratio`. |
 | `--toast-radius` | `ToastRegion`, `Toast` | Радиус углов тостов; по умолчанию скруглён вокруг кнопки `xs` и её отступа 8px с `--toast-br-ratio`. |
 | `--toast-shadow` | `ToastRegion`, `Toast` | Тень тостов; `--surface-shadow` с более близкой тенью, которая отделяет карточки колоды друг от друга. |
-| `--surface-floating-veil` | `Toast` | Какую долю `--surface-secondary` сохраняет стекло тостов, `88%`; `100%` при `prefers-reduced-transparency: reduce`; смотрите [плавающие поверхности](../../styling/themes.md#плавающие-поверхности). |
-| `--surface-floating-backdrop` | `Toast` | Размытие содержимого под тостами, `blur(24px)`; `none` при `prefers-reduced-transparency: reduce`. |
+| `--surface-floating-veil` | `Toast` | Какую долю `--surface-floating-base` сохраняет стекло тостов, `77%`; `100%` при `prefers-reduced-transparency: reduce`; смотрите [плавающие поверхности](../../styling/themes.md#плавающие-поверхности). |
+| `--surface-floating-backdrop` | `Toast` | Размытие содержимого под тостами, `blur(16px)`; `none` при `prefers-reduced-transparency: reduce`. |
 | `--duration-spring` | `Toast` | Длительность пружины, которая двигает, масштабирует и меняет размер тостов. |
 | `--ease-spring` | `Toast` | Кривая пружины этого движения. |
 | `--duration-exit` | `Toast` | Длительность ухода тоста и проявления при уменьшенном движении. |
@@ -58,7 +58,7 @@
 }
 
 .notifications > [role='alert'] {
-  background: linear-gradient(color-mix(in oklch, var(--color-error) 10%, transparent) 0 0) color-mix(in srgb, var(--surface-secondary) var(--surface-floating-veil), transparent);
+  background: linear-gradient(color-mix(in oklch, var(--color-error) 10%, transparent) 0 0) color-mix(in srgb, var(--surface-floating-base) var(--surface-floating-veil), transparent);
 }
 
 .notifications > [data-swiping='true'] {
