@@ -15,7 +15,8 @@
     max-height: var(--menu-max-height, 320px);
     overflow: auto;
     outline: none;
-    background: var(--surface-secondary);
+    background: color-mix(in srgb, var(--surface-secondary) var(--surface-floating-veil), transparent);
+    backdrop-filter: var(--surface-floating-backdrop);
     box-shadow: var(--surface-shadow);
     --menu-radius: calc(var(--menu-item-height) * var(--br-ratio) + var(--spacing-4));
     border-radius: var(--menu-radius);

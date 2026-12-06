@@ -69,6 +69,8 @@
     --surface-shadow: var(--black-shadow);
     --surface-primary: #FFFFFF;
     --surface-secondary: #FFFFFF;
+    --surface-floating-veil: 88%;
+    --surface-floating-backdrop: blur(24px);
 
     /* ============================================
                            COLORS
@@ -322,4 +324,11 @@
     --color-secondary-800: var(--color-graphite-accent-800);
     --color-secondary-900: var(--color-graphite-accent-900);
     --color-secondary-1000: var(--color-graphite-accent-1000);
+}
+
+@media (prefers-reduced-transparency: reduce) {
+    .light {
+        --surface-floating-veil: 100%;
+        --surface-floating-backdrop: none;
+    }
 }
