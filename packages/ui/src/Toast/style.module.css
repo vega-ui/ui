@@ -20,7 +20,7 @@
     max-block-size: max-content;
     padding: var(--spacing-4) var(--spacing-4) var(--spacing-4) var(--spacing-8);
     border-radius: var(--toast-radius);
-    background: color-mix(in srgb, var(--surface-secondary) var(--surface-floating-veil), transparent);
+    background: color-mix(in srgb, var(--surface-floating-base) var(--surface-floating-veil), transparent);
     backdrop-filter: var(--surface-floating-backdrop);
     box-shadow: var(--toast-shadow);
     color: var(--text-color);

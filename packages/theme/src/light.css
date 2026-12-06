@@ -69,8 +69,9 @@
     --surface-shadow: var(--black-shadow);
     --surface-primary: #FFFFFF;
     --surface-secondary: #FFFFFF;
-    --surface-floating-veil: 88%;
-    --surface-floating-backdrop: blur(24px);
+    --surface-floating-base: var(--surface-secondary);
+    --surface-floating-veil: 77%;
+    --surface-floating-backdrop: blur(16px);
 
     /* ============================================
                            COLORS
