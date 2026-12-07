@@ -1,4 +1,4 @@
-import { ComponentProps } from 'react';
+import { ComponentProps, useState } from 'react';
 import { afterEach, beforeEach, describe, expect, it, onTestFinished, vi, type Mock } from 'vitest';
 import { userEvent } from 'vitest/browser';
 import { cleanup, render, type RenderResult, waitFor } from '@testing-library/react';
@@ -243,6 +243,28 @@ describe('Accordion', () => {
 
       expect(onClick).toHaveBeenCalledTimes(1);
       await expect.element(trigger).toHaveAttribute('aria-expanded', 'true');
+    });
+
+    it('starts closing a controlled item from its full height, padding included', async () => {
+      const Controlled = () => {
+        const [opened, setOpened] = useState<string[]>(['One']);
+
+        return <AccordionTest opened={opened} onChangeOpened={(next) => setOpened(next ?? [])} />;
+      };
+      const r = render(<Controlled />);
+      document.documentElement.dataset.motion = '';
+      onTestFinished(() => {
+        delete document.documentElement.dataset.motion;
+      });
+      const content = document.getElementById('content-one')!;
+      const height = content.getBoundingClientRect().height;
+
+      await userEvent.click(getTrigger(r, 'One'));
+
+      const [animation] = content.getAnimations();
+      animation.pause();
+      animation.currentTime = 0;
+      expect(content.getBoundingClientRect().height).toBeCloseTo(height, 0);
     });
 
     describe('defaultOpened contains missing value', () => {
