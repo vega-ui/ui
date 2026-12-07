@@ -24,12 +24,15 @@ export interface CalendarMonthsProps extends Omit<HTMLAttributes<HTMLDivElement>
  * the focused day, 12 or 13 depending on the calendar system. It is mounted
  * while the month view is open and until its exit transition ends. Picking a
  * month shows its days; Escape goes back to the days without changing the month.
+ * With `granularity="month"` it is the base view instead of the days: always
+ * mounted, in the flow, and picking a month selects it.
  */
 export const CalendarMonths: FC<CalendarMonthsProps> = ({ children, ref, className, ...props }) => {
   const { months } = useCalendarPartsContext()
   const { handle, widget, view } = useCalendarInternalContext()
   const open = view === 'month'
   const mounted = useSnapshot(handle, (state) => widget.mountedOf(state, 'month'))
+  const base = useSnapshot(handle, (state) => widget.baseOf(state) === 'month')
   const rootRef = useMergeRefs([handle.part(MONTHS), ref])
 
   if (!mounted) return null
@@ -39,6 +42,7 @@ export const CalendarMonths: FC<CalendarMonthsProps> = ({ children, ref, classNa
       {...months}
       ref={rootRef}
       data-visible={open}
+      data-base={base || undefined}
       inert={!open}
       className={csx(style.picker, className)}
       {...props}

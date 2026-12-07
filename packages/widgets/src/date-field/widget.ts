@@ -1,11 +1,12 @@
 import { controlled, defineWidget, internal, matching, ROOT, state } from '@vega-ui/core'
-import { CalendarSystem, gregorianCalendar } from '@vega-ui/i18n'
-import { formatTemplateDate, getDateTemplate, normalizeTemplateDate, parseTemplateDate } from '@vega-ui/utils'
+import { CalendarSystem, getCalendarMonthStart, gregorianCalendar } from '@vega-ui/i18n'
+import { formatTemplateDate, getDateTemplate, normalizeTemplateDate, parseISODate, parseTemplateDate } from '@vega-ui/utils'
 import { getTemplateMask, maskedField, PendingText, templateEditing } from '../mask'
-import { CalendarDatesDisabled, getDateFieldInvalidity } from '../dates'
+import { CalendarDatesDisabled, DateFieldConstraints, getDateFieldInvalidity } from '../dates'
 
 export const dateFieldShape = state({
   options: {
+    type: 'date' as 'date' | 'month',
     format: 'dd.MM.yyyy',
     separator: '.',
     calendar: gregorianCalendar as CalendarSystem,
@@ -22,6 +23,25 @@ export const dateFieldShape = state({
 })
 
 type DateFieldSnapshot = typeof dateFieldShape.__snapshot
+
+type DateFieldOptions = DateFieldSnapshot['options']
+
+const periodOf = (options: DateFieldOptions, date: string) => {
+  if (options.type === 'date' || !parseISODate(date)) return date
+
+  return getCalendarMonthStart(options.calendar, date)
+}
+
+const constraintsOf = (options: DateFieldOptions): DateFieldConstraints => {
+  if (options.type === 'date') return options
+
+  const { calendar, min, max, disabledDates } = options
+  const type = calendar.identifier === 'gregory' ? 'month' : 'date'
+
+  return { type, min: min && periodOf(options, min), max: max && periodOf(options, max), disabledDates }
+}
+
+export const valueOf = (state: DateFieldSnapshot) => periodOf(state.options, state.value)
 
 const templateOf = (state: DateFieldSnapshot) => getDateTemplate(state.options.format, state.options.separator)
 
@@ -53,7 +73,7 @@ export const dateFieldWidget = defineWidget({
       ...dateFieldShape.part((state) => [state.touched] as const, ([touched]) => ({ 'data-user-edited': touched || undefined })),
       props: dateFieldShape.part(
         (state) => [state.text, state.value, state.options] as const,
-        ([text, value, options]) => ({ invalidAs: getDateFieldInvalidity(text, [value], options) }),
+        ([text, value, options]) => ({ invalidAs: getDateFieldInvalidity(text, [periodOf(options, value)], constraintsOf(options)) }),
       ),
     },
   },

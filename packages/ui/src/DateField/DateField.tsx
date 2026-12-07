@@ -135,7 +135,7 @@ export const DateField: FC<DateFieldProps> = ({
   const today = useToday(_today)
   const min = parseISODate(_min) ? _min : undefined
   const max = parseISODate(_max) ? _max : undefined
-  const handle = useWidget(dateFieldWidget, { format, separator, calendar, today, min, max, disabledDates, value, defaultValue, onChangeValue }, widgetEnvironment)
+  const handle = useWidget(dateFieldWidget, { type: 'date', format, separator, calendar, today, min, max, disabledDates, value, defaultValue, onChangeValue }, widgetEnvironment)
 
   return (
     <DateFieldProvider

@@ -39,6 +39,7 @@ Vega UI поставляет строительные блоки без икон
 ### Ввод дат
 
 - [DateField](./components/date-field/index.md#свой-компонент): `MyDateField`
+- [MonthField](./components/month-field/index.md#свой-компонент): `MyMonthField`
 - [DateRangeField](./components/date-range-field/index.md#свой-компонент): `MyDateRangeField`
 - [DateTimeField](./components/date-time-field/index.md#свой-компонент): `MyDateTimeField`
 - [TimeField](./components/time-field/index.md#свой-компонент): `MyTimeField`

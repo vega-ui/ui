@@ -39,6 +39,7 @@ Each component page has the recipe in its "Your Own Component" section.
 ### Date inputs
 
 - [DateField](./components/date-field/index.md#your-own-component): `MyDateField`
+- [MonthField](./components/month-field/index.md#your-own-component): `MyMonthField`
 - [DateRangeField](./components/date-range-field/index.md#your-own-component): `MyDateRangeField`
 - [DateTimeField](./components/date-time-field/index.md#your-own-component): `MyDateTimeField`
 - [TimeField](./components/time-field/index.md#your-own-component): `MyTimeField`

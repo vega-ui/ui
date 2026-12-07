@@ -5,6 +5,7 @@ Use this page when the product stores dates, ranges, or timestamps and the main 
 ## Quick Decision Rules
 
 - Use [DateField](../components/date-field/) for one date in a form-like field.
+- Use [MonthField](../components/month-field/) for one month of a year in a form-like field, like a billing period or a card expiry date.
 - Use [DateRangeField](../components/date-range-field/) when one control owns start and end dates.
 - Use [DateTimeField](../components/date-time-field/) when one stored value is a timestamp.
 - Use [TimeField](../components/time-field/) for time-only values.
@@ -14,6 +15,7 @@ Use this page when the product stores dates, ranges, or timestamps and the main 
 ## By Data Shape
 
 - Single date: [DateField](../components/date-field/)
+- Single month: [MonthField](../components/month-field/)
 - Start and end date pair: [DateRangeField](../components/date-range-field/)
 - Single timestamp: [DateTimeField](../components/date-time-field/)
 - Time only: [TimeField](../components/time-field/)
@@ -24,6 +26,7 @@ Use this page when the product stores dates, ranges, or timestamps and the main 
 - Do not split one timestamp into separate date and time fields unless the workflow truly treats them independently.
 - Do not use [Calendar](../components/calendar/) when the UI really needs a compact field in a form row.
 - Do not use [DateField](../components/date-field/) for a connected range concept.
+- Do not use [DateField](../components/date-field/) when the day does not matter; a month is a [MonthField](../components/month-field/).
 - Do not use [TimeField](../components/time-field/) when the stored value is actually date-time.
 
 ## Start Here

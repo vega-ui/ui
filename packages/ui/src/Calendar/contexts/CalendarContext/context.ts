@@ -34,7 +34,7 @@ export type CalendarContextState = Pick<
 const defaultWidget = createCalendar()
 
 export const [CalendarProvider, useCalendarInternalContext] = createContext<CalendarInternalContextState>('CalendarContext', {
-  handle: createHandle(defaultWidget, { calendar: gregorianCalendar, today: undefined, min: undefined, max: undefined, isDisabled: () => false, selected: [], autoFocus: undefined, disabled: false, yearsPerPage: 12 }, { id: 'calendar' }),
+  handle: createHandle(defaultWidget, { calendar: gregorianCalendar, today: undefined, min: undefined, max: undefined, isDisabled: () => false, selected: [], autoFocus: undefined, disabled: false, yearsPerPage: 12, granularity: 'day' }, { id: 'calendar' }),
   widget: defaultWidget,
   calendar: gregorianCalendar,
   locale: 'en-US',

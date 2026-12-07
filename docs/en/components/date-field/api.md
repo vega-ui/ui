@@ -52,7 +52,7 @@ Also accepts all `<input>` attributes.
 | `max` | `string` | — | No | Latest selectable date as a `YYYY-MM-DD` string. Months and years beyond this date become unavailable. Day, Month, and Year pickers use this to disable or clamp navigation. |
 | `min` | `string` | — | No | Earliest selectable date as a `YYYY-MM-DD` string. Months and years before this date become unavailable. All pickers respect this constraint when computing active ranges. |
 | `value` | `string` | — | No | Controlled selection value, shaped by the `selection` mode. Malformed or non-existent dates are treated as unselected. |
-| `view` | `CalendarView` | — | No | Controlled visible view: 'day' — the days of the visible month (`CalendarDays`); 'month' — the months of the visible year (`CalendarMonths`); 'year' — pages of years (`CalendarYears`) |
+| `view` | `CalendarView` | — | No | Controlled visible view: 'day' — the base view: the days of the visible month (`CalendarDays`),. or the months of the visible year with `granularity="month"` 'month' — the months of the visible year (`CalendarMonths`); 'year' — pages of years (`CalendarYears`) |
 | `disabled` | `boolean` | — | No | Disables the whole calendar: no date can be selected and navigation is off. |
 | `readOnly` | `boolean` | — | No | Makes the selection read-only like a native `readonly` input: the day grid gets `aria-readonly="true"`, navigation still works, and picking a day neither changes the selection nor calls `onChangeValue`. |
 | `disabledDates` | `CalendarDatesDisabled` | — | No | Dates that cannot be selected, as `YYYY-MM-DD` strings: a single date; an array of dates; a predicate `(date: string) => boolean` |
@@ -65,6 +65,7 @@ Also accepts all `<input>` attributes.
 | `variant` | `CalendarVariant` | `"secondary"` | No | Visual variant of the buttons and cells of the calendar. |
 | `compact` | `boolean` | — | No | Shrinks the calendar to the width of its content: the root gets `data-compact="true"`. |
 | `selection` | `"single"` | `'single'` | No | Selection mode. Determines the structure of `value`, all dates are `YYYY-MM-DD` strings: 'single' — a string, `''` when nothing is selected; 'multiple' — an array of strings; 'range' — a `[start, end]` tuple with `start` not after `end`, `''` marks an unset bound |
+| `granularity` | `CalendarGranularity` | `'day'` | No | What a pick selects: 'day' — a day of `CalendarDays`; the month and year views only navigate; 'month' — a month of `CalendarMonths`, as the `YYYY-MM-DD` of its first. day; the months are the base view instead of the days, the previous and next buttons step years, and the year view goes back to the months; `disabledDates` is checked against the first day of each month |
 | `defaultView` | `CalendarView` | `'day'` | No | Initial view for uncontrolled usage. |
 | `onChangeView` | `(view: CalendarView) => void` | — | No | Fires when the visible view changes. |
 | `onChangeValue` | `(value: CalendarValue<SelectionMode>) => void` | — | No | Fires when the user changes the selection. The value is shaped by the `selection` mode. |

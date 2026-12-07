@@ -12,7 +12,7 @@ import {
 import { clampDate, DateAvailability, getAvailableDate } from '../dates'
 import { FOCUS as FOCUS_GRID } from '../grid'
 import { SNAP_NEXT, SNAP_PREVIOUS } from '../snap-scroller'
-import { CalendarView } from './types'
+import { CalendarGranularity, CalendarView } from './types'
 
 export const PREVIOUS = command('previous')
 export const NEXT = command('next')
@@ -49,6 +49,7 @@ const createCalendarShape = () => state({
     autoFocus: undefined as boolean | undefined,
     disabled: false,
     yearsPerPage: 12,
+    granularity: 'day' as CalendarGranularity,
   },
   owns: {
     view: controlled('day' as CalendarView),
@@ -98,16 +99,29 @@ export const createCalendar = () => {
     return today === undefined ? undefined : clampDate(today, min, max)
   }
 
-  const focusDays = (state: State) => [act.send(DAYS, FOCUS_GRID, { key: focusedOf(state) })]
-
   const monthOf = (state: State) => {
     const focused = focusedOf(state)
     return focused === undefined ? undefined : getCalendarMonthStart(state.options.calendar, focused)
   }
 
-  const requestedOf = (state: State): CalendarView => state.requested ?? (state.options.autoFocus ? state.view : 'day')
+  const baseOf = (state: State): CalendarView => (state.options.granularity === 'month' ? 'month' : 'day')
+  const viewOf = (state: State): CalendarView => (state.view === 'day' ? baseOf(state) : state.view)
 
-  const close = (state: State) => shape.requested.set(shape.view.set(state, 'day'), 'day')
+  const focusBase = (state: State) => {
+    if (baseOf(state) === 'month') return [act.send(MONTHS, FOCUS_GRID, { key: monthOf(state) })]
+
+    return [act.send(DAYS, FOCUS_GRID, { key: focusedOf(state) })]
+  }
+
+  const requestedOf = (state: State): CalendarView => state.requested ?? (state.options.autoFocus ? viewOf(state) : baseOf(state))
+
+  const focusesOf = (state: State, view: CalendarView) => {
+    if (requestedOf(state) !== view) return false
+
+    return view !== baseOf(state) || state.options.autoFocus === true
+  }
+
+  const close = (state: State) => shape.requested.set(shape.view.set(state, 'day'), baseOf(state))
 
 
   const showDay = (state: State, date: string) => close(shape.focusedDate.set(state, getAvailableDate(state.options.calendar, date, availabilityOf(state)) ?? date))
@@ -121,6 +135,16 @@ export const createCalendar = () => {
     const day = getAvailableDate(calendar, getSameDayInCalendarMonth(calendar, focused, month), availabilityOf(state))
 
     return shape.focusedDate.set(state, day ?? month)
+  }
+
+  const stepYear = (state: State, step: number) => {
+    const month = monthOf(state)
+    if (month === undefined) return state
+
+    const { calendar, min, max } = state.options
+    const target = getSameMonthInCalendarYear(calendar, month, addCalendarYears(calendar, month, step))
+
+    return shape.focusedDate.set(state, getCalendarMonthStart(calendar, clampDate(target, min, max)))
   }
 
   const focusedYearOf = (state: State) => {
@@ -182,8 +206,9 @@ export const createCalendar = () => {
     const step = stepOf(input)
     if (step === undefined) return undefined
 
-    if (state.view === 'day') return keep(stepMonth(state, step), scroll(state.daysScrolled, DAYS_SCROLLER, step))
-    if (state.view === 'year') return keep(stepYears(state, step), scroll(state.yearsScrolled, YEARS_SCROLLER, step))
+    if (viewOf(state) === 'day') return keep(stepMonth(state, step), scroll(state.daysScrolled, DAYS_SCROLLER, step))
+    if (viewOf(state) === 'year') return keep(stepYears(state, step), scroll(state.yearsScrolled, YEARS_SCROLLER, step))
+    if (baseOf(state) === 'month') return keep(stepYear(state, step))
 
     return keep(state)
   })
@@ -193,17 +218,17 @@ export const createCalendar = () => {
 
     const { state } = result
     const previous = state.shownView
-    if (previous === state.view) return result
+    if (previous === viewOf(state)) return result
 
-    const kept = state.leaving.filter((view) => view !== state.view && view !== previous)
-    const switched = shape.shownView.set(state, state.view)
+    const kept = state.leaving.filter((view) => view !== viewOf(state) && view !== previous)
+    const switched = shape.shownView.set(state, viewOf(state))
     if (!isOpenable(previous)) return { ...result, state: shape.leaving.set(switched, kept) }
 
     return { ...result, state: shape.leaving.set(switched, [...kept, previous]), actions: [...result.actions, act.awaitAnimations(VIEW_PARTS[previous])] }
   }
 
   const following: Step<State> = (state, input) => {
-    if (input.is(lifecycle.connect)) return keep(shape.shownView.set(state, state.view))
+    if (input.is(lifecycle.connect)) return keep(shape.shownView.set(state, viewOf(state)))
     if (input.is(lifecycle.options)) return switching(keep(state))
 
     return undefined
@@ -231,20 +256,23 @@ export const createCalendar = () => {
   }
 
   const viewing: Step<State> = (state, input) => {
-    if (input.is(key.escape)) return state.view === 'day' ? undefined : handled(close(state), focusDays(state))
-    if (input.is(CLOSE_VIEW)) return keep(close(state), state.view === 'day' ? [] : focusDays(state))
+    const base = baseOf(state)
+
+    if (input.is(key.escape)) return viewOf(state) === base ? undefined : handled(close(state), focusBase(state))
+    if (input.is(CLOSE_VIEW)) return keep(close(state), viewOf(state) === base ? [] : focusBase(state))
 
     const toggled = toggledViewOf(input)
     if (toggled !== undefined) {
-      if (state.view === toggled) return keep(close(state), focusDays(state))
+      if (toggled === base) return keep(state)
+      if (viewOf(state) === toggled) return keep(close(state), focusBase(state))
       return keep(open(state, toggled))
     }
 
     if (input.is(PICK) && input.value !== undefined) {
-      if (state.view === 'day') return keep(state)
+      if (viewOf(state) === base) return keep(state)
 
-      const picked = state.view === 'month' ? pickMonth(state, input.value) : pickYear(state, input.value)
-      return keep(picked, focusDays(picked))
+      const picked = viewOf(state) === 'month' ? pickMonth(state, input.value) : pickYear(state, input.value)
+      return keep(picked, focusBase(picked))
     }
 
     if (input.is(FOCUS_DATE) && input.value !== undefined) return keep(shape.focusedDate.set(state, input.value))
@@ -253,11 +281,22 @@ export const createCalendar = () => {
     return undefined
   }
 
-  const mountedOf = (state: State, view: OpenableView) => state.view === view || state.leaving.includes(view)
+  const mountedOf = (state: State, view: OpenableView) => baseOf(state) === view || viewOf(state) === view || state.leaving.includes(view)
+
+  const pagesToYear = (state: State, step: -1 | 1) => {
+    const month = monthOf(state)
+    if (month === undefined) return false
+
+    const { calendar, min, max } = state.options
+    const year = getCalendarYearStart(calendar, month)
+    if (step < 0) return min === undefined || min < year
+
+    return max === undefined || addCalendarYears(calendar, year, 1) <= max
+  }
 
   const pagesTo = (state: State, step: -1 | 1) => {
-    if (state.view === 'month') return false
-    if (state.view === 'year') return true
+    if (viewOf(state) === 'month') return baseOf(state) === 'month' && pagesToYear(state, step)
+    if (viewOf(state) === 'year') return true
 
     const month = monthOf(state)
     if (month === undefined) return false
@@ -273,7 +312,10 @@ export const createCalendar = () => {
     ([visible, disabled]) => ({ disabled: disabled || !visible, 'data-visible': visible }),
   )
 
-  const viewPart = (view: OpenableView) => shape.part((state) => [state.view === view] as const, ([pressed]) => ({ 'aria-pressed': pressed }))
+  const viewPart = (view: OpenableView) => shape.part(
+    (state) => [viewOf(state) === view, baseOf(state) === view || state.options.disabled] as const,
+    ([pressed, disabled]) => ({ 'aria-pressed': pressed, disabled }),
+  )
 
   const widget = defineWidget({
     state: shape,
@@ -281,7 +323,7 @@ export const createCalendar = () => {
     output: { previous: stepPart(-1), next: stepPart(1), monthView: viewPart('month'), yearView: viewPart('year') },
   })
 
-  return { ...widget, focusedOf, focusedYearOf, monthOf, requestedOf, mountedOf }
+  return { ...widget, focusedOf, focusedYearOf, monthOf, requestedOf, focusesOf, mountedOf, baseOf, viewOf }
 }
 
 export type CalendarWidget = ReturnType<typeof createCalendar>
