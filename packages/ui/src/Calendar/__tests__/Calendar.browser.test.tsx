@@ -815,6 +815,20 @@ describe('Calendar', () => {
   });
 
   describe('Edge Cases', () => {
+    it('rests on the months instead of the days in month granularity, picks a month there and disables the month view button', async () => {
+      const onChangeValue = vi.fn();
+      const r = render(<CalendarTest granularity='month' view='day' defaultFocusedDate='2026-01-15' onChangeValue={onChangeValue} />);
+
+      await expect.element(getDayPicker(r)).toHaveAttribute('data-visible', 'false');
+      await expect.element(getMonthPicker(r)).toHaveAttribute('data-visible', 'true');
+      await expect.element(getMonthBtn(r)).toBeDisabled();
+      await expect.element(getYearBtn(r)).toBeEnabled();
+
+      await userEvent.click(page.elementLocator(getMonthPicker(r)).getByRole('gridcell', { name: 'March', exact: true }));
+
+      expect(onChangeValue).toHaveBeenLastCalledWith('2026-03-01');
+    });
+
     it('keeps the month and the view when the onClick of a step or view button prevents the default', async () => {
       const onChangeFocusedDate = vi.fn();
       const prevent = (event: { preventDefault(): void }) => event.preventDefault();

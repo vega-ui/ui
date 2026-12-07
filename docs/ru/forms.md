@@ -66,7 +66,7 @@ export default function ProfileFormSubmit() {
 | `TextField`, `TextArea`, `PasswordField` | введённый текст | — |
 | `NumberField` | отформатированный текст, например `2 500` | `value` / `defaultValue` числом, `NaN` для пустого поля |
 | `PhoneField` | отформатированный текст, например `+1 415 555-0132` | `value` / `defaultValue` в E.164 |
-| `DateField`, `DateTimeField` | введённый текст, например `15.01.2026` | ISO `value` / `defaultValue`, см. [Даты и календарные системы](./i18n.md#значения-дат) |
+| `DateField`, `MonthField`, `DateTimeField` | введённый текст, например `15.01.2026` | ISO `value` / `defaultValue`, см. [Даты и календарные системы](./i18n.md#значения-дат) |
 | `DateRangeField` | введённый текст, например `10.01.2026 – 15.01.2026` | `value` / `defaultValue` парой ISO-дней |
 | `TimeField` | введённый текст, например `09:30` | `value` / `defaultValue` в формате `HH:mm[:ss]` |
 | `Checkbox`, `Radio`, `Switch`, `SegmentedControl` | `value` каждого отмеченного поля | — |
@@ -214,7 +214,7 @@ export default function NativeValidityMessage() {
 
 Элементы без нативного ограничения, например `Select` без выбора, проверяются в `onSubmit`: храните ошибку в состоянии, ставьте `aria-invalid` на `SelectCombobox` и переводите на него фокус. См. [обязательный выбор в Select](./components/select/examples.md).
 
-`NumberField`, `PhoneField`, `PinField`, `DateField`, `DateRangeField`, `DateTimeField` и `TimeField` сами записывают текст своего input, а Chromium и WebKit не считают такой текст правкой пользователя, поэтому после такой правки input не подходит под `:user-invalid`. Эти поля помечают правку сами: когда пользователь уходит из input, изменив его текст, input вызывает `change` и получает `data-user-edited`, а вид ошибки следует и за `[data-user-edited]:invalid`. Значение, заданное через пропсы, не помечает поле, а сброс формы снимает атрибут. В своём CSS для этих полей пишите `:is(:user-invalid, [data-user-edited]:invalid)`.
+`NumberField`, `PhoneField`, `PinField`, `DateField`, `MonthField`, `DateRangeField`, `DateTimeField` и `TimeField` сами записывают текст своего input, а Chromium и WebKit не считают такой текст правкой пользователя, поэтому после такой правки input не подходит под `:user-invalid`. Эти поля помечают правку сами: когда пользователь уходит из input, изменив его текст, input вызывает `change` и получает `data-user-edited`, а вид ошибки следует и за `[data-user-edited]:invalid`. Значение, заданное через пропсы, не помечает поле, а сброс формы снимает атрибут. В своём CSS для этих полей пишите `:is(:user-invalid, [data-user-edited]:invalid)`.
 
 ## Отключение группы
 
@@ -291,7 +291,7 @@ export default function DisabledByFieldset() {
 `<button type='reset'>` возвращает каждое неконтролируемое поле к значению по умолчанию:
 
 - нативные части возвращаются к `defaultValue` или `defaultChecked`
-- `NumberField`, `PhoneField`, `PinField`, `DateField`, `DateRangeField`, `DateTimeField`, `TimeField` и `Slider` восстанавливают `defaultValue` своего корня, в том числе для формы, связанной атрибутом `form`
+- `NumberField`, `PhoneField`, `PinField`, `DateField`, `MonthField`, `DateRangeField`, `DateTimeField`, `TimeField` и `Slider` восстанавливают `defaultValue` своего корня, в том числе для формы, связанной атрибутом `form`
 - контролируемое поле сохраняет свой `value`, потому что им владеет родитель: сбросьте это состояние в `onReset` формы
 
 В `onReset` же удобно очищать результаты отправки и сообщения об ошибках, которые хранятся в состоянии.

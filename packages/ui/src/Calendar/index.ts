@@ -25,4 +25,4 @@ export {
   CalendarYear, type CalendarYearProps,
 } from './components'
 export { useCalendarContext, useCalendarDayContext, useCalendarWeekdayContext, useCalendarMonthContext, useCalendarYearContext } from './contexts'
-export { type CalendarView, type CalendarSelection, type CalendarDatesDisabled, type CalendarValue, type CalendarSize, type CalendarVariant } from './types'
+export { type CalendarView, type CalendarGranularity, type CalendarSelection, type CalendarDatesDisabled, type CalendarValue, type CalendarSize, type CalendarVariant } from './types'

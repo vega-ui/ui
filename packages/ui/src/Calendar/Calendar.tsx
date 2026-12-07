@@ -10,7 +10,7 @@ import { YearPickerProps } from '../YearPicker';
 import { PeriodValue } from '@vega-ui/widgets/dates'
 import { useToday } from '../internals/calendar';
 import { CalendarPartsProvider, CalendarProvider, CalendarStateProvider } from './contexts';
-import { CalendarDatesDisabled, CalendarView, CalendarSelection, CalendarValue, CalendarSize, CalendarVariant } from './types';
+import { CalendarDatesDisabled, CalendarGranularity, CalendarView, CalendarSelection, CalendarValue, CalendarSize, CalendarVariant } from './types';
 import { CLOSE_VIEW, createCalendar, DAYS, FOCUS_DATE, FOCUS_YEAR, NEXT, PICK, PREVIOUS, TOGGLE_VIEW } from '@vega-ui/widgets/calendar';
 import style from './style.module.css';
 
@@ -59,8 +59,20 @@ export interface CalendarProps<SelectionMode extends CalendarSelection = 'single
   selection?: SelectionMode;
 
   /**
+   * What a pick selects:
+   * - 'day' — a day of `CalendarDays`; the month and year views only navigate
+   * - 'month' — a month of `CalendarMonths`, as the `YYYY-MM-DD` of its first
+   *   day; the months are the base view instead of the days, the previous and
+   *   next buttons step years, and the year view goes back to the months;
+   *   `disabledDates` is checked against the first day of each month
+   * @default 'day'
+   */
+  granularity?: CalendarGranularity;
+
+  /**
    * Controlled visible view:
-   * - 'day' — the days of the visible month (`CalendarDays`)
+   * - 'day' — the base view: the days of the visible month (`CalendarDays`),
+   *   or the months of the visible year with `granularity="month"`
    * - 'month' — the months of the visible year (`CalendarMonths`)
    * - 'year' — pages of years (`CalendarYears`)
    */
@@ -206,6 +218,7 @@ export const Calendar = <SelectionMode extends CalendarSelection = 'single'>({
   compact,
   className,
   selection = 'single' as SelectionMode,
+  granularity = 'day',
   defaultView = 'day',
   onChangeView,
   onChangeValue,
@@ -235,6 +248,7 @@ export const Calendar = <SelectionMode extends CalendarSelection = 'single'>({
     autoFocus,
     disabled: disabled ?? false,
     yearsPerPage: 12,
+    granularity,
     view: _view,
     defaultView,
     onChangeView,
@@ -245,10 +259,13 @@ export const Calendar = <SelectionMode extends CalendarSelection = 'single'>({
     },
   }, widgetEnvironment)
 
-  const view = useSnapshot(handle, (state) => state.view)
+  const view = useSnapshot(handle, widget.viewOf)
   const focused = useSnapshot(handle, widget.focusedOf)
   const focusedYear = useSnapshot(handle, widget.focusedYearOf)
-  const requested = useSnapshot(handle, widget.requestedOf)
+  const base = useSnapshot(handle, widget.baseOf)
+  const focusesDays = useSnapshot(handle, (state) => widget.focusesOf(state, 'day'))
+  const focusesMonths = useSnapshot(handle, (state) => widget.focusesOf(state, 'month'))
+  const focusesYears = useSnapshot(handle, (state) => widget.focusesOf(state, 'year'))
   const month = focused === undefined ? undefined : getCalendarMonthStart(calendar, focused)
 
   const onSelectDay = useEventCallback((day: PeriodValue) => {
@@ -274,7 +291,7 @@ export const Calendar = <SelectionMode extends CalendarSelection = 'single'>({
     ref: handle.part(DAYS),
     focusedDate: focused,
     onChangeFocusedDate: changeFocusedDate,
-    autoFocus: autoFocus && requested === 'day',
+    autoFocus: focusesDays,
     today,
     calendar,
     locale,
@@ -290,17 +307,33 @@ export const Calendar = <SelectionMode extends CalendarSelection = 'single'>({
     variant,
   }
 
-  const months: MonthPickerProps = {
+  const monthSelection: MonthPickerProps<CalendarSelection> = {
+    focusedDate: month,
+    onChangeFocusedDate: changeFocusedDate,
+    autoFocus: focusesMonths,
+    selection,
+    readOnly,
+    value: sanitizeISODates(value) as CalendarValue<CalendarSelection> | undefined,
+    defaultValue: sanitizeISODates(defaultValue) as CalendarValue<CalendarSelection> | undefined,
+    onChangeValue: onSelectDay as (value: CalendarValue<CalendarSelection>) => void,
+    disabledDates: isDisabled,
+  }
+
+  const monthNavigation: MonthPickerProps<CalendarSelection> = {
     defaultFocusedDate: month,
+    value: month,
+    disabledDates: disabled ? ALWAYS_DISABLED : undefined,
+    onChangeValue: pick as (value: CalendarValue<CalendarSelection>) => void,
+    autoFocus: focusesMonths,
+  }
+
+  const months: MonthPickerProps<CalendarSelection> = {
+    ...(base === 'month' ? monthSelection : monthNavigation),
     today,
     calendar,
     locale,
     min: from && getCalendarMonthStart(calendar, from),
     max: to && getCalendarMonthStart(calendar, to),
-    value: month,
-    disabledDates: disabled ? ALWAYS_DISABLED : undefined,
-    onChangeValue: pick,
-    autoFocus: requested === 'month',
     size,
     variant,
   }
@@ -316,7 +349,7 @@ export const Calendar = <SelectionMode extends CalendarSelection = 'single'>({
     max: to && getCalendarYearStart(calendar, to),
     disabledDates: disabled ? isDisabled : undefined,
     onChangeValue: pick,
-    autoFocus: requested === 'year',
+    autoFocus: focusesYears,
     size,
     variant,
   }

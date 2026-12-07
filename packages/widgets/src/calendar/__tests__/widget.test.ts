@@ -143,6 +143,29 @@ describe('Critical User Paths', () => {
     widget.send(CLOSE_VIEW)
     expect(widget.actions).toEqual([])
   })
+
+  it('rests on the months in month granularity: steps years, returns to the months and focuses the month', () => {
+    const calendar = createCalendar()
+    const widget = simulate(calendar, options({ granularity: 'month', defaultFocusedDate: '2026-03-01' }))
+
+    expect(calendar.requestedOf(widget.state)).toBe('month')
+    expect(calendar.mountedOf(widget.state, 'month')).toBe(true)
+
+    widget.send(NEXT)
+    expect(widget.state.focusedDate).toBe('2027-03-01')
+
+    widget.send(pointer.press, { part: MONTH_VIEW_BUTTON })
+    expect(calendar.viewOf(widget.state)).toBe('month')
+
+    widget.send(TOGGLE_VIEW, { value: 'year' }).send(PICK, { value: '2030-01-01' })
+    expect(calendar.viewOf(widget.state)).toBe('month')
+    expect(widget.state.focusedDate).toBe('2030-03-01')
+    expect(widget.actions).toEqual([act.send(MONTHS, FOCUS, { key: '2030-03-01' }), act.awaitAnimations(YEARS)])
+
+    widget.send(TOGGLE_VIEW, { value: 'year' }).send(key.escape)
+    expect(calendar.viewOf(widget.state)).toBe('month')
+    expect(widget.send(key.escape).answer).toBe('pass')
+  })
 })
 
 describe('Edge Cases', () => {
@@ -199,6 +222,45 @@ describe('Edge Cases', () => {
     expect(render(widget.state, 'next')).toEqual({ disabled: true, 'data-visible': true })
   })
 
+  it('reads the days of a controlled view as the months in month granularity', () => {
+    const onChangeView = vi.fn()
+    const calendar = createCalendar()
+    const widget = simulate(calendar, options({ granularity: 'month', view: 'day', onChangeView, defaultFocusedDate: '2026-03-01' })).send(lifecycle.connect)
+
+    expect(calendar.viewOf(widget.state)).toBe('month')
+
+    widget.send(NEXT)
+    expect(widget.state.focusedDate).toBe('2027-03-01')
+    expect(onChangeView).not.toHaveBeenCalled()
+  })
+
+  it('goes back to the new base view when the granularity changes', () => {
+    const calendar = createCalendar()
+    const onChangeView = vi.fn()
+    const widget = simulate(calendar, options({ granularity: 'month', onChangeView, defaultFocusedDate: '2026-03-01' })).send(lifecycle.connect)
+    expect(calendar.viewOf(widget.state)).toBe('month')
+
+    widget.setOptions(options({ granularity: 'day', onChangeView, defaultFocusedDate: '2026-03-01' }))
+    expect(calendar.viewOf(widget.state)).toBe('day')
+    expect(onChangeView).not.toHaveBeenCalled()
+  })
+
+  it('steps years in the months of month granularity within min and max', () => {
+    const calendar = createCalendar()
+    const render = (state: typeof widget.state, step: 'previous' | 'next') => calendar.output[step].render(calendar.output[step].select(state, undefined as never))
+    const widget = simulate(calendar, options({ granularity: 'month', defaultView: 'month', defaultFocusedDate: '2026-11-01', min: '2025-06-15', max: '2027-02-10' }))
+
+    expect(render(widget.state, 'previous')).toEqual({ disabled: false, 'data-visible': true })
+
+    widget.send(NEXT)
+    expect(widget.state.focusedDate).toBe('2027-02-01')
+    expect(render(widget.state, 'next')).toEqual({ disabled: true, 'data-visible': false })
+
+    widget.send(PREVIOUS).send(PREVIOUS)
+    expect(widget.state.focusedDate).toBe('2025-06-01')
+    expect(render(widget.state, 'previous')).toEqual({ disabled: true, 'data-visible': false })
+  })
+
   it('clamps the picked day to min and max', () => {
     const widget = simulate(createCalendar(), options({ defaultFocusedDate: '2026-03-15', max: '2026-04-10' }))
 
@@ -224,6 +286,26 @@ describe('Edge Cases', () => {
 })
 
 describe('Accessibility', () => {
+  it('focuses an opened view, and the base view only with autoFocus', () => {
+    const calendar = createCalendar()
+    const focuses = (state: typeof widget.state) => (['day', 'month', 'year'] as const).filter((view) => calendar.focusesOf(state, view))
+    const widget = simulate(calendar, options({ granularity: 'month' }))
+
+    expect(focuses(widget.state)).toEqual([])
+    expect(focuses(simulate(calendar, options({ granularity: 'month', autoFocus: true })).state)).toEqual(['month'])
+    expect(focuses(widget.send(TOGGLE_VIEW, { value: 'year' }).state)).toEqual(['year'])
+    expect(focuses(simulate(calendar, options()).send(TOGGLE_VIEW, { value: 'month' }).state)).toEqual(['month'])
+  })
+
+  it('disables the button of the base view in month granularity', () => {
+    const calendar = createCalendar()
+    const disabled = (state: typeof widget.state) => [calendar.output.monthView, calendar.output.yearView].map((part) => part.render(part.select(state, undefined as never)).disabled)
+    const widget = simulate(calendar, options({ granularity: 'month' }))
+
+    expect(disabled(widget.state)).toEqual([true, false])
+    expect(disabled(simulate(calendar, options()).state)).toEqual([false, false])
+  })
+
   it('presses the button of the shown view and releases it when the days come back', () => {
     const calendar = createCalendar()
     const pressed = (state: typeof widget.state) => [calendar.output.monthView, calendar.output.yearView].map((part) => part.render(part.select(state, undefined as never))['aria-pressed'])

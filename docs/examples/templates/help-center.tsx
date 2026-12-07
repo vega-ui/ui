@@ -258,7 +258,7 @@ export default function HelpCenter() {
         </section>
 
         <aside style={{ display: 'grid', gap: 'var(--spacing-12)', flex: '1 1 320px', minWidth: 0 }}>
-          <Card style={{ gap: 'var(--spacing-8)' }} aria-labelledby={`${id}-status-title`}>
+          <Card aria-labelledby={`${id}-status-title`}>
             <Collapsible>
               <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--spacing-4) var(--spacing-8)' }}>
                 <div style={{ display: 'grid', gap: 'var(--spacing-2)', minWidth: 0 }}>
@@ -273,7 +273,7 @@ export default function HelpCenter() {
                 </CollapsibleTrigger>
               </div>
               <CollapsibleContent>
-                <ul style={{ display: 'grid', gap: 'var(--spacing-6)', margin: 0, paddingBlockStart: 'var(--spacing-10)', paddingInline: 0, listStyle: 'none' }}>
+                <ul style={{ display: 'grid', gap: 'var(--spacing-6)', margin: 0, paddingBlockStart: 'var(--spacing-18)', paddingInline: 0, listStyle: 'none' }}>
                   {services.map((service) => (
                     <li key={service.name} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--spacing-8)' }}>
                       <Text size={3}>{service.name}</Text>

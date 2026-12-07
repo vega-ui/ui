@@ -14,7 +14,8 @@
 | `max` | `string` | — | No | Latest selectable date as a `YYYY-MM-DD` string. Months and years beyond this date become unavailable. Day, Month, and Year pickers use this to disable or clamp navigation. |
 | `min` | `string` | — | No | Earliest selectable date as a `YYYY-MM-DD` string. Months and years before this date become unavailable. All pickers respect this constraint when computing active ranges. |
 | `selection` | `SelectionMode` | `'single'` | No | Selection mode. Determines the structure of `value`, all dates are `YYYY-MM-DD` strings: 'single' — a string, `''` when nothing is selected; 'multiple' — an array of strings; 'range' — a `[start, end]` tuple with `start` not after `end`, `''` marks an unset bound |
-| `view` | `CalendarView` | — | No | Controlled visible view: 'day' — the days of the visible month (`CalendarDays`); 'month' — the months of the visible year (`CalendarMonths`); 'year' — pages of years (`CalendarYears`) |
+| `granularity` | `CalendarGranularity` | `'day'` | No | What a pick selects: 'day' — a day of `CalendarDays`; the month and year views only navigate; 'month' — a month of `CalendarMonths`, as the `YYYY-MM-DD` of its first. day; the months are the base view instead of the days, the previous and next buttons step years, and the year view goes back to the months; `disabledDates` is checked against the first day of each month |
+| `view` | `CalendarView` | — | No | Controlled visible view: 'day' — the base view: the days of the visible month (`CalendarDays`),. or the months of the visible year with `granularity="month"` 'month' — the months of the visible year (`CalendarMonths`); 'year' — pages of years (`CalendarYears`) |
 | `value` | `CalendarValue<SelectionMode>` | — | No | Controlled selection value, shaped by the `selection` mode. Malformed or non-existent dates are treated as unselected. |
 | `defaultValue` | `CalendarValue<SelectionMode>` | — | No | Uncontrolled initial selection value, shaped by the `selection` mode. |
 | `defaultView` | `CalendarView` | `'day'` | No | Initial view for uncontrolled usage. |
@@ -115,7 +116,7 @@ Also accepts all `<button>` attributes.
 <!-- AUTO-GENERATED:PART_API:CalendarViewButton:start -->
 | Prop | Type | Default | Required | Description |
 | --- | --- | --- | --- | --- |
-| `view` | `Exclude<CalendarView, 'day'>` | — | Yes | View the button opens: `'month'` for `CalendarMonths`, `'year'` for `CalendarYears`. Pressing it again goes back to the days. |
+| `view` | `Exclude<CalendarView, 'day'>` | — | Yes | View the button opens: `'month'` for `CalendarMonths`, `'year'` for `CalendarYears`. Pressing it again goes back to the days, or to the months with `granularity="month"`, where the month button is disabled. |
 | `asChild` | `boolean` | — | No | When true, renders the button as a child component using `Slot` (e.g., from Radix UI). Enables polymorphic rendering — useful for making the button act as a link or custom tag. |
 | `size` | `ButtonSize` | — | No | Defines the size of the button. Affects padding, font size, and overall dimensions. |
 | `variant` | `ButtonBaseVariant` | — | No | Defines the visual style of the button, affecting color schemes and emphasis. |
@@ -419,6 +420,8 @@ Take the day, month, or year number from `label` or `fields`, never from the ISO
 - Views coordinate around the same root state.
 - `view` determines which of days, months, or years is visible and drives the previous and next buttons.
 - `onChangeFocusedDate` reports the focused day, not the month start: **Next** from `2026-01-15` reports `2026-02-15`.
+- `granularity` sets what a pick selects. With `'day'`, the default, a pick selects a day and the month and year views only navigate. With `'month'`, a pick in `CalendarMonths` selects the month as the `YYYY-MM-DD` of its first day: the months are the base view instead of the days, always mounted and in the flow, the previous and next buttons step years, `CalendarViewButton view='year'` opens the years, picking a year or <kbd>Escape</kbd> goes back to the months, and `CalendarViewButton view='month'` is disabled. `view='day'` always means the base view: the days, or the months in month granularity. So `defaultView` stays `'day'` in both modes, `onChangeView` reports `'day'` when the calendar goes back to its base view, and changing `granularity` at runtime shows the new base without changing the view. `MonthField` is built on it; see [MonthField](../month-field/).
+- With `granularity='month'`, `disabledDates` is checked against the month key, the `YYYY-MM-DD` first day of the month, as in `MonthPicker`: disabling `'2026-03-01'` disables the whole of March. To disable months, pass their first days or a predicate over first days.
 - Only the open view is mounted: `CalendarMonths` and `CalendarYears` render while their view is open and, inert, until their exit transition ends, and opening a view focuses its tab stop. Picking a month or a year, or Escape, returns to the days and focuses the day tab stop.
 - `locale` and `calendar` are root props read by every part; the defaults are `"en-US"` and the Gregorian calendar. `lang` is set on the root only when `locale` is passed.
 - `today` defaults to the device date read after hydration, so the server and the client render the same markup. Pass `today` (or `defaultFocusedDate`) to render the right month on the server.

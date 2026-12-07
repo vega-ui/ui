@@ -83,13 +83,19 @@ type ChannelName = 'props' | 'live'
 
 const CHANNELS: readonly ChannelName[] = ['props', 'live']
 
-const validationMessageOf = (attributes: ValidationAttributes | undefined) => {
-  if (!attributes) return ''
+const MISMATCH: ValidationAttributes = { pattern: '\\d', value: '-' }
 
+const nativeMessageOf = (attributes: ValidationAttributes) => {
   const input = document.createElement('input')
   Object.assign(input, attributes)
 
   return input.validationMessage
+}
+
+const validationMessageOf = (attributes: ValidationAttributes | undefined) => {
+  if (!attributes) return ''
+
+  return nativeMessageOf(attributes) || nativeMessageOf(MISMATCH)
 }
 
 const writeProperty = (element: Element, name: string, value: unknown) => {

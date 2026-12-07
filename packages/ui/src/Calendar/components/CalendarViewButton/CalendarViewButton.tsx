@@ -11,7 +11,8 @@ import style from './style.module.css'
 export interface CalendarViewButtonProps extends ButtonProps {
   /**
    * View the button opens: `'month'` for `CalendarMonths`, `'year'` for
-   * `CalendarYears`. Pressing it again goes back to the days.
+   * `CalendarYears`. Pressing it again goes back to the days, or to the
+   * months with `granularity="month"`, where the month button is disabled.
    */
   view: Exclude<CalendarView, 'day'>
 }
@@ -21,7 +22,7 @@ export interface CalendarViewButtonProps extends ButtonProps {
  * or year view. It is pressed (`aria-pressed`) while its view is shown.
  */
 export const CalendarViewButton: FC<CalendarViewButtonProps> = ({ view, ref, className, disabled, ...props }) => {
-  const { handle, widget, disabled: calendarDisabled, size, variant } = useCalendarInternalContext()
+  const { handle, widget, size, variant } = useCalendarInternalContext()
   const attrs = useOutput(handle, view === 'month' ? widget.output.monthView : widget.output.yearView)
   const mergedRef = useMergeRefs([handle.part(view === 'month' ? MONTH_VIEW_BUTTON : YEAR_VIEW_BUTTON), ref])
 
@@ -32,9 +33,9 @@ export const CalendarViewButton: FC<CalendarViewButtonProps> = ({ view, ref, cla
       size={size satisfies ButtonProps['size']}
       variant={variant}
       appearance='transparent'
-      disabled={disabled || calendarDisabled}
       className={csx(style.button, className)}
       {...handle.merge(attrs, props)}
+      disabled={disabled || attrs.disabled}
     />
   )
 }

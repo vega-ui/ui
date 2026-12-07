@@ -8,7 +8,7 @@ import { YearPickerProps } from '../../../YearPicker';
 
 export interface CalendarPartsContextState {
   days: DayPickerProps<CalendarSelection>
-  months: MonthPickerProps
+  months: MonthPickerProps<CalendarSelection>
   years: YearPickerProps
 }
 

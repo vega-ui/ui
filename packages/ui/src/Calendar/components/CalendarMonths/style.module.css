@@ -17,8 +17,17 @@
     transform: translateY(0);
 }
 
+.picker:where([data-base]) {
+    position: relative;
+    padding: 0;
+}
+
+.picker:where([data-base][data-visible='false']) {
+    transform: translateY(100%);
+}
+
 @starting-style {
-    .picker:where([data-visible='true']) {
+    .picker:where([data-visible='true']:not([data-base])) {
         transform: translateY(calc(-100% - var(--spacing-1)));
     }
 }

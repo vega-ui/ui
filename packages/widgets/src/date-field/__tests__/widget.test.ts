@@ -2,11 +2,11 @@ import { describe, expect, it, vi } from 'vitest'
 import { act, createInput, focus, key, lifecycle, ROOT, text } from '@vega-ui/core'
 import { simulate } from '@vega-ui/core/test'
 import { createCalendarSystem, gregorianCalendar } from '@vega-ui/i18n'
-import { dateFieldWidget, PICK_VALUE } from '../widget'
+import { dateFieldWidget, PICK_VALUE, valueOf as dateFieldValueOf } from '../widget'
 
 type DateFieldOptions = Parameters<typeof simulate<typeof dateFieldWidget.shape>>[1]
 
-const options = (overrides: Partial<DateFieldOptions> = {}): DateFieldOptions => ({ format: 'dd.MM.yyyy', separator: '.', calendar: gregorianCalendar, today: '2026-01-15', min: undefined, max: undefined, disabledDates: undefined, ...overrides })
+const options = (overrides: Partial<DateFieldOptions> = {}): DateFieldOptions => ({ type: 'date', format: 'dd.MM.yyyy', separator: '.', calendar: gregorianCalendar, today: '2026-01-15', min: undefined, max: undefined, disabledDates: undefined, ...overrides })
 
 const simulateDate = (overrides: Partial<DateFieldOptions> = {}) => simulate(dateFieldWidget, options(overrides), { orientation: 'horizontal' })
 
@@ -53,6 +53,14 @@ describe('Critical User Paths', () => {
     expect(dateField.actions).toEqual([])
   })
 
+  it('reads a format without the day as the first day of the month', () => {
+    const onChangeValue = vi.fn()
+    const monthField = paste(simulateDate({ type: 'month', format: 'MM.yyyy', onChangeValue }), '032026')
+
+    expect(monthField.state.text).toBe('03.2026')
+    expect(onChangeValue).toHaveBeenLastCalledWith('2026-03-01')
+  })
+
   it('takes the order and the separator of the format', () => {
     const dateField = simulateDate({ format: 'MM/dd/yyyy', separator: '/' })
 
@@ -90,6 +98,22 @@ describe('Error handling', () => {
     expect(dateField.actions).toEqual([])
     expect(onChangeValue).not.toHaveBeenCalled()
     expect(invalidityOf(dateField.state)).toEqual({ type: 'date', min: '2026-01-10', value: '2026-01-05' })
+  })
+
+  it('compares the months of the value and of min and max, and reports a Gregorian month outside them as a month', () => {
+    const monthField = paste(simulateDate({ type: 'month', format: 'MM.yyyy', min: '2026-05-20' }), '032026')
+    expect(invalidityOf(monthField.state)).toEqual({ type: 'month', min: '2026-05', value: '2026-03' })
+
+    const sameMonth = simulateDate({ type: 'month', format: 'MM.yyyy', value: '2026-03-20', max: '2026-03-10' }).send(lifecycle.connect)
+    expect(dateFieldValueOf(sameMonth.state)).toBe('2026-03-01')
+    expect(invalidityOf(sameMonth.state)).toBeUndefined()
+  })
+
+  it('reports a month of another calendar system outside min and max by its first day, since two of its months can start in one Gregorian month', () => {
+    const islamic = createCalendarSystem('islamic-umalqura')
+    const monthField = simulateDate({ type: 'month', format: 'MM.yyyy', calendar: islamic, value: '2000-08-01', min: '2000-08-30' }).send(lifecycle.connect)
+
+    expect(invalidityOf(monthField.state)).toEqual({ type: 'date', min: '2000-08-30', value: '2000-08-01' })
   })
 
   it('makes an unavailable date invalid', () => {

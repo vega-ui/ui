@@ -254,6 +254,7 @@ Typical composition:
 
 - Selection: `single`, `multiple`, `range`
 - View switching: day, month, year
+- Granularity: a day (`granularity='day'`, the default) or a month (`granularity='month'`, months as the base view; see [MonthField](../month-field/) for the field)
 - Density: `compact` plus size variants
 - Composition depth: default views versus custom cell templates
 - Locale and calendar system: `locale` and `calendar` root props, defaulting to `"en-US"` and the Gregorian calendar; see [Dates And Calendar Systems](../../i18n.md#locale-and-calendar-props)

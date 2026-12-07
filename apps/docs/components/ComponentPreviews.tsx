@@ -111,6 +111,10 @@ import {
   MeterStack,
   MeterStackSegment,
   MeterTrack,
+  MonthField,
+  MonthFieldCalendar,
+  MonthFieldInput,
+  MonthFieldTrigger,
   MonthPicker,
   MonthPickerCell,
   MonthPickerLayout,
@@ -445,6 +449,48 @@ export const PREVIEWS: Record<string, Preview> = {
             </PopoverContent>
           </Popover>
         </DateField>
+      </div>
+    ),
+  },
+  'month-field': {
+    node: (
+      <div className={styles.field}>
+        <Label htmlFor='preview-billing-month'>Billing month</Label>
+        <MonthField format='MM.yyyy' separator='.' defaultValue='2026-11-01'>
+          <MonthFieldInput id='preview-billing-month' placeholder='mm.yyyy' />
+          <Popover placement='bottom-end'>
+            <PopoverTrigger asChild>
+              <MonthFieldTrigger square aria-label='Choose billing month'><Icon><CalendarIcon /></Icon></MonthFieldTrigger>
+            </PopoverTrigger>
+            <PopoverContent>
+              <MonthFieldCalendar aria-label='Choose billing month'>
+                <CalendarHeader>
+                  <CalendarPrevButton square aria-label='Previous year'><Icon><ChevronLeftIcon /></Icon></CalendarPrevButton>
+                  <CalendarHeading>
+                    <CalendarViewButton view='year'><CalendarYearLabel /></CalendarViewButton>
+                  </CalendarHeading>
+                  <CalendarNextButton square aria-label='Next year'><Icon><ChevronRightIcon /></Icon></CalendarNextButton>
+                </CalendarHeader>
+                <CalendarContent>
+                  <CalendarMonths>
+                    <CalendarMonthsGrid>
+                      <CalendarMonth />
+                    </CalendarMonthsGrid>
+                  </CalendarMonths>
+                  <CalendarYears>
+                    <CalendarYearsScroller>
+                      <CalendarYearsScrollerContent>
+                        <CalendarYearsGrid>
+                          <CalendarYear />
+                        </CalendarYearsGrid>
+                      </CalendarYearsScrollerContent>
+                    </CalendarYearsScroller>
+                  </CalendarYears>
+                </CalendarContent>
+              </MonthFieldCalendar>
+            </PopoverContent>
+          </Popover>
+        </MonthField>
       </div>
     ),
   },
