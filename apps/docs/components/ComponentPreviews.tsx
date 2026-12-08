@@ -58,6 +58,19 @@ import {
   Collapsible,
   CollapsibleContent,
   CollapsibleTrigger,
+  ColorArea,
+  ColorAreaInput,
+  ColorAreaThumb,
+  ColorField,
+  ColorFieldInput,
+  ColorFieldTrigger,
+  ColorPicker,
+  ColorSlider,
+  ColorSliderThumb,
+  ColorSliderTrack,
+  ColorSwatch,
+  ColorSwatchPicker,
+  ColorSwatchPickerItem,
   Combobox,
   ComboboxIcon,
   ComboboxInput,
@@ -247,6 +260,14 @@ export interface Preview {
 }
 
 const MONTHS = ['November 2026', 'December 2026', 'January 2027'];
+
+const ACCENTS = [
+  ['#ff3b30', 'Red'],
+  ['#ff9500', 'Orange'],
+  ['#34c759', 'Green'],
+  ['#007aff', 'Blue'],
+  ['#af52de', 'Purple'],
+] as const;
 
 const CLOSE_STYLE = { flexShrink: 0, '--button-height': '24px', '--button-br-ratio': 0.5 } as CSSProperties;
 
@@ -449,6 +470,80 @@ export const PREVIEWS: Record<string, Preview> = {
             </PopoverContent>
           </Popover>
         </DateField>
+      </div>
+    ),
+  },
+  'color-swatch': {
+    node: (
+      <div className={styles.row}>
+        {ACCENTS.map(([color, label]) => <ColorSwatch key={color} color={color} role='img' aria-label={label} />)}
+      </div>
+    ),
+  },
+  'color-swatch-picker': {
+    node: (
+      <ColorSwatchPicker name='preview-accent' aria-label='Accent color' defaultValue='#007aff'>
+        {ACCENTS.map(([color, label]) => <ColorSwatchPickerItem key={color} value={color} aria-label={label} />)}
+      </ColorSwatchPicker>
+    ),
+  },
+  'color-slider': {
+    node: (
+      <ColorSlider channel='hue' defaultValue='#3b82f6' className={styles.wide}>
+        <ColorSliderTrack />
+        <SliderThumb>
+          <SliderThumbInput aria-label='Hue' />
+          <ColorSliderThumb />
+        </SliderThumb>
+      </ColorSlider>
+    ),
+  },
+  'color-area': {
+    node: (
+      <ColorArea defaultValue='#3b82f6'>
+        <ColorAreaThumb />
+        <ColorAreaInput axis='x' aria-label='Saturation' />
+        <ColorAreaInput axis='y' aria-label='Brightness' />
+      </ColorArea>
+    ),
+  },
+  'color-picker': {
+    node: (
+      <ColorPicker defaultValue='#3b82f6'>
+        <div className={styles.stack}>
+          <ColorArea style={{ width: '100%' }}>
+            <ColorAreaThumb />
+            <ColorAreaInput axis='x' aria-label='Saturation' />
+            <ColorAreaInput axis='y' aria-label='Brightness' />
+          </ColorArea>
+          <ColorSlider channel='hue'>
+            <ColorSliderTrack />
+            <SliderThumb>
+              <SliderThumbInput aria-label='Hue' />
+              <ColorSliderThumb />
+            </SliderThumb>
+          </ColorSlider>
+        </div>
+      </ColorPicker>
+    ),
+  },
+  'color-field': {
+    node: (
+      <div className={styles.field}>
+        <Label htmlFor='preview-brand-color'>Brand color</Label>
+        <ColorField defaultValue='#3b82f6'>
+          <Popover role='dialog' placement='bottom-start'>
+            <PopoverTrigger asChild>
+              <ColorFieldTrigger square aria-label='Choose brand color'><ColorSwatch size='xs' /></ColorFieldTrigger>
+            </PopoverTrigger>
+            <PopoverContent aria-label='Choose brand color'>
+              <ColorSwatchPicker name='preview-brand-presets' aria-label='Brand presets' size='sm'>
+                {ACCENTS.map(([color, label]) => <ColorSwatchPickerItem key={color} value={color} aria-label={label} />)}
+              </ColorSwatchPicker>
+            </PopoverContent>
+          </Popover>
+          <ColorFieldInput id='preview-brand-color' placeholder='#rrggbb' />
+        </ColorField>
       </div>
     ),
   },

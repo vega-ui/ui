@@ -1,0 +1,144 @@
+import { command, controlled, defineWidget, emptyCollection, handled, internal, state, Step } from '@vega-ui/core'
+import { ColorSpace, convertColor, formatColor, hsbToRgb, HSBColor, parseColor, RGBColor } from '@vega-ui/utils'
+import { ColorChannel, getColorChannel, getColorChannelStops, hsbIn, keepHue, setColorChannel } from './channels'
+
+export const SET_COLOR_VALUE = command<{ readonly to: string }>()('setColorValue')
+
+export const SET_COLOR_CHANNELS = command<{ readonly to: Partial<Record<ColorChannel, number>> }>()('setColorChannels')
+
+const BLACK: HSBColor = { hue: 0, saturation: 0, brightness: 0, alpha: 1 }
+
+const CHANNELS = emptyCollection<ColorChannel>()
+
+export const colorShape = state({
+  options: {
+    alpha: false,
+    colorSpace: 'srgb' as ColorSpace,
+  },
+  owns: { value: controlled('') },
+  internal: { hsb: internal(undefined as HSBColor | undefined) },
+  collection: () => CHANNELS,
+})
+
+type ColorSnapshot = typeof colorShape.__snapshot
+
+export interface ColorFormat {
+  readonly alpha: boolean
+  readonly colorSpace: ColorSpace
+}
+
+/**
+ * Formats a color as the value of a native `<input type="color">` with the
+ * `alpha` and `colorSpace` of the widget.
+ */
+const formatColorValue = (color: HSBColor, { alpha, colorSpace }: ColorFormat) => formatColor(hsbToRgb(color, colorSpace), { alpha })
+
+/**
+ * Returns the color of a value as HSB in the color space of the widget,
+ * keeping the hue and saturation of `previous` that a gray or black loses.
+ * No color, `''`, keeps `previous`; any other text that is not a color is
+ * black, like a native color input.
+ */
+const parseColorValue = (value: string, format: ColorFormat, previous?: HSBColor): HSBColor => {
+  const parsed = parseColor(value)
+  if (!parsed) {
+    if (value === '' && previous) return previous
+
+    return BLACK
+  }
+
+  const color = keepHue(hsbIn(parsed, format.colorSpace), previous)
+
+  return format.alpha ? color : { ...color, alpha: 1 }
+}
+
+/**
+ * Returns the color of the widget as HSB: the color last set while the
+ * value still shows it, otherwise the color of the value.
+ */
+export const colorOf = (state: ColorSnapshot): HSBColor => {
+  const { hsb, value, options } = state
+  if (hsb && formatColorValue(hsb, options) === value) return hsb
+
+  return parseColorValue(value, options, hsb)
+}
+
+/**
+ * Returns the value of the widget: the given value formatted with its
+ * `alpha` and `colorSpace`, `#000000` for a value that is not a color.
+ */
+export const colorValueOf = (state: ColorSnapshot) => formatColorValue(colorOf(state), state.options)
+
+/**
+ * Returns a channel of the color in the units of `COLOR_CHANNEL_RANGES`,
+ * rounded to the step of the channel.
+ */
+export const colorChannelValueOf = (state: ColorSnapshot, channel: ColorChannel) => Math.round(getColorChannel(colorOf(state), channel, state.options.colorSpace))
+
+const PURE_HUE = { saturation: 100, brightness: 100, alpha: 1 }
+
+const settingChannels: Step<ColorSnapshot> = (state, input) => {
+  if (!input.is(SET_COLOR_CHANNELS)) return undefined
+
+  const { colorSpace } = state.options
+  let color = colorOf(state)
+  for (const [channel, value] of Object.entries(input.to) as [ColorChannel, number][]) {
+    if (value === colorChannelValueOf(state, channel)) continue
+
+    color = setColorChannel(color, channel, value, colorSpace)
+  }
+
+  if (!state.options.alpha) color = { ...color, alpha: 1 }
+  const next = colorShape.hsb.set(state, color)
+
+  return handled(colorShape.value.set(next, formatColorValue(color, state.options)))
+}
+
+const settingValue: Step<ColorSnapshot> = (state, input) => {
+  if (!input.is(SET_COLOR_VALUE)) return undefined
+  if (input.to === '') {
+    const kept = colorShape.hsb.set(state, colorOf(state))
+
+    return handled(colorShape.value.set(kept, ''))
+  }
+  if (!parseColor(input.to)) return undefined
+
+  const color = parseColorValue(input.to, state.options, colorOf(state))
+  const next = colorShape.hsb.set(state, color)
+
+  return handled(colorShape.value.set(next, formatColorValue(color, state.options)))
+}
+
+export const colorWidget = defineWidget({
+  state: colorShape,
+
+  step: [settingChannels, settingValue],
+
+  output: {
+    area: colorShape.part(
+      (state) => [formatColorValue({ ...PURE_HUE, hue: colorOf(state).hue }, { alpha: false, colorSpace: state.options.colorSpace }), colorValueOf(state)] as const,
+      ([hue, color]) => ({ style: { '--color-area-hue': hue, '--color-area-color': color } }),
+    ),
+    slider: colorShape.part(
+      (state, channel) => [getColorChannelStops(colorOf(state), channel, state.options.colorSpace), colorValueOf(state)] as const,
+      ([stops, color]) => ({ style: { '--color-slider-stops': stops, '--color-slider-color': color } }),
+    ),
+  },
+})
+
+const normalized = (color: RGBColor, { alpha, colorSpace }: ColorFormat) => formatColor(convertColor(color, colorSpace), { alpha })
+
+/**
+ * Whether two texts are the same color in the format of the widget, like
+ * `#F00` and `#ff0000`. An empty text, no color, matches only an empty text,
+ * and any other text that is not a color matches only the same text.
+ */
+export const isSameColorValue = (first: string, second: string, format: ColorFormat) => {
+  if (first === '' || second === '') return first === second
+
+  const firstColor = parseColor(first)
+  const secondColor = parseColor(second)
+  if (!firstColor || !secondColor) return first === second
+
+  return normalized(firstColor, format) === normalized(secondColor, format)
+}

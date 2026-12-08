@@ -69,6 +69,7 @@ A native input submits the text it shows. For most fields that is the value itse
 | `DateField`, `MonthField`, `DateTimeField` | the typed text, for example `15.01.2026` | ISO `value` / `defaultValue`, see [Dates and calendar systems](./i18n.md#date-values) |
 | `DateRangeField` | the typed text, for example `10.01.2026 – 15.01.2026` | `value` / `defaultValue` as a pair of ISO days |
 | `TimeField` | the typed text, for example `09:30` | `value` / `defaultValue` as `HH:mm[:ss]` |
+| `ColorField` | the typed hex, for example `#3b82f6` | `value` / `defaultValue` as a lowercase hex, `''` while incomplete |
 | `Checkbox`, `Radio`, `Switch`, `SegmentedControl` | `value` of each checked input | — |
 | `Slider` | each thumb value; `name` on the root applies to every thumb | `value` / `defaultValue` as an array |
 | `Select` | the selected value, through `SelectHiddenSelect` with a `name` | `value` / `defaultValue` |
@@ -214,7 +215,7 @@ export default function NativeValidityMessage() {
 
 Controls without a native constraint, such as a `Select` without a choice, are validated in `onSubmit`: keep the error in state, set `aria-invalid` on `SelectCombobox`, and move focus to it. See [Select required error](./components/select/examples.md).
 
-`NumberField`, `PhoneField`, `PinField`, `DateField`, `MonthField`, `DateRangeField`, `DateTimeField` and `TimeField` write the text of their input themselves, and Chromium and WebKit do not count such a text as an edit of the user, so the input does not match `:user-invalid` after it. These fields mark the edit themselves: when the user leaves the input after changing its text, the input fires `change` and gets `data-user-edited`, and the error look also follows `[data-user-edited]:invalid`. A value set through props does not mark the field, and a form reset removes the attribute. In your own CSS for these inputs, write `:is(:user-invalid, [data-user-edited]:invalid)`.
+`NumberField`, `PhoneField`, `PinField`, `DateField`, `MonthField`, `DateRangeField`, `DateTimeField`, `TimeField` and `ColorField` write the text of their input themselves, and Chromium and WebKit do not count such a text as an edit of the user, so the input does not match `:user-invalid` after it. These fields mark the edit themselves: when the user leaves the input after changing its text, the input fires `change` and gets `data-user-edited`, and the error look also follows `[data-user-edited]:invalid`. A value set through props does not mark the field, and a form reset removes the attribute. In your own CSS for these inputs, write `:is(:user-invalid, [data-user-edited]:invalid)`.
 
 ## Disabling A Group
 
@@ -291,7 +292,7 @@ export default function DisabledByFieldset() {
 A `<button type='reset'>` restores every uncontrolled field to its default:
 
 - native parts return to `defaultValue` or `defaultChecked`
-- `NumberField`, `PhoneField`, `PinField`, `DateField`, `MonthField`, `DateRangeField`, `DateTimeField`, `TimeField` and `Slider` restore the `defaultValue` of their root, also for a form linked with the `form` attribute
+- `NumberField`, `PhoneField`, `PinField`, `DateField`, `MonthField`, `DateRangeField`, `DateTimeField`, `TimeField`, `ColorField` and `Slider` restore the `defaultValue` of their root, also for a form linked with the `form` attribute
 - a controlled field keeps its `value`, because the parent owns it: reset that state in `onReset` on the form
 
 `onReset` is also the place to clear submit results and error messages kept in state.

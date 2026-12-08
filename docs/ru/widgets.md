@@ -284,7 +284,7 @@ const selecting: Step<PhoneFieldSnapshot> = (state, input) => {
 
 Действие — данные, которые адаптер выполняет после фиксации, поэтому шаг остаётся чистым:
 
-- **Фокус и прокрутка:** `act.focus(key)`, `focusInside(key, 'first' | 'next' | 'previous')`, `focusPart(part)`, `restoreFocus()` — обратно на элемент, у которого был фокус до виджета, `reveal(key)`, `scrollTo(part, options)`, `animateScroll(part, options)` за `animation-duration` с `animation-timing-function` части, без привязки, пока пользователь не крутит колёсико и не нажимает; отвечает одним `scroll.end`.
+- **Фокус и прокрутка:** `act.focus(key)`, `focusInside(key, 'first' | 'next' | 'previous')`, `focusPart(part, options)` с опциями `act.focus`, `restoreFocus()` — обратно на элемент, у которого был фокус до виджета, `reveal(key)`, `scrollTo(part, options)`, `animateScroll(part, options)` за `animation-duration` с `animation-timing-function` части, без привязки, пока пользователь не крутит колёсико и не нажимает; отвечает одним `scroll.end`.
 - **Попапы:** `showPopover(part)`, `hidePopover(part)`, `showModal(part)`, `closeDialog(part, returnValue)`.
 - **Время:** `timer(name, ms)` возвращается входом `timer(name)`, `cancelTimer(name)`, `pauseTimer(name)` и `resumeTimer(name)`, который продолжает таймер с оставшимся временем.
 - **Геометрия:** `measure(request)` отвечает входом `measure.done` с простыми числами по частям и по элементам. Замеряйте, только когда это нужно шагу: адаптер читает все запросы момента разом, после того как DOM показал новое состояние.

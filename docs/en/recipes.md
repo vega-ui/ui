@@ -45,6 +45,14 @@ Each component page has the recipe in its "Your Own Component" section.
 - [TimeField](./components/time-field/index.md#your-own-component): `MyTimeField`
 - [Calendar](./components/calendar/index.md#your-own-component): `MyCalendar`
 
+### Color inputs
+
+- [ColorPicker](./components/color-picker/index.md#your-own-component): `MyColorPicker`
+- [ColorField](./components/color-field/index.md#your-own-component): `MyColorField`
+- [ColorSwatchPicker](./components/color-swatch-picker/index.md#your-own-component): `MyColorSwatchPicker`
+- [ColorArea](./components/color-area/index.md#your-own-component): `MyColorArea`
+- [ColorSlider](./components/color-slider/index.md#your-own-component): `MyColorSlider`
+
 ### Overlays
 
 - [Dialog](./components/dialog/index.md#your-own-component): `MyDialog`

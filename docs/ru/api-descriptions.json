@@ -4934,5 +4934,249 @@
   "MonthFieldCalendar.size": {
     "en": "Size of the buttons and cells of the calendar.",
     "ru": "Размер кнопок и ячеек календаря."
+  },
+  "ColorSwatchPicker.multiple": {
+    "en": "Picks several colors, as checkboxes, instead of one, as radio buttons. A multiple picker is not bound to an enclosing `ColorPicker`.",
+    "ru": "Выбирает несколько цветов, как чекбоксы, а не один, как радиокнопки. Пикер с `multiple` не связан с внешним `ColorPicker`."
+  },
+  "ColorSwatchPicker.value": {
+    "en": "Controlled picked color, or colors with `multiple`. A color matches a swatch of the same color in any format, like `#F00` and `#ff0000`. Inside a `ColorPicker` the picked color is the color of the picker.",
+    "ru": "Контролируемый выбранный цвет, а с `multiple` — цвета. Цвет совпадает с образцом того же цвета в любой записи, например `#F00` и `#ff0000`. Внутри `ColorPicker` выбранный цвет — это цвет пикера."
+  },
+  "ColorSwatchPicker.defaultValue": {
+    "en": "Initially picked color, or colors with `multiple`, for uncontrolled usage. The checked state then lives in the native inputs.",
+    "ru": "Изначально выбранный цвет, а с `multiple` — цвета, для неконтролируемого использования. Отмеченное состояние тогда живёт в нативных полях."
+  },
+  "ColorSwatchPicker.onChangeValue": {
+    "en": "Called with the `value` of the picked swatch, or of every checked swatch with `multiple`, when the user picks one.",
+    "ru": "Вызывается с `value` выбранного образца, а с `multiple` — каждого отмеченного образца, когда пользователь выбирает образец."
+  },
+  "ColorSwatchPicker.name": {
+    "en": "Form field name of the swatches: the picked colors are submitted under it.",
+    "ru": "Имя поля формы у образцов: выбранные цвета отправляются под ним."
+  },
+  "ColorSwatchPicker.disabled": {
+    "en": "Disables every swatch.",
+    "ru": "Отключает все образцы."
+  },
+  "ColorSwatchPicker.required": {
+    "en": "Requires a pick before the form submits, like the `required` of native radio buttons. Not available with `multiple`: native checkboxes have no group requirement, every required checkbox would have to be checked.",
+    "ru": "Требует выбора перед отправкой формы, как `required` у нативных радиокнопок. Недоступен с `multiple`: у нативных чекбоксов нет требования для группы, и отмечен должен был бы быть каждый обязательный чекбокс."
+  },
+  "ColorSwatchPicker.size": {
+    "en": "Size of the swatches.",
+    "ru": "Размер образцов."
+  },
+  "ColorSwatchPicker.ref": {
+    "en": "Ref to the root element.",
+    "ru": "Ref на корневой элемент."
+  },
+  "ColorSwatchPickerItem.value": {
+    "en": "The color of the swatch, a hex or `color()` text, or `''` for a \"no color\" swatch drawn struck through. It is also the value submitted with the form and reported by `onChangeValue`.",
+    "ru": "Цвет образца, hex или текст `color()`, или `''` для образца «без цвета», нарисованного перечёркнутым. Это же значение отправляется с формой и сообщается в `onChangeValue`."
+  },
+  "ColorSwatchPickerItem.ref": {
+    "en": "Ref to the native `<input>` element.",
+    "ru": "Ref на нативный элемент `<input>`."
+  },
+  "ColorSlider.alpha": {
+    "en": "Whether the color has an alpha channel, like the `alpha` attribute of a native color input. Ignored inside a `ColorPicker` or `ColorField`.",
+    "ru": "Есть ли у цвета альфа-канал, как атрибут `alpha` нативного поля цвета. Игнорируется внутри `ColorPicker` или `ColorField`."
+  },
+  "ColorSlider.channel": {
+    "en": "The channel the slider changes: `hue` in degrees, `saturation`, `brightness` and `alpha` in percent, `red`, `green` and `blue` from `0` to `255`. The native input reports the channel in these units.",
+    "ru": "Канал, который меняет слайдер: `hue` в градусах, `saturation`, `brightness` и `alpha` в процентах, `red`, `green` и `blue` от `0` до `255`. Нативный input сообщает канал в этих единицах."
+  },
+  "ColorSlider.colorSpace": {
+    "en": "Color space of the value and of the channels, like the `colorspace` attribute of a native color input. Ignored inside a `ColorPicker` or `ColorField`.",
+    "ru": "Цветовое пространство значения и каналов, как атрибут `colorspace` нативного поля цвета. Игнорируется внутри `ColorPicker` или `ColorField`."
+  },
+  "ColorSlider.defaultValue": {
+    "en": "Initial color for uncontrolled usage, in any format of `value`. Ignored inside a `ColorPicker` or `ColorField`.",
+    "ru": "Начальный цвет для неконтролируемого использования, в любом формате `value`. Игнорируется внутри `ColorPicker` или `ColorField`."
+  },
+  "ColorSlider.disabled": {
+    "en": "Disables all thumbs.",
+    "ru": "Отключает все бегунки."
+  },
+  "ColorSlider.name": {
+    "en": "Form field name of the thumbs, unless a thumb sets its own.",
+    "ru": "Имя поля формы для бегунков, если бегунок не задаёт собственное."
+  },
+  "ColorSlider.onChangeValue": {
+    "en": "Called with the color in the format of `value` when the part changes it. Inside a `ColorPicker` or `ColorField` use their `onChangeValue`.",
+    "ru": "Вызывается с цветом в формате `value`, когда его меняет часть. Внутри `ColorPicker` или `ColorField` используйте их `onChangeValue`."
+  },
+  "ColorSlider.orientation": {
+    "en": "`'horizontal'` (default) or `'vertical'`, which grows from the bottom.",
+    "ru": "`'horizontal'` (по умолчанию) или `'vertical'`, который растёт снизу."
+  },
+  "ColorSlider.ref": {
+    "en": "Ref to the root element.",
+    "ru": "Ref на корневой элемент."
+  },
+  "ColorSlider.size": {
+    "en": "Visual size of the slider.",
+    "ru": "Визуальный размер слайдера."
+  },
+  "ColorSlider.value": {
+    "en": "Controlled color, in the format of a native `<input type=\"color\">`: a lowercase `#rrggbb`, `#rrggbbaa` with `alpha`, or `color(display-p3 r g b)` with `colorSpace=\"display-p3\"`, `''` for no color. Ignored inside a `ColorPicker` or `ColorField`, whose color the part changes.",
+    "ru": "Контролируемый цвет в формате нативного `<input type=\"color\">`: `#rrggbb` в нижнем регистре, `#rrggbbaa` с `alpha` или `color(display-p3 r g b)` с `colorSpace=\"display-p3\"`, `''` — «без цвета». Игнорируется внутри `ColorPicker` или `ColorField`, чей цвет меняет часть."
+  },
+  "ColorSliderThumb.ref": {
+    "en": "Ref to the indicator element.",
+    "ru": "Ref на элемент индикатора."
+  },
+  "ColorSliderTrack.ref": {
+    "en": "Ref to the track element.",
+    "ru": "Ref на элемент дорожки."
+  },
+  "ColorPicker.value": {
+    "en": "Controlled color, in the format of a native `<input type=\"color\">`: a lowercase `#rrggbb`, `#rrggbbaa` with `alpha`, or `color(display-p3 r g b)` with `colorSpace=\"display-p3\"`, `''` for no color. Any hex or `color()` text is read; a text that is not a color is black.",
+    "ru": "Контролируемый цвет в формате нативного `<input type=\"color\">`: `#rrggbb` в нижнем регистре, `#rrggbbaa` с `alpha` или `color(display-p3 r g b)` с `colorSpace=\"display-p3\"`, `''` — без цвета. Читается любой hex-текст или текст `color()`; текст, который не является цветом, — чёрный."
+  },
+  "ColorPicker.defaultValue": {
+    "en": "Initial color for uncontrolled usage, in any format of `value`.",
+    "ru": "Начальный цвет для неконтролируемого использования, в любом формате `value`."
+  },
+  "ColorPicker.onChangeValue": {
+    "en": "Called with the color in the format of `value` when a part changes it.",
+    "ru": "Вызывается с цветом в формате `value`, когда его меняет часть."
+  },
+  "ColorPicker.alpha": {
+    "en": "Whether the color has an alpha channel, like the `alpha` attribute of a native color input: the value carries it, and `ColorSlider channel=\"alpha\"` changes it. Without it every color is opaque.",
+    "ru": "Есть ли у цвета альфа-канал, как атрибут `alpha` нативного поля цвета: значение несёт его, а `ColorSlider channel=\"alpha\"` его меняет. Без него каждый цвет непрозрачен."
+  },
+  "ColorPicker.colorSpace": {
+    "en": "Color space of the value and of the channels, like the `colorspace` attribute of a native color input: `'srgb'` gives hex values, `'display-p3'` gives `color(display-p3 …)` values with the wider gamut.",
+    "ru": "Цветовое пространство значения и каналов, как атрибут `colorspace` нативного поля цвета: `'srgb'` даёт hex-значения, `'display-p3'` — значения `color(display-p3 …)` с более широкой гаммой."
+  },
+  "ColorSwatch.color": {
+    "en": "The color to show, any CSS color, or `''` for no color, drawn struck through. Defaults to the color of the enclosing `ColorPicker` or `ColorField`, no color while their value is `''`, otherwise black.",
+    "ru": "Показываемый цвет, любой цвет CSS, или `''` — «без цвета», нарисованный перечёркнутым. По умолчанию — цвет окружающего `ColorPicker` или `ColorField`, «без цвета», пока их значение `''`, иначе чёрный."
+  },
+  "ColorSwatch.size": {
+    "en": "Size of the swatch.",
+    "ru": "Размер образца."
+  },
+  "ColorSwatch.ref": {
+    "en": "Ref to the swatch element (`<span>`, or the child element with `asChild`).",
+    "ru": "Ref на элемент образца (`<span>` или дочерний элемент при `asChild`)."
+  },
+  "ColorArea.disabled": {
+    "en": "Disables both inputs of the area.",
+    "ru": "Отключает оба input области."
+  },
+  "ColorArea.ref": {
+    "en": "Ref to the area element.",
+    "ru": "Ref на элемент области."
+  },
+  "ColorAreaInput.axis": {
+    "en": "The axis the input changes: `x` the saturation, `y` the brightness.",
+    "ru": "Ось, которую меняет input: `x` — насыщенность, `y` — яркость."
+  },
+  "ColorAreaInput.ref": {
+    "en": "Ref to the native `<input type=\"range\">` element.",
+    "ru": "Ref на нативный элемент `<input type=\"range\">`."
+  },
+  "ColorAreaThumb.ref": {
+    "en": "Ref to the thumb element.",
+    "ru": "Ref на элемент бегунка."
+  },
+  "ColorField.alpha": {
+    "en": "Takes eight digits, the last two the alpha, like the `alpha` attribute of a native color input. Six digits are then opaque.",
+    "ru": "Принимает восемь цифр, последние две — альфа-канал, как атрибут `alpha` нативного поля цвета. Шесть цифр тогда означают непрозрачный цвет."
+  },
+  "ColorField.defaultValue": {
+    "en": "Initial color for uncontrolled usage, any hex or `color()` text; a text that is not a color is taken as `''`.",
+    "ru": "Начальный цвет для неконтролируемого использования: любой текст hex или `color()`; текст, который не является цветом, считается `''`."
+  },
+  "ColorField.disabled": {
+    "en": "Disables the input and the trigger.",
+    "ru": "Отключает input и триггер."
+  },
+  "ColorField.onChangeValue": {
+    "en": "Called with the color, or `''`, when the typed or picked color changes.",
+    "ru": "Вызывается с цветом или с `''`, когда введённый или выбранный цвет меняется."
+  },
+  "ColorField.readOnly": {
+    "en": "Makes the input read-only: the color can be selected and copied but not changed, neither typed nor picked.",
+    "ru": "Делает input доступным только для чтения: цвет можно выделить и скопировать, но не изменить — ни вводом, ни выбором."
+  },
+  "ColorField.ref": {
+    "en": "Ref forwarded to wrapper element Useful for programmatic control, focus, or integration.",
+    "ru": "Ref, передаваемый на элемент-обёртку. Полезен для программного управления, фокуса или интеграции."
+  },
+  "ColorField.size": {
+    "en": "Visual size of the text field. Affects padding, font size, and overall height. 'sm': Compact input; 'md': Default; 'lg': Spacious layout",
+    "ru": "Визуальный размер текстового поля. Влияет на отступы, размер шрифта и общую высоту. 'sm': компактное поле; 'md': по умолчанию; 'lg': просторная раскладка"
+  },
+  "ColorField.value": {
+    "en": "Controlled color as a lowercase hex, `#rrggbb`, or `#rrggbbaa` with `alpha`, like the value of a native `<input type=\"color\">`. It is `''` while the typed text is not a whole color. Any hex or `color()` text is read; a text that is not a color is taken as `''`, like a native input sanitizes its value, without calling `onChangeValue`.",
+    "ru": "Контролируемый цвет как hex в нижнем регистре: `#rrggbb` или `#rrggbbaa` с `alpha`, как значение нативного `<input type=\"color\">`. Равен `''`, пока введённый текст не является полным цветом. Читается любой текст hex или `color()`; текст, который не является цветом, считается `''`, как нативное поле очищает своё значение, и `onChangeValue` при этом не вызывается."
+  },
+  "ColorFieldInput.ref": {
+    "en": "Ref forwarded to the underlying native `<input>` element.",
+    "ru": "Ref, передаваемый на нижележащий нативный элемент `<input>`."
+  },
+  "ColorFieldTrigger.appearance": {
+    "en": "Adjusts the button's structural appearance (background, border, etc.).",
+    "ru": "Настраивает структурный внешний вид кнопки (фон, рамка и т. д.)."
+  },
+  "ColorFieldTrigger.asChild": {
+    "en": "When true, renders the button as a child component using `Slot` (e.g., from Radix UI). Enables polymorphic rendering — useful for making the button act as a link or custom tag.",
+    "ru": "Если true, рендерит кнопку как дочерний компонент через `Slot` (например, из Radix UI). Включает полиморфный рендер — полезно, чтобы кнопка работала как ссылка или собственный тег."
+  },
+  "ColorFieldTrigger.children": {
+    "en": "Content of the button — text, icon, or any React node.",
+    "ru": "Содержимое кнопки — текст, иконка или любой React-узел."
+  },
+  "ColorFieldTrigger.className": {
+    "en": "Optional custom CSS class for the button element. Useful for design system overrides or scoped styles.",
+    "ru": "Необязательный собственный CSS-класс для элемента кнопки. Полезен для переопределений дизайн-системы или локальных стилей."
+  },
+  "ColorFieldTrigger.disabled": {
+    "en": "Disables the button when true. Prevents user interaction and applies a visually disabled state. Not applied with `asChild`: the child element owns its disabled state, for example, `aria-disabled` or a link without `href`.",
+    "ru": "Отключает кнопку при true. Запрещает взаимодействие и применяет визуальное отключённое состояние. Не применяется с `asChild`: отключённым состоянием владеет дочерний элемент, например через `aria-disabled` или ссылку без `href`."
+  },
+  "ColorFieldTrigger.ref": {
+    "en": "Ref forwarded to the native `<button>` element. Allows direct DOM access for focus management or measuring.",
+    "ru": "Ref, передаваемый на нативный элемент `<button>`. Даёт прямой доступ к DOM для управления фокусом или измерений."
+  },
+  "ColorFieldTrigger.size": {
+    "en": "Defines the size of the button. Affects padding, font size, and overall dimensions.",
+    "ru": "Определяет размер кнопки. Влияет на отступы, размер шрифта и общие габариты."
+  },
+  "ColorFieldTrigger.square": {
+    "en": "Makes the button a square as wide as it is high, for a single icon. Name it with `aria-label` or `aria-labelledby`.",
+    "ru": "Делает кнопку квадратной — такой же ширины, как высоты, — для одной иконки. Назовите её через `aria-label` или `aria-labelledby`."
+  },
+  "ColorFieldTrigger.variant": {
+    "en": "Defines the visual style of the button, affecting color schemes and emphasis.",
+    "ru": "Определяет визуальный стиль кнопки: цветовую схему и акцент."
+  },
+  "ColorArea.value": {
+    "en": "Controlled color, in the format of a native `<input type=\"color\">`: a lowercase `#rrggbb`, `#rrggbbaa` with `alpha`, or `color(display-p3 r g b)` with `colorSpace=\"display-p3\"`, `''` for no color. Ignored inside a `ColorPicker` or `ColorField`, whose color the part changes.",
+    "ru": "Контролируемый цвет в формате нативного `<input type=\"color\">`: `#rrggbb` в нижнем регистре, `#rrggbbaa` с `alpha` или `color(display-p3 r g b)` с `colorSpace=\"display-p3\"`, `''` — «без цвета». Игнорируется внутри `ColorPicker` или `ColorField`, чей цвет меняет часть."
+  },
+  "ColorArea.defaultValue": {
+    "en": "Initial color for uncontrolled usage, in any format of `value`. Ignored inside a `ColorPicker` or `ColorField`.",
+    "ru": "Начальный цвет для неконтролируемого использования, в любом формате `value`. Игнорируется внутри `ColorPicker` или `ColorField`."
+  },
+  "ColorArea.onChangeValue": {
+    "en": "Called with the color in the format of `value` when the part changes it. Inside a `ColorPicker` or `ColorField` use their `onChangeValue`.",
+    "ru": "Вызывается с цветом в формате `value`, когда его меняет часть. Внутри `ColorPicker` или `ColorField` используйте их `onChangeValue`."
+  },
+  "ColorArea.alpha": {
+    "en": "Whether the color has an alpha channel, like the `alpha` attribute of a native color input. Ignored inside a `ColorPicker` or `ColorField`.",
+    "ru": "Есть ли у цвета альфа-канал, как атрибут `alpha` нативного поля цвета. Игнорируется внутри `ColorPicker` или `ColorField`."
+  },
+  "ColorArea.colorSpace": {
+    "en": "Color space of the value and of the channels, like the `colorspace` attribute of a native color input. Ignored inside a `ColorPicker` or `ColorField`.",
+    "ru": "Цветовое пространство значения и каналов, как атрибут `colorspace` нативного поля цвета. Игнорируется внутри `ColorPicker` или `ColorField`."
+  },
+  "ColorSwatch.asChild": {
+    "en": "Draws the swatch on its only child instead of a `<span>`, such as a link, a button or a native radio button.",
+    "ru": "Рисует образец на единственном дочернем элементе вместо `<span>`, например на ссылке, кнопке или нативной радиокнопке."
   }
 }

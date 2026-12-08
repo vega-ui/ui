@@ -1,0 +1,25 @@
+.area {
+    --color-area-size: calc(var(--spacing) * 96);
+
+    position: relative;
+    box-sizing: border-box;
+    inline-size: var(--color-area-size);
+    aspect-ratio: 1;
+    border-radius: var(--radius-3);
+    touch-action: none;
+
+    background:
+        linear-gradient(to top, var(--color-black), transparent),
+        linear-gradient(to var(--color-area-inline-end, right), var(--color-white), transparent),
+        var(--color-area-hue);
+    box-shadow: inset 0 0 0 1px var(--separator-non-opaque);
+}
+
+.area:dir(rtl) {
+    --color-area-inline-end: left;
+}
+
+.area:where(:has(input:disabled)) {
+    filter: grayscale(1);
+    opacity: 0.4;
+}

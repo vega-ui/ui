@@ -45,6 +45,14 @@ Vega UI поставляет строительные блоки без икон
 - [TimeField](./components/time-field/index.md#свой-компонент): `MyTimeField`
 - [Calendar](./components/calendar/index.md#свой-компонент): `MyCalendar`
 
+### Ввод цвета
+
+- [ColorPicker](./components/color-picker/index.md#свой-компонент): `MyColorPicker`
+- [ColorField](./components/color-field/index.md#свой-компонент): `MyColorField`
+- [ColorSwatchPicker](./components/color-swatch-picker/index.md#свой-компонент): `MyColorSwatchPicker`
+- [ColorArea](./components/color-area/index.md#свой-компонент): `MyColorArea`
+- [ColorSlider](./components/color-slider/index.md#свой-компонент): `MyColorSlider`
+
 ### Оверлеи
 
 - [Dialog](./components/dialog/index.md#свой-компонент): `MyDialog`

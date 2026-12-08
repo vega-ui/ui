@@ -13,11 +13,11 @@ import {
   AlertTitle,
   Badge,
   Button,
+  ColorSwatchPicker,
+  ColorSwatchPickerItem,
   Dialog,
   DialogClose,
   DialogContent,
-  Fieldset,
-  FieldsetLegend,
   Heading,
   HelperText,
   Icon,
@@ -28,7 +28,6 @@ import {
   NumberFieldInput,
   PageControl,
   PageControlItem,
-  Radio,
   SegmentedControl,
   SegmentedControlIndicator,
   SegmentedControlItem,
@@ -49,10 +48,10 @@ import './product-page.css';
 const PRICE = 98;
 
 const colors = [
-  { value: 'oat', name: 'Oat', swatch: 'var(--color-amber-200)' },
-  { value: 'charcoal', name: 'Charcoal', swatch: 'var(--color-graphite-700)' },
-  { value: 'navy', name: 'Navy', swatch: 'var(--color-blue-900)' },
-  { value: 'forest', name: 'Forest', swatch: 'var(--color-green-800)' },
+  { value: '#ffd986', name: 'Oat' },
+  { value: '#090b0d', name: 'Charcoal' },
+  { value: '#022c51', name: 'Navy' },
+  { value: '#00572a', name: 'Forest' },
 ];
 
 const sizes = [
@@ -101,26 +100,15 @@ const ProductOptions = ({ prefix, color, size, sizeError, onChangeColor, onChang
 
   return (
     <div style={{ display: 'grid', gap: 'var(--spacing-10)' }}>
-      <Fieldset style={{ gap: 'var(--spacing-5)' }}>
-        <FieldsetLegend style={{ fontWeight: 500 }}>
+      <div style={{ display: 'grid', gap: 'var(--spacing-5)' }}>
+        <Label id={`${prefix}-color-label`}>
           {'Color: '}
           <Text size={3} style={{ color: 'var(--label-secondary)' }}>{colorName}</Text>
-        </FieldsetLegend>
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--spacing-6)', paddingInline: 'var(--spacing-1)' }}>
-          {colors.map((item) => (
-            <Radio
-              key={item.value}
-              name={`${prefix}-color`}
-              value={item.value}
-              aria-label={item.name}
-              checked={color === item.value}
-              className='productPageSwatch'
-              style={{ '--swatch': item.swatch } as CSSProperties}
-              onChange={() => onChangeColor(item.value)}
-            />
-          ))}
-        </div>
-      </Fieldset>
+        </Label>
+        <ColorSwatchPicker name={`${prefix}-color`} value={color} aria-labelledby={`${prefix}-color-label`} style={{ paddingInline: 'var(--spacing-1)' }} onChangeValue={onChangeColor}>
+          {colors.map((item) => <ColorSwatchPickerItem key={item.value} value={item.value} aria-label={item.name} />)}
+        </ColorSwatchPicker>
+      </div>
 
       <div style={field}>
         <Label id={`${prefix}-size-label`}>Size</Label>
@@ -155,7 +143,7 @@ export default function ProductPage() {
   const [photo, setPhoto] = useState(0);
   const [viewerPhoto, setViewerPhoto] = useState(0);
   const [viewerOpen, setViewerOpen] = useState(false);
-  const [color, setColor] = useState('oat');
+  const [color, setColor] = useState(colors[0].value);
   const [size, setSize] = useState('');
   const [quantity, setQuantity] = useState(1);
   const [sizeError, setSizeError] = useState(false);
@@ -220,7 +208,7 @@ export default function ProductPage() {
             >
               {photos.map((name, index) => (
                 <SnapScrollerContent key={name} index={index} style={{ width: '100%', flexShrink: 0 }}>
-                  <div role='img' aria-label={`${name}, ${selectedColor.name}`} style={photoStyle(selectedColor.swatch, 'clamp(280px, 60vw, 440px)')}>
+                  <div role='img' aria-label={`${name}, ${selectedColor.name}`} style={photoStyle(selectedColor.value, 'clamp(280px, 60vw, 440px)')}>
                     <ShirtIcon size={index === 2 ? 160 : 120} strokeWidth={1} aria-hidden='true' />
                   </div>
                 </SnapScrollerContent>
@@ -376,7 +364,7 @@ export default function ProductPage() {
             >
               {photos.map((name, index) => (
                 <SnapScrollerContent key={name} index={index} style={{ width: '100%', flexShrink: 0 }}>
-                  <div role='img' aria-label={`${name}, ${selectedColor.name}`} style={photoStyle(selectedColor.swatch, 'min(70vh, 640px)')}>
+                  <div role='img' aria-label={`${name}, ${selectedColor.name}`} style={photoStyle(selectedColor.value, 'min(70vh, 640px)')}>
                     <ShirtIcon size={index === 2 ? 280 : 220} strokeWidth={0.75} aria-hidden='true' />
                   </div>
                 </SnapScrollerContent>

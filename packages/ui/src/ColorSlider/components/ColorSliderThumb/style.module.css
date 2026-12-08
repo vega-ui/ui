@@ -1,0 +1,11 @@
+.thumb {
+    --slider-thumb-bw-ratio: 0.15;
+
+    background:
+        linear-gradient(var(--color-slider-color), var(--color-slider-color)),
+        var(--color-white);
+    box-shadow:
+        inset 0 0 0 calc(var(--slider-thumb-size) * var(--slider-thumb-bw-ratio)) var(--slider-thumb-border-color),
+        0 0 0 1px var(--separator-non-opaque),
+        var(--black-shadow);
+}

@@ -1,0 +1,67 @@
+# ColorField API
+
+## Root Props
+
+<!-- AUTO-GENERATED:ROOT_API:start -->
+| Prop | Type | Default | Required | Description |
+| --- | --- | --- | --- | --- |
+| `value` | `string` | — | No | Controlled color as a lowercase hex, `#rrggbb`, or `#rrggbbaa` with `alpha`, like the value of a native `<input type="color">`. It is `''` while the typed text is not a whole color. Any hex or `color()` text is read; a text that is not a color is taken as `''`, like a native input sanitizes its value, without calling `onChangeValue`. |
+| `defaultValue` | `string` | `''` | No | Initial color for uncontrolled usage, any hex or `color()` text; a text that is not a color is taken as `''`. |
+| `onChangeValue` | `(value: string) => void` | — | No | Called with the color, or `''`, when the typed or picked color changes. |
+| `alpha` | `boolean` | `false` | No | Takes eight digits, the last two the alpha, like the `alpha` attribute of a native color input. Six digits are then opaque. |
+| `disabled` | `boolean` | — | No | Disables the input and the trigger. |
+| `readOnly` | `boolean` | — | No | Makes the input read-only: the color can be selected and copied but not changed, neither typed nor picked. |
+| `size` | `TextFieldSize` | — | No | Visual size of the text field. Affects padding, font size, and overall height. 'sm': Compact input; 'md': Default; 'lg': Spacious layout |
+| `ref` | `Ref<HTMLDivElement>` | — | No | Ref forwarded to wrapper element Useful for programmatic control, focus, or integration. |
+
+Also accepts all `<div>` attributes.
+<!-- AUTO-GENERATED:ROOT_API:end -->
+
+## Child Parts
+
+- `ColorFieldInput`: the typed entry surface.
+- `ColorFieldTrigger`: optional button that opens the picker popover.
+
+### `ColorFieldInput`
+
+<!-- AUTO-GENERATED:PART_API:ColorFieldInput:start -->
+| Prop | Type | Default | Required | Description |
+| --- | --- | --- | --- | --- |
+| `ref` | `Ref<HTMLInputElement>` | — | No | Ref forwarded to the underlying native `<input>` element. |
+
+Also accepts all `<input>` attributes.
+<!-- AUTO-GENERATED:PART_API:ColorFieldInput:end -->
+
+### `ColorFieldTrigger`
+
+<!-- AUTO-GENERATED:PART_API:ColorFieldTrigger:start -->
+| Prop | Type | Default | Required | Description |
+| --- | --- | --- | --- | --- |
+| `asChild` | `boolean` | — | No | When true, renders the button as a child component using `Slot` (e.g., from Radix UI). Enables polymorphic rendering — useful for making the button act as a link or custom tag. |
+| `size` | `ButtonSize` | — | No | Defines the size of the button. Affects padding, font size, and overall dimensions. |
+| `variant` | `ButtonBaseVariant` | — | No | Defines the visual style of the button, affecting color schemes and emphasis. |
+| `appearance` | `ButtonBaseAppearance` | — | No | Adjusts the button's structural appearance (background, border, etc.). |
+| `disabled` | `boolean` | — | No | Disables the button when true. Prevents user interaction and applies a visually disabled state. Not applied with `asChild`: the child element owns its disabled state, for example, `aria-disabled` or a link without `href`. |
+| `className` | `string` | — | No | Optional custom CSS class for the button element. Useful for design system overrides or scoped styles. |
+| `children` | `ReactNode` | — | No | Content of the button — text, icon, or any React node. |
+| `ref` | `Ref<HTMLButtonElement>` | — | No | Ref forwarded to the native `<button>` element. Allows direct DOM access for focus management or measuring. |
+| `square` | `false` | — | No | Makes the button a square as wide as it is high, for a single icon. Name it with `aria-label` or `aria-labelledby`. |
+
+Also accepts all `<button>` attributes.
+<!-- AUTO-GENERATED:PART_API:ColorFieldTrigger:end -->
+
+## Types
+
+- `ColorFieldProps`
+- `ColorFieldInputProps`
+- `ColorFieldTriggerProps`
+
+## State Model
+
+- The root owns the color shared by the input and the parts in the popover. `value` and `onChangeValue` use the format of a native `<input type="color">`: a lowercase `#rrggbb`, or `#rrggbbaa` with `alpha`. `defaultValue` and `value` read any hex or `color()` text and show it as that hex.
+- `ColorFieldInput` masks the text: it starts with `#`, keeps only hex digits, lowercases them and cuts them at six, or eight with `alpha`. A paste with or without `#` works the same, and a pasted `color()` text replaces the whole field with its hex. The input still fires its own `onChange` and `onInput`.
+- While the text is empty or not a whole color, the value is `''`. A short `#f80`, or `#f80c` with `alpha`, is expanded to six or eight digits when the focus leaves the input.
+- The root is also a `ColorPicker` in sRGB for the parts inside it. A `ColorSwatch` shows the color, struck through as no color while the value is `''`. A `ColorArea`, `ColorSlider` or `ColorSwatchPicker` in the popover changes it: the pick is written into the input with `input` and `change` events, and the popover stays open. A "no color" `ColorSwatchPickerItem value=''` clears the input, and the value is `''`.
+- `readOnly` and `disabled` on the root are mirrored to the input like the native attributes. A read-only field still opens the popover to show the color, but a pick does not change it; a disabled field disables the trigger too and is not submitted.
+- `ColorFieldInput` submits the shown text under its `name`, which is the hex itself once it is a whole color.
+- The field marks an edit of the user as `DateField` does: leaving the input after changing its text fires `change` and sets `data-user-edited`, and a form reset restores `defaultValue` unless the field is controlled.

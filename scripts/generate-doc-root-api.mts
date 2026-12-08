@@ -258,7 +258,7 @@ function getComponentModel(checker: ts.TypeChecker, name: string, symbol: ts.Sym
     const own = declarations.find(isLibraryDeclaration);
 
     if (!own) {
-      if (propName === 'key') {
+      if (propName === 'key' || propName === 'children') {
         continue;
       }
       if (propName === 'ref') {

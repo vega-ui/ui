@@ -7,6 +7,7 @@
 - [Элементы выбора](./selection-controls.md)
 - [Оверлеи](./overlays.md)
 - [Ввод дат](./date-inputs.md)
+- [Ввод цвета](./color-inputs.md)
 - [Текстовый ввод](./text-inputs.md)
 - [Отображение данных](./data-displays.md)
 - [Примитивы раскладки](./layout-primitives.md)

@@ -441,7 +441,7 @@ export const connect = <WidgetShape extends AnyShape>(instance: WidgetInstance<W
       case 'focusPart': {
         const element = elements.part(action.part)
         if (!element) return waits
-        focusElement(element as HTMLElement)
+        focusElement(element as HTMLElement, action.options)
         return false
       }
       case 'reveal': {

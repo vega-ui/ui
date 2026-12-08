@@ -1,0 +1,16 @@
+.track {
+    --color-slider-checker: var(--fills-secondary);
+
+    background:
+        linear-gradient(var(--color-slider-direction, to right), var(--color-slider-stops)),
+        repeating-conic-gradient(var(--color-slider-checker) 0 25%, transparent 0 50%) 0 50% / var(--spacing-4) var(--spacing-4);
+    box-shadow: inset 0 0 0 1px var(--separator-non-opaque);
+}
+
+.track:where([data-orientation='horizontal']):dir(rtl) {
+    --color-slider-direction: to left;
+}
+
+.track:where([data-orientation='vertical']) {
+    --color-slider-direction: to top;
+}

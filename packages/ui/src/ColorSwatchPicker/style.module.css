@@ -1,0 +1,5 @@
+.picker {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-6);
+}

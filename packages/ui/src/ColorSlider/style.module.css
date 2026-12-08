@@ -1,0 +1,10 @@
+.slider {
+    --slider-thumb-border-color: var(--color-white);
+    --slider-thumb-border-color-hover: var(--color-white);
+    --slider-thumb-border-color-active: var(--color-white);
+}
+
+.slider:where(:not(:has([data-slider-thumb] > input:enabled))) {
+    filter: grayscale(1);
+    opacity: 0.4;
+}

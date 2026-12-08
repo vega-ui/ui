@@ -7,6 +7,7 @@ This section groups VegaUI components by product decision area rather than by ex
 - [Selection controls](./selection-controls.md)
 - [Overlays](./overlays.md)
 - [Date inputs](./date-inputs.md)
+- [Color inputs](./color-inputs.md)
 - [Text inputs](./text-inputs.md)
 - [Data displays](./data-displays.md)
 - [Layout primitives](./layout-primitives.md)

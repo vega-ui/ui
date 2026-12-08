@@ -28,7 +28,7 @@ export interface FocusActionOptions {
 export type Action<Key = unknown, PartName extends string = string> =
   | { readonly type: 'focus'; readonly key: Key; readonly options?: FocusActionOptions }
   | { readonly type: 'focusInside'; readonly key: Key; readonly at: FocusInsideAt }
-  | { readonly type: 'focusPart'; readonly part: PartName }
+  | { readonly type: 'focusPart'; readonly part: PartName; readonly options?: FocusActionOptions }
   | { readonly type: 'restoreFocus' }
   | { readonly type: 'reveal'; readonly key: Key }
   | { readonly type: 'click'; readonly key: Key }
@@ -63,7 +63,7 @@ export type Action<Key = unknown, PartName extends string = string> =
 export const act = {
   focus: <Key>(key: Key, options?: FocusActionOptions): Action<Key, never> => (options ? { type: 'focus', key, options } : { type: 'focus', key }),
   focusInside: <Key>(key: Key, at: FocusInsideAt): Action<Key, never> => ({ type: 'focusInside', key, at }),
-  focusPart: <PartName extends string>(part: PartName): Action<never, PartName> => ({ type: 'focusPart', part }),
+  focusPart: <PartName extends string>(part: PartName, options?: FocusActionOptions): Action<never, PartName> => (options ? { type: 'focusPart', part, options } : { type: 'focusPart', part }),
   restoreFocus: (): Action<never, never> => ({ type: 'restoreFocus' }),
   reveal: <Key>(key: Key): Action<Key, never> => ({ type: 'reveal', key }),
   click: <Key>(key: Key): Action<Key, never> => ({ type: 'click', key }),

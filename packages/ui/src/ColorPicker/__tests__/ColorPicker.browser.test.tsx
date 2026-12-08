@@ -1,0 +1,77 @@
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import { cleanup, render } from '@testing-library/react';
+import { page, userEvent } from 'vitest/browser';
+
+import { ColorPicker, type ColorPickerProps } from '../ColorPicker';
+import { ColorSlider, ColorSliderThumb, ColorSliderTrack } from '../../ColorSlider';
+import { ColorArea, ColorAreaInput, ColorAreaThumb } from '../../ColorArea';
+import { SliderThumb, SliderThumbInput } from '../../Slider';
+import { ColorSwatch } from '../../ColorSwatch';
+import { ColorSwatchPicker, ColorSwatchPickerItem } from '../../ColorSwatchPicker';
+
+afterEach(cleanup);
+
+const swatchColor = () => page.getByTestId('swatch').element().style.getPropertyValue('--color-swatch-color')
+
+const PickerTest = (props: Partial<ColorPickerProps>) => (
+  <ColorPicker {...props}>
+    <ColorSwatch data-testid='swatch' />
+    <ColorArea>
+      <ColorAreaThumb />
+      <ColorAreaInput axis='x' aria-label='saturation' />
+      <ColorAreaInput axis='y' aria-label='brightness' />
+    </ColorArea>
+    <ColorSlider channel='hue'>
+      <ColorSliderTrack />
+      <SliderThumb>
+        <SliderThumbInput aria-label='hue' />
+        <ColorSliderThumb />
+      </SliderThumb>
+    </ColorSlider>
+    <ColorSwatchPicker name='presets' aria-label='Presets'>
+      <ColorSwatchPickerItem value='#ff0000' aria-label='Red preset' />
+      <ColorSwatchPickerItem value='#0000ff' aria-label='Blue preset' />
+    </ColorSwatchPicker>
+  </ColorPicker>
+)
+
+describe('ColorPicker', () => {
+  describe('Critical User Paths', () => {
+    it('changes one color from every part and reports it in the format of a color input', async () => {
+      const onChangeValue = vi.fn()
+      render(<PickerTest defaultValue='#ff0000' onChangeValue={onChangeValue} />)
+
+      await userEvent.click(page.getByRole('radio', { name: 'Blue preset' }))
+      expect(onChangeValue).toHaveBeenLastCalledWith('#0000ff')
+      await expect.element(page.getByRole('slider', { name: 'hue' })).toHaveValue('240')
+      await expect.element(page.getByRole('radio', { name: 'Blue preset' })).toBeChecked()
+
+      await userEvent.click(page.getByRole('slider', { name: 'hue' }))
+      await userEvent.keyboard('{End}')
+      expect(onChangeValue).toHaveBeenLastCalledWith('#ff0000')
+      await expect.element(page.getByRole('radio', { name: 'Red preset' })).toBeChecked()
+      expect(swatchColor()).toBe('#ff0000')
+    })
+
+    it('returns to the same hue after the brightness goes to black and back', async () => {
+      render(<PickerTest defaultValue='#3b82f6' />)
+
+      ;(page.getByRole('slider', { name: 'brightness' }).element() as HTMLInputElement).focus()
+      await userEvent.keyboard('{Home}')
+      await vi.waitFor(() => expect(swatchColor()).toBe('#000000'))
+
+      await userEvent.keyboard('{End}')
+      await expect.element(page.getByRole('slider', { name: 'hue' })).toHaveValue('217')
+    })
+  })
+
+  describe('Edge Cases', () => {
+    it('carries the alpha with alpha and the display-p3 format with colorSpace', async () => {
+      const onChangeValue = vi.fn()
+      render(<PickerTest alpha colorSpace='display-p3' defaultValue='#ff0000' onChangeValue={onChangeValue} />)
+
+      await userEvent.click(page.getByRole('radio', { name: 'Blue preset' }))
+      expect(onChangeValue.mock.lastCall?.[0]).toMatch(/^color\(display-p3 [\d. ]+ \/ 1\)$/)
+    })
+  })
+})

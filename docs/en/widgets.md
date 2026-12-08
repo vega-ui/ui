@@ -284,7 +284,7 @@ Every answer but `undefined` ends the input: the steps after it and the widgets 
 
 An action is data the adapter executes after the commit, so a step stays pure:
 
-- **Focus and scroll:** `act.focus(key)`, `focusInside(key, 'first' | 'next' | 'previous')`, `focusPart(part)`, `restoreFocus()` back to the element that had the focus before the widget, `reveal(key)`, `scrollTo(part, options)`, `animateScroll(part, options)` over the `animation-duration` and `animation-timing-function` of the part, without snapping, until the user turns the wheel or presses; it answers with one `scroll.end`.
+- **Focus and scroll:** `act.focus(key)`, `focusInside(key, 'first' | 'next' | 'previous')`, `focusPart(part, options)` with the options of `act.focus`, `restoreFocus()` back to the element that had the focus before the widget, `reveal(key)`, `scrollTo(part, options)`, `animateScroll(part, options)` over the `animation-duration` and `animation-timing-function` of the part, without snapping, until the user turns the wheel or presses; it answers with one `scroll.end`.
 - **Popups:** `showPopover(part)`, `hidePopover(part)`, `showModal(part)`, `closeDialog(part, returnValue)`.
 - **Time:** `timer(name, ms)` fires back as `timer(name)`, `cancelTimer(name)`, `pauseTimer(name)` and `resumeTimer(name)`, which runs it on with the time it had left.
 - **Geometry:** `measure(request)` answers with `measure.done` and plain numbers per part and per item. Measure only when the step needs it: the adapter reads every request of the moment at once, after the DOM shows the new state.
