@@ -44,9 +44,9 @@ describe('ColorPicker', () => {
       await userEvent.click(page.getByRole('radio', { name: 'Blue preset' }))
       expect(onChangeValue).toHaveBeenLastCalledWith('#0000ff')
       await expect.element(page.getByRole('slider', { name: 'hue' })).toHaveValue('240')
-      await expect.element(page.getByRole('radio', { name: 'Blue preset' })).toBeChecked()
+      await expect.element(page.getByRole('radio', { name: 'Blue preset' })).toBeChecked();
 
-      await userEvent.click(page.getByRole('slider', { name: 'hue' }))
+      (page.getByRole('slider', { name: 'hue' }).element() as HTMLInputElement).focus()
       await userEvent.keyboard('{End}')
       expect(onChangeValue).toHaveBeenLastCalledWith('#ff0000')
       await expect.element(page.getByRole('radio', { name: 'Red preset' })).toBeChecked()

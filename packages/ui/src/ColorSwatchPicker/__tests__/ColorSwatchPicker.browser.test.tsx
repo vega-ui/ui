@@ -29,6 +29,7 @@ describe('ColorSwatchPicker', () => {
       await expect.element(page.getByRole('radio', { name: 'Green' })).toBeChecked()
 
       await userEvent.click(page.getByRole('radio', { name: 'Red' }))
+      ;(page.getByRole('radio', { name: 'Red' }).element() as HTMLInputElement).focus()
       await userEvent.keyboard('{ArrowRight}')
       expect(onChangeValue).toHaveBeenLastCalledWith('#34c759')
       expect(submitted()).toEqual(['#34c759'])
