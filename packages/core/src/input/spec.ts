@@ -76,6 +76,8 @@ export interface Payload<Key = unknown> {
   readonly content?: boolean
   readonly keys?: readonly Key[]
   readonly value?: string
+  readonly files?: readonly File[]
+  readonly fileTypes?: readonly string[]
   readonly point?: Point
   readonly to?: unknown
   readonly backdrop?: boolean
@@ -135,6 +137,8 @@ export const createInput = <Key = unknown, Carried = unknown>(base: InputSpec<Ca
     content: payload.content,
     keys: payload.keys,
     value: payload.value,
+    files: payload.files,
+    fileTypes: payload.fileTypes,
     point: payload.point,
     to: payload.to,
     backdrop: payload.backdrop,
@@ -155,7 +159,7 @@ export const createInput = <Key = unknown, Carried = unknown>(base: InputSpec<Ca
   return input
 }
 
-export const payloadOf = <Key>({ char, key, part, inside, content, keys, value, point, to, backdrop, measured, pointerType, time, primary, text, textEntry, scroller, delta, field, edit, changed }: Payload<Key>): Payload<Key> => ({ char, key, part, inside, content, keys, value, point, to, backdrop, measured, pointerType, time, primary, text, textEntry, scroller, delta, field, edit, changed })
+export const payloadOf = <Key>({ char, key, part, inside, content, keys, value, files, fileTypes, point, to, backdrop, measured, pointerType, time, primary, text, textEntry, scroller, delta, field, edit, changed }: Payload<Key>): Payload<Key> => ({ char, key, part, inside, content, keys, value, files, fileTypes, point, to, backdrop, measured, pointerType, time, primary, text, textEntry, scroller, delta, field, edit, changed })
 
 export const mod: Record<ModName, Mod> = {
   shift: { mod: 'shift' },
@@ -220,6 +224,17 @@ export const pointer = {
 export const scroll = {
   move: defineInput('scroll', 'move'),
   end: defineInput('scroll', 'end'),
+}
+
+export const fileDrag = {
+  enter: defineInput('fileDrag', 'enter'),
+  over: defineInput('fileDrag', 'over'),
+  leave: defineInput('fileDrag', 'leave'),
+  drop: defineInput('fileDrag', 'drop'),
+}
+
+export const clipboard = {
+  paste: defineInput('clipboard', 'paste'),
 }
 
 export const layout = {

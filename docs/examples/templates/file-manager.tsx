@@ -1,4 +1,4 @@
-import { useEffect, useId, useRef, useState, type ChangeEvent, type CSSProperties, type FormEvent, type ReactNode } from 'react';
+import { useEffect, useId, useRef, useState, type CSSProperties, type FormEvent, type ReactNode } from 'react';
 import {
   Avatar,
   AvatarFallback,
@@ -12,6 +12,10 @@ import {
   Dialog,
   DialogClose,
   DialogContent,
+  FileField,
+  FileFieldInput,
+  FileFieldTrigger,
+  FileTarget,
   Heading,
   HelperText,
   Icon,
@@ -73,6 +77,7 @@ import {
   UploadIcon,
   XIcon,
 } from '@vega-ui/icons';
+import { formatFileSize } from '@vega-ui/i18n';
 import './file-manager.css';
 
 type Kind = 'folder' | 'doc' | 'sheet' | 'image' | 'pdf' | 'video' | 'archive';
@@ -90,9 +95,9 @@ interface Item {
 
 const ROOT = 'root';
 const ME = 'elena';
-const KB = 1024;
-const MB = KB * 1024;
-const GB = MB * 1024;
+const KB = 1000;
+const MB = KB * 1000;
+const GB = MB * 1000;
 const QUOTA = 15 * GB;
 const BACKUPS = 8.6 * GB;
 const NOW = Date.parse('2026-11-04T10:30:00Z');
@@ -146,7 +151,6 @@ const initialItems: Item[] = [
 
 const dayFormat = new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
 const timeFormat = new Intl.DateTimeFormat('en-US', { hour: 'numeric', minute: '2-digit', timeZone: 'UTC' });
-const numberFormat = new Intl.NumberFormat('en-US', { maximumFractionDigits: 1 });
 
 const field = { display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: 'var(--spacing-3)', alignContent: 'start' } as const;
 const closeButton = { flexShrink: 0, '--button-height': '24px', '--button-br-ratio': 0.5 } as CSSProperties;
@@ -163,12 +167,7 @@ const destructive = {
   '--button-background-color-active': 'var(--color-red-accent-700)',
 } as CSSProperties;
 
-const formatSize = (bytes: number) => {
-  if (bytes < MB) return `${Math.max(1, Math.round(bytes / KB))} KB`;
-  if (bytes < GB) return `${numberFormat.format(bytes / MB)} MB`;
-
-  return `${numberFormat.format(bytes / GB)} GB`;
-};
+const formatSize = (bytes: number) => formatFileSize(bytes, 'en-US');
 
 const formatModified = (time: number) => {
   if (dayFormat.format(time) === dayFormat.format(NOW)) return `Today, ${timeFormat.format(time)}`;
@@ -185,6 +184,7 @@ export default function FileManager() {
   const headingRef = useRef<HTMLHeadingElement>(null);
   const pendingFocus = useRef(false);
   const nextId = useRef(0);
+  const uploadRef = useRef<HTMLInputElement>(null);
   const [items, setItems] = useState(initialItems);
   const [folder, setFolder] = useState(ROOT);
   const [view, setView] = useState<'list' | 'grid'>('list');
@@ -289,11 +289,13 @@ export default function FileManager() {
     setSort({ key, direction: key === 'name' ? 'ascending' : 'descending' });
   };
 
-  const upload = (event: ChangeEvent<HTMLInputElement>) => {
-    const files = [...(event.currentTarget.files ?? [])];
-    event.currentTarget.value = '';
+  const upload = (files: readonly File[]) => {
     if (files.length === 0) return;
 
+    if (uploadRef.current) {
+      uploadRef.current.value = '';
+      uploadRef.current.dispatchEvent(new Event('change', { bubbles: true }));
+    }
     const added = files.map((file): Item => ({
       id: `upload-${nextId.current++}`,
       name: file.name,
@@ -508,164 +510,170 @@ export default function FileManager() {
   return (
     <div className='fm-root' style={{ width: '100%', maxWidth: 1120, marginInline: 'auto' }}>
       <div className='fm-layout'>
-        <section className='fm-main' aria-labelledby={`${id}-title`}>
-          <div style={{ display: 'grid', gap: 'var(--spacing-3)' }}>
-            <nav aria-label='Breadcrumb'>
-              <ol className='fm-crumbs'>
-                {[{ id: ROOT, name: 'My files' }, ...path].map((entry, index, all) => (
-                  <li key={entry.id} style={{ display: 'flex', alignItems: 'center', gap: 'var(--spacing-2)', minWidth: 0 }}>
-                    {index > 0 && <Icon size='xs' aria-hidden='true' className='fm-mirror' style={{ flexShrink: 0, color: 'var(--label-tertiary)' }}><ChevronRightIcon /></Icon>}
-                    {index === all.length - 1
-                      ? <Text size={2} aria-current='page' style={{ ...nowrap, color: 'var(--label-secondary)' }}>{entry.name}</Text>
-                      : (
-                          <Link
-                            href={`?folder=${entry.id}`}
-                            style={{ ...nowrap, fontSize: 'var(--font-size-2)' }}
-                            onClick={(event) => {
-                              event.preventDefault();
-                              openFolder(entry.id);
-                            }}
-                          >
-                            {entry.name}
-                          </Link>
-                        )}
-                  </li>
-                ))}
-              </ol>
-            </nav>
-            <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--spacing-6) var(--spacing-8)' }}>
-              <Heading ref={headingRef} tabIndex={-1} id={`${id}-title`} as='h1' size={6} fontWeight={700} style={{ outline: 'none', overflowWrap: 'anywhere' }}>{title}</Heading>
-              <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 'var(--spacing-4)' }}>
-                <Button size='xs' type='button' {...ghost} style={{ gap: 'var(--spacing-2)' }} onClick={() => openNaming('create')}>
-                  <Icon size='xs' aria-hidden='true'><FolderPlusIcon /></Icon>
-                  New folder
-                </Button>
-                <Button size='xs' asChild style={{ gap: 'var(--spacing-2)' }}>
-                  <label className='fm-upload'>
-                    <Icon size='xs' aria-hidden='true'><UploadIcon /></Icon>
-                    Upload
-                    <input type='file' multiple className='fm-file-input' onChange={upload} />
-                  </label>
-                </Button>
-                <SegmentedControl size='xs' name={`${id}-view`} aria-label='View' value={view} onChangeValue={(value) => setView(value === 'grid' ? 'grid' : 'list')}>
-                  <SegmentedControlItem value='list'>
-                    <SegmentedControlItemInput aria-label='List view' />
-                    <Icon size='xs'><ListIcon /></Icon>
-                  </SegmentedControlItem>
-                  <SegmentedControlItem value='grid'>
-                    <SegmentedControlItemInput aria-label='Grid view' />
-                    <Icon size='xs'><LayoutGridIcon /></Icon>
-                  </SegmentedControlItem>
-                  <SegmentedControlIndicator />
-                </SegmentedControl>
+        <FileTarget multiple onAcceptFiles={upload} asChild>
+          <section className='fm-main' aria-labelledby={`${id}-title`}>
+            <div style={{ display: 'grid', gap: 'var(--spacing-3)' }}>
+              <nav aria-label='Breadcrumb'>
+                <ol className='fm-crumbs'>
+                  {[{ id: ROOT, name: 'My files' }, ...path].map((entry, index, all) => (
+                    <li key={entry.id} style={{ display: 'flex', alignItems: 'center', gap: 'var(--spacing-2)', minWidth: 0 }}>
+                      {index > 0 && <Icon size='xs' aria-hidden='true' className='fm-mirror' style={{ flexShrink: 0, color: 'var(--label-tertiary)' }}><ChevronRightIcon /></Icon>}
+                      {index === all.length - 1
+                        ? <Text size={2} aria-current='page' style={{ ...nowrap, color: 'var(--label-secondary)' }}>{entry.name}</Text>
+                        : (
+                            <Link
+                              href={`?folder=${entry.id}`}
+                              style={{ ...nowrap, fontSize: 'var(--font-size-2)' }}
+                              onClick={(event) => {
+                                event.preventDefault();
+                                openFolder(entry.id);
+                              }}
+                            >
+                              {entry.name}
+                            </Link>
+                          )}
+                    </li>
+                  ))}
+                </ol>
+              </nav>
+              <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--spacing-6) var(--spacing-8)' }}>
+                <Heading ref={headingRef} tabIndex={-1} id={`${id}-title`} as='h1' size={6} fontWeight={700} style={{ outline: 'none', overflowWrap: 'anywhere' }}>{title}</Heading>
+                <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 'var(--spacing-4)' }}>
+                  <Button size='xs' type='button' {...ghost} style={{ gap: 'var(--spacing-2)' }} onClick={() => openNaming('create')}>
+                    <Icon size='xs' aria-hidden='true'><FolderPlusIcon /></Icon>
+                    New folder
+                  </Button>
+                  <FileField multiple onChangeFiles={upload}>
+                    <FileFieldTrigger size='xs' style={{ gap: 'var(--spacing-2)' }}>
+                      <FileFieldInput ref={uploadRef} />
+                      <Icon size='xs' aria-hidden='true'><UploadIcon /></Icon>
+                      Upload
+                    </FileFieldTrigger>
+                  </FileField>
+                  <SegmentedControl size='xs' name={`${id}-view`} aria-label='View' value={view} onChangeValue={(value) => setView(value === 'grid' ? 'grid' : 'list')}>
+                    <SegmentedControlItem value='list'>
+                      <SegmentedControlItemInput aria-label='List view' />
+                      <Icon size='xs'><ListIcon /></Icon>
+                    </SegmentedControlItem>
+                    <SegmentedControlItem value='grid'>
+                      <SegmentedControlItemInput aria-label='Grid view' />
+                      <Icon size='xs'><LayoutGridIcon /></Icon>
+                    </SegmentedControlItem>
+                    <SegmentedControlIndicator />
+                  </SegmentedControl>
+                </div>
               </div>
             </div>
-          </div>
-
-          <div className='fm-bar' data-active={chosen.length > 0}>
-            {chosen.length === 0 && (
-              <Text size={2} style={{ ...tabular, color: 'var(--label-secondary)' }}>
-                {`${plural(visible.length, 'item')} · ${formatSize(visible.reduce((total, item) => total + sizeOf(item), 0))}`}
-              </Text>
-            )}
-            {chosen.length > 0 && (
-              <>
-                <Button square size='xs' type='button' {...quiet} aria-label='Clear selection' onClick={() => setSelected([])}>
-                  <Icon size='sm'><XIcon /></Icon>
-                </Button>
-                <Text size={2} fontWeight={600} style={tabular}>{`${chosen.length} selected`}</Text>
-                <div role='toolbar' aria-label='Selected items' style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--spacing-2)', marginInlineStart: 'auto' }}>
-                  <Button size='xs' type='button' {...quiet} style={{ gap: 'var(--spacing-2)' }} onClick={download}>
-                    <Icon size='xs' aria-hidden='true'><DownloadIcon /></Icon>
-                    Download
+  
+            <div className='fm-bar' data-active={chosen.length > 0}>
+              {chosen.length === 0 && (
+                <Text size={2} style={{ ...tabular, color: 'var(--label-secondary)' }}>
+                  {`${plural(visible.length, 'item')} · ${formatSize(visible.reduce((total, item) => total + sizeOf(item), 0))}`}
+                </Text>
+              )}
+              {chosen.length > 0 && (
+                <>
+                  <Button square size='xs' type='button' {...quiet} aria-label='Clear selection' onClick={() => setSelected([])}>
+                    <Icon size='sm'><XIcon /></Icon>
                   </Button>
-                  <Button size='xs' type='button' {...quiet} style={{ gap: 'var(--spacing-2)' }} disabled={folders.length === 0} onClick={openMove}>
-                    <Icon size='xs' aria-hidden='true'><FolderInputIcon /></Icon>
-                    Move
-                  </Button>
-                  <Button size='xs' type='button' {...quiet} className='fm-danger' style={{ gap: 'var(--spacing-2)' }} onClick={() => setDeleteOpen(true)}>
-                    <Icon size='xs' aria-hidden='true'><Trash2Icon /></Icon>
-                    Delete
-                  </Button>
-                </div>
-              </>
-            )}
-          </div>
-
-          {view === 'list' && (
-            <div
-              role='region'
-              aria-label={`Files in ${title}`}
-              tabIndex={0}
-              style={{ minWidth: 0, overflowX: 'auto', border: '1px solid var(--separator-opaque)', borderRadius: 'var(--radius-4)', background: 'var(--surface-primary)' }}
-            >
-              <Table fullWidth edgePadded style={{ borderStyle: 'hidden' }}>
-                <TableHead>
-                  <TableRow>
-                    <TableHeading scope='col' dataAlign='start' style={{ width: 32 }}>
-                      <Checkbox size='sm'>
-                        <CheckboxInput aria-label='Select all items' checked={allSelected} indeterminate={someSelected} disabled={visible.length === 0} onChange={toggleAll} />
-                        <CheckboxIndicator>
-                          <CheckboxCheckedIcon><CheckIcon strokeWidth={4} /></CheckboxCheckedIcon>
-                          <CheckboxIndeterminateIcon><MinusIcon strokeWidth={4} /></CheckboxIndeterminateIcon>
-                        </CheckboxIndicator>
-                      </Checkbox>
-                    </TableHeading>
-                    {sortHeading('name', 'Name', 'start')}
-                    <TableHeading scope='col' dataAlign='start' className='fm-owner'>Owner</TableHeading>
-                    {sortHeading('modified', 'Modified', 'start', 'fm-modified')}
-                    {sortHeading('size', 'Size', 'end', 'fm-size')}
-                    <TableHeading scope='col' dataAlign='end'><VisuallyHidden>Actions</VisuallyHidden></TableHeading>
-                  </TableRow>
-                </TableHead>
-                <TableBody>
-                  {visible.map((item) => (
-                    <TableRow key={item.id} data-selected={chosen.includes(item.id)} className='fm-row'>
-                      <TableData dataAlign='start'>{selectBox(item)}</TableData>
-                      <TableData dataAlign='start' style={{ width: '100%', maxWidth: 0 }}>
-                        <span style={{ display: 'flex', alignItems: 'center', gap: 'var(--spacing-5)', minWidth: 0 }}>
-                          {typeIcon(item, 'sm')}
-                          <span style={{ display: 'grid', minWidth: 0 }}>
-                            {itemName(item)}
-                            <Text size={2} className='fm-meta' style={{ ...tabular, color: 'var(--label-secondary)' }}>{`${formatSize(sizeOf(item))} · ${formatModified(item.modified)}`}</Text>
-                          </span>
-                        </span>
-                      </TableData>
-                      <TableData dataAlign='start' className='fm-owner'>{owner(item)}</TableData>
-                      <TableData dataAlign='start' className='fm-modified' style={{ ...tabular, color: 'var(--label-secondary)' }}>{formatModified(item.modified)}</TableData>
-                      <TableData dataAlign='end' className='fm-size' style={{ ...tabular, color: 'var(--label-secondary)' }}>{formatSize(sizeOf(item))}</TableData>
-                      <TableData dataAlign='end'>{itemActions(item)}</TableData>
-                    </TableRow>
-                  ))}
-                </TableBody>
-              </Table>
-              {visible.length === 0 && empty}
-            </div>
-          )}
-
-          {view === 'grid' && visible.length === 0 && <Card>{empty}</Card>}
-          {view === 'grid' && visible.length > 0 && (
-            <ul aria-label={`Files in ${title}`} className='fm-grid'>
-              {visible.map((item) => (
-                <li key={item.id} className='fm-tile' data-selected={chosen.includes(item.id)}>
-                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--spacing-4)' }}>
-                    {selectBox(item)}
-                    {itemActions(item)}
+                  <Text size={2} fontWeight={600} style={tabular}>{`${chosen.length} selected`}</Text>
+                  <div role='toolbar' aria-label='Selected items' style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--spacing-2)', marginInlineStart: 'auto' }}>
+                    <Button size='xs' type='button' {...quiet} style={{ gap: 'var(--spacing-2)' }} onClick={download}>
+                      <Icon size='xs' aria-hidden='true'><DownloadIcon /></Icon>
+                      Download
+                    </Button>
+                    <Button size='xs' type='button' {...quiet} style={{ gap: 'var(--spacing-2)' }} disabled={folders.length === 0} onClick={openMove}>
+                      <Icon size='xs' aria-hidden='true'><FolderInputIcon /></Icon>
+                      Move
+                    </Button>
+                    <Button size='xs' type='button' {...quiet} className='fm-danger' style={{ gap: 'var(--spacing-2)' }} onClick={() => setDeleteOpen(true)}>
+                      <Icon size='xs' aria-hidden='true'><Trash2Icon /></Icon>
+                      Delete
+                    </Button>
                   </div>
-                  <span className='fm-preview' style={{ color: kinds[item.kind].color }}>{typeIcon(item, 'lg')}</span>
-                  <span style={{ display: 'grid', gap: 'var(--spacing-1)', minWidth: 0 }}>
-                    {itemName(item)}
-                    <Text size={2} style={{ ...tabular, color: 'var(--label-secondary)', overflow: 'hidden', textOverflow: 'ellipsis' }}>
-                      {`${formatSize(sizeOf(item))} · ${formatModified(item.modified)}`}
-                    </Text>
-                  </span>
-                </li>
-              ))}
-            </ul>
-          )}
-
-          <Text size={2} role='status' style={{ color: 'var(--label-secondary)', minBlockSize: 'var(--line-height-2)' }}>{notice}</Text>
-        </section>
+                </>
+              )}
+            </div>
+  
+            {view === 'list' && (
+              <div
+                role='region'
+                aria-label={`Files in ${title}`}
+                tabIndex={0}
+                style={{ minWidth: 0, overflowX: 'auto', border: '1px solid var(--separator-opaque)', borderRadius: 'var(--radius-4)', background: 'var(--surface-primary)' }}
+              >
+                <Table fullWidth edgePadded style={{ borderStyle: 'hidden' }}>
+                  <TableHead>
+                    <TableRow>
+                      <TableHeading scope='col' dataAlign='start' style={{ width: 32 }}>
+                        <Checkbox size='sm'>
+                          <CheckboxInput aria-label='Select all items' checked={allSelected} indeterminate={someSelected} disabled={visible.length === 0} onChange={toggleAll} />
+                          <CheckboxIndicator>
+                            <CheckboxCheckedIcon><CheckIcon strokeWidth={4} /></CheckboxCheckedIcon>
+                            <CheckboxIndeterminateIcon><MinusIcon strokeWidth={4} /></CheckboxIndeterminateIcon>
+                          </CheckboxIndicator>
+                        </Checkbox>
+                      </TableHeading>
+                      {sortHeading('name', 'Name', 'start')}
+                      <TableHeading scope='col' dataAlign='start' className='fm-owner'>Owner</TableHeading>
+                      {sortHeading('modified', 'Modified', 'start', 'fm-modified')}
+                      {sortHeading('size', 'Size', 'end', 'fm-size')}
+                      <TableHeading scope='col' dataAlign='end'><VisuallyHidden>Actions</VisuallyHidden></TableHeading>
+                    </TableRow>
+                  </TableHead>
+                  <TableBody>
+                    {visible.map((item) => (
+                      <TableRow key={item.id} data-selected={chosen.includes(item.id)} className='fm-row'>
+                        <TableData dataAlign='start'>{selectBox(item)}</TableData>
+                        <TableData dataAlign='start' style={{ width: '100%', maxWidth: 0 }}>
+                          <span style={{ display: 'flex', alignItems: 'center', gap: 'var(--spacing-5)', minWidth: 0 }}>
+                            {typeIcon(item, 'sm')}
+                            <span style={{ display: 'grid', minWidth: 0 }}>
+                              {itemName(item)}
+                              <Text size={2} className='fm-meta' style={{ ...tabular, color: 'var(--label-secondary)' }}>{`${formatSize(sizeOf(item))} · ${formatModified(item.modified)}`}</Text>
+                            </span>
+                          </span>
+                        </TableData>
+                        <TableData dataAlign='start' className='fm-owner'>{owner(item)}</TableData>
+                        <TableData dataAlign='start' className='fm-modified' style={{ ...tabular, color: 'var(--label-secondary)' }}>{formatModified(item.modified)}</TableData>
+                        <TableData dataAlign='end' className='fm-size' style={{ ...tabular, color: 'var(--label-secondary)' }}>{formatSize(sizeOf(item))}</TableData>
+                        <TableData dataAlign='end'>{itemActions(item)}</TableData>
+                      </TableRow>
+                    ))}
+                  </TableBody>
+                </Table>
+                {visible.length === 0 && empty}
+              </div>
+            )}
+  
+            {view === 'grid' && visible.length === 0 && <Card>{empty}</Card>}
+            {view === 'grid' && visible.length > 0 && (
+              <ul aria-label={`Files in ${title}`} className='fm-grid'>
+                {visible.map((item) => (
+                  <li key={item.id} className='fm-tile' data-selected={chosen.includes(item.id)}>
+                    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--spacing-4)' }}>
+                      {selectBox(item)}
+                      {itemActions(item)}
+                    </div>
+                    <span className='fm-preview' style={{ color: kinds[item.kind].color }}>{typeIcon(item, 'lg')}</span>
+                    <span style={{ display: 'grid', gap: 'var(--spacing-1)', minWidth: 0 }}>
+                      {itemName(item)}
+                      <Text size={2} style={{ ...tabular, color: 'var(--label-secondary)', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                        {`${formatSize(sizeOf(item))} · ${formatModified(item.modified)}`}
+                      </Text>
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            )}
+  
+            <Text size={2} role='status' style={{ color: 'var(--label-secondary)', minBlockSize: 'var(--line-height-2)' }}>{notice}</Text>
+          <div className='fm-drop-hint' aria-hidden='true'>
+            <Icon size='lg'><UploadIcon /></Icon>
+            {`Drop files to upload them to ${title}`}
+          </div>
+          </section>
+        </FileTarget>
 
         <aside aria-labelledby={`${id}-storage`} className='fm-aside'>
           <Card style={{ gap: 'var(--spacing-8)' }}>

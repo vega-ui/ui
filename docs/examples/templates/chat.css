@@ -162,3 +162,33 @@
     opacity: 0.6;
   }
 }
+
+.chat-pane {
+  position: relative;
+}
+
+.chat-drop-hint {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: var(--spacing-3);
+  border: 1px solid var(--color-primary-500);
+  background-color: color-mix(in oklch, var(--color-primary-500) 10%, var(--background-color));
+  color: var(--color-primary-500);
+  font-size: var(--text-font-size-2);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--transition-state-delay) ease;
+}
+
+.chat-pane[data-dragging] .chat-drop-hint {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chat-drop-hint {
+    transition: none;
+  }
+}

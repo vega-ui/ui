@@ -1,4 +1,4 @@
-import { useId, useRef, useState, type FormEvent } from 'react';
+import { useId, useRef, useState, type CSSProperties, type FormEvent } from 'react';
 import {
   Accordion,
   AccordionContent,
@@ -11,12 +11,19 @@ import {
   AlertIcon,
   AlertMain,
   AlertTitle,
+  Attachment,
+  AttachmentImage,
+  AttachmentThumbnail,
   Badge,
   Button,
   Card,
   Collapsible,
   CollapsibleContent,
   CollapsibleTrigger,
+  FileField,
+  FileFieldInput,
+  FileFieldTrigger,
+  FileTarget,
   Heading,
   HelperText,
   Icon,
@@ -34,7 +41,8 @@ import {
   TextField,
   TextFieldInput,
 } from '@vega-ui/react';
-import { ChevronDownIcon, CircleCheckIcon, CreditCardIcon, KeyRoundIcon, PlugIcon, SearchIcon } from '@vega-ui/icons';
+import { ChevronDownIcon, CircleCheckIcon, CreditCardIcon, ImageIcon, ImagePlusIcon, KeyRoundIcon, PlugIcon, SearchIcon, XIcon } from '@vega-ui/icons';
+import { formatFileSize } from '@vega-ui/i18n';
 import './help-center.css';
 
 const MESSAGE_LIMIT = 1000;
@@ -87,6 +95,13 @@ const topics = [
 ];
 
 const field = { display: 'grid', gap: 'var(--spacing-3)', alignContent: 'start' } as const;
+const closeButton = { flexShrink: 0, '--button-height': '24px', '--button-br-ratio': 0.5 } as CSSProperties;
+const truncate = { minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' } as const;
+
+interface Screenshot {
+  id: string
+  file: File
+}
 const fieldOrder = ['email', 'topic', 'message'];
 
 type Errors = Partial<Record<string, string>>;
@@ -115,6 +130,8 @@ export default function HelpCenter() {
   const [message, setMessage] = useState('');
   const [errors, setErrors] = useState<Errors>({});
   const [sent, setSent] = useState('');
+  const [screenshots, setScreenshots] = useState<readonly Screenshot[]>([]);
+  const screenshotRef = useRef<HTMLInputElement>(null);
 
   const search = query.trim().toLowerCase();
   const results = categories
@@ -175,6 +192,22 @@ export default function HelpCenter() {
     setTopic(null);
     setMessage('');
     setErrors({});
+    setScreenshots([]);
+  };
+
+  const attachScreenshots = (files: readonly File[]) => {
+    if (files.length === 0) return;
+
+    setScreenshots((current) => [...current, ...files.map((file) => ({ id: crypto.randomUUID(), file }))]);
+    if (screenshotRef.current) {
+      screenshotRef.current.value = '';
+      screenshotRef.current.dispatchEvent(new Event('change', { bubbles: true }));
+    }
+  };
+
+  const removeScreenshot = (id: string) => {
+    setScreenshots((current) => current.filter((screenshot) => screenshot.id !== id));
+    screenshotRef.current?.focus();
   };
 
   let status = `${countArticles(total)} in all topics`;
@@ -345,28 +378,57 @@ export default function HelpCenter() {
                   </Select>
                   {errors.topic && <HelperText id={`${id}-topic-error`} invalid>{errors.topic}</HelperText>}
                 </div>
-                <div style={field}>
-                  <Label htmlFor={`${id}-message`}>Message</Label>
-                  <TextArea
-                    id={`${id}-message`}
-                    name='message'
-                    rows={5}
-                    maxLength={MESSAGE_LIMIT}
-                    fullWidth
-                    value={message}
-                    placeholder='What were you trying to do, and what happened instead?'
-                    aria-invalid={errors.message !== undefined}
-                    aria-describedby={errors.message ? `${id}-message-error ${id}-message-count` : `${id}-message-count ${id}-message-hint`}
-                    onChange={(event) => {
-                      setMessage(event.currentTarget.value);
-                      clearError('message');
-                    }}
-                  />
-                  {errors.message && <HelperText id={`${id}-message-error`} invalid>{errors.message}</HelperText>}
-                  <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', gap: 'var(--spacing-8)' }}>
-                    <HelperText id={`${id}-message-hint`}>Screenshots help. Reply to our email to attach them.</HelperText>
-                    <HelperText id={`${id}-message-count`} style={{ flexShrink: 0, fontVariantNumeric: 'tabular-nums' }}>{`${message.length} / ${MESSAGE_LIMIT}`}</HelperText>
+                <FileTarget accept='image/*' multiple onAcceptFiles={attachScreenshots} asChild>
+                  <div className='helpCenterMessage' style={field}>
+                    <Label htmlFor={`${id}-message`}>Message</Label>
+                    <TextArea
+                      id={`${id}-message`}
+                      name='message'
+                      rows={5}
+                      maxLength={MESSAGE_LIMIT}
+                      fullWidth
+                      value={message}
+                      placeholder='What were you trying to do, and what happened instead?'
+                      aria-invalid={errors.message !== undefined}
+                      aria-describedby={errors.message ? `${id}-message-error ${id}-message-count` : `${id}-message-count ${id}-message-hint`}
+                      onChange={(event) => {
+                        setMessage(event.currentTarget.value);
+                        clearError('message');
+                      }}
+                    />
+                    {errors.message && <HelperText id={`${id}-message-error`} invalid>{errors.message}</HelperText>}
+                    <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', gap: 'var(--spacing-8)' }}>
+                      <HelperText id={`${id}-message-hint`}>Screenshots help. Paste or drop them here.</HelperText>
+                      <HelperText id={`${id}-message-count`} style={{ flexShrink: 0, fontVariantNumeric: 'tabular-nums' }}>{`${message.length} / ${MESSAGE_LIMIT}`}</HelperText>
+                    </div>
                   </div>
+                </FileTarget>
+                <div style={field}>
+                  {screenshots.length > 0 && (
+                    <ul aria-label='Screenshots' style={{ display: 'grid', gap: 'var(--spacing-3)', margin: 0, padding: 0, listStyle: 'none' }}>
+                      {screenshots.map(({ id: screenshotId, file }) => (
+                        <Attachment key={screenshotId} asChild>
+                          <li>
+                            <AttachmentThumbnail><AttachmentImage file={file} alt='' /><Icon><ImageIcon /></Icon></AttachmentThumbnail>
+                            <div style={{ display: 'grid', flex: 1, minWidth: 0 }}>
+                              <Text size={2} style={truncate}>{file.name}</Text>
+                              <Text size={1} style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>{formatFileSize(file.size, 'en-US')}</Text>
+                            </div>
+                            <Button type='button' square size='xs' variant='secondary' appearance='ghost' style={closeButton} aria-label={`Remove ${file.name}`} onClick={() => removeScreenshot(screenshotId)}>
+                              <Icon size='xs' strokeWidth={2.5}><XIcon /></Icon>
+                            </Button>
+                          </li>
+                        </Attachment>
+                      ))}
+                    </ul>
+                  )}
+                  <FileField accept='image/*' multiple onChangeFiles={attachScreenshots} style={{ justifySelf: 'start' }}>
+                    <FileFieldTrigger size='xs' variant='secondary' appearance='ghost' style={{ gap: 'var(--spacing-2)' }}>
+                      <FileFieldInput ref={screenshotRef} />
+                      <Icon size='xs' aria-hidden='true'><ImagePlusIcon /></Icon>
+                      Attach screenshots
+                    </FileFieldTrigger>
+                  </FileField>
                 </div>
                 <Button size='xs' type='submit' style={{ justifySelf: 'end', marginBlockStart: 'var(--spacing-4)' }}>Send message</Button>
               </form>

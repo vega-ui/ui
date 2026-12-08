@@ -1,4 +1,4 @@
-import { FocusEvent, KeyboardEvent, MouseEvent, PointerEvent, SyntheticEvent, WheelEvent, useId, useLayoutEffect, useReducer, useRef, useState } from 'react'
+import { ClipboardEvent, DragEvent, FocusEvent, KeyboardEvent, MouseEvent, PointerEvent, SyntheticEvent, WheelEvent, useId, useLayoutEffect, useReducer, useRef, useState } from 'react'
 import { flushSync } from 'react-dom'
 import {
   Action,
@@ -48,6 +48,11 @@ export interface Listeners {
   onCancel(event: SyntheticEvent): void
   onClose(event: SyntheticEvent): void
   onSubmit(event: SyntheticEvent): void
+  onDragEnter(event: DragEvent): void
+  onDragOver(event: DragEvent): void
+  onDragLeave(event: DragEvent): void
+  onDrop(event: DragEvent): void
+  onPaste(event: ClipboardEvent): void
 }
 
 const NATIVE = ['touchmove', 'scroll', 'scrollend', 'beforeinput'] as const
@@ -76,6 +81,11 @@ const PROPS: Record<PropEvent, keyof Listeners> = {
   cancel: 'onCancel',
   close: 'onClose',
   submit: 'onSubmit',
+  dragenter: 'onDragEnter',
+  dragover: 'onDragOver',
+  dragleave: 'onDragLeave',
+  drop: 'onDrop',
+  paste: 'onPaste',
 }
 
 export interface UseWidgetOptions<WidgetShape extends AnyShape, Data> extends Omit<WidgetEnvironment, 'id' | 'onError'> {
@@ -151,6 +161,11 @@ export const createHandle = <WidgetShape extends AnyShape, Data>(widget: Widget<
     onCancel: forward((current, event) => current.cancel(event)),
     onClose: forward((current, event) => current.close(event)),
     onSubmit: forward((current, event) => current.submit(event as SubmitEvent)),
+    onDragEnter: forward((current, event) => current.dragenter(event)),
+    onDragOver: forward((current, event) => current.dragover(event)),
+    onDragLeave: forward((current, event) => current.dragleave(event)),
+    onDrop: forward((current, event) => current.drop(event)),
+    onPaste: forward((current, event) => current.paste(event)),
   }
 
   const events = eventsFor(widget.listens)

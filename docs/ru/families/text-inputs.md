@@ -10,6 +10,8 @@
 - Используйте [NumberField](../components/number-field/) для точных числовых значений с шагом или границами.
 - Используйте [PhoneField](../components/phone-field/) для ввода телефона с учётом страны.
 - Используйте [PinField](../components/pin-field/) для коротких кодов подтверждения фиксированной длины.
+- Используйте [FileField](../components/file-field/), когда пользователь не вводит текст, а передаёт файлы с устройства.
+- Используйте [FileTarget](../components/file-target/), когда файлы можно ещё и перетащить или вставить в область, рядом с FileField.
 
 ## По модели значения
 
@@ -19,6 +21,8 @@
 - Числовая величина: [NumberField](../components/number-field/)
 - Номер телефона: [PhoneField](../components/phone-field/)
 - OTP- или PIN-код: [PinField](../components/pin-field/)
+- Файлы с устройства: [FileField](../components/file-field/)
+- Файлы, перетащенные или вставленные в область: [FileTarget](../components/file-target/)
 
 ## Частые ошибки классификации
 

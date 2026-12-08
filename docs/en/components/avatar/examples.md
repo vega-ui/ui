@@ -82,33 +82,19 @@ export default function GenericEntities() {
 
 ### Form/Integration: profile photo upload with preview
 
-A native file input feeds an object URL into `AvatarImage` for an instant preview; the URL is revoked when it changes. On submit the file is read from `FormData`, and reset brings back the initials.
+A [FileField](../file-field/) chooses the photo, and `useObjectUrl` from `@vega-ui/hooks` turns it into the `src` of `AvatarImage` for an instant preview, revoking the URL when the photo changes. `FileFieldClear` removes the photo and brings back the initials; on submit the file is read from `FormData`.
 
 <!-- example: avatar/photo-upload.tsx -->
 ```tsx
-import { ChangeEvent, FormEvent, useEffect, useRef, useState } from 'react';
-import { Avatar, AvatarFallback, AvatarImage, Button, Text } from '@vega-ui/react';
+import { FormEvent, useState } from 'react';
+import { Avatar, AvatarFallback, AvatarImage, Button, FileField, FileFieldClear, FileFieldInput, FileFieldTrigger, Text } from '@vega-ui/react';
+import { useObjectUrl } from '@vega-ui/hooks';
+import { formatFileSize } from '@vega-ui/i18n';
 
 export default function PhotoUpload() {
-  const inputRef = useRef<HTMLInputElement>(null);
-  const [preview, setPreview] = useState('');
+  const [photo, setPhoto] = useState<File>();
   const [result, setResult] = useState('');
-
-  useEffect(() => {
-    if (preview === '') return;
-    return () => URL.revokeObjectURL(preview);
-  }, [preview]);
-
-  const choose = (event: ChangeEvent<HTMLInputElement>) => {
-    const file = event.target.files?.[0];
-    if (!file) return;
-    setPreview(URL.createObjectURL(file));
-  };
-
-  const remove = () => {
-    setPreview('');
-    if (inputRef.current) inputRef.current.value = '';
-  };
+  const preview = useObjectUrl(photo);
 
   const submit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -117,24 +103,29 @@ export default function PhotoUpload() {
       setResult('No photo selected: initials will be used.');
       return;
     }
-    setResult(`Uploading ${file.name} (${Math.round(file.size / 1024)} KB)`);
+    setResult(`Uploading ${file.name} (${formatFileSize(file.size, 'en-US')})`);
   };
 
   return (
-    <form onSubmit={submit} onReset={remove} style={{ display: 'grid', gap: 'var(--spacing-12)', justifyItems: 'start', width: '100%' }}>
-      <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--spacing-8)', minWidth: 0, maxWidth: '100%' }}>
+    <form onSubmit={submit} style={{ display: 'grid', gap: 'var(--spacing-12)', justifyItems: 'start', width: '100%' }}>
+      <FileField accept='image/png, image/jpeg, image/webp' onChangeFiles={(files) => setPhoto(files[0])} style={{ display: 'flex', alignItems: 'center', gap: 'var(--spacing-8)', minWidth: 0, maxWidth: '100%' }}>
         <Avatar size='xl' role='img' aria-label='Profile photo preview'>
           {preview && <AvatarImage key={preview} src={preview} alt='' />}
           <AvatarFallback>MC</AvatarFallback>
         </Avatar>
-        <div style={{ display: 'grid', gap: 'var(--spacing-3)', minWidth: 0 }}>
-          <label htmlFor='avatar-file'><Text size={2} fontWeight={500}>Profile photo</Text></label>
-          <input ref={inputRef} id='avatar-file' name='avatar' type='file' accept='image/png, image/jpeg, image/webp' onChange={choose} style={{ maxWidth: '100%', fontFamily: 'inherit', fontSize: 'var(--font-size-2)', color: 'var(--label-secondary)' }} />
+        <div style={{ display: 'grid', justifyItems: 'start', gap: 'var(--spacing-3)', minWidth: 0 }}>
+          <Text size={2} fontWeight={500}>Profile photo</Text>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--spacing-2)' }}>
+            <FileFieldTrigger size='xs' variant='secondary' appearance='ghost'>
+              <FileFieldInput name='avatar' />
+              {photo ? 'Change photo' : 'Choose photo'}
+            </FileFieldTrigger>
+            <FileFieldClear size='xs'>Remove</FileFieldClear>
+          </div>
         </div>
-      </div>
+      </FileField>
       <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 'var(--spacing-4)' }}>
         <Button type='submit' size='sm'>Save photo</Button>
-        <Button type='reset' size='sm' variant='secondary' appearance='ghost' disabled={preview === ''}>Remove</Button>
         <Text size={2} role='status' style={{ color: 'var(--label-secondary)', overflowWrap: 'anywhere' }}>{result}</Text>
       </div>
     </form>

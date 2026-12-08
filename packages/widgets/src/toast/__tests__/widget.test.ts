@@ -225,6 +225,15 @@ describe('Edge Cases', () => {
     expect(region.actions).toContainEqual(act.restoreFocus())
   })
 
+  it('stacks new toasts after the last focused toast closed with nowhere to give the focus back', () => {
+    const region = simulateRegion({ toasts: toastsOf('a') })
+
+    region.send(focus.enter, { key: 'a' }).send(createInput(CLOSE_TOAST, { key: 'a' }))
+    region.setOptions(options({ toasts: toastsOf('b') }))
+
+    expect(toastRegionWidget.output.root.render(toastRegionWidget.output.root.select(region.state))).toMatchObject({ 'data-expanded': false })
+  })
+
   it('does not expand the stack on a touch', () => {
     const region = simulateRegion()
 

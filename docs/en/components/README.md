@@ -16,6 +16,7 @@ For decision-oriented navigation across related controls, see [Component Familie
 
 - [Accordion](./accordion/)
 - [Alert](./alert/)
+- [Attachment](./attachment/)
 - [Avatar](./avatar/)
 - [AvatarStack](./avatar-stack/)
 - [Badge](./badge/)
@@ -42,6 +43,8 @@ For decision-oriented navigation across related controls, see [Component Familie
 - [Dialog](./dialog/)
 - [Drawer](./drawer/)
 - [Fieldset](./fieldset/)
+- [FileField](./file-field/)
+- [FileTarget](./file-target/)
 - [Grid](./grid/)
 - [Heading](./heading/)
 - [HelperText](./helper-text/)

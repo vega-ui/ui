@@ -11,6 +11,7 @@
 
 .fm-main {
   container: fm-main / inline-size;
+  position: relative;
   display: grid;
   gap: var(--spacing-8);
   min-width: 0;
@@ -56,26 +57,6 @@
 
 [dir='rtl'] .fm-mirror {
   transform: scaleX(-1);
-}
-
-.fm-upload {
-  position: relative;
-  cursor: pointer;
-}
-
-.fm-upload:has(.fm-file-input:focus-visible) {
-  outline: 2px solid var(--color-primary-500);
-  outline-offset: 2px;
-}
-
-.fm-file-input {
-  position: absolute;
-  inline-size: 1px;
-  block-size: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
-  opacity: 0;
 }
 
 .fm-bar {
@@ -161,4 +142,31 @@
   block-size: 72px;
   border-radius: var(--radius-3);
   background: color-mix(in oklch, currentColor 10%, transparent);
+}
+
+.fm-drop-hint {
+  position: absolute;
+  inset: calc(var(--spacing-4) * -1);
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: var(--spacing-3);
+  border: 1px solid var(--color-primary-500);
+  border-radius: var(--radius-5);
+  background-color: color-mix(in oklch, var(--color-primary-500) 10%, var(--background-color));
+  color: var(--color-primary-500);
+  font-size: var(--text-font-size-2);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--transition-state-delay) ease;
+}
+
+.fm-main[data-dragging] .fm-drop-hint {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fm-drop-hint {
+    transition: none;
+  }
 }

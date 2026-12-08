@@ -1,5 +1,8 @@
 import { useEffect, useId, useLayoutEffect, useRef, useState, type ChangeEvent, type CSSProperties, type FormEvent, type KeyboardEvent, type ReactNode } from 'react';
 import {
+  Attachment,
+  AttachmentImage,
+  AttachmentThumbnail,
   Avatar,
   AvatarFallback,
   AvatarStack,
@@ -11,6 +14,10 @@ import {
   DrawerClose,
   DrawerContent,
   DrawerTrigger,
+  FileField,
+  FileFieldInput,
+  FileFieldTrigger,
+  FileTarget,
   Heading,
   Icon,
   Link,
@@ -23,7 +30,8 @@ import {
   TextFieldInput,
   VisuallyHidden,
 } from '@vega-ui/react';
-import { ArrowDownIcon, ArrowLeftIcon, CheckCheckIcon, CheckIcon, FileTextIcon, HashIcon, HeartIcon, PanelRightIcon, PaperclipIcon, SearchIcon, SendHorizontalIcon, ThumbsUpIcon, XIcon } from '@vega-ui/icons';
+import { ArrowDownIcon, ArrowLeftIcon, CheckCheckIcon, CheckIcon, FileTextIcon, HashIcon, HeartIcon, PanelRightIcon, PaperclipIcon, SearchIcon, SendHorizontalIcon, ThumbsUpIcon, UploadIcon, XIcon } from '@vega-ui/icons';
+import { formatFileSize } from '@vega-ui/i18n';
 import './chat.css';
 
 type Presence = 'online' | 'away' | 'offline';
@@ -42,9 +50,9 @@ interface Reaction {
   mine: boolean
 }
 
-interface Attachment {
+interface SharedFile {
   name: string
-  size: string
+  size: number
   image?: { src: string, alt: string }
 }
 
@@ -56,7 +64,7 @@ interface Message {
   text: string
   replyTo?: string
   reactions?: Reaction[]
-  attachment?: Attachment
+  attachment?: SharedFile
   status?: 'sent' | 'read'
 }
 
@@ -107,7 +115,7 @@ const checkoutMockup = `data:image/svg+xml,${encodeURIComponent('<svg xmlns="htt
 
 const initialMessages: Record<string, Message[]> = {
   design: [
-    { id: 'd1', author: 'priya', day: 'Yesterday', time: '4:12 PM', text: 'Uploaded the checkout v3 explorations. The order summary now sticks while you scroll.', attachment: { name: 'checkout-v3.png', size: '1.4 MB', image: { src: checkoutMockup, alt: 'Checkout v3 mockup with a form and a sticky order summary' } } },
+    { id: 'd1', author: 'priya', day: 'Yesterday', time: '4:12 PM', text: 'Uploaded the checkout v3 explorations. The order summary now sticks while you scroll.', attachment: { name: 'checkout-v3.png', size: 1_400_000, image: { src: checkoutMockup, alt: 'Checkout v3 mockup with a form and a sticky order summary' } } },
     { id: 'd2', author: 'priya', day: 'Yesterday', time: '4:13 PM', text: 'Feedback welcome before Thursday’s review.' },
     { id: 'd3', author: 'alex', day: 'Yesterday', time: '5:02 PM', text: 'Love the sticky summary. Can we keep the promo code field collapsed by default?', reactions: [{ name: 'thumbs-up', count: 2, mine: false }] },
     { id: 'd4', author: 'jonas', day: 'Today', time: '9:14 AM', text: 'Spec is up to date: https://northwind.example/specs/checkout-v3' },
@@ -117,7 +125,7 @@ const initialMessages: Record<string, Message[]> = {
     { id: 'd8', author: 'alex', day: 'Today', time: '9:35 AM', text: 'Happy to pair on it after standup.' },
   ],
   releases: [
-    { id: 'r1', author: 'marco', day: 'Yesterday', time: '6:40 PM', text: 'Release notes for 2.8 are ready for review.', attachment: { name: 'release-notes-2.8.pdf', size: '220 KB' } },
+    { id: 'r1', author: 'marco', day: 'Yesterday', time: '6:40 PM', text: 'Release notes for 2.8 are ready for review.', attachment: { name: 'release-notes-2.8.pdf', size: 220_000 } },
     { id: 'r2', author: 'marco', day: 'Today', time: '8:05 AM', text: '2.8.0 is on staging: https://staging.northwind.example' },
     { id: 'r3', author: 'jonas', day: 'Today', time: '8:31 AM', text: 'Smoke tests are green on Chrome and Safari.' },
     { id: 'r4', author: 'marco', day: 'Today', time: '9:02 AM', text: 'Firefox run is still going: `pnpm test:e2e --project=firefox`' },
@@ -194,27 +202,27 @@ const PersonAvatar = ({ person, size = 'md' }: { person: string, size?: 'sm' | '
   </span>
 );
 
-const AttachmentCard = ({ attachment }: { attachment: Attachment }) => {
+const AttachmentCard = ({ attachment }: { attachment: SharedFile }) => {
   if (attachment.image) {
     return (
       <figure style={{ margin: 0, inlineSize: 'min(100%, 320px)', overflow: 'hidden', border: '1px solid var(--separator-opaque)', borderRadius: 'var(--radius-3)', background: 'var(--surface-primary)' }}>
         <img src={attachment.image.src} alt={attachment.image.alt} style={{ display: 'block', inlineSize: '100%', aspectRatio: '8 / 5', objectFit: 'cover' }} />
         <figcaption style={{ display: 'flex', justifyContent: 'space-between', gap: 'var(--spacing-6)', padding: 'var(--spacing-4) var(--spacing-6)' }}>
           <Text size={2} fontWeight={500} style={truncate}>{attachment.name}</Text>
-          <Text size={2} className='chat-muted' style={{ flexShrink: 0, fontVariantNumeric: 'tabular-nums' }}>{attachment.size}</Text>
+          <Text size={2} className='chat-muted' style={{ flexShrink: 0, fontVariantNumeric: 'tabular-nums' }}>{formatFileSize(attachment.size, 'en-US')}</Text>
         </figcaption>
       </figure>
     );
   }
 
   return (
-    <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--spacing-6)', inlineSize: 'min(100%, 320px)', padding: 'var(--spacing-5) var(--spacing-6)', border: '1px solid var(--separator-opaque)', borderRadius: 'var(--radius-3)', background: 'var(--surface-primary)', boxSizing: 'border-box' }}>
-      <Icon size='sm' aria-hidden='true' style={{ flexShrink: 0, color: 'var(--color-primary-500)' }}><FileTextIcon /></Icon>
+    <Attachment style={{ inlineSize: 'min(100%, 320px)' }}>
+      <AttachmentThumbnail><Icon><FileTextIcon /></Icon></AttachmentThumbnail>
       <div style={{ display: 'grid', minWidth: 0 }}>
         <Text size={2} fontWeight={500} style={truncate}>{attachment.name}</Text>
-        <Text size={1} className='chat-muted' style={{ fontVariantNumeric: 'tabular-nums' }}>{attachment.size}</Text>
+        <Text size={1} className='chat-muted' style={{ fontVariantNumeric: 'tabular-nums' }}>{formatFileSize(attachment.size, 'en-US')}</Text>
       </div>
-    </div>
+    </Attachment>
   );
 };
 
@@ -456,7 +464,7 @@ export default function Chat() {
     }, 3000);
   };
 
-  const send = (text: string, attachment?: Attachment) => {
+  const send = (text: string, attachment?: SharedFile) => {
     const message: Message = { id: `m${nextId.current++}`, author: ME, day: 'Today', time: clock.format(new Date()), text, attachment, status: 'sent' };
 
     setMessages((current) => ({ ...current, [activeId]: [...current[activeId], message] }));
@@ -487,12 +495,16 @@ export default function Chat() {
     submit();
   };
 
-  const attach = (event: ChangeEvent<HTMLInputElement>) => {
-    const file = event.currentTarget.files?.[0];
-    event.currentTarget.value = '';
+  const attach = (files: readonly File[]) => {
+    const file = files[0];
     if (!file) return;
 
-    send('', { name: file.name, size: `${Math.max(1, Math.round(file.size / 1024))} KB` });
+    if (fileRef.current) {
+      fileRef.current.value = '';
+      fileRef.current.dispatchEvent(new Event('change', { bubbles: true }));
+    }
+
+    send('', { name: file.name, size: file.size });
   };
 
   const toggleReaction = (messageId: string, name: ReactionName) => {
@@ -618,174 +630,186 @@ export default function Chat() {
           )}
         </div>
 
-        <section ref={paneRef} className='chat-pane' aria-labelledby={`${id}-title`}>
-          <header style={{ display: 'flex', alignItems: 'center', gap: 'var(--spacing-6)', minHeight: 'var(--spacing-32)', paddingBlock: 'var(--spacing-6)', paddingInline: 'var(--spacing-6) var(--spacing-8)', borderBlockEnd: '1px solid var(--separator-opaque)', boxSizing: 'border-box' }}>
-            <Button square size='xs' type='button' className='chat-back' aria-label='Back to conversations' {...ghost} onClick={goBack} style={{ flexShrink: 0 }}>
-              <Icon size='sm' className='chat-mirror'><ArrowLeftIcon /></Icon>
-            </Button>
-            {conversation.kind === 'direct' && <PersonAvatar person={conversation.id} />}
-            <div style={{ display: 'grid', flex: 1, minWidth: 0, paddingInlineStart: 'var(--spacing-2)' }}>
-              <Heading ref={titleRef} id={`${id}-title`} as='h2' size={4} fontWeight={600} tabIndex={-1} style={{ ...truncate, outline: 'none' }}><bdi>{title}</bdi></Heading>
-              <Text size={2} className='chat-muted' style={truncate}>
-                <bdi>{conversation.kind === 'direct' ? presenceLabels[people[conversation.id].presence] : conversation.topic}</bdi>
-              </Text>
-            </div>
-            {conversation.kind === 'channel' && (
-              <AvatarStack size='sm' className='chat-members' role='group' aria-label={`${conversation.members.length} members`} style={{ flexShrink: 0 }}>
-                {conversation.members.slice(0, 3).map((member) => (
-                  <AvatarStackItem key={member} role='img' aria-label={people[member].name} title={people[member].name}>
-                    <AvatarFallback>{people[member].initials}</AvatarFallback>
-                  </AvatarStackItem>
-                ))}
-                {conversation.members.length > 3 && (
-                  <AvatarStackItem variant='secondary' role='img' dir='ltr' aria-label={`and ${conversation.members.length - 3} more`}>
-                    <AvatarFallback>{`+${conversation.members.length - 3}`}</AvatarFallback>
-                  </AvatarStackItem>
-                )}
-              </AvatarStack>
-            )}
-            <Drawer>
-              <DrawerTrigger asChild>
-                <Button square size='xs' type='button' aria-label='Conversation details' {...ghost} style={{ flexShrink: 0 }}>
-                  <Icon size='sm' className='chat-mirror'><PanelRightIcon /></Icon>
-                </Button>
-              </DrawerTrigger>
-              <DrawerContent fullHeight aria-labelledby={`${id}-details`} style={{ width: 'min(360px, 100vw)', boxSizing: 'border-box' }}>
-                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--spacing-8)' }}>
-                  <Heading id={`${id}-details`} as='h2' size={4} fontWeight={600} style={truncate}><bdi>{title}</bdi></Heading>
-                  <DrawerClose asChild>
-                    <Button square size='xs' aria-label='Close' {...ghost} style={closeButton}>
-                      <Icon size='xs'><XIcon strokeWidth={2.5} /></Icon>
-                    </Button>
-                  </DrawerClose>
-                </div>
-                <Text size={2} className='chat-muted' style={{ display: 'block', marginBlockStart: 'var(--spacing-2)' }}>{conversation.topic}</Text>
-                <div style={{ display: 'grid', alignContent: 'start', gap: 'var(--spacing-12)', flex: 1, minHeight: 0, overflow: 'auto', marginBlockStart: 'var(--spacing-12)' }}>
-                  <section aria-labelledby={`${id}-members`} style={{ display: 'grid', gap: 'var(--spacing-6)' }}>
-                    <Heading id={`${id}-members`} as='h3' size={2} fontWeight={600}>{`Members · ${conversation.members.length}`}</Heading>
-                    <ul style={{ display: 'grid', gap: 'var(--spacing-6)', margin: 0, padding: 0, listStyle: 'none' }}>
-                      {conversation.members.map((member) => (
-                        <li key={member} style={{ display: 'flex', alignItems: 'center', gap: 'var(--spacing-6)', minWidth: 0 }}>
-                          <PersonAvatar person={member} />
-                          <div style={{ display: 'grid', minWidth: 0 }}>
-                            <Text size={3} fontWeight={500} style={truncate}>{member === ME ? `${people[member].name} (you)` : people[member].name}</Text>
-                            <Text size={2} className='chat-muted' style={truncate}>{`${people[member].role} · ${presenceLabels[people[member].presence]}`}</Text>
-                          </div>
-                        </li>
-                      ))}
-                    </ul>
-                  </section>
-                  <section aria-labelledby={`${id}-files`} style={{ display: 'grid', gap: 'var(--spacing-6)', alignContent: 'start' }}>
-                    <Heading id={`${id}-files`} as='h3' size={2} fontWeight={600}>Shared files</Heading>
-                    {files.length === 0 && <Text size={2} className='chat-muted'>No files shared yet.</Text>}
-                    {files.length > 0 && (
-                      <ul style={{ display: 'grid', gap: 'var(--spacing-4)', margin: 0, padding: 0, listStyle: 'none' }}>
-                        {files.map((file) => (
-                          <li key={file.name} style={{ display: 'flex', alignItems: 'center', gap: 'var(--spacing-6)', minWidth: 0 }}>
-                            <Icon size='sm' aria-hidden='true' style={{ flexShrink: 0, color: 'var(--color-primary-500)' }}><FileTextIcon /></Icon>
-                            <Text size={3} style={{ ...truncate, flex: 1 }}>{file.name}</Text>
-                            <Text size={2} className='chat-muted' style={{ flexShrink: 0, fontVariantNumeric: 'tabular-nums' }}>{file.size}</Text>
+        <FileTarget onAcceptFiles={attach} asChild>
+          <section ref={paneRef} className='chat-pane' aria-labelledby={`${id}-title`}>
+            <header style={{ display: 'flex', alignItems: 'center', gap: 'var(--spacing-6)', minHeight: 'var(--spacing-32)', paddingBlock: 'var(--spacing-6)', paddingInline: 'var(--spacing-6) var(--spacing-8)', borderBlockEnd: '1px solid var(--separator-opaque)', boxSizing: 'border-box' }}>
+              <Button square size='xs' type='button' className='chat-back' aria-label='Back to conversations' {...ghost} onClick={goBack} style={{ flexShrink: 0 }}>
+                <Icon size='sm' className='chat-mirror'><ArrowLeftIcon /></Icon>
+              </Button>
+              {conversation.kind === 'direct' && <PersonAvatar person={conversation.id} />}
+              <div style={{ display: 'grid', flex: 1, minWidth: 0, paddingInlineStart: 'var(--spacing-2)' }}>
+                <Heading ref={titleRef} id={`${id}-title`} as='h2' size={4} fontWeight={600} tabIndex={-1} style={{ ...truncate, outline: 'none' }}><bdi>{title}</bdi></Heading>
+                <Text size={2} className='chat-muted' style={truncate}>
+                  <bdi>{conversation.kind === 'direct' ? presenceLabels[people[conversation.id].presence] : conversation.topic}</bdi>
+                </Text>
+              </div>
+              {conversation.kind === 'channel' && (
+                <AvatarStack size='sm' className='chat-members' role='group' aria-label={`${conversation.members.length} members`} style={{ flexShrink: 0 }}>
+                  {conversation.members.slice(0, 3).map((member) => (
+                    <AvatarStackItem key={member} role='img' aria-label={people[member].name} title={people[member].name}>
+                      <AvatarFallback>{people[member].initials}</AvatarFallback>
+                    </AvatarStackItem>
+                  ))}
+                  {conversation.members.length > 3 && (
+                    <AvatarStackItem variant='secondary' role='img' dir='ltr' aria-label={`and ${conversation.members.length - 3} more`}>
+                      <AvatarFallback>{`+${conversation.members.length - 3}`}</AvatarFallback>
+                    </AvatarStackItem>
+                  )}
+                </AvatarStack>
+              )}
+              <Drawer>
+                <DrawerTrigger asChild>
+                  <Button square size='xs' type='button' aria-label='Conversation details' {...ghost} style={{ flexShrink: 0 }}>
+                    <Icon size='sm' className='chat-mirror'><PanelRightIcon /></Icon>
+                  </Button>
+                </DrawerTrigger>
+                <DrawerContent fullHeight aria-labelledby={`${id}-details`} style={{ width: 'min(360px, 100vw)', boxSizing: 'border-box' }}>
+                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--spacing-8)' }}>
+                    <Heading id={`${id}-details`} as='h2' size={4} fontWeight={600} style={truncate}><bdi>{title}</bdi></Heading>
+                    <DrawerClose asChild>
+                      <Button square size='xs' aria-label='Close' {...ghost} style={closeButton}>
+                        <Icon size='xs'><XIcon strokeWidth={2.5} /></Icon>
+                      </Button>
+                    </DrawerClose>
+                  </div>
+                  <Text size={2} className='chat-muted' style={{ display: 'block', marginBlockStart: 'var(--spacing-2)' }}>{conversation.topic}</Text>
+                  <div style={{ display: 'grid', alignContent: 'start', gap: 'var(--spacing-12)', flex: 1, minHeight: 0, overflow: 'auto', marginBlockStart: 'var(--spacing-12)' }}>
+                    <section aria-labelledby={`${id}-members`} style={{ display: 'grid', gap: 'var(--spacing-6)' }}>
+                      <Heading id={`${id}-members`} as='h3' size={2} fontWeight={600}>{`Members · ${conversation.members.length}`}</Heading>
+                      <ul style={{ display: 'grid', gap: 'var(--spacing-6)', margin: 0, padding: 0, listStyle: 'none' }}>
+                        {conversation.members.map((member) => (
+                          <li key={member} style={{ display: 'flex', alignItems: 'center', gap: 'var(--spacing-6)', minWidth: 0 }}>
+                            <PersonAvatar person={member} />
+                            <div style={{ display: 'grid', minWidth: 0 }}>
+                              <Text size={3} fontWeight={500} style={truncate}>{member === ME ? `${people[member].name} (you)` : people[member].name}</Text>
+                              <Text size={2} className='chat-muted' style={truncate}>{`${people[member].role} · ${presenceLabels[people[member].presence]}`}</Text>
+                            </div>
                           </li>
                         ))}
                       </ul>
-                    )}
-                  </section>
-                </div>
-              </DrawerContent>
-            </Drawer>
-          </header>
+                    </section>
+                    <section aria-labelledby={`${id}-files`} style={{ display: 'grid', gap: 'var(--spacing-6)', alignContent: 'start' }}>
+                      <Heading id={`${id}-files`} as='h3' size={2} fontWeight={600}>Shared files</Heading>
+                      {files.length === 0 && <Text size={2} className='chat-muted'>No files shared yet.</Text>}
+                      {files.length > 0 && (
+                        <ul style={{ display: 'grid', gap: 'var(--spacing-4)', margin: 0, padding: 0, listStyle: 'none' }}>
+                          {files.map((file) => (
+                            <Attachment key={file.name} asChild>
+                              <li>
+                                <AttachmentThumbnail><AttachmentImage src={file.image?.src} alt='' /><Icon><FileTextIcon /></Icon></AttachmentThumbnail>
+                                <div style={{ display: 'grid', minWidth: 0 }}>
+                                  <Text size={2} style={truncate}>{file.name}</Text>
+                                  <Text size={1} className='chat-muted' style={{ fontVariantNumeric: 'tabular-nums' }}>{formatFileSize(file.size, 'en-US')}</Text>
+                                </div>
+                              </li>
+                            </Attachment>
+                          ))}
+                        </ul>
+                      )}
+                    </section>
+                  </div>
+                </DrawerContent>
+              </Drawer>
+            </header>
 
-          <div style={{ position: 'relative', flex: 1, minHeight: 0 }}>
-            <div
-              ref={scrollerRef}
-              tabIndex={0}
-              role='region'
-              aria-label={`Messages in ${title}`}
-              onScroll={onScroll}
-              style={{ blockSize: '100%', overflowY: 'auto', overscrollBehavior: 'contain', outlineOffset: -2 }}
-            >
-              <ol style={{ display: 'grid', gap: 'var(--spacing-4)', margin: 0, padding: 'var(--spacing-4) var(--spacing-8) var(--spacing-8)', listStyle: 'none' }}>
-                {days.map((day) => {
-                  const dayMessages = thread.filter((message) => message.day === day);
+            <div style={{ position: 'relative', flex: 1, minHeight: 0 }}>
+              <div
+                ref={scrollerRef}
+                tabIndex={0}
+                role='region'
+                aria-label={`Messages in ${title}`}
+                onScroll={onScroll}
+                style={{ blockSize: '100%', overflowY: 'auto', overscrollBehavior: 'contain', outlineOffset: -2 }}
+              >
+                <ol style={{ display: 'grid', gap: 'var(--spacing-4)', margin: 0, padding: 'var(--spacing-4) var(--spacing-8) var(--spacing-8)', listStyle: 'none' }}>
+                  {days.map((day) => {
+                    const dayMessages = thread.filter((message) => message.day === day);
 
-                  return (
-                    <li key={day}>
-                      <h3 style={{ display: 'flex', alignItems: 'center', gap: 'var(--spacing-6)', margin: 'var(--spacing-6) 0 0', fontSize: 'var(--font-size-1)', fontWeight: 600, color: 'var(--label-secondary)' }}>
-                        <span aria-hidden='true' style={{ flex: 1, blockSize: 1, background: 'var(--separator-opaque)' }} />
-                        {day}
-                        <span aria-hidden='true' style={{ flex: 1, blockSize: 1, background: 'var(--separator-opaque)' }} />
-                      </h3>
-                      <ol style={{ display: 'grid', margin: 0, padding: 0, listStyle: 'none' }}>
-                        {dayMessages.map((message, index) => (
-                          <MessageItem
-                            key={message.id}
-                            message={message}
-                            first={index === 0 || dayMessages[index - 1].author !== message.author}
-                            receipt={message === lastOwn}
-                            fresh={fresh.includes(message.id)}
-                            quoted={message.replyTo ? thread.find((item) => item.id === message.replyTo) : undefined}
-                            onToggleReaction={(name) => toggleReaction(message.id, name)}
-                          />
-                        ))}
-                      </ol>
-                    </li>
-                  );
-                })}
-              </ol>
-            </div>
-            {!atBottom && (
-              <div className='chat-jump' style={{ position: 'absolute', insetInline: 0, insetBlockEnd: 'var(--spacing-6)', display: 'flex', justifyContent: 'center', pointerEvents: 'none' }}>
-                <span style={{ pointerEvents: 'auto', borderRadius: 'var(--radius-8)', background: 'var(--surface-primary)', boxShadow: 'var(--surface-shadow)' }}>
-                  <Button
-                    type='button'
-                    size='xs'
-                    {...ghost}
-                    onClick={jumpToLatest}
-                    style={{ gap: 'var(--spacing-3)', '--button-br-ratio': 0.5 } as CSSProperties}
-                  >
-                    <Icon size='xs' aria-hidden='true'><ArrowDownIcon /></Icon>
-                    Jump to latest
-                  </Button>
-                </span>
+                    return (
+                      <li key={day}>
+                        <h3 style={{ display: 'flex', alignItems: 'center', gap: 'var(--spacing-6)', margin: 'var(--spacing-6) 0 0', fontSize: 'var(--font-size-1)', fontWeight: 600, color: 'var(--label-secondary)' }}>
+                          <span aria-hidden='true' style={{ flex: 1, blockSize: 1, background: 'var(--separator-opaque)' }} />
+                          {day}
+                          <span aria-hidden='true' style={{ flex: 1, blockSize: 1, background: 'var(--separator-opaque)' }} />
+                        </h3>
+                        <ol style={{ display: 'grid', margin: 0, padding: 0, listStyle: 'none' }}>
+                          {dayMessages.map((message, index) => (
+                            <MessageItem
+                              key={message.id}
+                              message={message}
+                              first={index === 0 || dayMessages[index - 1].author !== message.author}
+                              receipt={message === lastOwn}
+                              fresh={fresh.includes(message.id)}
+                              quoted={message.replyTo ? thread.find((item) => item.id === message.replyTo) : undefined}
+                              onToggleReaction={(name) => toggleReaction(message.id, name)}
+                            />
+                          ))}
+                        </ol>
+                      </li>
+                    );
+                  })}
+                </ol>
               </div>
-            )}
-          </div>
-
-          <form onSubmit={submit} style={{ display: 'grid', gap: 'var(--spacing-2)', padding: 'var(--spacing-2) var(--spacing-8) var(--spacing-8)' }}>
-            <Text size={1} className='chat-muted' style={{ display: 'flex', alignItems: 'center', gap: 'var(--spacing-3)', minBlockSize: 'var(--line-height-1)', paddingInlineStart: 'var(--spacing-2)' }}>
-              {typing?.conversation === activeId && (
-                <>
-                  <span aria-hidden='true' style={{ display: 'inline-flex', gap: 'var(--spacing-1)' }}>
-                    {[0, 1, 2].map((dot) => (
-                      <span key={dot} className='chat-typing-dot' style={{ inlineSize: 'var(--spacing-2)', blockSize: 'var(--spacing-2)', borderRadius: '50%', background: 'currentColor' }} />
-                    ))}
+              {!atBottom && (
+                <div className='chat-jump' style={{ position: 'absolute', insetInline: 0, insetBlockEnd: 'var(--spacing-6)', display: 'flex', justifyContent: 'center', pointerEvents: 'none' }}>
+                  <span style={{ pointerEvents: 'auto', borderRadius: 'var(--radius-8)', background: 'var(--surface-primary)', boxShadow: 'var(--surface-shadow)' }}>
+                    <Button
+                      type='button'
+                      size='xs'
+                      {...ghost}
+                      onClick={jumpToLatest}
+                      style={{ gap: 'var(--spacing-3)', '--button-br-ratio': 0.5 } as CSSProperties}
+                    >
+                      <Icon size='xs' aria-hidden='true'><ArrowDownIcon /></Icon>
+                      Jump to latest
+                    </Button>
                   </span>
-                  {`${firstName(typing.person)} is typing…`}
-                </>
+                </div>
               )}
-            </Text>
-            <div style={{ display: 'flex', alignItems: 'flex-end', gap: 'var(--spacing-3)' }}>
-              <input ref={fileRef} type='file' hidden onChange={attach} />
-              <Button square size='xs' type='button' aria-label='Attach file' {...ghost} onClick={() => fileRef.current?.click()} style={{ flexShrink: 0, marginBlockEnd: 'var(--spacing-5)' }}>
-                <Icon size='sm'><PaperclipIcon /></Icon>
-              </Button>
-              <TextArea
-                ref={composerRef}
-                rows={Math.min(lines, 6)}
-                fullWidth
-                aria-label={`Message ${title}`}
-                placeholder='Write a message'
-                value={draft}
-                onChange={changeDraft}
-                onKeyDown={onComposerKeyDown}
-                style={{ minWidth: 0, maxHeight: 160, resize: 'none', fieldSizing: 'content' } as CSSProperties}
-              />
-              <Button square size='xs' type='submit' aria-label='Send message' disabled={draft.trim() === ''} style={{ flexShrink: 0, marginBlockEnd: 'var(--spacing-5)' }}>
-                <Icon size='sm' className='chat-mirror'><SendHorizontalIcon /></Icon>
-              </Button>
             </div>
-          </form>
-        </section>
+
+            <form onSubmit={submit} style={{ display: 'grid', gap: 'var(--spacing-2)', padding: 'var(--spacing-2) var(--spacing-8) var(--spacing-8)' }}>
+              <Text size={1} className='chat-muted' style={{ display: 'flex', alignItems: 'center', gap: 'var(--spacing-3)', minBlockSize: 'var(--line-height-1)', paddingInlineStart: 'var(--spacing-2)' }}>
+                {typing?.conversation === activeId && (
+                  <>
+                    <span aria-hidden='true' style={{ display: 'inline-flex', gap: 'var(--spacing-1)' }}>
+                      {[0, 1, 2].map((dot) => (
+                        <span key={dot} className='chat-typing-dot' style={{ inlineSize: 'var(--spacing-2)', blockSize: 'var(--spacing-2)', borderRadius: '50%', background: 'currentColor' }} />
+                      ))}
+                    </span>
+                    {`${firstName(typing.person)} is typing…`}
+                  </>
+                )}
+              </Text>
+              <div style={{ display: 'flex', alignItems: 'flex-end', gap: 'var(--spacing-3)' }}>
+                <FileField onChangeFiles={attach}>
+                  <FileFieldTrigger square size='xs' {...ghost} style={{ flexShrink: 0, marginBlockEnd: 'var(--spacing-5)' }}>
+                    <FileFieldInput ref={fileRef} aria-label='Attach file' />
+                    <Icon size='sm'><PaperclipIcon /></Icon>
+                  </FileFieldTrigger>
+                </FileField>
+                <TextArea
+                  ref={composerRef}
+                  rows={Math.min(lines, 6)}
+                  fullWidth
+                  aria-label={`Message ${title}`}
+                  placeholder='Write a message'
+                  value={draft}
+                  onChange={changeDraft}
+                  onKeyDown={onComposerKeyDown}
+                  style={{ minWidth: 0, maxHeight: 160, resize: 'none', fieldSizing: 'content' } as CSSProperties}
+                />
+                <Button square size='xs' type='submit' aria-label='Send message' disabled={draft.trim() === ''} style={{ flexShrink: 0, marginBlockEnd: 'var(--spacing-5)' }}>
+                  <Icon size='sm' className='chat-mirror'><SendHorizontalIcon /></Icon>
+                </Button>
+              </div>
+            </form>
+            <div className='chat-drop-hint' aria-hidden='true'>
+              <Icon size='lg'><UploadIcon /></Icon>
+              {`Drop a file to send it to ${title}`}
+            </div>
+          </section>
+        </FileTarget>
       </div>
       <VisuallyHidden asChild>
         <div aria-live='polite'>{announcement}</div>

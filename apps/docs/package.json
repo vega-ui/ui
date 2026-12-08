@@ -13,6 +13,7 @@
     "site:check": "node --experimental-strip-types scripts/check-site.mts"
   },
   "dependencies": {
+    "@vega-ui/hooks": "workspace:*",
     "@vega-ui/i18n": "workspace:*",
     "@vega-ui/icons": "workspace:*",
     "@vega-ui/react": "workspace:*",

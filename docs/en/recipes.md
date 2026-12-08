@@ -34,6 +34,7 @@ Each component page has the recipe in its "Your Own Component" section.
 - [NumberField](./components/number-field/index.md#your-own-component): `MyNumberField`
 - [PhoneField](./components/phone-field/index.md#your-own-component): `MyPhoneField`
 - [PinField](./components/pin-field/index.md#your-own-component): `MyPinField`
+- [FileField](./components/file-field/index.md#your-own-component): `MyFileField`
 - [Fieldset](./components/fieldset/index.md#your-own-component): `MyFieldset`
 
 ### Date inputs
@@ -68,6 +69,7 @@ Each component page has the recipe in its "Your Own Component" section.
 - [Table](./components/table/index.md#your-own-component): `MyTableSortHeading`
 - [Tabs](./components/tabs/index.md#your-own-component): `MyTabs`
 - [Pagination](./components/pagination/index.md#your-own-component): `MyPagination`
+- [Attachment](./components/attachment/index.md#your-own-component): `MyAttachment`
 
 ### Status and feedback
 

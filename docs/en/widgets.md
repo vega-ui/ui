@@ -84,7 +84,7 @@ const removing = listening<TagListSnapshot>([key.delete, key.backspace], (state)
 ```
 
 - `listening(inputs, step)` declares the browser inputs the step reads. The adapter listens only to the events that give a declared input, so a key no step declares stays with the browser.
-- `handled` prevents the browser default, `keep` leaves it, `undefined` passes the input to the next step.
+- `handled` prevents the browser default, `keep` leaves it, `undefined` passes the input to the next step. On `fileDrag.over` both prevent it, so the browser never opens the files: `handled` allows the drop and `keep` refuses it.
 - The step does not remove anything: the tags belong to the parent. `act.emit('remove', key)` calls `onRemove(key)` from the options after the commit.
 
 ### 4. Output
@@ -240,6 +240,7 @@ An input is a value, never a string: `key.enter`, `key.with(key.a, mod.mod)`, `n
 - **Keys and directions.** The adapter turns the arrows into `nav.forward`, `nav.backward`, `nav.up` and `nav.down` by `aria-orientation` and the writing direction of the root, so a step never knows about RTL. Declare `nav.*` for a list and `key.*` for a key that means the same in every direction.
 - **Pointer.** `pointer.down`, `press`, `drag`, `dragOver`, `release`, `cancel`, `hover`, `enter`, `leave`, `wheel` and `spin` carry the `key` of the item and the `part` they hit.
 - **Browser.** `browser.toggle` after a popover or a dialog opened or closed, `browser.cancel` / `close` / `submit` of a `<dialog>`, `browser.reset` after a form reset, `browser.reveal` when find in page is about to reveal a part with `hidden="until-found"`, `browser.contextMenu` from a right click, a long press or the context menu key, with the `point` and the `part`, `browser.inactive` when the window loses the focus or the tab is hidden and `browser.active` when the page is in use again, only for a widget that declares them, `browser.animationEnd` and `browser.flushed` as answers to actions.
+- **Files.** `fileDrag.enter` with the MIME types of the dragged files as `fileTypes`, `fileDrag.over`, `fileDrag.leave` and `fileDrag.drop` with the dropped `files`, for drags that carry files only and once per part across its children. `clipboard.paste` with the `files` of a paste while the focus is inside the root, only when the clipboard holds files, so a paste of text stays with the browser. `text.change` of a file input carries its `files`.
 - **Lifecycle.** `lifecycle.connect` once the adapter is connected and the items are registered; `lifecycle.options` when the parent changes a value it controls or an option in `follows`, with `changed`, the names that changed.
 - `defineInput(type, name)` declares an input of a kind of your own for an adapter of your own.
 
@@ -290,6 +291,7 @@ An action is data the adapter executes after the commit, so a step stays pure:
 - **Geometry:** `measure(request)` answers with `measure.done` and plain numbers per part and per item. Measure only when the step needs it: the adapter reads every request of the moment at once, after the DOM shows the new state.
 - **Animations:** `awaitAnimations(part)` answers with `browser.animationEnd`, `awaitAnimationsAt(key)` the same for an item, with its `key`, `flushStyles(part)` with `browser.flushed`, `scrub(part, ...)` seeks a paused animation by a drag, `animateHeight(part, open)`.
 - **Text:** `setText(part, value, selection)` writes a masked text, `commitText(part, value)` also dispatches `change`, `commit(part)` dispatches only `change`.
+- **Files:** `setFiles(part, files)` writes the files into a file input and dispatches `input` and `change`, like a choice in the picker.
 - **Pointer and keys:** `claimPointer()` keeps a touch drag from scrolling the page and swallows the click that ends it; `watchKeys()` / `unwatchKeys()` deliver keys pressed anywhere on the page, like Escape for a tooltip opened by hover.
 - **Outside:** `click(key)`, `emit(name, value)` calls `on<Name>` from the options, `send(part, input)` delivers an input to every widget whose root is that part, `sendAt(key, input)` to the widget whose root is the item `key` or holds it.
 

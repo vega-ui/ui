@@ -43,8 +43,8 @@
 
 /* textField/active */
 
-.field:has(input:active),
-.field:has(input:focus-visible) {
+.field:has(input:not([type='file']):active),
+.field:has(input:not([type='file']):focus-visible) {
     outline-color: var(--color-primary-500);
 }
 

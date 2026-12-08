@@ -4,40 +4,27 @@
 
 ### Basic: row actions behind an icon button
 
-The actions of a file row sit behind a "⋯" `Button` with `square`. The button has no text, so `aria-label` names it, and the trigger names the menu too. `placement='bottom-end'` lines the menu up with the end of the row, and each item reports its result in the row.
+The actions of a file row, an [Attachment](../attachment/), sit behind a "⋯" `Button` with `square`. The button has no text, so `aria-label` names it, and the trigger names the menu too. `placement='bottom-end'` lines the menu up with the end of the row, and each item reports its result in the row.
 
 <!-- example: menu/row-actions.tsx -->
 ```tsx
 import { useState } from 'react';
-import { Button, Icon, Menu, MenuContent, MenuItem, MenuTrigger, Separator, Text } from '@vega-ui/react';
-import { EllipsisIcon } from '@vega-ui/icons';
+import { Attachment, AttachmentThumbnail, Button, Icon, Menu, MenuContent, MenuItem, MenuTrigger, Separator, Text } from '@vega-ui/react';
+import { EllipsisIcon, FileTextIcon } from '@vega-ui/icons';
 
 export default function RowActions() {
   const [status, setStatus] = useState('Edited 2 hours ago');
 
   return (
-    <div
-      style={{
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'space-between',
-        gap: 'var(--spacing-6)',
-        boxSizing: 'border-box',
-        width: '100%',
-        maxWidth: 420,
-        padding: 'var(--spacing-6) var(--spacing-6) var(--spacing-6) var(--spacing-8)',
-        background: 'var(--surface-primary)',
-        border: '1px solid var(--separator-opaque)',
-        borderRadius: 'var(--radius-5)',
-      }}
-    >
-      <div style={{ display: 'grid', minWidth: 0 }}>
-        <Text size={3} fontWeight={500}>Q3 report.pdf</Text>
-        <Text size={2} role='status' style={{ color: 'var(--label-secondary)' }}>{status}</Text>
+    <Attachment style={{ width: '100%', maxWidth: 420 }}>
+      <AttachmentThumbnail><Icon><FileTextIcon /></Icon></AttachmentThumbnail>
+      <div style={{ display: 'grid', flex: 1, minWidth: 0 }}>
+        <Text size={2}>Q3 report.pdf</Text>
+        <Text size={1} role='status' style={{ color: 'var(--label-secondary)' }}>{status}</Text>
       </div>
       <Menu placement='bottom-end' size='sm'>
         <MenuTrigger asChild>
-          <Button square size='sm' aria-label='Actions for Q3 report.pdf' variant='secondary' appearance='ghost' style={{ flexShrink: 0 }}>
+          <Button square size='xs' aria-label='Actions for Q3 report.pdf' variant='secondary' appearance='ghost' style={{ flexShrink: 0 }}>
             <Icon><EllipsisIcon /></Icon>
           </Button>
         </MenuTrigger>
@@ -49,7 +36,7 @@ export default function RowActions() {
           <MenuItem style={{ color: 'var(--color-error)' }} onClick={() => setStatus('Moved to trash')}>Move to trash</MenuItem>
         </MenuContent>
       </Menu>
-    </div>
+    </Attachment>
   );
 }
 ```
@@ -180,13 +167,13 @@ export default function ViewOptions() {
 
 ### Controlled/Stateful: row highlighted while its menu is open
 
-Each row controls its menu through `open` and `onChangeOpen`, and the parent keeps which row's menu is open to highlight that row. Opening another row's menu closes the first one through the browser, so `onChangeOpen(false)` of the first row only clears the state when it still points at that row.
+Each [Attachment](../attachment/) row controls its menu through `open` and `onChangeOpen`, and the parent keeps which row's menu is open to highlight that row with the pressed fill. Opening another row's menu closes the first one through the browser, so `onChangeOpen(false)` of the first row only clears the state when it still points at that row.
 
 <!-- example: menu/file-list-open-state.tsx -->
 ```tsx
 import { useState } from 'react';
-import { Button, Icon, Menu, MenuContent, MenuItem, MenuTrigger, Text } from '@vega-ui/react';
-import { EllipsisIcon } from '@vega-ui/icons';
+import { Attachment, AttachmentThumbnail, Button, Icon, Menu, MenuContent, MenuItem, MenuTrigger, Text } from '@vega-ui/react';
+import { EllipsisIcon, FileIcon } from '@vega-ui/icons';
 
 const files = [
   { id: 'brief', name: 'Campaign brief.docx', meta: 'Edited 2 hours ago' },
@@ -207,37 +194,29 @@ export default function FileListOpenState() {
   };
 
   return (
-    <ul style={{ display: 'grid', gap: 'var(--spacing-1)', margin: 0, padding: 0, listStyle: 'none', width: '100%', maxWidth: 420 }}>
+    <ul style={{ display: 'grid', gap: 'var(--spacing-3)', margin: 0, padding: 0, listStyle: 'none', width: '100%', maxWidth: 420 }}>
       {files.map((file) => (
-        <li
-          key={file.id}
-          style={{
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'space-between',
-            gap: 'var(--spacing-6)',
-            padding: 'var(--spacing-4) var(--spacing-4) var(--spacing-4) var(--spacing-8)',
-            borderRadius: 'var(--radius-4)',
-            background: openFile === file.id ? 'var(--fills-secondary)' : 'transparent',
-          }}
-        >
-          <div style={{ display: 'grid', minWidth: 0 }}>
-            <Text size={3} fontWeight={500}>{file.name}</Text>
-            <Text size={2} style={{ color: 'var(--label-secondary)' }}>{file.meta}</Text>
-          </div>
-          <Menu placement='bottom-end' size='sm' open={openFile === file.id} onChangeOpen={(open) => changeOpen(file.id, open)}>
-            <MenuTrigger asChild>
-              <Button square size='sm' aria-label={`Actions for ${file.name}`} variant='secondary' appearance='ghost' style={{ flexShrink: 0 }}>
-                <Icon><EllipsisIcon /></Icon>
-              </Button>
-            </MenuTrigger>
-            <MenuContent>
-              <MenuItem>Open</MenuItem>
-              <MenuItem>Share</MenuItem>
-              <MenuItem>Download</MenuItem>
-            </MenuContent>
-          </Menu>
-        </li>
+        <Attachment key={file.id} asChild style={openFile === file.id ? { background: 'var(--fills-tertiary-active)' } : undefined}>
+          <li>
+            <AttachmentThumbnail><Icon><FileIcon /></Icon></AttachmentThumbnail>
+            <div style={{ display: 'grid', flex: 1, minWidth: 0 }}>
+              <Text size={2}>{file.name}</Text>
+              <Text size={1} style={{ color: 'var(--label-secondary)' }}>{file.meta}</Text>
+            </div>
+            <Menu placement='bottom-end' size='sm' open={openFile === file.id} onChangeOpen={(open) => changeOpen(file.id, open)}>
+              <MenuTrigger asChild>
+                <Button square size='xs' aria-label={`Actions for ${file.name}`} variant='secondary' appearance='ghost' style={{ flexShrink: 0 }}>
+                  <Icon><EllipsisIcon /></Icon>
+                </Button>
+              </MenuTrigger>
+              <MenuContent>
+                <MenuItem>Open</MenuItem>
+                <MenuItem>Share</MenuItem>
+                <MenuItem>Download</MenuItem>
+              </MenuContent>
+            </Menu>
+          </li>
+        </Attachment>
       ))}
     </ul>
   );

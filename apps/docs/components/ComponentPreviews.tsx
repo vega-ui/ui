@@ -11,6 +11,8 @@ import {
   Alert,
   AlertContent,
   AlertIcon,
+  Attachment,
+  AttachmentThumbnail,
   Avatar,
   AvatarFallback,
   AvatarStack,
@@ -103,6 +105,12 @@ import {
   DrawerTrigger,
   Fieldset,
   FieldsetLegend,
+  FileField,
+  FileFieldClear,
+  FileFieldInput,
+  FileFieldTrigger,
+  FileFieldValue,
+  FileTarget,
   Grid,
   GridCell,
   GridRow,
@@ -240,6 +248,7 @@ import {
   ClockIcon,
   EyeIcon,
   EyeOffIcon,
+  FileTextIcon,
   Heart,
   ItalicIcon,
   MicOffIcon,
@@ -251,6 +260,7 @@ import {
   TextAlignEndIcon,
   TextAlignStartIcon,
   UnderlineIcon,
+  UploadIcon,
   XIcon,
 } from '@vega-ui/icons';
 import styles from './ComponentPreviews.module.css';
@@ -764,6 +774,37 @@ export const PREVIEWS: Record<string, Preview> = {
       </div>
     ),
   },
+  'file-field': {
+    node: (
+      <div className={styles.field}>
+        <Label htmlFor='preview-file'>Resume</Label>
+        <FileField accept='.pdf'>
+          <TextField>
+            <FileFieldTrigger variant='secondary' appearance='ghost'>
+              <FileFieldInput id='preview-file' name='resume' />
+              Choose file
+            </FileFieldTrigger>
+            <FileFieldValue placeholder='No file chosen' />
+            <FileFieldClear square aria-label='Clear resume'><Icon size='xs'><XIcon /></Icon></FileFieldClear>
+          </TextField>
+        </FileField>
+      </div>
+    ),
+  },
+  'file-target': {
+    node: (
+      <FileTarget className={styles.fileTarget} accept='image/*' multiple>
+        <Icon size='lg' className={styles.secondary}><UploadIcon /></Icon>
+        <Text size={2} className={styles.secondary}>Drop or paste images here</Text>
+        <FileField accept='image/*' multiple>
+          <FileFieldTrigger size='xs' variant='secondary' appearance='ghost'>
+            <FileFieldInput name='photos' />
+            Browse
+          </FileFieldTrigger>
+        </FileField>
+      </FileTarget>
+    ),
+  },
   'password-field': {
     node: (
       <div className={styles.field}>
@@ -1253,6 +1294,20 @@ export const PREVIEWS: Record<string, Preview> = {
     ),
   },
   spinner: { node: <Spinner size={6} aria-label='Loading' /> },
+  attachment: {
+    node: (
+      <Attachment className={styles.wide}>
+        <AttachmentThumbnail><Icon><FileTextIcon /></Icon></AttachmentThumbnail>
+        <div className={styles.attachmentText}>
+          <Text size={2} className={styles.truncate}>quarterly-report.pdf</Text>
+          <Text size={1} className={styles.secondary}>2.4 MB</Text>
+        </div>
+        <Button size='xs' square variant='secondary' appearance='ghost' aria-label='Remove quarterly-report.pdf' style={CLOSE_STYLE}>
+          <Icon size='xs'><XIcon strokeWidth={2.5} /></Icon>
+        </Button>
+      </Attachment>
+    ),
+  },
   avatar: { node: <Avatar size='lg'><AvatarFallback>JD</AvatarFallback></Avatar> },
   'avatar-stack': {
     node: (

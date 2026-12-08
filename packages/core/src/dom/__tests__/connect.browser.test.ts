@@ -3,7 +3,7 @@ import { connect, createElements } from '..'
 import { act } from '../../step'
 import { createWidget, defineWidget } from '../../widget'
 import { handled, keep, listening } from '../../step'
-import { browser, command, createInput, focus, key, layout, Measured, measure, nav, pointer as pointerInput, scroll, text, TextState } from '../../input'
+import { browser, clipboard, command, createInput, fileDrag, focus, key, layout, Measured, measure, nav, pointer as pointerInput, scroll, text, TextState } from '../../input'
 import { fruits, listbox, shape } from '../../__tests__/fixtures/listbox'
 import { Part } from '../../output'
 import { emptyCollection } from '../../collection'
@@ -872,6 +872,147 @@ describe('Critical User Paths', () => {
 
     expect(field.value).toBe('picked')
     expect(onChange).toHaveBeenCalledTimes(2)
+  })
+
+  it('hands a step the files a file input holds', () => {
+    const input = Object.assign(document.createElement('input'), { type: 'file', multiple: true })
+    document.body.appendChild(input)
+    const elements = createElements<string>()
+    elements.setRoot(input)
+
+    const chosen: (readonly File[] | undefined)[] = []
+    const choosing = defineWidget({
+      state: shape,
+      step: [listening([text.change], (state, input) => {
+        if (input.is(text.change)) chosen.push(input.files)
+        return keep(state)
+      })],
+    })
+    const connection = connect(createWidget(choosing, { items: fruits, mode: 'single' } as Options, { id: 'widget', strict: true }), elements)
+    connection.listen(input)
+
+    const transfer = new DataTransfer()
+    transfer.items.add(new File(['a'], 'a.txt'))
+    transfer.items.add(new File(['bb'], 'b.txt'))
+    input.files = transfer.files
+    input.dispatchEvent(new Event('input', { bubbles: true }))
+
+    expect(chosen.map((files) => files?.map((file) => file.name))).toEqual([['a.txt', 'b.txt']])
+    connection.disconnect()
+    input.remove()
+  })
+
+  it('reports a drag of files once on entering and leaving a part across its children, and the dropped files, ignoring drags of anything else', () => {
+    const root = document.createElement('div')
+    const zone = document.createElement('div')
+    const child = document.createElement('span')
+    zone.append(child)
+    root.append(zone)
+    document.body.appendChild(root)
+    const elements = createElements<string>()
+    elements.setRoot(root)
+    elements.setPart('zone', zone)
+
+    const heard: string[] = []
+    const dragging = defineWidget({
+      state: shape,
+      step: [listening([fileDrag.enter, fileDrag.over, fileDrag.leave, fileDrag.drop], (state, input) => {
+        heard.push(`${input.name}:${input.part}:${input.fileTypes?.join() ?? ''}${input.files?.map((file) => file.name).join() ?? ''}`)
+        return handled(state)
+      })],
+    })
+    const connection = connect(createWidget(dragging, { items: fruits, mode: 'single' } as Options, { id: 'widget', strict: true }), elements)
+    connection.listen(root)
+
+    const drag = (target: Element, type: string, withFiles = true) => {
+      const transfer = new DataTransfer()
+      if (withFiles) transfer.items.add(new File(['a'], 'a.png', { type: 'image/png' }))
+      else transfer.setData('text/plain', 'text')
+      const event = new DragEvent(type, { bubbles: true, cancelable: true, dataTransfer: transfer })
+      target.dispatchEvent(event)
+      return event
+    }
+
+    drag(zone, 'dragenter')
+    drag(child, 'dragenter')
+    drag(zone, 'dragleave')
+    drag(child, 'dragleave')
+    drag(zone, 'dragenter', false)
+    expect(heard).toEqual(['enter:zone:image/png', 'leave:zone:'])
+
+    drag(zone, 'dragenter')
+    expect(drag(zone, 'dragover').defaultPrevented).toBe(true)
+    expect(drag(zone, 'drop').defaultPrevented).toBe(true)
+    expect(heard.slice(2)).toEqual(['enter:zone:image/png', 'over:zone:', 'leave:zone:', 'drop:zone:a.png'])
+
+    connection.disconnect()
+    root.remove()
+  })
+
+  it('lets files be dropped where the widget handles the drag and refuses the drop it keeps, still keeping the page from opening the files', () => {
+    const root = document.createElement('div')
+    document.body.appendChild(root)
+    const elements = createElements<string>()
+    elements.setRoot(root)
+
+    let refusing = false
+    const target = defineWidget({
+      state: shape,
+      step: [listening([fileDrag.over], (state) => (refusing ? keep(state) : handled(state)))],
+    })
+    const connection = connect(createWidget(target, { items: fruits, mode: 'single' } as Options, { id: 'widget', strict: true }), elements)
+    connection.listen(root)
+
+    const dragOver = () => {
+      const event = new DragEvent('dragover', { bubbles: true, cancelable: true })
+      Object.defineProperty(event, 'dataTransfer', { value: { types: ['Files'], items: [], dropEffect: 'none' } })
+      root.dispatchEvent(event)
+      return event
+    }
+
+    const accepted = dragOver()
+    expect(accepted.defaultPrevented).toBe(true)
+    expect(accepted.dataTransfer?.dropEffect).toBe('copy')
+
+    refusing = true
+    const refused = dragOver()
+    expect(refused.defaultPrevented).toBe(true)
+    expect(refused.dataTransfer?.dropEffect).toBe('none')
+
+    connection.disconnect()
+    root.remove()
+  })
+
+  it('hands a step the pasted files and leaves a paste of text alone', () => {
+    const root = document.createElement('div')
+    document.body.appendChild(root)
+    const elements = createElements<string>()
+    elements.setRoot(root)
+
+    const pasted: string[] = []
+    const pasting = defineWidget({
+      state: shape,
+      step: [listening([clipboard.paste], (state, input) => {
+        pasted.push(input.files?.map((file) => file.name).join() ?? '')
+        return handled(state)
+      })],
+    })
+    const connection = connect(createWidget(pasting, { items: fruits, mode: 'single' } as Options, { id: 'widget', strict: true }), elements)
+    connection.listen(root)
+
+    const paste = (withFile: boolean) => {
+      const event = new ClipboardEvent('paste', { bubbles: true, cancelable: true })
+      Object.defineProperty(event, 'clipboardData', { value: { files: withFile ? [new File(['a'], 'a.png', { type: 'image/png' })] : [] } })
+      root.dispatchEvent(event)
+      return event
+    }
+
+    expect(paste(false).defaultPrevented).toBe(false)
+    expect(paste(true).defaultPrevented).toBe(true)
+    expect(pasted).toEqual(['a.png'])
+
+    connection.disconnect()
+    root.remove()
   })
 
   it('hands the caret keys and the selection of a text field that is the root itself to the widget', async () => {

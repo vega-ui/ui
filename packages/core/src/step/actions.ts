@@ -58,6 +58,7 @@ export type Action<Key = unknown, PartName extends string = string> =
   | { readonly type: 'animateScroll'; readonly part: PartName; readonly to: ScrollToOptions }
   | { readonly type: 'setText'; readonly part: PartName; readonly value: string; readonly selection?: readonly [number, number]; readonly commit?: boolean }
   | { readonly type: 'commit'; readonly part: PartName }
+  | { readonly type: 'setFiles'; readonly part: PartName; readonly files: readonly File[] }
   | { readonly type: 'emit'; readonly name: string; readonly value: unknown }
 
 export const act = {
@@ -94,6 +95,7 @@ export const act = {
   setText: <PartName extends string>(part: PartName, value: string, selection?: readonly [number, number]): Action<never, PartName> => ({ type: 'setText', part, value, selection }),
   commitText: <PartName extends string>(part: PartName, value: string): Action<never, PartName> => ({ type: 'setText', part, value, commit: true }),
   commit: <PartName extends string>(part: PartName): Action<never, PartName> => ({ type: 'commit', part }),
+  setFiles: <PartName extends string>(part: PartName, files: readonly File[]): Action<never, PartName> => ({ type: 'setFiles', part, files }),
   emit: (name: string, value: unknown): Action<never, never> => ({ type: 'emit', name, value }),
 }
 

@@ -158,7 +158,7 @@ const close = (state: ToastRegionSnapshot, toastKey: string, swipe?: SwipeOut): 
   if (state.focusedToast !== toastKey) return keep(next, actions)
 
   const neighbor = shown[index] ?? shown[index - 1]
-  if (!neighbor) return keep(shape.focusedToast.set(next, null), [...actions, act.restoreFocus()])
+  if (!neighbor) return keep(shape.focusedToast.set(shape.focusInside.set(next, false), null), [...actions, act.restoreFocus()])
 
   return keep(shape.focusedToast.set(next, neighbor.key), [...actions, act.focusInside(neighbor.key, 'first')])
 }

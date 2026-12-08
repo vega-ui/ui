@@ -38,3 +38,24 @@
     transition: none;
   }
 }
+
+.helpCenterMessage {
+  border-radius: var(--radius-4);
+  outline: 2px solid transparent;
+  outline-offset: var(--spacing-4);
+  transition: outline-color 160ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.helpCenterMessage[data-dragging] {
+  outline-color: var(--color-primary-500);
+}
+
+.helpCenterMessage[data-rejecting] {
+  outline-color: var(--color-error);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .helpCenterMessage {
+    transition: none;
+  }
+}

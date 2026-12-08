@@ -472,6 +472,8 @@ export default function NewMessage() {
 ```tsx
 import { useEffect, useId, useState, type CSSProperties } from 'react';
 import {
+  Attachment,
+  AttachmentThumbnail,
   Button,
   Icon,
   Progress,
@@ -645,63 +647,42 @@ export default function UploadErrorExample() {
             {fresh ? 'Upload 3 files' : 'Upload again'}
           </Button>
         </header>
-        <ul style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', margin: 0, padding: 0, listStyle: 'none' }}>
-          {uploads.map((upload, index) => {
+        <ul aria-label='Uploads' style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: 'var(--spacing-3)', margin: 0, padding: 'var(--spacing-4)', listStyle: 'none' }}>
+          {uploads.map((upload) => {
             const failed = upload.status === 'failed';
             const kind = kinds[upload.kind];
 
             return (
-              <li
-                key={upload.name}
-                style={{
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: 'var(--spacing-6)',
-                  padding: 'var(--spacing-6) var(--spacing-4) var(--spacing-6) var(--spacing-8)',
-                  borderTop: index > 0 ? '1px solid var(--separator-opaque)' : undefined,
-                }}
-              >
-                <span
-                  aria-hidden='true'
-                  style={{
-                    display: 'grid',
-                    placeItems: 'center',
-                    flexShrink: 0,
-                    width: 32,
-                    height: 32,
-                    borderRadius: 'var(--radius-3)',
-                    color: kind.color,
-                    background: `color-mix(in oklch, ${kind.color} 14%, transparent)`,
-                  }}
-                >
-                  <Icon size='sm'>{kind.icon}</Icon>
-                </span>
-                <div style={{ display: 'grid', gap: 'var(--spacing-3)', flex: 1, minWidth: 0 }}>
-                  <div style={{ display: 'grid' }}>
-                    <Text size={2} fontWeight={500} style={oneLine}>{upload.name}</Text>
-                    <Text size={1} style={{ ...oneLine, fontVariantNumeric: 'tabular-nums', color: failed ? 'var(--color-error)' : 'var(--label-secondary)' }}>
-                      {statusText(upload)}
-                    </Text>
+              <Attachment key={upload.name} asChild aria-busy={upload.status === 'uploading'} aria-invalid={failed} style={{ backgroundColor: 'transparent', boxShadow: 'none' }}>
+                <li>
+                  <AttachmentThumbnail><Icon style={{ color: kind.color }}>{kind.icon}</Icon></AttachmentThumbnail>
+                  <div style={{ display: 'grid', gap: 'var(--spacing-3)', flex: 1, minWidth: 0 }}>
+                    <div style={{ display: 'grid' }}>
+                      <Text size={2} style={oneLine}>{upload.name}</Text>
+                      <Text size={1} style={{ ...oneLine, fontVariantNumeric: 'tabular-nums', color: failed ? 'var(--color-error)' : 'var(--label-secondary)' }}>
+                        {statusText(upload)}
+                      </Text>
+                    </div>
+                    <Progress
+                      value={upload.progress}
+                      valueText={failed ? `Failed at ${upload.progress}%` : `${upload.progress}%`}
+                      aria-label={upload.name}
+                      size='sm'
+                      fullWidth
+                      style={failed ? { '--progress-track-color': 'var(--color-error)' } as CSSProperties : undefined}
+                    >
+                      <ProgressTrack />
+                    </Progress>
                   </div>
-                  <Progress
-                    value={upload.progress}
-                    valueText={failed ? `Failed at ${upload.progress}%` : `${upload.progress}%`}
-                    aria-label={upload.name}
-                    size='sm'
-                    fullWidth
-                    style={failed ? { '--progress-track-color': 'var(--color-error)' } as CSSProperties : undefined}
-                  >
-                    <ProgressTrack />
-                  </Progress>
-                </div>
-                <div style={{ display: 'grid', placeItems: 'center', flexShrink: 0, width: 32 }}>
-                  {failed && (
-                    <Button square size='xs' {...quiet} aria-label={`Retry ${upload.name}`} onClick={() => retry(upload)}>
-                      <Icon size='sm'><RotateCwIcon /></Icon>
-                    </Button>
-                  )}
-                </div>
-              </li>
+                  <div style={{ display: 'grid', placeItems: 'center', flexShrink: 0, width: 32 }}>
+                    {failed && (
+                      <Button square size='xs' {...quiet} aria-label={`Retry ${upload.name}`} onClick={() => retry(upload)}>
+                        <Icon size='sm'><RotateCwIcon /></Icon>
+                      </Button>
+                    )}
+                  </div>
+                </li>
+              </Attachment>
             );
           })}
         </ul>

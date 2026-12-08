@@ -1,0 +1,16 @@
+.thumbnail {
+    --attachment-thumbnail-size: var(--spacing-22);
+    --icon-size: calc(var(--attachment-thumbnail-size) / 3);
+
+    position: relative;
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    width: var(--attachment-thumbnail-size);
+    height: var(--attachment-thumbnail-size);
+    border-radius: var(--radius-3);
+    background-color: var(--fills-secondary);
+    color: var(--label-secondary);
+}

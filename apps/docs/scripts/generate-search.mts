@@ -10,11 +10,14 @@ const outputDir = path.join(process.cwd(), 'generated');
 const KEYWORDS: Record<typeof LOCALES[number], Record<string, string>> = {
   en: {
     'alert': 'banner callout notice',
+    'attachment': 'file attachment upload preview thumbnail download',
     'badge': 'tag chip label',
     'checkbox': 'check tick',
     'context-menu': 'right click long press menu actions',
     'dialog': 'modal window',
     'drawer': 'side panel',
+    'file-field': 'file input upload attachment attach browse',
+    'file-target': 'drop zone dropzone drag and drop paste upload files',
     'grid': 'table grid spreadsheet picker',
     'indexed-snap-scroller': 'carousel slider',
     'menu': 'dropdown menu button actions more options',
@@ -50,6 +53,7 @@ const KEYWORDS: Record<typeof LOCALES[number], Record<string, string>> = {
   ru: {
     'accordion': 'аккордеон раскрывающиеся секции',
     'alert': 'уведомление предупреждение',
+    'attachment': 'вложение файл превью миниатюра скачать',
     'avatar': 'аватар',
     'avatar-stack': 'группа аватаров',
     'badge': 'бейдж значок метка',
@@ -71,6 +75,8 @@ const KEYWORDS: Record<typeof LOCALES[number], Record<string, string>> = {
     'drawer': 'выдвижная панель',
     'grid': 'таблица данных сетка с выбором пикер',
     'fieldset': 'группа полей',
+    'file-field': 'поле файла файл загрузка вложение',
+    'file-target': 'зона загрузки перетаскивание вставка файлы',
     'heading': 'заголовок',
     'helper-text': 'поясняющий текст подсказка',
     'icon': 'иконка значок',
