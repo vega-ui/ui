@@ -2,7 +2,7 @@ import { PropsWithChildren, Ref, useCallback, useImperativeHandle, useMemo, useS
 import { createInput } from '@vega-ui/core';
 import { useMergeRefs } from '@vega-ui/hooks';
 import { useOutput, useWidget, useSnapshot, widgetEnvironment } from '../internals/widget';
-import { csx } from '@vega-ui/utils';
+import { csx, parseISODate } from '@vega-ui/utils';
 import { addISODays, CalendarSystem, DAYS_IN_WEEK, getCalendarMonthStart, getFirstDayOfWeek, getISOWeekStart, gregorianCalendar } from '@vega-ui/i18n';
 import { GridKeys, GridItemSize, GridItemVariant, GridProps, GridApiRef, GridSelection } from '../Grid';
 import { eraseKey, GridProvider } from '../Grid/contexts'
@@ -150,7 +150,11 @@ export const DayPicker = <SelectionMode extends GridSelection = 'single'>({
   const [widget] = useState(() => createPeriodPicker(dayRules))
   const weekStartsOn = getFirstDayOfWeek(locale)
   const weeks = granularity === 'week'
-  const unitOf = useMemo(() => (weeks ? (date: string) => getISOWeekStart(date, weekStartsOn) : undefined), [weeks, weekStartsOn])
+  const unitOf = useMemo(() => {
+    if (!weeks) return undefined
+
+    return (key: string) => (parseISODate(key) ? getISOWeekStart(key, weekStartsOn) : undefined)
+  }, [weeks, weekStartsOn])
 
   const handle = useWidget(widget, (entries: readonly GridEntry<string>[]) => ({
     entries,

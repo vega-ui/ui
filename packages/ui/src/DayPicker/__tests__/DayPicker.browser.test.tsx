@@ -125,6 +125,36 @@ describe('DayPicker', () => {
         expect(onChangeValue).toHaveBeenLastCalledWith('2024-01-08');
       });
 
+      it('marks the days of the next month shown in the row of a picked week as selected', async () => {
+        const r = render(<DayPickerTest focusedDate={MONTH} granularity='week' />);
+
+        await userEvent.click(getDay(r, '2024-01-30'));
+
+        await expect.element(getDay(r, '2024-01-31')).toHaveAttribute('data-range', 'between');
+        await expect.element(getDay(r, '2024-02-03')).toHaveAttribute('aria-selected', 'true');
+        await expect.element(getDay(r, '2024-02-03')).toHaveAttribute('data-range', 'end');
+        await expect.element(getDay(r, '2024-02-04')).toHaveAttribute('aria-selected', 'false');
+      });
+
+      it('leaves a week open at the edge of the month on both months when the days of other months are hidden', async () => {
+        const WeekPicker: FC<{ month: string }> = ({ month }) => (
+          <DayPicker focusedDate={month} granularity='week' value='2024-01-28'>
+            <DayPickerLayout month={month} rows={ROWS}>
+              <LabeledCell />
+            </DayPickerLayout>
+          </DayPicker>
+        );
+        const r = render(<WeekPicker month='2024-01-01' />);
+
+        await expect.element(getDay(r, '2024-01-28')).toHaveAttribute('data-range', 'start');
+        await expect.element(getDay(r, '2024-01-31')).toHaveAttribute('data-range', 'between');
+
+        r.rerender(<WeekPicker month='2024-02-01' />);
+
+        await expect.element(getDay(r, '2024-02-01')).toHaveAttribute('data-range', 'between');
+        await expect.element(getDay(r, '2024-02-03')).toHaveAttribute('data-range', 'end');
+      });
+
       it('disables a week by its first day and picks the week of min whole, also when it starts in the previous month', async () => {
         const onChangeValue = vi.fn();
         const r = render(<DayPickerTest focusedDate={MONTH} granularity='week' min='2024-01-03' disabledDates={['2024-01-14']} onChangeValue={onChangeValue} />);
