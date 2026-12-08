@@ -4,7 +4,7 @@
   align-items: center;
   gap: var(--spacing-6);
   padding: var(--spacing-16);
-  border: 2px dashed var(--border-color);
+  border: 1px dashed var(--border-color);
   border-radius: var(--radius-5);
   color: var(--label-secondary);
   text-align: center;
@@ -13,6 +13,7 @@
 }
 
 .photoTarget:where([data-dragging]) {
+  border-style: solid;
   border-color: var(--color-primary-500);
   background-color: color-mix(in oklch, var(--color-primary-500) 8%, transparent);
 }
@@ -23,7 +24,14 @@
 }
 
 .photoTarget:where([data-disabled]) {
+  --text-color: var(--disable-text-color);
   color: var(--disable-text-color);
   border-color: transparent;
   background-color: var(--disable-background-color);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .photoTarget {
+    transition: none;
+  }
 }

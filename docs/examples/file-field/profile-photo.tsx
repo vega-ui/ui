@@ -24,9 +24,9 @@ export default function ProfilePhoto() {
       </Avatar>
       <div style={{ display: 'grid', justifyItems: 'start', gap: 'var(--spacing-3)', minWidth: 0, flex: 1 }}>
         <Text size={2} fontWeight={500}>Profile photo</Text>
-        <FileField onChangeFiles={(files) => setPhoto(files[0])}>
+        <FileField accept='image/*' onChangeFiles={(files) => setPhoto(files[0])}>
           <FileFieldTrigger size='xs' variant='secondary' appearance='ghost'>
-            <FileFieldInput name='photo' accept='image/*' />
+            <FileFieldInput name='photo' />
             {photo ? 'Change photo' : 'Upload photo'}
           </FileFieldTrigger>
         </FileField>

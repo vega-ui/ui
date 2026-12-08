@@ -34,6 +34,7 @@ Vega UI поставляет строительные блоки без икон
 - [NumberField](./components/number-field/index.md#свой-компонент): `MyNumberField`
 - [PhoneField](./components/phone-field/index.md#свой-компонент): `MyPhoneField`
 - [PinField](./components/pin-field/index.md#свой-компонент): `MyPinField`
+- [FileField](./components/file-field/index.md#свой-компонент): `MyFileField`
 - [Fieldset](./components/fieldset/index.md#свой-компонент): `MyFieldset`
 
 ### Ввод дат
@@ -68,6 +69,7 @@ Vega UI поставляет строительные блоки без икон
 - [Table](./components/table/index.md#свой-компонент): `MyTableSortHeading`
 - [Tabs](./components/tabs/index.md#свой-компонент): `MyTabs`
 - [Pagination](./components/pagination/index.md#свой-компонент): `MyPagination`
+- [Attachment](./components/attachment/index.md#свой-компонент): `MyAttachment`
 
 ### Статусы и обратная связь
 

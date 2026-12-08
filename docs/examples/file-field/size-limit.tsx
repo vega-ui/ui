@@ -1,4 +1,4 @@
-import { Attachment, AttachmentThumbnail, FileField, FileFieldInput, FileFieldTrigger, HelperText, Icon, Label, Text } from '@vega-ui/react';
+import { Attachment, AttachmentImage, AttachmentThumbnail, FileField, FileFieldInput, FileFieldTrigger, HelperText, Icon, Label, Text } from '@vega-ui/react';
 import { ImageIcon, UploadIcon } from '@vega-ui/icons';
 import { formatFileSize } from '@vega-ui/i18n';
 import { useId, useRef, useState } from 'react';
@@ -22,14 +22,14 @@ export default function SizeLimit() {
   return (
     <div style={{ display: 'grid', gap: 'var(--spacing-3)', width: '100%', maxWidth: 320 }}>
       <Label htmlFor={id}>Screenshots</Label>
-      <FileField onChangeFiles={check}>
+      <FileField accept='image/*' multiple onChangeFiles={check}>
         <FileFieldTrigger size='sm' variant='secondary' appearance='ghost'>
           <FileFieldInput
             ref={input}
             id={id}
             name='screenshots'
-            accept='image/*'
-            multiple
+           
+           
             aria-invalid={error !== '' || undefined}
             aria-describedby={`${id}-hint`}
           />
@@ -42,7 +42,7 @@ export default function SizeLimit() {
           {files.map((file, index) => (
             <Attachment key={index} asChild aria-invalid={file.size > LIMIT || undefined}>
               <li>
-                <AttachmentThumbnail file={file}><Icon><ImageIcon /></Icon></AttachmentThumbnail>
+                <AttachmentThumbnail><AttachmentImage file={file} alt='' /><Icon><ImageIcon /></Icon></AttachmentThumbnail>
                 <div style={{ display: 'grid', flex: 1, minWidth: 0 }}>
                   <Text size={2} style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{file.name}</Text>
                   <Text size={1} style={{ color: file.size > LIMIT ? 'var(--color-error)' : 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>

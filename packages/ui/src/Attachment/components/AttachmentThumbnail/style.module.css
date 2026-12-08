@@ -2,6 +2,7 @@
     --attachment-thumbnail-size: var(--spacing-22);
     --icon-size: calc(var(--attachment-thumbnail-size) / 3);
 
+    position: relative;
     display: flex;
     flex-shrink: 0;
     align-items: center;
@@ -12,11 +13,4 @@
     border-radius: var(--radius-3);
     background-color: var(--fills-secondary);
     color: var(--label-secondary);
-}
-
-.thumbnail:where([data-image]) {
-    background-image: var(--attachment-thumbnail-image);
-    background-position: center;
-    background-size: cover;
-    box-shadow: inset 0 0 0 1px var(--separator-non-opaque);
 }

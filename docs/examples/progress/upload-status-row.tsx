@@ -1,4 +1,5 @@
-import { Progress, ProgressTrack, Text } from '@vega-ui/react';
+import { Attachment, AttachmentThumbnail, Icon, Progress, ProgressTrack, Text } from '@vega-ui/react';
+import { FileTextIcon } from '@vega-ui/icons';
 import { useId } from 'react';
 
 export default function UploadStatusRow() {
@@ -8,20 +9,23 @@ export default function UploadStatusRow() {
   const percent = Math.round((uploadedMb / totalMb) * 100);
 
   return (
-    <div style={{ display: 'grid', gap: 'var(--spacing-3)', width: '100%' }}>
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: 'var(--spacing-8)' }}>
-        <Text id={nameId} size={2} fontWeight={500}>quarterly-report.pdf</Text>
-        <Text size={2} style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>{uploadedMb} of {totalMb} MB</Text>
+    <Attachment aria-busy='true' style={{ width: '100%', maxWidth: 360 }}>
+      <AttachmentThumbnail><Icon><FileTextIcon /></Icon></AttachmentThumbnail>
+      <div style={{ display: 'grid', gap: 'var(--spacing-2)', flex: 1, minWidth: 0 }}>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: 'var(--spacing-8)' }}>
+          <Text id={nameId} size={2} style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>quarterly-report.pdf</Text>
+          <Text size={1} style={{ flexShrink: 0, color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>{uploadedMb} of {totalMb} MB</Text>
+        </div>
+        <Progress
+          value={percent}
+          valueText={`${percent}%, ${uploadedMb} of ${totalMb} MB`}
+          aria-labelledby={nameId}
+          size='sm'
+          fullWidth
+        >
+          <ProgressTrack />
+        </Progress>
       </div>
-      <Progress
-        value={percent}
-        valueText={`${percent}%, ${uploadedMb} of ${totalMb} MB`}
-        aria-labelledby={nameId}
-        size='sm'
-        fullWidth
-      >
-        <ProgressTrack />
-      </Progress>
-    </div>
+    </Attachment>
   );
 }

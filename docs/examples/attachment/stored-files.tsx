@@ -1,4 +1,4 @@
-import { Attachment, AttachmentThumbnail, Icon, Text } from '@vega-ui/react';
+import { Attachment, AttachmentImage, AttachmentThumbnail, Icon, Text } from '@vega-ui/react';
 import { DownloadIcon, FileSpreadsheetIcon, FileTextIcon, ImageIcon } from '@vega-ui/icons';
 import { formatFileSize } from '@vega-ui/i18n';
 
@@ -18,7 +18,7 @@ export default function StoredFiles() {
         <li key={file.name}>
           <Attachment asChild>
             <a href={file.thumbnail ?? `data:text/plain,${encodeURIComponent(file.name)}`} download={file.name}>
-              <AttachmentThumbnail src={file.thumbnail}><Icon>{file.icon}</Icon></AttachmentThumbnail>
+              <AttachmentThumbnail><AttachmentImage src={file.thumbnail} alt='' /><Icon>{file.icon}</Icon></AttachmentThumbnail>
               <div style={{ display: 'grid', flex: 1, minWidth: 0 }}>
                 <Text size={2} style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{file.name}</Text>
                 <Text size={1} style={{ color: 'var(--label-secondary)' }}>{formatFileSize(file.size, 'en-US')} · {file.uploaded}</Text>

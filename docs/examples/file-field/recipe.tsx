@@ -17,12 +17,15 @@ interface MyFileFieldProps extends FileFieldInputProps {
   trigger: ReactNode
   clearLabel: string
   placeholder?: string
+  accept?: FileFieldProps['accept']
+  multiple?: FileFieldProps['multiple']
+  disabled?: FileFieldProps['disabled']
   onChangeFiles?: FileFieldProps['onChangeFiles']
 }
 
-export function MyFileField({ trigger, clearLabel, placeholder, onChangeFiles, disabled, ...props }: MyFileFieldProps) {
+export function MyFileField({ trigger, clearLabel, placeholder, accept, multiple, disabled, onChangeFiles, ...props }: MyFileFieldProps) {
   return (
-    <FileField disabled={disabled} onChangeFiles={onChangeFiles}>
+    <FileField accept={accept} multiple={multiple} disabled={disabled} onChangeFiles={onChangeFiles}>
       <TextField>
         <FileFieldTrigger variant='secondary' appearance='ghost'>
           <FileFieldInput {...props} />

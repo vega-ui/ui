@@ -8,10 +8,10 @@ export default function MinimalComposition() {
   return (
     <div style={{ display: 'grid', gap: 'var(--spacing-3)', width: '100%', maxWidth: 320 }}>
       <Label htmlFor={id}>Contract</Label>
-      <FileField>
+      <FileField accept='.pdf'>
         <TextField>
           <FileFieldTrigger variant='secondary' appearance='ghost'>
-            <FileFieldInput id={id} name='contract' accept='.pdf' />
+            <FileFieldInput id={id} name='contract' />
             Choose file
           </FileFieldTrigger>
           <FileFieldValue placeholder='No file chosen' />

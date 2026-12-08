@@ -1,5 +1,6 @@
 import {
   Attachment,
+  AttachmentImage,
   AttachmentThumbnail,
   Button,
   FileField,
@@ -37,9 +38,9 @@ export default function ExpenseReceipts() {
       </div>
       <div style={{ display: 'grid', gap: 'var(--spacing-3)' }}>
         <Label htmlFor={`${id}-receipts`}>Receipts</Label>
-        <FileField onChangeFiles={setReceipts}>
+        <FileField accept='image/*,.pdf' multiple onChangeFiles={setReceipts}>
           <FileFieldTrigger size='sm' variant='secondary' appearance='ghost'>
-            <FileFieldInput id={`${id}-receipts`} name='receipts' accept='image/*,.pdf' multiple required />
+            <FileFieldInput id={`${id}-receipts`} name='receipts' required />
             <Icon size='xs'><PaperclipIcon /></Icon>
             Attach receipts
           </FileFieldTrigger>
@@ -49,7 +50,7 @@ export default function ExpenseReceipts() {
             {receipts.map((file, index) => (
               <Attachment key={index} asChild>
                 <li>
-                  <AttachmentThumbnail file={file}><Icon><FileTextIcon /></Icon></AttachmentThumbnail>
+                  <AttachmentThumbnail><AttachmentImage file={file} alt='' /><Icon><FileTextIcon /></Icon></AttachmentThumbnail>
                   <div style={{ display: 'grid', flex: 1, minWidth: 0 }}>
                     <Text size={2} style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{file.name}</Text>
                     <Text size={1} style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>{formatFileSize(file.size, 'en-US')}</Text>

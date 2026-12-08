@@ -1,5 +1,6 @@
 import {
   Attachment,
+  AttachmentImage,
   AttachmentThumbnail,
   FileField,
   FileFieldClear,
@@ -16,10 +17,10 @@ export default function ChosenFiles() {
   const [files, setFiles] = useState<readonly File[]>([]);
 
   return (
-    <FileField onChangeFiles={setFiles} style={{ display: 'grid', gap: 'var(--spacing-6)', width: '100%', maxWidth: 360 }}>
+    <FileField accept='image/*,.pdf' multiple onChangeFiles={setFiles} style={{ display: 'grid', gap: 'var(--spacing-6)', width: '100%', maxWidth: 360 }}>
       <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--spacing-4)' }}>
         <FileFieldTrigger size='xs' variant='primary' appearance='ghost'>
-          <FileFieldInput name='documents' accept='image/*,.pdf' multiple />
+          <FileFieldInput name='documents' />
           Add documents
         </FileFieldTrigger>
         <FileFieldClear size='xs' variant='secondary' appearance='transparent'>Clear</FileFieldClear>
@@ -30,7 +31,7 @@ export default function ChosenFiles() {
           {files.map((file, index) => (
             <Attachment key={`${file.name}-${index}`} asChild>
               <li>
-                <AttachmentThumbnail file={file}><Icon><FileTextIcon /></Icon></AttachmentThumbnail>
+                <AttachmentThumbnail><AttachmentImage file={file} alt='' /><Icon><FileTextIcon /></Icon></AttachmentThumbnail>
                 <div style={{ display: 'grid', minWidth: 0 }}>
                   <Text size={2} title={file.name} style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{file.name}</Text>
                   <Text size={1} style={{ color: 'var(--label-secondary)' }}>{formatFileSize(file.size, 'en-US')}</Text>

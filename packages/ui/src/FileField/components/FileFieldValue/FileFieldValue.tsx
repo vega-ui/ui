@@ -18,7 +18,12 @@ export interface FileFieldValueProps extends HTMLAttributes<HTMLSpanElement> {
   ref?: Ref<HTMLSpanElement>
 }
 
-/** FileFieldValue shows the names of the files in the input, as a native file input does next to its button, or its `placeholder` while there are none. Inside a TextField it takes the padding and the text size of the field */
+/**
+ * FileFieldValue shows the names of the files in the input, as a native file
+ * input does next to its button, or its `placeholder` while there are none.
+ * It takes the padding and the text size of the `size` of a TextField around
+ * it, `md` outside one.
+ */
 export const FileFieldValue: FC<FileFieldValueProps> = ({ placeholder, className, ...props }) => {
   const { size } = useTextFieldContext()
   const { handle } = useFileFieldContext()

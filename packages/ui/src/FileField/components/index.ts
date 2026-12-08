@@ -1,4 +1,5 @@
 export * from './FileFieldClear'
 export * from './FileFieldInput'
+export * from './FileFieldTarget'
 export * from './FileFieldTrigger'
 export * from './FileFieldValue'

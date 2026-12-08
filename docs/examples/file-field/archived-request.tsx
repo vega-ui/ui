@@ -7,10 +7,10 @@ export default function ArchivedRequest() {
   return (
     <div style={{ display: 'grid', gap: 'var(--spacing-3)', width: '100%', maxWidth: 320 }}>
       <Label htmlFor={id}>Contract</Label>
-      <FileField disabled>
+      <FileField accept='.pdf' disabled>
         <TextField>
           <FileFieldTrigger variant='secondary' appearance='ghost'>
-            <FileFieldInput id={id} name='contract' accept='.pdf' aria-describedby={`${id}-hint`} />
+            <FileFieldInput id={id} name='contract' aria-describedby={`${id}-hint`} />
             Choose file
           </FileFieldTrigger>
           <FileFieldValue placeholder='No file chosen' />

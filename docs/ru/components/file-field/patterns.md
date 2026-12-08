@@ -9,7 +9,7 @@
 Заметки о композиции:
 
 - Поставьте `FileFieldTrigger`, `FileFieldValue` и `FileFieldClear` внутрь `TextField`, чтобы поле выровнялось с текстовыми полями вокруг и показывало их ошибку и отключённый вид.
-- Поставьте `name`, `accept` и `required` на `FileFieldInput` и дайте форме отправить файл.
+- Поставьте `accept` на `FileField`, `name` и `required` — на `FileFieldInput` и дайте форме отправить файл.
 - Называйте кнопку очистки по полю, например «Очистить резюме».
 
 Компромиссы:
@@ -56,10 +56,10 @@ export default function JobApplication() {
       </div>
       <div style={{ display: 'grid', gap: 'var(--spacing-3)' }}>
         <Label htmlFor={`${id}-resume`}>Resume</Label>
-        <FileField>
+        <FileField accept='.pdf,.doc,.docx'>
           <TextField>
             <FileFieldTrigger variant='secondary' appearance='ghost'>
-              <FileFieldInput id={`${id}-resume`} name='resume' accept='.pdf,.doc,.docx' required aria-describedby={`${id}-hint`} />
+              <FileFieldInput id={`${id}-resume`} name='resume' required aria-describedby={`${id}-hint`} />
               Choose file
             </FileFieldTrigger>
             <FileFieldValue placeholder='No file chosen' />
@@ -89,19 +89,19 @@ export default function JobApplication() {
 
 Заметки о композиции:
 
-- Поставьте [FileTarget](../file-target/) внутрь `FileField`, а триггер — внутрь него, с короткой строкой о том, что бросать или вставлять. Принятые файлы попадают в поле.
-- Держите `accept` и `multiple` на поле: FileTarget следует им.
-- FileTarget ничего не рисует: задайте ему свой вид через `data-dragging` и `data-rejecting`, см. [Стилизацию](./styling.md).
+- Поставьте `FileFieldTarget` внутрь `FileField`, а триггер — внутрь него, с короткой строкой о том, что бросать или вставлять. Принятые файлы попадают в поле.
+- Держите `accept` и `multiple` на поле: `FileFieldTarget` следует им.
+- `FileFieldTarget` ничего не рисует: задайте ему свой вид через `data-dragging` и `data-rejecting`, см. [Стилизацию](./styling.md).
 - Показывайте файлы из его `onRejectFiles` текстом рядом и очищайте сообщение при следующем изменении.
 - Показывайте выбранные файлы строками [Attachment](../attachment/) с миниатюрой каждого изображения.
 
 Компромиссы:
 
-- Перетаскивание доступно только пользователям указателя, а вид при перетаскивании — только визуальный: для всех остальных путь — триггер внутри FileTarget. Вставка работает, пока фокус внутри FileTarget, например на триггере.
+- Перетаскивание доступно только пользователям указателя, а вид при перетаскивании — только визуальный: для всех остальных путь — триггер внутри `FileFieldTarget`. Вставка работает, пока фокус внутри `FileFieldTarget`, например на триггере.
 
 <!-- example: file-field/photo-drop-zone.tsx -->
 ```tsx
-import { Attachment, AttachmentThumbnail, FileField, FileFieldInput, FileFieldTrigger, FileTarget, HelperText, Icon, Text } from '@vega-ui/react';
+import { Attachment, AttachmentImage, AttachmentThumbnail, FileField, FileFieldInput, FileFieldTarget, FileFieldTrigger, HelperText, Icon, Text } from '@vega-ui/react';
 import { ImageIcon, ImageUpIcon } from '@vega-ui/icons';
 import { formatFileSize } from '@vega-ui/i18n';
 import { useId, useState } from 'react';
@@ -119,15 +119,15 @@ export default function PhotoDropZone() {
 
   return (
     <div style={{ display: 'grid', gap: 'var(--spacing-4)', width: '100%', maxWidth: 360 }}>
-      <FileField onChangeFiles={change}>
-        <FileTarget className='photoTarget' onRejectFiles={setRejected}>
+      <FileField accept='image/*' multiple onChangeFiles={change}>
+        <FileFieldTarget className='photoTarget' onRejectFiles={setRejected}>
           <Icon size='lg'><ImageUpIcon /></Icon>
           <Text size={2}>Drop or paste product photos here, or</Text>
           <FileFieldTrigger size='xs' variant='secondary' appearance='ghost'>
-            <FileFieldInput name='photos' accept='image/*' multiple aria-describedby={`${id}-hint`} />
+            <FileFieldInput name='photos' aria-describedby={`${id}-hint`} />
             Browse photos
           </FileFieldTrigger>
-        </FileTarget>
+        </FileFieldTarget>
       </FileField>
       <HelperText id={`${id}-hint`} invalid={rejected.length > 0} aria-live='polite'>
         {rejected.length > 0 ? `Not an image: ${rejected.map((file) => file.name).join(', ')}.` : 'Images only, as many as you like.'}
@@ -137,7 +137,7 @@ export default function PhotoDropZone() {
           {photos.map((photo, index) => (
             <Attachment key={index} asChild>
               <li>
-                <AttachmentThumbnail file={photo}><Icon><ImageIcon /></Icon></AttachmentThumbnail>
+                <AttachmentThumbnail><AttachmentImage file={photo} alt='' /><Icon><ImageIcon /></Icon></AttachmentThumbnail>
                 <div style={{ display: 'grid', flex: 1, minWidth: 0 }}>
                   <Text size={2} style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{photo.name}</Text>
                   <Text size={1} style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>{formatFileSize(photo.size, 'en-US')}</Text>
@@ -162,7 +162,7 @@ export default function PhotoDropZone() {
 Заметки о композиции:
 
 - Не ставьте полю `name`: эти файлы отправляет не форма, а ваш код.
-- В `onChangeFiles` добавляйте файлы в своё состояние и очищайте поле через его `ref`: `input.value = ''`, — тогда следующий выбор добавится к списку, а тот же файл можно будет выбрать снова.
+- В `onChangeFiles` добавляйте файлы в своё состояние и очищайте поле через его `ref`: `input.value = ''`, — тогда следующий выбор добавится к списку, а тот же файл можно будет выбрать снова. Затем отправьте полю событие `change`: установка значения его не вызывает, а из него поле узнаёт, что оно пусто, так что `FileFieldValue` и `FileFieldClear` это покажут, а сброс формы ничего не сообщит. `onChangeFiles` при этом получит пустой список; пропускайте его.
 - Рендерите список из своего состояния, по [Attachment](../attachment/) на файл; каждая кнопка удаления убирает файл из состояния и отменяет его загрузку и называется по файлу, например «Удалить report.pdf».
 - Сделайте форму сообщения [FileTarget](../file-target/) с `onAcceptFiles`, если файлы можно бросать или вставлять и на неё, и добавляйте их там в своё состояние.
 
@@ -172,7 +172,7 @@ export default function PhotoDropZone() {
 
 <!-- example: file-field/chat-composer.tsx -->
 ```tsx
-import { Attachment, AttachmentThumbnail, Button, FileField, FileFieldInput, FileFieldTrigger, Icon, Text, TextField, TextFieldInput } from '@vega-ui/react';
+import { Attachment, AttachmentImage, AttachmentThumbnail, Button, FileField, FileFieldInput, FileFieldTrigger, Icon, Text, TextField, TextFieldInput } from '@vega-ui/react';
 import { FileIcon, PaperclipIcon, SendIcon, XIcon } from '@vega-ui/icons';
 import { formatFileSize } from '@vega-ui/i18n';
 import { CSSProperties, FormEvent, useRef, useState } from 'react';
@@ -193,7 +193,10 @@ export default function ChatComposer() {
     if (files.length === 0) return;
 
     setAttachments((current) => [...current, ...files.map((file) => ({ id: crypto.randomUUID(), file }))]);
-    if (input.current) input.current.value = '';
+    if (input.current) {
+      input.current.value = '';
+      input.current.dispatchEvent(new Event('change', { bubbles: true }));
+    }
   };
 
   const remove = (id: string) => {
@@ -216,7 +219,7 @@ export default function ChatComposer() {
           {attachments.map(({ id, file }) => (
             <Attachment key={id} asChild>
               <li>
-                <AttachmentThumbnail file={file}><Icon><FileIcon /></Icon></AttachmentThumbnail>
+                <AttachmentThumbnail><AttachmentImage file={file} alt='' /><Icon><FileIcon /></Icon></AttachmentThumbnail>
                 <div style={{ display: 'grid', flex: 1, minWidth: 0 }}>
                   <Text size={2} style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{file.name}</Text>
                   <Text size={1} style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>{formatFileSize(file.size, 'en-US')}</Text>
@@ -230,9 +233,9 @@ export default function ChatComposer() {
         </ul>
       )}
       <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--spacing-3)' }}>
-        <FileField onChangeFiles={attach}>
+        <FileField multiple onChangeFiles={attach}>
           <FileFieldTrigger square size='sm' variant='secondary' appearance='transparent'>
-            <FileFieldInput ref={input} multiple aria-label='Attach files' />
+            <FileFieldInput ref={input} aria-label='Attach files' />
             <Icon><PaperclipIcon /></Icon>
           </FileFieldTrigger>
         </FileField>
@@ -294,9 +297,9 @@ export default function ProfilePhoto() {
       </Avatar>
       <div style={{ display: 'grid', justifyItems: 'start', gap: 'var(--spacing-3)', minWidth: 0, flex: 1 }}>
         <Text size={2} fontWeight={500}>Profile photo</Text>
-        <FileField onChangeFiles={(files) => setPhoto(files[0])}>
+        <FileField accept='image/*' onChangeFiles={(files) => setPhoto(files[0])}>
           <FileFieldTrigger size='xs' variant='secondary' appearance='ghost'>
-            <FileFieldInput name='photo' accept='image/*' />
+            <FileFieldInput name='photo' />
             {photo ? 'Change photo' : 'Upload photo'}
           </FileFieldTrigger>
         </FileField>

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { act, browser, createInput, text } from '@vega-ui/core'
+import { act, browser, createInput, pointer, text } from '@vega-ui/core'
 import { simulate } from '@vega-ui/core/test'
 import { ACCEPT_FILES, CLEAR, fileFieldWidget, INPUT } from '..'
 
@@ -30,7 +30,7 @@ describe('Critical User Paths', () => {
   it('clears the input, reports no files and moves the focus to the input', () => {
     const field = simulateField().send(text.change, { part: INPUT, files: [report] })
 
-    field.send(createInput(CLEAR))
+    field.send(pointer.press, { part: CLEAR })
 
     expect(field.actions).toEqual([act.setFiles(INPUT, []), act.emit('changeFiles', []), act.focusPart(INPUT)])
     expect(render(field, 'value')).toEqual({ 'data-placeholder': true, 'data-disabled': undefined })

@@ -1,12 +1,9 @@
 'use client';
 
 import { FC, HTMLAttributes, Ref } from 'react';
-import { createInput } from '@vega-ui/core';
 import { useMergeRefs } from '@vega-ui/hooks';
 import { useOutput, useWidget, widgetEnvironment } from '../internals/widget';
-import { useFileFieldContext } from '../FileField/contexts';
 import { Slot } from '../Slot';
-import { ACCEPT_FILES } from '@vega-ui/widgets/file-field';
 import { fileTargetWidget } from '@vega-ui/widgets/file-target';
 
 export interface FileTargetProps extends HTMLAttributes<HTMLDivElement> {
@@ -15,20 +12,18 @@ export interface FileTargetProps extends HTMLAttributes<HTMLDivElement> {
    * extensions such as `.pdf`, types such as `image/png` and groups such as
    * `image/*`, separated by commas. While files are dragged only their types
    * are known, so extensions are checked on the drop.
-   * Inside a FileField it defaults to the `accept` of its FileFieldInput.
    */
   accept?: string
 
   /**
    * Accepts several files at once; without it a drop or a paste of several
    * files is rejected whole, like a native file input without `multiple`.
-   * Inside a FileField it defaults to the `multiple` of its FileFieldInput.
    */
   multiple?: boolean
 
   /**
    * Stops taking files: a drag passes over the target, and a paste inside it
-   * pastes as usual. Inside a FileField it follows the `disabled` of the field.
+   * pastes as usual.
    */
   disabled?: boolean
 
@@ -64,23 +59,15 @@ export interface FileTargetProps extends HTMLAttributes<HTMLDivElement> {
  * whether a drop is allowed.
  *
  * Dragging is not the only way: keep a FileField next to it, so the files
- * can be chosen with a click or the keyboard. Inside a FileField it puts the
- * files it accepts into the input of the field.
+ * can be chosen with a click or the keyboard. To put the files into the
+ * input of a FileField, use its FileFieldTarget.
  */
 export const FileTarget: FC<FileTargetProps> = ({ accept, multiple, disabled, onAcceptFiles, onRejectFiles, asChild, ref, children, ...props }) => {
-  const field = useFileFieldContext()
-  const constraints = field.constraints
-  const acceptFiles = (files: readonly File[]) => {
-    onAcceptFiles?.(files)
-    if (constraints === undefined) return
-
-    void field.handle.send(createInput(ACCEPT_FILES, { files }))
-  }
   const handle = useWidget(fileTargetWidget, {
-    accept: accept ?? constraints?.accept ?? '',
-    multiple: multiple ?? constraints?.multiple ?? false,
-    disabled: disabled ?? field.disabled ?? false,
-    onAcceptFiles: acceptFiles,
+    accept: accept ?? '',
+    multiple: multiple ?? false,
+    disabled: disabled ?? false,
+    onAcceptFiles,
     onRejectFiles,
   }, widgetEnvironment)
   const attrs = useOutput(handle, fileTargetWidget.output.root)

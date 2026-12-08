@@ -1,4 +1,4 @@
-import { Attachment, AttachmentThumbnail, Button, Icon } from '@vega-ui/react';
+import { Attachment, AttachmentImage, AttachmentThumbnail, Button, Icon } from '@vega-ui/react';
 import { XIcon } from '@vega-ui/icons';
 import { useRef, useState } from 'react';
 import './examples.css';
@@ -41,7 +41,7 @@ export default function ComposerImages() {
       {images.map((image, index) => (
         <Attachment key={image.name} asChild className='attachmentPreview'>
           <li>
-            <AttachmentThumbnail className='attachmentPreviewImage' src={image.src} />
+            <AttachmentThumbnail className='attachmentPreviewImage'><AttachmentImage src={image.src} alt='' /></AttachmentThumbnail>
             <Button autoFocus={restored && index === 0} square size='xs' className='attachmentPreviewRemove' aria-label={`Remove ${image.name}`} onClick={() => remove(image.name, index)}>
               <Icon size='xs' strokeWidth={2.5}><XIcon /></Icon>
             </Button>

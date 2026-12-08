@@ -11,6 +11,7 @@ Use this page when the UI is showing structured information and the first decisi
 - Use [Pagination](../components/pagination/) when content is split into discrete pages.
 - Use [PageControl](../components/page-control/) when the UI needs compact page or slide indicators rather than full pagination chrome.
 - Use [Tabs](../components/tabs/) when one area shows one of several panels and switching keeps the URL.
+- Use [Attachment](../components/attachment/) to show one file, chosen by the user or stored on a server, with its preview and actions.
 
 ## By Interaction Model
 
@@ -21,6 +22,7 @@ Use this page when the UI is showing structured information and the first decisi
 - Full page navigation: [Pagination](../components/pagination/)
 - Compact page or slide indicator: [PageControl](../components/page-control/)
 - Panels switched in place: [Tabs](../components/tabs/)
+- One file with its preview: [Attachment](../components/attachment/)
 
 ## Common Misclassifications
 

@@ -31,15 +31,23 @@ const targetStyle = `
     width: 360px;
     box-sizing: border-box;
     padding: var(--spacing-16);
-    border: 1px dashed var(--separator-opaque);
+    border: 1px dashed var(--border-color);
     border-radius: var(--radius-5);
   }
   .story-file-target[data-dragging] {
+    border-style: solid;
     border-color: var(--color-primary-500);
-    background-color: var(--fills-tertiary);
+    background-color: color-mix(in oklch, var(--color-primary-500) 8%, transparent);
   }
   .story-file-target[data-rejecting] {
     border-color: var(--color-error);
+    background-color: color-mix(in oklch, var(--color-error) 8%, transparent);
+  }
+  .story-file-target[data-disabled] {
+    --text-color: var(--disable-text-color);
+    color: var(--disable-text-color);
+    border-color: transparent;
+    background-color: var(--disable-background-color);
   }
 `
 
@@ -54,9 +62,9 @@ export const Playground: Story = {
         <FileTarget {...args} className='story-file-target' onAcceptFiles={setAccepted} onRejectFiles={setRejected}>
           <Icon size='lg'><UploadIcon /></Icon>
           <Text size={2}>Drop or paste files here</Text>
-          <FileField onChangeFiles={setAccepted} disabled={args.disabled}>
+          <FileField accept={args.accept} multiple={args.multiple} onChangeFiles={setAccepted} disabled={args.disabled}>
             <FileFieldTrigger size='sm' variant='secondary' appearance='ghost'>
-              <FileFieldInput accept={args.accept} multiple={args.multiple} />
+              <FileFieldInput />
               Browse
             </FileFieldTrigger>
           </FileField>

@@ -1,4 +1,4 @@
-import { Attachment, AttachmentThumbnail, FileField, FileFieldInput, FileFieldTrigger, FileTarget, HelperText, Icon, Text } from '@vega-ui/react';
+import { Attachment, AttachmentImage, AttachmentThumbnail, FileField, FileFieldInput, FileFieldTarget, FileFieldTrigger, HelperText, Icon, Text } from '@vega-ui/react';
 import { ImageIcon, ImageUpIcon } from '@vega-ui/icons';
 import { formatFileSize } from '@vega-ui/i18n';
 import { useId, useState } from 'react';
@@ -16,15 +16,15 @@ export default function PhotoDropZone() {
 
   return (
     <div style={{ display: 'grid', gap: 'var(--spacing-4)', width: '100%', maxWidth: 360 }}>
-      <FileField onChangeFiles={change}>
-        <FileTarget className='photoTarget' onRejectFiles={setRejected}>
+      <FileField accept='image/*' multiple onChangeFiles={change}>
+        <FileFieldTarget className='photoTarget' onRejectFiles={setRejected}>
           <Icon size='lg'><ImageUpIcon /></Icon>
           <Text size={2}>Drop or paste product photos here, or</Text>
           <FileFieldTrigger size='xs' variant='secondary' appearance='ghost'>
-            <FileFieldInput name='photos' accept='image/*' multiple aria-describedby={`${id}-hint`} />
+            <FileFieldInput name='photos' aria-describedby={`${id}-hint`} />
             Browse photos
           </FileFieldTrigger>
-        </FileTarget>
+        </FileFieldTarget>
       </FileField>
       <HelperText id={`${id}-hint`} invalid={rejected.length > 0} aria-live='polite'>
         {rejected.length > 0 ? `Not an image: ${rejected.map((file) => file.name).join(', ')}.` : 'Images only, as many as you like.'}
@@ -34,7 +34,7 @@ export default function PhotoDropZone() {
           {photos.map((photo, index) => (
             <Attachment key={index} asChild>
               <li>
-                <AttachmentThumbnail file={photo}><Icon><ImageIcon /></Icon></AttachmentThumbnail>
+                <AttachmentThumbnail><AttachmentImage file={photo} alt='' /><Icon><ImageIcon /></Icon></AttachmentThumbnail>
                 <div style={{ display: 'grid', flex: 1, minWidth: 0 }}>
                   <Text size={2} style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{photo.name}</Text>
                   <Text size={1} style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>{formatFileSize(photo.size, 'en-US')}</Text>

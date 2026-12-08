@@ -10,6 +10,8 @@ Use this page when the user types content and the main decision is whether the f
 - Use [NumberField](../components/number-field/) for exact numeric values with stepping or bounds.
 - Use [PhoneField](../components/phone-field/) for country-aware phone entry.
 - Use [PinField](../components/pin-field/) for short fixed-length verification codes.
+- Use [FileField](../components/file-field/) when the user gives files from the device instead of typing.
+- Use [FileTarget](../components/file-target/) when files can also be dropped or pasted onto an area, next to a FileField.
 
 ## By Value Model
 
@@ -19,6 +21,8 @@ Use this page when the user types content and the main decision is whether the f
 - Numeric quantity: [NumberField](../components/number-field/)
 - Phone number: [PhoneField](../components/phone-field/)
 - OTP or PIN code: [PinField](../components/pin-field/)
+- Files from the device: [FileField](../components/file-field/)
+- Files dropped or pasted onto an area: [FileTarget](../components/file-target/)
 
 ## Common Misclassifications
 

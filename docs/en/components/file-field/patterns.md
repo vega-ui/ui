@@ -9,7 +9,7 @@ When to use:
 Composition notes:
 
 - Put `FileFieldTrigger`, `FileFieldValue` and `FileFieldClear` inside a `TextField`, so the field lines up with the text fields around it and shows their error and disabled look.
-- Put `name`, `accept` and `required` on `FileFieldInput` and let the form submit the file.
+- Put `accept` on `FileField`, `name` and `required` on `FileFieldInput`, and let the form submit the file.
 - Name the clear button after the field, like "Clear resume".
 
 Trade-offs:
@@ -56,10 +56,10 @@ export default function JobApplication() {
       </div>
       <div style={{ display: 'grid', gap: 'var(--spacing-3)' }}>
         <Label htmlFor={`${id}-resume`}>Resume</Label>
-        <FileField>
+        <FileField accept='.pdf,.doc,.docx'>
           <TextField>
             <FileFieldTrigger variant='secondary' appearance='ghost'>
-              <FileFieldInput id={`${id}-resume`} name='resume' accept='.pdf,.doc,.docx' required aria-describedby={`${id}-hint`} />
+              <FileFieldInput id={`${id}-resume`} name='resume' required aria-describedby={`${id}-hint`} />
               Choose file
             </FileFieldTrigger>
             <FileFieldValue placeholder='No file chosen' />
@@ -89,7 +89,7 @@ When to use:
 
 Composition notes:
 
-- Put a [FileTarget](../file-target/) inside `FileField` and the trigger inside the target, with a short line about what to drop or paste. The files it accepts go into the input.
+- Put a `FileFieldTarget` inside `FileField` and the trigger inside the target, with a short line about what to drop or paste. The files it accepts go into the input.
 - Keep `accept` and `multiple` on the input: the target follows them.
 - The target draws nothing: give it a look of your own with `data-dragging` and `data-rejecting`, see [Styling](./styling.md).
 - Show the files its `onRejectFiles` reports in text next to it, and clear the message on the next change.
@@ -101,7 +101,7 @@ Trade-offs:
 
 <!-- example: file-field/photo-drop-zone.tsx -->
 ```tsx
-import { Attachment, AttachmentThumbnail, FileField, FileFieldInput, FileFieldTrigger, FileTarget, HelperText, Icon, Text } from '@vega-ui/react';
+import { Attachment, AttachmentImage, AttachmentThumbnail, FileField, FileFieldInput, FileFieldTarget, FileFieldTrigger, HelperText, Icon, Text } from '@vega-ui/react';
 import { ImageIcon, ImageUpIcon } from '@vega-ui/icons';
 import { formatFileSize } from '@vega-ui/i18n';
 import { useId, useState } from 'react';
@@ -119,15 +119,15 @@ export default function PhotoDropZone() {
 
   return (
     <div style={{ display: 'grid', gap: 'var(--spacing-4)', width: '100%', maxWidth: 360 }}>
-      <FileField onChangeFiles={change}>
-        <FileTarget className='photoTarget' onRejectFiles={setRejected}>
+      <FileField accept='image/*' multiple onChangeFiles={change}>
+        <FileFieldTarget className='photoTarget' onRejectFiles={setRejected}>
           <Icon size='lg'><ImageUpIcon /></Icon>
           <Text size={2}>Drop or paste product photos here, or</Text>
           <FileFieldTrigger size='xs' variant='secondary' appearance='ghost'>
-            <FileFieldInput name='photos' accept='image/*' multiple aria-describedby={`${id}-hint`} />
+            <FileFieldInput name='photos' aria-describedby={`${id}-hint`} />
             Browse photos
           </FileFieldTrigger>
-        </FileTarget>
+        </FileFieldTarget>
       </FileField>
       <HelperText id={`${id}-hint`} invalid={rejected.length > 0} aria-live='polite'>
         {rejected.length > 0 ? `Not an image: ${rejected.map((file) => file.name).join(', ')}.` : 'Images only, as many as you like.'}
@@ -137,7 +137,7 @@ export default function PhotoDropZone() {
           {photos.map((photo, index) => (
             <Attachment key={index} asChild>
               <li>
-                <AttachmentThumbnail file={photo}><Icon><ImageIcon /></Icon></AttachmentThumbnail>
+                <AttachmentThumbnail><AttachmentImage file={photo} alt='' /><Icon><ImageIcon /></Icon></AttachmentThumbnail>
                 <div style={{ display: 'grid', flex: 1, minWidth: 0 }}>
                   <Text size={2} style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{photo.name}</Text>
                   <Text size={1} style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>{formatFileSize(photo.size, 'en-US')}</Text>
@@ -162,7 +162,7 @@ When to use:
 Composition notes:
 
 - Leave `name` off the input: the form does not submit these files, your code uploads them.
-- In `onChangeFiles`, add the files to your state and clear the input through its `ref` with `input.value = ''`, so the next choice adds to the list and the same file can be picked again.
+- In `onChangeFiles`, add the files to your state and clear the input through its `ref` with `input.value = ''`, so the next choice adds to the list and the same file can be picked again. Then dispatch a `change` event on the input: setting the value fires none, and the field learns from it that the input is empty, so a `FileFieldValue` and a `FileFieldClear` show it and a form reset reports nothing. `onChangeFiles` gets no files for it; skip them.
 - Render the list from your state, an [Attachment](../attachment/) for each file; each remove button takes the file out of the state and cancels its upload, and is named after the file, like "Remove report.pdf".
 - Make the composer a [FileTarget](../file-target/) with `onAcceptFiles` when files may be dropped or pasted on it too, and add them to your state there.
 
@@ -172,7 +172,7 @@ Trade-offs:
 
 <!-- example: file-field/chat-composer.tsx -->
 ```tsx
-import { Attachment, AttachmentThumbnail, Button, FileField, FileFieldInput, FileFieldTrigger, Icon, Text, TextField, TextFieldInput } from '@vega-ui/react';
+import { Attachment, AttachmentImage, AttachmentThumbnail, Button, FileField, FileFieldInput, FileFieldTrigger, Icon, Text, TextField, TextFieldInput } from '@vega-ui/react';
 import { FileIcon, PaperclipIcon, SendIcon, XIcon } from '@vega-ui/icons';
 import { formatFileSize } from '@vega-ui/i18n';
 import { CSSProperties, FormEvent, useRef, useState } from 'react';
@@ -193,7 +193,10 @@ export default function ChatComposer() {
     if (files.length === 0) return;
 
     setAttachments((current) => [...current, ...files.map((file) => ({ id: crypto.randomUUID(), file }))]);
-    if (input.current) input.current.value = '';
+    if (input.current) {
+      input.current.value = '';
+      input.current.dispatchEvent(new Event('change', { bubbles: true }));
+    }
   };
 
   const remove = (id: string) => {
@@ -216,7 +219,7 @@ export default function ChatComposer() {
           {attachments.map(({ id, file }) => (
             <Attachment key={id} asChild>
               <li>
-                <AttachmentThumbnail file={file}><Icon><FileIcon /></Icon></AttachmentThumbnail>
+                <AttachmentThumbnail><AttachmentImage file={file} alt='' /><Icon><FileIcon /></Icon></AttachmentThumbnail>
                 <div style={{ display: 'grid', flex: 1, minWidth: 0 }}>
                   <Text size={2} style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{file.name}</Text>
                   <Text size={1} style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>{formatFileSize(file.size, 'en-US')}</Text>
@@ -230,9 +233,9 @@ export default function ChatComposer() {
         </ul>
       )}
       <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--spacing-3)' }}>
-        <FileField onChangeFiles={attach}>
+        <FileField multiple onChangeFiles={attach}>
           <FileFieldTrigger square size='sm' variant='secondary' appearance='transparent'>
-            <FileFieldInput ref={input} multiple aria-label='Attach files' />
+            <FileFieldInput ref={input} aria-label='Attach files' />
             <Icon><PaperclipIcon /></Icon>
           </FileFieldTrigger>
         </FileField>
@@ -294,9 +297,9 @@ export default function ProfilePhoto() {
       </Avatar>
       <div style={{ display: 'grid', justifyItems: 'start', gap: 'var(--spacing-3)', minWidth: 0, flex: 1 }}>
         <Text size={2} fontWeight={500}>Profile photo</Text>
-        <FileField onChangeFiles={(files) => setPhoto(files[0])}>
+        <FileField accept='image/*' onChangeFiles={(files) => setPhoto(files[0])}>
           <FileFieldTrigger size='xs' variant='secondary' appearance='ghost'>
-            <FileFieldInput name='photo' accept='image/*' />
+            <FileFieldInput name='photo' />
             {photo ? 'Change photo' : 'Upload photo'}
           </FileFieldTrigger>
         </FileField>

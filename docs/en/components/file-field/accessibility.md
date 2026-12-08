@@ -19,7 +19,7 @@
 ## Focus Behavior
 
 - The input is the one Tab stop of the trigger; the trigger draws its focus ring with `:has(:focus-visible)`. Inside a `TextField` the field skips its own focus ring for a file input, so only the trigger shows it.
-- A [FileTarget](../file-target/) takes no focus of its own: the trigger inside it is the keyboard path to the picker. A paste reaches it while the focus is inside it, on the trigger for example.
+- A `FileFieldTarget`, like any [FileTarget](../file-target/), takes no focus of its own: the trigger inside it is the keyboard path to the picker. A paste reaches it while the focus is inside it, on the trigger for example.
 - `FileFieldClear` hides itself once the input is empty, so it moves the focus to the input.
 - A form that blocks the submit of a required field focuses the input, inside the visible trigger, and the browser shows its message there.
 - When a remove button of a list of your own takes away the row it sits in, move the focus yourself, for example to the input, as the chat example does.
@@ -29,17 +29,17 @@
 
 - The input is announced as a file upload button with its name, and with the files it holds, like any native file input.
 - `FileFieldClear` is a button with the name you give it.
-- A FileTarget has no role. Its dragged-over and rejecting looks are visual only: announce the rejected files in text, like a `HelperText` with `aria-live`.
+- A `FileFieldTarget` has no role. Its dragged-over and rejecting looks are visual only: announce the rejected files in text, like a `HelperText` with `aria-live`.
 
 ## Form Semantics
 
 - `name` on the input submits the files with its form; `required`, `:user-invalid` and `setCustomValidity` work as on a native file input.
 - A form reset empties the input, and `onChangeFiles` reports `[]`.
-- `disabled` on `FileField` disables the input, so its files are not submitted, and a FileTarget inside it takes no drop or paste.
+- `disabled` on `FileField` disables the input, so its files are not submitted, and a `FileFieldTarget` takes no drop or paste.
 
 ## Accessibility Risks
 
-- A FileTarget with no trigger: keyboard and screen reader users cannot choose files.
+- A `FileFieldTarget` with no trigger: keyboard and screen reader users cannot choose files.
 - A clear button or remove buttons without names, or with one shared name like "Remove".
 - A square trigger without `aria-label` on the input: the input has no name.
 - An error shown only in color: put the message in text, like a `HelperText` linked with `aria-describedby`.

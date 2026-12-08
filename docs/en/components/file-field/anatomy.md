@@ -2,13 +2,13 @@
 
 ## Overview
 
-`FileField` is a native file input in a `<label>` that looks like a button, with optional parts around it: the names of the files and a clear button. The input holds the files; the root reads them on every `change`, clear and form reset and reports them with `onChangeFiles`. A [FileTarget](../file-target/) inside the field adds drop and paste: it writes the files it accepts into the input.
+`FileField` is a native file input in a `<label>` that looks like a button, with optional parts around it: the names of the files and a clear button. The input holds the files; the root reads them on every `change`, clear and form reset and reports them with `onChangeFiles`. A `FileFieldTarget` inside the field adds drop and paste: it writes the files it accepts into the input.
 
 ## Required Parts
 
 ### `FileField`
 
-Renders `<div>` around the parts. It holds no value of its own: it reads the files of its `FileFieldInput` and reports them with `onChangeFiles`. `disabled` on it reaches every part and a FileTarget inside it.
+Renders `<div>` around the parts. It holds no value of its own: it reads the files of its `FileFieldInput` and reports them with `onChangeFiles`. `accept`, `multiple` and `disabled` on it reach the input and every part, so a `FileFieldTarget` sorts files the same way as the picker from the first render.
 
 ### `FileFieldTrigger`
 
@@ -16,22 +16,26 @@ Renders `<label>` with the classes of a [Button](../button/), so it takes `size`
 
 ### `FileFieldInput`
 
-Renders the native `<input type="file">`, visually hidden but still focusable. Place it inside `FileFieldTrigger`. It takes `accept`, `multiple`, `capture`, `required`, `name` and `form` like the native input, holds the chosen files and submits them with its form.
+Renders the native `<input type="file">`, visually hidden but still focusable. Place it inside `FileFieldTrigger`. It takes `capture`, `required`, `name` and `form` like the native input and the `accept`, `multiple` and `disabled` of the `FileField`, holds the chosen files and submits them with its form.
 
 ## Optional Parts
 
 ### `FileFieldValue`
 
-Renders `<span>` with the names of the files joined with commas, as a native file input shows them next to its button, or its `placeholder` while there are none, marked with `data-placeholder`. A long text ends with an ellipsis. Inside a `TextField` it takes the padding and the text size of the field.
+Renders `<span>` with the names of the files joined with commas, as a native file input shows them next to its button, or its `placeholder` while there are none, marked with `data-placeholder`. A long text ends with an ellipsis. It takes the padding and the text size of the size of a `TextField` around it, `md` outside one.
 
 ### `FileFieldClear`
 
 Renders a [Button](../button/) that empties the input, like setting the value of a native file input to an empty string, and moves the focus to the input. It is `hidden` while the input holds no files. Inside a `TextField` it is a transparent button of the field's size. Pass its glyph as children and its name with `aria-label`.
 
+### `FileFieldTarget`
+
+A [FileTarget](../file-target/) that writes the files dropped or pasted on it into the input, with `input` and `change` events. It takes `accept`, `multiple` and `disabled` of the `FileField`. Put the trigger inside it or next to it.
+
 ## Composition Order
 
 1. `FileField`
-2. `TextField` or [FileTarget](../file-target/), when you use one
+2. `TextField` or `FileFieldTarget`, when you use one
 3. `FileFieldTrigger`
 4. `FileFieldInput`
 5. `FileFieldValue`
@@ -53,10 +57,10 @@ export default function MinimalComposition() {
   return (
     <div style={{ display: 'grid', gap: 'var(--spacing-3)', width: '100%', maxWidth: 320 }}>
       <Label htmlFor={id}>Contract</Label>
-      <FileField>
+      <FileField accept='.pdf'>
         <TextField>
           <FileFieldTrigger variant='secondary' appearance='ghost'>
-            <FileFieldInput id={id} name='contract' accept='.pdf' />
+            <FileFieldInput id={id} name='contract' />
             Choose file
           </FileFieldTrigger>
           <FileFieldValue placeholder='No file chosen' />
@@ -71,11 +75,11 @@ export default function MinimalComposition() {
 ```
 <!-- /example -->
 
-A FileTarget that takes dropped and pasted photos, with the trigger inside it and the photos shown as [Attachment](../attachment/) rows:
+A `FileFieldTarget` that takes dropped and pasted photos, with the trigger inside it and the photos shown as [Attachment](../attachment/) rows:
 
 <!-- example: file-field/photo-drop-zone.tsx -->
 ```tsx
-import { Attachment, AttachmentThumbnail, FileField, FileFieldInput, FileFieldTrigger, FileTarget, HelperText, Icon, Text } from '@vega-ui/react';
+import { Attachment, AttachmentImage, AttachmentThumbnail, FileField, FileFieldInput, FileFieldTarget, FileFieldTrigger, HelperText, Icon, Text } from '@vega-ui/react';
 import { ImageIcon, ImageUpIcon } from '@vega-ui/icons';
 import { formatFileSize } from '@vega-ui/i18n';
 import { useId, useState } from 'react';
@@ -93,15 +97,15 @@ export default function PhotoDropZone() {
 
   return (
     <div style={{ display: 'grid', gap: 'var(--spacing-4)', width: '100%', maxWidth: 360 }}>
-      <FileField onChangeFiles={change}>
-        <FileTarget className='photoTarget' onRejectFiles={setRejected}>
+      <FileField accept='image/*' multiple onChangeFiles={change}>
+        <FileFieldTarget className='photoTarget' onRejectFiles={setRejected}>
           <Icon size='lg'><ImageUpIcon /></Icon>
           <Text size={2}>Drop or paste product photos here, or</Text>
           <FileFieldTrigger size='xs' variant='secondary' appearance='ghost'>
-            <FileFieldInput name='photos' accept='image/*' multiple aria-describedby={`${id}-hint`} />
+            <FileFieldInput name='photos' aria-describedby={`${id}-hint`} />
             Browse photos
           </FileFieldTrigger>
-        </FileTarget>
+        </FileFieldTarget>
       </FileField>
       <HelperText id={`${id}-hint`} invalid={rejected.length > 0} aria-live='polite'>
         {rejected.length > 0 ? `Not an image: ${rejected.map((file) => file.name).join(', ')}.` : 'Images only, as many as you like.'}
@@ -111,7 +115,7 @@ export default function PhotoDropZone() {
           {photos.map((photo, index) => (
             <Attachment key={index} asChild>
               <li>
-                <AttachmentThumbnail file={photo}><Icon><ImageIcon /></Icon></AttachmentThumbnail>
+                <AttachmentThumbnail><AttachmentImage file={photo} alt='' /><Icon><ImageIcon /></Icon></AttachmentThumbnail>
                 <div style={{ display: 'grid', flex: 1, minWidth: 0 }}>
                   <Text size={2} style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{photo.name}</Text>
                   <Text size={1} style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>{formatFileSize(photo.size, 'en-US')}</Text>
@@ -133,6 +137,7 @@ A trigger alone, with a list of attachments of your own from `onChangeFiles`:
 ```tsx
 import {
   Attachment,
+  AttachmentImage,
   AttachmentThumbnail,
   Button,
   FileField,
@@ -170,9 +175,9 @@ export default function ExpenseReceipts() {
       </div>
       <div style={{ display: 'grid', gap: 'var(--spacing-3)' }}>
         <Label htmlFor={`${id}-receipts`}>Receipts</Label>
-        <FileField onChangeFiles={setReceipts}>
+        <FileField accept='image/*,.pdf' multiple onChangeFiles={setReceipts}>
           <FileFieldTrigger size='sm' variant='secondary' appearance='ghost'>
-            <FileFieldInput id={`${id}-receipts`} name='receipts' accept='image/*,.pdf' multiple required />
+            <FileFieldInput id={`${id}-receipts`} name='receipts' required />
             <Icon size='xs'><PaperclipIcon /></Icon>
             Attach receipts
           </FileFieldTrigger>
@@ -182,7 +187,7 @@ export default function ExpenseReceipts() {
             {receipts.map((file, index) => (
               <Attachment key={index} asChild>
                 <li>
-                  <AttachmentThumbnail file={file}><Icon><FileTextIcon /></Icon></AttachmentThumbnail>
+                  <AttachmentThumbnail><AttachmentImage file={file} alt='' /><Icon><FileTextIcon /></Icon></AttachmentThumbnail>
                   <div style={{ display: 'grid', flex: 1, minWidth: 0 }}>
                     <Text size={2} style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{file.name}</Text>
                     <Text size={1} style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>{formatFileSize(file.size, 'en-US')}</Text>
@@ -210,9 +215,9 @@ export default function ExpenseReceipts() {
 
 The trigger is a `<label>`: it opens the picker of the input inside it. With the input elsewhere a click on the trigger does nothing, and the input is a bare native control.
 
-### A FileTarget without a trigger
+### A `FileFieldTarget` without a trigger
 
-A FileTarget takes no focus of its own and opens no picker. Without a trigger, only users who can drag files, or paste them, reach the field.
+A `FileFieldTarget` takes no focus of its own and opens no picker. Without a trigger, only users who can drag files, or paste them, reach the field.
 
 ### A button inside the trigger
 

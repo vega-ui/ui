@@ -84,6 +84,28 @@ describe('FileTarget', () => {
   })
 
   describe('Edge Cases', () => {
+    it('unmarks itself when a drag leaves it after the element under the pointer was removed', async () => {
+      const view = render(
+        <FileTarget data-testid='target'>
+          <p>Hint</p>
+        </FileTarget>,
+      )
+      const target = view.getByTestId('target')
+      const hint = view.getByText('Hint')
+
+      drag(target, 'dragenter', [photo])
+      drag(hint, 'dragenter', [photo])
+      drag(target, 'dragleave', [photo])
+      hint.remove()
+      drag(target, 'dragenter', [photo])
+      drag(hint, 'dragleave', [photo])
+      await expect.element(target).toHaveAttribute('data-dragging')
+
+      drag(target, 'dragleave', [photo])
+
+      await expect.element(target).not.toHaveAttribute('data-dragging')
+    })
+
     it('lets a drag and a paste pass while disabled', () => {
       const onAcceptFiles = vi.fn()
       const view = render(<FileTarget data-testid='target' disabled onAcceptFiles={onAcceptFiles} />)

@@ -13,7 +13,7 @@ The trigger looks like a button, but the picker does not open.
 ### How To Verify
 
 - Check that the input is a child of the trigger in the DOM.
-- Check `disabled` on `FileField` and on the input.
+- Check `disabled` on `FileField` and on the input: either disables every part.
 
 ### Fix
 
@@ -27,7 +27,7 @@ The user drops a file and the browser leaves the page to show it.
 
 ### Likely Cause
 
-The drop landed outside the [FileTarget](../file-target/), or the field is disabled: the page does not take the drop, so the browser opens the file.
+The drop landed outside the `FileFieldTarget`, or the field is disabled: the page does not take the drop, so the browser opens the file.
 
 ### How To Verify
 
@@ -41,7 +41,7 @@ The drop landed outside the [FileTarget](../file-target/), or the field is disab
 
 ### Symptom
 
-A file of the wrong type is dragged over the FileTarget, but `data-rejecting` does not appear, and the file is rejected only on drop.
+A file of the wrong type is dragged over the `FileFieldTarget`, but `data-rejecting` does not appear, and the file is rejected only on drop.
 
 ### Likely Cause
 
@@ -53,7 +53,7 @@ The target can only judge the MIME types the browser reports while dragging. Saf
 
 ### Fix
 
-- Rely on `onRejectFiles` of the FileTarget after the drop and show its files in text; use MIME types in `accept` where you can.
+- Rely on `onRejectFiles` of the `FileFieldTarget` after the drop and show its files in text; use MIME types in `accept` where you can.
 
 ## The List Keeps Only The Last Choice
 
@@ -81,7 +81,7 @@ A file the `accept` list does not name appears in the input.
 
 ### Likely Cause
 
-`accept` only filters the picker, and some platforms let the user switch the filter off. Drops and pastes on a FileTarget are checked, choices in the picker are not.
+`accept` only filters the picker, and some platforms let the user switch the filter off. Drops and pastes on a `FileFieldTarget` are checked, choices in the picker are not.
 
 ### How To Verify
 

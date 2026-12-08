@@ -1,6 +1,4 @@
 .button {
-    --button-height: var(--input-height);
-
     --button-color: var(--text-color);
     --button-color-hover: var(--text-color);
     --button-color-active: var(--text-color);

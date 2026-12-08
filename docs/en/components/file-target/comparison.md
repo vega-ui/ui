@@ -17,17 +17,17 @@ Use a `FileField` alone when:
 
 Main trade-off: a target saves a trip through the picker for pointer users, at the cost of room on the screen for an area, or of a hint over the content.
 
-## Inside A `FileField` vs Outside
+## `FileFieldTarget` vs `FileTarget`
 
-Put the target inside a `FileField` when:
+Use [FileFieldTarget](../file-field/api.md#filefieldtarget) inside a `FileField` when:
 
 - the files belong to a form and go with its submit
 
-Put it outside when:
+Use `FileTarget` when:
 
 - each file uploads at once and lives in your state, like the attachments of a message
 
-Main trade-off: inside, the input keeps the files and handles `required` and reset, and a new drop replaces them; outside, your state adds the files one drop after another and your code uploads them.
+Main trade-off: with `FileFieldTarget` the input keeps the files and handles `required` and reset, and a new drop replaces them; with `FileTarget` your state adds the files one drop after another and your code uploads them.
 
 ## A Dedicated Area vs The Content Itself
 

@@ -22,19 +22,19 @@ Give the container `min-width: 0` and `flex: 1`, and the name `overflow: hidden`
 
 ### Symptom
 
-An image file shows the fallback icon.
+An image file shows the icon of its kind.
 
 ### Likely Cause
 
-The `file` has no `image/` type, as with some HEIC files or files built without a type, or the object URL is not ready yet in the first render.
+The image has not loaded or the browser cannot decode it, as with HEIC files in most browsers, the `src` is not found, or the `file` has no `image/` type, as with files built without a type.
 
 ### How To Verify
 
-Log `file.type`; check that the thumbnail gets `data-image` after a render.
+Check `data-status` on `AttachmentImage`: `error` means the image failed; log `file.type` when it stays without `src`.
 
 ### Fix
 
-Give built files their type, such as `new File([data], name, { type: 'image/png' })`, or pass a server thumbnail as `src`.
+Give built files their type, such as `new File([data], name, { type: 'image/png' })`, or pass a server thumbnail in a format the browser decodes as `src`.
 
 ## The Image Of A Removed File Stays In Memory
 
@@ -44,7 +44,7 @@ Memory grows while the user adds and removes many images.
 
 ### Likely Cause
 
-An object URL was created for the file outside `AttachmentThumbnail` and never revoked.
+An object URL was created for the file outside `AttachmentImage` and never revoked.
 
 ### How To Verify
 
@@ -52,4 +52,4 @@ Search the code for `URL.createObjectURL` calls without `URL.revokeObjectURL`.
 
 ### Fix
 
-Pass the file to `AttachmentThumbnail`, or create the URL with `useObjectUrl` from `@vega-ui/hooks`, which revokes it.
+Pass the file to `AttachmentImage`, or create the URL with `useObjectUrl` from `@vega-ui/hooks`, which revokes it.

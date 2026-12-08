@@ -15,7 +15,9 @@
 ```tsx
 import {
   Attachment,
+  AttachmentImage,
   AttachmentThumbnail,
+  type AttachmentImageProps,
   type AttachmentProps,
   type AttachmentThumbnailProps,
 } from '@vega-ui/react';
@@ -25,6 +27,7 @@ import {
 
 - `AttachmentProps`
 - `AttachmentThumbnailProps`
+- `AttachmentImageProps`
 
 ## Минимальная композиция
 
@@ -55,6 +58,7 @@ export default function MinimalComposition() {
 ```tsx
 import {
   Attachment,
+  AttachmentImage,
   AttachmentThumbnail,
   Button,
   Icon,
@@ -78,7 +82,7 @@ interface MyAttachmentProps extends AttachmentProps {
 export function MyAttachment({ name, size, file, src, actions, ...props }: MyAttachmentProps) {
   return (
     <Attachment {...props}>
-      <AttachmentThumbnail file={file} src={src}><Icon><FileTextIcon /></Icon></AttachmentThumbnail>
+      <AttachmentThumbnail><AttachmentImage file={file} src={src} alt='' /><Icon><FileTextIcon /></Icon></AttachmentThumbnail>
       <div style={{ display: 'grid', flex: 1, minWidth: 0 }}>
         <Text size={2} title={name} style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{name}</Text>
         <Text size={1} style={{ color: 'var(--label-secondary)' }}>{formatFileSize(size, 'en-US')}</Text>
@@ -115,18 +119,19 @@ export default function Recipe() {
 
 ## Необязательные части
 
-- `AttachmentThumbnail`: квадратная миниатюра, изображение файла или ваша иконка
+- `AttachmentThumbnail`: квадратная миниатюра с вашей иконкой
+- `AttachmentImage`: изображение файла в миниатюре
 
 ## Порядок композиции
 
 1. `Attachment`
-2. `AttachmentThumbnail`
+2. `AttachmentThumbnail` с `AttachmentImage` и вашей иконкой
 3. Имя и детали, ваш `Text`
 4. Действия, ваши `Button`
 
 ## Варианты
 
-- Превью: изображение из `file`, изображение из `src` или ваша иконка в children
+- Превью: `AttachmentImage` из `file` или `src` поверх вашей иконки или одна иконка
 - Элемент: по умолчанию `div`, с `asChild` — `li` в списке или `a`, скачивающая файл
 - Состояния, все ваши: готово, загружается с `aria-busy`, ошибка с `aria-invalid`
 
@@ -144,12 +149,13 @@ export default function Recipe() {
 ## Пограничные случаи
 
 - Длинному имени нужен контейнер с `min-width: 0` вокруг текста, а самому тексту — `overflow: hidden`, `text-overflow: ellipsis` и `white-space: nowrap`. Библиотека не обрезает имя посередине с сохранением расширения; положите полное имя в `title` или рядом, если расширение важно.
-- `AttachmentThumbnail` рисует только изображения. PDF, видео или архив показывают вашу иконку, как и изображение, пока его object URL не готов после первого рендера.
-- Object URL файла `file` отзывается, когда файл меняется или миниатюра размонтируется, поэтому не копируйте его в другое место. Чтобы показать тот же файл в диалоге, вызовите там `useObjectUrl` из `@vega-ui/hooks`.
+- `AttachmentImage` рисует только изображения, которые браузер умеет декодировать. PDF, видео или архив показывают вашу иконку, как и изображение, пока оно не загрузилось, изображение с ошибкой, например HEIC в большинстве браузеров, и ненайденный `src`.
+- Object URL файла `file` отзывается, когда файл меняется или изображение размонтируется, поэтому не копируйте его в другое место. Чтобы показать тот же файл в диалоге, вызовите там `useObjectUrl` из `@vega-ui/hooks`.
+- Сквозь прозрачное изображение, например логотип в PNG, видны заливка и иконка миниатюры, как у `AvatarImage` поверх запасного содержимого.
 - Несколько файлов с одинаковым именем — обычное дело: давайте строкам ключ по своему id или индексу, а не по имени.
 
 ## Типичные ошибки
 
-- Добавлять `<img>` с `alt` внутрь `AttachmentThumbnail`. Превью — один элемент с изображением в фоне, а имя рядом уже называет файл.
+- Передавать в `alt` у `AttachmentImage` имя файла. Имя рядом уже называет файл, поэтому передавайте `alt=''`, и имя не прочитается дважды.
 - Показывать во время загрузки только полосу прогресса. Дайте `Progress` `aria-label` с именем файла и отметьте строку `aria-busy`.
 - Удалять файл из поля `FileField` кнопкой удаления вложения. Поле хранит то, что выбрал пользователь; список с удалением живёт в вашем состоянии, см. [Паттерны](./patterns.md).

@@ -1,4 +1,4 @@
-import { FileField, FileFieldInput, FileFieldTrigger, FileFieldValue, FileTarget, HelperText, Icon, Label, Text } from '@vega-ui/react';
+import { FileField, FileFieldInput, FileFieldTarget, FileFieldTrigger, FileFieldValue, HelperText, Icon, Label, Text } from '@vega-ui/react';
 import { FileTextIcon } from '@vega-ui/icons';
 import { useId, useState } from 'react';
 import './examples.css';
@@ -18,16 +18,16 @@ export default function RejectedFiles() {
   return (
     <div style={{ display: 'grid', gap: 'var(--spacing-3)', width: '100%', maxWidth: 360 }}>
       <Label htmlFor={id}>Signed contract</Label>
-      <FileField onChangeFiles={() => setRejected([])}>
-        <FileTarget className='fileTargetArea' onRejectFiles={setRejected}>
+      <FileField accept='.pdf' onChangeFiles={() => setRejected([])}>
+        <FileFieldTarget className='fileTargetArea' onRejectFiles={setRejected}>
           <Icon size='lg' style={{ color: 'var(--label-secondary)' }}><FileTextIcon /></Icon>
           <Text size={2}>Drop the PDF here, or</Text>
           <FileFieldTrigger size='xs' variant='secondary' appearance='ghost'>
-            <FileFieldInput id={id} name='contract' accept='.pdf' aria-describedby={`${id}-hint`} />
+            <FileFieldInput id={id} name='contract' aria-describedby={`${id}-hint`} />
             Choose file
           </FileFieldTrigger>
           <FileFieldValue placeholder='No file chosen' style={{ maxWidth: '100%', textAlign: 'center', color: 'var(--label-secondary)' }} />
-        </FileTarget>
+        </FileFieldTarget>
       </FileField>
       <HelperText id={`${id}-hint`} invalid={error !== ''} aria-live='polite'>{error || 'One PDF file.'}</HelperText>
     </div>

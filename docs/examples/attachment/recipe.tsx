@@ -1,5 +1,6 @@
 import {
   Attachment,
+  AttachmentImage,
   AttachmentThumbnail,
   Button,
   Icon,
@@ -23,7 +24,7 @@ interface MyAttachmentProps extends AttachmentProps {
 export function MyAttachment({ name, size, file, src, actions, ...props }: MyAttachmentProps) {
   return (
     <Attachment {...props}>
-      <AttachmentThumbnail file={file} src={src}><Icon><FileTextIcon /></Icon></AttachmentThumbnail>
+      <AttachmentThumbnail><AttachmentImage file={file} src={src} alt='' /><Icon><FileTextIcon /></Icon></AttachmentThumbnail>
       <div style={{ display: 'grid', flex: 1, minWidth: 0 }}>
         <Text size={2} title={name} style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{name}</Text>
         <Text size={1} style={{ color: 'var(--label-secondary)' }}>{formatFileSize(size, 'en-US')}</Text>

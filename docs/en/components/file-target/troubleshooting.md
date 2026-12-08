@@ -13,7 +13,7 @@ The drop landed outside the target, or the target is disabled, so the page does 
 ### How To Verify
 
 - Drop the file in the middle of the target, then just outside its edge.
-- Check `disabled` on the target and on the `FileField` around it.
+- Check `disabled` on the target, and for a `FileFieldTarget` on the `FileField` and its input.
 
 ### Fix
 
@@ -99,12 +99,12 @@ An element over the target, like a hint with `position: absolute`, catches the p
 
 ### Likely Cause
 
-The target is not inside the `FileField` whose input should take the files.
+The target is a `FileTarget`, which only reports the files, or a `FileFieldTarget` outside the `FileField` whose input should take them.
 
 ### How To Verify
 
-- Check that `FileTarget` is a descendant of `FileField` in the React tree.
+- Check that the target is a `FileFieldTarget` and a descendant of the `FileField` in the React tree.
 
 ### Fix
 
-- Move the target inside the `FileField`, or wrap both in it.
+- Use [FileFieldTarget](../file-field/api.md#filefieldtarget) inside the `FileField`.

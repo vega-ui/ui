@@ -5178,5 +5178,165 @@
   "ColorSwatch.asChild": {
     "en": "Draws the swatch on its only child instead of a `<span>`, such as a link, a button or a native radio button.",
     "ru": "Рисует образец на единственном дочернем элементе вместо `<span>`, например на ссылке, кнопке или нативной радиокнопке."
+  },
+  "FileField.accept": {
+    "en": "The file types the input offers in the picker and a FileFieldTarget inside it takes, like the native `accept`: MIME types such as `image/*` and extensions such as `.pdf`, separated by commas.",
+    "ru": "Типы файлов, которые поле предлагает в окне выбора и принимает FileFieldTarget внутри, как нативный `accept`: MIME-типы вроде `image/*` и расширения вроде `.pdf` через запятую."
+  },
+  "FileField.multiple": {
+    "en": "Lets the user choose several files, like the native `multiple`; without it a FileFieldTarget takes one file.",
+    "ru": "Позволяет выбрать несколько файлов, как нативный `multiple`; без него FileFieldTarget принимает один файл."
+  },
+  "FileField.disabled": {
+    "en": "Disables the input, its trigger, the clear button and a FileFieldTarget inside it, like a native `disabled` file input.",
+    "ru": "Отключает поле, его триггер, кнопку очистки и FileFieldTarget внутри, как нативное файловое поле с `disabled`."
+  },
+  "FileField.onChangeFiles": {
+    "en": "Called with the files of the input when the user chooses them, and with none when a form reset empties it.",
+    "ru": "Вызывается с файлами поля, когда пользователь их выбирает, и без файлов, когда сброс формы очищает поле."
+  },
+  "FileField.ref": {
+    "en": "Ref forwarded to the root element.",
+    "ru": "Ref, передаваемый корневому элементу."
+  },
+  "FileFieldTrigger.size": {
+    "en": "Size of the trigger, on the scale of Button.",
+    "ru": "Размер триггера по шкале Button."
+  },
+  "FileFieldTrigger.variant": {
+    "en": "Color of the trigger, like the `variant` of Button.",
+    "ru": "Цвет триггера, как `variant` у Button."
+  },
+  "FileFieldTrigger.appearance": {
+    "en": "Fill of the trigger, like the `appearance` of Button.",
+    "ru": "Заливка триггера, как `appearance` у Button."
+  },
+  "FileFieldTrigger.square": {
+    "en": "Makes the trigger a square as wide as it is high, for a single icon. Name the FileFieldInput inside it with `aria-label`.",
+    "ru": "Делает триггер квадратным — такой же ширины, как высоты, — для одной иконки. Назовите FileFieldInput внутри него через `aria-label`."
+  },
+  "FileFieldTrigger.ref": {
+    "en": "Ref forwarded to the label element.",
+    "ru": "Ref, передаваемый элементу `<label>`."
+  },
+  "FileFieldInput.ref": {
+    "en": "Ref forwarded to the input element.",
+    "ru": "Ref, передаваемый элементу поля."
+  },
+  "FileFieldValue.placeholder": {
+    "en": "Text shown while the input holds no files, like \"No file chosen\". It is marked with `data-placeholder`.",
+    "ru": "Текст, который показывается, пока в поле нет файлов, например «No file chosen». Отмечается `data-placeholder`."
+  },
+  "FileFieldValue.ref": {
+    "en": "Ref forwarded to the value element.",
+    "ru": "Ref, передаваемый элементу значения."
+  },
+  "FileFieldClear.asChild": {
+    "en": "When true, renders the button as a child component using `Slot` (e.g., from Radix UI). Enables polymorphic rendering — useful for making the button act as a link or custom tag.",
+    "ru": "Если true, рендерит кнопку как дочерний компонент через `Slot` (например, из Radix UI). Включает полиморфный рендер — полезно, чтобы кнопка работала как ссылка или собственный тег."
+  },
+  "FileFieldClear.size": {
+    "en": "Defines the size of the button. Affects padding, font size, and overall dimensions.",
+    "ru": "Определяет размер кнопки. Влияет на отступы, размер шрифта и общие габариты."
+  },
+  "FileFieldClear.variant": {
+    "en": "Defines the visual style of the button, affecting color schemes and emphasis.",
+    "ru": "Определяет визуальный стиль кнопки: цветовую схему и акцент."
+  },
+  "FileFieldClear.appearance": {
+    "en": "Adjusts the button's structural appearance (background, border, etc.).",
+    "ru": "Настраивает структурный внешний вид кнопки (фон, рамка и т. д.)."
+  },
+  "FileFieldClear.disabled": {
+    "en": "Disables the button when true. Prevents user interaction and applies a visually disabled state. Not applied with `asChild`: the child element owns its disabled state, for example, `aria-disabled` or a link without `href`.",
+    "ru": "Отключает кнопку при true. Запрещает взаимодействие и применяет визуальное отключённое состояние. Не применяется с `asChild`: отключённым состоянием владеет дочерний элемент, например через `aria-disabled` или ссылку без `href`."
+  },
+  "FileFieldClear.className": {
+    "en": "Optional custom CSS class for the button element. Useful for design system overrides or scoped styles.",
+    "ru": "Необязательный собственный CSS-класс для элемента кнопки. Полезен для переопределений дизайн-системы или локальных стилей."
+  },
+  "FileFieldClear.children": {
+    "en": "Content of the button — text, icon, or any React node.",
+    "ru": "Содержимое кнопки — текст, иконка или любой React-узел."
+  },
+  "FileFieldClear.ref": {
+    "en": "Ref forwarded to the native `<button>` element. Allows direct DOM access for focus management or measuring.",
+    "ru": "Ref, передаваемый на нативный элемент `<button>`. Даёт прямой доступ к DOM для управления фокусом или измерений."
+  },
+  "FileFieldClear.square": {
+    "en": "Makes the button a square as wide as it is high, for a single icon. Name it with `aria-label` or `aria-labelledby`.",
+    "ru": "Делает кнопку квадратной — такой же ширины, как высоты, — для одной иконки. Назовите её через `aria-label` или `aria-labelledby`."
+  },
+  "Attachment.asChild": {
+    "en": "Makes its only child the attachment instead of a `div`, like an `li` in a list of attachments or an `a` that downloads the file.",
+    "ru": "Делает вложением своего единственного ребёнка вместо `div`, например `li` в списке вложений или `a`, скачивающую файл."
+  },
+  "Attachment.ref": {
+    "en": "Ref forwarded to the attachment element.",
+    "ru": "Ref на элемент вложения."
+  },
+  "AttachmentThumbnail.ref": {
+    "en": "Ref forwarded to the thumbnail element.",
+    "ru": "Ref на элемент миниатюры."
+  },
+  "FileTarget.accept": {
+    "en": "File types the target accepts, like the `accept` of a native file input: extensions such as `.pdf`, types such as `image/png` and groups such as `image/*`, separated by commas. While files are dragged only their types are known, so extensions are checked on the drop.",
+    "ru": "Типы файлов, которые принимает цель, как `accept` нативного файлового поля: расширения вроде `.pdf`, типы вроде `image/png` и группы вроде `image/*` через запятую. Пока файлы тащат, известны только их типы, поэтому расширения проверяются при броске."
+  },
+  "FileTarget.multiple": {
+    "en": "Accepts several files at once; without it a drop or a paste of several files is rejected whole, like a native file input without `multiple`.",
+    "ru": "Принимает несколько файлов сразу; без него бросок или вставка нескольких файлов отклоняются целиком, как у нативного файлового поля без `multiple`."
+  },
+  "FileTarget.disabled": {
+    "en": "Stops taking files: a drag passes over the target, and a paste inside it pastes as usual.",
+    "ru": "Перестаёт принимать файлы: перетаскивание проходит мимо цели, а вставка внутри неё вставляет как обычно."
+  },
+  "FileTarget.onAcceptFiles": {
+    "en": "Called with the files dropped or pasted on the target that it accepts.",
+    "ru": "Вызывается с файлами, брошенными на цель или вставленными в неё, которые она принимает."
+  },
+  "FileTarget.onRejectFiles": {
+    "en": "Called with the files dropped or pasted on the target that it does not accept: those `accept` does not match, or all of them when it takes one file and several came.",
+    "ru": "Вызывается с файлами, брошенными на цель или вставленными в неё, которые она не принимает: теми, которым не соответствует `accept`, или со всеми, когда она принимает один файл, а пришло несколько."
+  },
+  "FileTarget.asChild": {
+    "en": "Makes its only child the target instead of a `div`.",
+    "ru": "Делает целью своего единственного потомка вместо `div`."
+  },
+  "FileTarget.ref": {
+    "en": "Ref forwarded to the target element.",
+    "ru": "Ref, передаваемый элементу цели."
+  },
+  "AttachmentImage.file": {
+    "en": "The file to show. An image file is drawn from an object URL, revoked when the file changes or the image unmounts; any other file draws nothing.",
+    "ru": "Файл для показа. Файл-изображение рисуется из object URL, который отзывается при смене файла или размонтировании изображения; любой другой файл ничего не рисует."
+  },
+  "AttachmentImage.src": {
+    "en": "URL of an image of a file stored on a server, such as its thumbnail. It takes the place of `file`.",
+    "ru": "URL изображения файла на сервере, например его миниатюры. Занимает место `file`."
+  },
+  "AttachmentImage.ref": {
+    "en": "Ref forwarded to the native `<img>` element.",
+    "ru": "Ref, передаваемый нативному элементу `<img>`."
+  },
+  "FileFieldTarget.onAcceptFiles": {
+    "en": "Called with the files dropped or pasted on the target that it accepts.",
+    "ru": "Вызывается с файлами, брошенными на цель или вставленными в неё, которые она принимает."
+  },
+  "FileFieldTarget.onRejectFiles": {
+    "en": "Called with the files dropped or pasted on the target that it does not accept: those `accept` does not match, or all of them when it takes one file and several came.",
+    "ru": "Вызывается с файлами, брошенными на цель или вставленными в неё, которые она не принимает: теми, которым не соответствует `accept`, или со всеми, когда она принимает один файл, а пришло несколько."
+  },
+  "FileFieldTarget.asChild": {
+    "en": "Makes its only child the target instead of a `div`.",
+    "ru": "Делает целью своего единственного потомка вместо `div`."
+  },
+  "FileFieldTarget.ref": {
+    "en": "Ref forwarded to the target element.",
+    "ru": "Ref, передаваемый элементу цели."
+  },
+  "FileFieldTarget.disabled": {
+    "en": "Stops taking files: a drag passes over the target, and a paste inside it pastes as usual. Defaults to the `disabled` of the FileField.",
+    "ru": "Перестаёт принимать файлы: перетаскивание проходит мимо цели, а вставка внутри неё вставляет как обычно. По умолчанию берётся `disabled` у FileField."
   }
 }

@@ -15,6 +15,7 @@ const config: NextConfig = {
       '@vega-ui/utils': './node_modules/@vega-ui/utils',
       '@vega-ui/icons': './node_modules/@vega-ui/icons',
       '@vega-ui/i18n': './node_modules/@vega-ui/i18n',
+      '@vega-ui/hooks': './node_modules/@vega-ui/hooks',
     },
   },
 };

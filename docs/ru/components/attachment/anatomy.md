@@ -2,7 +2,7 @@
 
 ## Обзор
 
-`Attachment` — [составной компонент](../../glossary.md#составной-компонент-compound-component) из двух частей: строки и её квадратной миниатюры. Всё остальное в строке — имя, размер, прогресс, ошибка и кнопки — ваше содержимое, потому что каждый продукт показывает файл немного по-своему.
+`Attachment` — [составной компонент](../../glossary.md#составной-компонент-compound-component) из трёх частей: строки, её квадратной миниатюры и изображения в миниатюре. Всё остальное в строке — имя, размер, прогресс, ошибка и кнопки — ваше содержимое, потому что каждый продукт показывает файл немного по-своему.
 
 ## Обязательные части
 
@@ -14,12 +14,16 @@
 
 ### `AttachmentThumbnail`
 
-Необязательная. Один `span` фиксированного квадратного размера. С `file` или `src` рисует изображение фоном; иначе показывает своих детей, например иконку типа файла.
+Необязательная. Один `span` фиксированного квадратного размера. Показывает своих детей, например иконку типа файла, а `AttachmentImage` внутри закрывает их, когда изображение загрузилось.
+
+### `AttachmentImage`
+
+Необязательная. Один `img` внутри `AttachmentThumbnail` с изображением из `file` или `src`. Скрыт, пока изображение грузится и если оно не загрузилось, так что иконка видна для файла-не-изображения, медленного и битого изображения.
 
 ## Порядок композиции
 
 1. `Attachment`
-2. `AttachmentThumbnail`
+2. `AttachmentThumbnail` с `AttachmentImage` и вашей иконкой
 3. Контейнер с `min-width: 0` с именем и деталями
 4. Действия
 
@@ -29,6 +33,7 @@
 ```tsx
 import {
   Attachment,
+  AttachmentImage,
   AttachmentThumbnail,
   Button,
   FileField,
@@ -86,7 +91,10 @@ export default function ChatUploads() {
 
     const added = files.map((file) => ({ id: crypto.randomUUID(), name: file.name, size: file.size, file, progress: 0, failed: false }));
     setUploads((current) => [...current, ...added]);
-    if (input.current) input.current.value = '';
+    if (input.current) {
+      input.current.value = '';
+      input.current.dispatchEvent(new Event('change', { bubbles: true }));
+    }
   };
 
   const retry = (id: string) => {
@@ -106,7 +114,7 @@ export default function ChatUploads() {
           return (
             <Attachment key={upload.id} asChild aria-busy={busy} aria-invalid={upload.failed}>
               <li>
-                <AttachmentThumbnail file={upload.file} src={upload.src}><Icon><FileTextIcon /></Icon></AttachmentThumbnail>
+                <AttachmentThumbnail><AttachmentImage file={upload.file} src={upload.src} alt='' /><Icon><FileTextIcon /></Icon></AttachmentThumbnail>
                 <div style={{ display: 'grid', flex: 1, minWidth: 0 }}>
                   <Text size={2} title={upload.name} style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{upload.name}</Text>
                   {busy && <Progress size='sm' value={upload.progress} aria-label={`Uploading ${upload.name}`}><ProgressTrack /></Progress>}
@@ -126,9 +134,9 @@ export default function ChatUploads() {
           );
         })}
       </ul>
-      <FileField onChangeFiles={add}>
+      <FileField multiple onChangeFiles={add}>
         <FileFieldTrigger size='xs' variant='primary' appearance='ghost'>
-          <FileFieldInput ref={input} multiple />
+          <FileFieldInput ref={input} />
           <Icon size='xs'><PaperclipIcon /></Icon>
           Attach files
         </FileFieldTrigger>
@@ -141,9 +149,9 @@ export default function ChatUploads() {
 
 ## Некорректные паттерны композиции
 
-### Элемент изображения внутри миниатюры
+### Изображение без иконки под ним
 
-`AttachmentThumbnail` рисует изображение сам. `<img>` внутри дублирует картинку и требует `alt`, повторяющий имя рядом.
+`AttachmentImage` скрыт, пока изображение грузится и если оно не загрузилось. Миниатюра только с `AttachmentImage` — пустой квадрат для медленного или битого изображения; держите иконку рядом.
 
 ### Имя без сжимающегося контейнера
 

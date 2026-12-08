@@ -1,4 +1,4 @@
-import { Button, FileField, FileFieldClear, FileFieldInput, FileFieldTrigger, FileFieldValue, FileTarget, HelperText, Icon, Label, Text, TextArea, TextField } from '@vega-ui/react';
+import { Button, FileField, FileFieldClear, FileFieldInput, FileFieldTarget, FileFieldTrigger, FileFieldValue, HelperText, Icon, Label, Text, TextArea, TextField } from '@vega-ui/react';
 import { PaperclipIcon, XIcon } from '@vega-ui/icons';
 import { FormEvent, useId, useState } from 'react';
 
@@ -15,8 +15,8 @@ export default function SupportRequest() {
 
   return (
     <form onSubmit={onSubmit} onReset={() => setStatus('')} style={{ width: '100%', maxWidth: 380 }}>
-      <FileField>
-        <FileTarget style={{ display: 'grid', gap: 'var(--spacing-6)' }}>
+      <FileField accept='image/*' multiple>
+        <FileFieldTarget style={{ display: 'grid', gap: 'var(--spacing-6)' }}>
           <div style={{ display: 'grid', gap: 'var(--spacing-3)' }}>
             <Label htmlFor={`${id}-message`}>What went wrong?</Label>
             <TextArea id={`${id}-message`} name='message' rows={4} fullWidth required aria-describedby={`${id}-hint`} />
@@ -26,7 +26,7 @@ export default function SupportRequest() {
             <Label htmlFor={`${id}-screenshots`}>Screenshots</Label>
             <TextField size='sm'>
               <FileFieldTrigger variant='secondary' appearance='ghost'>
-                <FileFieldInput id={`${id}-screenshots`} name='screenshots' accept='image/*' multiple />
+                <FileFieldInput id={`${id}-screenshots`} name='screenshots' />
                 <Icon size='xs'><PaperclipIcon /></Icon>
                 Attach
               </FileFieldTrigger>
@@ -41,7 +41,7 @@ export default function SupportRequest() {
             <Button type='reset' size='sm' variant='secondary' appearance='transparent'>Reset</Button>
           </div>
           <Text size={1} role='status' style={{ color: 'var(--label-secondary)' }}>{status}</Text>
-        </FileTarget>
+        </FileFieldTarget>
       </FileField>
     </form>
   );

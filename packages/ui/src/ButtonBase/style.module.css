@@ -27,7 +27,7 @@
 }
 
 .buttonBase:disabled,
-.buttonBase[aria-disabled='true'] {
+.buttonBase:is([aria-disabled='true'], [data-disabled='true']) {
     cursor: not-allowed;
 }
 
@@ -36,13 +36,13 @@
     outline: 3px solid var(--focus-color);
 }
 
-.buttonBase:not(:disabled):not([aria-disabled='true']):hover {
+.buttonBase:not(:disabled):not(:is([aria-disabled='true'], [data-disabled='true'])):hover {
     color: var(--button-color-hover);
     background: var(--button-background-color-hover);
     border-color: var(--button-border-color-hover);
 }
 
-.buttonBase:not(:disabled):not([aria-disabled='true']):active {
+.buttonBase:not(:disabled):not(:is([aria-disabled='true'], [data-disabled='true'])):active {
     color: var(--button-color-active);
     background: var(--button-background-color-active);
     border-color: var(--button-border-color-active);
@@ -69,7 +69,7 @@
 }
 
 .buttonBase:where([data-variant='primary'][data-appearance='fill']):disabled,
-.buttonBase:where([data-variant='primary'][data-appearance='fill'])[aria-disabled='true'] {
+.buttonBase:where([data-variant='primary'][data-appearance='fill']):is([aria-disabled='true'], [data-disabled='true']) {
     --button-background-color: var(--disable-background-color);
     --button-color: var(--disable-text-color);
 }
@@ -91,7 +91,7 @@
 }
 
 .buttonBase:where([data-variant='primary'][data-appearance='outline']):disabled,
-.buttonBase:where([data-variant='primary'][data-appearance='outline'])[aria-disabled='true'] {
+.buttonBase:where([data-variant='primary'][data-appearance='outline']):is([aria-disabled='true'], [data-disabled='true']) {
     --button-border-color: var(--disable-border-color);
     --button-color: var(--disable-text-color);
     --button-background-color: transparent;
@@ -114,7 +114,7 @@
 }
 
 .buttonBase:where([data-variant='primary'][data-appearance='ghost']):disabled,
-.buttonBase:where([data-variant='primary'][data-appearance='ghost'])[aria-disabled='true'] {
+.buttonBase:where([data-variant='primary'][data-appearance='ghost']):is([aria-disabled='true'], [data-disabled='true']) {
     --button-background-color: var(--disable-background-color);
     --button-color: var(--disable-text-color);
 }
@@ -136,7 +136,7 @@
 }
 
 .buttonBase:where([data-variant='primary'][data-appearance='transparent']):disabled,
-.buttonBase:where([data-variant='primary'][data-appearance='transparent'])[aria-disabled='true'] {
+.buttonBase:where([data-variant='primary'][data-appearance='transparent']):is([aria-disabled='true'], [data-disabled='true']) {
     --button-color: var(--disable-text-color);
     --button-background-color: transparent;
 }
@@ -162,7 +162,7 @@
 }
 
 .buttonBase:where([data-variant='secondary'][data-appearance='fill']):disabled,
-.buttonBase:where([data-variant='secondary'][data-appearance='fill'])[aria-disabled='true'] {
+.buttonBase:where([data-variant='secondary'][data-appearance='fill']):is([aria-disabled='true'], [data-disabled='true']) {
     --button-background-color: var(--disable-background-color);
     --button-color: var(--disable-text-color);
 }
@@ -184,7 +184,7 @@
 }
 
 .buttonBase:where([data-variant='secondary'][data-appearance='outline']):disabled,
-.buttonBase:where([data-variant='secondary'][data-appearance='outline'])[aria-disabled='true'] {
+.buttonBase:where([data-variant='secondary'][data-appearance='outline']):is([aria-disabled='true'], [data-disabled='true']) {
     --button-border-color: var(--disable-border-color);
     --button-color: var(--disable-text-color);
     --button-background-color: transparent;
@@ -207,7 +207,7 @@
 }
 
 .buttonBase:where([data-variant='secondary'][data-appearance='ghost']):disabled,
-.buttonBase:where([data-variant='secondary'][data-appearance='ghost'])[aria-disabled='true'] {
+.buttonBase:where([data-variant='secondary'][data-appearance='ghost']):is([aria-disabled='true'], [data-disabled='true']) {
     --button-background-color: var(--disable-background-color);
     --button-color: var(--disable-text-color);
 }
@@ -229,7 +229,7 @@
 }
 
 .buttonBase:where([data-variant='secondary'][data-appearance='transparent']):disabled,
-.buttonBase:where([data-variant='secondary'][data-appearance='transparent'])[aria-disabled='true'] {
+.buttonBase:where([data-variant='secondary'][data-appearance='transparent']):is([aria-disabled='true'], [data-disabled='true']) {
     --button-color: var(--disable-text-color);
     --button-background-color: transparent;
 }

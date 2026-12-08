@@ -16,6 +16,7 @@
 
 - [Accordion](./accordion/)
 - [Alert](./alert/)
+- [Attachment](./attachment/)
 - [Avatar](./avatar/)
 - [AvatarStack](./avatar-stack/)
 - [Badge](./badge/)
@@ -42,6 +43,8 @@
 - [Dialog](./dialog/)
 - [Drawer](./drawer/)
 - [Fieldset](./fieldset/)
+- [FileField](./file-field/)
+- [FileTarget](./file-target/)
 - [Grid](./grid/)
 - [Heading](./heading/)
 - [HelperText](./helper-text/)

@@ -1,2 +1,2 @@
 export { Attachment, type AttachmentProps } from './Attachment'
-export { AttachmentThumbnail, type AttachmentThumbnailProps } from './components'
+export { AttachmentImage, AttachmentThumbnail, type AttachmentImageProps, type AttachmentThumbnailProps } from './components'

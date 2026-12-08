@@ -18,10 +18,10 @@ export default function MinimalComposition() {
   return (
     <div style={{ display: 'grid', gap: 'var(--spacing-3)', width: '100%', maxWidth: 320 }}>
       <Label htmlFor={id}>Contract</Label>
-      <FileField>
+      <FileField accept='.pdf'>
         <TextField>
           <FileFieldTrigger variant='secondary' appearance='ghost'>
-            <FileFieldInput id={id} name='contract' accept='.pdf' />
+            <FileFieldInput id={id} name='contract' />
             Choose file
           </FileFieldTrigger>
           <FileFieldValue placeholder='No file chosen' />
@@ -70,9 +70,9 @@ export default function ProfilePhoto() {
       </Avatar>
       <div style={{ display: 'grid', justifyItems: 'start', gap: 'var(--spacing-3)', minWidth: 0, flex: 1 }}>
         <Text size={2} fontWeight={500}>Profile photo</Text>
-        <FileField onChangeFiles={(files) => setPhoto(files[0])}>
+        <FileField accept='image/*' onChangeFiles={(files) => setPhoto(files[0])}>
           <FileFieldTrigger size='xs' variant='secondary' appearance='ghost'>
-            <FileFieldInput name='photo' accept='image/*' />
+            <FileFieldInput name='photo' />
             {photo ? 'Change photo' : 'Upload photo'}
           </FileFieldTrigger>
         </FileField>
@@ -132,10 +132,10 @@ export default function JobApplication() {
       </div>
       <div style={{ display: 'grid', gap: 'var(--spacing-3)' }}>
         <Label htmlFor={`${id}-resume`}>Resume</Label>
-        <FileField>
+        <FileField accept='.pdf,.doc,.docx'>
           <TextField>
             <FileFieldTrigger variant='secondary' appearance='ghost'>
-              <FileFieldInput id={`${id}-resume`} name='resume' accept='.pdf,.doc,.docx' required aria-describedby={`${id}-hint`} />
+              <FileFieldInput id={`${id}-resume`} name='resume' required aria-describedby={`${id}-hint`} />
               Choose file
             </FileFieldTrigger>
             <FileFieldValue placeholder='No file chosen' />
@@ -165,6 +165,7 @@ export default function JobApplication() {
 ```tsx
 import {
   Attachment,
+  AttachmentImage,
   AttachmentThumbnail,
   Button,
   FileField,
@@ -202,9 +203,9 @@ export default function ExpenseReceipts() {
       </div>
       <div style={{ display: 'grid', gap: 'var(--spacing-3)' }}>
         <Label htmlFor={`${id}-receipts`}>Receipts</Label>
-        <FileField onChangeFiles={setReceipts}>
+        <FileField accept='image/*,.pdf' multiple onChangeFiles={setReceipts}>
           <FileFieldTrigger size='sm' variant='secondary' appearance='ghost'>
-            <FileFieldInput id={`${id}-receipts`} name='receipts' accept='image/*,.pdf' multiple required />
+            <FileFieldInput id={`${id}-receipts`} name='receipts' required />
             <Icon size='xs'><PaperclipIcon /></Icon>
             Attach receipts
           </FileFieldTrigger>
@@ -214,7 +215,7 @@ export default function ExpenseReceipts() {
             {receipts.map((file, index) => (
               <Attachment key={index} asChild>
                 <li>
-                  <AttachmentThumbnail file={file}><Icon><FileTextIcon /></Icon></AttachmentThumbnail>
+                  <AttachmentThumbnail><AttachmentImage file={file} alt='' /><Icon><FileTextIcon /></Icon></AttachmentThumbnail>
                   <div style={{ display: 'grid', flex: 1, minWidth: 0 }}>
                     <Text size={2} style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{file.name}</Text>
                     <Text size={1} style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>{formatFileSize(file.size, 'en-US')}</Text>
@@ -240,11 +241,11 @@ export default function ExpenseReceipts() {
 
 ### Раскладка/оверлей: область для броска и вставки фото товара
 
-[FileTarget](../file-target/) внутри поля принимает изображения, брошенные на него или вставленные, пока фокус на триггере, и кладёт их в поле. Триггер внутри оставляет клик и путь с клавиатуры к окну выбора. Файлы, которые не являются изображениями, уходят в `onRejectFiles` у FileTarget, и вспомогательный текст называет их. Пунктирный вид — CSS примера на `data-dragging` и `data-rejecting`.
+`FileFieldTarget`, [FileTarget](../file-target/) самого поля, принимает изображения, брошенные на него или вставленные, пока фокус на триггере, и кладёт их в поле. Триггер внутри оставляет клик и путь с клавиатуры к окну выбора. Файлы, которые не являются изображениями, уходят в `onRejectFiles` у FileTarget, и вспомогательный текст называет их. Пунктирный вид — CSS примера на `data-dragging` и `data-rejecting`.
 
 <!-- example: file-field/photo-drop-zone.tsx -->
 ```tsx
-import { Attachment, AttachmentThumbnail, FileField, FileFieldInput, FileFieldTrigger, FileTarget, HelperText, Icon, Text } from '@vega-ui/react';
+import { Attachment, AttachmentImage, AttachmentThumbnail, FileField, FileFieldInput, FileFieldTarget, FileFieldTrigger, HelperText, Icon, Text } from '@vega-ui/react';
 import { ImageIcon, ImageUpIcon } from '@vega-ui/icons';
 import { formatFileSize } from '@vega-ui/i18n';
 import { useId, useState } from 'react';
@@ -262,15 +263,15 @@ export default function PhotoDropZone() {
 
   return (
     <div style={{ display: 'grid', gap: 'var(--spacing-4)', width: '100%', maxWidth: 360 }}>
-      <FileField onChangeFiles={change}>
-        <FileTarget className='photoTarget' onRejectFiles={setRejected}>
+      <FileField accept='image/*' multiple onChangeFiles={change}>
+        <FileFieldTarget className='photoTarget' onRejectFiles={setRejected}>
           <Icon size='lg'><ImageUpIcon /></Icon>
           <Text size={2}>Drop or paste product photos here, or</Text>
           <FileFieldTrigger size='xs' variant='secondary' appearance='ghost'>
-            <FileFieldInput name='photos' accept='image/*' multiple aria-describedby={`${id}-hint`} />
+            <FileFieldInput name='photos' aria-describedby={`${id}-hint`} />
             Browse photos
           </FileFieldTrigger>
-        </FileTarget>
+        </FileFieldTarget>
       </FileField>
       <HelperText id={`${id}-hint`} invalid={rejected.length > 0} aria-live='polite'>
         {rejected.length > 0 ? `Not an image: ${rejected.map((file) => file.name).join(', ')}.` : 'Images only, as many as you like.'}
@@ -280,7 +281,7 @@ export default function PhotoDropZone() {
           {photos.map((photo, index) => (
             <Attachment key={index} asChild>
               <li>
-                <AttachmentThumbnail file={photo}><Icon><ImageIcon /></Icon></AttachmentThumbnail>
+                <AttachmentThumbnail><AttachmentImage file={photo} alt='' /><Icon><ImageIcon /></Icon></AttachmentThumbnail>
                 <div style={{ display: 'grid', flex: 1, minWidth: 0 }}>
                   <Text size={2} style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{photo.name}</Text>
                   <Text size={1} style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>{formatFileSize(photo.size, 'en-US')}</Text>
@@ -302,7 +303,7 @@ export default function PhotoDropZone() {
 
 <!-- example: file-field/chat-composer.tsx -->
 ```tsx
-import { Attachment, AttachmentThumbnail, Button, FileField, FileFieldInput, FileFieldTrigger, Icon, Text, TextField, TextFieldInput } from '@vega-ui/react';
+import { Attachment, AttachmentImage, AttachmentThumbnail, Button, FileField, FileFieldInput, FileFieldTrigger, Icon, Text, TextField, TextFieldInput } from '@vega-ui/react';
 import { FileIcon, PaperclipIcon, SendIcon, XIcon } from '@vega-ui/icons';
 import { formatFileSize } from '@vega-ui/i18n';
 import { CSSProperties, FormEvent, useRef, useState } from 'react';
@@ -323,7 +324,10 @@ export default function ChatComposer() {
     if (files.length === 0) return;
 
     setAttachments((current) => [...current, ...files.map((file) => ({ id: crypto.randomUUID(), file }))]);
-    if (input.current) input.current.value = '';
+    if (input.current) {
+      input.current.value = '';
+      input.current.dispatchEvent(new Event('change', { bubbles: true }));
+    }
   };
 
   const remove = (id: string) => {
@@ -346,7 +350,7 @@ export default function ChatComposer() {
           {attachments.map(({ id, file }) => (
             <Attachment key={id} asChild>
               <li>
-                <AttachmentThumbnail file={file}><Icon><FileIcon /></Icon></AttachmentThumbnail>
+                <AttachmentThumbnail><AttachmentImage file={file} alt='' /><Icon><FileIcon /></Icon></AttachmentThumbnail>
                 <div style={{ display: 'grid', flex: 1, minWidth: 0 }}>
                   <Text size={2} style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{file.name}</Text>
                   <Text size={1} style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>{formatFileSize(file.size, 'en-US')}</Text>
@@ -360,9 +364,9 @@ export default function ChatComposer() {
         </ul>
       )}
       <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--spacing-3)' }}>
-        <FileField onChangeFiles={attach}>
+        <FileField multiple onChangeFiles={attach}>
           <FileFieldTrigger square size='sm' variant='secondary' appearance='transparent'>
-            <FileFieldInput ref={input} multiple aria-label='Attach files' />
+            <FileFieldInput ref={input} aria-label='Attach files' />
             <Icon><PaperclipIcon /></Icon>
           </FileFieldTrigger>
         </FileField>
@@ -388,7 +392,7 @@ export default function ChatComposer() {
 
 <!-- example: file-field/size-limit.tsx -->
 ```tsx
-import { Attachment, AttachmentThumbnail, FileField, FileFieldInput, FileFieldTrigger, HelperText, Icon, Label, Text } from '@vega-ui/react';
+import { Attachment, AttachmentImage, AttachmentThumbnail, FileField, FileFieldInput, FileFieldTrigger, HelperText, Icon, Label, Text } from '@vega-ui/react';
 import { ImageIcon, UploadIcon } from '@vega-ui/icons';
 import { formatFileSize } from '@vega-ui/i18n';
 import { useId, useRef, useState } from 'react';
@@ -412,14 +416,14 @@ export default function SizeLimit() {
   return (
     <div style={{ display: 'grid', gap: 'var(--spacing-3)', width: '100%', maxWidth: 320 }}>
       <Label htmlFor={id}>Screenshots</Label>
-      <FileField onChangeFiles={check}>
+      <FileField accept='image/*' multiple onChangeFiles={check}>
         <FileFieldTrigger size='sm' variant='secondary' appearance='ghost'>
           <FileFieldInput
             ref={input}
             id={id}
             name='screenshots'
-            accept='image/*'
-            multiple
+           
+           
             aria-invalid={error !== '' || undefined}
             aria-describedby={`${id}-hint`}
           />
@@ -432,7 +436,7 @@ export default function SizeLimit() {
           {files.map((file, index) => (
             <Attachment key={index} asChild aria-invalid={file.size > LIMIT || undefined}>
               <li>
-                <AttachmentThumbnail file={file}><Icon><ImageIcon /></Icon></AttachmentThumbnail>
+                <AttachmentThumbnail><AttachmentImage file={file} alt='' /><Icon><ImageIcon /></Icon></AttachmentThumbnail>
                 <div style={{ display: 'grid', flex: 1, minWidth: 0 }}>
                   <Text size={2} style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{file.name}</Text>
                   <Text size={1} style={{ color: file.size > LIMIT ? 'var(--color-error)' : 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>
@@ -468,10 +472,10 @@ export default function ArchivedRequest() {
   return (
     <div style={{ display: 'grid', gap: 'var(--spacing-3)', width: '100%', maxWidth: 320 }}>
       <Label htmlFor={id}>Contract</Label>
-      <FileField disabled>
+      <FileField accept='.pdf' disabled>
         <TextField>
           <FileFieldTrigger variant='secondary' appearance='ghost'>
-            <FileFieldInput id={id} name='contract' accept='.pdf' aria-describedby={`${id}-hint`} />
+            <FileFieldInput id={id} name='contract' aria-describedby={`${id}-hint`} />
             Choose file
           </FileFieldTrigger>
           <FileFieldValue placeholder='No file chosen' />
@@ -492,7 +496,7 @@ export default function ArchivedRequest() {
 
 <!-- example: file-field/localized-sizes.tsx -->
 ```tsx
-import { Attachment, AttachmentThumbnail, FileField, FileFieldInput, FileFieldTrigger, Icon, Label, Text } from '@vega-ui/react';
+import { Attachment, AttachmentImage, AttachmentThumbnail, FileField, FileFieldInput, FileFieldTrigger, Icon, Label, Text } from '@vega-ui/react';
 import { FileIcon, UploadIcon } from '@vega-ui/icons';
 import { formatFileSize } from '@vega-ui/i18n';
 import { useId, useState } from 'react';
@@ -504,9 +508,9 @@ export default function LocalizedSizes() {
   return (
     <div lang='de' style={{ display: 'grid', gap: 'var(--spacing-3)', width: '100%', maxWidth: 320 }}>
       <Label htmlFor={id}>Unterlagen</Label>
-      <FileField onChangeFiles={setFiles}>
+      <FileField multiple onChangeFiles={setFiles}>
         <FileFieldTrigger size='sm' variant='secondary' appearance='ghost'>
-          <FileFieldInput id={id} name='unterlagen' multiple />
+          <FileFieldInput id={id} name='unterlagen' />
           <Icon size='xs'><UploadIcon /></Icon>
           Dateien auswählen
         </FileFieldTrigger>
@@ -516,7 +520,7 @@ export default function LocalizedSizes() {
           {files.map((file, index) => (
             <Attachment key={index} asChild>
               <li>
-                <AttachmentThumbnail file={file}><Icon><FileIcon /></Icon></AttachmentThumbnail>
+                <AttachmentThumbnail><AttachmentImage file={file} alt='' /><Icon><FileIcon /></Icon></AttachmentThumbnail>
                 <div style={{ display: 'grid', flex: 1, minWidth: 0 }}>
                   <Text size={2} style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{file.name}</Text>
                   <Text size={1} style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>{formatFileSize(file.size, 'de-DE')}</Text>

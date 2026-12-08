@@ -1,5 +1,6 @@
 import {
   Attachment,
+  AttachmentImage,
   AttachmentThumbnail,
   Button,
   FileField,
@@ -57,7 +58,10 @@ export default function ChatUploads() {
 
     const added = files.map((file) => ({ id: crypto.randomUUID(), name: file.name, size: file.size, file, progress: 0, failed: false }));
     setUploads((current) => [...current, ...added]);
-    if (input.current) input.current.value = '';
+    if (input.current) {
+      input.current.value = '';
+      input.current.dispatchEvent(new Event('change', { bubbles: true }));
+    }
   };
 
   const retry = (id: string) => {
@@ -77,7 +81,7 @@ export default function ChatUploads() {
           return (
             <Attachment key={upload.id} asChild aria-busy={busy} aria-invalid={upload.failed}>
               <li>
-                <AttachmentThumbnail file={upload.file} src={upload.src}><Icon><FileTextIcon /></Icon></AttachmentThumbnail>
+                <AttachmentThumbnail><AttachmentImage file={upload.file} src={upload.src} alt='' /><Icon><FileTextIcon /></Icon></AttachmentThumbnail>
                 <div style={{ display: 'grid', flex: 1, minWidth: 0 }}>
                   <Text size={2} title={upload.name} style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{upload.name}</Text>
                   {busy && <Progress size='sm' value={upload.progress} aria-label={`Uploading ${upload.name}`}><ProgressTrack /></Progress>}
@@ -97,9 +101,9 @@ export default function ChatUploads() {
           );
         })}
       </ul>
-      <FileField onChangeFiles={add}>
+      <FileField multiple onChangeFiles={add}>
         <FileFieldTrigger size='xs' variant='primary' appearance='ghost'>
-          <FileFieldInput ref={input} multiple />
+          <FileFieldInput ref={input} />
           <Icon size='xs'><PaperclipIcon /></Icon>
           Attach files
         </FileFieldTrigger>

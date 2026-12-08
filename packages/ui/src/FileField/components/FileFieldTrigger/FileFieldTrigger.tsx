@@ -36,7 +36,12 @@ export interface FileFieldTriggerProps extends LabelHTMLAttributes<HTMLLabelElem
   ref?: Ref<HTMLLabelElement>
 }
 
-/** FileFieldTrigger is the `<label>` around a FileFieldInput that looks like a Button: a click on it opens the browser picker of the input without any script, and it shows the focus of the input. Its text names the input together with any other label of it */
+/**
+ * FileFieldTrigger is the `<label>` around a FileFieldInput that looks like
+ * a Button: a click on it opens the browser picker of the input without any
+ * script, and it shows the focus of the input. Its text names the input
+ * together with any other label of it.
+ */
 export const FileFieldTrigger: FC<FileFieldTriggerProps> = ({ ref, size, variant, appearance, square, className, children, ...props }) => {
   const { size: fieldSize } = useTextFieldContext()
   const { disabled } = useFileFieldContext()

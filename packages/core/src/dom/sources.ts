@@ -1,6 +1,6 @@
-import { browser, focus, Input, InputSpec, layout, normalizationsOf, Orientation, pointer, readsCrossAxis, scroll, text } from '../input'
+import { browser, clipboard, fileDrag, focus, Input, InputSpec, layout, normalizationsOf, Orientation, pointer, readsCrossAxis, scroll, text } from '../input'
 
-export type DomEvent = 'keydown' | 'click' | 'contextmenu' | 'pointerdown' | 'pointermove' | 'pointerover' | 'pointerout' | 'touchmove' | 'wheel' | 'scroll' | 'scrollend' | 'focusin' | 'focusout' | 'beforeinput' | 'input' | 'toggle' | 'load' | 'error' | 'cancel' | 'close' | 'submit'
+export type DomEvent = 'keydown' | 'click' | 'contextmenu' | 'pointerdown' | 'pointermove' | 'pointerover' | 'pointerout' | 'touchmove' | 'wheel' | 'scroll' | 'scrollend' | 'focusin' | 'focusout' | 'beforeinput' | 'input' | 'toggle' | 'load' | 'error' | 'cancel' | 'close' | 'submit' | 'dragenter' | 'dragover' | 'dragleave' | 'drop' | 'paste'
 
 interface Source {
   readonly event: DomEvent
@@ -37,6 +37,11 @@ const SOURCES: readonly Source[] = [
   { event: 'cancel', cancelable: true, always: false, gives: among(browser.cancel) },
   { event: 'close', cancelable: false, always: false, gives: among(browser.close) },
   { event: 'submit', cancelable: true, always: false, gives: among(browser.submit) },
+  { event: 'dragenter', cancelable: true, always: false, gives: among(fileDrag.enter, fileDrag.leave) },
+  { event: 'dragover', cancelable: true, always: false, gives: among(fileDrag.over) },
+  { event: 'dragleave', cancelable: false, always: false, gives: among(fileDrag.enter, fileDrag.leave) },
+  { event: 'drop', cancelable: true, always: false, gives: among(fileDrag.enter, fileDrag.leave, fileDrag.drop) },
+  { event: 'paste', cancelable: true, always: false, gives: among(clipboard.paste) },
 ]
 
 export const cancels = (event: Event, input: InputSpec) => SOURCES.some((source) => source.cancelable && source.event === event.type && source.gives(input))

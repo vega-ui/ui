@@ -33,6 +33,9 @@
       "@vega-ui/icons": [
         "./node_modules/@vega-ui/icons"
       ],
+      "@vega-ui/hooks": [
+        "./node_modules/@vega-ui/hooks"
+      ],
       "@vega-ui/i18n": [
         "./node_modules/@vega-ui/i18n"
       ],

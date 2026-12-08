@@ -8,7 +8,7 @@
 
 `FileTarget` принимает файлы, которые пользователь бросает на него или вставляет, пока фокус внутри него. Своего вида у него нет: целью становится любой элемент — всё окно чата, текст сообщения, превью аватара или пунктирная область в форме. Пока над ним тащат файлы, он помечает себя `data-dragging`, когда может их принять, и `data-rejecting`, когда не может, а курсор показывает, разрешён ли бросок. Принятые файлы уходят в `onAcceptFiles`, остальные — в `onRejectFiles`.
 
-Перетаскивание никогда не бывает единственным способом: держите рядом [FileField](../file-field/), чтобы файлы можно было выбрать кликом или с клавиатуры. Внутри `FileField` цель следует `accept` и `multiple` его поля и кладёт принятые файлы в это поле, как бросок на нативное файловое поле.
+Перетаскивание никогда не бывает единственным способом: держите рядом [FileField](../file-field/), чтобы файлы можно было выбрать кликом или с клавиатуры. Чтобы класть файлы в поле `FileField`, как бросок на нативное файловое поле, используйте [FileFieldTarget](../file-field/api.md#filefieldtarget), цель самого поля: она следует `accept`, `multiple` и `disabled` поля.
 
 ## Импорт
 
@@ -22,32 +22,35 @@ import { FileTarget, type FileTargetProps } from '@vega-ui/react';
 
 ## Минимальная композиция
 
-Пунктирная область в форме: цель внутри `FileField`, а триггер поля — внутри цели. Вид задают классы примера, см. [Стилизацию](./styling.md).
+Пунктирная область в форме с триггером поля внутри цели; оба кладут файлы в одно состояние. Вид задают классы примера, см. [Стилизацию](./styling.md).
 
 <!-- example: file-target/minimal-composition.tsx -->
 ```tsx
-import { FileField, FileFieldInput, FileFieldTrigger, FileFieldValue, FileTarget, Icon, Label, Text } from '@vega-ui/react';
+import { FileField, FileFieldInput, FileFieldTrigger, FileTarget, Icon, Label, Text } from '@vega-ui/react';
 import { UploadIcon } from '@vega-ui/icons';
-import { useId } from 'react';
+import { useId, useState } from 'react';
 import './examples.css';
 
 export default function MinimalComposition() {
   const id = useId();
+  const [photos, setPhotos] = useState<readonly File[]>([]);
 
   return (
     <div style={{ display: 'grid', gap: 'var(--spacing-3)', width: '100%', maxWidth: 360 }}>
       <Label htmlFor={id}>Product photos</Label>
-      <FileField>
-        <FileTarget className='fileTargetArea'>
-          <Icon size='lg' style={{ color: 'var(--label-secondary)' }}><UploadIcon /></Icon>
-          <Text size={2}>Drop or paste images here, or</Text>
+      <FileTarget className='fileTargetArea' accept='image/*' multiple onAcceptFiles={setPhotos}>
+        <Icon size='lg' style={{ color: 'var(--label-secondary)' }}><UploadIcon /></Icon>
+        <Text size={2}>Drop or paste images here, or</Text>
+        <FileField accept='image/*' multiple onChangeFiles={setPhotos}>
           <FileFieldTrigger size='xs' variant='secondary' appearance='ghost'>
-            <FileFieldInput id={id} name='photos' accept='image/*' multiple />
+            <FileFieldInput id={id} />
             Browse
           </FileFieldTrigger>
-          <FileFieldValue placeholder='PNG, JPG or GIF' style={{ maxWidth: '100%', textAlign: 'center', color: 'var(--label-secondary)' }} />
-        </FileTarget>
-      </FileField>
+        </FileField>
+        <Text size={1} style={{ maxWidth: '100%', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', color: 'var(--label-secondary)' }}>
+          {photos.length === 0 ? 'PNG, JPG or GIF' : photos.map((photo) => photo.name).join(', ')}
+        </Text>
+      </FileTarget>
     </div>
   );
 }
@@ -65,16 +68,15 @@ export default function MinimalComposition() {
 
 ## Порядок композиции
 
-1. `FileField`, когда файлы попадают в его поле
-2. `FileTarget`
-3. Содержимое цели, среди него `FileFieldTrigger` и `FileFieldInput`
+1. `FileTarget`
+2. Содержимое цели, среди него `FileFieldTrigger` и `FileFieldInput`
 
 ## Варианты
 
-- Внутри `FileField`: файлы попадают в поле, поэтому форма их отправляет, а `onChangeFiles` поля о них сообщает. Вне его: файлы уходят в `onAcceptFiles`, и их хранит ваше состояние.
+- `FileTarget`: файлы уходят в `onAcceptFiles`, и их хранит ваше состояние. [FileFieldTarget](../file-field/api.md#filefieldtarget): файлы попадают в поле, поэтому форма их отправляет, а `onChangeFiles` поля о них сообщает.
 - Любой элемент через `asChild`: целью без обёртки становится `section`, `form` или элемент списка.
-- Виды файлов через `accept`, один файл или несколько через `multiple`, как у нативного файлового поля. Внутри `FileField` оба по умолчанию берутся у его `FileFieldInput`.
-- Отключение через `disabled` или через `disabled` окружающего `FileField`: перетаскивание проходит мимо, а вставка внутри него вставляет как обычно.
+- Виды файлов через `accept`, один файл или несколько через `multiple`, как у нативного файлового поля.
+- Отключение через `disabled`: перетаскивание проходит мимо, а вставка внутри него вставляет как обычно.
 
 ## Связанные документы
 
@@ -96,7 +98,7 @@ export default function MinimalComposition() {
 - Без `multiple` несколько файлов отклоняются целиком — и при перетаскивании, и при броске или вставке, как у нативного файлового поля, которое принимает один файл.
 - Вставка берёт только файлы из буфера обмена. Вставка текста в текстовое поле внутри цели идёт как обычно. Картинка, скопированная со страницы, приходит файлом, поэтому цель берёт её вместо текста.
 - Вставка доходит до цели, только пока фокус внутри неё: в текстовом поле, на кнопке или на самой цели с `tabIndex`.
-- Внутри `FileField` бросок или вставка заменяют файлы поля, как новый выбор в окне выбора. Чтобы добавлять файлы к уже выбранным, храните их в своём состоянии, см. [Паттерны](./patterns.md).
+- В [FileFieldTarget](../file-field/api.md#filefieldtarget) бросок или вставка заменяют файлы поля, как новый выбор в окне выбора. Чтобы добавлять файлы к уже выбранным, храните их в своём состоянии, см. [Паттерны](./patterns.md).
 
 ## Типичные ошибки
 
@@ -104,4 +106,4 @@ export default function MinimalComposition() {
 - Стили цели только по `:hover` или по своему классу: используйте `[data-dragging]` и `[data-rejecting]`, которые следуют за перетаскиванием.
 - Отклонённые файлы показаны только цветом: сообщите о них текстом, например `HelperText` с `aria-live`.
 - Расчёт на то, что `accept` остановит файл: он сортирует то, что бросают или вставляют, но тип и размер принятых файлов проверьте перед загрузкой.
-- Цель вне `FileField`, в чьё поле должны попасть файлы: снаружи цель только сообщает о них через `onAcceptFiles`.
+- `FileTarget` там, где файлы должны попасть в поле `FileField`: он только сообщает о них через `onAcceptFiles`. Используйте [FileFieldTarget](../file-field/api.md#filefieldtarget).

@@ -20,6 +20,8 @@
 ```tsx
 import { useState, type CSSProperties, type ReactNode } from 'react';
 import {
+  Attachment,
+  AttachmentThumbnail,
   Button,
   ContextMenu,
   ContextMenuTrigger,
@@ -89,41 +91,33 @@ export default function FileList() {
   const [statuses, setStatuses] = useState<Record<string, string>>({});
 
   return (
-    <ul style={{ display: 'grid', gap: 'var(--spacing-1)', boxSizing: 'border-box', width: '100%', maxWidth: 440, margin: 0, padding: 0, listStyle: 'none' }}>
+    <ul style={{ display: 'grid', gap: 'var(--spacing-3)', boxSizing: 'border-box', width: '100%', maxWidth: 440, margin: 0, padding: 0, listStyle: 'none' }}>
       {files.map((file) => {
         const report = (status: string) => setStatuses((current) => ({ ...current, [file.id]: status }));
 
         return (
           <li key={file.id}>
             <ContextMenu size='sm'>
-              <ContextMenuTrigger
-                style={{
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: 'var(--spacing-6)',
-                  padding: 'var(--spacing-4) var(--spacing-4) var(--spacing-4) var(--spacing-8)',
-                  borderRadius: 'var(--radius-4)',
-                  background: 'var(--surface-primary)',
-                  border: '1px solid var(--separator-opaque)',
-                }}
-              >
-                <Icon size='lg' style={muted}>{file.icon}</Icon>
-                <div style={{ display: 'grid', flex: 1, minWidth: 0 }}>
-                  <Text size={3} fontWeight={500}>{file.name}</Text>
-                  <Text size={2} role='status' style={{ ...muted, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
-                    {statuses[file.id] ?? file.meta}
-                  </Text>
-                </div>
-                <Menu placement='bottom-end' size='sm'>
-                  <MenuTrigger asChild>
-                    <Button square size='sm' aria-label={`Actions for ${file.name}`} variant='secondary' appearance='ghost' style={{ flexShrink: 0 }}>
-                      <Icon><EllipsisIcon /></Icon>
-                    </Button>
-                  </MenuTrigger>
-                  <MenuContent>
-                    <FileActions onAction={report} />
-                  </MenuContent>
-                </Menu>
+              <ContextMenuTrigger asChild>
+                <Attachment>
+                  <AttachmentThumbnail><Icon>{file.icon}</Icon></AttachmentThumbnail>
+                  <div style={{ display: 'grid', flex: 1, minWidth: 0 }}>
+                    <Text size={2}>{file.name}</Text>
+                    <Text size={1} role='status' style={{ ...muted, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                      {statuses[file.id] ?? file.meta}
+                    </Text>
+                  </div>
+                  <Menu placement='bottom-end' size='sm'>
+                    <MenuTrigger asChild>
+                      <Button square size='xs' aria-label={`Actions for ${file.name}`} variant='secondary' appearance='ghost' style={{ flexShrink: 0 }}>
+                        <Icon><EllipsisIcon /></Icon>
+                      </Button>
+                    </MenuTrigger>
+                    <MenuContent>
+                      <FileActions onAction={report} />
+                    </MenuContent>
+                  </Menu>
+                </Attachment>
               </ContextMenuTrigger>
               <MenuContent aria-label={file.name}>
                 <FileActions onAction={report} />

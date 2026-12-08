@@ -17,10 +17,14 @@
 
 .fileTargetArea:where([data-rejecting]) {
   border-color: var(--color-error);
+  background-color: color-mix(in oklch, var(--color-error) 8%, transparent);
 }
 
 .fileTargetArea:where([data-disabled]) {
-  opacity: 0.6;
+  --text-color: var(--disable-text-color);
+  color: var(--disable-text-color);
+  border-color: transparent;
+  background-color: var(--disable-background-color);
 }
 
 .fileTargetWell {

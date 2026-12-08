@@ -15,7 +15,9 @@ It holds no state and draws no strings or icons of its own. An upload in progres
 ```tsx
 import {
   Attachment,
+  AttachmentImage,
   AttachmentThumbnail,
+  type AttachmentImageProps,
   type AttachmentProps,
   type AttachmentThumbnailProps,
 } from '@vega-ui/react';
@@ -25,6 +27,7 @@ import {
 
 - `AttachmentProps`
 - `AttachmentThumbnailProps`
+- `AttachmentImageProps`
 
 ## Minimal Composition
 
@@ -55,6 +58,7 @@ The minimal composition above shows the parts in place. In an app, compose them 
 ```tsx
 import {
   Attachment,
+  AttachmentImage,
   AttachmentThumbnail,
   Button,
   Icon,
@@ -78,7 +82,7 @@ interface MyAttachmentProps extends AttachmentProps {
 export function MyAttachment({ name, size, file, src, actions, ...props }: MyAttachmentProps) {
   return (
     <Attachment {...props}>
-      <AttachmentThumbnail file={file} src={src}><Icon><FileTextIcon /></Icon></AttachmentThumbnail>
+      <AttachmentThumbnail><AttachmentImage file={file} src={src} alt='' /><Icon><FileTextIcon /></Icon></AttachmentThumbnail>
       <div style={{ display: 'grid', flex: 1, minWidth: 0 }}>
         <Text size={2} title={name} style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{name}</Text>
         <Text size={1} style={{ color: 'var(--label-secondary)' }}>{formatFileSize(size, 'en-US')}</Text>
@@ -115,18 +119,19 @@ export default function Recipe() {
 
 ## Optional Parts
 
-- `AttachmentThumbnail`: the square thumbnail, an image of the file or your icon
+- `AttachmentThumbnail`: the square thumbnail with your icon
+- `AttachmentImage`: the image of the file in the thumbnail
 
 ## Composition Order
 
 1. `Attachment`
-2. `AttachmentThumbnail`
+2. `AttachmentThumbnail` with an `AttachmentImage` and your icon
 3. The name and details, your `Text`
 4. Actions, your `Button`s
 
 ## Variants
 
-- Thumbnail: image of `file`, image of `src`, or your icon as children
+- Thumbnail: `AttachmentImage` of `file` or of `src` over your icon, or your icon alone
 - Element: `div` by default, `li` in a list or `a` that downloads the file with `asChild`
 - States, all yours: done, uploading with `aria-busy`, failed with `aria-invalid`
 
@@ -144,12 +149,13 @@ export default function Recipe() {
 ## Edge Cases
 
 - A long name needs a container with `min-width: 0` around the text, `overflow: hidden`, `text-overflow: ellipsis` and `white-space: nowrap`. The library does not cut a name in the middle to keep the extension; put the full name in `title` or next to it when the extension matters.
-- `AttachmentThumbnail` draws only images. A PDF, a video or an archive shows your icon, and so does an image until its object URL is ready after the first render.
-- The object URL of `file` is revoked when the file changes or the thumbnail unmounts, so do not copy it elsewhere. To show the same file in a dialog, call `useObjectUrl` from `@vega-ui/hooks` there.
+- `AttachmentImage` draws only images the browser can decode. A PDF, a video or an archive shows your icon, and so does an image until it loads, an image that fails, such as a HEIC file in most browsers, and a `src` that is not found.
+- The object URL of `file` is revoked when the file changes or the image unmounts, so do not copy it elsewhere. To show the same file in a dialog, call `useObjectUrl` from `@vega-ui/hooks` there.
+- A transparent image, such as a logo in a PNG, shows the fill and the icon of the thumbnail through it, like an `AvatarImage` over its fallback.
 - Several files with the same name are normal: key the rows by your own id or the index, not by the name.
 
 ## Common Mistakes
 
-- Adding an `<img>` with `alt` inside `AttachmentThumbnail`. The thumbnail is one element with the image as its background, and the name next to it already names the file.
+- Giving `AttachmentImage` the name of the file as `alt`. The name next to it already names the file, so pass `alt=''` and the name is not read twice.
 - Showing only the progress bar while uploading. Give the `Progress` an `aria-label` with the file name and mark the row `aria-busy`.
 - Removing a file from a `FileField` input through an attachment's remove button. The input keeps what the user chose; a list with removal lives in your state, see [Patterns](./patterns.md).

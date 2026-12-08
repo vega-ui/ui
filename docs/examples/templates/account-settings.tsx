@@ -7,12 +7,17 @@ import {
   AlertTitle,
   Avatar,
   AvatarFallback,
+  AvatarImage,
   Button,
   Card,
   Dialog,
   DialogClose,
   DialogContent,
   DialogTrigger,
+  FileField,
+  FileFieldInput,
+  FileFieldTarget,
+  FileFieldTrigger,
   Heading,
   HelperText,
   Icon,
@@ -27,6 +32,7 @@ import {
   TextFieldInput,
 } from '@vega-ui/react';
 import { TriangleAlertIcon, XIcon } from '@vega-ui/icons';
+import './account-settings.css';
 
 const ACCOUNT_EMAIL = 'elena.moreau@northwind.io';
 const BIO_LIMIT = 160;
@@ -80,6 +86,7 @@ export default function AccountSettings() {
   const [bio, setBio] = useState('Product designer working on billing and onboarding.');
   const [errors, setErrors] = useState<ProfileErrors>({});
   const [saved, setSaved] = useState(false);
+  const [photo, setPhoto] = useState<string | undefined>();
   const [confirmation, setConfirmation] = useState('');
   const [deleted, setDeleted] = useState(false);
 
@@ -98,7 +105,18 @@ export default function AccountSettings() {
     if (element instanceof HTMLElement) element.focus();
   };
 
+  const changePhoto = (files: readonly File[]) => {
+    const file = files[0];
+    if (!file) return;
+
+    if (photo) URL.revokeObjectURL(photo);
+    setPhoto(URL.createObjectURL(file));
+    setSaved(false);
+  };
+
   const discardProfile = () => {
+    if (photo) URL.revokeObjectURL(photo);
+    setPhoto(undefined);
     setBio('Product designer working on billing and onboarding.');
     setErrors({});
     setSaved(false);
@@ -123,15 +141,22 @@ export default function AccountSettings() {
       <Section id={`${id}-profile`} title='Profile' description='Shown to people in your workspace and on comments you leave.'>
         <Card asChild style={card}>
           <form noValidate aria-labelledby={`${id}-profile`} onSubmit={saveProfile} onReset={discardProfile}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--spacing-6)', minWidth: 0 }}>
-              <Avatar size='lg' aria-hidden='true'>
-                <AvatarFallback>EM</AvatarFallback>
-              </Avatar>
-              <div style={{ display: 'grid', minWidth: 0 }}>
-                <Text size={3} fontWeight={500}>Elena Moreau</Text>
-                <Text size={2} style={{ color: 'var(--label-secondary)', overflowWrap: 'anywhere' }}>Member since March 2024</Text>
-              </div>
-            </div>
+            <FileField accept='image/*' onChangeFiles={changePhoto}>
+              <FileFieldTarget className='accountPhoto' style={{ display: 'flex', alignItems: 'center', gap: 'var(--spacing-6)', minWidth: 0 }}>
+                <Avatar size='lg' aria-hidden='true'>
+                  {photo && <AvatarImage src={photo} alt='' />}
+                  <AvatarFallback>EM</AvatarFallback>
+                </Avatar>
+                <div style={{ display: 'grid', flex: 1, minWidth: 0 }}>
+                  <Text size={3} fontWeight={500}>Elena Moreau</Text>
+                  <Text size={2} style={{ color: 'var(--label-secondary)', overflowWrap: 'anywhere' }}>Member since March 2024</Text>
+                </div>
+                <FileFieldTrigger size='xs' variant='secondary' appearance='ghost' style={{ flexShrink: 0 }}>
+                  <FileFieldInput name='photo' />
+                  {photo ? 'Change photo' : 'Upload photo'}
+                </FileFieldTrigger>
+              </FileFieldTarget>
+            </FileField>
 
             <div style={{ display: 'grid', gap: 'var(--spacing-8)' }}>
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 220px), 1fr))', gap: 'var(--spacing-8)' }}>

@@ -2,8 +2,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, render } from '@testing-library/react';
 import { server, userEvent } from 'vitest/browser';
 
-import { FileField, FileFieldClear, FileFieldInput, FileFieldProps, FileFieldTrigger, FileFieldValue } from '..';
-import { FileTarget } from '../../FileTarget';
+import { FileField, FileFieldClear, FileFieldInput, FileFieldProps, FileFieldTarget, FileFieldTrigger, FileFieldValue } from '..';
 import { TextField } from '../../TextField';
 import { Toolbar } from '../../Toolbar';
 
@@ -13,9 +12,9 @@ const report = new File(['report'], 'report.pdf', { type: 'application/pdf' })
 const photo = new File(['photo'], 'photo.jpg', { type: 'image/jpeg' })
 
 const Attachments = ({ required, ...props }: FileFieldProps & { required?: boolean }) => (
-  <FileField {...props}>
+  <FileField multiple {...props}>
     <FileFieldTrigger>
-      <FileFieldInput name='attachments' multiple required={required} />
+      <FileFieldInput name='attachments' required={required} />
       Attach files
     </FileFieldTrigger>
   </FileField>
@@ -24,21 +23,21 @@ const Attachments = ({ required, ...props }: FileFieldProps & { required?: boole
 const namesOf = (files: readonly File[] | undefined) => files?.map((file) => file.name)
 
 const Photos = ({ onRejectFiles, ...props }: FileFieldProps & { onRejectFiles?(files: readonly File[]): void }) => (
-  <FileField {...props}>
-    <FileTarget data-testid='zone' onRejectFiles={onRejectFiles}>
+  <FileField accept='image/*' multiple {...props}>
+    <FileFieldTarget data-testid='zone' onRejectFiles={onRejectFiles}>
       <FileFieldTrigger>
-        <FileFieldInput name='photos' accept='image/*' multiple />
+        <FileFieldInput name='photos' />
         Browse
       </FileFieldTrigger>
-    </FileTarget>
+    </FileFieldTarget>
   </FileField>
 )
 
 const Resume = (props: FileFieldProps) => (
-  <FileField {...props}>
+  <FileField accept='.pdf' {...props}>
     <TextField>
       <FileFieldTrigger>
-        <FileFieldInput accept='.pdf' />
+        <FileFieldInput />
         Choose file
       </FileFieldTrigger>
       <FileFieldValue placeholder='No file chosen' />
@@ -150,17 +149,35 @@ describe('FileField', () => {
   })
 
   describe('Edge Cases', () => {
+    it('shows an empty field after the input is cleared from onChangeFiles with a change event', async () => {
+      const onChangeFiles = vi.fn((files: readonly File[]) => {
+        if (files.length === 0) return
+
+        const input = view.getByLabelText('Choose file') as HTMLInputElement
+        input.value = ''
+        input.dispatchEvent(new Event('change', { bubbles: true }))
+      })
+      const view = render(<Resume onChangeFiles={onChangeFiles} />)
+      const input = view.getByLabelText('Choose file') as HTMLInputElement
+
+      await userEvent.upload(input, [report])
+
+      await expect.element(view.getByText('No file chosen')).toBeInTheDocument()
+      expect(input.files).toHaveLength(0)
+      expect(onChangeFiles.mock.calls.map(([files]) => namesOf(files))).toEqual([['report.pdf'], []])
+    })
+
     it('writes the files dropped on a file target into its input through another widget between them', () => {
       const onChangeFiles = vi.fn()
       const view = render(
-        <FileField onChangeFiles={onChangeFiles}>
+        <FileField accept='image/*' onChangeFiles={onChangeFiles}>
           <Toolbar aria-label='Composer'>
-            <FileTarget data-testid='zone'>
+            <FileFieldTarget data-testid='zone'>
               <FileFieldTrigger>
-                <FileFieldInput accept='image/*' />
+                <FileFieldInput />
                 Browse
               </FileFieldTrigger>
-            </FileTarget>
+            </FileFieldTarget>
           </Toolbar>
         </FileField>,
       )
@@ -170,6 +187,48 @@ describe('FileField', () => {
 
       expect(namesOf(Array.from(input.files ?? []))).toEqual(['photo.jpg'])
       expect(onChangeFiles).toHaveBeenCalledOnce()
+    })
+
+    it('keeps the files when onClick of the clear button prevents the default', async () => {
+      const view = render(
+        <FileField>
+          <FileFieldTrigger>
+            <FileFieldInput />
+            Choose file
+          </FileFieldTrigger>
+          <FileFieldClear aria-label='Clear' onClick={(event) => event.preventDefault()}>×</FileFieldClear>
+        </FileField>,
+      )
+      const input = view.getByLabelText('Choose file') as HTMLInputElement
+
+      await userEvent.upload(input, [report])
+      await userEvent.click(view.getByRole('button', { name: 'Clear' }))
+
+      expect(namesOf(Array.from(input.files ?? []))).toEqual(['report.pdf'])
+    })
+
+    it('marks every part disabled while the field is disabled', () => {
+      const onChangeFiles = vi.fn()
+      const view = render(
+        <FileField accept='image/*' disabled onChangeFiles={onChangeFiles}>
+          <FileFieldTarget data-testid='zone'>
+            <FileFieldTrigger data-testid='trigger'>
+              <FileFieldInput />
+              Browse
+            </FileFieldTrigger>
+            <FileFieldValue data-testid='value' placeholder='No photo' />
+          </FileFieldTarget>
+        </FileField>,
+      )
+      const zone = view.getByTestId('zone')
+
+      drag(zone, 'dragenter', [photo])
+      drag(zone, 'drop', [photo])
+
+      expect(onChangeFiles).not.toHaveBeenCalled()
+      expect(zone).toHaveAttribute('data-disabled')
+      expect(view.getByTestId('trigger')).toHaveAttribute('data-disabled')
+      expect(view.getByTestId('value')).toHaveAttribute('data-disabled')
     })
   })
 

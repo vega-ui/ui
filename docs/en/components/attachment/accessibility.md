@@ -6,7 +6,7 @@
 
 ## Labeling
 
-- The file name in the row is its label. `AttachmentThumbnail` has no image role and no `alt`, so the name is not read twice.
+- The file name in the row is its label. Pass `alt=''` to `AttachmentImage`, so the image is decorative and the name is not read twice.
 - Name icon buttons with the file they act on, such as `aria-label='Remove report.pdf'` and `aria-label='Retry report.pdf'`, because a list has many of them.
 - Name a `Progress` with the file it uploads, such as `aria-label='Uploading report.pdf'`.
 - Name the list, such as `<ul aria-label='Attachments'>`.

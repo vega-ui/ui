@@ -8,7 +8,7 @@
 
 `FileTarget` takes the files the user drops on it or pastes while the focus is inside it. It draws nothing of its own: any element becomes a target, a whole chat window, the body of a message, the preview of an avatar or a dashed area in a form. While files are dragged over it, it marks itself with `data-dragging` when it can take them and with `data-rejecting` when it cannot, and the pointer shows whether a drop is allowed. The files it takes go to `onAcceptFiles`, the rest to `onRejectFiles`.
 
-Dragging is never the only way: keep a [FileField](../file-field/) next to it, so the files can be chosen with a click or the keyboard. Inside a `FileField`, the target follows `accept` and `multiple` of the input and puts the files it takes into the input, as a drop on a native file input does.
+Dragging is never the only way: keep a [FileField](../file-field/) next to it, so the files can be chosen with a click or the keyboard. To put the files into the input of a `FileField`, as a drop on a native file input does, use [FileFieldTarget](../file-field/api.md#filefieldtarget), the target of the field: it follows `accept`, `multiple` and `disabled` of the field.
 
 ## Imports
 
@@ -22,32 +22,35 @@ import { FileTarget, type FileTargetProps } from '@vega-ui/react';
 
 ## Minimal Composition
 
-A dashed area in a form: the target inside a `FileField`, with the trigger of the field inside the target. The look comes from the classes of the example, see [Styling](./styling.md).
+A dashed area in a form, with the trigger of a field inside the target; both put the files into the same state. The look comes from the classes of the example, see [Styling](./styling.md).
 
 <!-- example: file-target/minimal-composition.tsx -->
 ```tsx
-import { FileField, FileFieldInput, FileFieldTrigger, FileFieldValue, FileTarget, Icon, Label, Text } from '@vega-ui/react';
+import { FileField, FileFieldInput, FileFieldTrigger, FileTarget, Icon, Label, Text } from '@vega-ui/react';
 import { UploadIcon } from '@vega-ui/icons';
-import { useId } from 'react';
+import { useId, useState } from 'react';
 import './examples.css';
 
 export default function MinimalComposition() {
   const id = useId();
+  const [photos, setPhotos] = useState<readonly File[]>([]);
 
   return (
     <div style={{ display: 'grid', gap: 'var(--spacing-3)', width: '100%', maxWidth: 360 }}>
       <Label htmlFor={id}>Product photos</Label>
-      <FileField>
-        <FileTarget className='fileTargetArea'>
-          <Icon size='lg' style={{ color: 'var(--label-secondary)' }}><UploadIcon /></Icon>
-          <Text size={2}>Drop or paste images here, or</Text>
+      <FileTarget className='fileTargetArea' accept='image/*' multiple onAcceptFiles={setPhotos}>
+        <Icon size='lg' style={{ color: 'var(--label-secondary)' }}><UploadIcon /></Icon>
+        <Text size={2}>Drop or paste images here, or</Text>
+        <FileField accept='image/*' multiple onChangeFiles={setPhotos}>
           <FileFieldTrigger size='xs' variant='secondary' appearance='ghost'>
-            <FileFieldInput id={id} name='photos' accept='image/*' multiple />
+            <FileFieldInput id={id} />
             Browse
           </FileFieldTrigger>
-          <FileFieldValue placeholder='PNG, JPG or GIF' style={{ maxWidth: '100%', textAlign: 'center', color: 'var(--label-secondary)' }} />
-        </FileTarget>
-      </FileField>
+        </FileField>
+        <Text size={1} style={{ maxWidth: '100%', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', color: 'var(--label-secondary)' }}>
+          {photos.length === 0 ? 'PNG, JPG or GIF' : photos.map((photo) => photo.name).join(', ')}
+        </Text>
+      </FileTarget>
     </div>
   );
 }
@@ -60,21 +63,19 @@ export default function MinimalComposition() {
 
 ## Optional Parts
 
-- `FileField` around it, when the files go into a file input
 - A `FileFieldTrigger` inside it or next to it, the way to choose files without dragging
 
 ## Composition Order
 
-1. `FileField`, when the files go into its input
-2. `FileTarget`
-3. The content of the target, with `FileFieldTrigger` and `FileFieldInput` among it
+1. `FileTarget`
+2. The content of the target, with `FileFieldTrigger` and `FileFieldInput` among it
 
 ## Variants
 
-- Inside a `FileField`: the files go into the input, so the form submits them and `onChangeFiles` of the field reports them. Outside one: the files go to `onAcceptFiles`, and your state keeps them.
+- `FileTarget`: the files go to `onAcceptFiles`, and your state keeps them. [FileFieldTarget](../file-field/api.md#filefieldtarget): the files go into the input of the field, so the form submits them and `onChangeFiles` of the field reports them.
 - Any element through `asChild`: a `section`, a `form` or a list item becomes the target without a wrapper.
-- The kinds of files through `accept`, one file or many through `multiple`, like on a native file input. Inside a `FileField` both default to those of its `FileFieldInput`.
-- Disabled through `disabled`, or through `disabled` of the `FileField` around it: drags pass over it and a paste inside it pastes as usual.
+- The kinds of files through `accept`, one file or many through `multiple`, like on a native file input.
+- Disabled through `disabled`: drags pass over it and a paste inside it pastes as usual.
 
 ## Related Docs
 
@@ -96,7 +97,7 @@ export default function MinimalComposition() {
 - Without `multiple`, several files are rejected whole, while dragged and when dropped or pasted, like a native file input that takes one file.
 - A paste takes the files of the clipboard only. A paste of text, inside a text field in the target, goes on as usual. A copied image of a web page comes as a file, so the target takes it instead of the text.
 - A paste reaches the target only while the focus is inside it: in a text field, on a button or on the target itself with `tabIndex`.
-- Inside a `FileField`, a drop or a paste replaces the files of the input, like a new choice in the picker. To add files to the ones already there, keep them in your state, see [Patterns](./patterns.md).
+- In a [FileFieldTarget](../file-field/api.md#filefieldtarget), a drop or a paste replaces the files of the input, like a new choice in the picker. To add files to the ones already there, keep them in your state, see [Patterns](./patterns.md).
 
 ## Common Mistakes
 
@@ -104,4 +105,4 @@ export default function MinimalComposition() {
 - Styling the target only by `:hover` or by a class of your own: use `[data-dragging]` and `[data-rejecting]`, which follow the drag.
 - Showing the rejected files only in color: report them in text, like a `HelperText` with `aria-live`.
 - Expecting `accept` to stop a file: it sorts what the user drops or pastes, but check the type and the size of the files you take before you upload them.
-- Putting the target outside the `FileField` whose input should take the files: outside it, the target only reports them with `onAcceptFiles`.
+- Using `FileTarget` where the input of a `FileField` should take the files: it only reports them with `onAcceptFiles`. Use [FileFieldTarget](../file-field/api.md#filefieldtarget).

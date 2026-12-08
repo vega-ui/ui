@@ -2,7 +2,7 @@
 
 ## Quick Decision Rule
 
-Use `FileField` when the user gives files from their device, one or many, by the picker, or by a drop or a paste with a [FileTarget](../file-target/) inside it. It is the native file input with parts you style: it only picks the files. A form submits them, or your code takes them into its state and uploads them. For text, links or values typed by the user use [TextField](../text-field/); for a picture the user picks from a set you offer use [Radio](../radio/) or [CheckboxCard](../checkbox-card/).
+Use `FileField` when the user gives files from their device, one or many, by the picker, or by a drop or a paste with a `FileFieldTarget` inside it. It is the native file input with parts you style: it only picks the files. A form submits them, or your code takes them into its state and uploads them. For text, links or values typed by the user use [TextField](../text-field/); for a picture the user picks from a set you offer use [Radio](../radio/) or [CheckboxCard](../checkbox-card/).
 
 ## `FileField` vs a plain `<input type="file">`
 
@@ -15,7 +15,7 @@ Use a plain file input when:
 
 - the look of the browser is fine
 
-Main trade-off: the native control shows its button and the names in the words of the browser, while `FileField` keeps the same input and lets you compose the trigger, the value and the clear button, with a FileTarget around them.
+Main trade-off: the native control shows its button and the names in the words of the browser, while `FileField` keeps the same input and lets you compose the trigger, the value and the clear button, with a `FileFieldTarget` around them.
 
 ## A Field vs A Drop Area
 
@@ -23,7 +23,7 @@ Use the field look, inside a `TextField`, when:
 
 - the file is one field of a form among others
 
-Use a [FileTarget](../file-target/) with the trigger inside it when:
+Use a `FileFieldTarget` with the trigger inside it when:
 
 - files are the main task of the screen, or come in batches
 

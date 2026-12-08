@@ -2,7 +2,7 @@
 
 ## Обзор
 
-`FileTarget` — один элемент без собственного вида. Он слушает файлы, которые тащат над ним, бросают на него и вставляют внутри него, сортирует их по `accept` и `multiple` и отдаёт в `onAcceptFiles` и `onRejectFiles`. Внутри `FileField` он ещё и кладёт принятые файлы в поле. Способ выбрать файлы без перетаскивания, `FileFieldTrigger`, стоит внутри него или рядом.
+`FileTarget` — один элемент без собственного вида. Он слушает файлы, которые тащат над ним, бросают на него и вставляют внутри него, сортирует их по `accept` и `multiple` и отдаёт в `onAcceptFiles` и `onRejectFiles`. О `FileField` он ничего не знает: чтобы класть файлы в поле, используйте [FileFieldTarget](../file-field/api.md#filefieldtarget), цель самого поля. Способ выбрать файлы без перетаскивания, `FileFieldTrigger`, стоит внутри него или рядом.
 
 ## Обязательные части
 
@@ -12,59 +12,57 @@
 
 ## Необязательные части
 
-### `FileField`
-
-Когда цель стоит внутри [FileField](../file-field/), она читает `accept` и `multiple` у `FileFieldInput`, если у неё нет своих, следует `disabled` поля и записывает принятые файлы в поле с событиями `input` и `change`.
-
 ### `FileFieldTrigger`
 
 Триггер [FileField](../file-field/) — способ выбрать файлы кликом, с клавиатуры или скринридером. Поставьте его внутрь цели или рядом, на виду у пользователя.
 
 ## Порядок композиции
 
-1. `FileField`, когда файлы попадают в его поле
-2. `FileTarget`
-3. Содержимое цели с `FileFieldTrigger` и его `FileFieldInput`
+1. `FileTarget`
+2. Содержимое цели с `FileFieldTrigger` и его `FileFieldInput`
 
 ## Корректные паттерны композиции
 
-Пунктирная область в форме вокруг триггера поля:
+Пунктирная область вокруг триггера поля; оба кладут файлы в одно состояние:
 
 <!-- example: file-target/minimal-composition.tsx -->
 ```tsx
-import { FileField, FileFieldInput, FileFieldTrigger, FileFieldValue, FileTarget, Icon, Label, Text } from '@vega-ui/react';
+import { FileField, FileFieldInput, FileFieldTrigger, FileTarget, Icon, Label, Text } from '@vega-ui/react';
 import { UploadIcon } from '@vega-ui/icons';
-import { useId } from 'react';
+import { useId, useState } from 'react';
 import './examples.css';
 
 export default function MinimalComposition() {
   const id = useId();
+  const [photos, setPhotos] = useState<readonly File[]>([]);
 
   return (
     <div style={{ display: 'grid', gap: 'var(--spacing-3)', width: '100%', maxWidth: 360 }}>
       <Label htmlFor={id}>Product photos</Label>
-      <FileField>
-        <FileTarget className='fileTargetArea'>
-          <Icon size='lg' style={{ color: 'var(--label-secondary)' }}><UploadIcon /></Icon>
-          <Text size={2}>Drop or paste images here, or</Text>
+      <FileTarget className='fileTargetArea' accept='image/*' multiple onAcceptFiles={setPhotos}>
+        <Icon size='lg' style={{ color: 'var(--label-secondary)' }}><UploadIcon /></Icon>
+        <Text size={2}>Drop or paste images here, or</Text>
+        <FileField accept='image/*' multiple onChangeFiles={setPhotos}>
           <FileFieldTrigger size='xs' variant='secondary' appearance='ghost'>
-            <FileFieldInput id={id} name='photos' accept='image/*' multiple />
+            <FileFieldInput id={id} />
             Browse
           </FileFieldTrigger>
-          <FileFieldValue placeholder='PNG, JPG or GIF' style={{ maxWidth: '100%', textAlign: 'center', color: 'var(--label-secondary)' }} />
-        </FileTarget>
-      </FileField>
+        </FileField>
+        <Text size={1} style={{ maxWidth: '100%', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', color: 'var(--label-secondary)' }}>
+          {photos.length === 0 ? 'PNG, JPG or GIF' : photos.map((photo) => photo.name).join(', ')}
+        </Text>
+      </FileTarget>
     </div>
   );
 }
 ```
 <!-- /example -->
 
-Ячейка изображения: цель вокруг миниатюры и триггера поля, которое принимает одно изображение.
+Ячейка изображения: [FileFieldTarget](../file-field/api.md#filefieldtarget) вокруг миниатюры и триггера поля, которое принимает одно изображение.
 
 <!-- example: file-target/profile-photo.tsx -->
 ```tsx
-import { AttachmentThumbnail, FileField, FileFieldInput, FileFieldTrigger, FileTarget, Icon, Text } from '@vega-ui/react';
+import { AttachmentImage, AttachmentThumbnail, FileField, FileFieldInput, FileFieldTarget, FileFieldTrigger, Icon, Text } from '@vega-ui/react';
 import { UserIcon } from '@vega-ui/icons';
 import { CSSProperties, useState } from 'react';
 import './examples.css';
@@ -73,33 +71,34 @@ export default function ProfilePhoto() {
   const [photo, setPhoto] = useState<File | undefined>();
 
   return (
-    <FileField onChangeFiles={(files) => setPhoto(files[0])}>
-      <FileTarget className='fileTargetWell' style={{ display: 'flex', alignItems: 'center', gap: 'var(--spacing-8)', width: '100%', maxWidth: 360 }}>
-        <AttachmentThumbnail file={photo} style={{ '--attachment-thumbnail-size': 'var(--spacing-32)', borderRadius: '50%' } as CSSProperties}>
+    <FileField accept='image/*' onChangeFiles={(files) => setPhoto(files[0])}>
+      <FileFieldTarget className='fileTargetWell' style={{ display: 'flex', alignItems: 'center', gap: 'var(--spacing-8)', width: '100%', maxWidth: 360 }}>
+        <AttachmentThumbnail style={{ '--attachment-thumbnail-size': 'var(--spacing-32)', borderRadius: '50%' } as CSSProperties}>
+          <AttachmentImage file={photo} alt='' />
           <Icon size='lg'><UserIcon /></Icon>
         </AttachmentThumbnail>
         <div style={{ display: 'grid', justifyItems: 'start', gap: 'var(--spacing-3)', minWidth: 0, flex: 1 }}>
           <Text size={2} fontWeight={500}>Profile photo</Text>
           <FileFieldTrigger size='xs' variant='secondary' appearance='ghost'>
-            <FileFieldInput name='photo' accept='image/*' />
+            <FileFieldInput name='photo' />
             {photo ? 'Change photo' : 'Upload photo'}
           </FileFieldTrigger>
           <Text size={1} style={{ maxWidth: '100%', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', color: 'var(--label-secondary)' }}>
             {photo ? photo.name : 'Drop an image here or paste it'}
           </Text>
         </div>
-      </FileTarget>
+      </FileFieldTarget>
     </FileField>
   );
 }
 ```
 <!-- /example -->
 
-Всё окно чата через `asChild`, вне `FileField`: файлы попадают в ваше состояние через `onAcceptFiles`, а триггер отдельного поля добавляет в то же состояние.
+Всё окно чата через `asChild`: файлы попадают в ваше состояние через `onAcceptFiles`, а триггер отдельного поля добавляет в то же состояние.
 
 <!-- example: file-target/chat-window.tsx -->
 ```tsx
-import { Attachment, AttachmentThumbnail, Button, FileField, FileFieldInput, FileFieldTrigger, FileTarget, Icon, Text, TextField, TextFieldInput } from '@vega-ui/react';
+import { Attachment, AttachmentImage, AttachmentThumbnail, Button, FileField, FileFieldInput, FileFieldTrigger, FileTarget, Icon, Text, TextField, TextFieldInput } from '@vega-ui/react';
 import { FileIcon, PaperclipIcon, SendIcon, UploadIcon, XIcon } from '@vega-ui/icons';
 import { formatFileSize } from '@vega-ui/i18n';
 import { CSSProperties, FormEvent, useRef, useState } from 'react';
@@ -122,7 +121,10 @@ export default function ChatWindow() {
     if (files.length === 0) return;
 
     setDrafts((current) => [...current, ...files.map((file) => ({ id: crypto.randomUUID(), file }))]);
-    if (input.current) input.current.value = '';
+    if (input.current) {
+      input.current.value = '';
+      input.current.dispatchEvent(new Event('change', { bubbles: true }));
+    }
   };
 
   const remove = (id: string) => {
@@ -154,7 +156,7 @@ export default function ChatWindow() {
               {drafts.map(({ id, file }) => (
                 <Attachment key={id} asChild>
                   <li>
-                    <AttachmentThumbnail file={file}><Icon><FileIcon /></Icon></AttachmentThumbnail>
+                    <AttachmentThumbnail><AttachmentImage file={file} alt='' /><Icon><FileIcon /></Icon></AttachmentThumbnail>
                     <div style={{ display: 'grid', flex: 1, minWidth: 0 }}>
                       <Text size={2} style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{file.name}</Text>
                       <Text size={1} style={{ color: 'var(--label-secondary)' }}>{formatFileSize(file.size, 'en-US')}</Text>
@@ -168,9 +170,9 @@ export default function ChatWindow() {
             </ul>
           )}
           <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--spacing-3)' }}>
-            <FileField onChangeFiles={attach}>
+            <FileField multiple onChangeFiles={attach}>
               <FileFieldTrigger square size='sm' variant='secondary' appearance='transparent'>
-                <FileFieldInput ref={input} multiple aria-label='Attach files' />
+                <FileFieldInput ref={input} aria-label='Attach files' />
                 <Icon><PaperclipIcon /></Icon>
               </FileFieldTrigger>
             </FileField>
@@ -200,9 +202,9 @@ export default function ChatWindow() {
 
 До цели можно добраться только перетаскиванием или вставкой. Без `FileFieldTrigger` внутри или рядом пользователи клавиатуры, скринридера или сенсорного экрана вообще не могут дать файлы.
 
-### Цель для поля, но вне его FileField
+### `FileTarget` для заполнения поля
 
-Цель записывает файлы в поле окружающего `FileField`. Если поставить её рядом с полем, она только сообщает о файлах через `onAcceptFiles`, а поле остаётся пустым.
+`FileTarget` только сообщает о файлах через `onAcceptFiles`, где бы ни стоял, поэтому поле окружающего `FileField` остаётся пустым. Чтобы заполнить поле, используйте [FileFieldTarget](../file-field/api.md#filefieldtarget).
 
 ### Цель с `asChild` на элементе без ref
 

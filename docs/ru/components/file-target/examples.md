@@ -4,32 +4,35 @@
 
 ### Базовый: фото товара в форме
 
-Цель внутри `FileField`, вокруг его триггера. Брошенные на неё или вставленные файлы попадают в поле, поэтому форма их отправляет.
+Пунктирная область вокруг триггера поля. Брошенные или вставленные на неё файлы и файлы из окна выбора попадают в одно состояние через `onAcceptFiles` и `onChangeFiles`.
 
 <!-- example: file-target/minimal-composition.tsx -->
 ```tsx
-import { FileField, FileFieldInput, FileFieldTrigger, FileFieldValue, FileTarget, Icon, Label, Text } from '@vega-ui/react';
+import { FileField, FileFieldInput, FileFieldTrigger, FileTarget, Icon, Label, Text } from '@vega-ui/react';
 import { UploadIcon } from '@vega-ui/icons';
-import { useId } from 'react';
+import { useId, useState } from 'react';
 import './examples.css';
 
 export default function MinimalComposition() {
   const id = useId();
+  const [photos, setPhotos] = useState<readonly File[]>([]);
 
   return (
     <div style={{ display: 'grid', gap: 'var(--spacing-3)', width: '100%', maxWidth: 360 }}>
       <Label htmlFor={id}>Product photos</Label>
-      <FileField>
-        <FileTarget className='fileTargetArea'>
-          <Icon size='lg' style={{ color: 'var(--label-secondary)' }}><UploadIcon /></Icon>
-          <Text size={2}>Drop or paste images here, or</Text>
+      <FileTarget className='fileTargetArea' accept='image/*' multiple onAcceptFiles={setPhotos}>
+        <Icon size='lg' style={{ color: 'var(--label-secondary)' }}><UploadIcon /></Icon>
+        <Text size={2}>Drop or paste images here, or</Text>
+        <FileField accept='image/*' multiple onChangeFiles={setPhotos}>
           <FileFieldTrigger size='xs' variant='secondary' appearance='ghost'>
-            <FileFieldInput id={id} name='photos' accept='image/*' multiple />
+            <FileFieldInput id={id} />
             Browse
           </FileFieldTrigger>
-          <FileFieldValue placeholder='PNG, JPG or GIF' style={{ maxWidth: '100%', textAlign: 'center', color: 'var(--label-secondary)' }} />
-        </FileTarget>
-      </FileField>
+        </FileField>
+        <Text size={1} style={{ maxWidth: '100%', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', color: 'var(--label-secondary)' }}>
+          {photos.length === 0 ? 'PNG, JPG or GIF' : photos.map((photo) => photo.name).join(', ')}
+        </Text>
+      </FileTarget>
     </div>
   );
 }
@@ -40,11 +43,11 @@ export default function MinimalComposition() {
 
 ### Контролируемый/с состоянием: ячейка фото профиля
 
-Цель вокруг миниатюры и триггера поля, которое принимает одно изображение. `onChangeFiles` поля одинаково сообщает о броске, вставке и выборе, а `AttachmentThumbnail` рисует изображение.
+[FileFieldTarget](../file-field/api.md#filefieldtarget) вокруг миниатюры и триггера поля, которое принимает одно изображение. `onChangeFiles` поля одинаково сообщает о броске, вставке и выборе, а `AttachmentThumbnail` рисует изображение.
 
 <!-- example: file-target/profile-photo.tsx -->
 ```tsx
-import { AttachmentThumbnail, FileField, FileFieldInput, FileFieldTrigger, FileTarget, Icon, Text } from '@vega-ui/react';
+import { AttachmentImage, AttachmentThumbnail, FileField, FileFieldInput, FileFieldTarget, FileFieldTrigger, Icon, Text } from '@vega-ui/react';
 import { UserIcon } from '@vega-ui/icons';
 import { CSSProperties, useState } from 'react';
 import './examples.css';
@@ -53,22 +56,23 @@ export default function ProfilePhoto() {
   const [photo, setPhoto] = useState<File | undefined>();
 
   return (
-    <FileField onChangeFiles={(files) => setPhoto(files[0])}>
-      <FileTarget className='fileTargetWell' style={{ display: 'flex', alignItems: 'center', gap: 'var(--spacing-8)', width: '100%', maxWidth: 360 }}>
-        <AttachmentThumbnail file={photo} style={{ '--attachment-thumbnail-size': 'var(--spacing-32)', borderRadius: '50%' } as CSSProperties}>
+    <FileField accept='image/*' onChangeFiles={(files) => setPhoto(files[0])}>
+      <FileFieldTarget className='fileTargetWell' style={{ display: 'flex', alignItems: 'center', gap: 'var(--spacing-8)', width: '100%', maxWidth: 360 }}>
+        <AttachmentThumbnail style={{ '--attachment-thumbnail-size': 'var(--spacing-32)', borderRadius: '50%' } as CSSProperties}>
+          <AttachmentImage file={photo} alt='' />
           <Icon size='lg'><UserIcon /></Icon>
         </AttachmentThumbnail>
         <div style={{ display: 'grid', justifyItems: 'start', gap: 'var(--spacing-3)', minWidth: 0, flex: 1 }}>
           <Text size={2} fontWeight={500}>Profile photo</Text>
           <FileFieldTrigger size='xs' variant='secondary' appearance='ghost'>
-            <FileFieldInput name='photo' accept='image/*' />
+            <FileFieldInput name='photo' />
             {photo ? 'Change photo' : 'Upload photo'}
           </FileFieldTrigger>
           <Text size={1} style={{ maxWidth: '100%', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', color: 'var(--label-secondary)' }}>
             {photo ? photo.name : 'Drop an image here or paste it'}
           </Text>
         </div>
-      </FileTarget>
+      </FileFieldTarget>
     </FileField>
   );
 }
@@ -79,11 +83,11 @@ export default function ProfilePhoto() {
 
 ### Форма/интеграция: скриншоты, вставленные в обращение в поддержку
 
-Целью служит вся форма. Скриншот, вставленный в сообщение или брошенный в любое место формы, попадает в поле, и форма отправляет его вместе с сообщением.
+Вся форма — [FileFieldTarget](../file-field/api.md#filefieldtarget). Скриншот, вставленный в сообщение или брошенный в любое место формы, попадает в поле, и форма отправляет его вместе с сообщением.
 
 <!-- example: file-target/support-request.tsx -->
 ```tsx
-import { Button, FileField, FileFieldClear, FileFieldInput, FileFieldTrigger, FileFieldValue, FileTarget, HelperText, Icon, Label, Text, TextArea, TextField } from '@vega-ui/react';
+import { Button, FileField, FileFieldClear, FileFieldInput, FileFieldTarget, FileFieldTrigger, FileFieldValue, HelperText, Icon, Label, Text, TextArea, TextField } from '@vega-ui/react';
 import { PaperclipIcon, XIcon } from '@vega-ui/icons';
 import { FormEvent, useId, useState } from 'react';
 
@@ -100,8 +104,8 @@ export default function SupportRequest() {
 
   return (
     <form onSubmit={onSubmit} onReset={() => setStatus('')} style={{ width: '100%', maxWidth: 380 }}>
-      <FileField>
-        <FileTarget style={{ display: 'grid', gap: 'var(--spacing-6)' }}>
+      <FileField accept='image/*' multiple>
+        <FileFieldTarget style={{ display: 'grid', gap: 'var(--spacing-6)' }}>
           <div style={{ display: 'grid', gap: 'var(--spacing-3)' }}>
             <Label htmlFor={`${id}-message`}>What went wrong?</Label>
             <TextArea id={`${id}-message`} name='message' rows={4} fullWidth required aria-describedby={`${id}-hint`} />
@@ -111,7 +115,7 @@ export default function SupportRequest() {
             <Label htmlFor={`${id}-screenshots`}>Screenshots</Label>
             <TextField size='sm'>
               <FileFieldTrigger variant='secondary' appearance='ghost'>
-                <FileFieldInput id={`${id}-screenshots`} name='screenshots' accept='image/*' multiple />
+                <FileFieldInput id={`${id}-screenshots`} name='screenshots' />
                 <Icon size='xs'><PaperclipIcon /></Icon>
                 Attach
               </FileFieldTrigger>
@@ -126,7 +130,7 @@ export default function SupportRequest() {
             <Button type='reset' size='sm' variant='secondary' appearance='transparent'>Reset</Button>
           </div>
           <Text size={1} role='status' style={{ color: 'var(--label-secondary)' }}>{status}</Text>
-        </FileTarget>
+        </FileFieldTarget>
       </FileField>
     </form>
   );
@@ -142,7 +146,7 @@ export default function SupportRequest() {
 
 <!-- example: file-target/chat-window.tsx -->
 ```tsx
-import { Attachment, AttachmentThumbnail, Button, FileField, FileFieldInput, FileFieldTrigger, FileTarget, Icon, Text, TextField, TextFieldInput } from '@vega-ui/react';
+import { Attachment, AttachmentImage, AttachmentThumbnail, Button, FileField, FileFieldInput, FileFieldTrigger, FileTarget, Icon, Text, TextField, TextFieldInput } from '@vega-ui/react';
 import { FileIcon, PaperclipIcon, SendIcon, UploadIcon, XIcon } from '@vega-ui/icons';
 import { formatFileSize } from '@vega-ui/i18n';
 import { CSSProperties, FormEvent, useRef, useState } from 'react';
@@ -165,7 +169,10 @@ export default function ChatWindow() {
     if (files.length === 0) return;
 
     setDrafts((current) => [...current, ...files.map((file) => ({ id: crypto.randomUUID(), file }))]);
-    if (input.current) input.current.value = '';
+    if (input.current) {
+      input.current.value = '';
+      input.current.dispatchEvent(new Event('change', { bubbles: true }));
+    }
   };
 
   const remove = (id: string) => {
@@ -197,7 +204,7 @@ export default function ChatWindow() {
               {drafts.map(({ id, file }) => (
                 <Attachment key={id} asChild>
                   <li>
-                    <AttachmentThumbnail file={file}><Icon><FileIcon /></Icon></AttachmentThumbnail>
+                    <AttachmentThumbnail><AttachmentImage file={file} alt='' /><Icon><FileIcon /></Icon></AttachmentThumbnail>
                     <div style={{ display: 'grid', flex: 1, minWidth: 0 }}>
                       <Text size={2} style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{file.name}</Text>
                       <Text size={1} style={{ color: 'var(--label-secondary)' }}>{formatFileSize(file.size, 'en-US')}</Text>
@@ -211,9 +218,9 @@ export default function ChatWindow() {
             </ul>
           )}
           <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--spacing-3)' }}>
-            <FileField onChangeFiles={attach}>
+            <FileField multiple onChangeFiles={attach}>
               <FileFieldTrigger square size='sm' variant='secondary' appearance='transparent'>
-                <FileFieldInput ref={input} multiple aria-label='Attach files' />
+                <FileFieldInput ref={input} aria-label='Attach files' />
                 <Icon><PaperclipIcon /></Icon>
               </FileFieldTrigger>
             </FileField>
@@ -241,11 +248,11 @@ export default function ChatWindow() {
 
 ### Ошибка: файл не в PDF
 
-`accept='.pdf'` называет расширение, поэтому цель не может оценить файлы, пока их тащат, и сортирует их при броске. Отклонённый файл назван в `HelperText`, который объявляется; несколько файлов сразу отклоняются целиком, потому что поле принимает один.
+[FileFieldTarget](../file-field/api.md#filefieldtarget) с `accept='.pdf'` на поле. `accept` называет расширение, поэтому цель не может оценить файлы, пока их тащат, и сортирует их при броске. Отклонённый файл назван в `HelperText`, который объявляется; несколько файлов сразу отклоняются целиком, потому что поле принимает один.
 
 <!-- example: file-target/rejected-files.tsx -->
 ```tsx
-import { FileField, FileFieldInput, FileFieldTrigger, FileFieldValue, FileTarget, HelperText, Icon, Label, Text } from '@vega-ui/react';
+import { FileField, FileFieldInput, FileFieldTarget, FileFieldTrigger, FileFieldValue, HelperText, Icon, Label, Text } from '@vega-ui/react';
 import { FileTextIcon } from '@vega-ui/icons';
 import { useId, useState } from 'react';
 import './examples.css';
@@ -265,16 +272,16 @@ export default function RejectedFiles() {
   return (
     <div style={{ display: 'grid', gap: 'var(--spacing-3)', width: '100%', maxWidth: 360 }}>
       <Label htmlFor={id}>Signed contract</Label>
-      <FileField onChangeFiles={() => setRejected([])}>
-        <FileTarget className='fileTargetArea' onRejectFiles={setRejected}>
+      <FileField accept='.pdf' onChangeFiles={() => setRejected([])}>
+        <FileFieldTarget className='fileTargetArea' onRejectFiles={setRejected}>
           <Icon size='lg' style={{ color: 'var(--label-secondary)' }}><FileTextIcon /></Icon>
           <Text size={2}>Drop the PDF here, or</Text>
           <FileFieldTrigger size='xs' variant='secondary' appearance='ghost'>
-            <FileFieldInput id={id} name='contract' accept='.pdf' aria-describedby={`${id}-hint`} />
+            <FileFieldInput id={id} name='contract' aria-describedby={`${id}-hint`} />
             Choose file
           </FileFieldTrigger>
           <FileFieldValue placeholder='No file chosen' style={{ maxWidth: '100%', textAlign: 'center', color: 'var(--label-secondary)' }} />
-        </FileTarget>
+        </FileFieldTarget>
       </FileField>
       <HelperText id={`${id}-hint`} invalid={error !== ''} aria-live='polite'>{error || 'One PDF file.'}</HelperText>
     </div>
@@ -287,11 +294,11 @@ export default function RejectedFiles() {
 
 ### Отключённый: закрытый отчёт
 
-`disabled` на `FileField` доходит до цели: перетаскивание проходит мимо без пометки, а вставка внутри неё вставляет как обычно.
+`disabled` на `FileField` доходит до его [FileFieldTarget](../file-field/api.md#filefieldtarget): перетаскивание проходит мимо без пометки, а вставка внутри неё вставляет как обычно.
 
 <!-- example: file-target/disabled.tsx -->
 ```tsx
-import { FileField, FileFieldInput, FileFieldTrigger, FileFieldValue, FileTarget, HelperText, Icon, Label, Text } from '@vega-ui/react';
+import { FileField, FileFieldInput, FileFieldTarget, FileFieldTrigger, FileFieldValue, HelperText, Icon, Label, Text } from '@vega-ui/react';
 import { UploadIcon } from '@vega-ui/icons';
 import { useId } from 'react';
 import './examples.css';
@@ -302,16 +309,16 @@ export default function Disabled() {
   return (
     <div style={{ display: 'grid', gap: 'var(--spacing-3)', width: '100%', maxWidth: 360 }}>
       <Label htmlFor={id}>Invoices</Label>
-      <FileField disabled>
-        <FileTarget className='fileTargetArea'>
+      <FileField accept='.pdf' multiple disabled>
+        <FileFieldTarget className='fileTargetArea'>
           <Icon size='lg' style={{ color: 'var(--label-secondary)' }}><UploadIcon /></Icon>
           <Text size={2}>Drop invoices here, or</Text>
           <FileFieldTrigger size='xs' variant='secondary' appearance='ghost'>
-            <FileFieldInput id={id} name='invoices' accept='.pdf' multiple aria-describedby={`${id}-hint`} />
+            <FileFieldInput id={id} name='invoices' aria-describedby={`${id}-hint`} />
             Browse
           </FileFieldTrigger>
           <FileFieldValue placeholder='No files chosen' style={{ maxWidth: '100%', textAlign: 'center' }} />
-        </FileTarget>
+        </FileFieldTarget>
       </FileField>
       <HelperText id={`${id}-hint`}>The report for March is closed.</HelperText>
     </div>

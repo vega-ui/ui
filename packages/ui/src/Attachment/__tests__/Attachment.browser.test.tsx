@@ -1,40 +1,40 @@
 import { afterEach, describe, expect, it } from 'vitest';
 import { cleanup, render } from '@testing-library/react';
 
-import { Attachment, AttachmentThumbnail } from '..';
+import { AttachmentImage, AttachmentThumbnail } from '..';
 
 afterEach(cleanup);
 
-const photo = new File(['photo'], 'photo.jpg', { type: 'image/jpeg' })
+const createPhoto = async () => {
+  const canvas = document.createElement('canvas')
+  canvas.width = 4
+  canvas.height = 4
+  const blob = await new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, 'image/png'))
+  return new File([blob ?? ''], 'photo.png', { type: 'image/png' })
+}
+
 const report = new File(['report'], 'report.pdf', { type: 'application/pdf' })
 
 describe('Attachment', () => {
   describe('Critical User Paths', () => {
-    it('shows an image file and the children for any other file', async () => {
+    it('shows the image of an image file once it loads', async () => {
+      const view = render(<AttachmentThumbnail><AttachmentImage data-testid='photo' file={await createPhoto()} alt='' /></AttachmentThumbnail>)
+      const image = view.getByTestId('photo')
+
+      await expect.element(image).toHaveAttribute('data-status', 'loaded')
+      expect(image.getAttribute('src')).toMatch(/^blob:/)
+    })
+
+    it('shows no image for a file that is not an image and for an image that fails to load', async () => {
       const view = render(
         <>
-          <AttachmentThumbnail data-testid='photo' file={photo}>icon</AttachmentThumbnail>
-          <AttachmentThumbnail data-testid='report' file={report}>icon</AttachmentThumbnail>
+          <AttachmentImage data-testid='report' file={report} alt='' />
+          <AttachmentImage data-testid='missing' src='/files/missing.png' alt='' />
         </>,
       )
-      const thumbnail = view.getByTestId('photo')
 
-      await expect.poll(() => thumbnail.style.getPropertyValue('--attachment-thumbnail-image')).toMatch(/^url\("blob:/)
-      expect(thumbnail).toHaveAttribute('data-image')
-      expect(thumbnail).toHaveTextContent('')
-      expect(view.getByTestId('report')).toHaveTextContent('icon')
-    })
-
-    it('shows a stored file by its URL', () => {
-      const view = render(<AttachmentThumbnail data-testid='thumbnail' src='/files/photo.jpg'>icon</AttachmentThumbnail>)
-
-      expect(view.getByTestId('thumbnail').style.getPropertyValue('--attachment-thumbnail-image')).toBe('url("/files/photo.jpg")')
-    })
-
-    it('becomes its child with asChild, such as a link that downloads the file', () => {
-      const view = render(<Attachment asChild><a href='/files/report.pdf' download>report.pdf</a></Attachment>)
-
-      expect(view.getByRole('link', { name: 'report.pdf' })).toHaveAttribute('download')
+      expect(view.getByTestId('report')).not.toHaveAttribute('src')
+      await expect.element(view.getByTestId('missing')).toHaveAttribute('data-status', 'error')
     })
   })
 })

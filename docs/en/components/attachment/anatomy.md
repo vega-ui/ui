@@ -2,7 +2,7 @@
 
 ## Overview
 
-`Attachment` is a [compound component](../../glossary.md#compound-component) of two parts: the row and its square thumbnail. Everything else in the row, the name, the size, the progress, the error and the buttons, is your own content, because every product shows a file a little differently.
+`Attachment` is a [compound component](../../glossary.md#compound-component) of three parts: the row, its square thumbnail and the image in the thumbnail. Everything else in the row, the name, the size, the progress, the error and the buttons, is your own content, because every product shows a file a little differently.
 
 ## Required Parts
 
@@ -14,12 +14,16 @@ Required. One `div`, or its only child with `asChild`. Lays out its children in 
 
 ### `AttachmentThumbnail`
 
-Optional. One `span` with a fixed square size. With `file` or `src` it draws the image as its background; otherwise it shows its children, such as an icon of the kind of the file.
+Optional. One `span` with a fixed square size. It shows its children, such as an icon of the kind of the file, and an `AttachmentImage` inside it covers them once the image loads.
+
+### `AttachmentImage`
+
+Optional. One `img` inside `AttachmentThumbnail` with the image of `file` or `src`. It stays hidden until the image loads and after it fails, so the icon shows for a file that is not an image, a slow image and a broken one.
 
 ## Composition Order
 
 1. `Attachment`
-2. `AttachmentThumbnail`
+2. `AttachmentThumbnail` with an `AttachmentImage` and your icon
 3. A container with `min-width: 0` holding the name and the details
 4. The actions
 
@@ -29,6 +33,7 @@ Optional. One `span` with a fixed square size. With `file` or `src` it draws the
 ```tsx
 import {
   Attachment,
+  AttachmentImage,
   AttachmentThumbnail,
   Button,
   FileField,
@@ -86,7 +91,10 @@ export default function ChatUploads() {
 
     const added = files.map((file) => ({ id: crypto.randomUUID(), name: file.name, size: file.size, file, progress: 0, failed: false }));
     setUploads((current) => [...current, ...added]);
-    if (input.current) input.current.value = '';
+    if (input.current) {
+      input.current.value = '';
+      input.current.dispatchEvent(new Event('change', { bubbles: true }));
+    }
   };
 
   const retry = (id: string) => {
@@ -106,7 +114,7 @@ export default function ChatUploads() {
           return (
             <Attachment key={upload.id} asChild aria-busy={busy} aria-invalid={upload.failed}>
               <li>
-                <AttachmentThumbnail file={upload.file} src={upload.src}><Icon><FileTextIcon /></Icon></AttachmentThumbnail>
+                <AttachmentThumbnail><AttachmentImage file={upload.file} src={upload.src} alt='' /><Icon><FileTextIcon /></Icon></AttachmentThumbnail>
                 <div style={{ display: 'grid', flex: 1, minWidth: 0 }}>
                   <Text size={2} title={upload.name} style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{upload.name}</Text>
                   {busy && <Progress size='sm' value={upload.progress} aria-label={`Uploading ${upload.name}`}><ProgressTrack /></Progress>}
@@ -126,9 +134,9 @@ export default function ChatUploads() {
           );
         })}
       </ul>
-      <FileField onChangeFiles={add}>
+      <FileField multiple onChangeFiles={add}>
         <FileFieldTrigger size='xs' variant='primary' appearance='ghost'>
-          <FileFieldInput ref={input} multiple />
+          <FileFieldInput ref={input} />
           <Icon size='xs'><PaperclipIcon /></Icon>
           Attach files
         </FileFieldTrigger>
@@ -141,9 +149,9 @@ export default function ChatUploads() {
 
 ## Invalid Composition Patterns
 
-### An image element inside the thumbnail
+### An image without the icon under it
 
-`AttachmentThumbnail` draws the image itself. An `<img>` inside it duplicates the picture and needs an `alt` that repeats the name next to it.
+`AttachmentImage` stays hidden while its image loads and when it fails. A thumbnail with only an `AttachmentImage` is an empty square for a slow or broken image; keep an icon next to it.
 
 ### A name without a shrinking container
 

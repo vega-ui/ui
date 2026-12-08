@@ -1,10 +1,10 @@
-import { act, browser, command, defineWidget, internal, keep, listening, state, Step, text } from '@vega-ui/core'
+import { act, browser, command, defineWidget, internal, keep, listening, pointer, state, Step, text } from '@vega-ui/core'
 
 export const INPUT = 'input'
 
-export const CLEAR = command('clear')
+export const CLEAR = 'clear'
 
-export const ACCEPT_FILES = command('acceptFiles')
+export const ACCEPT_FILES = command<{ readonly files: readonly File[] }>()('acceptFiles')
 
 export const fileFieldShape = state({
   options: {
@@ -13,7 +13,7 @@ export const fileFieldShape = state({
   },
   owns: {},
   internal: { files: internal([] as readonly File[]) },
-  parts: [INPUT],
+  parts: [INPUT, CLEAR],
 })
 
 type FileFieldSnapshot = typeof fileFieldShape.__snapshot
@@ -27,16 +27,16 @@ const choosing = listening<FileFieldSnapshot>([text.change], (state, input) => {
 })
 
 const receiving: Step<FileFieldSnapshot> = (state, input) => {
-  if (!input.is(ACCEPT_FILES) || !input.files || state.options.disabled) return undefined
+  if (!input.is(ACCEPT_FILES) || state.options.disabled) return undefined
 
   return keep(changed(state, input.files), [act.setFiles(INPUT, input.files), act.emit('changeFiles', input.files)])
 }
 
-const clearing: Step<FileFieldSnapshot> = (state, input) => {
-  if (!input.is(CLEAR)) return undefined
+const clearing = listening<FileFieldSnapshot>([pointer.press], (state, input) => {
+  if (!input.is(pointer.press) || input.part !== CLEAR) return undefined
 
   return keep(changed(state, []), [act.setFiles(INPUT, []), act.emit('changeFiles', []), act.focusPart(INPUT)])
-}
+})
 
 const resetting = listening<FileFieldSnapshot>([browser.reset], (state, input) => {
   if (!input.is(browser.reset) || state.files.length === 0) return undefined

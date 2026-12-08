@@ -1,5 +1,5 @@
 import { collection } from '../collection'
-import { browser, createInput, Direction, focus, Input, InputSpec, layout, measure, Measured, Orientation, pointer, readsCrossAxis, readsDirection, scroll, text, TextState, timer, toNav } from '../input'
+import { browser, clipboard, createInput, Direction, fileDrag, focus, Input, InputSpec, layout, measure, Measured, Orientation, pointer, readsCrossAxis, readsDirection, scroll, text, TextState, timer, toNav } from '../input'
 import { Part, sameSelection, ValidationAttributes } from '../output'
 import { AnyShape, capitalize, KeyOf, ObservedValues } from '../state'
 import { Action, Answer, FocusActionOptions, targets } from '../step'
@@ -52,6 +52,11 @@ export interface DomHandlers {
   cancel(event: Event): boolean
   close(event: Event): boolean
   submit(event: SubmitEvent): boolean
+  dragenter(event: DragEvent): boolean
+  dragover(event: DragEvent): boolean
+  dragleave(event: DragEvent): boolean
+  drop(event: DragEvent): boolean
+  paste(event: ClipboardEvent): boolean
 }
 
 export interface Connection<Key = unknown> extends DomHandlers {
@@ -159,6 +164,22 @@ type TextField = HTMLInputElement | HTMLTextAreaElement
 
 const isTextField = (target: EventTarget | null): target is TextField => target instanceof HTMLInputElement || target instanceof HTMLTextAreaElement
 
+const filesOf = (target: EventTarget | null) => {
+  if (!(target instanceof HTMLInputElement) || target.type !== 'file' || !target.files) return undefined
+
+  return Array.from(target.files)
+}
+
+const carriesFiles = (event: DragEvent) => event.dataTransfer?.types.includes('Files') ?? false
+
+const dropDetached = (entered: Set<EventTarget>) => {
+  for (const target of entered) {
+    if (target instanceof Node && !target.isConnected) entered.delete(target)
+  }
+}
+
+const fileTypesOf = (event: DragEvent) => Array.from(event.dataTransfer?.items ?? []).filter((item) => item.kind === 'file').map((item) => item.type)
+
 const fieldOf = (target: EventTarget | null): TextState | undefined => {
   if (!isTextField(target)) return undefined
 
@@ -222,6 +243,7 @@ export const connect = <WidgetShape extends AnyShape>(instance: WidgetInstance<W
   const scrollScrubs = new Map<string, () => void>()
   const heights = new Map<string, Animation>()
   const scrollEnds = new Map<Element, ReturnType<typeof setTimeout>>()
+  const dragEntered = new Map<string | undefined, Set<EventTarget>>()
   const glides = new Map<Element, () => void>()
   const landings = new Set<Element>()
   const stopGlide = (element: Element) => {
@@ -553,6 +575,20 @@ export const connect = <WidgetShape extends AnyShape>(instance: WidgetInstance<W
           if (action.commit) element.dispatchEvent(new Event('change', { bubbles: true }))
         }
         if (action.selection && element.ownerDocument.activeElement === element) element.setSelectionRange(...action.selection)
+        return false
+      }
+      case 'setFiles': {
+        const element = elements.part(action.part)
+        if (!(element instanceof HTMLInputElement)) return waits
+        const transfer = new DataTransfer()
+        for (const file of action.files) transfer.items.add(file)
+        element.files = transfer.files
+        const changed = new Event('input', { bubbles: true })
+        const committed = new Event('change', { bubbles: true })
+        seen.add(changed)
+        seen.add(committed)
+        element.dispatchEvent(changed)
+        element.dispatchEvent(committed)
         return false
       }
       case 'commit': {
@@ -908,6 +944,59 @@ export const connect = <WidgetShape extends AnyShape>(instance: WidgetInstance<W
       return answer
     },
 
+    dragenter(event) {
+      if (!accepts(event) || !carriesFiles(event)) return false
+      const part = partAt(event.target)
+      const entered = dragEntered.get(part) ?? new Set<EventTarget>()
+      dropDetached(entered)
+      const first = entered.size === 0
+      if (event.target) entered.add(event.target)
+      dragEntered.set(part, entered)
+      if (!first) return false
+
+      return dispatch(event, createInput(fileDrag.enter, { part, fileTypes: fileTypesOf(event) }))
+    },
+
+    dragover(event) {
+      if (!accepts(event) || !carriesFiles(event)) return false
+      seen.add(event)
+      const { answer } = send(createInput(fileDrag.over, { part: partAt(event.target) }))
+      if (answer === 'pass' || answer === 'stop') return false
+
+      consumed.add(event)
+      if (event.dataTransfer) event.dataTransfer.dropEffect = answer === 'handled' ? 'copy' : 'none'
+      return true
+    },
+
+    paste(event) {
+      if (!accepts(event)) return false
+      const files = Array.from(event.clipboardData?.files ?? [])
+      if (files.length === 0) return false
+
+      return dispatch(event, createInput(clipboard.paste, { part: partAt(event.target), files }))
+    },
+
+    dragleave(event) {
+      if (!accepts(event) || !carriesFiles(event)) return false
+      const part = partAt(event.target)
+      const entered = dragEntered.get(part) ?? new Set<EventTarget>()
+      if (event.target) entered.delete(event.target)
+      dropDetached(entered)
+      if (entered.size > 0) return false
+
+      dragEntered.delete(part)
+      return dispatch(event, createInput(fileDrag.leave, { part }))
+    },
+
+    drop(event) {
+      if (!accepts(event) || !carriesFiles(event)) return false
+      const part = partAt(event.target)
+      dragEntered.delete(part)
+      send(createInput(fileDrag.leave, { part }))
+
+      return dispatch(event, createInput(fileDrag.drop, { part, files: Array.from(event.dataTransfer?.files ?? []) }))
+    },
+
     scrollend(event) {
       const target = event.target
       if (!accepts(event) || !(target instanceof Element)) return false
@@ -972,7 +1061,7 @@ export const connect = <WidgetShape extends AnyShape>(instance: WidgetInstance<W
     input(event) {
       if (!accepts(event)) return false
       const field = fieldOf(event.target)
-      return dispatch(event, createInput(text.change, { value: field?.value, part: partAt(event.target), field }))
+      return dispatch(event, createInput(text.change, { value: field?.value, part: partAt(event.target), field, files: filesOf(event.target) }))
     },
 
     toggle(event) {
@@ -1036,6 +1125,11 @@ export const connect = <WidgetShape extends AnyShape>(instance: WidgetInstance<W
       wheel: () => on('wheel', handlers.wheel, { passive: !spinning }),
       scroll: () => on('scroll', handlers.scroll),
       scrollend: () => on('scrollend', handlers.scrollend),
+      dragenter: () => on('dragenter', handlers.dragenter),
+      dragover: () => on('dragover', handlers.dragover),
+      dragleave: () => on('dragleave', handlers.dragleave),
+      drop: () => on('drop', handlers.drop),
+      paste: () => on('paste', handlers.paste),
       focusin: () => on('focusin', handlers.focusin),
       focusout: () => on('focusout', handlers.focusout),
       beforeinput: () => on('beforeinput', handlers.beforeinput),

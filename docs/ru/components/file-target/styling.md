@@ -24,7 +24,7 @@
 
 - `[data-dragging]`: над целью тащат файлы, которые она может принять.
 - `[data-rejecting]`: перетаскиваемые файлы нельзя принять по типам или количеству. Не появляется, когда типы неизвестны или `accept` называет расширения; тогда файлы сортируются при броске.
-- `[data-disabled]`: цель отключена — сама или своим `FileField`.
+- `[data-disabled]`: цель отключена; `FileFieldTarget` — ещё и своим `FileField` или его полем.
 - Пометки никогда не появляются вместе, и обе исчезают, когда файлы уходят с цели или брошены.
 
 ## Примеры
@@ -52,10 +52,14 @@
 
 .fileTargetArea:where([data-rejecting]) {
   border-color: var(--color-error);
+  background-color: color-mix(in oklch, var(--color-error) 8%, transparent);
 }
 
 .fileTargetArea:where([data-disabled]) {
-  opacity: 0.6;
+  --text-color: var(--disable-text-color);
+  color: var(--disable-text-color);
+  border-color: transparent;
+  background-color: var(--disable-background-color);
 }
 
 .fileTargetWell {

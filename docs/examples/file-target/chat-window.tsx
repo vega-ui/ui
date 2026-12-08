@@ -1,4 +1,4 @@
-import { Attachment, AttachmentThumbnail, Button, FileField, FileFieldInput, FileFieldTrigger, FileTarget, Icon, Text, TextField, TextFieldInput } from '@vega-ui/react';
+import { Attachment, AttachmentImage, AttachmentThumbnail, Button, FileField, FileFieldInput, FileFieldTrigger, FileTarget, Icon, Text, TextField, TextFieldInput } from '@vega-ui/react';
 import { FileIcon, PaperclipIcon, SendIcon, UploadIcon, XIcon } from '@vega-ui/icons';
 import { formatFileSize } from '@vega-ui/i18n';
 import { CSSProperties, FormEvent, useRef, useState } from 'react';
@@ -21,7 +21,10 @@ export default function ChatWindow() {
     if (files.length === 0) return;
 
     setDrafts((current) => [...current, ...files.map((file) => ({ id: crypto.randomUUID(), file }))]);
-    if (input.current) input.current.value = '';
+    if (input.current) {
+      input.current.value = '';
+      input.current.dispatchEvent(new Event('change', { bubbles: true }));
+    }
   };
 
   const remove = (id: string) => {
@@ -53,7 +56,7 @@ export default function ChatWindow() {
               {drafts.map(({ id, file }) => (
                 <Attachment key={id} asChild>
                   <li>
-                    <AttachmentThumbnail file={file}><Icon><FileIcon /></Icon></AttachmentThumbnail>
+                    <AttachmentThumbnail><AttachmentImage file={file} alt='' /><Icon><FileIcon /></Icon></AttachmentThumbnail>
                     <div style={{ display: 'grid', flex: 1, minWidth: 0 }}>
                       <Text size={2} style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{file.name}</Text>
                       <Text size={1} style={{ color: 'var(--label-secondary)' }}>{formatFileSize(file.size, 'en-US')}</Text>
@@ -67,9 +70,9 @@ export default function ChatWindow() {
             </ul>
           )}
           <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--spacing-3)' }}>
-            <FileField onChangeFiles={attach}>
+            <FileField multiple onChangeFiles={attach}>
               <FileFieldTrigger square size='sm' variant='secondary' appearance='transparent'>
-                <FileFieldInput ref={input} multiple aria-label='Attach files' />
+                <FileFieldInput ref={input} aria-label='Attach files' />
                 <Icon><PaperclipIcon /></Icon>
               </FileFieldTrigger>
             </FileField>

@@ -2,7 +2,7 @@
 
 ## Overview
 
-`Attachment` is a filled row with the radius and fills of the other surfaces of the library. `AttachmentThumbnail` is a square with a smaller radius, a secondary fill behind an icon and a hairline over an image.
+`Attachment` is a filled row with the radius and fills of the other surfaces of the library. `AttachmentThumbnail` is a square with a smaller radius and a secondary fill behind an icon; `AttachmentImage` covers it with a hairline once the image loads.
 
 ## Public CSS Variables
 
@@ -10,19 +10,19 @@
 | --- | --- | --- |
 | `--attachment-thumbnail-size` | `AttachmentThumbnail` | Width and height of the thumbnail. |
 | `--icon-size` | `AttachmentThumbnail` | Size of an `Icon` inside the thumbnail without its own `size`: a third of the thumbnail, like in a square `Button`. |
-| `--attachment-thumbnail-image` | `AttachmentThumbnail` | The image, set by the part from `file` or `src` as `url(…)`. Read it, do not set it. |
 
 ## Part-Level Variables
 
 - `Attachment`: row layout, padding, gap, radius and fill; hover and pressed fills as a link or a button; error outline with `aria-invalid='true'`.
-- `AttachmentThumbnail`: size, radius and fill; `data-image` while it draws an image.
+- `AttachmentThumbnail`: size, radius and fill; positioned, so an overlay such as a play glyph can sit over the image.
+- `AttachmentImage`: covers the thumbnail with `object-fit: cover` and a hairline; `data-status` is `initial`, `loaded` or `error`.
 
 ## State And Variant Interaction
 
 - A row rendered as a link or a button with `asChild` takes `--fills-tertiary-hover` on hover, `--fills-tertiary-active` while pressed and the focus ring of a `Button`.
 - `aria-invalid='true'` on the row draws an inset outline in `--color-error`.
 - `aria-busy` changes nothing in the look; the `Progress` you render shows it.
-- `data-image` on the thumbnail switches it from the icon fill to the image with a hairline.
+- `data-status='loaded'` on `AttachmentImage` shows the image over the fill and the icon of the thumbnail; with `initial` and `error` the image is hidden and the icon stays. A transparent image shows them through.
 
 ## Examples
 
@@ -75,6 +75,6 @@ The class of the example: an image preview with a remove button over it.
 
 ## Do Not Override
 
-- Do not set `--attachment-thumbnail-image` yourself; pass `file` or `src`.
+- Do not show `AttachmentImage` before `data-status='loaded'`: a slow or broken image would cover the icon with nothing.
 - Do not let the row wrap: the name shrinks with an ellipsis and the actions keep their place.
 - Do not mark a failed upload with color alone; keep the error text.

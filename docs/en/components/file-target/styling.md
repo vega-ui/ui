@@ -24,7 +24,7 @@
 
 - `[data-dragging]`: files the target can take are dragged over it.
 - `[data-rejecting]`: the dragged files cannot be taken, by their types or their count. It does not appear when the types are unknown or `accept` names extensions; the files are then sorted on the drop.
-- `[data-disabled]`: the target is disabled, by itself or by its `FileField`.
+- `[data-disabled]`: the target is disabled; a `FileFieldTarget` also by its `FileField` or its input.
 - The marks never appear together, and both go away when the files leave the target or are dropped.
 
 ## Examples
@@ -52,10 +52,14 @@ The classes of the examples: a dashed area, an outline around an image well and 
 
 .fileTargetArea:where([data-rejecting]) {
   border-color: var(--color-error);
+  background-color: color-mix(in oklch, var(--color-error) 8%, transparent);
 }
 
 .fileTargetArea:where([data-disabled]) {
-  opacity: 0.6;
+  --text-color: var(--disable-text-color);
+  color: var(--disable-text-color);
+  border-color: transparent;
+  background-color: var(--disable-background-color);
 }
 
 .fileTargetWell {

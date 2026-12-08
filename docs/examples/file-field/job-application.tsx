@@ -36,10 +36,10 @@ export default function JobApplication() {
       </div>
       <div style={{ display: 'grid', gap: 'var(--spacing-3)' }}>
         <Label htmlFor={`${id}-resume`}>Resume</Label>
-        <FileField>
+        <FileField accept='.pdf,.doc,.docx'>
           <TextField>
             <FileFieldTrigger variant='secondary' appearance='ghost'>
-              <FileFieldInput id={`${id}-resume`} name='resume' accept='.pdf,.doc,.docx' required aria-describedby={`${id}-hint`} />
+              <FileFieldInput id={`${id}-resume`} name='resume' required aria-describedby={`${id}-hint`} />
               Choose file
             </FileFieldTrigger>
             <FileFieldValue placeholder='No file chosen' />
