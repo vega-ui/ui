@@ -279,6 +279,30 @@ describe('Edge Cases', () => {
     expect(widget.state.value).toBe('h')
   })
 
+  it('selects the unit of a cell, marks its cells as one range and disables them by the unit', () => {
+    const unitOf = (cell: string) => KEYS[Math.floor(KEYS.indexOf(cell) / 3) * 3]
+    const widget = simulateGrid({ selection: 'single', disabled: ['g'], unitOf })
+    const range = (cell: string) => renderPart(grid.output.cell, widget.state, cell).attrs['data-range']
+
+    widget.pressAt('e')
+    expect(widget.state.value).toBe('d')
+    expect(['d', 'e', 'f'].map(range)).toEqual(['start', 'between', 'end'])
+    expect(range('a')).toBeUndefined()
+
+    widget.pressAt('h')
+    expect(widget.state.value).toBe('d')
+    expect(grid.isDisabled(widget.state, 'h')).toBe(true)
+  })
+
+  it('keeps a unit whose first cell is excluded or disabled by the cell itself', () => {
+    const unitOf = (cell: string) => KEYS[Math.floor(KEYS.indexOf(cell) / 3) * 3]
+    const widget = simulateGrid({ entries: entriesOf(KEYS, ['d']), exclude: ['d'], selection: 'single', unitOf })
+
+    widget.pressAt('e')
+    expect(widget.state.value).toBe('d')
+    expect(renderPart(grid.output.cell, widget.state, 'e').attrs['data-range']).toBe('start')
+  })
+
   it('moves but never changes the selection when read-only, and marks the grid read-only', () => {
     const onChangeValue = vi.fn()
     const widget = simulateGrid({ selection: 'multiple', defaultValue: ['a'], readOnly: true, onChangeValue })

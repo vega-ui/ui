@@ -25,6 +25,7 @@ export const shape = state({
     disabled: [] as readonly string[],
     wrap: undefined as GridWrap | undefined,
     mode: undefined as SelectionMode | undefined,
+    byRow: false,
   },
   owns: {
     active: controlled(null as string | null),
@@ -58,6 +59,7 @@ export const select = selection<State, string>({
   selectable,
   compare: (current, first, second) => layoutOf(current).compare(first, second),
   between: (current, from, to) => gridBetween(layoutOf(current), from, to),
+  unit: (current, target) => (current.options.byRow ? cellAt(layoutOf(current).cells.get(target)?.row ?? 0, 0) : target),
 })
 
 const INTENTS = [

@@ -1,5 +1,6 @@
 export * from './addISODays'
 export * from './getISOWeekday'
+export * from './getISOWeekStart'
 export * from './isoDateToUTC'
 export * from './utcToISODate'
 export * from './padDatePart'

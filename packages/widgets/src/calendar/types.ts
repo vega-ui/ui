@@ -1,3 +1,3 @@
 export type CalendarView = 'day' | 'month' | 'year'
 
-export type CalendarGranularity = 'day' | 'month'
+export type CalendarGranularity = 'day' | 'week' | 'month'

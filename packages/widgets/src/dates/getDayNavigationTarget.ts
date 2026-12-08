@@ -6,7 +6,7 @@ import {
   DAYS_IN_WEEK,
   getCalendarMonthEnd,
   getCalendarMonthStart,
-  getISOWeekday,
+  getISOWeekStart,
   getSameDayInCalendarMonth,
   getSameMonthInCalendarYear,
 } from '@vega-ui/i18n'
@@ -40,7 +40,7 @@ export const getDayNavigationTarget = (intent: DayNavigationIntent, from: string
   if (intent === 'down') return findAvailableDate(addISODays(from, DAYS_IN_WEEK), DAYS_IN_WEEK, options)
   if (intent === 'up') return findAvailableDate(addISODays(from, -DAYS_IN_WEEK), -DAYS_IN_WEEK, options)
 
-  const weekStart = addISODays(from, -((getISOWeekday(from) - weekStartsOn + DAYS_IN_WEEK) % DAYS_IN_WEEK))
+  const weekStart = getISOWeekStart(from, weekStartsOn)
   if (intent === 'rowStart') return findAvailableDate(weekStart, 1, options, from)
   if (intent === 'rowEnd') return findAvailableDate(addISODays(weekStart, DAYS_IN_WEEK - 1), -1, options, from)
 

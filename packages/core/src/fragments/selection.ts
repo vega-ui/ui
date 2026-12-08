@@ -39,6 +39,7 @@ export interface SelectionOptions<State, Key> {
   readonly compare?: (state: State, first: Key, second: Key) => number
   readonly resolveRange?: (state: State, start: Key, end: Key) => readonly Key[] | undefined
   readonly all?: (state: State) => readonly Key[] | undefined
+  readonly unit?: (state: State, key: Key) => Key
 }
 
 export interface Selection<State, Key> {
@@ -84,6 +85,8 @@ export const selection = <State extends { collection: Collection<Key> }, Key>(op
   const selectable = options.selectable ?? ((state: State, target: Key) => collection.isNavigable(state.collection, target))
   const compare = options.compare ?? ((state: State, first: Key, second: Key) => (state.collection.index.get(first) ?? 0) - (state.collection.index.get(second) ?? 0))
   const between = options.between ?? ((state: State, from: Key, to: Key) => collection.between(state.collection, from, to))
+  const unit = options.unit ?? ((_state: State, target: Key) => target)
+  const unitsOf = (state: State, keys: readonly Key[]) => [...new Set(keys.map((target) => unit(state, target)))]
   const edgeCache = new WeakMap<readonly Key[], { collection: Collection<Key>; edges: readonly [Key, Key] }>()
 
   const ordered = (state: State, first: Key, second: Key): [Key, Key] => (compare(state, first, second) > 0 ? [second, first] : [first, second])
@@ -103,14 +106,15 @@ export const selection = <State extends { collection: Collection<Key> }, Key>(op
   }
 
   const selected = (state: State, target: Key): boolean => {
-    if (mode.get(state) !== 'range') return setOf(value.get(state)).has(target)
+    const owner = unit(state, target)
+    if (mode.get(state) !== 'range') return setOf(value.get(state)).has(owner)
 
     const found = edges(state)
-    return found !== undefined && compare(state, target, found[0]) >= 0 && compare(state, target, found[1]) <= 0
+    return found !== undefined && compare(state, owner, found[0]) >= 0 && compare(state, owner, found[1]) <= 0
   }
 
   const rangeValue = (state: State, first: Key, second: Key): readonly Key[] => {
-    const [start, end] = ordered(state, first, second)
+    const [start, end] = ordered(state, unit(state, first), unit(state, second))
     const resolved = options.resolveRange?.(state, start, end)
     if (resolved) return resolved
 
@@ -120,9 +124,9 @@ export const selection = <State extends { collection: Collection<Key> }, Key>(op
   const keysBetween = (state: State, first: Key, second: Key): readonly Key[] => {
     const [start, end] = ordered(state, first, second)
     const resolved = options.resolveRange?.(state, start, end)
-    if (resolved) return resolved
+    if (resolved) return unitsOf(state, resolved)
 
-    return between(state, start, end).filter((target) => selectable(state, target))
+    return unitsOf(state, between(state, start, end).filter((target) => selectable(state, target)))
   }
 
   const clearExtension = (state: State) => (extension ? extension.set(state, null) : state)
@@ -130,20 +134,22 @@ export const selection = <State extends { collection: Collection<Key> }, Key>(op
   const toggle = (state: State, target: Key): State => {
     if (!selectable(state, target)) return state
 
+    const owner = unit(state, target)
+
     switch (mode.get(state)) {
-      case 'single': return value.set(state, [target])
+      case 'single': return value.set(state, [owner])
       case 'range': {
         const found = edges(state)
-        if (found && found[0] === found[1] && found[0] !== target) return value.set(state, rangeValue(state, found[0], target))
+        if (found && found[0] === found[1] && found[0] !== owner) return value.set(state, rangeValue(state, found[0], owner))
 
-        return value.set(state, [target])
+        return value.set(state, [owner])
       }
       case 'multiple': {
         const current = value.get(state)
         const cleared = anchor.set(clearExtension(state), target)
-        if (selected(state, target)) return value.set(cleared, current.filter((key) => key !== target))
+        if (selected(state, target)) return value.set(cleared, current.filter((key) => key !== owner))
 
-        return value.set(cleared, [...current, target])
+        return value.set(cleared, [...current, owner])
       }
       default: return state
     }
@@ -172,7 +178,7 @@ export const selection = <State extends { collection: Collection<Key> }, Key>(op
     if (!found || !selectable(state, to)) return state
 
     const [start, end] = found
-    return value.set(active.set(state, to), rangeValue(state, start === from ? end : start, to))
+    return value.set(active.set(state, to), rangeValue(state, start === unit(state, from) ? end : start, to))
   }
 
   const extend = (state: State, from: Key, to: Key): State => {
@@ -187,7 +193,7 @@ export const selection = <State extends { collection: Collection<Key> }, Key>(op
     if (mode.get(state) !== 'multiple') return state
 
     const every = options.all?.(state) ?? state.collection.order.filter((target) => selectable(state, target))
-    return value.set(clearExtension(state), every)
+    return value.set(clearExtension(state), unitsOf(state, every))
   }
 
   const press = (state: State, target: Key): State => {
@@ -200,9 +206,10 @@ export const selection = <State extends { collection: Collection<Key> }, Key>(op
       }
       case 'range': {
         const found = edges(state)
-        if (!found || (target !== found[0] && target !== found[1])) return state
+        const owner = unit(state, target)
+        if (!found || (owner !== found[0] && owner !== found[1])) return state
 
-        return gesture.set(state, { phase: 'dragging', pointed: target, from: target === found[0] ? found[1] : found[0] })
+        return gesture.set(state, { phase: 'dragging', pointed: target, from: owner === found[0] ? found[1] : found[0] })
       }
       default: return state
     }

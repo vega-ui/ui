@@ -829,6 +829,19 @@ describe('Calendar', () => {
       expect(onChangeValue).toHaveBeenLastCalledWith('2026-03-01');
     });
 
+    it('stays on the days in week granularity and picks a range of weeks by their first days', async () => {
+      const onChangeValue = vi.fn();
+      const r = render(<CalendarTest granularity='week' selection='range' defaultFocusedDate='2026-01-15' onChangeValue={onChangeValue} />);
+
+      await expect.element(getDayPicker(r)).toHaveAttribute('data-visible', 'true');
+
+      await userEvent.click(getDayInPicker(r, '2026-01-07'));
+      await userEvent.click(getDayInPicker(r, '2026-01-14'));
+
+      expect(onChangeValue).toHaveBeenLastCalledWith(['2026-01-04', '2026-01-11']);
+      expect(getSelectedDays(r)).toHaveLength(14);
+    });
+
     it('keeps the month and the view when the onClick of a step or view button prevents the default', async () => {
       const onChangeFocusedDate = vi.fn();
       const prevent = (event: { preventDefault(): void }) => event.preventDefault();

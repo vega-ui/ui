@@ -17,6 +17,7 @@
 | `size` | `GridItemSize` | `'xs'` | Нет | Управляет размером ячеек. |
 | `variant` | `GridItemVariant` | `'secondary'` | Нет | Цвет выбранных ячеек. |
 | `disabledDates` | `GridKeys<string>` | — | Нет | Отключённые даты, помеченные `aria-disabled`: их нельзя выбрать, и навигация с клавиатуры пропускает их, как даты вне `min` и `max`. Может быть функцией `(date) => boolean`, массивом дат `YYYY-MM-DD` или одной датой. |
+| `granularity` | `'day' \| 'week'` | `'day'` | Нет | Что выбирает выбор: 'day' — выбранный день; 'week' — неделя выбранного дня как `YYYY-MM-DD` её первого дня, который зависит от `locale`; выбираются все её дни, `disabledDates` проверяется по первому дню каждой недели, а недели `min` и `max` можно выбрать целиком |
 | `defaultValue` | `NoInfer<SelectionMode extends "multiple" \| "range" ? string[] : SelectionMode extends "single" ? string : never>` | — | Нет | Неконтролируемые изначально выбранные ячейки. |
 | `max` | `SelectionMode extends GridSelection ? string : never` | — | Нет | Наибольший ключ, который можно выбрать, в порядке `compare`, а без `compare` — по положению. |
 | `min` | `SelectionMode extends GridSelection ? string : never` | — | Нет | Наименьший ключ, который можно выбрать, в порядке `compare`, а без `compare` — по положению. |
@@ -191,3 +192,4 @@
 - Дочерние элементы `DayPickerLayout` и `DayPickerScrollerLayout` — шаблон ячейки, который рендерится по разу на каждый день внутри контекста ячейки. Дочерние элементы обязательны; обычно это `<DayPickerCell />`, который показывает отформатированную подпись.
 - `useDayPickerCellContext()` возвращает `{ col, date, fields, label, inMonth, isToday }`; `date` равен `undefined` для пустой ячейки за пределами месяца. Берите номера дней из `label` или `fields`, а не из ISO-строки `date`.
 - `locale` и `calendar` — пропсы корня; раскладки принимают собственное переопределение `locale`.
+- При `granularity='week'` неделя начинается с первого дня недели `locale` корня; оставьте `locale` и `weekStartsOn` раскладок по умолчанию, чтобы строки совпадали с неделями.
