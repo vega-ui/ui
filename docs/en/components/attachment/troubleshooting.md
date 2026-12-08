@@ -1,0 +1,55 @@
+# Attachment Troubleshooting
+
+## The Name Pushes The Buttons Out
+
+### Symptom
+
+A long file name widens the row or wraps, and the buttons move out of place.
+
+### Likely Cause
+
+The container of the name has the default `min-width: auto`, so it cannot shrink below the text.
+
+### How To Verify
+
+Inspect the container next to the thumbnail: it has no `min-width: 0`, or the name has no `overflow: hidden`.
+
+### Fix
+
+Give the container `min-width: 0` and `flex: 1`, and the name `overflow: hidden`, `text-overflow: ellipsis` and `white-space: nowrap`.
+
+## The Thumbnail Shows The Icon For An Image
+
+### Symptom
+
+An image file shows the fallback icon.
+
+### Likely Cause
+
+The `file` has no `image/` type, as with some HEIC files or files built without a type, or the object URL is not ready yet in the first render.
+
+### How To Verify
+
+Log `file.type`; check that the thumbnail gets `data-image` after a render.
+
+### Fix
+
+Give built files their type, such as `new File([data], name, { type: 'image/png' })`, or pass a server thumbnail as `src`.
+
+## The Image Of A Removed File Stays In Memory
+
+### Symptom
+
+Memory grows while the user adds and removes many images.
+
+### Likely Cause
+
+An object URL was created for the file outside `AttachmentThumbnail` and never revoked.
+
+### How To Verify
+
+Search the code for `URL.createObjectURL` calls without `URL.revokeObjectURL`.
+
+### Fix
+
+Pass the file to `AttachmentThumbnail`, or create the URL with `useObjectUrl` from `@vega-ui/hooks`, which revokes it.

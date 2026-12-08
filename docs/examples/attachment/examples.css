@@ -1,0 +1,28 @@
+.attachmentPreview {
+  position: relative;
+  padding: 0;
+  background-color: transparent;
+}
+
+.attachmentPreview .attachmentPreviewImage {
+  --attachment-thumbnail-size: var(--spacing-44);
+
+  width: auto;
+  aspect-ratio: 4 / 3;
+  border-radius: inherit;
+}
+
+.attachmentPreview .attachmentPreviewRemove {
+  --button-height: 24px;
+  --button-br-ratio: 0.5;
+  --button-color: var(--color-white);
+  --button-color-hover: var(--color-white);
+  --button-color-active: var(--color-white);
+  --button-background-color: color-mix(in oklch, var(--color-black) 55%, transparent);
+  --button-background-color-hover: color-mix(in oklch, var(--color-black) 70%, transparent);
+  --button-background-color-active: color-mix(in oklch, var(--color-black) 80%, transparent);
+
+  position: absolute;
+  inset-block-start: var(--spacing-3);
+  inset-inline-end: var(--spacing-3);
+}

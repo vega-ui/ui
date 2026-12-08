@@ -1,0 +1,7 @@
+.largeThumbnail {
+  --attachment-thumbnail-size: var(--spacing-28);
+}
+
+.squareThumbnail {
+  border-radius: var(--radius-1);
+}

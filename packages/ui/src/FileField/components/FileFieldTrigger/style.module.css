@@ -1,0 +1,9 @@
+label.trigger {
+    position: relative;
+    display: inline-flex;
+}
+
+.trigger:has(:focus-visible) {
+    outline-offset: 0;
+    outline: 3px solid var(--focus-color);
+}

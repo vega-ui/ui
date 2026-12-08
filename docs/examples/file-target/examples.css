@@ -1,0 +1,68 @@
+.fileTargetArea {
+  display: grid;
+  justify-items: center;
+  gap: var(--spacing-4);
+  padding: var(--spacing-14) var(--spacing-12);
+  border: 1px dashed var(--border-color);
+  border-radius: var(--radius-5);
+  text-align: center;
+  transition: border-color var(--transition-state-delay) ease, background-color var(--transition-state-delay) ease;
+}
+
+.fileTargetArea:where([data-dragging]) {
+  border-style: solid;
+  border-color: var(--color-primary-500);
+  background-color: color-mix(in oklch, var(--color-primary-500) 8%, transparent);
+}
+
+.fileTargetArea:where([data-rejecting]) {
+  border-color: var(--color-error);
+}
+
+.fileTargetArea:where([data-disabled]) {
+  opacity: 0.6;
+}
+
+.fileTargetWell {
+  border-radius: var(--radius-5);
+  outline: 2px solid transparent;
+  outline-offset: var(--spacing-2);
+  transition: outline-color var(--transition-state-delay) ease;
+}
+
+.fileTargetWell:where([data-dragging]) {
+  outline-color: var(--color-primary-500);
+}
+
+.fileTargetChat {
+  position: relative;
+}
+
+.fileTargetDropHint {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: var(--spacing-3);
+  border: 1px solid var(--color-primary-500);
+  border-radius: inherit;
+  background-color: color-mix(in oklch, var(--color-primary-500) 10%, var(--background-color));
+  color: var(--color-primary-500);
+  font-size: var(--text-font-size-2);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--transition-state-delay) ease;
+}
+
+.fileTargetChat:where([data-dragging]) .fileTargetDropHint {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fileTargetArea,
+  .fileTargetWell,
+  .fileTargetDropHint {
+    transition: none;
+  }
+}

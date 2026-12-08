@@ -1,0 +1,155 @@
+# Attachment
+
+## Профиль документа
+
+`compound`
+
+## Кратко
+
+`Attachment` показывает один файл строкой: квадратная миниатюра `AttachmentThumbnail`, затем имя и детали, которые вы выводите сами, затем действия с файлом. Он одинаково работает для файла, который пользователь только что выбрал, и для файла, лежащего на сервере.
+
+У него нет состояния, своих строк и иконок. Загрузка в процессе, неудачная загрузка, удаление, повтор и скачивание — ваша разметка: `aria-busy` с `Progress`, `aria-invalid` с текстом ошибки, кнопки `Button` и `asChild` на ссылке. Используйте его рядом с [FileField](../file-field/) или [FileTarget](../file-target/), которые дают файлы.
+
+## Импорт
+
+```tsx
+import {
+  Attachment,
+  AttachmentThumbnail,
+  type AttachmentProps,
+  type AttachmentThumbnailProps,
+} from '@vega-ui/react';
+```
+
+## Экспортируемые типы
+
+- `AttachmentProps`
+- `AttachmentThumbnailProps`
+
+## Минимальная композиция
+
+<!-- example: attachment/minimal-composition.tsx -->
+```tsx
+import { Attachment, AttachmentThumbnail, Icon, Text } from '@vega-ui/react';
+import { FileTextIcon } from '@vega-ui/icons';
+
+export default function MinimalComposition() {
+  return (
+    <Attachment style={{ width: '100%', maxWidth: 320 }}>
+      <AttachmentThumbnail><Icon><FileTextIcon /></Icon></AttachmentThumbnail>
+      <div style={{ display: 'grid', minWidth: 0 }}>
+        <Text size={2}>contract.pdf</Text>
+        <Text size={1} style={{ color: 'var(--label-secondary)' }}>184 kB</Text>
+      </div>
+    </Attachment>
+  );
+}
+```
+<!-- /example -->
+
+## Свой компонент
+
+Минимальная композиция выше показывает части на своих местах. В приложении соберите их один раз в своём файле, со своим набором иконок и форматом размера, и импортируйте этот компонент везде. `MyAttachment` принимает `name` и `size` файла, показывает превью `file` или `src`, обрезает длинное имя с конца и кладёт полное имя в `title`, а после деталей выводит `actions`. См. [Рецепты компонентов](../../recipes.md).
+
+<!-- example: attachment/recipe.tsx -->
+```tsx
+import {
+  Attachment,
+  AttachmentThumbnail,
+  Button,
+  Icon,
+  Text,
+  type AttachmentProps,
+} from '@vega-ui/react';
+import { FileTextIcon, XIcon } from '@vega-ui/icons';
+import { formatFileSize } from '@vega-ui/i18n';
+import { CSSProperties, ReactNode } from 'react';
+
+const smallButton = { '--button-height': '24px', '--button-br-ratio': 0.5 } as CSSProperties;
+
+interface MyAttachmentProps extends AttachmentProps {
+  name: string
+  size: number
+  file?: Blob
+  src?: string
+  actions?: ReactNode
+}
+
+export function MyAttachment({ name, size, file, src, actions, ...props }: MyAttachmentProps) {
+  return (
+    <Attachment {...props}>
+      <AttachmentThumbnail file={file} src={src}><Icon><FileTextIcon /></Icon></AttachmentThumbnail>
+      <div style={{ display: 'grid', flex: 1, minWidth: 0 }}>
+        <Text size={2} title={name} style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{name}</Text>
+        <Text size={1} style={{ color: 'var(--label-secondary)' }}>{formatFileSize(size, 'en-US')}</Text>
+      </div>
+      {actions}
+    </Attachment>
+  );
+}
+
+const cover = 'https://images.unsplash.com/photo-1635776062360-af423602aff3?w=88&h=88&fit=crop&auto=format';
+
+export default function Recipe() {
+  return (
+    <div style={{ display: 'grid', gap: 'var(--spacing-4)', width: '100%', maxWidth: 320 }}>
+      <MyAttachment name='abstract-gradient.jpg' size={1_240_000} src={cover} />
+      <MyAttachment
+        name='quarterly-report-final-version.pdf'
+        size={184_000}
+        actions={(
+          <Button square size='xs' variant='secondary' appearance='ghost' style={smallButton} aria-label='Remove quarterly-report-final-version.pdf'>
+            <Icon size='xs' strokeWidth={2.5}><XIcon /></Icon>
+          </Button>
+        )}
+      />
+    </div>
+  );
+}
+```
+<!-- /example -->
+
+## Обязательные части
+
+- `Attachment`: строка одного файла
+
+## Необязательные части
+
+- `AttachmentThumbnail`: квадратная миниатюра, изображение файла или ваша иконка
+
+## Порядок композиции
+
+1. `Attachment`
+2. `AttachmentThumbnail`
+3. Имя и детали, ваш `Text`
+4. Действия, ваши `Button`
+
+## Варианты
+
+- Превью: изображение из `file`, изображение из `src` или ваша иконка в children
+- Элемент: по умолчанию `div`, с `asChild` — `li` в списке или `a`, скачивающая файл
+- Состояния, все ваши: готово, загружается с `aria-busy`, ошибка с `aria-invalid`
+
+## Связанные документы
+
+- [Анатомия](./anatomy.md)
+- [Примеры](./examples.md)
+- [Паттерны](./patterns.md)
+- [API](./api.md)
+- [Стилизация](./styling.md)
+- [Доступность](./accessibility.md)
+- [Сравнение](./comparison.md)
+- [Решение проблем](./troubleshooting.md)
+
+## Пограничные случаи
+
+- Длинному имени нужен контейнер с `min-width: 0` вокруг текста, а самому тексту — `overflow: hidden`, `text-overflow: ellipsis` и `white-space: nowrap`. Библиотека не обрезает имя посередине с сохранением расширения; положите полное имя в `title` или рядом, если расширение важно.
+- `AttachmentThumbnail` рисует только изображения. PDF, видео или архив показывают вашу иконку, как и изображение, пока его object URL не готов после первого рендера.
+- Object URL файла `file` отзывается, когда файл меняется или миниатюра размонтируется, поэтому не копируйте его в другое место. Чтобы показать тот же файл в диалоге, вызовите там `useObjectUrl` из `@vega-ui/hooks`.
+- Несколько файлов с одинаковым именем — обычное дело: давайте строкам ключ по своему id или индексу, а не по имени.
+
+## Типичные ошибки
+
+- Добавлять `<img>` с `alt` внутрь `AttachmentThumbnail`. Превью — один элемент с изображением в фоне, а имя рядом уже называет файл.
+- Показывать во время загрузки только полосу прогресса. Дайте `Progress` `aria-label` с именем файла и отметьте строку `aria-busy`.
+- Удалять файл из поля `FileField` кнопкой удаления вложения. Поле хранит то, что выбрал пользователь; список с удалением живёт в вашем состоянии, см. [Паттерны](./patterns.md).

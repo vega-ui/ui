@@ -1,0 +1,52 @@
+.value {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-family: var(--default-font-family);
+    color: var(--text-color);
+}
+
+.value:where([data-placeholder]) {
+    color: var(--label-tertiary);
+}
+
+.value:where([data-disabled]) {
+    cursor: not-allowed;
+    color: var(--disable-text-color);
+}
+
+.value:where([data-disabled][data-placeholder]) {
+    color: var(--disable-label-text-color);
+}
+
+.value:where([data-size='xs']) {
+    padding-inline: var(--spacing-8);
+    font-size: var(--text-font-size-2);
+    line-height: var(--line-height-2);
+}
+
+.value:where([data-size='sm']) {
+    padding-inline: var(--spacing-10);
+    font-size: var(--text-font-size-2);
+    line-height: var(--line-height-2);
+}
+
+.value:where([data-size='md']) {
+    padding-inline: var(--spacing-12);
+    font-size: var(--text-font-size-3);
+    line-height: var(--line-height-3);
+}
+
+.value:where([data-size='lg']) {
+    padding-inline: var(--spacing-14);
+    font-size: var(--text-font-size-4);
+    line-height: var(--line-height-4);
+}
+
+.value:where([data-size='xl']) {
+    padding-inline: var(--spacing-16);
+    font-size: var(--text-font-size-4);
+    line-height: var(--line-height-4);
+}
