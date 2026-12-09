@@ -69,6 +69,7 @@ Vega UI поставляет строительные блоки без икон
 - [Table](./components/table/index.md#свой-компонент): `MyTableSortHeading`
 - [Tabs](./components/tabs/index.md#свой-компонент): `MyTabs`
 - [Pagination](./components/pagination/index.md#свой-компонент): `MyPagination`
+- [Breadcrumb](./components/breadcrumb/index.md#свой-компонент): `MyBreadcrumb`, `MyBreadcrumbHome`, `MyBreadcrumbSeparator`
 - [Attachment](./components/attachment/index.md#свой-компонент): `MyAttachment`
 
 ### Статусы и обратная связь

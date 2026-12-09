@@ -18,6 +18,11 @@ import {
   AvatarStack,
   AvatarStackItem,
   Badge,
+  Breadcrumb,
+  BreadcrumbItem,
+  BreadcrumbLink,
+  BreadcrumbList,
+  BreadcrumbSeparator,
   Button,
   ButtonBase,
   Calendar,
@@ -250,6 +255,7 @@ import {
   EyeOffIcon,
   FileTextIcon,
   Heart,
+  HouseIcon,
   ItalicIcon,
   MicOffIcon,
   MinusIcon,
@@ -1109,6 +1115,28 @@ export const PREVIEWS: Record<string, Preview> = {
         <PageControlItem index={2} aria-label='Invite your team' />
         <PageControlItem index={3} aria-label='Start working' />
       </PageControl>
+    ),
+  },
+  breadcrumb: {
+    node: (
+      <Breadcrumb aria-label='Breadcrumb'>
+        <BreadcrumbList>
+          <BreadcrumbItem>
+            <Tooltip>
+              <TooltipTrigger asChild>
+                <BreadcrumbLink href='#' aria-label='Home'>
+                  <Icon width='1em' height='1em' style={{ verticalAlign: '-0.125em' }}><HouseIcon /></Icon>
+                </BreadcrumbLink>
+              </TooltipTrigger>
+              <TooltipContent><Text size={2}>Home</Text></TooltipContent>
+            </Tooltip>
+          </BreadcrumbItem>
+          <BreadcrumbSeparator><Icon className={styles.directional} width='0.5em' height='1em'><ChevronRightIcon viewBox='6 0 12 24' /></Icon></BreadcrumbSeparator>
+          <BreadcrumbItem><BreadcrumbLink href='#'>Projects</BreadcrumbLink></BreadcrumbItem>
+          <BreadcrumbSeparator><Icon className={styles.directional} width='0.5em' height='1em'><ChevronRightIcon viewBox='6 0 12 24' /></Icon></BreadcrumbSeparator>
+          <BreadcrumbItem><BreadcrumbLink href='#' current>Spring release</BreadcrumbLink></BreadcrumbItem>
+        </BreadcrumbList>
+      </Breadcrumb>
     ),
   },
   pagination: {

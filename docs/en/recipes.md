@@ -69,6 +69,7 @@ Each component page has the recipe in its "Your Own Component" section.
 - [Table](./components/table/index.md#your-own-component): `MyTableSortHeading`
 - [Tabs](./components/tabs/index.md#your-own-component): `MyTabs`
 - [Pagination](./components/pagination/index.md#your-own-component): `MyPagination`
+- [Breadcrumb](./components/breadcrumb/index.md#your-own-component): `MyBreadcrumb`, `MyBreadcrumbHome`, `MyBreadcrumbSeparator`
 - [Attachment](./components/attachment/index.md#your-own-component): `MyAttachment`
 
 ### Status and feedback

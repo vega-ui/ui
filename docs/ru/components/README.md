@@ -20,6 +20,7 @@
 - [Avatar](./avatar/)
 - [AvatarStack](./avatar-stack/)
 - [Badge](./badge/)
+- [Breadcrumb](./breadcrumb/)
 - [Button](./button/)
 - [ButtonBase](./button-base/)
 - [Calendar](./calendar/)

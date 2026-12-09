@@ -1,0 +1,27 @@
+.breadcrumbLink {
+    --link-color: var(--label-secondary);
+    --link-hover-color: var(--label-primary);
+    --link-decoration-color: transparent;
+
+    display: block;
+    min-width: 0;
+    padding-block: max(0.35em, calc((24px - 1lh) / 2));
+    padding-inline: 0;
+    overflow-x: clip;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    border: 0;
+    border-radius: var(--radius-1);
+    background: none;
+    font: inherit;
+}
+
+:where(li:has(> .breadcrumbLink)) {
+    min-width: 0;
+}
+
+.breadcrumbLink[aria-current='page'] {
+    --link-hover-color: var(--link-color);
+
+    text-decoration-line: none;
+}

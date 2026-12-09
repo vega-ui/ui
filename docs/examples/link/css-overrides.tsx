@@ -1,10 +1,11 @@
 import type { CSSProperties } from 'react';
 import { Link } from '@vega-ui/react';
 
-const muted: CSSProperties = {
-  color: 'var(--label-secondary)',
-  textDecorationColor: 'var(--separator-opaque)',
-};
+const muted = {
+  '--link-color': 'var(--label-secondary)',
+  '--link-hover-color': 'var(--label-primary)',
+  '--link-decoration-color': 'var(--separator-opaque)',
+} as CSSProperties;
 
 export default function CssOverrides() {
   return (
