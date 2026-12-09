@@ -125,6 +125,8 @@ import {
   Icon,
   IndexedSnapScroller,
   IndexedSnapScrollerContent,
+  Kbd,
+  KbdShortcut,
   Label,
   Link,
   Listbox,
@@ -1415,6 +1417,8 @@ export const PREVIEWS: Record<string, Preview> = {
     ),
   },
   code: { node: <Code size={3}>pnpm add @vega-ui/react</Code> },
+  kbd: { node: <Text size={3}>Press <Kbd>Esc</Kbd> to close</Text> },
+  'kbd-shortcut': { node: <KbdShortcut size={3}><Kbd>Ctrl</Kbd>+<Kbd>K</Kbd></KbdShortcut> },
   heading: { node: <Heading as='h2' size={6} fontWeight={700}>Aa</Heading> },
   text: { node: <Text size={3} className={styles.center}>The quick brown fox jumps over the lazy dog.</Text> },
   option: {

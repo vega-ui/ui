@@ -14,6 +14,8 @@ import {
   DialogContent,
   Heading,
   Icon,
+  Kbd,
+  KbdShortcut,
   Option,
   Text,
   TextField,
@@ -224,13 +226,23 @@ const Highlight = ({ text, indices }: { text: string, indices: number[] }) => {
   return [...text].map((char, index) => (indices.includes(index) ? <mark key={index} className='paletteMark'>{char}</mark> : char));
 };
 
-const Kbd = ({ keys, isMac }: { keys: string[], isMac: boolean }) => (
-  <span className='paletteKeys' aria-hidden='true'>
-    {keys.map((key) => (
-      <kbd key={key} className='paletteKbd'>{key === '⌘' && !isMac ? 'Ctrl' : key}</kbd>
-    ))}
-  </span>
-);
+const Shortcut = ({ keys, isMac }: { keys: string[], isMac: boolean }) => {
+  const labels = keys.map((key) => (key === '⌘' && !isMac ? 'Ctrl' : key));
+
+  if (keys[0] === '⌘') {
+    return (
+      <KbdShortcut size={1} aria-hidden='true'>
+        {labels.map((label) => <Kbd key={label}>{label}</Kbd>)}
+      </KbdShortcut>
+    );
+  }
+
+  return (
+    <span className='paletteKeys' aria-hidden='true'>
+      {labels.map((label) => <Kbd key={label} size={1}>{label}</Kbd>)}
+    </span>
+  );
+};
 
 export default function CommandPalette() {
   const id = useId();
@@ -366,7 +378,7 @@ export default function CommandPalette() {
         <button type='button' className='paletteTrigger' aria-keyshortcuts='Meta+K Control+K' onClick={() => changeOpen(true)}>
           <Icon size='xs' aria-hidden='true'><SearchIcon /></Icon>
           <span className='paletteTriggerLabel'>Search or jump to…</span>
-          <kbd className='paletteKbd' aria-hidden='true'>{shortcut}</kbd>
+          <Kbd size={1} className='paletteKbd' aria-hidden='true'>{shortcut}</Kbd>
         </button>
         <Avatar size='sm' role='img' aria-label='Dana Whitfield'>
           <AvatarFallback>DW</AvatarFallback>
@@ -503,7 +515,7 @@ export default function CommandPalette() {
                             <VisuallyHidden>, current</VisuallyHidden>
                           </>
                         )}
-                        {command.shortcut && <Kbd keys={command.shortcut} isMac={isMac} />}
+                        {command.shortcut && <Shortcut keys={command.shortcut} isMac={isMac} />}
                       </Option>
                     );
                   })}
@@ -519,11 +531,11 @@ export default function CommandPalette() {
           </div>
 
           <div id={`${id}-hint`} className='paletteFooter'>
-            <span><kbd className='paletteKbd'>↑</kbd><kbd className='paletteKbd'>↓</kbd> to move</span>
-            <span><kbd className='paletteKbd'>↵</kbd> to run</span>
+            <span><Kbd size={1}>↑</Kbd> <Kbd size={1}>↓</Kbd> to move</span>
+            <span><Kbd size={1}>↵</Kbd> to run</span>
             {nested
-              ? <span><kbd className='paletteKbd'>⌫</kbd> to go back</span>
-              : <span><kbd className='paletteKbd'>esc</kbd> to close</span>}
+              ? <span><Kbd size={1}>⌫</Kbd> to go back</span>
+              : <span><Kbd size={1}>esc</Kbd> to close</span>}
           </div>
         </DialogContent>
       </Dialog>

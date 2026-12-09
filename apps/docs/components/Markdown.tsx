@@ -4,7 +4,7 @@ import type { ReactNode } from 'react';
 import NextLink from 'next/link';
 import ReactMarkdown, { type ExtraProps } from 'react-markdown';
 import remarkGfm from 'remark-gfm';
-import { Code, Heading, Link, Table, TableBody, TableData, TableHead, TableHeading, TableRow, Text } from '@vega-ui/react';
+import { Code, Heading, Kbd, Link, Table, TableBody, TableData, TableHead, TableHeading, TableRow, Text } from '@vega-ui/react';
 import { codeKey } from '@/lib/code';
 import type { Highlighted } from '@/lib/highlight';
 import { getInstallVariants } from '@/lib/install';
@@ -100,7 +100,7 @@ export const Markdown = ({ source, slug, headings, highlighted }: MarkdownProps)
         remarkPlugins={[remarkGfm]}
         rehypePlugins={[rehypeKbd]}
         components={{
-          kbd: ({ children }) => <kbd className={styles.kbd}>{children}</kbd>,
+          kbd: ({ children }) => <Kbd size={1}>{children}</Kbd>,
           h1: ({ children }) => <Heading as='h2' fontWeight={600} className={styles.h1}>{children}</Heading>,
           h2: ({ node, children }) => renderHeading('h2', node, children),
           h3: ({ node, children }) => renderHeading('h3', node, children),

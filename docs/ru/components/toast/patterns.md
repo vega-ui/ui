@@ -557,7 +557,7 @@ export default function UploadErrorExample() {
 <!-- example: toast/hotkey.tsx -->
 ```tsx
 import { useEffect, useId, useRef, type CSSProperties } from 'react';
-import { Button, Icon, Text, Toast, ToastClose, ToastRegion, createToastQueue, useToastContext } from '@vega-ui/react';
+import { Button, Icon, Kbd, Text, Toast, ToastClose, ToastRegion, createToastQueue, useToastContext } from '@vega-ui/react';
 import { XIcon } from '@vega-ui/icons';
 
 const FOCUSABLE = 'button:not(:disabled), [href], input:not(:disabled), [tabindex]:not([tabindex="-1"])';
@@ -624,7 +624,7 @@ export default function Hotkey() {
           Remind me
         </Button>
         <Text size={2} style={{ color: 'var(--label-secondary)' }}>
-          Press <kbd>F8</kbd> to move to the newest notification
+          Press <Kbd size={2}>F8</Kbd> to move to the newest notification
         </Text>
       </div>
       <ToastRegion ref={region} queue={reminders} aria-label='Notifications, F8'>

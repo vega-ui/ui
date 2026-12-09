@@ -2,7 +2,7 @@
 
 import { useId, useState, type FocusEvent, type KeyboardEvent } from 'react';
 import NextLink from 'next/link';
-import { Icon, Listbox, ListboxOption, Text } from '@vega-ui/react';
+import { Icon, Kbd, Listbox, ListboxOption, Text } from '@vega-ui/react';
 import { ChevronRight } from '@vega-ui/icons';
 import type { KeyboardRow } from '@/lib/content';
 import { localize, type Locale } from '@/lib/i18n';
@@ -97,7 +97,7 @@ export const HomeKeyboard = ({ rows, count }: HomeKeyboardProps) => {
             {table.map((row, index) => (
               <tr key={row.keys.join()} data-pressed={pressed === index} className={styles.row}>
                 <td className={styles.keys}>
-                  {row.keys.map((key) => <kbd key={key} className={styles.kbd}>{key}</kbd>)}
+                  {row.keys.map((key) => <Kbd key={key} size={1} className={styles.kbd}>{key}</Kbd>)}
                 </td>
                 <td>
                   {row.text.split('`').map((part, partIndex) => partIndex % 2 === 1 ? <code key={partIndex}>{part}</code> : part)}
