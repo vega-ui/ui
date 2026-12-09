@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest'
-import { act, browser, focus } from '@vega-ui/core'
+import { act, browser, focus, lifecycle } from '@vega-ui/core'
 import { simulate } from '@vega-ui/core/test'
 import { CLOSE_POPOVER, CONTENT, isRendered, popoverWidget } from '../widget'
 
@@ -23,6 +23,17 @@ describe('Critical User Paths', () => {
 })
 
 describe('Edge Cases', () => {
+  it('waits again for a closing animation the connection lost', () => {
+    const popover = simulate(popoverWidget, { role: undefined })
+    popover.observe({ shown: true }).send(browser.toggle, { part: CONTENT, to: true })
+    popover.observe({ shown: false }).send(browser.toggle, { part: CONTENT, to: false })
+
+    popover.send(lifecycle.connect)
+    expect(popover.actions).toEqual([act.awaitAnimations(CONTENT)])
+    popover.send(browser.animationEnd, { part: CONTENT })
+    expect(isRendered(popover.state)).toBe(false)
+  })
+
   it('keeps the children between the hide and its toggle event, so a closing popover does not empty for a frame', () => {
     const popover = simulate(popoverWidget, { role: undefined })
     popover.observe({ shown: true }).send(browser.toggle, { part: CONTENT, to: true })

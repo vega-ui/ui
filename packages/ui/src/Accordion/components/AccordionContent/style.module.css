@@ -1,3 +1,7 @@
 .content {
     padding-bottom: var(--spacing-4);
 }
+
+.content:where([hidden]) {
+    padding-bottom: 0;
+}

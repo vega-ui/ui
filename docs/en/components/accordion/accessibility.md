@@ -24,6 +24,7 @@ Each trigger should clearly describe the section it controls. If sections contai
 - The header and trigger structure should make the section hierarchy understandable.
 - Trigger text should remain meaningful without relying on icon rotation or visual animation.
 - Rich content inside an expanded section should still read as part of the same section flow.
+- Collapsed content has `hidden="until-found"`, so it is out of the accessibility tree, but find in page still finds its text and opens the item.
 
 ## Form Semantics
 

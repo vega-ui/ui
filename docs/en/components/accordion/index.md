@@ -155,6 +155,7 @@ export default function Recipe() {
 - `multiple={false}` means one newly opened item replaces the currently open item.
 - Rich trigger content should still preserve a full-width clickable trigger surface.
 - Custom wrappers around triggers or content should preserve the root composition contract.
+- Collapsed content stays mounted with `hidden="until-found"`: find in page finds its text and opens the item without the height animation. The reveal is final: `onChangeOpened` reports it, and a controlled parent that keeps its `opened` does not close the item; it closes only when the parent passes a new `opened`.
 
 ## Common Mistakes
 

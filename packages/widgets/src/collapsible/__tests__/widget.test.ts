@@ -14,12 +14,12 @@ describe('Critical User Paths', () => {
 
     collapsible.send(pointer.press, { part: TRIGGER })
     expect(onChangeOpen).toHaveBeenLastCalledWith(true)
-    expect(contentOf(collapsible.state)).toMatchObject({ hidden: false, 'data-open': true })
+    expect(contentOf(collapsible.state)).toMatchObject({ hidden: undefined, 'data-open': true })
     expect(collapsible.actions).toEqual([act.animateHeight(CONTENT, true), act.emit('changeHidden', false)])
 
     collapsible.send(pointer.press, { part: TRIGGER })
     expect(onChangeOpen).toHaveBeenLastCalledWith(false)
-    expect(contentOf(collapsible.state)).toMatchObject({ hidden: false, 'data-open': false })
+    expect(contentOf(collapsible.state)).toMatchObject({ hidden: undefined, 'data-open': false })
     expect(collapsible.actions).toEqual([act.animateHeight(CONTENT, false), act.awaitAnimations(CONTENT)])
 
     collapsible.send(browser.animationEnd, { part: CONTENT })
@@ -29,10 +29,32 @@ describe('Critical User Paths', () => {
 })
 
 describe('Edge Cases', () => {
+  it('keeps the content that find in page reveals open without animating it, also when a controlled parent keeps it closed', () => {
+    const onChangeOpen = vi.fn()
+    const collapsible = simulate(collapsibleWidget, { contentId: undefined, onChangeHidden: undefined, onChangeOpen, open: false }).send(lifecycle.connect)
+    const { trigger } = collapsibleWidget.output
+
+    collapsible.send(browser.reveal, { part: CONTENT })
+    expect(onChangeOpen).toHaveBeenLastCalledWith(true)
+    expect(collapsible.actions).toEqual([act.emit('changeHidden', false)])
+
+    collapsible.setOptions({ contentId: undefined, onChangeHidden: undefined, onChangeOpen, open: false })
+    expect(contentOf(collapsible.state)).toMatchObject({ hidden: undefined, 'data-open': true })
+    expect(trigger.render(trigger.select(collapsible.state, undefined as never))).toMatchObject({ 'aria-expanded': true })
+  })
+
+  it('hides the content that was collapsing when it connects again', () => {
+    const collapsible = simulate(collapsibleWidget, { contentId: undefined, onChangeHidden: undefined, defaultOpen: true }).send(lifecycle.connect)
+
+    collapsible.send(pointer.press, { part: TRIGGER })
+    collapsible.send(lifecycle.connect)
+    expect(isHidden(collapsible.state)).toBe(true)
+  })
+
   it('does not animate the content it connects with', () => {
     const collapsible = simulate(collapsibleWidget, { contentId: undefined, onChangeHidden: undefined, defaultOpen: true }).send(lifecycle.connect)
 
-    expect(contentOf(collapsible.state)).toMatchObject({ hidden: false, 'data-open': true })
+    expect(contentOf(collapsible.state)).toMatchObject({ hidden: undefined, 'data-open': true })
     expect(collapsible.actions).toEqual([act.emit('changeHidden', false)])
   })
 
@@ -63,6 +85,6 @@ describe('Edge Cases', () => {
 
     collapsible.send(pointer.press, { part: TRIGGER }).send(pointer.press, { part: TRIGGER }).send(browser.animationEnd, { part: CONTENT })
 
-    expect(contentOf(collapsible.state)).toMatchObject({ hidden: false, 'data-open': true })
+    expect(contentOf(collapsible.state)).toMatchObject({ hidden: undefined, 'data-open': true })
   })
 })

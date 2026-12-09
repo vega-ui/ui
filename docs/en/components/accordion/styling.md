@@ -51,4 +51,5 @@
 
 - Do not remove the trigger focus outline without a replacement.
 - Do not shrink the trigger hit area until only the text or icon feels clickable.
+- Do not hide collapsed content with `display: none` through a `[hidden]` selector: the content is hidden with `hidden="until-found"`, which find in page needs, and `[hidden]` also matches it.
 - Do not treat icon rotation as the only open-state signal if labels are already ambiguous.

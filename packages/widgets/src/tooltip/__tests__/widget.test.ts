@@ -41,6 +41,17 @@ describe('Critical User Paths', () => {
 })
 
 describe('Edge Cases', () => {
+  it('waits again for a closing animation the connection lost', () => {
+    const tooltip = simulate(tooltipWidget, { ...options, delayOpen: 0, delayClose: 0 })
+    tooltip.send(pointer.enter, { part: TRIGGER, pointerType: 'mouse' }).observe({ shown: true })
+    tooltip.send(pointer.leave, { part: TRIGGER })
+
+    tooltip.send(lifecycle.connect)
+    expect(tooltip.actions).toContainEqual(act.awaitAnimations(CONTENT))
+    tooltip.send(browser.animationEnd, { part: CONTENT })
+    expect(isRendered(tooltip.state)).toBe(false)
+  })
+
   it('opens at once while its group is warm', () => {
     const tooltip = simulate(tooltipWidget, options)
 

@@ -144,7 +144,7 @@ export default function ExpandAll() {
 
 ### Form/Integration: settings form split into sections
 
-Inputs inside a collapsed section are `hidden`, so the browser cannot focus them when native validation fails. The form listens to `invalid` events in the capture phase and opens the section that holds the invalid field; values are read with `FormData` on submit.
+Inputs inside a collapsed section are hidden with `hidden="until-found"`, so the browser cannot focus them when native validation fails. The form listens to `invalid` events in the capture phase and opens the section that holds the invalid field; values are read with `FormData` on submit.
 
 <!-- example: accordion/settings-form.tsx -->
 ```tsx

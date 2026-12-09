@@ -57,7 +57,8 @@ const following: Step<TooltipSnapshot> = (state, input) => {
   if (!input.is(lifecycle.connect) && !input.is(lifecycle.options)) return undefined
   if (state.open && !state.shown) return keep(tooltipShape.closing.set(state, false), SHOWING)
   if (state.open) return input.is(lifecycle.connect) ? keep(state, [act.watchKeys()]) : keep(state)
-  if (!state.shown || state.closing) return keep(state)
+  if (state.closing) return input.is(lifecycle.connect) ? keep(state, SETTLING) : keep(state)
+  if (!state.shown) return keep(state)
 
   return keep(tooltipShape.closing.set(state, true), SETTLING)
 }

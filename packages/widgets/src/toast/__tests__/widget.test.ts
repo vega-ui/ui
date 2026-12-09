@@ -106,6 +106,14 @@ describe('Critical User Paths', () => {
 })
 
 describe('Edge Cases', () => {
+  it('waits again for a leaving toast the connection lost', () => {
+    const region = simulateRegion({ toasts: toastsOf('b', 'a') })
+    region.setOptions(options({ toasts: toastsOf('b') }))
+
+    region.send(lifecycle.connect)
+    expect(region.actions).toContainEqual(act.awaitAnimationsAt('a'))
+  })
+
   it('closes the toast whose close part is pressed', () => {
     const region = simulateRegion().send(pointer.press, { key: 'b', part: CLOSE })
 
