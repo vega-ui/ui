@@ -14,7 +14,7 @@ export default mergeConfig(
     test: {
       maxWorkers: 1,
       css: true,
-      setupFiles: ['../tokens/src/index.css', './vitest.motion.css'],
+      setupFiles: ['../tokens/src/index.css', './vitest.motion.css', './vitest.pointer.ts'],
       browser: {
         enabled: true,
         headless: true,
@@ -22,6 +22,11 @@ export default mergeConfig(
         screenshotFailures: false,
         commands: {
           emulateReducedMotion: ({ page }, reducedMotion: 'reduce' | 'no-preference') => page.emulateMedia({ reducedMotion }),
+          parkPointer: async ({ page, iframe }) => {
+            const box = await iframe.owner().boundingBox()
+            if (!box) return
+            await page.mouse.move(box.x + box.width - 1, box.y + box.height - 1)
+          },
           mouseClick: async ({ page, iframe }, selector: string) => {
             const box = await iframe.locator(selector).boundingBox()
             if (!box) return
