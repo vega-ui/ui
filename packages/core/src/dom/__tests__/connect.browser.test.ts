@@ -1512,6 +1512,29 @@ describe('Edge Cases', () => {
     expect(seen).toEqual(['key'])
   })
 
+  it('does not hover on a pointer move the browser sends when the page changes under a resting pointer', () => {
+    const root = document.createElement('div')
+    document.body.appendChild(root)
+    const elements = createElements<string>()
+    elements.setRoot(root)
+
+    const hovers: number[] = []
+    const hovering = defineWidget({
+      state: shape,
+      step: [listening([pointerInput.hover], (state, input) => {
+        if (input.is(pointerInput.hover)) hovers.push(input.point.x)
+        return handled(state)
+      })],
+    })
+    connect(createWidget(hovering, { items: fruits, mode: 'single' }, { id: 'widget', strict: true }), elements).listen(root)
+
+    pointer(root, 'pointermove', { buttons: 0, clientX: 10, clientY: 10 })
+    pointer(root, 'pointermove', { buttons: 0, clientX: 10, clientY: 10 })
+    pointer(root, 'pointermove', { buttons: 0, clientX: 12, clientY: 10 })
+
+    expect(hovers).toEqual([10, 12])
+  })
+
   it('leaves a key no step reads to the browser without reading the writing direction', () => {
     const root = document.createElement('div')
     root.setAttribute('aria-orientation', 'horizontal')

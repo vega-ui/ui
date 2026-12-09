@@ -279,6 +279,44 @@ describe('Edge Cases', () => {
     expect(widget.state.value).toBe('h')
   })
 
+  it('selects the unit of a cell, marks its cells as one range and disables them by the unit', () => {
+    const unitOf = (cell: string) => KEYS[Math.floor(KEYS.indexOf(cell) / 3) * 3]
+    const widget = simulateGrid({ selection: 'single', disabled: ['g'], unitOf })
+    const range = (cell: string) => renderPart(grid.output.cell, widget.state, cell).attrs['data-range']
+
+    widget.pressAt('e')
+    expect(widget.state.value).toBe('d')
+    expect(['d', 'e', 'f'].map(range)).toEqual(['start', 'between', 'end'])
+    expect(range('a')).toBeUndefined()
+
+    widget.pressAt('h')
+    expect(widget.state.value).toBe('d')
+    expect(grid.isDisabled(widget.state, 'h')).toBe(true)
+  })
+
+  it('keeps a unit whose cells are excluded or disabled by the cells themselves and marks them as part of it', () => {
+    const unitOf = (cell: string) => KEYS[Math.floor(KEYS.indexOf(cell) / 3) * 3]
+    const widget = simulateGrid({ entries: entriesOf(KEYS, ['d', 'f']), exclude: ['d', 'f'], selection: 'single', unitOf })
+    const attrs = (cell: string) => renderPart(grid.output.cell, widget.state, cell).attrs
+
+    widget.pressAt('e')
+    expect(widget.state.value).toBe('d')
+    expect(['d', 'e', 'f'].map((cell) => [attrs(cell)['aria-selected'], attrs(cell)['data-range']])).toEqual([[true, 'start'], [true, 'between'], [true, 'end']])
+    expect(attrs('g')['aria-selected']).toBe(false)
+  })
+
+  it('leaves a unit open toward a cell without a unit in its row, as a unit that goes on past the shown cells', () => {
+    const unitOf = (cell: string) => (cell === 'c' || cell === 'g' ? undefined : KEYS[Math.floor(KEYS.indexOf(cell) / 3) * 3])
+    const widget = simulateGrid({ entries: entriesOf(KEYS, ['c', 'g']), exclude: ['c', 'g'], selection: 'single', unitOf })
+    const attrs = (cell: string) => renderPart(grid.output.cell, widget.state, cell).attrs
+
+    widget.pressAt('b')
+    expect(['a', 'b', 'c'].map((cell) => [attrs(cell)['aria-selected'], attrs(cell)['data-range']])).toEqual([[true, 'start'], [true, 'between'], [false, undefined]])
+
+    widget.pressAt('h')
+    expect(['h', 'i'].map((cell) => attrs(cell)['data-range'])).toEqual(['between', 'end'])
+  })
+
   it('moves but never changes the selection when read-only, and marks the grid read-only', () => {
     const onChangeValue = vi.fn()
     const widget = simulateGrid({ selection: 'multiple', defaultValue: ['a'], readOnly: true, onChangeValue })

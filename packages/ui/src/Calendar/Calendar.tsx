@@ -61,6 +61,9 @@ export interface CalendarProps<SelectionMode extends CalendarSelection = 'single
   /**
    * What a pick selects:
    * - 'day' — a day of `CalendarDays`; the month and year views only navigate
+   * - 'week' — a week of `CalendarDays`, as the `YYYY-MM-DD` of its first day,
+   *   which follows `locale`; picking any day selects its whole week, and
+   *   `disabledDates` is checked against the first day of each week
    * - 'month' — a month of `CalendarMonths`, as the `YYYY-MM-DD` of its first
    *   day; the months are the base view instead of the days, the previous and
    *   next buttons step years, and the year view goes back to the months;
@@ -303,6 +306,7 @@ export const Calendar = <SelectionMode extends CalendarSelection = 'single'>({
     min: from,
     max: to,
     disabledDates: isDisabled,
+    granularity: granularity === 'week' ? 'week' : 'day',
     size,
     variant,
   }

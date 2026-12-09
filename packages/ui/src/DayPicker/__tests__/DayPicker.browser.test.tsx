@@ -106,6 +106,68 @@ describe('DayPicker', () => {
       });
     });
 
+    describe('week granularity', () => {
+      const WEEK_OF_JAN_10 = ['2024-01-07', '2024-01-08', '2024-01-09', '2024-01-10', '2024-01-11', '2024-01-12', '2024-01-13'];
+
+      it('selects the whole week of a picked day as its first day, which follows the locale', async () => {
+        const onChangeValue = vi.fn();
+        const r = render(<DayPickerTest focusedDate={MONTH} granularity='week' onChangeValue={onChangeValue} />);
+
+        await userEvent.click(getDay(r, '2024-01-10'));
+
+        expect(onChangeValue).toHaveBeenLastCalledWith('2024-01-07');
+        for (const day of WEEK_OF_JAN_10) await expect.element(getDay(r, day)).toHaveAttribute('aria-selected', 'true');
+        await expect.element(getDay(r, '2024-01-14')).toHaveAttribute('aria-selected', 'false');
+
+        r.rerender(<DayPickerTest focusedDate={MONTH} granularity='week' locale='de-DE' onChangeValue={onChangeValue} />);
+        await userEvent.click(getDay(r, '2024-01-10', 'de-DE'));
+
+        expect(onChangeValue).toHaveBeenLastCalledWith('2024-01-08');
+      });
+
+      it('marks the days of the next month shown in the row of a picked week as selected', async () => {
+        const r = render(<DayPickerTest focusedDate={MONTH} granularity='week' />);
+
+        await userEvent.click(getDay(r, '2024-01-30'));
+
+        await expect.element(getDay(r, '2024-01-31')).toHaveAttribute('data-range', 'between');
+        await expect.element(getDay(r, '2024-02-03')).toHaveAttribute('aria-selected', 'true');
+        await expect.element(getDay(r, '2024-02-03')).toHaveAttribute('data-range', 'end');
+        await expect.element(getDay(r, '2024-02-04')).toHaveAttribute('aria-selected', 'false');
+      });
+
+      it('leaves a week open at the edge of the month on both months when the days of other months are hidden', async () => {
+        const WeekPicker: FC<{ month: string }> = ({ month }) => (
+          <DayPicker focusedDate={month} granularity='week' value='2024-01-28'>
+            <DayPickerLayout month={month} rows={ROWS}>
+              <LabeledCell />
+            </DayPickerLayout>
+          </DayPicker>
+        );
+        const r = render(<WeekPicker month='2024-01-01' />);
+
+        await expect.element(getDay(r, '2024-01-28')).toHaveAttribute('data-range', 'start');
+        await expect.element(getDay(r, '2024-01-31')).toHaveAttribute('data-range', 'between');
+
+        r.rerender(<WeekPicker month='2024-02-01' />);
+
+        await expect.element(getDay(r, '2024-02-01')).toHaveAttribute('data-range', 'between');
+        await expect.element(getDay(r, '2024-02-03')).toHaveAttribute('data-range', 'end');
+      });
+
+      it('disables a week by its first day and picks the week of min whole, also when it starts in the previous month', async () => {
+        const onChangeValue = vi.fn();
+        const r = render(<DayPickerTest focusedDate={MONTH} granularity='week' min='2024-01-03' disabledDates={['2024-01-14']} onChangeValue={onChangeValue} />);
+
+        await expect.element(getDay(r, '2024-01-17')).toHaveAttribute('aria-disabled', 'true');
+
+        await userEvent.click(getDay(r, '2024-01-02'));
+
+        expect(onChangeValue).toHaveBeenLastCalledWith('2023-12-31');
+        await expect.element(getDay(r, '2024-01-01')).toHaveAttribute('aria-selected', 'true');
+      });
+    });
+
     describe('cell template', () => {
       const MarkedDay: FC = () => {
         const { date, label, fields } = useDayPickerCellContext();

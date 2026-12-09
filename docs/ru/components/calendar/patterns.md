@@ -777,3 +777,113 @@ export default function MonthGranularity() {
 }
 ```
 <!-- /example -->
+
+## Выбор недели
+
+Когда использовать:
+
+- Продукт выбирает неделю, а не день: табель, спринт, недельный отчёт или меню.
+- Несколько недель или диапазон недель: те же режимы `selection` работают с целыми неделями.
+
+Заметки по композиции:
+
+- Задайте `granularity='week'` на корне и соберите обычный календарь дней. `value` и `onChangeValue` несут `YYYY-MM-DD` первого дня недели.
+- Первый день недели зависит от `locale`: понедельник для `en-GB` или `de-DE`, воскресенье для `en-US`. Для недель ISO передайте локаль, где неделя начинается с понедельника.
+- Выбор любого дня выбирает всю его строку; стрелки по-прежнему двигают фокус по дням.
+- `disabledDates` принимает первые дни отключаемых недель. Недели, в которые попадают `min` и `max`, можно выбрать целиком.
+
+Компромиссы:
+
+- Те же части, виды, локали и календарные системы, что и у календаря дней.
+- Календарь не показывает номера недель; добавьте их рядом с календарём, если они нужны продукту.
+
+<!-- example: calendar/week-granularity.tsx -->
+```tsx
+import { useState } from 'react';
+import {
+  Calendar,
+  CalendarContent,
+  CalendarDay,
+  CalendarDays,
+  CalendarDaysScroller,
+  CalendarDaysScrollerContent,
+  CalendarHeader,
+  CalendarHeading,
+  CalendarMonth,
+  CalendarMonthLabel,
+  CalendarMonths,
+  CalendarMonthsGrid,
+  CalendarNextButton,
+  CalendarPrevButton,
+  CalendarViewButton,
+  CalendarWeekday,
+  CalendarWeekdays,
+  CalendarWeeks,
+  CalendarYear,
+  CalendarYearLabel,
+  CalendarYears,
+  CalendarYearsGrid,
+  CalendarYearsScroller,
+  CalendarYearsScrollerContent,
+  Icon,
+  Text,
+} from '@vega-ui/react';
+import { ChevronLeftIcon, ChevronRightIcon } from '@vega-ui/icons';
+
+const dayFormat = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', timeZone: 'UTC' });
+
+export default function WeekGranularity() {
+  const [week, setWeek] = useState('2026-03-09');
+
+  return (
+    <div style={{ display: 'grid', gap: 'var(--spacing-8)', justifyItems: 'start', width: '100%' }}>
+      <Calendar granularity='week' locale='en-GB' value={week} onChangeValue={setWeek}>
+        <CalendarHeader>
+          <CalendarPrevButton square aria-label='Previous month'><Icon><ChevronLeftIcon /></Icon></CalendarPrevButton>
+          <CalendarHeading>
+            <CalendarViewButton view='month'>
+              <CalendarMonthLabel />
+            </CalendarViewButton>
+            <CalendarViewButton view='year'>
+              <CalendarYearLabel />
+            </CalendarViewButton>
+          </CalendarHeading>
+          <CalendarNextButton square aria-label='Next month'><Icon><ChevronRightIcon /></Icon></CalendarNextButton>
+        </CalendarHeader>
+        <CalendarContent>
+          <CalendarDays>
+            <CalendarWeekdays>
+              <CalendarWeekday />
+            </CalendarWeekdays>
+            <CalendarDaysScroller>
+              <CalendarDaysScrollerContent>
+                <CalendarWeeks>
+                  <CalendarDay />
+                </CalendarWeeks>
+              </CalendarDaysScrollerContent>
+            </CalendarDaysScroller>
+          </CalendarDays>
+          <CalendarMonths aria-label='Months'>
+            <CalendarMonthsGrid>
+              <CalendarMonth />
+            </CalendarMonthsGrid>
+          </CalendarMonths>
+          <CalendarYears aria-label='Years'>
+            <CalendarYearsScroller>
+              <CalendarYearsScrollerContent>
+                <CalendarYearsGrid>
+                  <CalendarYear />
+                </CalendarYearsGrid>
+              </CalendarYearsScrollerContent>
+            </CalendarYearsScroller>
+          </CalendarYears>
+        </CalendarContent>
+      </Calendar>
+      <Text size={2} aria-live='polite' style={{ color: 'var(--label-secondary)' }}>
+        {week ? <>Timesheet for the week of {dayFormat.format(new Date(week))}: <code>{week}</code></> : 'No week selected'}
+      </Text>
+    </div>
+  );
+}
+```
+<!-- /example -->

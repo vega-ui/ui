@@ -1,9 +1,9 @@
-import { PropsWithChildren, Ref, useCallback, useImperativeHandle, useState } from 'react';
+import { PropsWithChildren, Ref, useCallback, useImperativeHandle, useMemo, useState } from 'react';
 import { createInput } from '@vega-ui/core';
 import { useMergeRefs } from '@vega-ui/hooks';
 import { useOutput, useWidget, useSnapshot, widgetEnvironment } from '../internals/widget';
-import { csx } from '@vega-ui/utils';
-import { CalendarSystem, getCalendarMonthStart, getFirstDayOfWeek, gregorianCalendar } from '@vega-ui/i18n';
+import { csx, parseISODate } from '@vega-ui/utils';
+import { addISODays, CalendarSystem, DAYS_IN_WEEK, getCalendarMonthStart, getFirstDayOfWeek, getISOWeekStart, gregorianCalendar } from '@vega-ui/i18n';
 import { GridKeys, GridItemSize, GridItemVariant, GridProps, GridApiRef, GridSelection } from '../Grid';
 import { eraseKey, GridProvider } from '../Grid/contexts'
 import { FOCUS, GridEntry } from '@vega-ui/widgets/grid';
@@ -83,6 +83,17 @@ export interface DayPickerProps<SelectionMode extends GridSelection = 'single'> 
    * Can be a function `(date) => boolean`, an array of `YYYY-MM-DD` dates, or a single date.
    */
   disabledDates?: GridKeys<string>
+
+  /**
+   * What a pick selects:
+   * - 'day' — the picked day
+   * - 'week' — the week of the picked day, as the `YYYY-MM-DD` of its first
+   *   day, which follows `locale`; all its days are selected, `disabledDates`
+   *   is checked against the first day of each week, and the weeks of `min`
+   *   and `max` can be picked whole
+   * @default 'day'
+   */
+  granularity?: 'day' | 'week'
 }
 
 /**
@@ -117,6 +128,7 @@ export const DayPicker = <SelectionMode extends GridSelection = 'single'>({
   exclude,
   getNextKey,
   disabledDates,
+  granularity = 'day',
   readOnly,
   value,
   defaultValue,
@@ -136,6 +148,13 @@ export const DayPicker = <SelectionMode extends GridSelection = 'single'>({
 }: PropsWithChildren<DayPickerProps<SelectionMode>>) => {
   const today = useToday(_today)
   const [widget] = useState(() => createPeriodPicker(dayRules))
+  const weekStartsOn = getFirstDayOfWeek(locale)
+  const weeks = granularity === 'week'
+  const unitOf = useMemo(() => {
+    if (!weeks) return undefined
+
+    return (key: string) => (parseISODate(key) ? getISOWeekStart(key, weekStartsOn) : undefined)
+  }, [weeks, weekStartsOn])
 
   const handle = useWidget(widget, (entries: readonly GridEntry<string>[]) => ({
     entries,
@@ -149,8 +168,9 @@ export const DayPicker = <SelectionMode extends GridSelection = 'single'>({
     value,
     defaultValue,
     onChangeValue: onChangeValue as ((value: PeriodValue) => void) | undefined,
-    min,
-    max,
+    min: weeks && min !== undefined ? getISOWeekStart(min, weekStartsOn) : min,
+    max: weeks && max !== undefined ? addISODays(getISOWeekStart(max, weekStartsOn), DAYS_IN_WEEK - 1) : max,
+    unitOf,
     resolveRange,
     compare,
     focusedDate,
@@ -159,7 +179,7 @@ export const DayPicker = <SelectionMode extends GridSelection = 'single'>({
       if (date !== undefined) onChangeFocusedDate?.(date)
     },
     calendar,
-    weekStartsOn: getFirstDayOfWeek(locale),
+    weekStartsOn,
     today,
     autoFocus,
   }), widgetEnvironment)

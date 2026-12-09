@@ -17,6 +17,7 @@
 | `size` | `GridItemSize` | `'xs'` | No | Controls the size of the cells. |
 | `variant` | `GridItemVariant` | `'secondary'` | No | Color of the selected cells. |
 | `disabledDates` | `GridKeys<string>` | — | No | Disabled dates, marked with `aria-disabled`: they cannot be selected, and keyboard navigation skips them like the dates outside `min` and `max`. Can be a function `(date) => boolean`, an array of `YYYY-MM-DD` dates, or a single date. |
+| `granularity` | `'day' \| 'week'` | `'day'` | No | What a pick selects: 'day' — the picked day; 'week' — the week of the picked day, as the `YYYY-MM-DD` of its first. day, which follows `locale`; all its days are selected, `disabledDates` is checked against the first day of each week, and the weeks of `min` and `max` can be picked whole |
 | `defaultValue` | `NoInfer<SelectionMode extends "multiple" \| "range" ? string[] : SelectionMode extends "single" ? string : never>` | — | No | Uncontrolled initially selected cells. |
 | `max` | `SelectionMode extends GridSelection ? string : never` | — | No | The largest key that can be selected, by the `compare` order, or by position without `compare`. |
 | `min` | `SelectionMode extends GridSelection ? string : never` | — | No | The smallest key that can be selected, by the `compare` order, or by position without `compare`. |
@@ -191,3 +192,4 @@ Also accepts all `<div>` attributes.
 - Children of `DayPickerLayout` and `DayPickerScrollerLayout` are the template of a cell, rendered once per day inside a cell context. The children are required, usually `<DayPickerCell />`, which shows the formatted label.
 - `useDayPickerCellContext()` returns `{ col, date, fields, label, inMonth, isToday }`; `date` is `undefined` for an empty overflow cell. Take day numbers from `label` or `fields`, never from the ISO `date` string.
 - `locale` and `calendar` are root props; the layouts accept their own `locale` override.
+- With `granularity='week'`, a week starts on the first day of the week of the root `locale`; keep the `locale` and `weekStartsOn` of the layouts at their defaults so the rows match the weeks.

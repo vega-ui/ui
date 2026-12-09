@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { createGridLayout, gridBetween, gridNeighbor } from '../fragments'
 import { key, mod, pointer } from '../input'
 import { simulate } from '../test'
-import { cellAt, cells3x3, grid } from './fixtures/grid'
+import { cellAt, cells3x3, grid, select } from './fixtures/grid'
 
 const layout = createGridLayout({ positions: cells3x3, isExcluded: (target) => target === cellAt(1, 1) })
 
@@ -71,6 +71,25 @@ describe('Critical User Paths', () => {
 
     widget.send(pointer.down, { key: cellAt(1, 1) }).send(pointer.release, { key: cellAt(1, 1) }).send(pointer.press, { key: cellAt(1, 1) })
     expect(widget.state.value).toEqual([cellAt(0, 0), cellAt(0, 1), cellAt(0, 2), cellAt(1, 0)])
+  })
+
+  it('selects the unit of the pressed cell in every mode: one row, rows toggled, a range of rows', () => {
+    const options = { cells: cells3x3, excluded: [], disabled: [], wrap: undefined, byRow: true }
+
+    const single = simulate(grid, { ...options, mode: 'single' }, { orientation: 'grid' })
+    single.send(pointer.press, { key: cellAt(1, 2) })
+    expect(single.state.value).toEqual([cellAt(1, 0)])
+    expect(select.isSelected(single.state, cellAt(1, 1))).toBe(true)
+    expect(select.isSelected(single.state, cellAt(0, 1))).toBe(false)
+
+    const multiple = simulate(grid, { ...options, mode: 'multiple' }, { orientation: 'grid' })
+    multiple.send(pointer.press, { key: cellAt(0, 1) }).send(pointer.press, { key: cellAt(2, 2) }).send(pointer.press, { key: cellAt(0, 2) })
+    expect(multiple.state.value).toEqual([cellAt(2, 0)])
+
+    const range = simulate(grid, { ...options, mode: 'range', defaultActive: cellAt(0, 2) }, { orientation: 'grid' })
+    range.send(key.space).send(key.with(key.arrowDown, mod.shift)).send(key.with(key.arrowDown, mod.shift))
+    expect(range.state.value).toEqual([cellAt(0, 0), cellAt(2, 0)])
+    expect(select.isSelected(range.state, cellAt(1, 2))).toBe(true)
   })
 
   it('selects every selectable cell with Mod+A', () => {

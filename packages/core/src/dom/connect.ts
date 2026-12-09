@@ -137,6 +137,21 @@ const WRITERS: Record<ChannelName, (element: Element, name: string, value: unkno
 
 const consumed = new WeakSet<Event>()
 
+const unmoved = new WeakSet<Event>()
+
+const trackedDocuments = new WeakSet<Document>()
+
+const trackPointer = (ownerDocument: Document) => {
+  if (trackedDocuments.has(ownerDocument)) return
+  trackedDocuments.add(ownerDocument)
+
+  let last = { x: NaN, y: NaN }
+  ownerDocument.addEventListener('pointermove', (event) => {
+    if (event.clientX === last.x && event.clientY === last.y) unmoved.add(event)
+    last = { x: event.clientX, y: event.clientY }
+  }, { capture: true, passive: true })
+}
+
 const SCROLL_END_FALLBACK = 80
 
 const receivers = new WeakMap<Elements<unknown>, (input: Input) => void>()
@@ -267,6 +282,8 @@ export const connect = <WidgetShape extends AnyShape>(instance: WidgetInstance<W
   const listenToPage = () => {
     if (listensToPage) return
     listensToPage = true
+
+    if (events.includes('pointermove')) trackPointer(document)
 
     if (declares(layout.resize)) {
       resizes = new ResizeObserver((entries) => {
@@ -912,6 +929,7 @@ export const connect = <WidgetShape extends AnyShape>(instance: WidgetInstance<W
 
     pointermove(event) {
       if (pressed || event.buttons !== 0 || !accepts(event)) return false
+      if (unmoved.has(event)) return false
       return dispatch(event, createInput(pointer.hover, { key: keyAt(event.target), point: { x: event.clientX, y: event.clientY } }))
     },
 
