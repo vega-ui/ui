@@ -886,8 +886,9 @@ describe('Calendar', () => {
       const offsets: number[] = [];
       let run = true;
       const track = () => {
+        if (!run) return;
         offsets.push(getContent(r).scrollTop);
-        if (run) requestAnimationFrame(track);
+        requestAnimationFrame(track);
       };
       track();
       await userEvent.click(getMonthBtn(r));

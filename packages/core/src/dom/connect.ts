@@ -221,7 +221,6 @@ export const connect = <WidgetShape extends AnyShape>(instance: WidgetInstance<W
   type Key = KeyOf<WidgetShape>
 
   const events = eventsFor(instance.listens)
-  if (events.includes('pointermove')) trackPointer(document)
   const drags = delivers(instance.listens, pointer.drag)
   const dragsOver = delivers(instance.listens, pointer.dragOver)
   const deferred: Extract<Action<Key>, { type: 'measure' | 'awaitAnimations' | 'awaitAnimationsAt' }>[] = []
@@ -283,6 +282,8 @@ export const connect = <WidgetShape extends AnyShape>(instance: WidgetInstance<W
   const listenToPage = () => {
     if (listensToPage) return
     listensToPage = true
+
+    if (events.includes('pointermove')) trackPointer(document)
 
     if (declares(layout.resize)) {
       resizes = new ResizeObserver((entries) => {
