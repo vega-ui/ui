@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useId, useState, useSyncExternalStore, type CSSProperties } from 'react';
-import { Dialog, DialogClose, DialogContent, Heading, Icon, Button } from '@vega-ui/react';
+import { Dialog, DialogClose, DialogContent, Heading, Icon, Button, Kbd } from '@vega-ui/react';
 import { XIcon } from '@vega-ui/icons';
 import { isPageShortcut } from '@/lib/shortcuts';
 import { useDictionary } from './LocaleProvider';
@@ -58,7 +58,7 @@ export const Shortcuts = () => {
                 {row.keys.map((combo, index) => (
                   <span key={combo.join()} className={styles.combo}>
                     {index > 0 && <span className={styles.or}>{t.or}</span>}
-                    {combo.map((key) => <kbd key={key} className={styles.key}>{key}</kbd>)}
+                    {combo.map((key) => <Kbd key={key} size={1}>{key}</Kbd>)}
                   </span>
                 ))}
               </dd>

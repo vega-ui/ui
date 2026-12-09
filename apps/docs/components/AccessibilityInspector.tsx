@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { Text } from '@vega-ui/react';
+import { Kbd, Text } from '@vega-ui/react';
 import { describe, matchRows, scanAria, toKeyLabel, type Announcement, type AriaNode } from '@/lib/a11y';
 import type { KeyboardRow } from '@/lib/content';
 import { EXAMPLES } from '@/generated/examples';
@@ -114,7 +114,7 @@ export const AccessibilityInspector = ({ slug, example, keys }: { slug: string, 
               {rows.map((row, index) => (
                 <tr key={`${row.keys.join()}-${index}`} data-pressed={pressed.includes(index)} className={styles.row}>
                   <td className={styles.keys}>
-                    {row.keys.map((key) => <kbd key={key} className={styles.kbd}>{key}</kbd>)}
+                    {row.keys.map((key) => <Kbd key={key} size={1} className={styles.kbd}>{key}</Kbd>)}
                   </td>
                   <td>
                     {row.text.split('`').map((part, partIndex) => partIndex % 2 === 1 ? <code key={partIndex}>{part}</code> : part)}

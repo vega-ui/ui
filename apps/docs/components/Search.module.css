@@ -16,16 +16,6 @@
     line-height: var(--site-subheadline-leading);
 }
 
-.shortcut {
-    padding-inline: var(--spacing-2);
-    border-radius: 4px;
-    background: var(--site-surface-raised);
-    color: var(--site-muted);
-    font-family: inherit;
-    font-size: var(--site-footnote-size);
-    line-height: var(--site-footnote-leading);
-}
-
 dialog.dialog {
     display: flex;
     flex-direction: column;
@@ -189,20 +179,6 @@ html.dark dialog.dialog {
     display: flex;
     align-items: center;
     gap: var(--spacing-2);
-}
-
-.key {
-    display: inline-grid;
-    place-items: center;
-    min-width: 18px;
-    height: 18px;
-    padding-inline: var(--spacing-2);
-    box-sizing: border-box;
-    border-radius: 4px;
-    background: var(--site-surface-raised);
-    color: var(--site-muted);
-    font-family: inherit;
-    font-size: var(--site-caption-size);
 }
 
 @media (width < 1120px) {

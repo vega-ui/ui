@@ -70,21 +70,11 @@
 }
 
 .kbd {
-    display: inline-block;
-    min-width: 24px;
     margin-inline-end: var(--spacing-2);
-    padding: 0 var(--spacing-3);
-    border: 1px solid var(--site-line);
-    border-radius: 6px;
-    background: var(--site-surface);
-    color: var(--site-text);
-    font-size: var(--site-footnote-size);
-    line-height: 22px;
-    text-align: center;
 }
 
 .row[data-pressed='true'] .kbd {
-    border-color: var(--color-primary-500);
+    background-color: color-mix(in oklch, var(--color-primary-500) 18%, transparent);
 }
 
 @media (prefers-reduced-motion: reduce) {

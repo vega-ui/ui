@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useId, useMemo, useState, useSyncExternalStore, type KeyboardEvent, type ReactNode } from 'react';
 import { useRouter } from 'next/navigation';
-import { Button, Dialog, DialogContent, DialogTrigger, Icon, Text, TextField, TextFieldInput } from '@vega-ui/react';
+import { Button, Dialog, DialogContent, DialogTrigger, Icon, Kbd, Text, TextField, TextFieldInput } from '@vega-ui/react';
 import { BookOpen, Box, CornerDownLeft, Hash, SearchIcon } from '@vega-ui/icons';
 import { localize } from '@/lib/i18n';
 import { useDictionary, useLocale } from './LocaleProvider';
@@ -225,7 +225,7 @@ export const Search = () => {
         <Button size='xs' variant='secondary' appearance='transparent' aria-label={t.search.open} aria-keyshortcuts='Meta+K Control+K /' className={styles.trigger}>
           <Icon size='xs'><SearchIcon /></Icon>
           <span className={styles.triggerLabel}>{t.search.open}</span>
-          {shortcut && <kbd className={styles.shortcut}>{shortcut}</kbd>}
+          {shortcut && <Kbd size={1} className={styles.shortcut}>{shortcut}</Kbd>}
         </Button>
       </DialogTrigger>
       <DialogContent closedBy='any' blurred={false} aria-label={t.search.label} className={styles.dialog}>
@@ -294,9 +294,9 @@ export const Search = () => {
           </div>
         )}
         <div className={styles.footer} aria-hidden='true'>
-          <span><kbd className={styles.key}>↑</kbd><kbd className={styles.key}>↓</kbd>{t.search.move}</span>
-          <span><kbd className={styles.key}>↵</kbd>{t.search.select}</span>
-          <span><kbd className={styles.key}>esc</kbd>{t.search.close}</span>
+          <span><Kbd size={1}>↑</Kbd><Kbd size={1}>↓</Kbd>{t.search.move}</span>
+          <span><Kbd size={1}>↵</Kbd>{t.search.select}</span>
+          <span><Kbd size={1}>esc</Kbd>{t.search.close}</span>
         </div>
       </DialogContent>
     </Dialog>

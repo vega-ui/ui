@@ -57,23 +57,7 @@
     font-size: 0.875em;
 }
 
-.kbd {
-    display: inline-grid;
-    place-items: center;
-    min-width: 22px;
-    padding-inline: var(--spacing-3);
-    box-sizing: border-box;
-    border: 1px solid var(--site-line);
-    border-radius: 6px;
-    background: var(--site-surface-raised);
-    color: var(--site-text);
-    font-family: inherit;
-    font-size: var(--site-footnote-size);
-    line-height: var(--site-footnote-leading);
-    white-space: nowrap;
-}
-
-.table td:first-child:has(> .kbd) {
+.table td:first-child:has(> kbd) {
     white-space: nowrap;
 }
 
