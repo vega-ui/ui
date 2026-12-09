@@ -145,6 +145,7 @@ export default function Recipe() {
 - `CollapsibleTrigger` can render through `asChild`, but custom semantics should still preserve a real trigger contract.
 - `onChangeHidden` reflects visibility lifecycle, which can differ from the open state during height transitions.
 - Dynamic content height should be tested with real content, not just short placeholders.
+- Collapsed content stays mounted with `hidden="until-found"`: find in page finds its text and opens the section without the height animation. The reveal is final: `onChangeOpen` reports it, and a controlled parent that keeps `open` false does not close the section; it closes only when the parent passes a new `open`.
 
 ## Common Mistakes
 

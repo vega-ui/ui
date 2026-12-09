@@ -44,3 +44,4 @@
 
 - Do not hide overflow rules if the section still relies on height animation.
 - Do not assume trigger styling is owned by `Collapsible` when `asChild` is used.
+- Do not hide collapsed content with `display: none` through a `[hidden]` selector: the content is hidden with `hidden="until-found"`, which find in page needs, and `[hidden]` also matches it.

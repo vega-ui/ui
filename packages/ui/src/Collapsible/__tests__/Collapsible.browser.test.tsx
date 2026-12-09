@@ -170,6 +170,19 @@ describe('Collapsible', () => {
   });
   
   describe('Edge Cases', () => {
+    it('opens for good the content that find in page reveals, also when a controlled parent keeps it closed', async () => {
+      const onChangeOpen = vi.fn();
+      const r = render(<CollapsibleTest open={false} onChangeOpen={onChangeOpen} />);
+      const content = getContent(r);
+      expect(content.getAttribute('hidden')).toBe('until-found');
+
+      content.dispatchEvent(new Event('beforematch', { bubbles: true }));
+      content.removeAttribute('hidden');
+      expect(onChangeOpen).toHaveBeenLastCalledWith(true);
+      await expect.element(getTrigger(r)).toHaveAttribute('aria-expanded', 'true');
+      await expect.poll(() => content.getBoundingClientRect().height).toBeGreaterThan(0);
+    });
+
     it('does not toggle when the trigger handler prevents the default', async () => {
       const r = render(
         <CollapsibleTest>

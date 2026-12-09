@@ -22,6 +22,7 @@ export const isRendered = (state: PopoverSnapshot) => state.shown || state.mount
 
 const following: Step<PopoverSnapshot> = (state, input) => {
   if (!input.is(lifecycle.connect) && !input.is(lifecycle.options)) return undefined
+  if (input.is(lifecycle.connect) && state.mounted && !state.open && !state.shown) return keep(state, SETTLING)
   if (state.open === state.shown) return keep(state)
 
   return keep(state, state.open ? SHOW : HIDE)

@@ -24,6 +24,7 @@ With `asChild`, the keys come from the rendered child: use a `<button>`, since t
 
 - `CollapsibleTrigger` should expose expanded state and point to the controlled region through `aria-controls`.
 - The content region should have a stable ID.
+- Collapsed content has `hidden="until-found"`, so it is out of the accessibility tree, but find in page still finds its text and opens the section. The trigger's `aria-expanded` follows what is shown.
 - The visible trigger text should make sense even when the section is collapsed.
 
 ## Form Semantics

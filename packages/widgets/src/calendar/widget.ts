@@ -228,7 +228,7 @@ export const createCalendar = () => {
   }
 
   const following: Step<State> = (state, input) => {
-    if (input.is(lifecycle.connect)) return keep(shape.shownView.set(state, viewOf(state)))
+    if (input.is(lifecycle.connect)) return keep(shape.shownView.set(state, viewOf(state)), state.leaving.map((view) => act.awaitAnimations(VIEW_PARTS[view])))
     if (input.is(lifecycle.options)) return switching(keep(state))
 
     return undefined

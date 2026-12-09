@@ -89,6 +89,7 @@ For decision-oriented navigation across related controls, see [Component Familie
 - [ToggleGroup](./toggle-group/)
 - [Toolbar](./toolbar/)
 - [Tooltip](./tooltip/)
+- [Tree](./tree/)
 - [VisuallyHidden](./visually-hidden/)
 - [WheelPicker](./wheel-picker/)
 - [YearPicker](./year-picker/)

@@ -24,7 +24,6 @@
     white-space: nowrap;
     user-select: none;
     cursor: pointer;
-    transition: background-color var(--transition-state-delay) ease, color var(--transition-state-delay) ease;
 }
 
 .item:where([data-size='xs']) {

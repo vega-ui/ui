@@ -1,0 +1,18 @@
+.compactTree {
+  --tree-item-height: var(--spacing-14);
+  --tree-indent: var(--spacing-8);
+}
+
+.accentSelectionTree [role='treeitem'] > div[data-selected] {
+  --tree-item-color: var(--color-white);
+  --tree-item-background-color: var(--color-primary-500);
+  --tree-item-background-color-hover: var(--color-primary-600);
+  --label-secondary: var(--color-white);
+}
+
+.treeRowName {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

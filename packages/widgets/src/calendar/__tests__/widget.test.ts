@@ -169,6 +169,17 @@ describe('Critical User Paths', () => {
 })
 
 describe('Edge Cases', () => {
+  it('waits again for a leaving view the connection lost', () => {
+    const calendar = createCalendar()
+    const widget = simulate(calendar, options()).send(lifecycle.connect)
+    widget.send(pointer.press, { part: MONTH_VIEW_BUTTON }).send(pointer.press, { part: MONTH_VIEW_BUTTON })
+
+    widget.send(lifecycle.connect)
+    expect(widget.actions).toEqual([act.awaitAnimations(MONTHS)])
+    widget.send(browser.animationEnd, { part: MONTHS })
+    expect(calendar.mountedOf(widget.state, 'month')).toBe(false)
+  })
+
   it('keeps a closed view mounted until its exit animations end, also when the parent closes it', () => {
     const calendar = createCalendar()
     const widget = simulate(calendar, options({ view: 'month' })).send(lifecycle.connect)

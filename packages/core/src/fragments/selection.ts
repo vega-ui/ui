@@ -40,6 +40,7 @@ export interface SelectionOptions<State, Key> {
   readonly resolveRange?: (state: State, start: Key, end: Key) => readonly Key[] | undefined
   readonly all?: (state: State) => readonly Key[] | undefined
   readonly unit?: (state: State, key: Key) => Key
+  readonly collection?: Reader<State, Collection<Key>>
 }
 
 export interface Selection<State, Key> {
@@ -78,13 +79,14 @@ const union = <Key>(current: readonly Key[], added: readonly Key[]) => [...curre
 
 export const selection = <State extends { collection: Collection<Key> }, Key>(options: SelectionOptions<State, Key>): Selection<State, Key> => {
   const { active, anchor, mode, strategy, keys = [key.space], extend: extendMode = 'toggle', extension, gesture } = options
+  const collectionOf = (state: State) => options.collection?.get(state) ?? state.collection
   const value: Field<State, readonly Key[]> = {
     ...options.value,
     set: (state, next) => (sameKeys(options.value.get(state), next) ? state : options.value.set(state, next)),
   }
-  const selectable = options.selectable ?? ((state: State, target: Key) => collection.isNavigable(state.collection, target))
-  const compare = options.compare ?? ((state: State, first: Key, second: Key) => (state.collection.index.get(first) ?? 0) - (state.collection.index.get(second) ?? 0))
-  const between = options.between ?? ((state: State, from: Key, to: Key) => collection.between(state.collection, from, to))
+  const selectable = options.selectable ?? ((state: State, target: Key) => collection.isNavigable(collectionOf(state), target))
+  const compare = options.compare ?? ((state: State, first: Key, second: Key) => (collectionOf(state).index.get(first) ?? 0) - (collectionOf(state).index.get(second) ?? 0))
+  const between = options.between ?? ((state: State, from: Key, to: Key) => collection.between(collectionOf(state), from, to))
   const unit = options.unit ?? ((_state: State, target: Key) => target)
   const unitsOf = (state: State, keys: readonly Key[]) => [...new Set(keys.map((target) => unit(state, target)))]
   const edgeCache = new WeakMap<readonly Key[], { collection: Collection<Key>; edges: readonly [Key, Key] }>()
@@ -96,11 +98,11 @@ export const selection = <State extends { collection: Collection<Key> }, Key>(op
     if (mode.get(state) !== 'range' || current.length === 0) return undefined
 
     const cached = edgeCache.get(current)
-    if (cached && cached.collection === state.collection) return cached.edges
+    if (cached && cached.collection === collectionOf(state)) return cached.edges
 
     const sorted = [...current].sort((first, second) => compare(state, first, second))
     const found = [sorted[0], sorted[sorted.length - 1]] as const
-    edgeCache.set(current, { collection: state.collection, edges: found })
+    edgeCache.set(current, { collection: collectionOf(state), edges: found })
 
     return found
   }
@@ -157,7 +159,7 @@ export const selection = <State extends { collection: Collection<Key> }, Key>(op
 
   const anchorFor = (state: State, fallback: Key) => {
     const anchored = anchor.get(state)
-    if (anchored != null && collection.has(state.collection, anchored) && selected(state, anchored)) return anchored
+    if (anchored != null && collection.has(collectionOf(state), anchored) && selected(state, anchored)) return anchored
 
     return fallback
   }
@@ -192,7 +194,7 @@ export const selection = <State extends { collection: Collection<Key> }, Key>(op
   const selectAll = (state: State): State => {
     if (mode.get(state) !== 'multiple') return state
 
-    const every = options.all?.(state) ?? state.collection.order.filter((target) => selectable(state, target))
+    const every = options.all?.(state) ?? collectionOf(state).order.filter((target) => selectable(state, target))
     return value.set(clearExtension(state), unitsOf(state, every))
   }
 
@@ -232,7 +234,7 @@ export const selection = <State extends { collection: Collection<Key> }, Key>(op
     const current = mode.get(state)
     if (current === undefined) return undefined
 
-    const items = state.collection
+    const items = collectionOf(state)
     const multiple = current === 'multiple'
 
     if (gesture && (input.is(pointer.release) || input.is(pointer.cancel))) {

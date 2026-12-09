@@ -4,12 +4,27 @@
 
 .fm-layout {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 240px;
+  grid-template-columns: 240px minmax(0, 1fr);
+  grid-template-rows: auto 1fr;
+  grid-template-areas:
+    'nav main'
+    'aside main';
   align-items: start;
-  gap: var(--spacing-16);
+  gap: var(--spacing-12) var(--spacing-16);
+}
+
+.fm-nav {
+  grid-area: nav;
+  min-width: 0;
+}
+
+.fm-aside {
+  grid-area: aside;
+  min-width: 0;
 }
 
 .fm-main {
+  grid-area: main;
   container: fm-main / inline-size;
   position: relative;
   display: grid;
@@ -20,8 +35,25 @@
 @container fm (width < 760px) {
   .fm-layout {
     grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto;
+    grid-template-areas:
+      'main'
+      'aside';
     gap: var(--spacing-12);
   }
+
+  .fm-nav {
+    display: none;
+  }
+}
+
+.fm-destinations {
+  max-block-size: 280px;
+  overflow-y: auto;
+  padding: var(--spacing-2);
+  border: 1px solid var(--separator-opaque);
+  border-radius: var(--radius-4);
+  box-sizing: border-box;
 }
 
 .fm-meta {

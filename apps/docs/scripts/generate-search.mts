@@ -49,6 +49,7 @@ const KEYWORDS: Record<typeof LOCALES[number], Record<string, string>> = {
     'toggle-group': 'toggle group button group segmented alignment view switcher filter',
     'toolbar': 'toolbar formatting bar tools buttons roving tabindex',
     'tooltip': 'hint',
+    'tree': 'tree view treeview folders files hierarchy nested outline expand collapse',
     'wheel-picker': 'wheel picker spinner drum roller time picker duration timer ios picker',
   },
   ru: {
@@ -127,6 +128,7 @@ const KEYWORDS: Record<typeof LOCALES[number], Record<string, string>> = {
     'toggle-group': 'группа кнопок-переключателей выравнивание вид фильтр',
     'toolbar': 'панель инструментов тулбар форматирование',
     'tooltip': 'подсказка тултип',
+    'tree': 'дерево древовидный список папки файлы иерархия вложенность раскрыть свернуть',
     'wheel-picker': 'колесо барабан пикер выбор времени длительность таймер',
     'visually-hidden': 'скрытый текст',
     'year-picker': 'выбор года',

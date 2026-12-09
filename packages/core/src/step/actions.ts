@@ -32,6 +32,7 @@ export type Action<Key = unknown, PartName extends string = string> =
   | { readonly type: 'restoreFocus' }
   | { readonly type: 'reveal'; readonly key: Key }
   | { readonly type: 'click'; readonly key: Key }
+  | { readonly type: 'clickPart'; readonly part: PartName; readonly key?: Key }
   | { readonly type: 'timer'; readonly name: string; readonly ms: number }
   | { readonly type: 'cancelTimer'; readonly name: string }
   | { readonly type: 'pauseTimer'; readonly name: string }
@@ -42,7 +43,7 @@ export type Action<Key = unknown, PartName extends string = string> =
   | { readonly type: 'sendAt'; readonly key: Key; readonly input: InputSpec; readonly payload: Payload }
   | { readonly type: 'sendUp'; readonly part: PartName; readonly input: InputSpec; readonly payload: Payload }
   | { readonly type: 'measure'; readonly request: MeasureRequest<Key, PartName> }
-  | { readonly type: 'awaitAnimations'; readonly part: PartName }
+  | { readonly type: 'awaitAnimations'; readonly part: PartName; readonly key?: Key }
   | { readonly type: 'awaitAnimationsAt'; readonly key: Key }
   | { readonly type: 'showModal'; readonly part: PartName }
   | { readonly type: 'closeDialog'; readonly part: PartName; readonly returnValue?: string }
@@ -52,7 +53,7 @@ export type Action<Key = unknown, PartName extends string = string> =
   | { readonly type: 'stopScrub'; readonly part: PartName }
   | { readonly type: 'scrubWithScroll'; readonly part: PartName; readonly scrub: ScrollScrub }
   | { readonly type: 'flushStyles'; readonly part: PartName }
-  | { readonly type: 'animateHeight'; readonly part: PartName; readonly open: boolean }
+  | { readonly type: 'animateHeight'; readonly part: PartName; readonly open: boolean; readonly key?: Key }
   | { readonly type: 'unwatchKeys' }
   | { readonly type: 'scrollTo'; readonly part: PartName; readonly to: ScrollToOptions }
   | { readonly type: 'animateScroll'; readonly part: PartName; readonly to: ScrollToOptions }
@@ -68,6 +69,7 @@ export const act = {
   restoreFocus: (): Action<never, never> => ({ type: 'restoreFocus' }),
   reveal: <Key>(key: Key): Action<Key, never> => ({ type: 'reveal', key }),
   click: <Key>(key: Key): Action<Key, never> => ({ type: 'click', key }),
+  clickPart: <PartName extends string, Key = never>(part: PartName, key?: Key): Action<Key, PartName> => (key === undefined ? { type: 'clickPart', part } : { type: 'clickPart', part, key }),
   timer: (name: string, ms: number): Action<never, never> => ({ type: 'timer', name, ms }),
   cancelTimer: (name: string): Action<never, never> => ({ type: 'cancelTimer', name }),
   pauseTimer: (name: string): Action<never, never> => ({ type: 'pauseTimer', name }),
@@ -78,7 +80,7 @@ export const act = {
   sendAt: <Key>(key: Key, input: InputSpec, payload: Payload = {}): Action<Key, never> => ({ type: 'sendAt', key, input, payload }),
   sendUp: <PartName extends string>(part: PartName, input: InputSpec, payload: Payload = {}): Action<never, PartName> => ({ type: 'sendUp', part, input, payload }),
   measure: <Key, PartName extends string = never>(request: MeasureRequest<Key, PartName>): Action<Key, PartName> => ({ type: 'measure', request }),
-  awaitAnimations: <PartName extends string>(part: PartName): Action<never, PartName> => ({ type: 'awaitAnimations', part }),
+  awaitAnimations: <PartName extends string, Key = never>(part: PartName, key?: Key): Action<Key, PartName> => (key === undefined ? { type: 'awaitAnimations', part } : { type: 'awaitAnimations', part, key }),
   awaitAnimationsAt: <Key>(key: Key): Action<Key, never> => ({ type: 'awaitAnimationsAt', key }),
   showModal: <PartName extends string>(part: PartName): Action<never, PartName> => ({ type: 'showModal', part }),
   closeDialog: <PartName extends string>(part: PartName, returnValue?: string): Action<never, PartName> => (returnValue === undefined ? { type: 'closeDialog', part } : { type: 'closeDialog', part, returnValue }),
@@ -88,7 +90,7 @@ export const act = {
   stopScrub: <PartName extends string>(part: PartName): Action<never, PartName> => ({ type: 'stopScrub', part }),
   scrubWithScroll: <PartName extends string>(part: PartName, scrub: ScrollScrub): Action<never, PartName> => ({ type: 'scrubWithScroll', part, scrub }),
   flushStyles: <PartName extends string>(part: PartName): Action<never, PartName> => ({ type: 'flushStyles', part }),
-  animateHeight: <PartName extends string>(part: PartName, open: boolean): Action<never, PartName> => ({ type: 'animateHeight', part, open }),
+  animateHeight: <PartName extends string, Key = never>(part: PartName, open: boolean, key?: Key): Action<Key, PartName> => (key === undefined ? { type: 'animateHeight', part, open } : { type: 'animateHeight', part, open, key }),
   unwatchKeys: (): Action<never, never> => ({ type: 'unwatchKeys' }),
   scrollTo: <PartName extends string>(part: PartName, to: ScrollToOptions): Action<never, PartName> => ({ type: 'scrollTo', part, to }),
   animateScroll: <PartName extends string>(part: PartName, to: ScrollToOptions): Action<never, PartName> => ({ type: 'animateScroll', part, to }),

@@ -83,7 +83,7 @@ export const panelPart = {
   ),
   live: tabsShape.part(
     (state, key) => [selectedOf(state) === key] as const,
-    ([selected]) => ({ hidden: selected ? undefined : 'until-found' }),
+    ([selected]) => ({ hidden: selected ? undefined : 'until-found', 'aria-hidden': selected ? undefined : true }),
   ),
 }
 

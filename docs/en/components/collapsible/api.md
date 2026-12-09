@@ -51,5 +51,7 @@ Also accepts all `<button>` attributes.
 - `Collapsible` can be uncontrolled through `defaultOpen` or [controlled](../../glossary.md#controlled) through `open` and `onChangeOpen`.
 - `onChangeHidden` tracks whether content is actually hidden, which can lag behind `open` because content height transitions first.
 - The parent can open and close the content at any time through `open`; the content animates either way.
+- `aria-expanded` and `data-open` on the trigger follow what is shown, not the raw `open`: they change once the content starts to open or close.
+- Collapsed content has `hidden="until-found"`. When find in page reveals it, the section opens without animation, `onChangeOpen` is called with `true`, and the section stays open even if a controlled parent keeps `open` false, until the parent passes a new `open`.
 - The trigger runs your `onClick` first: `event.preventDefault()` in it keeps the section as it is.
 - `useCollapsibleContext` returns `{ handle }`, the widget handle of the section, for advanced wrappers and custom compositions.

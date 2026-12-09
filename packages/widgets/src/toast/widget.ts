@@ -166,7 +166,11 @@ const close = (state: ToastRegionSnapshot, toastKey: string, swipe?: SwipeOut): 
 const following: Step<ToastRegionSnapshot> = (state, input) => {
   if (!input.is(lifecycle.connect) && !input.is(lifecycle.options)) return undefined
 
-  return sync(state)
+  const result = sync(state)
+  if (!input.is(lifecycle.connect)) return result
+
+  const unsettled = result.state.leaving.filter((entry) => state.leaving.includes(entry))
+  return keep(result.state, [...result.actions, ...unsettled.map((entry) => act.awaitAnimationsAt(entry.toast.key))])
 }
 
 const marginsOf = (state: ToastRegionSnapshot, measured: Measured): Margins | null => {

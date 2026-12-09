@@ -68,7 +68,7 @@ type TagListSnapshot = typeof tagListShape.__snapshot
 
 - `options` are the values the parent gives on every render, callbacks included. The fallbacks give their types.
 - `owns` are the values the parent may control. `active: controlled(null)` gives the options `active`, `defaultActive` and `onChangeActive` without a line more.
-- `collection` builds the ordered keys with their flags from the options. `source(spec).of(items)` builds it once per items array, so an equal render recomputes nothing.
+- `collection` builds the ordered keys with their flags from the options. `source(spec).of(items)` builds it once per items array, so an equal render recomputes nothing. For nested items, `hierarchy({ key, parent }).of(items)` builds the nesting the same way, the `tree` helpers read it (`parentOf`, `childrenOf`, `siblingsOf`, `ancestorsOf`, and `levelOf` and `positionOf`, which return `undefined` for an unknown key), and `visibleOf(collection, hierarchy, expanded)` gives the collection of the items whose ancestors are open.
 - `tagListShape.active` is a typed field: `tagListShape.active.set(state, 'red')` returns a new snapshot, and `tagListShape.actve` does not compile.
 
 ### 3. Steps
@@ -289,13 +289,13 @@ An action is data the adapter executes after the commit, so a step stays pure:
 - **Popups:** `showPopover(part)`, `hidePopover(part)`, `showModal(part)`, `closeDialog(part, returnValue)`.
 - **Time:** `timer(name, ms)` fires back as `timer(name)`, `cancelTimer(name)`, `pauseTimer(name)` and `resumeTimer(name)`, which runs it on with the time it had left.
 - **Geometry:** `measure(request)` answers with `measure.done` and plain numbers per part and per item. Measure only when the step needs it: the adapter reads every request of the moment at once, after the DOM shows the new state.
-- **Animations:** `awaitAnimations(part)` answers with `browser.animationEnd`, `awaitAnimationsAt(key)` the same for an item, with its `key`, `flushStyles(part)` with `browser.flushed`, `scrub(part, ...)` seeks a paused animation by a drag, `animateHeight(part, open)`.
+- **Animations:** `awaitAnimations(part)` answers with `browser.animationEnd`, `awaitAnimationsAt(key)` the same for an item, with its `key`, `flushStyles(part)` with `browser.flushed`, `scrub(part, ...)` seeks a paused animation by a drag, `animateHeight(part, open)`. `awaitAnimations` and `animateHeight` take the `key` of an item as the last argument to reach the part of that item, like the group of a tree item.
 - **Text:** `setText(part, value, selection)` writes a masked text, `commitText(part, value)` also dispatches `change`, `commit(part)` dispatches only `change`.
 - **Files:** `setFiles(part, files)` writes the files into a file input and dispatches `input` and `change`, like a choice in the picker.
 - **Pointer and keys:** `claimPointer()` keeps a touch drag from scrolling the page and swallows the click that ends it; `watchKeys()` / `unwatchKeys()` deliver keys pressed anywhere on the page, like Escape for a tooltip opened by hover.
-- **Outside:** `click(key)`, `emit(name, value)` calls `on<Name>` from the options, `send(part, input)` delivers an input to every widget whose root is that part, `sendAt(key, input)` to the widget whose root is the item `key` or holds it.
+- **Outside:** `click(key)` clicks the item, `clickPart(part, key)` clicks a part, or the part of an item, `emit(name, value)` calls `on<Name>` from the options, `send(part, input)` delivers an input to every widget whose root is that part, `sendAt(key, input)` to the widget whose root is the item `key` or holds it.
 
-An action that cannot run yet, like a focus on an element that is not rendered, waits and runs once the element registers. An action that throws is reported to `onError`, and the others still run.
+An action that cannot run yet, like a focus on an element that is not rendered, waits and runs once the element registers. `clickPart` and `animateHeight` on the part of an item that is not rendered are dropped instead, and `awaitAnimations` on it answers at once. An action that throws is reported to `onError`, and the others still run.
 
 ### Output Channels
 
@@ -309,7 +309,7 @@ const sheet = {
 }
 ```
 
-- `live` holds what changes on every frame, like the offset of a drag: a name starting with `--` is a CSS variable, any other an attribute. The movement itself is CSS that reads the variable.
+- `live` holds what changes on every frame, like the offset of a drag: a name starting with `--` is a CSS variable, any other an attribute. An `aria-*` boolean is written as `"true"` or `"false"`; for other attributes `true` writes an empty attribute and `false` or `undefined` removes it. The movement itself is CSS that reads the variable.
 - `props` holds what only a property of the element can say, like `indeterminate`, or `invalidAs` for the browser's own validation message. It never writes `value`, `checked`, `open` or `selected`: the browser and the parent own them, an action changes them.
 - An attribute that starts the animations a step awaits goes to `live` too, since a framework may render it after the adapter reads the animations.
 
@@ -354,6 +354,7 @@ connection.listen(root)
 connection.send(createInput(lifecycle.connect))
 ```
 
+- `setPart(name, element, output, key)` registers the part of an item when `key` is given, and `elements.part(name, key)` returns it. `entries()` lists each item as `{ key, data, parts }`, where `parts` names the parts registered for it as plain strings; a part that registers or goes away updates only the entry of its item, without re-sorting. `hierarchy` and the `tree` helpers are imported from the top level: `import { hierarchy, tree } from '@vega-ui/core'`.
 - `connection.events` lists the events the widget needs. A framework forwards them to `connection.keydown`, `click`, `pointerdown` and the rest, or calls `listen(root)` to attach them natively. A handler returns `true` when the default must be prevented, and the caller prevents it through its own event.
 - A widget may have several roots, like a trigger and a popover in the top layer: `setRoot(element, name)`. An event inside any of them belongs to the widget, and a focus moving between them never leaves it.
 - An event the user's handler prevented, one an inner widget handled or one whose target is outside the root in the DOM is skipped.
@@ -366,10 +367,25 @@ The React adapter in `packages/ui/src/internals/widget` wraps it: `useWidget` cr
 
 A fragment is a step any widget composes, generic over the key and the fields it needs. It never knows about other fragments.
 
+- `roving`, `selection` and `typeahead` take a `collection` reader for when they walk other items than `state.collection`, like the visible items of a tree.
 - `roving({ active, strategy, hover, page, wrap })` moves the active key with `nav`, Home, End, PageUp and PageDown, with `pointer.down` and, with `hover`, under the pointer. `strategy: 'focus'` moves the DOM focus, `'activedescendant'` keeps the focus on the root and reveals the active item.
 - `selection({ value, active, anchor, mode, strategy, keys })` follows the APG selection model in `single`, `multiple` and `range` modes, in one or two dimensions. The returned step carries verbs for the widget's own steps: `isSelected`, `toggle`, `extend`, `selectAll`.
 - `typeahead({ active, typed, strategy, enabled, delay })` finds an item by its typed letters.
 - `createGridLayout(...)`, `gridNeighbor(...)` and `gridBetween(...)` lay out and walk a grid of cells.
+- `presence({ part, open, shown, closing, controlled, animates, reveal })` animates a region that opens and closes, like the content of a collapsible or the groups of a tree, and returns a function that wraps the widget's steps: `step: [content(steps)]`. `open` reads the keys that should be open (`undefined` for an unkeyed part), `shown` and `closing` are internal fields for what is painted and what is still closing, `controlled` tells whether the parent owns the value, and `animates(state, key)` skips keys that do not animate. After the wrapped steps answer, it compares `shown` with `open` and adds `animateHeight` for every key that opens, and `animateHeight` with `awaitAnimations` for every key that closes; the `browser.animationEnd` of the part removes the key from `closing`. While the parent controls the value, a press changes nothing it paints: only `lifecycle.options` with the parent's answer animates. `lifecycle.connect` paints the value as it is. `reveal(state, key)` answers `browser.reveal` from find in page with the keys to open and the next state: they are added to `shown` at once, without animation, and stay open whatever the parent answers, and a key that was closing opens again with `animateHeight`. Collapsible, whose content has no key:
+
+```ts
+const content = presence<CollapsibleSnapshot>({
+  part: CONTENT,
+  open: { get: openOf },
+  shown: collapsibleShape.shown,
+  closing: collapsibleShape.closing,
+  controlled: { get: (state) => collapsibleShape.open.controlled(state) },
+  reveal: (state) => ({ keys: OPEN, state: collapsibleShape.open.set(state, true) }),
+})
+
+step: [content([pressing])]
+```
 
 A fragment takes fields, not names: pass `selectedKeys`, a `Field` of your own with `get` and `set`, when the value the parent sees differs from the keys the fragment works with, like Listbox, whose value is the option values and whose collection is keyed by element ids.
 

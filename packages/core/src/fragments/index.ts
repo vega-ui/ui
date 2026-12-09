@@ -1,4 +1,5 @@
 export * from './grid'
+export * from './presence'
 export * from './roving'
 export * from './selection'
 export * from './typeahead'

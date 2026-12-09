@@ -17,7 +17,6 @@
 | `--menu-item-background-color-focus` | пункты | Фон пункта в фокусе. |
 | `--menu-item-background-color-active` | пункты | Фон пункта, пока его нажимают. |
 | `--duration-exit` | `MenuContent` | Длительность появления и исчезновения меню. |
-| `--transition-state-delay` | пункты | Длительность смены фона и цвета пункта. |
 
 ## Переменные на уровне частей
 
