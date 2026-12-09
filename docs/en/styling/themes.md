@@ -41,8 +41,6 @@ These are the main variables application code and component styles should rely o
 | `--fills-secondary` | neutral track or subdued fill | `Progress`, `Meter`, `MeterStack`, `Slider`, `Code`, off `Switch` |
 | `--label-primary` | strong indicator label | page control active indicators and derived emphasis fills |
 | `--label-secondary` | muted secondary text | `Fieldset` legend text, `Code` foreground, secondary metadata |
-| `--disable-text-color` | disabled primary content | disabled button text, disabled field values, disabled segmented items |
-| `--disable-background-color` | disabled control surface | disabled `TextField`, `TextArea`, `Select`, `Checkbox`, `Switch`, `ButtonBase` |
 | `--surface-shadow` | elevated surface shadow | `Dialog`, `Drawer`, `Sheet`, `Popover`, `Tooltip`, `SelectListbox` |
 
 ## Semantic Token Types
@@ -76,10 +74,6 @@ These are the main variables application code and component styles should rely o
 | `--border-color` | `border-default` | default structural border color |
 | `--border-color-hover` | `border-hover` | hover state for structural borders |
 | `--border-color-active` | `border-active` | active state for structural borders |
-| `--disable-background-color` | `disabled-surface` | disabled background and surface fill |
-| `--disable-text-color` | `disabled-content` | disabled primary text or value color |
-| `--disable-label-text-color` | `disabled-subtle-content` | disabled secondary, helper, or placeholder text color |
-| `--disable-border-color` | `disabled-border` | disabled border or indicator color |
 | `--focus-color` | `focus-ring` | focus ring and outline color |
 | `--color-error` | `feedback-error` | error and validation feedback color |
 | `--overlay` | `backdrop-overlay` | backdrop tint for modal and overlay layers |
@@ -93,8 +87,9 @@ Think about theme variables in these families first:
 - `surface-*`: container and floating surface semantics for overlays and elevated UI
 - `text-*` and `label-*`: readable content and UI-label semantics
 - `border-*`: structural boundary and border-emphasis semantics
-- `disable-*`: disabled-state surface, content, and border semantics
 - `focus-color`, `color-error`, `overlay`, `separator-*`: system and state-feedback semantics
+
+The theme has no disabled colors. A disabled control keeps its own colors and is dimmed with `--disabled-opacity`, which lives in the tokens because it is the same in both themes; see [Tokens](./tokens.md).
 
 ## Semantic Types In Practice
 
@@ -106,7 +101,7 @@ These semantic types come from how the UI package actually uses the variables:
 - `micro-surface-*`: low-emphasis hover and active surfaces for icon buttons, trigger buttons, and picker items
 - `container-surface`: primary overlay or panel surfaces such as `DialogContent`, `DrawerContent`, and `SheetContent`
 - `floating-surface`: floating content surfaces such as `SelectListbox`, `TooltipContent`, and `PopoverContent`
-- `content-*`, `label-*`, `border-*`, and `disable-*`: text, label, border, and disabled-state semantics reused across the entire kit
+- `content-*`, `label-*`, and `border-*`: text, label, and border semantics reused across the entire kit
 
 Use this section to answer “what class of semantic token do I need here?”, then use `Key Semantic Variables` to pick the concrete variable name.
 

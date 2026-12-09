@@ -28,7 +28,7 @@ export default function DisabledSection() {
         </AccordionItem>
         <AccordionItem value='sso'>
           <AccordionHeader>
-            <AccordionTrigger disabled aria-describedby='sso-reason' style={{ cursor: 'not-allowed', color: 'var(--label-tertiary)' }}>
+            <AccordionTrigger disabled aria-describedby='sso-reason'>
               SAML single sign-on
               <AccordionIcon><ChevronDownIcon /></AccordionIcon>
             </AccordionTrigger>

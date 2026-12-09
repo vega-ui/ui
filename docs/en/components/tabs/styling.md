@@ -19,7 +19,7 @@
 
 - `Tabs`: the line color by `data-variant`; lays the list and the panels out in a row when `data-orientation="vertical"`, otherwise it is a plain block.
 - `TabsList`: flex row (or column when vertical), the separator, the line and the spacing before the panels. The spacing is a margin on the list, not a gap on the root, because hidden panels keep a box.
-- `TabsTab`: height and font size by `data-size`, no inline padding, secondary label color, primary color while selected or hovered, the muted hover line, disabled color. Vertical tabs have inline padding and align their text to the start.
+- `TabsTab`: height and font size by `data-size`, no inline padding, secondary label color, primary color while selected or hovered, the muted hover line, dimmed while disabled. Vertical tabs have inline padding and align their text to the start.
 - `TabsPanel`: only the focus outline. It sets no `display`, padding or margin.
 
 ## State And Variant Interaction
@@ -28,7 +28,7 @@
 - `size` sets `data-size` on the list and the tabs: `sm`, `md` or `lg`.
 - `variant` sets `data-variant` on the root: `primary` draws the line in the primary color, `secondary` (the default) in the secondary one.
 - `orientation` sets `aria-orientation` on the list and `data-orientation` on the root: a vertical list has its rail and line at the inline start.
-- `:disabled` on a tab uses the disabled label color and shows no hover line.
+- `:disabled` on a tab keeps its colors, dims it with `opacity: var(--disabled-opacity)` and shows no hover line.
 - `prefers-reduced-motion: reduce` replaces the line movement with a fade of the line under the selected tab.
 
 ## Examples

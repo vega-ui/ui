@@ -53,7 +53,7 @@ The height is fixed, so rows with two lines of content need `height: 'auto'`.
 - `aria-selected='true'` switches the row to the primary colors.
 - `data-active='true'` marks the option the list points to with `aria-activedescendant` and gives it the hover background, so the keyboard position stays visible while the focus is on the list.
 - `:focus-visible` on the list draws a 2px outline in `--focus-color`. Options never take the focus themselves.
-- `aria-disabled='true'` on a row uses the disabled text color and a `not-allowed` cursor; `disabled` on the list sets it on every row.
+- `aria-disabled='true'` on a row keeps its colors, dims it with `opacity: var(--disabled-opacity)`, turns off the hover and active fills and shows a `not-allowed` cursor; `disabled` on the list sets it on every row.
 - With `multiple`, adjacent selected rows join: their facing corners are squared and the gap between them is filled, so a run of choices reads as one block.
 
 The size, selected and disabled values sit in `:where()`, which adds no specificity to the row class, so a selector of two classes or attributes on your side overrides them.

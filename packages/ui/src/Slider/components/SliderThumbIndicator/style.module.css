@@ -42,5 +42,5 @@
 }
 
 [data-slider-thumb]:has(> input:disabled) > .indicator {
-    --slider-thumb-border-color: var(--disable-label-text-color);
+    opacity: var(--disabled-opacity);
 }

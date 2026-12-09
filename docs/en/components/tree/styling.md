@@ -12,7 +12,7 @@
 | `--tree-indent` | `Tree` | Indent added per level. |
 | `--tree-trigger-size` | `Tree` | Size of the trigger box, `1em` by default. Rows of items without children start after this space, so labels line up. |
 | `--tree-level` | `TreeItem` | Level of the item, 1 for the top items; set inline by the tree and read by the row for its indent. |
-| `--tree-item-color` | `TreeItemLabel` | Text color of a row; the disabled color while disabled. |
+| `--tree-item-color` | `TreeItemLabel` | Text color of a row. |
 | `--tree-item-background-color` | `TreeItemLabel` | Background of a row; transparent, `--fills-secondary` while selected. |
 | `--tree-item-background-color-hover` | `TreeItemLabel` | Background of a row under the pointer; `--fills-tertiary`, `--fills-secondary-hover` while selected. |
 | `--focus-color` | `TreeItemLabel` | Focus outline color. |
@@ -34,7 +34,7 @@ The size variables are declared on `Tree`, so set them on the tree with a `class
 - `[data-selected]` on the row: a neutral `--fills-secondary` background, with `--fills-secondary-hover` under the pointer. The text color stays the same.
 - `[data-expanded]` on the row marks an open item with children; on the group it is the open state that the height and opacity animation follows.
 - `[data-expanded]` on the trigger turns it by 90°, by −90° in right-to-left. In right-to-left the trigger also mirrors the `<svg>` inside it, so a chevron that points to the inline end needs no mirroring of its own.
-- `[data-disabled]` on the row: the disabled label color, no hover background and a `not-allowed` cursor.
+- `[data-disabled]` on the row: `opacity: var(--disabled-opacity)`, no hover background and a `not-allowed` cursor.
 - `:focus-visible` on the item draws a 2px outline inside its row, `Highlight` in forced colors.
 - In forced colors the selected row uses `SelectedItem` for the background and `SelectedItemText` for the text.
 - `prefers-reduced-motion: reduce` opens and closes groups without the animation and turns the trigger without the transition.

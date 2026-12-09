@@ -10,8 +10,3 @@
     --button-background-color-active: oklch(from var(--color-primary-500) l calc(c + var(--button-chroma-ratio)) h / 0.20);
 }
 
-.toggle[data-pressed='true']:disabled,
-.toggle[data-pressed='true'][aria-disabled='true'] {
-    --button-background-color: var(--disable-background-color);
-    --button-color: var(--disable-text-color);
-}

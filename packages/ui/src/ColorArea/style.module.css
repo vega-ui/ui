@@ -21,5 +21,5 @@
 
 .area:where(:has(input:disabled)) {
     filter: grayscale(1);
-    opacity: 0.4;
+    opacity: var(--disabled-opacity);
 }

@@ -63,10 +63,7 @@
 
 .switch:has(input:disabled) {
     cursor: not-allowed;
-    --switch-background-color: var(--disable-background-color);
-    --switch-background-color-hover: var(--disable-background-color);
-    --switch-background-color-active: var(--disable-background-color);
-    --switch-indicator-color: var(--disable-border-color);
+    opacity: var(--disabled-opacity);
 }
 
 /* invalid */

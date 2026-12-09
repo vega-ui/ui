@@ -30,7 +30,7 @@
 
 - `:focus` у пункта даёт фон `--menu-item-background-color-focus`. При `forced-colors: active` пункт в фокусе вместо этого получает обводку цвета `Highlight`.
 - `:active` даёт фон `--menu-item-background-color-active`, кроме отключённого пункта.
-- `[aria-disabled="true"]` даёт цвет отключённой подписи, курсор `not-allowed` и нейтральный фон в фокусе.
+- `[aria-disabled="true"]` сохраняет цвета пункта и приглушает его через `opacity: var(--disabled-opacity)`, с курсором `not-allowed` и нейтральным фоном в фокусе.
 - `[aria-checked="true"]` или `[data-checked="true"]` отмечает отмеченный пункт-флажок или радиопункт и показывает его `MenuItemIndicator`.
 - `size` задаёт `data-size` содержимому и пунктам: `xs`, `sm`, `md`, `lg` или `xl` — с меньшей или большей высотой пункта и размером шрифта.
 - `placement` задаёт содержимому `data-side` (`top`, `right`, `bottom` или `left`) и `data-align` (`start`, `center` или `end`); по ним выбираются `position-area` и сторона, с которой меню увеличивается.

@@ -61,10 +61,11 @@ The look of the `FileFieldTarget` in the [photo example](./patterns.md#files-dro
 }
 
 .photoTarget:where([data-disabled]) {
-  --text-color: var(--disable-text-color);
-  color: var(--disable-text-color);
-  border-color: transparent;
-  background-color: var(--disable-background-color);
+  opacity: var(--disabled-opacity);
+}
+
+.photoTarget:where([data-disabled]) * {
+  --disabled-opacity: 1;
 }
 
 @media (prefers-reduced-motion: reduce) {

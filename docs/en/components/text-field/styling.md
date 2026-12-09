@@ -14,7 +14,7 @@
 | `--fills-tertiary-hover` | wrapper | hover surface |
 | `--color-primary-500` | wrapper | focus outline |
 | `--color-error` | wrapper | error outline |
-| `--disable-background-color` | wrapper | disabled surface |
+| `--disabled-opacity` | wrapper | opacity of a disabled field; the wrapper sets it to `1` inside, so a disabled part such as a toggle button is not dimmed twice |
 
 ## Part-Level Variables
 
@@ -66,5 +66,5 @@ export default function FieldSizes() {
 ## Do Not Override
 
 - breaking the wrapper/input height relationship
-- overriding disabled colors so disabled fields remain visually interactive
+- setting `--disabled-opacity` to `1` on a disabled field so it looks interactive
 - adding prefix or suffix elements without checking focus and spacing

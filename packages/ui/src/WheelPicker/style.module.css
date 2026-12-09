@@ -102,7 +102,11 @@
 }
 
 .column[data-disabled] {
-    color: var(--disable-label-text-color);
+    opacity: var(--disabled-opacity);
+}
+
+.column[data-disabled] * {
+    --disabled-opacity: 1;
 }
 
 .column .option {
@@ -122,7 +126,7 @@
 
 .column .option[data-disabled] {
     scroll-snap-align: none;
-    color: var(--disable-label-text-color);
+    opacity: var(--disabled-opacity);
 }
 
 .face {

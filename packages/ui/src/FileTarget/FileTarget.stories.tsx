@@ -44,10 +44,10 @@ const targetStyle = `
     background-color: color-mix(in oklch, var(--color-error) 8%, transparent);
   }
   .story-file-target[data-disabled] {
-    --text-color: var(--disable-text-color);
-    color: var(--disable-text-color);
-    border-color: transparent;
-    background-color: var(--disable-background-color);
+    opacity: var(--disabled-opacity);
+  }
+  .story-file-target[data-disabled] * {
+    --disabled-opacity: 1;
   }
 `
 

@@ -337,7 +337,7 @@ export default function MutedConfigurationHeading() {
           as='h3'
           size={4}
           id='legacy-webhooks-title'
-          style={{ color: 'var(--disable-text-color)' }}
+          style={{ color: 'var(--label-tertiary)' }}
         >
         Legacy webhooks
         </Heading>

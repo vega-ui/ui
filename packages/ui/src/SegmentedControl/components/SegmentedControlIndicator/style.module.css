@@ -33,7 +33,7 @@
 }
 
 .indicator:where([data-disabled='true']) {
-    background-color: var(--disable-background-color);
+    opacity: var(--disabled-opacity);
 }
 
 @media (prefers-reduced-motion: reduce) {

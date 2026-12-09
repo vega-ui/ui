@@ -122,15 +122,9 @@
 
 .item[aria-disabled='true'] {
     cursor: not-allowed;
-    color: var(--disable-label-text-color);
-    background: initial;
+    opacity: var(--disabled-opacity);
     touch-action: none;
     pointer-events: none;
-}
-
-.item[aria-disabled='true'][aria-selected='true']:not([data-range='between']) {
-    background: var(--disable-background-color);
-    color: var(--disable-label-text-color);
 }
 
 /* focus */
