@@ -73,6 +73,7 @@
 - [Select](./select/)
 - [Separator](./separator/)
 - [Sheet](./sheet/)
+- [Skeleton](./skeleton/)
 - [Slider](./slider/)
 - [Slot](./slot/)
 - [SnapScroller](./snap-scroller/)

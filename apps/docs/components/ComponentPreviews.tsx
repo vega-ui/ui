@@ -183,6 +183,7 @@ import {
   SelectValue,
   Separator,
   Sheet,
+  Skeleton,
   SheetClose,
   SheetContent,
   SheetHandle,
@@ -1355,6 +1356,19 @@ export const PREVIEWS: Record<string, Preview> = {
     ),
   },
   spinner: { node: <Spinner size={6} aria-label='Loading' /> },
+  skeleton: {
+    node: (
+      <div className={styles.row} aria-busy='true'>
+        <Skeleton asChild style={{ '--skeleton-radius': '50%' } as CSSProperties}>
+          <Avatar size='md'><AvatarFallback>DW</AvatarFallback></Avatar>
+        </Skeleton>
+        <div className={styles.list}>
+          <Text size={3} fontWeight={600}><Skeleton>Dana Whitfield</Skeleton></Text>
+          <Text size={2}><Skeleton>Product designer</Skeleton></Text>
+        </div>
+      </div>
+    ),
+  },
   attachment: {
     node: (
       <Attachment className={styles.wide}>
