@@ -51,6 +51,8 @@
 - [HelperText](./helper-text/)
 - [Icon](./icon/)
 - [IndexedSnapScroller](./indexed-snap-scroller/)
+- [Kbd](./kbd/)
+- [KbdShortcut](./kbd-shortcut/)
 - [Label](./label/)
 - [Link](./link/)
 - [Listbox](./listbox/)

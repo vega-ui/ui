@@ -1,0 +1,13 @@
+.kbd {
+    display: inline-block;
+    box-sizing: border-box;
+    min-width: 1lh;
+    padding: 0 .35em;
+    border-radius: calc(1lh * var(--br-ratio));
+    background-color: var(--fills-secondary);
+    text-align: center;
+    white-space: nowrap;
+
+    --t-color: var(--label-secondary);
+}
+
