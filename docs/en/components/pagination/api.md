@@ -7,8 +7,8 @@
 | Prop | Type | Default | Required | Description |
 | --- | --- | --- | --- | --- |
 | `ref` | `Ref<HTMLElement>` | — | No | Ref forwarded to the underlying `<nav>` element. |
-| `size` | `PaginationSize` | `'md'` | No | Size of the links and ellipses inside, unless one sets its own. |
-| `variant` | `PaginationVariant` | `'primary'` | No | Visual variant of the links and ellipses inside, unless one sets its own. |
+| `size` | `PaginationSize` | `'md'` | No | Size of the links inside, unless one sets its own. |
+| `variant` | `PaginationVariant` | `'primary'` | No | Visual variant of the links inside, unless one sets its own. |
 
 Also accepts all HTML attributes.
 <!-- AUTO-GENERATED:ROOT_API:end -->
@@ -18,9 +18,8 @@ Also accepts all HTML attributes.
 ## Child Parts
 
 - `PaginationList`: the `<ul>` of the row.
-- `PaginationItem`: one `<li>` around a link or a status text.
+- `PaginationItem`: one `<li>` around a link, the `…` of skipped pages or a status text.
 - `PaginationLink`: a link to a page, `<a>` by default, or with `asChild` a router link or a `<button>`.
-- `PaginationEllipsis`: an `<li aria-hidden>` that marks skipped pages, placed directly in `PaginationList`.
 
 ### `PaginationList`
 
@@ -59,33 +58,18 @@ Also accepts all `<a>` attributes.
 
 With `asChild`, the props of `PaginationLink` go to the child, and the child keeps its own behavior: a router link takes the address (`to`), a `<button type='button'>` takes `onClick` and `disabled`. A disabled link has no `href` and has `aria-disabled='true'`; both get the disabled look of `Button`.
 
-### `PaginationEllipsis`
-
-<!-- AUTO-GENERATED:PART_API:PaginationEllipsis:start -->
-| Prop | Type | Default | Required | Description |
-| --- | --- | --- | --- | --- |
-| `ref` | `Ref<HTMLLIElement>` | — | No | Ref forwarded to the underlying `<li>` element. |
-| `size` | `PaginationSize` | — | No | Size of the ellipsis. Defaults to the size of `Pagination`. |
-| `variant` | `PaginationVariant` | — | No | Visual variant of the ellipsis. Defaults to the variant of `Pagination`. |
-
-Also accepts all `<li>` attributes.
-<!-- AUTO-GENERATED:PART_API:PaginationEllipsis:end -->
-
-The content is `…` unless you pass `children`.
-
 ## Types
 
 - `PaginationProps`
 - `PaginationListProps`
 - `PaginationItemProps`
 - `PaginationLinkProps`
-- `PaginationEllipsisProps`
 - `PaginationSize`: `'xs' | 'sm' | 'md' | 'lg' | 'xl'`, the `Button` size scale
 - `PaginationVariant`: `'primary' | 'secondary'`
 
 ## State Model
 
-- `Pagination` owns no state. It only shares `size` and `variant` with the links and ellipses.
+- `Pagination` owns no state. It only shares `size` and `variant` with the links.
 - The current page, the boundaries and routing are owned by the parent feature: in the URL or in React state.
 - `PaginationLink current` sets `aria-current='page'` and the `fill` appearance.
 - At the boundaries the parent disables the arrow: a link without `href` and with `aria-disabled='true'`, or `disabled` on a `<button>` rendered through `asChild`.

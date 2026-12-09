@@ -24,7 +24,6 @@ import { ChevronLeftIcon, ChevronRightIcon } from '@vega-ui/icons';
 import {
   Icon,
   Pagination,
-  PaginationEllipsis,
   PaginationItem,
   PaginationLink,
   PaginationList,
@@ -85,7 +84,7 @@ export default function LinkBasedPagination() {
         </PaginationItem>
         {getPageItems(page, total, 0).map((item) => {
           if (typeof item === 'string') {
-            return <PaginationEllipsis key={item} />;
+            return <PaginationItem key={item} aria-hidden>…</PaginationItem>;
           }
 
           return (
@@ -132,7 +131,6 @@ import { ChevronLeftIcon, ChevronRightIcon } from '@vega-ui/icons';
 import {
   Icon,
   Pagination,
-  PaginationEllipsis,
   PaginationItem,
   PaginationLink,
   PaginationList,
@@ -178,7 +176,7 @@ export default function ButtonBasedPagination() {
         </PaginationItem>
         {getPageItems(page, total, 0).map((item) => {
           if (typeof item === 'string') {
-            return <PaginationEllipsis key={item} />;
+            return <PaginationItem key={item} aria-hidden>…</PaginationItem>;
           }
 
           return (
@@ -214,7 +212,7 @@ export default function ButtonBasedPagination() {
 Заметки по композиции:
 
 - вычисляйте элементы сами: первая и последняя страницы, текущая с соседями и маркер многоточия на месте каждого пропуска; `getPageItems` из примера — отправная точка
-- рендерите каждое число как `PaginationItem` с `PaginationLink`, а каждый маркер многоточия — как `PaginationEllipsis` прямо в `PaginationList`
+- рендерите каждое число как `PaginationItem` с `PaginationLink`, а каждый маркер многоточия — как `PaginationItem` с `aria-hidden` и `…`
 - добавьте стрелки на первую и последнюю страницу или форму перехода, если пользователю нужно попадать на далёкие страницы
 
 Компромиссы:
@@ -229,7 +227,6 @@ import {
   Button,
   Icon,
   Pagination,
-  PaginationEllipsis,
   PaginationItem,
   PaginationLink,
   PaginationList,
@@ -311,7 +308,7 @@ export default function TruncatedLargeRange() {
           </PaginationItem>
           {getPageItems(page, total, siblings).map((item) => {
             if (typeof item === 'string') {
-              return <PaginationEllipsis key={item} />;
+              return <PaginationItem key={item} aria-hidden>…</PaginationItem>;
             }
 
             return (

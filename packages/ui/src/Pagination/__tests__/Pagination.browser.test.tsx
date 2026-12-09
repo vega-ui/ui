@@ -3,7 +3,7 @@ import { afterEach, describe, expect, it } from 'vitest';
 import { cleanup, render, type RenderResult } from '@testing-library/react';
 
 import { Pagination } from '../Pagination';
-import { PaginationEllipsis, PaginationItem, PaginationLink, PaginationList } from '../components';
+import { PaginationItem, PaginationLink, PaginationList } from '../components';
 
 afterEach(cleanup);
 
@@ -64,23 +64,6 @@ describe('Pagination', () => {
       await expect.element(getLink(r, '2')).toHaveAttribute('data-size', 'lg');
       await expect.element(getLink(r, '2')).toHaveAttribute('data-variant', 'primary');
       await expect.element(getLink(r, '2')).toHaveAttribute('data-appearance', 'ghost');
-    });
-  });
-
-  describe('Accessibility', () => {
-    it('hides the ellipsis from assistive technologies', async () => {
-      const r = render(
-        <Pagination aria-label='Pages'>
-          <PaginationList>
-            <PaginationItem><PaginationLink href='?page=1'>1</PaginationLink></PaginationItem>
-            <PaginationEllipsis data-testid='ellipsis' />
-            <PaginationItem><PaginationLink href='?page=20'>20</PaginationLink></PaginationItem>
-          </PaginationList>
-        </Pagination>
-      );
-
-      await expect.element(r.getByTestId('ellipsis')).toHaveAttribute('aria-hidden', 'true');
-      expect(r.getAllByRole('listitem')).toHaveLength(2);
     });
   });
 });

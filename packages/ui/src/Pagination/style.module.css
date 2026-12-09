@@ -1,0 +1,32 @@
+.pagination:where([data-size='xs']) {
+    --pagination-link-size: var(--spacing-16);
+    --pagination-font-size: var(--font-size-2);
+}
+
+.pagination:where([data-size='sm']) {
+    --pagination-link-size: var(--spacing-18);
+    --pagination-font-size: var(--font-size-2);
+}
+
+.pagination:where([data-size='md']) {
+    --pagination-link-size: var(--spacing-21);
+    --pagination-font-size: var(--font-size-3);
+}
+
+.pagination:where([data-size='lg']) {
+    --pagination-link-size: var(--spacing-24);
+    --pagination-font-size: var(--font-size-4);
+}
+
+.pagination:where([data-size='xl']) {
+    --pagination-link-size: var(--spacing-26);
+    --pagination-font-size: var(--font-size-4);
+}
+
+.pagination:where([data-variant='primary']) {
+    --pagination-color: var(--color-primary-500);
+}
+
+.pagination:where([data-variant='secondary']) {
+    --pagination-color: var(--color-secondary-500);
+}

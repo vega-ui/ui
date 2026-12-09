@@ -4,7 +4,7 @@
 
 ### Basic: page window with ellipses
 
-The parent keeps the current page in state and builds the items with a local `getPageItems`: the first and last page, the current page, and a `PaginationEllipsis` for each gap; `siblings` of 0 and `size='sm'` keep the row within a phone screen. Pages and arrows are `<button type='button'>` rendered through `PaginationLink asChild`; the arrows take `disabled` at the boundaries.
+The parent keeps the current page in state and builds the items with a local `getPageItems`: the first and last page, the current page, and a `PaginationItem` with `aria-hidden` and `…` for each gap; `siblings` of 0 and `size='sm'` keep the row within a phone screen. Pages and arrows are `<button type='button'>` rendered through `PaginationLink asChild`; the arrows take `disabled` at the boundaries.
 
 <!-- example: pagination/button-based-pagination.tsx -->
 ```tsx
@@ -12,7 +12,6 @@ import { ChevronLeftIcon, ChevronRightIcon } from '@vega-ui/icons';
 import {
   Icon,
   Pagination,
-  PaginationEllipsis,
   PaginationItem,
   PaginationLink,
   PaginationList,
@@ -58,7 +57,7 @@ export default function ButtonBasedPagination() {
         </PaginationItem>
         {getPageItems(page, total, 0).map((item) => {
           if (typeof item === 'string') {
-            return <PaginationEllipsis key={item} />;
+            return <PaginationItem key={item} aria-hidden>…</PaginationItem>;
           }
 
           return (
@@ -95,7 +94,6 @@ import { ChevronLeftIcon, ChevronRightIcon } from '@vega-ui/icons';
 import {
   Icon,
   Pagination,
-  PaginationEllipsis,
   PaginationItem,
   PaginationLink,
   PaginationList,
@@ -156,7 +154,7 @@ export default function LinkBasedPagination() {
         </PaginationItem>
         {getPageItems(page, total, 0).map((item) => {
           if (typeof item === 'string') {
-            return <PaginationEllipsis key={item} />;
+            return <PaginationItem key={item} aria-hidden>…</PaginationItem>;
           }
 
           return (
@@ -298,7 +296,6 @@ import {
   Icon,
   Label,
   Pagination,
-  PaginationEllipsis,
   PaginationItem,
   PaginationLink,
   PaginationList,
@@ -355,7 +352,7 @@ export default function PageJumpForm() {
           </PaginationItem>
           {getPageItems(page, total, 0).map((item) => {
             if (typeof item === 'string') {
-              return <PaginationEllipsis key={item} />;
+              return <PaginationItem key={item} aria-hidden>…</PaginationItem>;
             }
 
             return (
@@ -678,7 +675,6 @@ import {
   Button,
   Icon,
   Pagination,
-  PaginationEllipsis,
   PaginationItem,
   PaginationLink,
   PaginationList,
@@ -760,7 +756,7 @@ export default function TruncatedLargeRange() {
           </PaginationItem>
           {getPageItems(page, total, siblings).map((item) => {
             if (typeof item === 'string') {
-              return <PaginationEllipsis key={item} />;
+              return <PaginationItem key={item} aria-hidden>…</PaginationItem>;
             }
 
             return (
@@ -805,7 +801,6 @@ import { ChevronLeftIcon, ChevronRightIcon } from '@vega-ui/icons';
 import {
   Icon,
   Pagination,
-  PaginationEllipsis,
   PaginationItem,
   PaginationLink,
   PaginationList,
@@ -853,7 +848,7 @@ export default function RtlPagination() {
         </PaginationItem>
         {getPageItems(page, total, 0).map((item) => {
           if (typeof item === 'string') {
-            return <PaginationEllipsis key={item} />;
+            return <PaginationItem key={item} aria-hidden>…</PaginationItem>;
           }
 
           return (

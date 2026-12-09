@@ -6,18 +6,16 @@
 
 ## Summary
 
-`Pagination` is a [compound component](../../glossary.md#compound-component) for paged navigation: a `<nav>` landmark with a list of links to the pages of content. It shares `size` and `variant` with the links and ellipses inside and keeps no page state: the app owns the current page, in the URL or in React state. Which pages to show when there are too many to list is up to the app.
+`Pagination` is a [compound component](../../glossary.md#compound-component) for paged navigation: a `<nav>` landmark with a list of links to the pages of content. It shares `size` and `variant` with the links inside and keeps no page state: the app owns the current page, in the URL or in React state. Which pages to show when there are too many to list is up to the app.
 
 ## Imports
 
 ```tsx
 import {
   Pagination,
-  PaginationEllipsis,
   PaginationItem,
   PaginationLink,
   PaginationList,
-  type PaginationEllipsisProps,
   type PaginationItemProps,
   type PaginationLinkProps,
   type PaginationListProps,
@@ -33,7 +31,6 @@ import {
 - `PaginationListProps`
 - `PaginationItemProps`
 - `PaginationLinkProps`
-- `PaginationEllipsisProps`
 - `PaginationSize`
 - `PaginationVariant`
 
@@ -98,7 +95,6 @@ import { ChevronLeftIcon, ChevronRightIcon } from '@vega-ui/icons';
 import {
   Icon,
   Pagination,
-  PaginationEllipsis,
   PaginationItem,
   PaginationLink,
   PaginationList,
@@ -152,7 +148,7 @@ export function MyPagination({ page, total, getHref, siblings = 1, previousLabel
         </PaginationItem>
         {getPageItems(page, total, siblings).map((item) => {
           if (typeof item === 'string') {
-            return <PaginationEllipsis key={item} />;
+            return <PaginationItem key={item} aria-hidden>…</PaginationItem>;
           }
 
           return (
@@ -216,7 +212,7 @@ export default function Recipe() {
 
 ## Optional Parts
 
-- `PaginationEllipsis`: an `<li aria-hidden>` that marks skipped pages in a truncated range; it goes directly in `PaginationList`
+- a `PaginationItem` with `aria-hidden` and `…` that marks skipped pages in a truncated range; `PaginationItem` gives it the font, color and width of a link, so the row does not shift when it replaces a page
 - `Text` from `@vega-ui/react` for a status such as `Page 3 of 20`, inside a `PaginationItem` or outside the list
 
 ## Composition Order
@@ -224,13 +220,13 @@ export default function Recipe() {
 1. `Pagination`
 2. `PaginationList`
 3. repeated `PaginationItem`, each with one `PaginationLink` or `Text` inside
-4. `PaginationEllipsis` directly in `PaginationList`, between the items where pages are skipped
+4. a `PaginationItem` with `aria-hidden` and `…` between the items where pages are skipped
 
 ## Variants
 
 - Size: `xs`, `sm`, `md`, `lg` or `xl` on the `Button` scale, `md` by default
 - Variant: `primary` or `secondary`, `primary` by default
-- `size` and `variant` are set on `Pagination` and can be overridden on each `PaginationLink` and `PaginationEllipsis`
+- `size` and `variant` are set on `Pagination` and can be overridden on each `PaginationLink`
 - Appearance: `fill` for the current page and `transparent` for the others; `appearance` on `PaginationLink` overrides it
 - Interaction model: `<a href>` by default, a router link or a `<button type='button'>` through `asChild`
 
@@ -257,7 +253,7 @@ export default function Recipe() {
 
 - Leaving `Pagination` or icon-only links without `aria-label`.
 - Putting a `PaginationLink` directly in `PaginationList` without `PaginationItem`.
-- Wrapping `PaginationEllipsis` in `PaginationItem`: it already renders its own `<li>`.
+- Leaving the ellipsis item without `aria-hidden`: screen readers announce it as one more list item.
 - Giving the address to `PaginationLink` when it renders a router link through `asChild`: the address goes on the child.
 - Rendering a `<button>` through `asChild` without `type='button'` inside a form.
 - Forgetting disabled behavior at page boundaries.

@@ -1,7 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Pagination, PaginationProps } from './Pagination';
 import {
-  PaginationEllipsis,
   PaginationItem,
   PaginationLink,
   PaginationList,
@@ -16,7 +15,6 @@ const meta = {
     PaginationList,
     PaginationItem,
     PaginationLink,
-    PaginationEllipsis,
   },
   parameters: {
     layout: 'centered',
@@ -54,7 +52,7 @@ const meta = {
         <PaginationItem>
           <PaginationLink href='?page=3'>3</PaginationLink>
         </PaginationItem>
-        <PaginationEllipsis />
+        <PaginationItem aria-hidden>…</PaginationItem>
         <PaginationItem>
           <PaginationLink href='?page=10'>10</PaginationLink>
         </PaginationItem>
@@ -98,7 +96,7 @@ export const LinkStates: Story = {
         <PaginationItem>
           <PaginationLink href='?page=2' appearance='ghost'>2</PaginationLink>
         </PaginationItem>
-        <PaginationEllipsis />
+        <PaginationItem aria-hidden>…</PaginationItem>
         <PaginationItem>
           <PaginationLink href='?page=1235'>1235</PaginationLink>
         </PaginationItem>
@@ -120,7 +118,7 @@ export const Matrix: Story = {
           <PaginationList>
             <PaginationItem><PaginationLink href='?page=1' current>1</PaginationLink></PaginationItem>
             <PaginationItem><PaginationLink href='?page=2'>2</PaginationLink></PaginationItem>
-            <PaginationEllipsis />
+            <PaginationItem aria-hidden>…</PaginationItem>
             <PaginationItem><PaginationLink href='?page=9'>9</PaginationLink></PaginationItem>
             <PaginationItem>
               <PaginationLink href='?page=2' aria-label='Next page'>

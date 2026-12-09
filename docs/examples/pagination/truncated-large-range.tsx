@@ -3,7 +3,6 @@ import {
   Button,
   Icon,
   Pagination,
-  PaginationEllipsis,
   PaginationItem,
   PaginationLink,
   PaginationList,
@@ -85,7 +84,7 @@ export default function TruncatedLargeRange() {
           </PaginationItem>
           {getPageItems(page, total, siblings).map((item) => {
             if (typeof item === 'string') {
-              return <PaginationEllipsis key={item} />;
+              return <PaginationItem key={item} aria-hidden>…</PaginationItem>;
             }
 
             return (

@@ -2,6 +2,8 @@
 
 import { FC, HTMLAttributes, Ref } from 'react';
 import { PaginationProvider } from './contexts';
+import style from './style.module.css'
+import { csx } from '@vega-ui/utils';
 import { PaginationSize, PaginationVariant } from './types';
 
 export interface PaginationProps extends HTMLAttributes<HTMLElement> {
@@ -11,12 +13,12 @@ export interface PaginationProps extends HTMLAttributes<HTMLElement> {
   ref?: Ref<HTMLElement>
 
   /**
-   * Size of the links and ellipses inside, unless one sets its own.
+   * Size of the links inside, unless one sets its own.
    */
   size?: PaginationSize
 
   /**
-   * Visual variant of the links and ellipses inside, unless one sets its own.
+   * Visual variant of the links inside, unless one sets its own.
    */
   variant?: PaginationVariant
 }
@@ -24,13 +26,14 @@ export interface PaginationProps extends HTMLAttributes<HTMLElement> {
 /** Pagination is a `<nav>` landmark with links between the pages of content, commonly used in lists, tables, or search results. Name it with `aria-label` */
 export const Pagination: FC<PaginationProps> = ({
   children,
+  className,
   size = 'md',
   variant = 'primary',
   ...props
 }) => {
   return (
     <PaginationProvider variant={variant} size={size}>
-      <nav {...props}>
+      <nav className={csx(style.pagination, className)} data-size={size} data-variant={variant} {...props}>
         {children}
       </nav>
     </PaginationProvider>

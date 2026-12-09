@@ -89,4 +89,4 @@
 
 ### Исправление
 
-Рендерите его через `PaginationEllipsis` прямо в `PaginationList`. Он скрыт через `aria-hidden` и не реагирует на указатель.
+Рендерите его простым `…` в `PaginationItem` с `aria-hidden`, а не как `PaginationLink` или `Button`.
