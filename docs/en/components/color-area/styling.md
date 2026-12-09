@@ -23,7 +23,7 @@ The root draws the square from three layers: a black gradient upwards, a white g
 
 ## State And Variant Interaction
 
-- While its inputs are disabled, by `disabled` or a disabled `<fieldset>`, the area turns gray at `opacity: 0.4`; select it with `[data-color-area]:has(input:disabled)`. Presses are ignored without any CSS.
+- While its inputs are disabled, by `disabled` or a disabled `<fieldset>`, the area turns gray with `filter: grayscale(1)` and dims with `opacity: var(--disabled-opacity)`; select it with `[data-color-area]:has(input:disabled)`. Presses are ignored without any CSS.
 - `[data-color-area]:has(input:focus-visible)` puts a `--focus-color` outline on the thumb.
 - A `width` or `inline-size` on the root overrides `--color-area-size`; set both `width` and `height` for a rectangle.
 

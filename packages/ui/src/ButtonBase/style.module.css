@@ -29,11 +29,16 @@
 .buttonBase:disabled,
 .buttonBase:is([aria-disabled='true'], [data-disabled='true']) {
     cursor: not-allowed;
+    opacity: var(--disabled-opacity);
 }
 
 .buttonBase:focus-visible {
     outline-offset: 0;
     outline: 3px solid var(--focus-color);
+}
+
+.buttonBase:is([aria-disabled='true'], [data-disabled='true']):focus-visible {
+    opacity: 1;
 }
 
 .buttonBase:not(:disabled):not(:is([aria-disabled='true'], [data-disabled='true'])):hover {
@@ -68,12 +73,6 @@
     --button-border-color-active: transparent;
 }
 
-.buttonBase:where([data-variant='primary'][data-appearance='fill']):disabled,
-.buttonBase:where([data-variant='primary'][data-appearance='fill']):is([aria-disabled='true'], [data-disabled='true']) {
-    --button-background-color: var(--disable-background-color);
-    --button-color: var(--disable-text-color);
-}
-
 /* Primary Outline */
 
 .buttonBase:where([data-variant='primary'][data-appearance='outline']) {
@@ -88,13 +87,6 @@
     --button-background-color: transparent;
     --button-background-color-hover: oklch(from var(--color-primary-500) l calc(c + var(--button-chroma-ratio)) h / 0.10);
     --button-background-color-active: oklch(from var(--color-primary-500) l calc(c + var(--button-chroma-ratio)) h / 0.15);
-}
-
-.buttonBase:where([data-variant='primary'][data-appearance='outline']):disabled,
-.buttonBase:where([data-variant='primary'][data-appearance='outline']):is([aria-disabled='true'], [data-disabled='true']) {
-    --button-border-color: var(--disable-border-color);
-    --button-color: var(--disable-text-color);
-    --button-background-color: transparent;
 }
 
 /* Primary Ghost */
@@ -113,12 +105,6 @@
     --button-background-color-active: oklch(from var(--color-primary-500) l calc(c + var(--button-chroma-ratio)) h / 0.20);
 }
 
-.buttonBase:where([data-variant='primary'][data-appearance='ghost']):disabled,
-.buttonBase:where([data-variant='primary'][data-appearance='ghost']):is([aria-disabled='true'], [data-disabled='true']) {
-    --button-background-color: var(--disable-background-color);
-    --button-color: var(--disable-text-color);
-}
-
 /* Primary Transparent */
 
 .buttonBase:where([data-variant='primary'][data-appearance='transparent']) {
@@ -133,12 +119,6 @@
     --button-background-color: transparent;
     --button-background-color-hover: oklch(from var(--color-primary-500) l calc(c + var(--button-chroma-ratio)) h / 0.10);
     --button-background-color-active: oklch(from var(--color-primary-500) l calc(c + var(--button-chroma-ratio)) h / 0.15);
-}
-
-.buttonBase:where([data-variant='primary'][data-appearance='transparent']):disabled,
-.buttonBase:where([data-variant='primary'][data-appearance='transparent']):is([aria-disabled='true'], [data-disabled='true']) {
-    --button-color: var(--disable-text-color);
-    --button-background-color: transparent;
 }
 
 /* Secondary Fill */
@@ -161,12 +141,6 @@
     --button-border-color-active: transparent;
 }
 
-.buttonBase:where([data-variant='secondary'][data-appearance='fill']):disabled,
-.buttonBase:where([data-variant='secondary'][data-appearance='fill']):is([aria-disabled='true'], [data-disabled='true']) {
-    --button-background-color: var(--disable-background-color);
-    --button-color: var(--disable-text-color);
-}
-
 /* Secondary Outline */
 
 .buttonBase:where([data-variant='secondary'][data-appearance='outline']) {
@@ -181,13 +155,6 @@
     --button-background-color: transparent;
     --button-background-color-hover: oklch(from var(--color-secondary-500) l calc(c + var(--button-chroma-ratio)) h / 0.10);
     --button-background-color-active: oklch(from var(--color-secondary-500) l calc(c + var(--button-chroma-ratio)) h / 0.15);
-}
-
-.buttonBase:where([data-variant='secondary'][data-appearance='outline']):disabled,
-.buttonBase:where([data-variant='secondary'][data-appearance='outline']):is([aria-disabled='true'], [data-disabled='true']) {
-    --button-border-color: var(--disable-border-color);
-    --button-color: var(--disable-text-color);
-    --button-background-color: transparent;
 }
 
 /* Secondary Ghost */
@@ -206,12 +173,6 @@
     --button-background-color-active: oklch(from var(--color-secondary-500) l calc(c + var(--button-chroma-ratio)) h / 0.20);
 }
 
-.buttonBase:where([data-variant='secondary'][data-appearance='ghost']):disabled,
-.buttonBase:where([data-variant='secondary'][data-appearance='ghost']):is([aria-disabled='true'], [data-disabled='true']) {
-    --button-background-color: var(--disable-background-color);
-    --button-color: var(--disable-text-color);
-}
-
 /* Secondary Transparent */
 
 .buttonBase:where([data-variant='secondary'][data-appearance='transparent']) {
@@ -226,10 +187,4 @@
     --button-background-color: transparent;
     --button-background-color-hover: oklch(from var(--color-secondary-500) l calc(c + var(--button-chroma-ratio)) h / 0.10);
     --button-background-color-active: oklch(from var(--color-secondary-500) l calc(c + var(--button-chroma-ratio)) h / 0.15);
-}
-
-.buttonBase:where([data-variant='secondary'][data-appearance='transparent']):disabled,
-.buttonBase:where([data-variant='secondary'][data-appearance='transparent']):is([aria-disabled='true'], [data-disabled='true']) {
-    --button-color: var(--disable-text-color);
-    --button-background-color: transparent;
 }

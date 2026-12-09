@@ -76,8 +76,8 @@
 }
 
 .tab:disabled {
-    color: var(--disable-label-text-color);
     cursor: not-allowed;
+    opacity: var(--disabled-opacity);
 }
 
 @supports not (anchor-name: --tabs-selected) {

@@ -25,7 +25,7 @@
 
 .item:disabled {
     cursor: not-allowed;
-    opacity: 0.4;
+    opacity: var(--disabled-opacity);
 }
 
 .item:is([aria-invalid='true'], :user-invalid) {

@@ -38,14 +38,6 @@
     --label-tertiary: var(--color-gray-500);
     --label-quaternary: var(--color-gray-300);
 
-    /* ============================================
-                           DISABLE
-    ============================================ */
-
-    --disable-text-color: var(--label-secondary);
-    --disable-background-color: var(--fills-secondary);
-    --disable-label-text-color: var(--label-tertiary);
-    --disable-border-color: var(--fills-secondary);
 
     /* ============================================
                            SEPARATORS

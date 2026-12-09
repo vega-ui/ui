@@ -30,7 +30,7 @@
 
 - `:focus` on an item uses `--menu-item-background-color-focus`. Under `forced-colors: active` the focused item gets a `Highlight` outline instead.
 - `:active` uses `--menu-item-background-color-active`, except on a disabled item.
-- `[aria-disabled="true"]` uses the disabled label color, a `not-allowed` cursor and a neutral focus background.
+- `[aria-disabled="true"]` keeps the item colors and dims it with `opacity: var(--disabled-opacity)`, with a `not-allowed` cursor and a neutral focus background.
 - `[aria-checked="true"]` or `[data-checked="true"]` marks a checked checkbox or radio item and shows its `MenuItemIndicator`.
 - `size` sets `data-size` on the content and the items: `xs`, `sm`, `md`, `lg` or `xl`, with a smaller or larger item height and font size.
 - `placement` sets `data-side` (`top`, `right`, `bottom` or `left`) and `data-align` (`start`, `center` or `end`) on the content; they choose the `position-area` and the side the menu scales from.

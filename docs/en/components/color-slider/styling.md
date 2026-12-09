@@ -33,7 +33,7 @@
 ## State And Variant Interaction
 
 - `size` maps to `--slider-size`, like `Slider`.
-- `disabled` turns the slider gray at `opacity: 0.4`, like a disabled `ColorArea`.
+- `disabled` turns the slider gray with `filter: grayscale(1)` and dims it with `--disabled-opacity` like any `Slider`, as a disabled `ColorArea` looks.
 - `orientation='vertical'` turns the gradient to run from the bottom up.
 
 ## Examples

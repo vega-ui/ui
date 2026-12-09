@@ -9,7 +9,7 @@ export default function UnavailableLinkAsText() {
       <p style={{ margin: 0 }}>
         {ready && <Link href='/reports/2024-q4.pdf'>Download the Q4 report</Link>}
         {!ready && (
-          <span style={{ color: 'var(--disable-text-color)' }}>
+          <span style={{ color: 'var(--label-tertiary)' }}>
             Q4 report is being generated and will be available in about 5 minutes
           </span>
         )}

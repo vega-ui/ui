@@ -49,7 +49,7 @@
 
 /* textArea/hover */
 
-.textarea:hover {
+.textarea:not(:disabled):hover {
     background-color: var(--fills-tertiary-hover);
 }
 
@@ -70,10 +70,5 @@
 
 .textarea:disabled {
     cursor: not-allowed;
-    color: var(--disable-text-color);
-    background-color: var(--disable-background-color);
-}
-
-.textarea:disabled::placeholder {
-    color: var(--disable-label-text-color);
+    opacity: var(--disabled-opacity);
 }

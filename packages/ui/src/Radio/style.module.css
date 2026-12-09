@@ -60,16 +60,7 @@
 
 .radio:disabled {
     cursor: not-allowed;
-    background-color: var(--disable-background-color);
-    --radio-border-color: transparent;
-    --radio-border-color-hover: transparent;
-    --radio-border-color-active: transparent;
-}
-
-.radio:checked:disabled {
-    --radio-border-color: var(--disable-text-color);
-    --radio-border-color-hover: var(--disable-text-color);
-    --radio-border-color-active: var(--disable-text-color);
+    opacity: var(--disabled-opacity);
 }
 
 /* focus */

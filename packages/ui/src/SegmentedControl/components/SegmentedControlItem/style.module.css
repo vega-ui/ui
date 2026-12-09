@@ -65,11 +65,11 @@
 }
 
 .item:where([data-disabled='true']) {
-    --item-color: var(--disable-label-text-color);
     --item-background-color-hover: transparent;
     --item-background-color-active: transparent;
 
     cursor: not-allowed;
+    opacity: var(--disabled-opacity);
 }
 
 .item:not([data-disabled='true']):hover {
@@ -87,10 +87,6 @@
 
     .item:where([data-variant='secondary']) {
         --item-indicator-color: var(--color-secondary-500);
-    }
-
-    .item:where([data-disabled='true']) {
-        --item-indicator-color: var(--disable-background-color);
     }
 
     .item:where(:has(input[type='radio']:checked)) {

@@ -8,6 +8,7 @@
 
 | Variable | Used By | Purpose |
 | --- | --- | --- |
+| `--disabled-opacity` | `AccordionTrigger` | Dimming of a disabled trigger. |
 | `--focus-color` | `AccordionTrigger` | Focus outline color. |
 | `--spacing-4` | `AccordionContent` | Open content bottom spacing. |
 | `--spacing-6`, `--spacing-7`, `--spacing-8` | `AccordionTrigger` | Size-driven trigger padding. |
@@ -24,6 +25,7 @@
 
 - Size variants map to different trigger paddings.
 - Open state mostly affects icon rotation and content spacing rather than colors.
+- `:disabled` on a trigger keeps its colors and dims it with `opacity: var(--disabled-opacity)`.
 - Rich trigger content should preserve spacing and full-width alignment even when badges or counters are added.
 
 ## Examples

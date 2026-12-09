@@ -37,7 +37,7 @@ The separator uses size-specific width tokens and a 1px line.
 - size changes slot dimensions and type scale
 - active state changes outline color
 - placeholder state changes slot text color
-- disabled and error states remap slot colors without changing layout; the error state follows `aria-invalid='true'`, `:user-invalid` or `[data-user-edited]:invalid` on `PinFieldInput`
+- a disabled slot keeps its colors, is dimmed with `opacity: var(--disabled-opacity)` and has no hover fill; the error state remaps slot colors without changing layout; the error state follows `aria-invalid='true'`, `:user-invalid` or `[data-user-edited]:invalid` on `PinFieldInput`
 
 `PinField` writes the text of `PinFieldInput` itself, and Chromium and WebKit do not count that text as an edit of the user, so the input does not match `:user-invalid` after it. In your own CSS, pair `:user-invalid` with `[data-user-edited]:invalid`:
 

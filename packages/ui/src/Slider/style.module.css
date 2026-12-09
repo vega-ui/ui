@@ -64,6 +64,9 @@
 }
 
 .slider:where(:not(:has([data-slider-thumb] > input:enabled))) {
-    --slider-range-color: var(--disable-label-text-color);
-    --slider-thumb-border-color: var(--disable-label-text-color);
+    opacity: var(--disabled-opacity);
+}
+
+.slider:where(:not(:has([data-slider-thumb] > input:enabled))) * {
+    --disabled-opacity: 1;
 }

@@ -56,10 +56,11 @@
 }
 
 .fileTargetArea:where([data-disabled]) {
-  --text-color: var(--disable-text-color);
-  color: var(--disable-text-color);
-  border-color: transparent;
-  background-color: var(--disable-background-color);
+  opacity: var(--disabled-opacity);
+}
+
+.fileTargetArea:where([data-disabled]) * {
+  --disabled-opacity: 1;
 }
 
 .fileTargetWell {

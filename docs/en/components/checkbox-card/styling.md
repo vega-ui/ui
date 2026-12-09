@@ -2,7 +2,7 @@
 
 ## Overview
 
-`CheckboxCard` builds on `Card` and adds a small card-specific styling layer for orientation, hover, checked, indeterminate, and disabled border treatment.
+`CheckboxCard` builds on `Card` and adds a small card-specific styling layer for orientation, hover, checked and indeterminate border treatment, and the dimmed disabled state.
 
 ## Public CSS Variables
 
@@ -15,7 +15,7 @@
 
 ### Root
 
-The root `.checkboxCard` element owns orientation, hover, active, checked, and disabled border styling.
+The root `.checkboxCard` element owns orientation, hover, active and checked border styling, and the disabled opacity.
 
 ### Content
 
@@ -30,7 +30,7 @@ The control visuals are driven by the composed checkbox-card control parts.
 - `data-orientation='vertical' | 'horizontal'` changes layout direction and spacing.
 - `data-variant='primary' | 'secondary'` changes checked and indeterminate border color.
 - `:has(input[type='checkbox']:checked)` and `:has(...:indeterminate)` drive selected border state.
-- Disabled state remaps the border color to disabled theme tokens.
+- A disabled checkbox dims the whole card with `opacity: var(--disabled-opacity)` and turns off the hover and active borders. Inside, the card sets `--disabled-opacity: 1`, so the checkbox is not dimmed twice.
 - `aria-invalid='true'` on `CheckboxCardControlInput` or its `:user-invalid`, for example a `required` card left unchecked after a submit attempt, sets `--card-border-color` to `--color-error`. The component never sets `aria-invalid` itself.
 
 ## Examples

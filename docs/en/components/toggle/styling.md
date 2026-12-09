@@ -18,7 +18,7 @@
 
 - Released: the variables of `secondary` `transparent`, a transparent background with the color of the label.
 - Pressed: the variables of `primary` `ghost`, a tint of `--color-primary-500` behind a primary text and icon.
-- Disabled: the disabled colors of the button, in both states.
+- Disabled: the colors of the current state, pressed or not, dimmed like a disabled `Button`.
 
 ## State And Variant Interaction
 

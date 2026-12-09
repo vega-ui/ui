@@ -70,7 +70,7 @@
 
 /* slot/hover */
 
-.slot:hover {
+.slot:not([data-disabled='true']):hover {
     background-color: var(--fills-tertiary-hover);
 }
 
@@ -88,21 +88,13 @@
 
 .slot:where([data-disabled='true']) {
     cursor: not-allowed;
-    background-color: var(--disable-background-color);
-    color: var(--disable-text-color);
-    transition: background-color var(--transition-state-delay) ease-in-out;
+    opacity: var(--disabled-opacity);
 }
 
 /* placeholder */
 
 .slot:where([data-placeholder='true']) {
     color: var(--label-tertiary);
-}
-
-/* placeholder/disable */
-
-.slot:where([data-disabled='true'][data-placeholder='true']) {
-    color: var(--disable-label-text-color);
 }
 
 @keyframes cursor-blink {

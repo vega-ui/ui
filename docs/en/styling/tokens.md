@@ -11,6 +11,7 @@ The package entrypoint [packages/tokens/src/index.css](../../../packages/tokens/
 - `animations.css`
 - `shadows.css`
 - `layers.css`
+- `states.css`
 
 ## Token Categories
 
@@ -23,6 +24,7 @@ The token package provides raw building blocks, not component behavior.
 - animations: motion timing and transition tokens
 - shadows: elevation and surface shadow tokens
 - layers: z-index and layer ordering tokens
+- states: `--disabled-opacity`, the opacity of disabled controls
 
 ## Scales And Roundness
 
@@ -33,6 +35,16 @@ The token package provides raw building blocks, not component behavior.
 ```css
 :root {
   --br-ratio: 0.5;
+}
+```
+
+## Disabled State
+
+A disabled control keeps the look of its variant and is dimmed with `opacity: var(--disabled-opacity)`, `0.6` by default; hover and press styles do not apply. A button with `aria-disabled` stays focusable, so it returns to full opacity while it shows the focus ring. Containers that dim themselves, such as `TextField`, `CheckboxCard`, `Slider` and a `WheelPicker` column, reset `--disabled-opacity` to `1` for their descendants, so a disabled part inside a disabled container is not dimmed twice. Set the variable on `:root` to change the strength everywhere, or on a class or a parent to change it for one area.
+
+```css
+:root {
+  --disabled-opacity: 0.5;
 }
 ```
 

@@ -74,11 +74,6 @@
 }
 
 .option:where([aria-disabled='true']) {
-    --option-color: var(--disable-label-text-color);
-
     cursor: not-allowed;
-}
-
-.option:where([aria-disabled='true'][aria-selected='true']) {
-    --option-background-color: var(--disable-background-color);
+    opacity: var(--disabled-opacity);
 }

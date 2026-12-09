@@ -22,18 +22,22 @@
     gap: var(--spacing-16);
 }
 
-.checkboxCard:hover,
+.checkboxCard:not(:has(input[type='checkbox']:disabled)):hover,
 .checkboxCard:has(:focus-visible) {
     --card-border-color: var(--border-color-hover);
 }
 
-.checkboxCard:active {
+.checkboxCard:not(:has(input[type='checkbox']:disabled)):active {
     --card-border-color: var(--border-color-active);
 }
 
 .checkboxCard:has(input[type='checkbox']:disabled) {
-    --card-border-color: var(--disable-border-color);
     cursor: not-allowed;
+    opacity: var(--disabled-opacity);
+}
+
+.checkboxCard:has(input[type='checkbox']:disabled) * {
+    --disabled-opacity: 1;
 }
 
 .checkboxCard:where([data-variant='primary']):has(input[type='checkbox']:checked),

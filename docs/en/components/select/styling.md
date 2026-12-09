@@ -57,7 +57,7 @@ State behavior in source:
 
 - `field` variant uses `--fills-tertiary` and `--fills-tertiary-hover`
 - focus and open states use `--color-primary-500`
-- disabled state remaps icon, placeholder, and value colors to disabled tokens
+- disabled keeps the icon, placeholder and value colors, dims the combobox with `opacity: var(--disabled-opacity)` and turns off the hover fill
 
 ### Value
 
@@ -96,7 +96,7 @@ It also depends on global surface tokens. The list is glass, `--surface-floating
 
 - `data-variant`
 - global surface tokens
-- focus and disabled tokens
+- the focus token and `--disabled-opacity`
 
 That means:
 

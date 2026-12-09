@@ -14,11 +14,7 @@
 
 .value:where([data-disabled]) {
     cursor: not-allowed;
-    color: var(--disable-text-color);
-}
-
-.value:where([data-disabled][data-placeholder]) {
-    color: var(--disable-label-text-color);
+    opacity: var(--disabled-opacity);
 }
 
 .value:where([data-size='xs']) {

@@ -62,8 +62,8 @@
 .item:where([aria-disabled='true']) {
     --menu-item-background-color-focus: var(--fills-secondary);
 
-    color: var(--disable-label-text-color);
     cursor: not-allowed;
+    opacity: var(--disabled-opacity);
 }
 
 @media (forced-colors: active) {

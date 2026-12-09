@@ -23,7 +23,7 @@ The root is a wrapping flex row of swatches. Every `ColorSwatchPickerItem` is a 
 
 - `:checked` draws a gap in `--background-color` and a ring in `--color-swatch-ring` around the swatch.
 - `:focus-visible` draws the focus outline outside the ring, so a checked focused swatch shows both.
-- `:disabled` dims the swatch and shows the `not-allowed` cursor.
+- `:disabled` dims the swatch with `opacity: var(--disabled-opacity)` and shows the `not-allowed` cursor.
 - `data-empty` marks a "no color" swatch, `value=''`: it draws a diagonal `--label-tertiary` line over `--background-color` instead of the color, and its checked ring is `--label-tertiary`. Style `[data-empty]` to draw it differently.
 - `aria-invalid='true'` or `:user-invalid` turns the ring of a checked swatch red and draws a 2px inset red line on every unchecked one, so a required picker with nothing picked shows the error too. Still show the error as text.
 

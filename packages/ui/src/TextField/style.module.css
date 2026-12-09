@@ -37,7 +37,7 @@
 
 /* textField/hover */
 
-.field:has(input:hover) {
+.field:has(input:enabled:hover) {
     background-color: var(--fills-tertiary-hover);
 }
 
@@ -58,5 +58,9 @@
 
 .field:has(input:disabled) {
     cursor: not-allowed;
-    background-color: var(--disable-background-color);
+    opacity: var(--disabled-opacity);
+}
+
+.field:has(input:disabled) * {
+    --disabled-opacity: 1;
 }

@@ -23,7 +23,7 @@
 
 ## Взаимодействие состояний и вариантов
 
-- Пока её input отключены, через `disabled` или отключённый `<fieldset>`, область серая с `opacity: 0.4`; выбирайте её селектором `[data-color-area]:has(input:disabled)`. Нажатия игнорируются и без CSS.
+- Пока её input отключены, через `disabled` или отключённый `<fieldset>`, область становится серой через `filter: grayscale(1)` и приглушается через `opacity: var(--disabled-opacity)`; выбирайте её селектором `[data-color-area]:has(input:disabled)`. Нажатия игнорируются и без CSS.
 - `[data-color-area]:has(input:focus-visible)` добавляет бегунку обводку `--focus-color`.
 - `width` или `inline-size` на корне переопределяют `--color-area-size`; для прямоугольника задайте и `width`, и `height`.
 

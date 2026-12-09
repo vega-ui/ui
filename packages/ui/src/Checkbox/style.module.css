@@ -67,11 +67,7 @@
 
 .checkbox:has(input[type='checkbox']:disabled) {
     cursor: not-allowed;
-    --checkbox-background-color: var(--disable-background-color);
-    --checkbox-border-color: var(--disable-background-color);
-    --checkbox-border-color-hover: var(--disable-background-color);
-    --checkbox-border-color-active: var(--disable-background-color);
-    --checkbox-color: var(--disable-text-color);
+    opacity: var(--disabled-opacity);
 }
 
 /* focus */

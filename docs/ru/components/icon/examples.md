@@ -239,7 +239,7 @@ export default function MutedControlIcon() {
           <Icon><Trash2Icon /></Icon>
         </Button>
       </div>
-      <p style={{ display: 'flex', alignItems: 'center', gap: 'var(--spacing-3)', margin: 0, color: 'var(--disable-text-color)', fontSize: 'var(--font-size-2)' }}>
+      <p style={{ display: 'flex', alignItems: 'center', gap: 'var(--spacing-3)', margin: 0, color: 'var(--label-tertiary)', fontSize: 'var(--font-size-2)' }}>
         <Icon size='xs' style={{ flexShrink: 0 }}><LockIcon /></Icon>
         Branding is managed by your organization admin
       </p>

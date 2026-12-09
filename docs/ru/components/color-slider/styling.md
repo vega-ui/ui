@@ -33,7 +33,7 @@
 ## Взаимодействие состояний и вариантов
 
 - `size` задаёт `--slider-size`, как у `Slider`.
-- `disabled` делает слайдер серым с `opacity: 0.4`, как отключённую `ColorArea`.
+- `disabled` делает слайдер серым через `filter: grayscale(1)` и приглушает его через `--disabled-opacity`, как любой `Slider`, — так же выглядит отключённая `ColorArea`.
 - `orientation='vertical'` разворачивает градиент снизу вверх.
 
 ## Примеры
