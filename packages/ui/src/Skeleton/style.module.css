@@ -1,0 +1,44 @@
+.skeleton[data-loading] {
+    color: transparent;
+    background-color: var(--skeleton-color, var(--fills-primary));
+    background-image: none;
+    border-color: transparent;
+    border-radius: var(--skeleton-radius, var(--radius-1));
+    box-shadow: none;
+    outline: none;
+    cursor: default;
+    user-select: none;
+    pointer-events: none;
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+
+    animation:
+        skeleton-appear var(--transition-state-delay) ease-out .3s backwards,
+        skeleton-pulse 1s ease-in-out .3s infinite alternate;
+}
+
+.skeleton[data-loading] * {
+    visibility: hidden;
+}
+
+.skeleton[data-loading]:where(:empty) {
+    display: inline-block;
+}
+
+@keyframes skeleton-appear {
+    from {
+        opacity: 0;
+    }
+}
+
+@keyframes skeleton-pulse {
+    to {
+        background-color: var(--skeleton-pulse-color, var(--fills-secondary));
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .skeleton[data-loading] {
+        animation: skeleton-appear var(--transition-state-delay) ease-out .3s backwards;
+    }
+}

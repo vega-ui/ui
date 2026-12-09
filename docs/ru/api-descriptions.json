@@ -3659,6 +3659,18 @@
     "en": "Ref forwarded to the underlying trigger element. Useful for focus management or external control.",
     "ru": "Ref, передаваемый на нижележащий элемент триггера. Полезен для управления фокусом или внешнего управления."
   },
+  "Skeleton.asChild": {
+    "en": "If true, the placeholder is drawn on the child element instead of a `<span>`.",
+    "ru": "Если true, заглушка рисуется на дочернем элементе, а не на `<span>`."
+  },
+  "Skeleton.loading": {
+    "en": "While true, the content is covered by a placeholder, hidden from assistive technologies and made inert. Defaults to `true`.",
+    "ru": "Пока true, содержимое закрыто заглушкой, скрыто от вспомогательных технологий и неактивно (`inert`). По умолчанию `true`."
+  },
+  "Skeleton.ref": {
+    "en": "Ref to the `<span>` or the child element.",
+    "ru": "Ref на `<span>` или дочерний элемент."
+  },
   "Slider.defaultValue": {
     "en": "Initial value for uncontrolled usage: a number for one thumb, or an array with one entry per `SliderThumb` by its `index`. Defaults to the middle of the range, like `<input type=\"range\">`.",
     "ru": "Начальное значение для неконтролируемого использования: число для одного бегунка или массив с одним элементом на каждый `SliderThumb` по его `index`. По умолчанию — середина диапазона, как у `<input type=\"range\">`."

@@ -75,6 +75,7 @@ For decision-oriented navigation across related controls, see [Component Familie
 - [Select](./select/)
 - [Separator](./separator/)
 - [Sheet](./sheet/)
+- [Skeleton](./skeleton/)
 - [Slider](./slider/)
 - [Slot](./slot/)
 - [SnapScroller](./snap-scroller/)
