@@ -1,0 +1,29 @@
+.treeItemTrigger {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: var(--tree-trigger-size);
+    height: var(--tree-trigger-size);
+    color: var(--label-secondary);
+    cursor: pointer;
+    transition: transform var(--transition-state-delay) ease;
+}
+
+.treeItemTrigger:where([data-expanded]) {
+    transform: rotate(90deg);
+}
+
+.treeItemTrigger:where([data-expanded]):where(:dir(rtl)) {
+    transform: rotate(-90deg);
+}
+
+.treeItemTrigger:where(:dir(rtl)) :where(svg) {
+    transform: scaleX(-1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .treeItemTrigger {
+        transition: none;
+    }
+}

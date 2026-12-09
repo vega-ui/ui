@@ -1,6 +1,6 @@
 import { Collection, collection } from '../collection'
 import { focus, nav, pointer } from '../input'
-import { Field } from '../state'
+import { Field, Reader } from '../state'
 import { FocusStrategy, handled, keep, listening, show, Step } from '../step'
 
 export interface RovingOptions<State, Key> {
@@ -9,9 +9,11 @@ export interface RovingOptions<State, Key> {
   readonly hover?: boolean
   readonly page?: number
   readonly wrap?: boolean
+  readonly collection?: Reader<State, Collection<Key>>
 }
 
-export const roving = <State extends { collection: Collection<Key> }, Key>({ active, strategy, hover = false, page, wrap = false }: RovingOptions<State, Key>): Step<State, Key> => {
+export const roving = <State extends { collection: Collection<Key> }, Key>({ active, strategy, hover = false, page, wrap = false, collection: listed }: RovingOptions<State, Key>): Step<State, Key> => {
+  const collectionOf = (state: State) => listed?.get(state) ?? state.collection
   const move = (state: State, key: Key | null) => (key == null ? handled(state) : handled(active.set(state, key), [show(strategy, key)]))
 
   const paged = (items: Collection<Key>, current: Key | null, distance: number) => {
@@ -23,7 +25,7 @@ export const roving = <State extends { collection: Collection<Key> }, Key>({ act
   const listens = [nav.forward, nav.backward, nav.first, nav.last, nav.pageForward, nav.pageBackward, focus.enter, pointer.down, ...(hover ? [pointer.hover] : [])]
 
   return listening<State, Key>(listens, (state, input) => {
-    const items = state.collection
+    const items = collectionOf(state)
     const current = active.get(state)
 
     if (input.is(nav.forward)) return move(state, collection.next(items, current) ?? (wrap ? collection.first(items) : null))

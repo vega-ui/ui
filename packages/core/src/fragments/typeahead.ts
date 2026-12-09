@@ -11,9 +11,11 @@ export interface TypeaheadOptions<State, Key> {
   readonly strategy: FocusStrategy
   readonly enabled?: Reader<State, boolean>
   readonly delay?: number
+  readonly collection?: Reader<State, Collection<Key>>
 }
 
-export const typeahead = <State extends { collection: Collection<Key>; timers: ReadonlyMap<string, number> }, Key>({ active, typed, strategy, enabled, delay = 500 }: TypeaheadOptions<State, Key>): Step<State, Key> => {
+export const typeahead = <State extends { collection: Collection<Key>; timers: ReadonlyMap<string, number> }, Key>({ active, typed, strategy, enabled, delay = 500, collection: listed }: TypeaheadOptions<State, Key>): Step<State, Key> => {
+  const collectionOf = (state: State) => listed?.get(state) ?? state.collection
   const expire = timer(TYPEAHEAD)
 
   return listening<State, Key>([key.printable, focus.leave], (state, input) => {
@@ -24,7 +26,7 @@ export const typeahead = <State extends { collection: Collection<Key>; timers: R
 
     const text = (state.timers.has(TYPEAHEAD) ? typed.get(state) : '') + input.char
     const repeated = [...text].every((char) => char === input.char)
-    const found = collection.findByLabel(state.collection, repeated ? input.char : text, active.get(state), !repeated)
+    const found = collection.findByLabel(collectionOf(state), repeated ? input.char : text, active.get(state), !repeated)
 
     const next = typed.set(state, text)
     if (found == null) return handled(next, [act.timer(TYPEAHEAD, delay)])

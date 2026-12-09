@@ -223,6 +223,11 @@ import {
   Tooltip,
   TooltipContent,
   TooltipTrigger,
+  Tree,
+  TreeGroup,
+  TreeItem,
+  TreeItemLabel,
+  TreeItemTrigger,
   createToastQueue,
   useIndexedSnapScrollerContext,
   useToastContext,
@@ -249,6 +254,7 @@ import {
   EyeIcon,
   EyeOffIcon,
   FileTextIcon,
+  FolderIcon,
   Heart,
   ItalicIcon,
   MicOffIcon,
@@ -1228,6 +1234,33 @@ export const PREVIEWS: Record<string, Preview> = {
         <TabsPanel value='activity'><Text size={2}>Mira moved a task to review</Text></TabsPanel>
         <TabsPanel value='settings'><Text size={2}>Visible to the workspace</Text></TabsPanel>
       </Tabs>
+    ),
+  },
+  tree: {
+    node: (
+      <Tree aria-label='Files' size='sm' defaultExpanded={['src']} defaultValue='index' className={styles.wide}>
+        <TreeItem value='src'>
+          <TreeItemLabel>
+            <TreeItemTrigger><Icon width='1em' height='1em'><ChevronRightIcon /></Icon></TreeItemTrigger>
+            <Icon size='sm' className={styles.secondary}><FolderIcon /></Icon>
+            src
+          </TreeItemLabel>
+          <TreeGroup>
+            <TreeItem value='components'>
+              <TreeItemLabel>
+                <TreeItemTrigger><Icon width='1em' height='1em'><ChevronRightIcon /></Icon></TreeItemTrigger>
+                <Icon size='sm' className={styles.secondary}><FolderIcon /></Icon>
+                components
+              </TreeItemLabel>
+              <TreeGroup>
+                <TreeItem value='button'><TreeItemLabel><Icon size='sm' className={styles.secondary}><FileTextIcon /></Icon>Button.tsx</TreeItemLabel></TreeItem>
+              </TreeGroup>
+            </TreeItem>
+            <TreeItem value='index'><TreeItemLabel><Icon size='sm' className={styles.secondary}><FileTextIcon /></Icon>index.ts</TreeItemLabel></TreeItem>
+          </TreeGroup>
+        </TreeItem>
+        <TreeItem value='readme'><TreeItemLabel><Icon size='sm' className={styles.secondary}><FileTextIcon /></Icon>README.md</TreeItemLabel></TreeItem>
+      </Tree>
     ),
   },
   alert: {

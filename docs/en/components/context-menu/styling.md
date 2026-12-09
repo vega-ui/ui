@@ -17,7 +17,6 @@
 | `--menu-item-background-color-focus` | items | Background of the focused item. |
 | `--menu-item-background-color-active` | items | Background of an item while it is pressed. |
 | `--duration-exit` | `MenuContent` | Duration of the fade when the menu opens and when it closes. |
-| `--transition-state-delay` | items | Duration of the background and color change of an item. |
 
 ## Part-Level Variables
 

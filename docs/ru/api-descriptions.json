@@ -3939,6 +3939,70 @@
     "en": "Ref forwarded to the underlying button or slotted element. Useful for focus control, programmatic access, or accessibility enhancements.",
     "ru": "Ref, передаваемый на нижележащую кнопку или элемент в слоте. Полезен для управления фокусом, программного доступа или улучшения доступности."
   },
+  "Tree.defaultExpanded": {
+    "en": "Values of the items expanded on mount (uncontrolled).",
+    "ru": "Значения элементов, открытых при монтировании (неконтролируемый режим)."
+  },
+  "Tree.defaultValue": {
+    "en": "The default selected value (uncontrolled).",
+    "ru": "Выбранное значение по умолчанию (неконтролируемый режим)."
+  },
+  "Tree.expanded": {
+    "en": "Values of the expanded items (controlled).",
+    "ru": "Значения открытых элементов (контролируемый режим)."
+  },
+  "Tree.multiple": {
+    "en": "Allows selecting several items. Determines the structure of `value`: an array when true.",
+    "ru": "Позволяет выбрать несколько элементов. Определяет структуру `value`: массив, если true."
+  },
+  "Tree.onChangeExpanded": {
+    "en": "Callback fired with the values of the expanded items when an item opens or closes.",
+    "ru": "Колбэк со значениями открытых элементов, вызываемый, когда элемент открывается или закрывается."
+  },
+  "Tree.onChangeValue": {
+    "en": "Callback fired when the selection changes.",
+    "ru": "Колбэк, вызываемый при изменении выбора."
+  },
+  "Tree.ref": {
+    "en": "Ref forwarded to the `<ul role=\"tree\">` element.",
+    "ru": "Ref, передаваемый элементу `<ul role=\"tree\">`."
+  },
+  "Tree.size": {
+    "en": "Visual size of the items.",
+    "ru": "Визуальный размер элементов."
+  },
+  "Tree.value": {
+    "en": "The currently selected value (controlled). Without `multiple`, `value`, `defaultValue` and `onChangeValue` the items are not selectable. Without `multiple`, `null` clears the selection.",
+    "ru": "Текущее выбранное значение (контролируемый режим). Без `multiple`, `value`, `defaultValue` и `onChangeValue` элементы не выбираются. Без `multiple` `null` снимает выбор."
+  },
+  "TreeGroup.ref": {
+    "en": "Ref forwarded to the `<ul role=\"group\">` element.",
+    "ru": "Ref, передаваемый элементу `<ul role=\"group\">`."
+  },
+  "TreeItem.disabled": {
+    "en": "Keeps the item focusable but stops it from opening, closing and being selected.",
+    "ru": "Оставляет элемент фокусируемым, но не даёт ему открываться, закрываться и выбираться."
+  },
+  "TreeItem.label": {
+    "en": "Plain text of this item, used instead of the text of its TreeItemLabel for typeahead.",
+    "ru": "Простой текст элемента, который поиск при наборе использует вместо текста его TreeItemLabel."
+  },
+  "TreeItem.ref": {
+    "en": "Ref forwarded to the `<li role=\"treeitem\">` element.",
+    "ru": "Ref, передаваемый элементу `<li role=\"treeitem\">`."
+  },
+  "TreeItem.value": {
+    "en": "Value of the item, used by `expanded` and `value` of Tree. Unique in the tree.",
+    "ru": "Значение элемента, которое используют `expanded` и `value` у Tree. Уникально в дереве."
+  },
+  "TreeItemLabel.ref": {
+    "en": "Ref forwarded to the `<div>` element.",
+    "ru": "Ref, передаваемый элементу `<div>`."
+  },
+  "TreeItemTrigger.ref": {
+    "en": "Ref forwarded to the `<span>` element.",
+    "ru": "Ref, передаваемый элементу `<span>`."
+  },
   "VisuallyHidden.asChild": {
     "en": "Renders the content using a child component instead of a native `<span>`. Useful for integrating into custom elements without extra wrappers.",
     "ru": "Рендерит содержимое через дочерний компонент вместо нативного `<span>`. Полезно для встраивания в собственные элементы без лишних обёрток."

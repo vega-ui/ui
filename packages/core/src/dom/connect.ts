@@ -22,7 +22,7 @@ export interface Elements<Key> {
   rootOf(node: Node): Element | undefined
   bound(): Iterable<Bound<Key>>
   boundOf(element: Element): Bound<Key> | undefined
-  part(name: string): Element | null
+  part(name: string, key?: Key): Element | null
   item(key: Key): Element | null
   keyOf(element: Element): Key | undefined
   partOf(element: Element): string | undefined
@@ -118,6 +118,11 @@ const writeLive = (element: Element, name: string, value: unknown) => {
   if (name.startsWith('--')) {
     if (value === undefined) style.removeProperty(name)
     else style.setProperty(name, String(value))
+    return
+  }
+
+  if (name.startsWith('aria-') && typeof value === 'boolean') {
+    element.setAttribute(name, String(value))
     return
   }
 
@@ -256,7 +261,7 @@ export const connect = <WidgetShape extends AnyShape>(instance: WidgetInstance<W
   let swallowsClick = false
   const scrubs = new Map<string, Animation>()
   const scrollScrubs = new Map<string, () => void>()
-  const heights = new Map<string, Animation>()
+  const heights = new Map<Element, Animation>()
   const scrollEnds = new Map<Element, ReturnType<typeof setTimeout>>()
   const dragEntered = new Map<string | undefined, Set<EventTarget>>()
   const glides = new Map<Element, () => void>()
@@ -307,7 +312,9 @@ export const connect = <WidgetShape extends AnyShape>(instance: WidgetInstance<W
         if (!revealed) return
 
         send(createInput<Key>(browser.reveal, { part: elements.partOf(revealed.element), key: revealed.key }))
-        queueMicrotask(() => paint(revealed.element))
+        requestAnimationFrame(() => {
+          if (!controller.signal.aborted) paint(revealed.element)
+        })
       }, { capture: true, signal: controller.signal })
     }
 
@@ -495,6 +502,12 @@ export const connect = <WidgetShape extends AnyShape>(instance: WidgetInstance<W
         ;(element as HTMLElement).click()
         return false
       }
+      case 'clickPart': {
+        const element = elements.part(action.part, action.key)
+        if (!element) return waits && action.key === undefined
+        ;(element as HTMLElement).click()
+        return false
+      }
       case 'timer': {
         startTimer(action.name, action.ms)
         return false
@@ -647,17 +660,23 @@ export const connect = <WidgetShape extends AnyShape>(instance: WidgetInstance<W
         return false
       }
       case 'animateHeight': {
-        const element = elements.part(action.part)
-        if (!element) return waits
+        const element = elements.part(action.part, action.key)
+        if (!element) return waits && action.key === undefined
 
-        const previous = heights.get(action.part)
+        for (const [animated, animation] of heights) {
+          if (animated.isConnected) continue
+          animation.cancel()
+          heights.delete(animated)
+        }
+
+        const previous = heights.get(element)
         const from = action.open && previous?.playState !== 'running' ? COLLAPSED : blockSizeOf(element)
         paint()
         previous?.cancel()
         const to = action.open ? blockSizeOf(element) : COLLAPSED
 
         const { animationDuration, animationTimingFunction } = getComputedStyle(element)
-        heights.set(action.part, element.animate([from, to], {
+        heights.set(element, element.animate([from, to], {
           duration: parseFloat(animationDuration) * 1000,
           easing: animationTimingFunction,
           fill: action.open ? 'none' : 'forwards',
@@ -759,7 +778,14 @@ export const connect = <WidgetShape extends AnyShape>(instance: WidgetInstance<W
     const animations = element ? element.getAnimations({ subtree: true }).filter((animation) => animation.effect instanceof KeyframeEffect && animation.effect.target === element) : []
 
     void Promise.allSettled(animations.map((animation) => animation.finished)).then(() => {
-      if (!controller.signal.aborted) send(createInput<Key>(browser.animationEnd, answer))
+      if (controller.signal.aborted) return
+
+      send(createInput<Key>(browser.animationEnd, answer))
+      const height = element ? heights.get(element) : undefined
+      if (!element || height?.playState !== 'finished') return
+
+      height.cancel()
+      heights.delete(element)
     })
   }
 
@@ -770,7 +796,7 @@ export const connect = <WidgetShape extends AnyShape>(instance: WidgetInstance<W
     const results: Measured<Key>[] = []
     for (const action of actions) {
       if (action.type === 'measure') results.push(readMeasure<Key>(elements, action.request, instance.state.collection.order as readonly Key[]))
-      else if (action.type === 'awaitAnimations') awaitAnimations(elements.part(action.part), { part: action.part })
+      else if (action.type === 'awaitAnimations') awaitAnimations(elements.part(action.part, action.key), { part: action.part, key: action.key })
       else awaitAnimations(elements.item(action.key), { key: action.key })
     }
 

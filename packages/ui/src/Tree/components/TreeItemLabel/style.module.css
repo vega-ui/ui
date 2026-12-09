@@ -1,0 +1,55 @@
+.treeItemLabel {
+    --tree-item-color: var(--label-primary);
+    --tree-item-background-color: transparent;
+    --tree-item-background-color-hover: var(--fills-tertiary);
+
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-2);
+    min-height: var(--tree-item-height);
+    padding-block: var(--spacing-2);
+    padding-inline: calc(var(--spacing-4) + (var(--tree-level) - 1) * var(--tree-indent)) var(--spacing-8);
+    box-sizing: border-box;
+    border-radius: calc(var(--tree-item-height) * var(--br-ratio));
+    color: var(--tree-item-color);
+    background-color: var(--tree-item-background-color);
+    white-space: nowrap;
+    user-select: none;
+    cursor: default;
+}
+
+:where(li:not(:has(> ul))) > .treeItemLabel {
+    padding-inline-start: calc(var(--spacing-4) + (var(--tree-level) - 1) * var(--tree-indent) + var(--tree-trigger-size) + var(--spacing-2));
+}
+
+.treeItemLabel:where([data-selected]) {
+    --tree-item-background-color: var(--fills-secondary);
+    --tree-item-background-color-hover: var(--fills-secondary-hover);
+}
+
+.treeItemLabel:where(:not([data-disabled])):hover {
+    background-color: var(--tree-item-background-color-hover);
+}
+
+.treeItemLabel:where([data-disabled]) {
+    --tree-item-color: var(--disable-label-text-color);
+
+    cursor: not-allowed;
+}
+
+:where(li:focus-visible) > .treeItemLabel {
+    outline: 2px solid var(--focus-color);
+    outline-offset: -2px;
+}
+
+@media (forced-colors: active) {
+    :where(li:focus-visible) > .treeItemLabel {
+        outline-color: Highlight;
+    }
+
+    .treeItemLabel:where([data-selected]) {
+        forced-color-adjust: none;
+        color: SelectedItemText;
+        background-color: SelectedItem;
+    }
+}

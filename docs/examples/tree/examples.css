@@ -1,0 +1,36 @@
+.directionalIcon:dir(rtl) {
+  transform: scaleX(-1);
+}
+
+.treeLoadingRow {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-4);
+  min-height: var(--tree-item-height);
+  padding-inline-start: calc(var(--spacing-4) + var(--tree-level, 0) * var(--tree-indent) + var(--tree-trigger-size) + var(--spacing-2));
+  color: var(--label-secondary);
+}
+
+.documentTree .openedDocument {
+  --tree-item-color: var(--color-primary-500);
+
+  font-weight: 500;
+}
+
+.sidebarSection svg {
+  transition: rotate var(--transition-state-delay) ease;
+}
+
+.sidebarSection[aria-expanded='true'] svg {
+  rotate: 90deg;
+}
+
+.sidebarSection[aria-expanded='true'] svg:dir(rtl) {
+  rotate: -90deg;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sidebarSection svg {
+    transition: none;
+  }
+}

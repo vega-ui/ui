@@ -49,6 +49,23 @@ describe('Critical User Paths', () => {
 })
 
 describe('Edge Cases', () => {
+  it('lists the keyed parts an item has and notifies when one comes or goes', () => {
+    const { items, elements } = mount()
+    const listener = vi.fn()
+    elements.subscribe(listener)
+    const group = document.createElement('ul')
+    items[0].li.append(group)
+
+    elements.setPart('group', group, undefined, 'a')
+    expect(elements.entries()[0].parts).toEqual(['group'])
+    expect(elements.entries()[1].parts).toBeUndefined()
+
+    elements.setPart('group', group, undefined, 'a')
+    elements.setPart('group', null, undefined, 'a')
+    expect(elements.entries()[0].parts).toBeUndefined()
+    expect(listener).toHaveBeenCalledTimes(2)
+  })
+
   it('does not notify when an item registers again with the same element and data', () => {
     const { items, elements } = mount()
     const listener = vi.fn()

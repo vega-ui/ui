@@ -30,12 +30,6 @@ import {
   SegmentedControlIndicator,
   SegmentedControlItem,
   SegmentedControlItemInput,
-  Select,
-  SelectCombobox,
-  SelectIcon,
-  SelectListbox,
-  SelectOption,
-  SelectValue,
   Separator,
   Switch,
   SwitchIndicator,
@@ -49,6 +43,11 @@ import {
   Text,
   TextField,
   TextFieldInput,
+  Tree,
+  TreeGroup,
+  TreeItem,
+  TreeItemLabel,
+  TreeItemTrigger,
   VisuallyHidden,
 } from '@vega-ui/react';
 import {
@@ -56,7 +55,6 @@ import {
   ArrowUpDownIcon,
   ArrowUpIcon,
   CheckIcon,
-  ChevronDownIcon,
   ChevronRightIcon,
   CopyIcon,
   DownloadIcon,
@@ -192,8 +190,10 @@ export default function FileManager() {
   const [selected, setSelected] = useState<string[]>([]);
   const [naming, setNaming] = useState<{ mode: 'create' | 'rename', item?: Item } | null>(null);
   const [nameError, setNameError] = useState('');
+  const [expanded, setExpanded] = useState<string[]>([ROOT]);
   const [moveOpen, setMoveOpen] = useState(false);
-  const [destination, setDestination] = useState(ROOT);
+  const [moveExpanded, setMoveExpanded] = useState<string[]>([ROOT]);
+  const [destination, setDestination] = useState<string | null>(null);
   const [deleteOpen, setDeleteOpen] = useState(false);
   const [linkShared, setLinkShared] = useState<Record<string, boolean>>({ roadmap: true });
   const [copied, setCopied] = useState('');
@@ -227,13 +227,13 @@ export default function FileManager() {
   const title = path.at(-1)?.name ?? 'My files';
   const used = BACKUPS + items.reduce((total, item) => total + item.size, 0);
 
-  const compare = (a: Item, b: Item) => {
-    if (a.kind === 'folder' && b.kind !== 'folder') return -1;
-    if (a.kind !== 'folder' && b.kind === 'folder') return 1;
+  const compare = (first: Item, second: Item) => {
+    if (first.kind === 'folder' && second.kind !== 'folder') return -1;
+    if (first.kind !== 'folder' && second.kind === 'folder') return 1;
 
-    let result = a.name.localeCompare(b.name, 'en', { numeric: true });
-    if (sort.key === 'modified') result = a.modified - b.modified;
-    if (sort.key === 'size') result = sizeOf(a) - sizeOf(b);
+    let result = first.name.localeCompare(second.name, 'en', { numeric: true });
+    if (sort.key === 'modified') result = first.modified - second.modified;
+    if (sort.key === 'size') result = sizeOf(first) - sizeOf(second);
 
     return sort.direction === 'ascending' ? result : -result;
   };
@@ -256,10 +256,13 @@ export default function FileManager() {
     .map((kind) => ({ kind, size: items.filter((item) => item.kind === kind).reduce((total, item) => total + item.size, 0) }))
     .filter((entry) => entry.size > 0);
 
-  const openFolder = (target: string) => {
+  const ancestorsOf = (target: string) => [ROOT, ...pathTo(target).slice(0, -1).map((entry) => entry.id)];
+
+  const openFolder = (target: string, moveFocus = true) => {
     setFolder(target);
     setSelected([]);
-    pendingFocus.current = true;
+    setExpanded((current) => [...current, ...ancestorsOf(target).filter((entry) => !current.includes(entry))]);
+    pendingFocus.current = moveFocus;
   };
 
   const toggle = (target: string) => {
@@ -351,11 +354,14 @@ export default function FileManager() {
   };
 
   const openMove = () => {
-    setDestination(folders[0]?.id ?? ROOT);
+    setDestination(null);
+    setMoveExpanded(folder === ROOT ? [ROOT] : [...ancestorsOf(folder), folder]);
     setMoveOpen(true);
   };
 
   const moveSelected = () => {
+    if (destination === null) return;
+
     const label = folders.find((entry) => entry.id === destination)?.label ?? 'My files';
 
     setItems((current) => current.map((item) => chosen.includes(item.id) ? { ...item, parent: destination } : item));
@@ -499,6 +505,31 @@ export default function FileManager() {
     </span>
   );
 
+  const childFolders = (parent: string) => items
+    .filter((item) => item.kind === 'folder' && item.parent === parent)
+    .sort((first, second) => first.name.localeCompare(second.name, 'en', { numeric: true }));
+
+  const folderItem = (entry: { id: string, name: string }, disabled: readonly string[]): ReactNode => {
+    const children = childFolders(entry.id);
+
+    return (
+      <TreeItem key={entry.id} value={entry.id} disabled={disabled.includes(entry.id)}>
+        <TreeItemLabel>
+          {children.length > 0 && (
+            <TreeItemTrigger>
+              <Icon width='1em' height='1em'><ChevronRightIcon /></Icon>
+            </TreeItemTrigger>
+          )}
+          <Icon size='sm' aria-hidden='true' style={{ flexShrink: 0, color: kinds.folder.color }}><FolderIcon /></Icon>
+          <span className='fm-name' title={entry.name}>{entry.name}</span>
+        </TreeItemLabel>
+        {children.length > 0 && <TreeGroup>{children.map((child) => folderItem(child, disabled))}</TreeGroup>}
+      </TreeItem>
+    );
+  };
+
+  const myFiles = { id: ROOT, name: 'My files' };
+
   const empty = (
     <div style={{ display: 'grid', justifyItems: 'center', gap: 'var(--spacing-3)', padding: 'var(--spacing-24) var(--spacing-8)', textAlign: 'center' }}>
       <Icon size='lg' aria-hidden='true' style={{ color: 'var(--label-tertiary)' }}><FolderIcon /></Icon>
@@ -510,6 +541,22 @@ export default function FileManager() {
   return (
     <div className='fm-root' style={{ width: '100%', maxWidth: 1120, marginInline: 'auto' }}>
       <div className='fm-layout'>
+        <div className='fm-nav'>
+          <Tree
+            aria-label='Folders'
+            size='sm'
+            value={folder}
+            onChangeValue={(value) => {
+              if (value === null) return;
+              openFolder(value, false);
+            }}
+            expanded={expanded}
+            onChangeExpanded={setExpanded}
+          >
+            {folderItem(myFiles, [])}
+          </Tree>
+        </div>
+
         <FileTarget multiple onAcceptFiles={upload} asChild>
           <section className='fm-main' aria-labelledby={`${id}-title`}>
             <div style={{ display: 'grid', gap: 'var(--spacing-3)' }}>
@@ -757,22 +804,25 @@ export default function FileManager() {
           </div>
           <form method='dialog' onSubmit={moveSelected} style={{ display: 'grid', gap: 'var(--spacing-12)', marginBlockStart: 'var(--spacing-10)' }}>
             <div style={field}>
-              <Label htmlFor={`${id}-destination`}>Destination</Label>
-              <Select value={destination} onChangeValue={(value) => setDestination(value ?? ROOT)}>
-                <SelectCombobox id={`${id}-destination`}>
-                  <SelectValue />
-                  <SelectIcon><ChevronDownIcon /></SelectIcon>
-                </SelectCombobox>
-                <SelectListbox>
-                  {folders.map((entry) => <SelectOption key={entry.id} value={entry.id}>{entry.label}</SelectOption>)}
-                </SelectListbox>
-              </Select>
+              <Text id={`${id}-destination`} size={2} fontWeight={500}>Destination</Text>
+              <div className='fm-destinations'>
+                <Tree
+                  aria-labelledby={`${id}-destination`}
+                  size='sm'
+                  value={destination}
+                  onChangeValue={setDestination}
+                  expanded={moveExpanded}
+                  onChangeExpanded={setMoveExpanded}
+                >
+                  {folderItem(myFiles, blocked)}
+                </Tree>
+              </div>
             </div>
             <div style={actions}>
               <DialogClose asChild>
                 <Button size='xs' type='button' {...ghost}>Cancel</Button>
               </DialogClose>
-              <Button size='xs' type='submit'>Move here</Button>
+              <Button size='xs' type='submit' disabled={destination === null}>Move here</Button>
             </div>
           </form>
         </DialogContent>

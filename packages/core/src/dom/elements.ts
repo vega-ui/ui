@@ -4,6 +4,7 @@ import { Bound, Elements } from './connect'
 export interface Entry<Key, Data> {
   readonly key: Key
   readonly data: Data
+  readonly parts?: readonly string[]
 }
 
 interface Registered<Key, Data> extends Entry<Key, Data> {
@@ -54,7 +55,25 @@ export const createElements = <Key, Data = undefined>(): ElementRegistry<Key, Da
     notify()
   }
 
-  const sorted = () => [...items.values()].sort(byPosition).map(({ key, data }) => ({ key, data }))
+  const entryOf = (key: Key, data: Data): Entry<Key, Data> => {
+    const named: string[] = []
+    for (const [name, keyed] of keyedParts) {
+      if (keyed.has(key)) named.push(name)
+    }
+
+    return named.length === 0 ? { key, data } : { key, data, parts: named }
+  }
+
+  const sorted = () => [...items.values()].sort(byPosition).map(({ key, data }) => entryOf(key, data))
+
+  const partsChanged = (key: Key) => {
+    if (!items.has(key)) return
+
+    if (ordered) ordered = ordered.map((entry) => (entry.key === key ? entryOf(entry.key, entry.data) : entry))
+    notify()
+  }
+
+  const sameParts = (first: Entry<Key, Data>, second: Entry<Key, Data>) => (first.parts ?? []).join() === (second.parts ?? []).join()
 
   const holdsItem = (node: Node) => {
     if (!(node instanceof Element)) return false
@@ -74,7 +93,7 @@ export const createElements = <Key, Data = undefined>(): ElementRegistry<Key, Da
     if (!current) return
 
     const next = sorted()
-    if (next.length === current.length && next.every((entry, position) => entry.key === current[position].key && entry.data === current[position].data)) return
+    if (next.length === current.length && next.every((entry, position) => entry.key === current[position].key && entry.data === current[position].data && sameParts(entry, current[position]))) return
 
     ordered = next
     notify()
@@ -98,8 +117,8 @@ export const createElements = <Key, Data = undefined>(): ElementRegistry<Key, Da
   }
 
   const setKeyedPart = (name: string, key: Key, element: Element | null, output?: Part<unknown, Key>) => {
-    let keyed = keyedParts.get(name)
-    if (!keyed) keyedParts.set(name, (keyed = new Map()))
+    const keyed = keyedParts.get(name) ?? new Map<Key, Element>()
+    keyedParts.set(name, keyed)
 
     const previous = keyed.get(key)
     if (previous) {
@@ -109,12 +128,14 @@ export const createElements = <Key, Data = undefined>(): ElementRegistry<Key, Da
 
     if (!element) {
       keyed.delete(key)
+      if (previous) partsChanged(key)
       return
     }
 
     keyed.set(key, element)
     names.set(element, name)
     bind(element, key, output)
+    if (!previous) partsChanged(key)
   }
 
   const setPart = (name: string, element: Element | null, output?: Part<unknown, Key>, key?: Key) => {
@@ -146,7 +167,7 @@ export const createElements = <Key, Data = undefined>(): ElementRegistry<Key, Da
       return nearest
     },
 
-    part: (name) => parts.get(name) ?? null,
+    part: (name, key) => (key === undefined ? parts.get(name) : keyedParts.get(name)?.get(key)) ?? null,
     item: (key) => items.get(key)?.element ?? null,
     keyOf: (element) => keys.get(element),
     bound: () => bindings.values(),

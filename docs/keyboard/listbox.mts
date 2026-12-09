@@ -77,16 +77,16 @@ export default [
   },
   {
     keys: ['Shift+Space'],
-    en: 'With `multiple`: selects every option from the last toggled one to the active one.',
-    ru: 'С `multiple`: выбирает все варианты от последнего переключённого до активного.',
+    en: 'With `multiple`: selects every option from the anchor, the last option selected with Space or a click if it is still selected, or else the active one, to the active one.',
+    ru: 'С `multiple`: выбирает все варианты от опорного — последнего выбранного пробелом или нажатием, если он всё ещё выбран, иначе активного — до активного.',
     checks: [
       { example: several, steps: [{ focus: toppings }, { press: 'Space' }, { press: 'Space' }, { press: 'ArrowDown' }, { press: 'ArrowDown' }], press: 'Shift+Space', before: [{ attr: 'aria-selected', of: option('Mushrooms'), is: 'false' }], expect: [{ attr: 'aria-selected', of: option('Mushrooms'), is: 'true' }, { attr: 'aria-selected', of: option('Black olives'), is: 'true' }] },
     ],
   },
   {
     keys: ['Control+Shift+Home', 'Control+Shift+End'],
-    en: 'With `multiple`: selects every option from the active one to the first or last one and makes it active.',
-    ru: 'С `multiple`: выбирает все варианты от активного до первого или последнего и делает его активным.',
+    en: 'With `multiple`: selects every option from the anchor, the last option selected with Space or a click if it is still selected, or else the active one, to the first or last one and makes it active.',
+    ru: 'С `multiple`: выбирает все варианты от опорного — последнего выбранного пробелом или нажатием, если он всё ещё выбран, иначе активного — до первого или последнего и делает его активным.',
     checks: [
       { example: several, steps: [{ focus: toppings }], press: 'Control+Shift+End', expect: [{ active: option('Jalapeños') }, { attr: 'aria-selected', of: option('Pepperoni'), is: 'true' }, { attr: 'aria-selected', of: option('Jalapeños'), is: 'true' }] },
       { example: several, steps: [{ focus: toppings }, { press: 'End' }], press: 'Control+Shift+Home', before: [{ active: option('Jalapeños') }, { attr: 'aria-selected', of: option('Mushrooms'), is: 'false' }], expect: [{ active: option('Extra mozzarella') }, { attr: 'aria-selected', of: option('Mushrooms'), is: 'true' }, { attr: 'aria-selected', of: option('Jalapeños'), is: 'true' }] },

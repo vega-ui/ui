@@ -18,7 +18,6 @@
 | `--menu-item-background-color-active` | items | Background of an item while it is pressed. |
 | `--duration-spring` | `MenuContent` | Duration of the scale when the menu opens, with `--ease-spring`. |
 | `--duration-exit` | `MenuContent` | Duration of the fade and the scale when the menu closes. |
-| `--transition-state-delay` | items | Duration of the background and color change of an item. |
 
 ## Part-Level Variables
 

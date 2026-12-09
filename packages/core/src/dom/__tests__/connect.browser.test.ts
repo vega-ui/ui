@@ -340,7 +340,7 @@ describe('Critical User Paths', () => {
       ...listbox.output.option,
       live: {
         select: (state, key) => [(state as typeof shape.__snapshot).active === key],
-        render: ([active]) => ({ '--option-shift': active ? '4px' : undefined, 'data-current': active === true }),
+        render: ([active]) => ({ '--option-shift': active ? '4px' : undefined, 'data-current': active === true, 'aria-current': active === true }),
       },
     }
     const all: Part<unknown, string> = {
@@ -356,8 +356,10 @@ describe('Critical User Paths', () => {
     keydown(root, { key: 'ArrowDown' })
     expect(items.get('banana')!.style.getPropertyValue('--option-shift')).toBe('4px')
     expect(items.get('banana')!.hasAttribute('data-current')).toBe(true)
+    expect(items.get('banana')!.getAttribute('aria-current')).toBe('true')
     expect(items.get('apple')!.style.getPropertyValue('--option-shift')).toBe('')
     expect(items.get('apple')!.hasAttribute('data-current')).toBe(false)
+    expect(items.get('apple')!.getAttribute('aria-current')).toBe('false')
     expect(mixed.indeterminate).toBe(false)
 
     keydown(root, { key: ' ' })
