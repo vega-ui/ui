@@ -6,7 +6,6 @@ import {
   Icon,
   Label,
   Pagination,
-  PaginationEllipsis,
   PaginationItem,
   PaginationLink,
   PaginationList,
@@ -237,7 +236,7 @@ export default function Orders() {
             </PaginationItem>
             {pages.map((item) => {
               if (typeof item === 'string') {
-                return <PaginationEllipsis key={item} />;
+                return <PaginationItem key={item} aria-hidden>…</PaginationItem>;
               }
 
               return (

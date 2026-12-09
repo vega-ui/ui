@@ -20,6 +20,7 @@ For decision-oriented navigation across related controls, see [Component Familie
 - [Avatar](./avatar/)
 - [AvatarStack](./avatar-stack/)
 - [Badge](./badge/)
+- [Breadcrumb](./breadcrumb/)
 - [Button](./button/)
 - [ButtonBase](./button-base/)
 - [Calendar](./calendar/)

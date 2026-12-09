@@ -1,0 +1,10 @@
+.breadcrumbList {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(auto, max-content);
+    align-items: center;
+    column-gap: var(--spacing-6);
+    list-style-type: none;
+    margin: 0;
+    padding: 0;
+}

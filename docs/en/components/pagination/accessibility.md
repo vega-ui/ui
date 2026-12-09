@@ -19,14 +19,14 @@
 
 - Focus lands on the links or buttons, not on `Pagination`, `PaginationList` or `PaginationItem`.
 - A link without `href` is not focusable, so a disabled arrow rendered with `aria-disabled='true'` and no `href` drops out of the tab order. A `<button disabled>` rendered through `asChild` drops out the same way.
-- `PaginationEllipsis` is not focusable.
+- The ellipsis is plain text and is not focusable.
 - `Pagination` does not move focus. With link-based pagination, the browser or the router decides where focus goes after navigation.
 
 ## Screen Reader Semantics
 
 - `PaginationLink current` sets `aria-current='page'`, so the current page is announced as current.
 - `PaginationList` and `PaginationItem` expose list semantics, so screen readers announce the number of items.
-- `PaginationEllipsis` is `aria-hidden`, so it is not announced and not counted. The links around it name their pages.
+- Give the ellipsis item `aria-hidden`, so it is not announced and not counted. The links around it name their pages.
 - A status such as `Page 3 of 12` is plain `Text`. Give it `aria-live='polite'` or `role='status'` when the change should be announced without moving focus.
 
 ## Form Semantics

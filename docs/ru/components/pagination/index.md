@@ -6,18 +6,16 @@
 
 ## Кратко
 
-`Pagination` — [составной компонент](../../glossary.md#составной-компонент-compound-component) для постраничной навигации: ориентир `<nav>` со списком ссылок на страницы контента. Он передаёт `size` и `variant` ссылкам и многоточиям внутри и не хранит состояние страницы: текущей страницей владеет приложение, в URL или в состоянии React. Какие страницы показать, когда их слишком много для полного списка, решает приложение.
+`Pagination` — [составной компонент](../../glossary.md#составной-компонент-compound-component) для постраничной навигации: ориентир `<nav>` со списком ссылок на страницы контента. Он передаёт `size` и `variant` ссылкам внутри и не хранит состояние страницы: текущей страницей владеет приложение, в URL или в состоянии React. Какие страницы показать, когда их слишком много для полного списка, решает приложение.
 
 ## Импорты
 
 ```tsx
 import {
   Pagination,
-  PaginationEllipsis,
   PaginationItem,
   PaginationLink,
   PaginationList,
-  type PaginationEllipsisProps,
   type PaginationItemProps,
   type PaginationLinkProps,
   type PaginationListProps,
@@ -33,7 +31,6 @@ import {
 - `PaginationListProps`
 - `PaginationItemProps`
 - `PaginationLinkProps`
-- `PaginationEllipsisProps`
 - `PaginationSize`
 - `PaginationVariant`
 
@@ -98,7 +95,6 @@ import { ChevronLeftIcon, ChevronRightIcon } from '@vega-ui/icons';
 import {
   Icon,
   Pagination,
-  PaginationEllipsis,
   PaginationItem,
   PaginationLink,
   PaginationList,
@@ -152,7 +148,7 @@ export function MyPagination({ page, total, getHref, siblings = 1, previousLabel
         </PaginationItem>
         {getPageItems(page, total, siblings).map((item) => {
           if (typeof item === 'string') {
-            return <PaginationEllipsis key={item} />;
+            return <PaginationItem key={item} aria-hidden>…</PaginationItem>;
           }
 
           return (
@@ -216,7 +212,7 @@ export default function Recipe() {
 
 ## Необязательные части
 
-- `PaginationEllipsis`: `<li aria-hidden>`, который отмечает пропущенные страницы в сокращённом диапазоне; он ставится прямо в `PaginationList`
+- `PaginationItem` с `aria-hidden` и `…`, который отмечает пропущенные страницы в сокращённом диапазоне; `PaginationItem` даёт ему шрифт, цвет и ширину ссылки, поэтому ряд не сдвигается, когда многоточие заменяет страницу
 - `Text` из `@vega-ui/react` для статуса вроде `Page 3 of 20`, внутри `PaginationItem` или вне списка
 
 ## Порядок композиции
@@ -224,13 +220,13 @@ export default function Recipe() {
 1. `Pagination`
 2. `PaginationList`
 3. повторяющиеся `PaginationItem`, в каждом один `PaginationLink` или `Text`
-4. `PaginationEllipsis` прямо в `PaginationList`, между элементами там, где страницы пропущены
+4. `PaginationItem` с `aria-hidden` и `…` между элементами там, где страницы пропущены
 
 ## Варианты
 
 - Размер: `xs`, `sm`, `md`, `lg` или `xl` по шкале `Button`, по умолчанию `md`
 - Вариант: `primary` или `secondary`, по умолчанию `primary`
-- `size` и `variant` задаются на `Pagination` и переопределяются на каждом `PaginationLink` и `PaginationEllipsis`
+- `size` и `variant` задаются на `Pagination` и переопределяются на каждом `PaginationLink`
 - Оформление: `fill` для текущей страницы и `transparent` для остальных; `appearance` на `PaginationLink` его переопределяет
 - Модель взаимодействия: по умолчанию `<a href>`, через `asChild` — ссылка роутера или `<button type='button'>`
 
@@ -257,7 +253,7 @@ export default function Recipe() {
 
 - Оставлять `Pagination` или ссылки-иконки без `aria-label`.
 - Ставить `PaginationLink` прямо в `PaginationList` без `PaginationItem`.
-- Оборачивать `PaginationEllipsis` в `PaginationItem`: он сам рендерит `<li>`.
+- Оставлять элемент с многоточием без `aria-hidden`: скринридеры объявят его ещё одним элементом списка.
 - Передавать адрес `PaginationLink`, когда он рендерит ссылку роутера через `asChild`: адрес указывается на дочернем элементе.
 - Рендерить `<button>` через `asChild` без `type='button'` внутри формы.
 - Забывать про отключение на границах страниц.

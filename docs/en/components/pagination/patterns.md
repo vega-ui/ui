@@ -24,7 +24,6 @@ import { ChevronLeftIcon, ChevronRightIcon } from '@vega-ui/icons';
 import {
   Icon,
   Pagination,
-  PaginationEllipsis,
   PaginationItem,
   PaginationLink,
   PaginationList,
@@ -85,7 +84,7 @@ export default function LinkBasedPagination() {
         </PaginationItem>
         {getPageItems(page, total, 0).map((item) => {
           if (typeof item === 'string') {
-            return <PaginationEllipsis key={item} />;
+            return <PaginationItem key={item} aria-hidden>…</PaginationItem>;
           }
 
           return (
@@ -132,7 +131,6 @@ import { ChevronLeftIcon, ChevronRightIcon } from '@vega-ui/icons';
 import {
   Icon,
   Pagination,
-  PaginationEllipsis,
   PaginationItem,
   PaginationLink,
   PaginationList,
@@ -178,7 +176,7 @@ export default function ButtonBasedPagination() {
         </PaginationItem>
         {getPageItems(page, total, 0).map((item) => {
           if (typeof item === 'string') {
-            return <PaginationEllipsis key={item} />;
+            return <PaginationItem key={item} aria-hidden>…</PaginationItem>;
           }
 
           return (
@@ -214,7 +212,7 @@ When to use:
 Composition notes:
 
 - compute the items yourself: the first and last pages, the current page with its siblings, and an ellipsis marker for each gap; the example's `getPageItems` is a starting point
-- render each number as a `PaginationItem` with a `PaginationLink`, and each ellipsis marker as a `PaginationEllipsis` directly in `PaginationList`
+- render each number as a `PaginationItem` with a `PaginationLink`, and each ellipsis marker as a `PaginationItem` with `aria-hidden` and `…`
 - add first and last arrows, or a page jump form, when users need to reach distant pages
 
 Trade-offs:
@@ -229,7 +227,6 @@ import {
   Button,
   Icon,
   Pagination,
-  PaginationEllipsis,
   PaginationItem,
   PaginationLink,
   PaginationList,
@@ -311,7 +308,7 @@ export default function TruncatedLargeRange() {
           </PaginationItem>
           {getPageItems(page, total, siblings).map((item) => {
             if (typeof item === 'string') {
-              return <PaginationEllipsis key={item} />;
+              return <PaginationItem key={item} aria-hidden>…</PaginationItem>;
             }
 
             return (

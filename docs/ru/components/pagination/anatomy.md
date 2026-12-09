@@ -2,13 +2,13 @@
 
 ## Обзор
 
-`Pagination` — ориентир `<nav>` со списком ссылок на страницы. Корень передаёт `size` и `variant` частям внутри, `PaginationList` выстраивает ряд, каждый `PaginationItem` содержит одну ссылку или текст статуса, а `PaginationEllipsis` отмечает пропущенные страницы.
+`Pagination` — ориентир `<nav>` со списком ссылок на страницы. Корень передаёт `size` и `variant` частям внутри, `PaginationList` выстраивает ряд, а каждый `PaginationItem` содержит одну ссылку, текст статуса или `…` пропущенных страниц.
 
 ## Обязательные части
 
 ### `Pagination`
 
-Обязательна. Рендерит `<nav>` и передаёт `size` и `variant` ссылкам и многоточиям. Дайте ему имя через `aria-label`; библиотека его не задаёт.
+Обязательна. Рендерит `<nav>` и передаёт `size` и `variant` ссылкам. Дайте ему имя через `aria-label`; библиотека его не задаёт.
 
 ### `PaginationList`
 
@@ -24,9 +24,9 @@
 
 ## Необязательные части
 
-### `PaginationEllipsis`
+### Многоточие
 
-Необязательна. Рендерит `<li aria-hidden>` с `…` шириной со ссылку того же размера. Ставится прямо в `PaginationList`, а не внутрь `PaginationItem`, и не интерактивна.
+Необязательно. `PaginationItem` с `aria-hidden` и `…` отмечает пропущенные страницы. Оно не интерактивно; `PaginationItem` даёт ему шрифт, цвет и ширину ссылки, поэтому ряд не сдвигается, когда многоточие заменяет страницу.
 
 ### `Text`
 
@@ -37,11 +37,11 @@
 1. `Pagination`
 2. `PaginationList`
 3. повторяющиеся `PaginationItem`, в каждом один `PaginationLink` или `Text`
-4. `PaginationEllipsis` прямо в `PaginationList`, между элементами там, где страницы пропущены
+4. `PaginationItem` с `aria-hidden` и `…` между элементами там, где страницы пропущены
 
 ## Допустимые варианты композиции
 
-Элементы строятся локальной функцией `getPageItems`: каждое число становится `PaginationItem` с `PaginationLink`, каждый маркер многоточия — `PaginationEllipsis`. Страницы и стрелки — кнопки, отрендеренные через `asChild`.
+Элементы строятся локальной функцией `getPageItems`: каждое число становится `PaginationItem` с `PaginationLink`, каждый маркер многоточия — `PaginationItem` с `aria-hidden` и `…`. Страницы и стрелки — кнопки, отрендеренные через `asChild`.
 
 <!-- example: pagination/button-based-pagination.tsx -->
 ```tsx
@@ -49,7 +49,6 @@ import { ChevronLeftIcon, ChevronRightIcon } from '@vega-ui/icons';
 import {
   Icon,
   Pagination,
-  PaginationEllipsis,
   PaginationItem,
   PaginationLink,
   PaginationList,
@@ -95,7 +94,7 @@ export default function ButtonBasedPagination() {
         </PaginationItem>
         {getPageItems(page, total, 0).map((item) => {
           if (typeof item === 'string') {
-            return <PaginationEllipsis key={item} />;
+            return <PaginationItem key={item} aria-hidden>…</PaginationItem>;
           }
 
           return (
@@ -128,9 +127,9 @@ export default function ButtonBasedPagination() {
 
 В `<ul>` могут быть только `<li>`. Оборачивайте каждую ссылку и текст статуса в `PaginationItem`.
 
-### `PaginationEllipsis` внутри `PaginationItem`
+### Многоточие без `aria-hidden`
 
-`PaginationEllipsis` сам рендерит `<li>`, поэтому обёртка вкладывает один элемент списка в другой.
+Скринридеры объявляют простой элемент `…` ещё одним элементом списка и учитывают его. Задайте ему `aria-hidden`; ссылки вокруг называют свои страницы.
 
 ### Компонент пагинации сам хранит главное состояние страницы
 
@@ -138,4 +137,4 @@ export default function ButtonBasedPagination() {
 
 ### Многоточие в виде ссылки или кнопки
 
-Многоточие — индикатор пропуска, а не навигация по страницам. Используйте `PaginationEllipsis`; чтобы пользователь мог попасть на скрытую страницу, добавьте форму перехода к странице или ссылки на первую и последнюю.
+Многоточие — индикатор пропуска, а не навигация по страницам. Оставьте его простым текстом в `PaginationItem`; чтобы пользователь мог попасть на скрытую страницу, добавьте форму перехода к странице или ссылки на первую и последнюю.

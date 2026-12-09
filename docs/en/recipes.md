@@ -70,6 +70,7 @@ Each component page has the recipe in its "Your Own Component" section.
 - [Tabs](./components/tabs/index.md#your-own-component): `MyTabs`
 - [Tree](./components/tree/index.md#your-own-component): `MyTree`, `MyTreeItem`
 - [Pagination](./components/pagination/index.md#your-own-component): `MyPagination`
+- [Breadcrumb](./components/breadcrumb/index.md#your-own-component): `MyBreadcrumb`, `MyBreadcrumbHome`, `MyBreadcrumbSeparator`
 - [Attachment](./components/attachment/index.md#your-own-component): `MyAttachment`
 
 ### Status and feedback

@@ -216,3 +216,7 @@
     text-overflow: ellipsis;
     white-space: nowrap;
 }
+
+.directional:dir(rtl) {
+    transform: scaleX(-1);
+}

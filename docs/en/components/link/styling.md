@@ -8,6 +8,9 @@
 
 | Variable | Used By | Purpose |
 | --- | --- | --- |
+| `--link-color` | `Link` | Text color at rest, `--color-primary-500` by default. |
+| `--link-hover-color` | `Link` | Text and underline color on hover, `--color-primary-600` by default; it does not follow `--link-color`, so set both. |
+| `--link-decoration-color` | `Link` | Underline color at rest, `--link-color` by default. |
 | `--focus-color` | `Link` | Focus outline color. |
 | `--transition-state-delay` | `Link` | Hover and focus transition timing. |
 
@@ -23,17 +26,18 @@
 
 ## Examples
 
-`Link` sets its color directly rather than through a variable, so an inline `color` replaces it in every state, hover included. Here footer links are muted while the underline offset still animates on hover.
+Set the `--link-*` variables rather than `color`: an inline `color` fixes one color for every state, hover included. Here footer links are muted at rest, darken on hover, and the underline offset still animates.
 
 <!-- example: link/css-overrides.tsx -->
 ```tsx
 import type { CSSProperties } from 'react';
 import { Link } from '@vega-ui/react';
 
-const muted: CSSProperties = {
-  color: 'var(--label-secondary)',
-  textDecorationColor: 'var(--separator-opaque)',
-};
+const muted = {
+  '--link-color': 'var(--label-secondary)',
+  '--link-hover-color': 'var(--label-primary)',
+  '--link-decoration-color': 'var(--separator-opaque)',
+} as CSSProperties;
 
 export default function CssOverrides() {
   return (

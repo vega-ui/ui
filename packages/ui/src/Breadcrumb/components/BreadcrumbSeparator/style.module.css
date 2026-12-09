@@ -1,0 +1,6 @@
+.breadcrumbSeparator {
+    display: flex;
+    align-items: center;
+    color: var(--label-tertiary);
+    user-select: none;
+}

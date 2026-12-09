@@ -1,0 +1,29 @@
+.directionalIcon:dir(rtl) {
+  transform: scaleX(-1);
+}
+
+.breadcrumbCompact {
+  container-type: inline-size;
+}
+
+.breadcrumbBack {
+  display: none;
+}
+
+@container (max-width: 360px) {
+  .breadcrumbCompact li {
+    display: none;
+  }
+
+  .breadcrumbCompact li:nth-last-child(3) {
+    display: flex;
+  }
+
+  .breadcrumbBack {
+    display: inline;
+  }
+}
+
+.breadcrumbStrongCurrent a[aria-current='page'] {
+  --link-color: var(--label-primary);
+}

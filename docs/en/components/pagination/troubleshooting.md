@@ -89,4 +89,4 @@ The ellipsis was rendered as a `PaginationLink` or styled like one.
 
 ### Fix
 
-Render it with `PaginationEllipsis` directly in `PaginationList`. It is `aria-hidden` and ignores pointer events.
+Render it as plain `…` in a `PaginationItem` with `aria-hidden`, not as a `PaginationLink` or a `Button`.

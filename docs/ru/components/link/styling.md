@@ -8,6 +8,9 @@
 
 | Переменная | Где используется | Назначение |
 | --- | --- | --- |
+| `--link-color` | `Link` | Цвет текста в покое, по умолчанию `--color-primary-500`. |
+| `--link-hover-color` | `Link` | Цвет текста и подчёркивания при наведении, по умолчанию `--color-primary-600`; он не следует за `--link-color`, поэтому задавайте обе. |
+| `--link-decoration-color` | `Link` | Цвет подчёркивания в покое, по умолчанию `--link-color`. |
 | `--focus-color` | `Link` | Цвет обводки фокуса. |
 | `--transition-state-delay` | `Link` | Тайминг перехода при наведении и фокусе. |
 
@@ -23,17 +26,18 @@
 
 ## Примеры
 
-`Link` задаёт цвет напрямую, а не через переменную, поэтому инлайновый `color` заменяет его во всех состояниях, включая наведение. Здесь ссылки в подвале приглушены, а смещение подчёркивания при наведении по-прежнему анимируется.
+Задавайте переменные `--link-*`, а не `color`: инлайновый `color` фиксирует один цвет во всех состояниях, включая наведение. Здесь ссылки в подвале приглушены в покое, темнеют при наведении, а смещение подчёркивания по-прежнему анимируется.
 
 <!-- example: link/css-overrides.tsx -->
 ```tsx
 import type { CSSProperties } from 'react';
 import { Link } from '@vega-ui/react';
 
-const muted: CSSProperties = {
-  color: 'var(--label-secondary)',
-  textDecorationColor: 'var(--separator-opaque)',
-};
+const muted = {
+  '--link-color': 'var(--label-secondary)',
+  '--link-hover-color': 'var(--label-primary)',
+  '--link-decoration-color': 'var(--separator-opaque)',
+} as CSSProperties;
 
 export default function CssOverrides() {
   return (

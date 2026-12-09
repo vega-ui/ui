@@ -235,6 +235,42 @@
     "en": "Semantic color style of the badge. Indicates the meaning or status represented by the badge. 'success': For positive/confirmed status; 'error': For error/negative status; 'warning': For cautionary/in-progress status; 'info': For neutral/informational status",
     "ru": "Семантический цветовой стиль бейджа. Обозначает смысл или статус, который представляет бейдж. 'success': для положительного/подтверждённого статуса; 'error': для статуса ошибки/отрицательного; 'warning': для предупреждающего статуса/статуса «в процессе»; 'info': для нейтрального/информационного статуса"
   },
+  "Breadcrumb.ref": {
+    "en": "Ref forwarded to the underlying `<nav>` element.",
+    "ru": "Ref, передаваемый на нижележащий элемент `<nav>`."
+  },
+  "Breadcrumb.size": {
+    "en": "Text size of the links and separators inside.",
+    "ru": "Размер текста ссылок и разделителей внутри."
+  },
+  "BreadcrumbItem.ref": {
+    "en": "Ref forwarded to the underlying `<li>` element.",
+    "ru": "Ref, передаваемый на нижележащий элемент `<li>`."
+  },
+  "BreadcrumbLink.asChild": {
+    "en": "Renders the link as a child component using a `Slot` (e.g., Radix UI `asChild`). Useful for composing links with routing libraries like Next.js (`<Link>`) or `react-router`.",
+    "ru": "Рендерит ссылку как дочерний компонент через `Slot` (например, `asChild` в Radix UI). Полезно для композиции ссылок с библиотеками маршрутизации вроде Next.js (`<Link>`) или `react-router`."
+  },
+  "BreadcrumbLink.current": {
+    "en": "Marks the link as the current page with `aria-current='page'` and keeps it without an underline on hover.",
+    "ru": "Отмечает ссылку как текущую страницу через `aria-current='page'` и оставляет её без подчёркивания при наведении."
+  },
+  "BreadcrumbLink.ref": {
+    "en": "Ref to the underlying anchor (`<a>`) element. Useful for DOM access, focus control, or measurement.",
+    "ru": "Ref на нижележащий элемент ссылки (`<a>`). Полезен для доступа к DOM, управления фокусом или измерений."
+  },
+  "BreadcrumbList.ref": {
+    "en": "Ref forwarded to the underlying `<ol>` element.",
+    "ru": "Ref, передаваемый на нижележащий элемент `<ol>`."
+  },
+  "BreadcrumbSeparator.children": {
+    "en": "The glyph between two items, for example a chevron icon or `/`.",
+    "ru": "Глиф между двумя элементами, например иконка шеврона или `/`."
+  },
+  "BreadcrumbSeparator.ref": {
+    "en": "Ref forwarded to the underlying `<li>` element.",
+    "ru": "Ref, передаваемый на нижележащий элемент `<li>`."
+  },
   "Button.appearance": {
     "en": "Adjusts the button's structural appearance (background, border, etc.).",
     "ru": "Настраивает структурный внешний вид кнопки (фон, рамка и т. д.)."
@@ -3004,24 +3040,12 @@
     "ru": "Ref, передаваемый на нижележащий элемент `<nav>`."
   },
   "Pagination.size": {
-    "en": "Size of the links and ellipses inside, unless one sets its own.",
-    "ru": "Размер ссылок и многоточий внутри, если они не задают свой."
+    "en": "Size of the links inside, unless one sets its own.",
+    "ru": "Размер ссылок внутри, если они не задают свой."
   },
   "Pagination.variant": {
-    "en": "Visual variant of the links and ellipses inside, unless one sets its own.",
-    "ru": "Визуальный вариант ссылок и многоточий внутри, если они не задают свой."
-  },
-  "PaginationEllipsis.ref": {
-    "en": "Ref forwarded to the underlying `<li>` element.",
-    "ru": "Ref, передаваемый на нижележащий элемент `<li>`."
-  },
-  "PaginationEllipsis.size": {
-    "en": "Size of the ellipsis. Defaults to the size of `Pagination`.",
-    "ru": "Размер многоточия. По умолчанию — размер `Pagination`."
-  },
-  "PaginationEllipsis.variant": {
-    "en": "Visual variant of the ellipsis. Defaults to the variant of `Pagination`.",
-    "ru": "Визуальный вариант многоточия. По умолчанию — вариант `Pagination`."
+    "en": "Visual variant of the links inside, unless one sets its own.",
+    "ru": "Визуальный вариант ссылок внутри, если они не задают свой."
   },
   "PaginationItem.ref": {
     "en": "Ref forwarded to the underlying `<li>` element.",

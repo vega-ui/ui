@@ -1,0 +1,23 @@
+.breadcrumb {
+    font-family: var(--default-font-family);
+}
+
+.breadcrumb:where([data-size='xs']) {
+    font-size: var(--font-size-1);
+}
+
+.breadcrumb:where([data-size='sm']) {
+    font-size: var(--font-size-2);
+}
+
+.breadcrumb:where([data-size='md']) {
+    font-size: var(--font-size-3);
+}
+
+.breadcrumb:where([data-size='lg']) {
+    font-size: var(--font-size-4);
+}
+
+.breadcrumb:where([data-size='xl']) {
+    font-size: var(--font-size-5);
+}
