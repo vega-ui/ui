@@ -216,6 +216,11 @@ describe('Edge Cases', () => {
     expect(numberField.actions).toEqual([act.setText(ROOT, '1.5')])
   })
 
+  it('asks for a keyboard with a decimal separator only while fractions are allowed', () => {
+    expect(rootOf(simulateNumber().state)).toMatchObject({ inputMode: 'decimal' })
+    expect(rootOf(simulateNumber({ maximumFractionDigits: 0 }).state)).toMatchObject({ inputMode: 'numeric' })
+  })
+
   it('announces only the bounds that were set', () => {
     expect(rootOf(simulateNumber({ min: 1, max: 9 }).state)).toMatchObject({ 'aria-valuemin': 1, 'aria-valuemax': 9 })
     expect(rootOf(simulateNumber().state)).toMatchObject({ 'aria-valuemin': undefined, 'aria-valuemax': undefined })

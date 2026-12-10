@@ -30,7 +30,6 @@ export const NumberFieldInput: FC<NumberFieldInputProps> = ({ ref, disabled, cla
     <TextFieldInput
       defaultValue={defaultValue}
       ref={mergedRef}
-      inputMode='numeric'
       disabled={disabled ?? _disabled}
       className={csx(style.numberTextField, className)}
       {...handle.listen(attrs, props)}
