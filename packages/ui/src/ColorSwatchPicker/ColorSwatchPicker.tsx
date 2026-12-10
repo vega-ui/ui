@@ -26,7 +26,9 @@ export interface ColorSwatchPickerProps<Multiple extends boolean = false> extend
   /**
    * Controlled picked color, or colors with `multiple`. A color matches a
    * swatch of the same color in any format, like `#F00` and `#ff0000`.
-   * Inside a `ColorPicker` the picked color is the color of the picker.
+   * Inside a `ColorPicker` the picked color is the color of the picker,
+   * and a swatch matches it in the format of the picker, so a swatch the
+   * picker rounds to a hex stays checked.
    */
   value?: Selection<Multiple>
 
@@ -100,9 +102,13 @@ export const ColorSwatchPicker = <Multiple extends boolean = false>({
   const mergedRef = useMergeRefs([rootRef, ref])
   const context = useColorPickerContext()
   const picker = multiple ? null : context
-  const pickerValue = useSnapshot(picker?.handle ?? IDLE_COLOR_HANDLE, (state) => state.value)
+  const pickerHandle = picker?.handle ?? IDLE_COLOR_HANDLE
+  const pickerValue = useSnapshot(pickerHandle, (state) => state.value)
+  const pickerAlpha = useSnapshot(pickerHandle, (state) => state.options.alpha)
+  const pickerColorSpace = useSnapshot(pickerHandle, (state) => state.options.colorSpace)
   const selected = picker ? pickerValue : value
-  const handle = useWidget(colorSwatchPickerWidget, (items: readonly ColorSwatchEntry[]) => ({ items, value: selected }), widgetEnvironment)
+  const format = picker ? { alpha: pickerAlpha, colorSpace: pickerColorSpace } : undefined
+  const handle = useWidget(colorSwatchPickerWidget, (items: readonly ColorSwatchEntry[]) => ({ items, value: selected, format }), widgetEnvironment)
 
   const select = (color: string, input: HTMLInputElement) => {
     if (picker) picker.handle.send(createInput(SET_COLOR_VALUE, { to: color }))
@@ -125,7 +131,7 @@ export const ColorSwatchPicker = <Multiple extends boolean = false>({
       disabled={disabled}
       required={required}
       size={size}
-      isSelected={(color) => (selected === undefined ? undefined : includesSwatchColor(selected, color))}
+      isSelected={(color) => (selected === undefined ? undefined : includesSwatchColor(selected, color, format))}
       isDefaultSelected={(color) => includesSwatchColor(defaultValue, color)}
       select={select}
     >

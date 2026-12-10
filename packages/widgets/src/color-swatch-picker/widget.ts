@@ -1,23 +1,23 @@
 import { defineWidget, Entry, source, state } from '@vega-ui/core'
-import { isSameColorValue } from '../color'
+import { ColorFormat, isSameColorValue } from '../color'
 
 export type ColorSwatchEntry = Entry<string, undefined>
 
-const FORMAT = { alpha: true, colorSpace: 'display-p3' } as const
+const FORMAT: ColorFormat = { alpha: true, colorSpace: 'display-p3' }
 
-export const isSameSwatchColor = (first: string, second: string) => isSameColorValue(first, second, FORMAT)
+export const isSameSwatchColor = (first: string, second: string, format = FORMAT) => isSameColorValue(first, second, format)
 
-export const includesSwatchColor = (colors: string | readonly string[] | undefined, color: string) => {
+export const includesSwatchColor = (colors: string | readonly string[] | undefined, color: string, format = FORMAT) => {
   if (colors === undefined) return false
-  if (typeof colors === 'string') return isSameSwatchColor(colors, color)
+  if (typeof colors === 'string') return isSameSwatchColor(colors, color, format)
 
-  return colors.some((entry) => isSameSwatchColor(entry, color))
+  return colors.some((entry) => isSameSwatchColor(entry, color, format))
 }
 
 const entries = source({ key: (entry: ColorSwatchEntry) => entry.key })
 
 export const colorSwatchPickerShape = state({
-  options: { items: [] as readonly ColorSwatchEntry[], value: undefined as string | readonly string[] | undefined },
+  options: { items: [] as readonly ColorSwatchEntry[], value: undefined as string | readonly string[] | undefined, format: undefined as ColorFormat | undefined },
   owns: {},
   collection: (options) => entries.of(options.items),
 })
@@ -27,7 +27,7 @@ type ColorSwatchPickerSnapshot = typeof colorSwatchPickerShape.__snapshot
 const checkedOf = ({ options }: ColorSwatchPickerSnapshot, color: string) => {
   if (options.value === undefined) return undefined
 
-  return includesSwatchColor(options.value, color)
+  return includesSwatchColor(options.value, color, options.format)
 }
 
 export const itemPart = {

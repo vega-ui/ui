@@ -6,7 +6,7 @@
 | Prop | Type | Default | Required | Description |
 | --- | --- | --- | --- | --- |
 | `multiple` | `Multiple` | `false` | No | Picks several colors, as checkboxes, instead of one, as radio buttons. A multiple picker is not bound to an enclosing `ColorPicker`. |
-| `value` | `Selection<Multiple>` | — | No | Controlled picked color, or colors with `multiple`. A color matches a swatch of the same color in any format, like `#F00` and `#ff0000`. Inside a `ColorPicker` the picked color is the color of the picker. |
+| `value` | `Selection<Multiple>` | — | No | Controlled picked color, or colors with `multiple`. A color matches a swatch of the same color in any format, like `#F00` and `#ff0000`. Inside a `ColorPicker` the picked color is the color of the picker, and a swatch matches it in the format of the picker, so a swatch the picker rounds to a hex stays checked. |
 | `defaultValue` | `Selection<Multiple>` | — | No | Initially picked color, or colors with `multiple`, for uncontrolled usage. The checked state then lives in the native inputs. |
 | `onChangeValue` | `(value: Selection<Multiple>) => void` | — | No | Called with the `value` of the picked swatch, or of every checked swatch with `multiple`, when the user picks one. |
 | `name` | `string` | — | No | Form field name of the swatches: the picked colors are submitted under it. |

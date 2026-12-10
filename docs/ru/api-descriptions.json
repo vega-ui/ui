@@ -4880,8 +4880,8 @@
     "ru": "Выбирает несколько цветов, как чекбоксы, а не один, как радиокнопки. Пикер с `multiple` не связан с внешним `ColorPicker`."
   },
   "ColorSwatchPicker.value": {
-    "en": "Controlled picked color, or colors with `multiple`. A color matches a swatch of the same color in any format, like `#F00` and `#ff0000`. Inside a `ColorPicker` the picked color is the color of the picker.",
-    "ru": "Контролируемый выбранный цвет, а с `multiple` — цвета. Цвет совпадает с образцом того же цвета в любой записи, например `#F00` и `#ff0000`. Внутри `ColorPicker` выбранный цвет — это цвет пикера."
+    "en": "Controlled picked color, or colors with `multiple`. A color matches a swatch of the same color in any format, like `#F00` and `#ff0000`. Inside a `ColorPicker` the picked color is the color of the picker, and a swatch matches it in the format of the picker, so a swatch the picker rounds to a hex stays checked.",
+    "ru": "Контролируемый выбранный цвет, а с `multiple` — цвета. Цвет совпадает с образцом того же цвета в любой записи, например `#F00` и `#ff0000`. Внутри `ColorPicker` выбранный цвет — это цвет пикера, и образец сравнивается с ним в формате пикера, поэтому образец, который пикер округляет до hex, остаётся отмеченным."
   },
   "ColorSwatchPicker.defaultValue": {
     "en": "Initially picked color, or colors with `multiple`, for uncontrolled usage. The checked state then lives in the native inputs.",
