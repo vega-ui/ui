@@ -76,10 +76,10 @@ const edited = (state: PinFieldSnapshot, field: TextState, edit: { type: string;
   return applyEdit(target, { ...edit, data: limited(state, target, edit.data) })
 }
 
-const slotOf = (state: PinFieldSnapshot, position: number) => clamp(0, position, state.options.maxLength - 1)
+const slotOf = (state: PinFieldSnapshot, value: string, position: number) => clamp(0, position, Math.min(value.length, state.options.maxLength - 1))
 
 const selected = (state: PinFieldSnapshot, value: string, position: number) => {
-  const slot = slotOf(state, position)
+  const slot = slotOf(state, value, position)
 
   if (value !== state.value && pinFieldShape.value.controlled(state)) {
     const next = pinFieldShape.pending.set(pinFieldShape.value.set(state, value), { value, slot })

@@ -122,6 +122,17 @@ describe('Critical User Paths', () => {
     expect(pinField.actions).toEqual([act.focusPart(ROOT), act.setText(ROOT, '123', [1, 2])])
   })
 
+  it('selects the slot after the code when the user picks or moves to a slot past it', () => {
+    const pinField = simulatePin({ defaultValue: '12' })
+
+    pinField.send(createInput(SELECT_SLOT, { to: 3 }))
+    expect(pinField.state.active).toBe(2)
+    expect(pinField.actions).toEqual([act.focusPart(ROOT), act.setText(ROOT, '12', [2, 3])])
+
+    pinField.send(key.arrowRight, field('12', [2, 2]))
+    expect(pinField.actions).toEqual([act.setText(ROOT, '12', [2, 3])])
+  })
+
   it('restores the default code on a form reset', () => {
     const onChangeValue = vi.fn()
     const pinField = simulatePin({ defaultValue: '12', onChangeValue })
