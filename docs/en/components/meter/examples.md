@@ -290,7 +290,7 @@ export default function QuotaExceeded({ locale = 'en-US' }: { locale?: string })
 
 ### Edge: non-zero minimum and an optimum in the middle
 
-A temperature scale from 10 to 35 °C with the comfortable zone in the middle: values below `low` or above `high` are both bad. `min` shifts the start of the track, and the verdict is printed next to each value.
+A temperature scale from 10 to 35 °C with the comfortable zone in the middle: values below `low` and above `high` are both a warning, like on a native meter, since neither side is further from the optimum. `min` shifts the start of the track, and the verdict is printed next to each value.
 
 <!-- example: meter/room-temperature.tsx -->
 ```tsx
