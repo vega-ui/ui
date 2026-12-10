@@ -7,8 +7,8 @@ import { getTimeSegmentRange } from './getTimeSegmentRange'
  * template (see `formatTemplateDate`) at the caret `position` in the
  * `direction`, wrapping around the segment's range. Like the arrows of a
  * native `datetime-local` input with `step`, the hours move by one and the
- * minutes and seconds by `step`. Returns `undefined` when the caret is not in
- * a time segment.
+ * minutes and seconds by `step`, a character other than a digit counting as
+ * zero. Returns `undefined` when the caret is not in a time segment.
  */
 export const stepTimeSegment = (value: string, template: string, position: number, direction: 1 | -1, step = 1) => {
   const segment = getTemplateSegments(template).find((segment): segment is TemplateSegment<TimeSegmentType> =>
@@ -18,7 +18,7 @@ export const stepTimeSegment = (value: string, template: string, position: numbe
 
   const { type, start, end } = segment
   const [, max] = getTimeSegmentRange(type)
-  const number = Number(value.slice(start, end).padEnd(end - start, '0'))
+  const number = Number(value.slice(start, end).replace(/\D/g, '0').padEnd(end - start, '0'))
   const delta = type === 'H' ? direction : direction * step
   const stepped = ((number + delta) % (max + 1) + max + 1) % (max + 1)
 

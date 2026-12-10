@@ -20,6 +20,8 @@ const typed = (before: string, data: string) => shown(applyMaskEdit(field(before
 
 const deleted = (before: string, type: string) => shown(applyMaskEdit(field(before), { type, data: '' }, mask)!)
 
+const deletedPadded = (before: string, type: string) => shown(applyMaskEdit(field(before), { type, data: '' }, mask, '0')!)
+
 describe('Critical User Paths', () => {
   it('puts a fixed character before a typed character that follows it', () => {
     expect(typed('09|', '3')).toBe('09:3|')
@@ -65,6 +67,26 @@ describe('Edge Cases', () => {
     expect(typed('|09:30', 'a')).toBe('|09:30')
     expect(typed('0|', ':')).toBe('0|')
     expect(typed('09:30:15|', '1')).toBe('09:30:15|')
+  })
+
+  it('puts a placeholder in place of the digits a deletion in the middle takes, with the pad, so no other digit moves', () => {
+    expect(deletedPadded('09:3|0:15', 'deleteContentBackward')).toBe('09:|_0:15')
+    expect(deletedPadded('09:|30:15', 'deleteContentForward')).toBe('09:|_0:15')
+    expect(deletedPadded('0|9:30:15', 'deleteContentBackward')).toBe('|_9:30:15')
+    expect(deletedPadded('09:|30:|15', 'deleteContentBackward')).toBe('09:|__:15')
+    expect(deletedPadded('09:30|:15', 'deleteWordBackward')).toBe('09:|__:15')
+    expect(deletedPadded('09:|30', 'deleteContentBackward')).toBe('09|:30')
+    expect(deletedPadded('09:30:15|', 'deleteContentBackward')).toBe('09:30:1|')
+  })
+
+  it('drops the placeholders a deletion leaves at the end', () => {
+    expect(deletedPadded('09:3|0:__', 'deleteContentBackward')).toBe('09:|_0:')
+    expect(deletedPadded('09:_0:1|5', 'deleteContentForward')).toBe('09:_0:1|')
+  })
+
+  it('fills a placeholder with a typed digit and keeps the other placeholders', () => {
+    expect(shown(applyMaskEdit(field('09:|__:15'), { type: 'insertText', data: '4' }, mask, '0')!)).toBe('09:4|_:15')
+    expect(shown(applyMaskEdit(field('09:4|_:15'), { type: 'insertText', data: '5' }, mask, '0')!)).toBe('09:45:|15')
   })
 
   it('deletes a word or a line from the caret', () => {

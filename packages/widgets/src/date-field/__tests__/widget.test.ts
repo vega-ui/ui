@@ -129,6 +129,29 @@ describe('Edge Cases', () => {
     expect(dateField.state.text).toBe('12.03.')
   })
 
+  it('puts a placeholder in place of a digit deleted in the middle, so the date never turns into another one, and takes the digit typed into it', () => {
+    const deletedAt = (selection: readonly [number, number], type = 'deleteContentBackward') => {
+      const dateField = simulateDate({ defaultValue: '2024-01-15' }).send(lifecycle.connect)
+      dateField.send(text.edit, { field: { value: '15.01.2024', selection }, edit: { type, data: '' } })
+
+      return dateField
+    }
+
+    expect(deletedAt([2, 2]).state.text).toBe('1_.01.2024')
+    expect(deletedAt([1, 1]).state.text).toBe('_5.01.2024')
+    expect(deletedAt([3, 5]).state.text).toBe('15.__.2024')
+    expect(deletedAt([5, 5], 'deleteWordBackward').state.text).toBe('15.__.2024')
+    expect(deletedAt([10, 10]).state.text).toBe('15.01.202')
+
+    const dateField = deletedAt([5, 5])
+    expect(dateField.state.text).toBe('15.0_.2024')
+    expect(dateField.state.value).toBe('')
+
+    dateField.send(text.edit, { field: { value: '15.0_.2024', selection: [4, 4] }, edit: { type: 'insertText', data: '3' } })
+    expect(dateField.state.text).toBe('15.03.2024')
+    expect(dateField.state.value).toBe('2024-03-15')
+  })
+
   it('shows the day in the calendar system and keeps the value an ISO day', () => {
     const dateField = simulateDate({ calendar: createCalendarSystem('persian') })
 
