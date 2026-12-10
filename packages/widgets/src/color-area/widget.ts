@@ -14,7 +14,7 @@ const PAGE = 10
 export const colorAreaShape = state({
   options: {},
   owns: { value: controlled([0, 0] as readonly [x: number, y: number]) },
-  internal: { pointedAt: internal(null as Point | null), pressed: internal(false) },
+  internal: { pointedAt: internal(null as Point | null), pressedAt: internal(null as readonly [x: number, y: number] | null) },
   observes: { disabled: matching(AREA_X, ':disabled'), rtl: matching(ROOT, ':dir(rtl)') },
   parts: [ROOT, AREA_X, AREA_Y],
 })
@@ -22,6 +22,8 @@ export const colorAreaShape = state({
 type ColorAreaSnapshot = typeof colorAreaShape.__snapshot
 
 type Axis = typeof AREA_X | typeof AREA_Y
+
+const AXES: readonly Axis[] = [AREA_X, AREA_Y]
 
 const snapped = (value: number) => clamp(0, Math.round(value), MAX)
 
@@ -34,15 +36,16 @@ export const areaValueOf = (state: ColorAreaSnapshot): readonly [x: number, y: n
   return [snapped(x), snapped(y)]
 }
 
-const changed = (state: ColorAreaSnapshot, x: number, y: number) => {
+const changed = (state: ColorAreaSnapshot, x: number, y: number, commit = true) => {
   const [currentX, currentY] = areaValueOf(state)
   const nextX = snapped(x)
   const nextY = snapped(y)
   if (nextX === currentX && nextY === currentY) return { state, actions: [] }
 
   const next = colorAreaShape.value.set(state, [nextX, nextY])
+  const write = commit ? act.commitText : act.setText
 
-  return { state: next, actions: [act.commitText(AREA_X, String(nextX)), act.commitText(AREA_Y, String(nextY))] }
+  return { state: next, actions: [write(AREA_X, String(nextX)), write(AREA_Y, String(nextY))] }
 }
 
 const pointedValue = (point: Point, rect: Rect, rtl: boolean) => {
@@ -58,23 +61,27 @@ const measuring = [act.measure<never, typeof ROOT>({ name: POINTED, parts: [ROOT
 const pressing = listening<ColorAreaSnapshot>([pointer.down, pointer.drag], (state, input) => {
   if (!input.point || state.disabled) return undefined
   if (input.is(pointer.drag)) {
-    if (!state.pressed) return undefined
+    if (!state.pressedAt) return undefined
 
     return keep(colorAreaShape.pointedAt.set(state, input.point), measuring)
   }
   if (!input.is(pointer.down) || !input.primary) return undefined
 
   const focused = input.part === AREA_Y ? AREA_Y : AREA_X
-  const pressed = colorAreaShape.pressed.set(state, true)
+  const pressed = colorAreaShape.pressedAt.set(state, areaValueOf(state))
 
   return handled(colorAreaShape.pointedAt.set(pressed, input.point), [act.focusPart(focused, { focusVisible: false }), ...measuring])
 })
 
 const releasing = listening<ColorAreaSnapshot>([pointer.release, pointer.cancel], (state, input) => {
   if (!input.is(pointer.release) && !input.is(pointer.cancel)) return undefined
-  if (!state.pressed) return undefined
+  const { pressedAt } = state
+  if (!pressedAt) return undefined
 
-  return keep(colorAreaShape.pressed.set(state, false))
+  const value = areaValueOf(state)
+  const moved = AXES.filter((_, index) => value[index] !== pressedAt[index])
+
+  return keep(colorAreaShape.pressedAt.set(state, null), moved.map((axis) => act.commit(axis)))
 })
 
 const pointed = listening<ColorAreaSnapshot>([measure.done], (state, input) => {
@@ -85,7 +92,7 @@ const pointed = listening<ColorAreaSnapshot>([measure.done], (state, input) => {
   if (!root?.rect || !pointedAt) return keep(state)
 
   const [x, y] = pointedValue(pointedAt, root.rect, state.rtl)
-  const answer = changed(colorAreaShape.pointedAt.set(state, null), x, y)
+  const answer = changed(colorAreaShape.pointedAt.set(state, null), x, y, !state.pressedAt)
 
   return keep(answer.state, answer.actions)
 })

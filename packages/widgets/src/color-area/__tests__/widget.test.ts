@@ -24,6 +24,19 @@ describe('Critical User Paths', () => {
     expect(areaValueOf(widget.state)).toEqual([100, 100])
   })
 
+  it('only writes the inputs while the pointer drags and commits the moved axes once it is released, like a native range', () => {
+    const widget = simulateArea()
+
+    widget.send(pointer.down, { point: { x: 150, y: 150 }, primary: true }).send(measure.done, area)
+    expect(widget.actions).toEqual([act.setText(AREA_X, '25'), act.setText(AREA_Y, '50')])
+
+    widget.send(pointer.drag, { point: { x: 170, y: 150 } }).send(measure.done, area)
+    expect(widget.actions).toEqual([act.setText(AREA_X, '35'), act.setText(AREA_Y, '50')])
+
+    widget.send(pointer.release, { point: { x: 170, y: 150 } })
+    expect(widget.actions).toEqual([act.commit(AREA_X)])
+  })
+
   it('moves x with left and right, y with up and down, and the axis of the input by pages with Page Up and Page Down and to its edges with Home and End', () => {
     const widget = simulateArea()
 
