@@ -13,7 +13,7 @@ Segment values or root `max` do not reflect the real data model.
 ### How To Verify
 
 - add up the segment values
-- compare them with the root `value` and `max`
+- compare the sum with the root `min` and `max`
 
 ### Fix
 

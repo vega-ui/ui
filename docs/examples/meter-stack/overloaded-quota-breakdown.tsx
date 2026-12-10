@@ -21,7 +21,6 @@ export default function OverloadedQuotaBreakdown() {
           <Text size={2} style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>{used} of {seats}</Text>
         </div>
         <MeterStack
-          value={used}
           max={seats}
          
           aria-labelledby={titleId}

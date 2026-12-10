@@ -36,7 +36,7 @@ import { MeterStack, MeterStackSegment } from '@vega-ui/react';
 
 export default function MinimalComposition() {
   return (
-    <MeterStack value={0.8} max={1} aria-label='Disk usage'>
+    <MeterStack max={1} aria-label='Disk usage'>
       <MeterStackSegment value={0.5} aria-label='Apps' />
       <MeterStackSegment value={0.3} aria-label='Photos' />
     </MeterStack>
@@ -119,7 +119,6 @@ export default function Recipe() {
     <MyMeterStack
       label='iPhone storage'
       summary='195 GB of 256 GB used'
-      value={195}
       max={256}
       segments={categories}
     />

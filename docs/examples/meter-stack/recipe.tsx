@@ -66,7 +66,6 @@ export default function Recipe() {
     <MyMeterStack
       label='iPhone storage'
       summary='195 GB of 256 GB used'
-      value={195}
       max={256}
       segments={categories}
     />

@@ -30,7 +30,7 @@ export default function StorageBreakdown() {
           <Text id={titleId} size={2} fontWeight={500}>iPhone storage</Text>
           <Text size={2} style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>{used} GB of {capacity} GB used</Text>
         </div>
-        <MeterStack value={used} max={capacity} aria-labelledby={titleId}>
+        <MeterStack max={capacity} aria-labelledby={titleId}>
           {categories.map((category) => (
             <MeterStackSegment
               key={category.id}
@@ -107,7 +107,7 @@ export default function ServiceHealthByPeriod() {
           <Text id={titleId} size={2} fontWeight={500}>Checkout API</Text>
           <Text size={2} style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>{uptime}% healthy</Text>
         </div>
-        <MeterStack value={total} max={total} aria-labelledby={titleId}>
+        <MeterStack max={total} aria-labelledby={titleId}>
           <MeterStackSegment
             value={healthy}
             aria-label='Healthy'
@@ -195,7 +195,7 @@ export default function PasswordStrengthBreakdown() {
             aria-describedby={strengthId}
           />
         </TextField>
-        <MeterStack value={score} max={checks.length} aria-hidden='true' size='sm'>
+        <MeterStack max={checks.length} aria-hidden='true' size='sm'>
           {checks.slice(0, score).map((_, index) => (
             <MeterStackSegment
               key={index}
@@ -247,7 +247,7 @@ export default function RevenueSplitSummary() {
         <Heading id={titleId} as='h3' size={4} fontWeight={600}>Q3 revenue by channel</Heading>
         <Text size={2} style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>{currency.format(total)} total</Text>
       </div>
-      <MeterStack value={total} max={total} aria-labelledby={titleId} size='lg'>
+      <MeterStack max={total} aria-labelledby={titleId} size='lg'>
         {channels.map((channel) => (
           <MeterStackSegment
             key={channel.id}
@@ -311,7 +311,6 @@ export default function OverloadedQuotaBreakdown() {
           <Text size={2} style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>{used} of {seats}</Text>
         </div>
         <MeterStack
-          value={used}
           max={seats}
          
           aria-labelledby={titleId}
@@ -392,7 +391,7 @@ export default function ManySmallSegments() {
     <div style={{ display: 'grid', gap: 'var(--spacing-8)', width: '100%' }}>
       <div style={{ display: 'grid', gap: 'var(--spacing-3)' }}>
         <Text id={titleId} size={2} fontWeight={500}>Languages</Text>
-        <MeterStack value={total} max={total} aria-labelledby={titleId}>
+        <MeterStack max={total} aria-labelledby={titleId}>
           {segments.map((segment) => (
             <MeterStackSegment
               key={segment.label}
