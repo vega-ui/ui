@@ -1,9 +1,11 @@
+import { useState } from 'react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, render } from '@testing-library/react';
 import { page, userEvent } from 'vitest/browser';
 
 import { ColorSwatchPicker, type ColorSwatchPickerProps } from '../ColorSwatchPicker';
 import { ColorSwatchPickerItem } from '../components';
+import { ColorPicker } from '../../ColorPicker';
 
 afterEach(cleanup);
 
@@ -18,6 +20,20 @@ const PaletteTest = <Multiple extends boolean = false>(props: Partial<ColorSwatc
 )
 
 const submitted = () => new FormData(page.getByRole('form').element() as HTMLFormElement).getAll('accent')
+
+const ControlledTest = ({ resetTo }: { resetTo?: string }) => {
+  const [value, setValue] = useState('#ff3b30')
+
+  return (
+    <form aria-label='Profile' onReset={() => resetTo && setValue(resetTo)}>
+      <ColorSwatchPicker aria-label='Accent color' name='accent' value={value} onChangeValue={setValue}>
+        {COLORS.map(([color, label]) => <ColorSwatchPickerItem key={color} value={color} aria-label={label} />)}
+      </ColorSwatchPicker>
+      <output>{value}</output>
+      <button type='reset'>Reset</button>
+    </form>
+  )
+}
 
 describe('ColorSwatchPicker', () => {
   describe('Critical User Paths', () => {
@@ -50,6 +66,46 @@ describe('ColorSwatchPicker', () => {
   })
 
   describe('Edge Cases', () => {
+    it('keeps the controlled color checked after a form reset the parent ignores', async () => {
+      render(<ControlledTest />)
+
+      await userEvent.click(page.getByRole('radio', { name: 'Blue' }))
+      await userEvent.click(page.getByRole('button', { name: 'Reset' }))
+
+      await expect.element(page.getByRole('radio', { name: 'Blue' })).toBeChecked()
+      expect(submitted()).toEqual(['#007aff'])
+    })
+
+    it('checks the color a parent sets in onReset', async () => {
+      render(<ControlledTest resetTo='#34c759' />)
+
+      await userEvent.click(page.getByRole('radio', { name: 'Blue' }))
+      await userEvent.click(page.getByRole('button', { name: 'Reset' }))
+
+      await expect.element(page.getByRole('status')).toHaveTextContent('#34c759')
+      await expect.element(page.getByRole('radio', { name: 'Green' })).toBeChecked()
+      expect(submitted()).toEqual(['#34c759'])
+    })
+
+    it('keeps the color of a ColorPicker checked after a form reset', async () => {
+      render(
+        <form aria-label='Profile'>
+          <ColorPicker defaultValue='#ff3b30'>
+            <ColorSwatchPicker aria-label='Accent color' name='accent'>
+              {COLORS.map(([color, label]) => <ColorSwatchPickerItem key={color} value={color} aria-label={label} />)}
+            </ColorSwatchPicker>
+          </ColorPicker>
+          <button type='reset'>Reset</button>
+        </form>
+      )
+
+      await userEvent.click(page.getByRole('radio', { name: 'Blue' }))
+      await userEvent.click(page.getByRole('button', { name: 'Reset' }))
+
+      await expect.element(page.getByRole('radio', { name: 'Blue' })).toBeChecked()
+      expect(submitted()).toEqual(['#007aff'])
+    })
+
     it('takes an empty value as a no-color swatch', async () => {
       const onChangeValue = vi.fn()
       render(
