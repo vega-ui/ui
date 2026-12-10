@@ -4,7 +4,7 @@ import { createRoot } from 'react-dom/client'
 import { afterEach, describe, expect, it, onTestFinished, vi } from 'vitest'
 import { render } from 'vitest-browser-react'
 import { userEvent } from 'vitest/browser'
-import { collection, controlled, defineWidget, Entry, idOf, internal, keep, key, listening, matching, pointer, ROOT, roving, scroll, selection, source, state } from '@vega-ui/core'
+import { collection, controlled, defineWidget, Entry, idOf, internal, keep, key, listening, matching, pointer, ROOT, roving, scroll, selection, source, state, text } from '@vega-ui/core'
 import { useItem, useOutput, useSnapshot, useWidget, WidgetHandle } from '..'
 
 interface Item {
@@ -272,6 +272,27 @@ describe('Edge Cases', () => {
     scroller.dispatchEvent(new Event('scrollend'))
 
     expect(seen).toEqual(['1'])
+  })
+
+  it('hands a widget the native change of a field inside its root, which React reports only as input', async () => {
+    const commitShape = state({ options: {}, owns: {}, internal: { committed: internal('') } })
+    const committing = defineWidget({
+      state: commitShape,
+      step: [listening([text.commit], (current, input) => (input.is(text.commit) ? keep(commitShape.committed.set(current, input.value ?? '')) : undefined))],
+    })
+    const Committing: FC = () => {
+      const handle = useWidget(committing, {})
+      const committed = useSnapshot(handle, (current) => current.committed)
+      return <div ref={handle.root} data-testid='root' data-committed={committed} {...handle.listen({})}><input aria-label='Field' /></div>
+    }
+    const screen = await render(<Committing />)
+    const field = screen.getByRole('textbox', { name: 'Field' })
+
+    await userEvent.type(field, 'ab')
+    expect(screen.getByTestId('root').element().getAttribute('data-committed')).toBe('')
+
+    await userEvent.tab()
+    await expect.element(screen.getByTestId('root')).toHaveAttribute('data-committed', 'ab')
   })
 
   it('shows an observed attribute of a part as soon as a render changes it', async () => {
