@@ -40,9 +40,6 @@ The native modal `<dialog>`.
 | Prop | Type | Default | Required | Description |
 | --- | --- | --- | --- | --- |
 | `ref` | `Ref<HTMLDialogElement>` | — | No | Ref forwarded to the native `<dialog>` element. Useful for focus management, measurement, or animation hooks. |
-| `shadowed` | `boolean` | — | No | Applies a visual shadow to the sheet panel. Adds depth and separation from the background. |
-| `blurred` | `boolean` | `false` | No | Blurs the page behind the sheet. |
-| `overlay` | `boolean` | `true` | No | Dims the page behind the sheet. When false, the page stays visible and the sheet stays modal. |
 | `closedBy` | `ModalDialogClosedBy` | `'any'` | No | Which user actions close the sheet, like the native `closedby` attribute: `any` a backdrop click, a swipe down or `Escape`, `closerequest` only `Escape`, `none` neither. |
 | `container` | `Element \| DocumentFragment \| null` | `document.body` | No | The element the sheet is rendered into through a portal. |
 
@@ -50,9 +47,9 @@ Also accepts all `<dialog>` attributes.
 <!-- AUTO-GENERATED:PART_API:SheetContent:end -->
 
 - It sets no `id` or `aria-labelledby` itself: name it with `aria-labelledby` pointing to your heading's `id`, or with `aria-label`. `onCancel` and `onClose` run after the internal handlers. `ref` points to the `<dialog>` element.
-- `blurred` (default `false`) blurs the page behind the sheet.
-- `overlay` (default `true`) dims the page; `false` makes the `::backdrop` transparent while the sheet stays modal.
-- `shadowed` adds the surface shadow.
+- The sheet does not blur the page behind it; add a blur with `.my-sheet::backdrop { backdrop-filter: blur(16px); }` on your class.
+- The `::backdrop` always dims the page with `--overlay`; `.my-sheet::backdrop { background: none; }` on your class leaves the page visible while the sheet stays modal.
+- The sheet has no shadow.
 - Has horizontal padding (`clamp(var(--spacing-12), 3vw, var(--spacing-16))`) and bottom padding (`var(--spacing-12)` plus the safe-area inset). A scrollable region inside is an element with `overflow: auto`.
 - Closes on submit of a `<form method="dialog">` inside it, also with `closedBy='none'`. The close goes through `onChangeOpen(false)`, and the submit button's `value` becomes the dialog's `returnValue`.
 - `closedBy` sets which user actions close the sheet, like the native `closedby` attribute: `'any'` (a backdrop click, a swipe down, or `Escape`, the default), `'closerequest'` (`Escape` only), or `'none'`. Use `closedBy='none'` for a sheet that must not be dismissed.

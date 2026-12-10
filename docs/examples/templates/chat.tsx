@@ -663,7 +663,7 @@ export default function Chat() {
                     <Icon size='sm' className='chat-mirror'><PanelRightIcon /></Icon>
                   </Button>
                 </DrawerTrigger>
-                <DrawerContent fullHeight aria-labelledby={`${id}-details`} style={{ width: 'min(360px, 100vw)', boxSizing: 'border-box' }}>
+                <DrawerContent aria-labelledby={`${id}-details`} style={{ height: '100%', width: 'min(360px, 100vw)', boxSizing: 'border-box' }}>
                   <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--spacing-8)' }}>
                     <Heading id={`${id}-details`} as='h2' size={4} fontWeight={600} style={truncate}><bdi>{title}</bdi></Heading>
                     <DrawerClose asChild>
@@ -791,13 +791,12 @@ export default function Chat() {
                 <TextArea
                   ref={composerRef}
                   rows={Math.min(lines, 6)}
-                  fullWidth
                   aria-label={`Message ${title}`}
                   placeholder='Write a message'
                   value={draft}
                   onChange={changeDraft}
                   onKeyDown={onComposerKeyDown}
-                  style={{ minWidth: 0, maxHeight: 160, resize: 'none', fieldSizing: 'content' } as CSSProperties}
+                  style={{ width: '100%', minWidth: 0, maxHeight: 160, resize: 'none', fieldSizing: 'content' } as CSSProperties}
                 />
                 <Button square size='xs' type='submit' aria-label='Send message' disabled={draft.trim() === ''} style={{ flexShrink: 0, marginBlockEnd: 'var(--spacing-5)' }}>
                   <Icon size='sm' className='chat-mirror'><SendHorizontalIcon /></Icon>

@@ -25,7 +25,7 @@
 
 ## State And Variant Interaction
 
-- `data-open="true"` marks the area while its menu is shown; style an area whose menu is open with it.
+- `data-open` marks the area while its menu is shown; style an area whose menu is open with it.
 - `data-side="point"` marks a `MenuContent` that opens at a point.
 - `:focus`, `:active`, `[aria-disabled="true"]` and `[aria-checked="true"]` on the items, and `data-size` on the content and the items, work as in `Menu`.
 - `:popover-open` on the content is true while the menu is shown.
@@ -36,7 +36,7 @@ Pass `className='fileRow'` to `ContextMenuTrigger` to mark the row whose menu is
 
 <!-- example: context-menu/styling-examples.css -->
 ```css
-.fileRow[data-open='true'] {
+.fileRow[data-open] {
   background: var(--fills-secondary);
   border-color: var(--color-primary-500);
 }

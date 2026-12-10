@@ -25,11 +25,6 @@ export interface TextAreaProps extends Omit<TextareaHTMLAttributes<HTMLTextAreaE
   size?: TextAreaSize
 
   /**
-   * Makes the textarea expand to fill the full width of its container.
-   */
-  fullWidth?: boolean
-
-  /**
    * Ref forwarded to the native `<textarea>` element.
    * Useful for focus control, measurement, or integrations.
    */
@@ -41,14 +36,12 @@ export const TextArea: FC<TextAreaProps> = ({
   className,
   placeholder,
   size = 'md',
-  fullWidth,
   ref,
   ...props
 }) => {
   return (
     <textarea
       data-size={size}
-      data-full-width={fullWidth}
       ref={ref}
       placeholder={placeholder}
       className={csx(style.textarea, className)}

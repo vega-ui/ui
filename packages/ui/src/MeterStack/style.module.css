@@ -6,6 +6,7 @@
     --meter-stack-min: 0;
     --meter-stack-max: 1;
 
+    width: 100%;
     height: var(--meter-stack-height);
     border-radius: calc(var(--meter-stack-height) * var(--meter-stack-br-ratio));
     overflow: hidden;
@@ -14,10 +15,6 @@
     gap: calc(var(--meter-stack-height) * var(--meter-stack-gap-ratio));
     background-color: var(--fills-secondary);
     overflow-x: clip;
-}
-
-.meter:where([data-full-width='true']) {
-    width: 100%;
 }
 
 .meter:where([data-size='sm']) {

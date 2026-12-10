@@ -252,7 +252,7 @@ export default function ShortFormFlow() {
             </div>
             <div style={{ display: 'grid', gap: 'var(--spacing-3)' }}>
               <Label htmlFor={messageId}>Personal note (optional)</Label>
-              <TextArea id={messageId} name='message' rows={3} fullWidth />
+              <TextArea id={messageId} name='message' rows={3} style={{ width: '100%' }} />
             </div>
             <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 'var(--spacing-4)', marginBlockStart: 'var(--spacing-4)' }}>
               <DrawerClose asChild>
@@ -276,7 +276,7 @@ export default function ShortFormFlow() {
 
 ### Раскладка/оверлей: длинный прокручиваемый список
 
-С `fullHeight` панель занимает всю высоту окна, а прокручивается только список: он забирает оставшееся место через `flex: 1` и `min-height: 0`, а `overscroll-behavior: contain` не пускает его прокрутку на страницу.
+С `height: '100%'` в `style` панель занимает всю высоту окна, а прокручивается только список: он забирает оставшееся место через `flex: 1` и `min-height: 0`, а `overscroll-behavior: contain` не пускает его прокрутку на страницу.
 
 <!-- example: drawer/activity-panel.tsx -->
 ```tsx
@@ -311,7 +311,7 @@ export default function ActivityPanel() {
       <DrawerTrigger asChild>
         <Button variant='secondary' appearance='ghost'>Activity</Button>
       </DrawerTrigger>
-      <DrawerContent fullHeight aria-labelledby={titleId} style={{ width: 400 }}>
+      <DrawerContent aria-labelledby={titleId} style={{ height: '100%', width: 400 }}>
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--spacing-8)' }}>
           <Heading id={titleId} as='h2' size={4} fontWeight={600}>Activity</Heading>
           <DrawerClose asChild>
@@ -357,7 +357,7 @@ export default function ActivityPanel() {
 
 ### Раскладка/оверлей: панель без подложки
 
-`overlay={false}` и `blurred={false}` оставляют страницу видимой за инспектором, прижатым к верхнему конечному углу через `position='end-start'`. Панель при этом остаётся модальной: страница за ней неактивна, пока она не закроется.
+`background: none` и `backdrop-filter: none` на `::backdrop` своего класса оставляют страницу видимой за инспектором, прижатым к верхнему конечному углу через `position='end-start'`. Панель при этом остаётся модальной: страница за ней неактивна, пока она не закроется.
 
 <!-- example: drawer/drawer-without-overlay.tsx -->
 ```tsx
@@ -373,6 +373,7 @@ import {
   Text,
 } from '@vega-ui/react';
 import { XIcon } from '@vega-ui/icons';
+import './drawer-without-overlay.css';
 
 const metrics = [
   { label: 'Source', value: 'Warehouse · orders_daily' },
@@ -389,7 +390,7 @@ export default function DrawerWithoutOverlay() {
       <DrawerTrigger asChild>
         <Button variant='secondary' appearance='ghost'>Inspect revenue widget</Button>
       </DrawerTrigger>
-      <DrawerContent shadowed overlay={false} blurred={false} aria-labelledby={titleId} style={{ width: 320 }}>
+      <DrawerContent className='inspectorDrawer' aria-labelledby={titleId} style={{ width: 320, boxShadow: 'var(--surface-shadow)' }}>
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--spacing-8)' }}>
           <Heading id={titleId} as='h2' size={4} fontWeight={600}>Revenue widget</Heading>
           <DrawerClose asChild>
@@ -415,6 +416,15 @@ export default function DrawerWithoutOverlay() {
       </DrawerContent>
     </Drawer>
   );
+}
+```
+<!-- /example -->
+
+<!-- example: drawer/drawer-without-overlay.css -->
+```css
+.inspectorDrawer::backdrop {
+  background: none;
+  backdrop-filter: none;
 }
 ```
 <!-- /example -->
@@ -784,7 +794,7 @@ export default function DrawerFromTheStartSide() {
         <DrawerTrigger asChild>
           <Button>Open navigation</Button>
         </DrawerTrigger>
-        <DrawerContent dir={dir} fullHeight aria-labelledby={titleId} style={{ width: 280 }}>
+        <DrawerContent dir={dir} aria-labelledby={titleId} style={{ height: '100%', width: 280 }}>
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--spacing-8)' }}>
             <Heading id={titleId} as='h2' size={4} fontWeight={600}>{section.title}</Heading>
             <DrawerClose asChild>

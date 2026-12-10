@@ -89,11 +89,11 @@ describe('PasswordField', () => {
       await expect.element(getInput(r)).toHaveAttribute('type', 'password');
     });
 
-    it('reflects toggled state via icons data-hidden attributes', async () => {
+    it('reflects toggled state via the hidden attribute of the icons', async () => {
       await userEvent.click(getToggle(r));
       
-      await expect.element(getShownIcon(r)).toHaveAttribute('data-hidden', 'true');
-      await expect.element(getHiddenIcon(r)).toHaveAttribute('data-hidden', 'false');
+      await expect.element(getShownIcon(r)).toHaveAttribute('hidden');
+      await expect.element(getHiddenIcon(r)).not.toHaveAttribute('hidden');
     });
     
     it('disables toggle button when PasswordField is disabled', async () => {

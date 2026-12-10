@@ -100,7 +100,7 @@ Also accepts all HTML attributes.
 <!-- AUTO-GENERATED:PART_API:ComboboxIcon:end -->
 
 - Sized by the surrounding `TextField`: `xs` and `sm` fields get an `xs` icon, `md` gets `sm`, `lg` and `xl` get `md`
-- Has `data-open='true'` while the list is shown and turns upside down
+- Turns upside down while `ComboboxTrigger`, its parent, has `aria-expanded="true"`; style the turn with `[aria-expanded='true'] > .myIcon`
 
 ## `ListboxOption`
 

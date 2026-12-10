@@ -227,7 +227,7 @@ describe('FileField', () => {
 
       expect(onChangeFiles).not.toHaveBeenCalled()
       expect(zone).toHaveAttribute('data-disabled')
-      expect(view.getByTestId('trigger')).toHaveAttribute('data-disabled')
+      expect(view.getByTestId('trigger').querySelector('input')).toBeDisabled()
       expect(view.getByTestId('value')).toHaveAttribute('data-disabled')
     })
   })

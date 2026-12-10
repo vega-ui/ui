@@ -7,7 +7,7 @@
 }
 
 .trigger:hover,
-.trigger[data-open='true'] {
+.trigger[aria-expanded='true'] {
     background-color: var(--fills-tertiary-hover);
     color: var(--site-text);
 }

@@ -352,7 +352,6 @@ describe('Slider', () => {
 
       expect(first.disabled).toBe(true);
       expect(second.disabled).toBe(true);
-      expect(getRoot(r).dataset.disabled).toBe('true');
 
       await clickAt(r, 0.5);
       await flush();

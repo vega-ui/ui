@@ -35,7 +35,7 @@ export const layout = 'wide';
 export default function PlanComparisonTable() {
   return (
     <div role='region' aria-label='Compare plans' tabIndex={0} style={{ width: '100%', overflowX: 'auto', border: '1px solid var(--separator-opaque)', borderRadius: 'var(--radius-4)', background: 'var(--surface-primary)' }}>
-      <Table fullWidth edgePadded dataAlign='center' style={{ borderStyle: 'hidden' }}>
+      <Table dataAlign='center' style={{ width: '100%', borderStyle: 'hidden' }}>
         <caption style={{ captionSide: 'top', textAlign: 'start', padding: 'var(--spacing-6)', paddingBlockEnd: 0, fontWeight: 600 }}>
           Compare plans
         </caption>
@@ -101,7 +101,7 @@ export default function SummaryTableWithFooterTotals() {
 
   return (
     <div style={{ width: '100%', border: '1px solid var(--separator-opaque)', borderRadius: 'var(--radius-4)', background: 'var(--surface-primary)' }}>
-      <Table fullWidth edgePadded style={{ borderStyle: 'hidden' }}>
+      <Table style={{ width: '100%', borderStyle: 'hidden' }}>
         <TableHead>
           <TableRow>
             <TableHeading scope='col'>Item</TableHeading>
@@ -207,7 +207,7 @@ export default function SortableColumns() {
 
   return (
     <div role='region' aria-label='Invoices' tabIndex={0} style={{ width: '100%', overflowX: 'auto', border: '1px solid var(--separator-opaque)', borderRadius: 'var(--radius-4)', background: 'var(--surface-primary)' }}>
-      <Table fullWidth edgePadded style={{ borderStyle: 'hidden' }}>
+      <Table style={{ width: '100%', borderStyle: 'hidden' }}>
         <TableHead>
           <TableRow>
             <TableHeading scope='col'>Invoice</TableHeading>
@@ -307,7 +307,7 @@ export default function RowSelectionForm() {
   return (
     <form onSubmit={handleSubmit} style={{ display: 'grid', gap: 'var(--spacing-8)', width: '100%' }}>
       <div role='region' aria-label='Members' tabIndex={0} style={{ width: '100%', overflowX: 'auto', border: '1px solid var(--separator-opaque)', borderRadius: 'var(--radius-4)', background: 'var(--surface-primary)' }}>
-        <Table fullWidth edgePadded dataAlign='start' style={{ borderStyle: 'hidden' }}>
+        <Table dataAlign='start' style={{ width: '100%', borderStyle: 'hidden' }}>
           <TableHead>
             <TableRow>
               <TableHeading scope='col' style={{ width: 40 }}>
@@ -413,7 +413,7 @@ export default function BillingTableInsideADialog() {
           </DialogClose>
         </div>
         <div role='region' aria-labelledby={titleId} tabIndex={0} style={{ maxHeight: 280, overflowY: 'auto' }}>
-          <Table fullWidth>
+          <Table style={{ width: '100%' }}>
             <TableHead>
               <TableRow>
                 <TableHeading scope='col' style={{ position: 'sticky', insetBlockStart: 0, background: 'var(--surface-primary)' }}>Date</TableHeading>
@@ -489,7 +489,7 @@ export default function FailedToLoadRows() {
 
   return (
     <div style={{ width: '100%', border: '1px solid var(--separator-opaque)', borderRadius: 'var(--radius-4)', background: 'var(--surface-primary)' }}>
-      <Table fullWidth edgePadded aria-busy={status === 'loading'} style={{ borderStyle: 'hidden' }}>
+      <Table aria-busy={status === 'loading'} style={{ width: '100%', borderStyle: 'hidden' }}>
         <TableHead>
           <TableRow>
             {columns.map((column) => <TableHeading key={column} scope='col'>{column}</TableHeading>)}
@@ -559,7 +559,7 @@ export const layout = 'wide';
 export default function VisuallySubduedArchivedRows() {
   return (
     <div role='region' aria-label='Projects' tabIndex={0} style={{ width: '100%', overflowX: 'auto', border: '1px solid var(--separator-opaque)', borderRadius: 'var(--radius-4)', background: 'var(--surface-primary)' }}>
-      <Table fullWidth edgePadded style={{ borderStyle: 'hidden' }}>
+      <Table style={{ width: '100%', borderStyle: 'hidden' }}>
         <TableHead>
           <TableRow>
             <TableHeading scope='col'>Project</TableHeading>
@@ -638,7 +638,7 @@ export default function EmptyStateRowWhenDataIsUnavailable() {
         </TextField>
       </div>
       <div style={{ width: '100%', border: '1px solid var(--separator-opaque)', borderRadius: 'var(--radius-4)', background: 'var(--surface-primary)' }}>
-        <Table fullWidth edgePadded style={{ borderStyle: 'hidden' }}>
+        <Table style={{ width: '100%', borderStyle: 'hidden' }}>
           <TableHead>
             <TableRow>
               {columns.map((column) => <TableHeading key={column} scope='col'>{column}</TableHeading>)}
@@ -717,7 +717,7 @@ export default function ScrollableWideTable() {
     <div style={{ display: 'grid', gap: 'var(--spacing-3)', width: '100%' }}>
       <Text id={captionId} size={2} fontWeight={500}>All orders ({rows.length})</Text>
       <div role='region' aria-labelledby={captionId} tabIndex={0} style={{ maxHeight: 320, overflow: 'auto', border: '1px solid var(--separator-opaque)', borderRadius: 'var(--radius-4)', background: 'var(--surface-primary)' }}>
-        <Table edgePadded style={{ borderStyle: 'hidden' }}>
+        <Table style={{ borderStyle: 'hidden' }}>
           <TableHead>
             <TableRow>
               {columns.map((column) => <TableHeading key={column} scope='col' style={stickyHeading}>{column}</TableHeading>)}
@@ -764,7 +764,7 @@ export const layout = 'wide';
 export default function LongCellContent() {
   return (
     <div style={{ width: '100%', border: '1px solid var(--separator-opaque)', borderRadius: 'var(--radius-4)', background: 'var(--surface-primary)' }}>
-      <Table fullWidth edgePadded style={{ tableLayout: 'fixed', borderStyle: 'hidden' }}>
+      <Table style={{ width: '100%', tableLayout: 'fixed', borderStyle: 'hidden' }}>
         <colgroup>
           <col />
           <col style={{ width: '35%' }} />
@@ -797,7 +797,7 @@ export default function LongCellContent() {
 
 ### Edge: flush edges inside a card
 
-By default `edgePadded` is `false`: the first and last cells lose their outer padding so the text lines up with the card heading. Toggle the prop to compare it with padded edges.
+Every cell has the same `--spacing-6` padding. The `flushEdges` class, on by default, removes the outer padding of the first and last cells so the text lines up with the card heading. Toggle it to compare with padded edges.
 
 <!-- example: table/flush-edges-without-extra-padding.tsx -->
 ```tsx
@@ -811,6 +811,7 @@ import {
   TableRow,
 } from '@vega-ui/react';
 import { useState } from 'react';
+import './flush-edges-without-extra-padding.css';
 
 const details = [
   ['Plan', 'Team'],
@@ -819,16 +820,16 @@ const details = [
 ];
 
 export default function FlushEdgesWithoutExtraPadding() {
-  const [edgePadded, setEdgePadded] = useState(false);
+  const [flush, setFlush] = useState(true);
 
   return (
     <div style={{ display: 'grid', gap: 'var(--spacing-8)', justifyItems: 'start', width: '100%' }}>
-      <Button size='sm' variant='secondary' appearance='ghost' aria-pressed={edgePadded} onClick={() => setEdgePadded(!edgePadded)}>
-        edgePadded: {String(edgePadded)}
+      <Button size='sm' variant='secondary' appearance='ghost' aria-pressed={flush} onClick={() => setFlush(!flush)}>
+        Flush edges
       </Button>
       <Card appearance='outline' size='sm' style={{ width: '100%', maxWidth: 360 }}>
         <Heading as='h3' size={4} fontWeight={600}>Subscription</Heading>
-        <Table fullWidth edgePadded={edgePadded}>
+        <Table className={flush ? 'flushEdges' : undefined} style={{ width: '100%' }}>
           <TableBody>
             {details.map(([label, value]) => (
               <TableRow key={label}>
@@ -841,6 +842,18 @@ export default function FlushEdgesWithoutExtraPadding() {
       </Card>
     </div>
   );
+}
+```
+<!-- /example -->
+
+<!-- example: table/flush-edges-without-extra-padding.css -->
+```css
+.flushEdges :is(td, th):first-child {
+  padding-inline-start: 0;
+}
+
+.flushEdges :is(td, th):last-child {
+  padding-inline-end: 0;
 }
 ```
 <!-- /example -->

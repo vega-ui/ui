@@ -12,7 +12,7 @@ export default function IssueDescription() {
         id={id}
         name='description'
         rows={4}
-        fullWidth
+        style={{ width: '100%' }}
         placeholder='Steps to reproduce, what you expected and what happened instead'
         aria-describedby={hintId}
       />

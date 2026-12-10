@@ -142,7 +142,7 @@ export const HomePlatform = () => {
                 <DialogTrigger asChild>
                   <Button size='sm' variant='secondary' appearance='ghost'>{t.dialog.trigger}</Button>
                 </DialogTrigger>
-                <DialogContent ref={dialogRef} blurred={false} aria-labelledby={`${id}-dialog`}>
+                <DialogContent ref={dialogRef} aria-labelledby={`${id}-dialog`}>
                   <Heading id={`${id}-dialog`} as='h3' size={4} fontWeight={600}>{t.dialog.title}</Heading>
                   <Text size={3} className={styles.dialogText}>{t.dialog.text}</Text>
                   <form method='dialog' className={styles.dialogActions}>
@@ -198,7 +198,7 @@ export const HomePlatform = () => {
               {readout.states.map((state) => (
                 <div key={`${state.name}-${state.value}`} className={section.state}>
                   <dt>{state.name}</dt>
-                  <dd data-value={state.value}>{String(state.value)}</dd>
+                  <dd data-value={state.value || undefined}>{String(state.value)}</dd>
                 </div>
               ))}
             </dl>

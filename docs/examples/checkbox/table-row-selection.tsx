@@ -51,7 +51,7 @@ export default function TableRowSelection() {
         <Text size={2} style={{ fontVariantNumeric: 'tabular-nums' }}>{selected.length} selected</Text>
         <Button size='sm' variant='secondary' appearance='ghost' disabled={selected.length === 0}>Download PDF</Button>
       </div>
-      <Table fullWidth dataAlign='start' style={{ whiteSpace: 'nowrap' }}>
+      <Table dataAlign='start' style={{ width: '100%', whiteSpace: 'nowrap' }}>
         <TableHead>
           <TableRow>
             <TableHeading style={{ width: 40 }}>

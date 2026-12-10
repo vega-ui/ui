@@ -83,7 +83,7 @@ The icon rotates on open state and inherits its color from this variable.
 - `--select-listbox-br-ratio`
 - shared `--select-size` and `--select-br-ratio`
 
-It also depends on global surface tokens. The list is glass, `--surface-floating-base` kept at `--surface-floating-veil` over the content beneath, blurred by `--surface-floating-backdrop`; see [floating surfaces](../../styling/themes.md#floating-surfaces):
+It also depends on global surface tokens. The list is glass, `--surface-floating-base` kept at `--surface-floating-veil` over the content beneath, with the blur of `--surface-floating-backdrop`; see [floating surfaces](../../styling/themes.md#floating-surfaces):
 
 - `--surface-floating-base`
 - `--surface-shadow`

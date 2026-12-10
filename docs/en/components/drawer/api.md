@@ -36,21 +36,16 @@ The native modal `<dialog>`, positioned by the root `position`.
 | Prop | Type | Default | Required | Description |
 | --- | --- | --- | --- | --- |
 | `ref` | `Ref<HTMLDialogElement>` | — | No | Ref forwarded to the native `<dialog>` element. Useful for measuring, focusing, or animation hooks. |
-| `shadowed` | `boolean` | — | No | Adds a shadow to the drawer panel for depth and separation. |
-| `blurred` | `boolean` | `true` | No | Blurs the page behind the drawer. |
-| `overlay` | `boolean` | `true` | No | Dims the page behind the drawer. When false, the page stays visible and the drawer stays modal. |
 | `closedBy` | `ModalDialogClosedBy` | `'any'` | No | Which user actions close the drawer, like the native `closedby` attribute: `any` a backdrop click, a touch swipe toward its edge or `Escape`, `closerequest` only `Escape`, `none` neither. |
 | `container` | `Element \| DocumentFragment \| null` | `document.body` | No | The element the drawer is rendered into through a portal. |
-| `fullWidth` | `boolean` | — | No | Makes the drawer stretch to fill the full width of its parent container. |
-| `fullHeight` | `boolean` | — | No | Makes the drawer stretch to fill the full height of its parent container. |
 
 Also accepts all `<dialog>` attributes.
 <!-- AUTO-GENERATED:PART_API:DrawerContent:end -->
 
 - It sets no `id` or `aria-labelledby` itself: name it with `aria-labelledby` pointing to your heading's `id`, or with `aria-label`. `onCancel` and `onClose` run after the internal handlers. `ref` points to the `<dialog>` element.
-- `blurred` (default `true`) blurs the page behind the drawer.
-- `overlay` (default `true`) dims the page; `false` makes the `::backdrop` transparent while the drawer stays modal.
-- `shadowed` adds the surface shadow; `fullWidth` and `fullHeight` stretch the panel.
+- The `::backdrop` always blurs the page behind the drawer, `backdrop-filter: blur(20px)`; turn it off with `.my-drawer::backdrop { backdrop-filter: none; }` on your class.
+- The `::backdrop` always dims the page with `--overlay`; `.my-drawer::backdrop { background: none; }` on your class leaves the page visible while the drawer stays modal.
+- The panel has no shadow; add one with `box-shadow: var(--surface-shadow)` on your class or in `style`. The panel is sized by its content; stretch it with `width: 100%` or `height: 100%` on your class or in `style`.
 - `closedBy` sets which user actions close the drawer, like the native `closedby` attribute: `'any'` (a backdrop click, a touch swipe toward its edge, or `Escape`, the default), `'closerequest'` (`Escape` only), or `'none'`.
 - Closes on submit of a `<form method="dialog">` inside it, also with `closedBy='none'`. The close goes through `onChangeOpen(false)`, and the submit button's `value` becomes the dialog's `returnValue`.
 - With `closedBy='any'`, a touch swipe toward the drawer's edge drags it and closes it past half its size or on a flick. Mouse drags are left for text selection.
@@ -140,4 +135,4 @@ Returns `{ handle, position }` for advanced wrappers and custom controls: `useSn
 - `closedBy='none'` on `DrawerContent` disables backdrop click, swipe, and `Escape`; close it with a button in a `<form method="dialog">` or by changing `open`.
 - `position` uses logical sides that follow the writing direction: `'top-start'`, `'top'`, `'top-end'`, `'end-start'`, `'end'`, `'end-end'`, `'bottom-start'`, `'bottom'`, `'bottom-end'`, `'start-start'`, `'start'`, `'start-end'`. In right-to-left text `end` is the left side.
 - Page scroll is locked while the drawer is open.
-- The drawer is always modal; `overlay={false}` only hides the dimming.
+- The drawer is always modal; `background: none` on its `::backdrop` only hides the dimming.

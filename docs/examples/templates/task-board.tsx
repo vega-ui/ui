@@ -314,7 +314,6 @@ export default function TaskBoard() {
               max={task.subtasks.total}
               valueText={`${task.subtasks.done} of ${task.subtasks.total} subtasks done`}
               aria-label='Subtasks'
-              fullWidth
             >
               <ProgressTrack />
             </Progress>
@@ -459,7 +458,7 @@ export default function TaskBoard() {
               </div>
               <div style={field}>
                 <Label htmlFor={`${id}-description`}>Description (optional)</Label>
-                <TextArea id={`${id}-description`} name='description' rows={3} fullWidth placeholder='What does done look like?' />
+                <TextArea id={`${id}-description`} name='description' rows={3} style={{ width: '100%' }} placeholder='What does done look like?' />
               </div>
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 180px), 1fr))', gap: 'var(--spacing-8)' }}>
                 <div style={field}>

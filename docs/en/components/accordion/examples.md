@@ -287,7 +287,7 @@ export default function HelpDrawer() {
       <DrawerTrigger asChild>
         <Button variant='secondary' appearance='ghost'>Billing help</Button>
       </DrawerTrigger>
-      <DrawerContent shadowed fullHeight aria-labelledby='billing-help-title'>
+      <DrawerContent aria-labelledby='billing-help-title' style={{ height: '100%', boxShadow: 'var(--surface-shadow)' }}>
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--spacing-8)' }}>
           <Heading id='billing-help-title' as='h2' size={4} fontWeight={600}>Billing help</Heading>
           <DrawerClose asChild>

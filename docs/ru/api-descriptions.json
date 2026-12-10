@@ -343,10 +343,6 @@
     "en": "Calendar system the calendar is shown in. Values stay `YYYY-MM-DD` days. Defaults to the Gregorian calendar.",
     "ru": "Календарная система, в которой показывается календарь. Значения остаются днями в формате `YYYY-MM-DD`. По умолчанию — григорианский календарь."
   },
-  "Calendar.compact": {
-    "en": "Shrinks the calendar to the width of its content: the root gets `data-compact=\"true\"`.",
-    "ru": "Сжимает календарь до ширины содержимого: корень получает `data-compact=\"true\"`."
-  },
   "Calendar.defaultFocusedDate": {
     "en": "Initial focused day for uncontrolled usage. Default: the selected day, otherwise `today` clamped to `min` and `max`",
     "ru": "Начальный день в фокусе для неконтролируемого режима. По умолчанию — выбранный день, иначе `today`, ограниченный `min` и `max`"
@@ -1179,10 +1175,6 @@
     "en": "Calendar system the calendar is shown in. Values stay `YYYY-MM-DD` days. Defaults to the Gregorian calendar.",
     "ru": "Календарная система, в которой показывается календарь. Значения остаются днями в формате `YYYY-MM-DD`. По умолчанию — григорианский календарь."
   },
-  "DateFieldCalendar.compact": {
-    "en": "Shrinks the calendar to the width of its content: the root gets `data-compact=\"true\"`.",
-    "ru": "Сжимает календарь до ширины содержимого: корень получает `data-compact=\"true\"`."
-  },
   "DateFieldCalendar.defaultFocusedDate": {
     "en": "Initial focused day for uncontrolled usage. Default: the selected day, otherwise `today` clamped to `min` and `max`",
     "ru": "Начальный день в фокусе для неконтролируемого режима. По умолчанию — выбранный день, иначе `today`, ограниченный `min` и `max`"
@@ -1334,10 +1326,6 @@
   "DateRangeFieldCalendar.calendar": {
     "en": "Calendar system the calendar is shown in. Values stay `YYYY-MM-DD` days. Defaults to the Gregorian calendar.",
     "ru": "Календарная система, в которой показывается календарь. Значения остаются днями в формате `YYYY-MM-DD`. По умолчанию — григорианский календарь."
-  },
-  "DateRangeFieldCalendar.compact": {
-    "en": "Shrinks the calendar to the width of its content: the root gets `data-compact=\"true\"`.",
-    "ru": "Сжимает календарь до ширины содержимого: корень получает `data-compact=\"true\"`."
   },
   "DateRangeFieldCalendar.defaultFocusedDate": {
     "en": "Initial focused day for uncontrolled usage. Default: the selected day, otherwise `today` clamped to `min` and `max`",
@@ -1498,10 +1486,6 @@
   "DateTimeFieldCalendar.calendar": {
     "en": "Calendar system the calendar is shown in. Values stay `YYYY-MM-DD` days. Defaults to the Gregorian calendar.",
     "ru": "Календарная система, в которой показывается календарь. Значения остаются днями в формате `YYYY-MM-DD`. По умолчанию — григорианский календарь."
-  },
-  "DateTimeFieldCalendar.compact": {
-    "en": "Shrinks the calendar to the width of its content: the root gets `data-compact=\"true\"`.",
-    "ru": "Сжимает календарь до ширины содержимого: корень получает `data-compact=\"true\"`."
   },
   "DateTimeFieldCalendar.defaultFocusedDate": {
     "en": "Initial focused day for uncontrolled usage. Default: the selected day, otherwise `today` clamped to `min` and `max`",
@@ -1891,10 +1875,6 @@
     "en": "Ref forwarded to the underlying button.",
     "ru": "Ref, передаваемый на нижележащую кнопку."
   },
-  "DialogContent.blurred": {
-    "en": "Blurs the page behind the dialog.",
-    "ru": "Размывает страницу за диалогом."
-  },
   "DialogContent.children": {
     "en": "The children nodes to render inside the dialog.",
     "ru": "Дочерние узлы для рендера внутри диалога."
@@ -1907,17 +1887,9 @@
     "en": "The element the dialog is rendered into through a portal.",
     "ru": "Элемент, в который порталится диалог."
   },
-  "DialogContent.overlay": {
-    "en": "Dims the page behind the dialog. When false, the page stays visible and the dialog stays modal.",
-    "ru": "Затемняет страницу за диалогом. При false страница остаётся видимой, а диалог — модальным."
-  },
   "DialogContent.ref": {
     "en": "Ref forwarded to the native `<dialog>` element. Useful for managing focus, animations, or measurements.",
     "ru": "Ref, передаваемый на нативный элемент `<dialog>`. Полезен для управления фокусом, анимациями или измерений."
-  },
-  "DialogContent.shadowed": {
-    "en": "Applies a visual shadow to the dialog panel. Adds depth and separation from the background.",
-    "ru": "Добавляет панели диалога тень. Создаёт глубину и отделяет её от фона."
   },
   "DialogTrigger.asChild": {
     "en": "If true, renders the trigger as a child element using `Slot`. Allows for custom wrapper elements (e.g., `<a>`, `<div>`) to behave as modal triggers.",
@@ -1955,10 +1927,6 @@
     "en": "Ref forwarded to the underlying button.",
     "ru": "Ref, передаваемый на нижележащую кнопку."
   },
-  "DrawerContent.blurred": {
-    "en": "Blurs the page behind the drawer.",
-    "ru": "Размывает страницу за выдвижной панелью."
-  },
   "DrawerContent.closedBy": {
     "en": "Which user actions close the drawer, like the native `closedby` attribute: `any` a backdrop click, a touch swipe toward its edge or `Escape`, `closerequest` only `Escape`, `none` neither.",
     "ru": "Какие действия пользователя закрывают выдвижную панель, как нативный атрибут `closedby`: `any` — клик по подложке, свайп к её краю или `Escape`, `closerequest` — только `Escape`, `none` — ничего из этого."
@@ -1967,25 +1935,9 @@
     "en": "The element the drawer is rendered into through a portal.",
     "ru": "Элемент, в который порталится drawer."
   },
-  "DrawerContent.fullHeight": {
-    "en": "Makes the drawer stretch to fill the full height of its parent container.",
-    "ru": "Растягивает выдвижную панель на всю высоту родительского контейнера."
-  },
-  "DrawerContent.fullWidth": {
-    "en": "Makes the drawer stretch to fill the full width of its parent container.",
-    "ru": "Растягивает выдвижную панель на всю ширину родительского контейнера."
-  },
-  "DrawerContent.overlay": {
-    "en": "Dims the page behind the drawer. When false, the page stays visible and the drawer stays modal.",
-    "ru": "Затемняет страницу за выдвижной панелью. При false страница остаётся видимой, а панель — модальной."
-  },
   "DrawerContent.ref": {
     "en": "Ref forwarded to the native `<dialog>` element. Useful for measuring, focusing, or animation hooks.",
     "ru": "Ref, передаваемый на нативный элемент `<dialog>`. Полезен для измерений, фокуса или хуков анимации."
-  },
-  "DrawerContent.shadowed": {
-    "en": "Adds a shadow to the drawer panel for depth and separation.",
-    "ru": "Добавляет выдвижной панели тень для глубины и отделения от фона."
   },
   "DrawerTrigger.asChild": {
     "en": "If true, renders the trigger as a child element using `Slot`. This enables custom wrappers (e.g., `<a>`, `<div>`) to inherit drawer-opening behavior.",
@@ -2615,10 +2567,6 @@
     "en": "Ref forwarded to the trigger element.",
     "ru": "Ref, передаваемый элементу триггера."
   },
-  "Meter.fullWidth": {
-    "en": "Whether the meter should expand to fill the width with its container.",
-    "ru": "Растягивается ли индикатор на всю ширину контейнера."
-  },
   "Meter.high": {
     "en": "The upper threshold for suboptimal values. If the value is above this, it may be considered \"bad\" (if optimum is low).",
     "ru": "Верхний порог неоптимальных значений. Значение выше него может считаться «плохим» (если optimum низкий)."
@@ -2654,10 +2602,6 @@
   "Meter.variant": {
     "en": "Visual variant of the meter (e.g., for styling themes).",
     "ru": "Визуальный вариант индикатора (например, для тем оформления)."
-  },
-  "MeterStack.fullWidth": {
-    "en": "Whether the meter should expand to fill the width with its container.",
-    "ru": "Растягивается ли индикатор на всю ширину контейнера."
   },
   "MeterStack.max": {
     "en": "Maximum possible value of the meter. Default is 1.",
@@ -3351,10 +3295,6 @@
     "en": "Ref forwarded to the native `[popover]` element. Useful for focus management, animations, or measuring position.",
     "ru": "Ref, передаваемый на нативный элемент `[popover]`. Полезен для управления фокусом, анимаций или измерения положения."
   },
-  "PopoverContent.shadowed": {
-    "en": "Applies a visual shadow to the component container. Adds elevation and depth, visually separating the content from the background.",
-    "ru": "Добавляет контейнеру компонента тень. Создаёт приподнятость и глубину, визуально отделяя содержимое от фона."
-  },
   "PopoverTrigger.asChild": {
     "en": "If true, renders the trigger as its child element using a `Slot`. The child must be a button: the browser opens the popover through its `popovertarget`.",
     "ru": "Если true, рендерит триггер как его дочерний элемент через `Slot`. Дочерний элемент должен быть кнопкой: браузер открывает поповер через её `popovertarget`."
@@ -3362,10 +3302,6 @@
   "PopoverTrigger.ref": {
     "en": "Ref forwarded to the underlying trigger element. Useful for focus control, measurement, or integrations.",
     "ru": "Ref, передаваемый на нижележащий элемент триггера. Полезен для управления фокусом, измерений или интеграций."
-  },
-  "Progress.fullWidth": {
-    "en": "Whether the progress bar should stretch to fill the container width.",
-    "ru": "Растягивается ли полоса прогресса на всю ширину контейнера."
   },
   "Progress.indeterminate": {
     "en": "Shows a looping animation instead of the fill, for work whose amount is not known yet. The value is not announced while it is on.",
@@ -3623,10 +3559,6 @@
     "en": "Ref forwarded to the underlying button.",
     "ru": "Ref, передаваемый на нижележащую кнопку."
   },
-  "SheetContent.blurred": {
-    "en": "Blurs the page behind the sheet.",
-    "ru": "Размывает страницу за шторкой."
-  },
   "SheetContent.closedBy": {
     "en": "Which user actions close the sheet, like the native `closedby` attribute: `any` a backdrop click, a swipe down or `Escape`, `closerequest` only `Escape`, `none` neither.",
     "ru": "Какие действия пользователя закрывают шторку, как нативный атрибут `closedby`: `any` — клик по подложке, свайп вниз или `Escape`, `closerequest` — только `Escape`, `none` — ничего из этого."
@@ -3635,17 +3567,9 @@
     "en": "The element the sheet is rendered into through a portal.",
     "ru": "Элемент, в который порталится sheet."
   },
-  "SheetContent.overlay": {
-    "en": "Dims the page behind the sheet. When false, the page stays visible and the sheet stays modal.",
-    "ru": "Затемняет страницу за шторкой. При false страница остаётся видимой, а шторка — модальной."
-  },
   "SheetContent.ref": {
     "en": "Ref forwarded to the native `<dialog>` element. Useful for focus management, measurement, or animation hooks.",
     "ru": "Ref, передаваемый на нативный элемент `<dialog>`. Полезен для управления фокусом, измерений или хуков анимации."
-  },
-  "SheetContent.shadowed": {
-    "en": "Applies a visual shadow to the sheet panel. Adds depth and separation from the background.",
-    "ru": "Добавляет панели шторки тень. Создаёт глубину и отделяет её от фона."
   },
   "SheetHandle.ref": {
     "en": "Ref forwarded to the handle `<button>`.",
@@ -3776,8 +3700,8 @@
     "ru": "Рендерит содержимое как дочерний элемент (через `Slot`) вместо нативного `<div>`. Атрибуты и ref остаются привязанными к переданному дочернему элементу."
   },
   "SnapScrollerContent.index": {
-    "en": "Sequential index of the item inside SnapScroller. Used to derive the snapped page via the element's `data-index`.",
-    "ru": "Порядковый индекс элемента внутри SnapScroller. Используется для определения страницы привязки через `data-index` элемента."
+    "en": "Sequential index of the item inside SnapScroller, under which the item is registered.",
+    "ru": "Порядковый индекс элемента внутри SnapScroller, под которым элемент регистрируется."
   },
   "SnapScrollerContent.ref": {
     "en": "External ref to the item's root element. Merged with the ref that registers the item with the scroller under its `index`.",
@@ -3815,18 +3739,6 @@
     "en": "Defines the alignment strategy for table data cells. 'start': Aligns content to the left; 'center': Centers content; 'end': Aligns content to the right; 'between': Aligns the last column to the end and the others to the start",
     "ru": "Определяет стратегию выравнивания ячеек данных таблицы. 'start': выравнивает содержимое по левому краю; 'center': центрирует содержимое; 'end': выравнивает содержимое по правому краю; 'between': выравнивает последнюю колонку по концу, остальные — по началу"
   },
-  "Table.edgePadded": {
-    "en": "Adds horizontal padding to the edges of the table container. Useful when the table should not stretch to the viewport edge.",
-    "ru": "Добавляет горизонтальные отступы по краям контейнера таблицы. Полезно, когда таблица не должна растягиваться до края области просмотра."
-  },
-  "Table.fullHeight": {
-    "en": "Makes the table stretch to fill the full height of its container. Useful for layouts with scrollable or pinned regions.",
-    "ru": "Растягивает таблицу на всю высоту контейнера. Полезно для раскладок с прокручиваемыми или закреплёнными областями."
-  },
-  "Table.fullWidth": {
-    "en": "Makes the table stretch to fill the full width of its container.",
-    "ru": "Растягивает таблицу на всю ширину контейнера."
-  },
   "Table.ref": {
     "en": "Ref to the native HTML `<table>` element. Useful for focus, measurement, or imperative access.",
     "ru": "Ref на нативный HTML-элемент `<table>`. Полезен для фокуса, измерений или императивного доступа."
@@ -3854,10 +3766,6 @@
   "Text.size": {
     "en": "Visual size of the text, typically mapped to the design system’s type scale.",
     "ru": "Визуальный размер текста, обычно соответствует типографической шкале дизайн-системы."
-  },
-  "TextArea.fullWidth": {
-    "en": "Makes the textarea expand to fill the full width of its container.",
-    "ru": "Растягивает текстовую область на всю ширину контейнера."
   },
   "TextArea.placeholder": {
     "en": "Placeholder text shown when the textarea is empty.",
@@ -4882,10 +4790,6 @@
   "MonthFieldCalendar.calendar": {
     "en": "Calendar system the calendar is shown in. Values stay `YYYY-MM-DD` days. Defaults to the Gregorian calendar.",
     "ru": "Календарная система, в которой показывается календарь. Значения остаются днями в формате `YYYY-MM-DD`. По умолчанию — григорианский календарь."
-  },
-  "MonthFieldCalendar.compact": {
-    "en": "Shrinks the calendar to the width of its content: the root gets `data-compact=\"true\"`.",
-    "ru": "Сжимает календарь до ширины содержимого: корень получает `data-compact=\"true\"`."
   },
   "MonthFieldCalendar.defaultFocusedDate": {
     "en": "Initial focused day for uncontrolled usage. Default: the selected day, otherwise `today` clamped to `min` and `max`",

@@ -40,7 +40,7 @@ export default function ParentOwnedUploadProgress() {
           <Text id={labelId} size={2} fontWeight={500}>product-demo.mp4 · 48 MB</Text>
           <Text size={2} style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>{percent}%</Text>
         </div>
-        <Progress value={percent} valueText={`${percent}%`} aria-labelledby={labelId} fullWidth>
+        <Progress value={percent} valueText={`${percent}%`} aria-labelledby={labelId}>
           <ProgressTrack />
         </Progress>
         <Text size={2} role='status' style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>{status}</Text>

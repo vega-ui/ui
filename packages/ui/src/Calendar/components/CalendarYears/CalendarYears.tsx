@@ -39,7 +39,7 @@ export const CalendarYears: FC<CalendarYearsProps> = ({ children, className, ref
     <YearPicker
       {...years}
       ref={rootRef}
-      data-visible={open}
+      data-visible={open || undefined}
       inert={!open}
       className={csx(style.picker, className)}
       {...props}

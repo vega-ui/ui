@@ -253,7 +253,7 @@ export default function Notifications() {
                   <Heading id={`${id}-${group.name}`} as='h3' size={1} fontWeight={600} className='nt-group'>{group.name}</Heading>
                   <ul style={{ display: 'grid', margin: 0, padding: 0, listStyle: 'none' }}>
                     {group.items.map((item) => (
-                      <li key={item.id} className='nt-item' data-unread={item.unread}>
+                      <li key={item.id} className='nt-item' data-unread={item.unread || undefined}>
                         <Avatar size='md' aria-hidden='true'>
                           <AvatarFallback>{people[item.actor].initials}</AvatarFallback>
                         </Avatar>
@@ -333,7 +333,7 @@ export default function Notifications() {
             tabIndex={0}
             style={{ minWidth: 0, overflowX: 'auto', border: '1px solid', borderColor: errors.requests ? 'var(--color-error)' : 'var(--separator-opaque)', borderRadius: 'var(--radius-4)', background: 'var(--surface-primary)' }}
           >
-            <Table fullWidth edgePadded style={{ borderStyle: 'hidden' }}>
+            <Table style={{ width: '100%', borderStyle: 'hidden' }}>
               <TableHead>
                 <TableRow>
                   <TableHeading scope='col' dataAlign='start' style={{ fontSize: 'var(--font-size-2)' }}>Event</TableHeading>

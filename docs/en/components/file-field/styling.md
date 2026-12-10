@@ -21,7 +21,7 @@ The trigger and the clear button also read the color variables of [Button](../bu
 
 ## State And Variant Interaction
 
-- `[data-disabled='true']` on the trigger gives it the disabled look.
+- `:has(input:disabled)` on the trigger, a `<label>` around the input, gives it the disabled look.
 - `:has(:focus-visible)` on the trigger draws the focus ring of the input.
 - `[data-square]` on the trigger makes it square, like a square button.
 - `:has(input:user-invalid)`: a trigger that is a direct child of `FileField` gets a 1px error outline, and inside a `TextField` the field shows the error. Inside a `FileFieldTarget`, style the error yourself, like `.photoTarget:has(input:user-invalid)`.

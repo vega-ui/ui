@@ -1,0 +1,7 @@
+.flushEdges :is(td, th):first-child {
+  padding-inline-start: 0;
+}
+
+.flushEdges :is(td, th):last-child {
+  padding-inline-end: 0;
+}

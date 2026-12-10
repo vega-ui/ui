@@ -36,7 +36,6 @@ export default function MeterInsideACard({ locale = 'en-US' }: { locale?: string
                 valueText={summary}
                 aria-labelledby={labelId}
                 size='sm'
-                fullWidth
               >
                 <MeterTrack />
               </Meter>

@@ -214,7 +214,6 @@ export function MyCalendar<SelectionMode extends CalendarSelection = 'single'>({
 export default function Recipe() {
   return (
     <MyCalendar
-      compact
       locale='en-US'
       defaultValue='2026-11-24'
       previousLabel='Previous month'
@@ -255,7 +254,7 @@ export default function Recipe() {
 - Выбор: `single`, `multiple`, `range`
 - Переключение видов: дни, месяцы, годы
 - Гранулярность: день (`granularity='day'`, по умолчанию), неделя (`granularity='week'`, строка выбранного дня) или месяц (`granularity='month'`, месяцы как базовый вид; поле для месяца — [MonthField](../month-field/))
-- Плотность: `compact` и варианты размеров
+- Плотность: варианты размеров; календарь шириной со своё содержимое, а ваш класс может его растянуть
 - Глубина композиции: стандартные виды или пользовательские шаблоны ячеек
 - Локаль и календарная система: пропсы корня `locale` и `calendar`, по умолчанию — `"en-US"` и григорианский календарь; см. [Даты и календарные системы](../../i18n.md#пропсы-локали-и-календаря)
 

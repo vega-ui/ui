@@ -47,7 +47,7 @@ export default function Hotkey() {
     const focusNewest = (event: KeyboardEvent) => {
       if (event.key !== 'F8') return;
 
-      const newest = region.current?.querySelector('[data-front="true"]');
+      const newest = region.current?.querySelector('[data-index="0"][data-status="open"]');
       const target = newest?.querySelector<HTMLElement>(FOCUSABLE);
       if (!target) return;
 

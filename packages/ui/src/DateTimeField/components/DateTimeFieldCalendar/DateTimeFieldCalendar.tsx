@@ -47,7 +47,6 @@ export const DateTimeFieldCalendar: FC<DateTimeFieldCalendarProps> = ({ onChange
 
   return (
     <Calendar
-      compact
       size={size}
       autoFocus={open}
       readOnly={readOnly}

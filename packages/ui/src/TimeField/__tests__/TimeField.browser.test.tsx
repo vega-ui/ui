@@ -174,7 +174,7 @@ describe('TimeField', () => {
 
       const column = view.getByRole('spinbutton', { name: 'Hours' });
       await expect.element(column).toHaveAttribute('aria-valuetext', '09');
-      const nine = [...column.querySelectorAll('[data-index]')].find((row) => row.textContent === '9 h');
+      const nine = [...column.children].find((row) => row.textContent === '9 h');
       expect(nine).toHaveClass('hour');
 
       await userEvent.click(column);

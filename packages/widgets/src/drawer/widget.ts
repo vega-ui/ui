@@ -139,7 +139,7 @@ export const drawerWidget = defineWidget({
         ([open, drag]) => ({
           ...modalDialogStatus(open),
           '--drawer-drag': `${drag ?? 0}px`,
-          'data-dragging': drag === null ? 'false' : 'true',
+          'data-dragging': drag !== null || undefined,
         }),
       ),
     },

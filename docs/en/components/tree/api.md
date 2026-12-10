@@ -90,7 +90,7 @@ Also accepts all `<ul>` attributes.
 - When an item closes while the focus is inside it, the focus moves to the nearest visible item above it, also when a controlled parent closes it.
 - `TreeItem`, `TreeItemLabel`, `TreeItemTrigger` and `TreeGroup` take their `id`, `role`, `tabIndex`, `aria-*` state and `hidden` from the tree, and a closed `TreeGroup` also gets `aria-hidden`; `id` is not a prop of `TreeItem` or `TreeItemLabel`.
 - Typeahead looks for the `label` of each `TreeItem` or, without it, for the text of its `TreeItemLabel` outside `aria-hidden` elements. The text is read again whenever it changes, also when a component of your own inside the row changes it, like an inline rename.
-- `data-expanded` marks an open item with children and its label, and the trigger and group of an open item; `data-selected` and `data-disabled` mark the item and its label; `data-size` marks `Tree`.
+- On the item, `aria-expanded`, `aria-selected` and `aria-disabled` carry its state. `data-expanded` marks the label, the trigger and the group of an open item with children, `data-selected` and `data-disabled` mark the label, and `data-size` marks `Tree`.
 
 ## Integration Notes
 

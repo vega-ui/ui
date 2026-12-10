@@ -128,7 +128,7 @@
     transition: transform 200ms cubic-bezier(0.23, 1, 0.32, 1);
 }
 
-.chevron[data-open='true'] {
+.chevron[data-open] {
     transform: rotate(180deg);
 }
 
@@ -164,7 +164,7 @@
         line-height: var(--site-subheadline-leading);
     }
 
-    .facts:not([data-expanded='true']) :is(.list, .uses) {
+    .facts:not([data-expanded]) :is(.list, .uses) {
         display: none;
     }
 }

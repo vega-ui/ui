@@ -26,9 +26,6 @@ const meta = {
     max: {
       control: 'number',
     },
-    fullWidth: {
-      control: 'boolean',
-    },
   },
   args: {
     value: 0.75,

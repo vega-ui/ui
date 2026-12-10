@@ -8,7 +8,7 @@
 
 ### `ColorArea`
 
-Required. Owns the color, or reads it from the enclosing `ColorPicker`, draws the square of its hue and moves the color to a pressed or dragged point. It renders a `<div>` with `data-color-area`.
+Required. Owns the color, or reads it from the enclosing `ColorPicker`, draws the square of its hue and moves the color to a pressed or dragged point. It renders a `<div>`.
 
 ### `ColorAreaInput axis='x'`
 

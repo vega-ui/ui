@@ -8,7 +8,7 @@
 
 ### `Toolbar`
 
-Renders `<div role="toolbar" aria-orientation>` with `data-orientation`. It takes all HTML attributes and a `ref`. It lays out its children in a row, or in a column with `orientation="vertical"`, with a gap between them, and it has no name of its own: pass `aria-label` or `aria-labelledby`.
+Renders `<div role="toolbar" aria-orientation>`. It takes all HTML attributes and a `ref`. It lays out its children in a row, or in a column with `orientation="vertical"`, with a gap between them, and it has no name of its own: pass `aria-label` or `aria-labelledby`.
 
 ### `ToolbarItem`
 

@@ -14,7 +14,7 @@
   --card-border-color: var(--separator-opaque);
 }
 
-.pricingPlan[data-popular='true'] {
+.pricingPlan[data-popular] {
   --card-border-color: var(--color-primary-500);
   box-shadow: 0 0 0 1px var(--color-primary-500);
 }

@@ -49,7 +49,7 @@ describe('Critical User Paths', () => {
     const onChangeValue = vi.fn()
     const view = render(<Minutes defaultValue={0} onChangeValue={onChangeValue} />)
     const column = view.getByRole('spinbutton')
-    const row = (column.querySelector('[data-index="1"]') as HTMLElement).offsetHeight
+    const row = (column.children[1] as HTMLElement).offsetHeight
 
     column.scrollTo({ top: 8 * row, behavior: 'instant' })
 
@@ -98,7 +98,7 @@ describe('Edge Cases', () => {
 
     const edgeOf = () => {
       const bounds = column.getBoundingClientRect()
-      const faces = [...column.querySelectorAll('[data-index] > span')] as HTMLElement[]
+      const faces = [...column.querySelectorAll(':scope > * > span')] as HTMLElement[]
 
       return faces.find((face) => {
         const middle = face.getBoundingClientRect().top + face.getBoundingClientRect().height / 2
@@ -117,7 +117,7 @@ describe('Edge Cases', () => {
     const onChangeValue = vi.fn()
     const view = render(<Minutes defaultValue={0} onChangeValue={onChangeValue} />)
     const column = view.getByRole('spinbutton')
-    const row = (column.querySelector('[data-index="1"]') as HTMLElement).offsetHeight
+    const row = (column.children[1] as HTMLElement).offsetHeight
 
     column.scrollTo({ top: 14 * row, behavior: 'instant' })
 
@@ -189,7 +189,7 @@ describe('Accessibility', () => {
     expect(view.getByRole('group', { name: 'Time' })).toContainElement(column)
     expect(column).toHaveAttribute('aria-valuetext', '07')
     expect(column).toHaveAttribute('tabindex', '0')
-    expect(column.querySelector('[data-index="7"]')).toHaveAttribute('aria-hidden', 'true')
+    expect(column.children[7]).toHaveAttribute('aria-hidden', 'true')
   })
 
   it('moves between columns with Tab', async () => {

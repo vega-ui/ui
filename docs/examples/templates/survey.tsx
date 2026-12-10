@@ -216,7 +216,7 @@ export default function Survey() {
             <Text size={2} style={{ ...secondary, fontVariantNumeric: 'tabular-nums' }}>{`Step ${step + 1} of ${steps.length}`}</Text>
             <Text size={2} style={secondary}>About 2 minutes</Text>
           </div>
-          <Progress value={step + 1} max={steps.length} valueText={`Step ${step + 1} of ${steps.length}: ${steps[step]}`} aria-label='Survey progress' fullWidth>
+          <Progress value={step + 1} max={steps.length} valueText={`Step ${step + 1} of ${steps.length}: ${steps[step]}`} aria-label='Survey progress'>
             <ProgressTrack />
           </Progress>
         </div>
@@ -367,7 +367,7 @@ export default function Survey() {
                 name='improve'
                 rows={4}
                 maxLength={IMPROVE_LIMIT}
-                fullWidth
+                style={{ width: '100%' }}
                 placeholder='The more specific, the more useful'
                 value={answers.improve}
                 aria-describedby={`${id}-improve-count`}

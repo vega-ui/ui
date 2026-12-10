@@ -52,7 +52,7 @@ export default function CalendarInAPopover() {
         </Button>
       </PopoverTrigger>
       <PopoverContent aria-label='Choose a due date'>
-        <Calendar compact locale='en-US' value={date} onChangeValue={pick}>
+        <Calendar locale='en-US' value={date} onChangeValue={pick}>
           <CalendarHeader>
             <CalendarPrevButton square aria-label='Previous month'><Icon><ChevronLeftIcon /></Icon></CalendarPrevButton>
             <CalendarHeading>

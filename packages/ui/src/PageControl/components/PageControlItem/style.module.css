@@ -17,15 +17,15 @@
     transition: background-color var(--transition-fast-state-delay) ease-in-out;
 }
 
-.pageControlItem:not(:disabled):not([data-active='true']):hover {
+.pageControlItem:not(:disabled):not([aria-selected='true']):hover {
     background-color: var(--page-item-background-color-hover);
 }
 
-.pageControlItem:not(:disabled):not([data-active='true']):active {
+.pageControlItem:not(:disabled):not([aria-selected='true']):active {
     background-color: var(--page-item-background-color-active);
 }
 
-.pageControlItem:where([data-active='true']) {
+.pageControlItem:where([aria-selected='true']) {
     background-color: var(--label-primary);
 }
 

@@ -375,7 +375,7 @@ export default function EventScheduling() {
             </div>
             <div style={field}>
               <Label htmlFor={`${id}-notes`}>Anything Maya should know? (optional)</Label>
-              <TextArea id={`${id}-notes`} name='notes' rows={4} maxLength={500} fullWidth placeholder='Link to the file, the questions you want to cover…' />
+              <TextArea id={`${id}-notes`} name='notes' rows={4} maxLength={500} style={{ width: '100%' }} placeholder='Link to the file, the questions you want to cover…' />
             </div>
           </div>
           <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'flex-end', gap: 'var(--spacing-4)' }}>

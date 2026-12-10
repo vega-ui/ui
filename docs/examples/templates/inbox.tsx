@@ -361,7 +361,7 @@ export default function Inbox() {
               id={`${id}-reply`}
               name='reply'
               rows={3}
-              fullWidth
+              style={{ width: '100%' }}
               value={reply}
               placeholder='Write a reply…'
               aria-invalid={replyError !== ''}

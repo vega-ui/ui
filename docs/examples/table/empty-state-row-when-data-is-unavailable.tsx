@@ -36,7 +36,7 @@ export default function EmptyStateRowWhenDataIsUnavailable() {
         </TextField>
       </div>
       <div style={{ width: '100%', border: '1px solid var(--separator-opaque)', borderRadius: 'var(--radius-4)', background: 'var(--surface-primary)' }}>
-        <Table fullWidth edgePadded style={{ borderStyle: 'hidden' }}>
+        <Table style={{ width: '100%', borderStyle: 'hidden' }}>
           <TableHead>
             <TableRow>
               {columns.map((column) => <TableHeading key={column} scope='col'>{column}</TableHeading>)}

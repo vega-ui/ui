@@ -5,7 +5,7 @@
   background: var(--fills-tertiary);
 }
 
-.editorToolbar[data-orientation='vertical'] {
+.editorToolbar[aria-orientation='vertical'] {
   width: max-content;
 }
 

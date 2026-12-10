@@ -269,7 +269,7 @@ export default function Pricing() {
               key={plan.id}
               aria-labelledby={`${id}-${plan.id}`}
               className='pricingPlan'
-              data-popular={popular}
+              data-popular={popular || undefined}
               style={{ gap: 'var(--spacing-12)', minWidth: 0 }}
             >
               <div style={{ display: 'grid', gap: 'var(--spacing-2)' }}>
@@ -346,7 +346,7 @@ export default function Pricing() {
       <section aria-labelledby={`${id}-compare`} style={{ display: 'grid', gap: 'var(--spacing-8)' }}>
         <Heading id={`${id}-compare`} as='h2' size={6} fontWeight={700}>Compare plans</Heading>
         <div role='region' aria-labelledby={`${id}-compare`} tabIndex={0} className='pricingTableScroll'>
-          <Table fullWidth edgePadded className='pricingTable'>
+          <Table style={{ width: '100%' }} className='pricingTable'>
             <TableHead>
               <TableRow>
                 <TableHeading scope='col' dataAlign='start'><VisuallyHidden>Feature</VisuallyHidden></TableHeading>
@@ -442,7 +442,7 @@ export default function Pricing() {
                   id={`${id}-message`}
                   name='message'
                   rows={4}
-                  fullWidth
+                  style={{ width: '100%' }}
                   placeholder='Team size, timeline and anything you need from us'
                   aria-invalid={errors.message !== undefined}
                   aria-describedby={describe('message')}

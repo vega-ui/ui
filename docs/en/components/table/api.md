@@ -7,9 +7,6 @@
 | Prop | Type | Default | Required | Description |
 | --- | --- | --- | --- | --- |
 | `dataAlign` | `'start' \| 'center' \| 'end' \| 'between'` | `'between'` | No | Defines the alignment strategy for table data cells. 'start': Aligns content to the left; 'center': Centers content; 'end': Aligns content to the right; 'between': Aligns the last column to the end and the others to the start |
-| `edgePadded` | `boolean` | `false` | No | Adds horizontal padding to the edges of the table container. Useful when the table should not stretch to the viewport edge. |
-| `fullWidth` | `boolean` | — | No | Makes the table stretch to fill the full width of its container. |
-| `fullHeight` | `boolean` | — | No | Makes the table stretch to fill the full height of its container. Useful for layouts with scrollable or pinned regions. |
 | `ref` | `Ref<HTMLTableElement>` | — | No | Ref to the native HTML `<table>` element. Useful for focus, measurement, or imperative access. |
 
 Also accepts all `<table>` attributes.
@@ -81,5 +78,5 @@ Also accepts all HTML attributes.
 ## State Model
 
 - `Table` does not own interactive row state the way `Grid` does.
-- The root provides alignment and edge-padding context to cell parts.
-- `useTableContext` is available for advanced wrappers and custom compositions.
+- The root provides the `dataAlign` context to cell parts.
+- `useTableContext` returns `{ dataAlign }` for advanced wrappers and custom compositions.

@@ -41,7 +41,7 @@ These are the main variables application code and component styles should rely o
 | `--fills-secondary` | neutral track or subdued fill | `Progress`, `Meter`, `MeterStack`, `Slider`, `Code`, off `Switch` |
 | `--label-primary` | strong indicator label | page control active indicators and derived emphasis fills |
 | `--label-secondary` | muted secondary text | `Fieldset` legend text, `Code` foreground, secondary metadata |
-| `--surface-shadow` | elevated surface shadow | `Dialog`, `Drawer`, `Sheet`, `Popover`, `Tooltip`, `SelectListbox` |
+| `--surface-shadow` | floating surface shadow; `Dialog` and `Drawer` have none and take it from your class | `PopoverContent`, `MenuContent`, `SelectListbox`, `ComboboxListbox`, `TooltipContent`, `Toast` |
 
 ## Semantic Token Types
 
@@ -176,7 +176,7 @@ Customize semantic variables first. Reach for component-local variables only whe
 
 ## Floating Surfaces
 
-`PopoverContent`, `MenuContent` (in `Menu`, `ContextMenu` and the submenus), `SelectListbox`, `ComboboxListbox`, `TooltipContent` and `Toast` are glass: `--surface-floating-base` kept at `--surface-floating-veil`, `80%`, over the content beneath, blurred by `--surface-floating-backdrop`, `blur(16px)`:
+`PopoverContent`, `MenuContent` (in `Menu`, `ContextMenu` and the submenus), `SelectListbox`, `ComboboxListbox`, `TooltipContent` and `Toast` are glass: `--surface-floating-base` kept at `--surface-floating-veil`, `80%`, over the content beneath, with the blur of `--surface-floating-backdrop`, `blur(16px)`:
 
 ```css
 background: color-mix(in srgb, var(--surface-floating-base) var(--surface-floating-veil), transparent);
@@ -189,7 +189,7 @@ In the light theme the base is `--surface-secondary`, white. In the dark theme t
 --surface-floating-base: rgb(from color-mix(in srgb, rgb(from var(--fills-tertiary) r g b / calc(alpha / (0.8 - alpha))), var(--background-color)) r g b / 1);
 ```
 
-Over a uniform page the blur changes nothing, so the surface looks like its solid color; over busy content, like images, 20% of it shows through, blurred. The blur has no `saturate()` on purpose: it would shift the color of the surface.
+Over a uniform page the blur changes nothing, so the surface looks like its solid color; over busy content, like images, 20% of it shows through the blur. The blur has no `saturate()` on purpose: it would shift the color of the surface.
 
 With `prefers-reduced-transparency: reduce` the theme sets `--surface-floating-veil` to `100%` and `--surface-floating-backdrop` to `none`, and the dark theme sets `--surface-floating-base` to the field color itself, so the surfaces are opaque. Safari does not support that query, so there the glass stays.
 

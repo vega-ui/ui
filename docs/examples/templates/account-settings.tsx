@@ -197,7 +197,7 @@ export default function AccountSettings() {
                   name='bio'
                   rows={3}
                   maxLength={BIO_LIMIT}
-                  fullWidth
+                  style={{ width: '100%' }}
                   value={bio}
                   aria-describedby={`${id}-bio-count`}
                   onChange={(event) => setBio(event.currentTarget.value)}

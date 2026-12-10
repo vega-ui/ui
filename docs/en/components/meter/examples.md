@@ -23,7 +23,7 @@ export default function StorageUsage() {
         <Text id={labelId} size={2} fontWeight={500}>Cloud storage</Text>
         <Text size={2} style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>{summary}</Text>
       </div>
-      <Meter value={usedGb} max={limitGb} valueText={summary} aria-labelledby={labelId} fullWidth>
+      <Meter value={usedGb} max={limitGb} valueText={summary} aria-labelledby={labelId}>
         <MeterTrack />
       </Meter>
     </div>
@@ -74,7 +74,6 @@ export default function BatteryLevel() {
           valueText={`${level}%`}
           aria-labelledby={labelId}
           aria-describedby={statusId}
-          fullWidth
         >
           <MeterTrack />
         </Meter>
@@ -139,7 +138,7 @@ export default function BioLengthMeter() {
           value={bio}
           onChange={(event) => setBio(event.target.value)}
           aria-describedby={counterId}
-          fullWidth
+          style={{ width: '100%' }}
         />
         <Meter
           value={bio.length}
@@ -150,7 +149,6 @@ export default function BioLengthMeter() {
           valueText={`${bio.length} of ${limit} characters`}
           aria-label='Bio length'
           size='sm'
-          fullWidth
         >
           <MeterTrack />
         </Meter>
@@ -213,7 +211,6 @@ export default function MeterInsideACard({ locale = 'en-US' }: { locale?: string
                 valueText={summary}
                 aria-labelledby={labelId}
                 size='sm'
-                fullWidth
               >
                 <MeterTrack />
               </Meter>
@@ -266,7 +263,6 @@ export default function QuotaExceeded({ locale = 'en-US' }: { locale?: string })
           valueText={summary}
           aria-labelledby={labelId}
           aria-describedby={exceeded ? errorId : undefined}
-          fullWidth
         >
           <MeterTrack />
         </Meter>
@@ -336,7 +332,6 @@ export default function RoomTemperature() {
               optimum={21.5}
               valueText={`${room.celsius} °C, ${verdict.toLowerCase()}`}
               aria-labelledby={labelId}
-              fullWidth
             >
               <MeterTrack />
             </Meter>

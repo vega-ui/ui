@@ -62,7 +62,6 @@ export default function BookingCalendar() {
     <div style={{ display: 'grid', gap: 'var(--spacing-12)', justifyItems: 'start', width: '100%' }}>
       <div style={{ display: 'grid', gap: 'var(--spacing-3)', justifyItems: 'start' }}>
         <Calendar
-          compact
           locale='en-US'
           selection='range'
           min='2026-11-01'

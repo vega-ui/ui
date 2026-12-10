@@ -16,7 +16,7 @@ export default function ReleaseNotesCounter() {
         <TextArea
           id={id}
           rows={4}
-          fullWidth
+          style={{ width: '100%' }}
           value={notes}
           maxLength={MAX_LENGTH}
           aria-describedby={counterId}

@@ -92,7 +92,7 @@ describe('Critical User Paths', () => {
 
     const beta = screen.getByText('Beta').element()
     await expect.element(root).toHaveAttribute('aria-activedescendant', beta.id)
-    await expect.element(screen.getByText('Beta')).toHaveAttribute('data-active', 'true')
+    await expect.element(screen.getByText('Beta')).toHaveAttribute('data-active')
   })
 
   it('reports a selection to the parent and follows the controlled value back', async () => {
@@ -117,10 +117,10 @@ describe('Critical User Paths', () => {
 
     focusRoot(screen)
     await userEvent.keyboard('{ArrowDown}')
-    await expect.element(screen.getByText('Alpha')).toHaveAttribute('data-active', 'true')
+    await expect.element(screen.getByText('Alpha')).toHaveAttribute('data-active')
 
     await userEvent.keyboard('{End}')
-    await expect.element(screen.getByText('Gamma')).toHaveAttribute('data-active', 'true')
+    await expect.element(screen.getByText('Gamma')).toHaveAttribute('data-active')
   })
 
   it('shows the parent handler that the widget prevented a key it handled', async () => {
@@ -145,7 +145,7 @@ describe('Performance', () => {
 
     focusRoot(screen)
     await userEvent.keyboard('{ArrowDown}')
-    await expect.element(screen.getByText('Beta')).toHaveAttribute('data-active', 'true')
+    await expect.element(screen.getByText('Beta')).toHaveAttribute('data-active')
 
     expect(renders.get('a')).toBe(1)
     expect(renders.get('b')).toBe(1)

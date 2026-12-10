@@ -67,16 +67,16 @@ export const collapsibleWidget = defineWidget({
   output: {
     trigger: collapsibleShape.part(
       (state) => [isExpanded(state), contentIdOf(state)] as const,
-      ([expanded, contentId]) => ({ 'aria-expanded': expanded, 'aria-controls': contentId, 'data-open': expanded }),
+      ([expanded, contentId]) => ({ 'aria-expanded': expanded, 'aria-controls': contentId }),
     ),
     content: {
       ...collapsibleShape.part(
         (state) => [isHidden(state), isExpanded(state), contentIdOf(state)] as const,
-        ([hidden, expanded, contentId]) => ({ id: contentId, hidden: hidden ? 'until-found' : undefined, 'data-open': expanded }),
+        ([hidden, expanded, contentId]) => ({ id: contentId, hidden: hidden ? 'until-found' : undefined, 'data-open': expanded || undefined }),
       ),
       live: collapsibleShape.part(
         (state) => [isHidden(state), isExpanded(state)] as const,
-        ([hidden, expanded]) => ({ hidden: hidden ? 'until-found' : undefined, 'data-open': expanded ? 'true' : 'false' }),
+        ([hidden, expanded]) => ({ hidden: hidden ? 'until-found' : undefined, 'data-open': expanded || undefined }),
       ),
     },
   },

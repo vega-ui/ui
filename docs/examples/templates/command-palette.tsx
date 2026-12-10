@@ -286,7 +286,7 @@ export default function CommandPalette() {
 
   useEffect(() => {
     if (!open) return;
-    listRef.current?.querySelector('[data-active="true"]')?.scrollIntoView({ block: 'nearest' });
+    listRef.current?.querySelector('[data-active]')?.scrollIntoView({ block: 'nearest' });
   }, [active, open, query, nested]);
 
   const groups: Group[] = nested ? ['Theme'] : ['Recent', 'Navigation', 'Actions', 'Settings'];

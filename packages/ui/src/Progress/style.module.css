@@ -5,6 +5,7 @@
     --progress-min: 0;
     --progress-max: 0;
 
+    width: 100%;
     height: var(--progress-height);
     border-radius: calc(var(--progress-height) * var(--progress-br-ratio));
 
@@ -12,11 +13,7 @@
     overflow-x: clip;
 }
 
-.progress:where([data-full-width='true']) {
-    width: 100%;
-}
-
-.progress:where([data-indeterminate='true']) {
+.progress:where([data-indeterminate]) {
     overflow-x: hidden;
 
     --progress-track-width: 100%;

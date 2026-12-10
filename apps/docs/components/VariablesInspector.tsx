@@ -216,7 +216,7 @@ export const VariablesInspector = ({ slug, variables }: { slug: string, variable
             return (
               <tr
                 key={row.name}
-                data-active={active === row.name}
+                data-active={(active === row.name) || undefined}
                 className={styles.row}
                 onPointerEnter={() => setActive(row.name)}
                 onPointerLeave={() => setActive(null)}

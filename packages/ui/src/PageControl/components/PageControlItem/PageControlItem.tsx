@@ -52,7 +52,6 @@ export const PageControlItem: FC<PageControlItemProps> = ({
       type='button'
       ref={itemRef}
       disabled={disabled}
-      data-index={index}
       className={csx(style.pageControlItem, className)}
       data-size={size ?? _size}
       {...handle.merge(attrs, { ...forced, ...props })}

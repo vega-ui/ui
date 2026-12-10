@@ -257,9 +257,6 @@ export const itemPart = treeShape.part(
     'aria-posinset': position,
     'aria-selected': selected,
     'aria-disabled': disabled || undefined,
-    'data-expanded': expanded || undefined,
-    'data-selected': selected || undefined,
-    'data-disabled': disabled || undefined,
   }),
 )
 

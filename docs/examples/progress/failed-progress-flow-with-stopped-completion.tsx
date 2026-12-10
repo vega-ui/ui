@@ -51,7 +51,6 @@ export default function FailedProgressFlowWithStoppedCompletion() {
           aria-labelledby={labelId}
           aria-describedby={failed ? errorId : undefined}
           style={trackStyle}
-          fullWidth
         >
           <ProgressTrack />
         </Progress>

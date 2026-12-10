@@ -25,11 +25,3 @@
 .data:where([data-align='between']):last-child {
     text-align: end;
 }
-
-.dataNotEdgePadded:first-child {
-    padding-inline-start: 0;
-}
-
-.dataNotEdgePadded:last-child {
-    padding-inline-end: 0;
-}

@@ -44,7 +44,7 @@ export default function CommentPreview() {
         name='comment'
         size='sm'
         rows={3}
-        fullWidth
+        style={{ width: '100%' }}
         placeholder='Write a comment'
         value={comment}
         onChange={(event) => setComment(event.currentTarget.value)}

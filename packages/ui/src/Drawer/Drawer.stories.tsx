@@ -14,7 +14,7 @@ import { TextField, TextFieldInput } from '../TextField';
 import { Switch, SwitchIndicator, SwitchInput } from '../Switch';
 import { subcomponentArgs } from '../../../../.storybook/subcomponentArgs';
 
-type DrawerStoryProps = DrawerProps & Pick<DrawerContentProps, 'fullHeight' | 'fullWidth' | 'closedBy' | 'blurred' | 'overlay' | 'shadowed'>;
+type DrawerStoryProps = DrawerProps & Pick<DrawerContentProps, 'closedBy'>;
 
 const POSITIONS: DrawerPosition[] = [
   'top-start', 'top', 'top-end',
@@ -23,7 +23,7 @@ const POSITIONS: DrawerPosition[] = [
   'start-start', 'start', 'start-end',
 ];
 
-const content = subcomponentArgs(DrawerContent, ['fullHeight', 'fullWidth', 'closedBy', 'blurred', 'overlay', 'shadowed']);
+const content = subcomponentArgs(DrawerContent, ['closedBy']);
 
 const meta = {
   title: 'Overlay/Drawer',
@@ -47,12 +47,7 @@ const meta = {
   },
   args: {
     position: 'end',
-    fullHeight: false,
-    fullWidth: false,
     closedBy: 'any',
-    blurred: true,
-    overlay: true,
-    shadowed: false,
   },
 } satisfies Meta<DrawerStoryProps>;
 
@@ -123,9 +118,6 @@ export const Matrix: Story = {
 };
 
 export const Scrollable: Story = {
-  args: {
-    fullHeight: true,
-  },
   render: (args) => {
     const [contentProps, drawerProps] = content.split(args);
 
@@ -137,6 +129,7 @@ export const Scrollable: Story = {
         <DrawerContent
           {...contentProps}
           aria-labelledby='activity-title'
+          style={{ height: '100%' }}
         >
           <Heading id='activity-title' as='h2' size={4} fontWeight={600}>Activity</Heading>
           <div style={{ overflow: 'auto', display: 'flex', flexDirection: 'column', gap: 12, maxWidth: 320 }}>

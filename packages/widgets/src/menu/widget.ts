@@ -368,7 +368,7 @@ export const menuWidget = defineWidget({
   output: {
     trigger: menuShape.part(
       (state) => [idOf(state, TRIGGER), idOf(state, CONTENT), state.shown] as const,
-      ([id, contentId, shown]) => ({ id, 'aria-haspopup': 'menu', 'aria-expanded': shown, 'aria-controls': contentId, popoverTarget: contentId, 'data-open': shown }),
+      ([id, contentId, shown]) => ({ id, 'aria-haspopup': 'menu', 'aria-expanded': shown, 'aria-controls': contentId, popoverTarget: contentId }),
     ),
     content: contentPart,
     item: itemPart,
@@ -401,7 +401,7 @@ export const submenuWidget = defineWidget({
   output: {
     trigger: menuShape.part(
       (state) => [idOf(state, TRIGGER), idOf(state, CONTENT), state.shown] as const,
-      ([id, contentId, shown]) => ({ id, 'aria-haspopup': 'menu', 'aria-expanded': shown, 'aria-controls': contentId, 'data-open': shown }),
+      ([id, contentId, shown]) => ({ id, 'aria-haspopup': 'menu', 'aria-expanded': shown, 'aria-controls': contentId }),
     ),
     content: contentPart,
     item: itemPart,
@@ -432,7 +432,7 @@ export const contextMenuWidget = defineWidget({
   output: {
     trigger: menuShape.part(
       (state) => [state.shown] as const,
-      ([shown]) => ({ 'data-open': shown }),
+      ([shown]) => ({ 'data-open': shown || undefined }),
     ),
     content: menuShape.part(
       (state) => [idOf(state, CONTENT)] as const,
@@ -466,7 +466,7 @@ export const menuCheckboxWidget = defineWidget({
   step: [toggleChecked],
 
   output: {
-    item: menuCheckboxShape.part((state) => [state.checked] as const, ([checked]) => ({ 'aria-checked': checked, 'data-checked': checked })),
+    item: menuCheckboxShape.part((state) => [state.checked] as const, ([checked]) => ({ 'aria-checked': checked })),
   },
 })
 
@@ -502,7 +502,7 @@ export const menuRadioGroupWidget = defineWidget({
     group: menuRadioGroupShape.part(() => [] as const, () => ({ role: 'group' })),
     radio: menuRadioGroupShape.part(
       (state, value) => [state.value === value] as const,
-      ([checked]) => ({ 'aria-checked': checked, 'data-checked': checked }),
+      ([checked]) => ({ 'aria-checked': checked }),
     ),
   },
 })

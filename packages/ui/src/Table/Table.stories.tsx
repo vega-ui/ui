@@ -29,15 +29,6 @@ const meta = {
       control: 'radio',
       options: ['start', 'center', 'end', 'between'],
     },
-    edgePadded: {
-      control: 'boolean',
-    },
-    fullWidth: {
-      control: 'boolean',
-    },
-    fullHeight: {
-      control: 'boolean',
-    },
   },
   args: {
     children: [

@@ -58,7 +58,7 @@ Rows define all `--option-*` variables on themselves, so values set on the root 
 - The list animates with `:popover-open`: it fades and scales in, and fades out before it is hidden. With `prefers-reduced-motion: reduce` it does not scale.
 - `:hover` gives an option the light hover background without making it active.
 - `aria-selected='true'` switches an option to the primary colors. It follows the active option while there is one, and stays on the option of the picked value otherwise.
-- `data-open='true'` on the input and on `ComboboxIcon` while the list is shown; the icon rotates by 180 degrees.
+- `[aria-expanded='true']` on the input and on `ComboboxTrigger` while the list is shown; `ComboboxIcon` inside the trigger rotates by 180 degrees, `[aria-expanded='true'] > .icon`.
 - Invalid, disabled and read-only states of the field come from `TextField` and the input attributes, such as `aria-invalid` and `:user-invalid`.
 
 ## Examples

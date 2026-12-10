@@ -9,14 +9,14 @@
     background: oklch(from var(--label-primary) l c h / 0.3);
 }
 
-.pageControlProgress:where([data-active='true']) {
+.pageControlProgress:where([aria-selected='true']) {
     width: calc(var(--page-control-item-size) * 3);
 
     --page-item-background-color: var(--fills-primary);
     --page-item-background-color-hover: var(--fills-primary);
 }
 
-.pageControlProgress:where([data-active='true']):after {
+.pageControlProgress:where([aria-selected='true']):after {
     content: '';
     display: block;
     position: absolute;
@@ -55,7 +55,7 @@
         transition-property: background-color;
     }
 
-    .pageControlProgress:where([data-active='true']):after {
+    .pageControlProgress:where([aria-selected='true']):after {
         animation-name: progress-fade;
     }
 }

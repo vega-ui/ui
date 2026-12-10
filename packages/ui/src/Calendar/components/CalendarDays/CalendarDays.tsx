@@ -26,7 +26,7 @@ export const CalendarDays: FC<CalendarDaysProps> = ({ children, className, ...pr
       {...days}
       inert={view !== 'day'}
       aria-labelledby={headingId}
-      data-visible={view === 'day'}
+      data-visible={view === 'day' || undefined}
       className={csx(style.picker, className)}
       {...props}
     >

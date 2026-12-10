@@ -64,8 +64,7 @@ export interface SnapScrollerProps extends HTMLAttributes<HTMLDivElement> {
  * SnapScroller is a scroll container optimized for CSS Scroll Snap.
  * It detects the currently snapped child and exposes imperative navigation.
  *
- * Children must be direct scroller items and carry `data-index` so the
- * snapped page can be derived.
+ * Children must be direct scroller items: `SnapScrollerContent` with its `index`.
  */
 export const SnapScroller: FC<PropsWithChildren<SnapScrollerProps>> = ({
   ref,

@@ -195,10 +195,10 @@ export const slotPart = pinFieldShape.part(
   (state, slot) => [state.value[slot] === undefined, state.active === slot, state.selectedAll, state.options.disabled] as const,
   ([empty, caret, selectedAll, disabled]) => ({
     'aria-hidden': 'true',
-    'data-placeholder': empty,
-    'data-caret': caret,
-    'data-active': caret || selectedAll,
-    'data-disabled': disabled,
+    'data-placeholder': empty || undefined,
+    'data-caret': caret || undefined,
+    'data-active': caret || selectedAll || undefined,
+    'data-disabled': disabled || undefined,
   }),
 )
 

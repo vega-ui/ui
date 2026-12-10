@@ -70,30 +70,30 @@
 
 /* slot/hover */
 
-.slot:not([data-disabled='true']):hover {
+.slot:not([data-disabled]):hover {
     background-color: var(--fills-tertiary-hover);
 }
 
 /* slot/active */
 
-.slot:where([data-active='true']):not([data-disabled='true']) {
+.slot:where([data-active]):not([data-disabled]) {
     outline-color: var(--color-primary-500);
 }
 
-.slot:where([data-caret='true'][data-placeholder='true'][data-disabled='false']):before {
+.slot:where([data-caret][data-placeholder]:not([data-disabled])):before {
     visibility: visible;
 }
 
 /* slot/disabled */
 
-.slot:where([data-disabled='true']) {
+.slot:where([data-disabled]) {
     cursor: not-allowed;
     opacity: var(--disabled-opacity);
 }
 
 /* placeholder */
 
-.slot:where([data-placeholder='true']) {
+.slot:where([data-placeholder]) {
     color: var(--label-tertiary);
 }
 

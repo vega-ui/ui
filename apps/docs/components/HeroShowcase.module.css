@@ -10,7 +10,7 @@
     overflow: hidden;
 }
 
-.window[data-tuned='true'] {
+.window[data-tuned] {
     --br-ratio: var(--theme-ratio);
 }
 
@@ -88,12 +88,12 @@
     white-space: nowrap;
 }
 
-.mark[data-nested='true'] {
+.mark[data-nested] {
     border-style: dashed;
     background: none;
 }
 
-.mark[data-nested='true'] .markLabel {
+.mark[data-nested] .markLabel {
     inset-block: 2px auto;
     inset-inline-start: 2px;
     border-radius: 3px;

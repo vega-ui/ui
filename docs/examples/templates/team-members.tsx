@@ -228,7 +228,7 @@ export default function TeamMembers() {
                     id={`${id}-emails`}
                     name='emails'
                     rows={3}
-                    fullWidth
+                    style={{ width: '100%' }}
                     placeholder='priya@northwind.io, sam@northwind.io'
                     spellCheck={false}
                     aria-invalid={inviteError !== ''}
@@ -253,7 +253,7 @@ export default function TeamMembers() {
                 </div>
                 <div style={field}>
                   <Label htmlFor={`${id}-message`}>Message (optional)</Label>
-                  <TextArea id={`${id}-message`} name='message' rows={3} fullWidth placeholder='Hi! Join us in Northwind to review the Q4 roadmap.' />
+                  <TextArea id={`${id}-message`} name='message' rows={3} style={{ width: '100%' }} placeholder='Hi! Join us in Northwind to review the Q4 roadmap.' />
                 </div>
                 <div style={{ ...actions, marginBlockStart: 'var(--spacing-4)' }}>
                   <DialogClose asChild>
@@ -272,7 +272,7 @@ export default function TeamMembers() {
           <Text id={`${id}-seats`} size={3} fontWeight={500}>Seats</Text>
           <Text size={2} style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>{`${used} of ${SEATS} seats used`}</Text>
         </div>
-        <Meter value={used} max={SEATS} high={SEATS - 1} valueText={`${used} of ${SEATS} seats used`} aria-labelledby={`${id}-seats`} fullWidth>
+        <Meter value={used} max={SEATS} high={SEATS - 1} valueText={`${used} of ${SEATS} seats used`} aria-labelledby={`${id}-seats`}>
           <MeterTrack />
         </Meter>
         <Text size={2} style={{ color: 'var(--label-secondary)' }}>
@@ -291,7 +291,7 @@ export default function TeamMembers() {
           tabIndex={0}
           style={{ position: 'relative', minWidth: 0, overflowX: 'auto', border: '1px solid var(--separator-opaque)', borderRadius: 'var(--radius-4)', background: 'var(--surface-primary)' }}
         >
-          <Table fullWidth edgePadded style={{ borderStyle: 'hidden' }}>
+          <Table style={{ width: '100%', borderStyle: 'hidden' }}>
             <TableHead>
               <TableRow>
                 <TableHeading scope='col' dataAlign='start'>Member</TableHeading>

@@ -138,7 +138,7 @@ Typeahead matches the start of the option text. Without `label`, that text is al
 ### How To Verify
 
 - check the option's `textContent` in the developer tools
-- check whether the option has a `data-label` attribute
+- check whether the `ListboxOption` gets a `label`
 
 ### Fix
 

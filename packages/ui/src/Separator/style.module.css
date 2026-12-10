@@ -4,12 +4,12 @@
     background: var(--color-gray-accent-200);
 }
 
-.separator:where([data-orientation="horizontal"]) {
+.separator:where([aria-orientation='horizontal']) {
     height: 1px;
     width: 100%;
 }
 
-.separator:where([data-orientation="vertical"]) {
+.separator:where([aria-orientation='vertical']) {
     height: 100%;
     width: 1px;
 }

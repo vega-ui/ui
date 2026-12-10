@@ -137,7 +137,6 @@ export const Slider = <Value extends number | number[] = number>({
         data-size={size}
         data-variant={variant}
         data-orientation={orientation}
-        data-disabled={Boolean(disabled)}
         ref={ref}
         {...handle.merge(attrs, { style: cssStyle, ...props })}
       >

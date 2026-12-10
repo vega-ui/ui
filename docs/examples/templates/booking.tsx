@@ -360,7 +360,7 @@ export default function Booking() {
             </div>
             <div style={field}>
               <Label htmlFor={`${id}-message`}>Message to Marta (optional)</Label>
-              <TextArea id={`${id}-message`} name='message' rows={3} maxLength={500} fullWidth placeholder='Arrival time, questions about the area…' />
+              <TextArea id={`${id}-message`} name='message' rows={3} maxLength={500} style={{ width: '100%' }} placeholder='Arrival time, questions about the area…' />
             </div>
             <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'flex-end', gap: 'var(--spacing-4)', marginBlockStart: 'var(--spacing-4)' }}>
               <SheetClose asChild>

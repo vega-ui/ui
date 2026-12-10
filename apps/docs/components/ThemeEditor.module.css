@@ -182,6 +182,14 @@
     overflow-x: auto;
 }
 
+.table :is(td, th):first-child {
+    padding-inline-start: 0;
+}
+
+.table :is(td, th):last-child {
+    padding-inline-end: 0;
+}
+
 .member {
     display: flex;
     align-items: center;

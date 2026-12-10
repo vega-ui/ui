@@ -118,7 +118,7 @@ describe('PinField', () => {
     it('pointer down on slot syncs caret to that slot index', async () => {
       await userEvent.type(getInput(r), '123')
       fireEvent.pointerDown(getSlot3(r));
-      await expect.element(getSlot3(r)).toHaveAttribute('data-caret', 'true');
+      await expect.element(getSlot3(r)).toHaveAttribute('data-caret');
     });
     
     it('focus on input syncs active to end (caret at value length)', async () => {
@@ -127,7 +127,7 @@ describe('PinField', () => {
       setValue(input, VALUE_12);
       focusInput(input);
       
-      await expect.element(getSlot2(r)).toHaveAttribute('data-caret', 'true');
+      await expect.element(getSlot2(r)).toHaveAttribute('data-caret');
     });
     
     it('input event updates slot text content', async () => {
@@ -148,10 +148,10 @@ describe('PinField', () => {
       
       setCaret(input, 2);
       fireEvent.keyDown(input, { key: 'ArrowLeft' });
-      await expect.element(getSlot1(r)).toHaveAttribute('data-caret', 'true');
+      await expect.element(getSlot1(r)).toHaveAttribute('data-caret');
       
       fireEvent.keyDown(input, { key: 'ArrowRight' });
-      await expect.element(getSlot2(r)).toHaveAttribute('data-caret', 'true');
+      await expect.element(getSlot2(r)).toHaveAttribute('data-caret');
     });
     
     it('dispatches change once the user leaves a code they typed', async () => {
@@ -173,7 +173,7 @@ describe('PinField', () => {
       selectAll(input, 4);
       
       for (const slot of getSlots(r)) {
-        await expect.element(slot).toHaveAttribute('data-active', 'true');
+        await expect.element(slot).toHaveAttribute('data-active');
       }
     });
     
@@ -275,8 +275,8 @@ describe('PinField', () => {
 
       fireEvent.pointerDown(getSlot1(r));
 
-      await expect.element(getSlot3(r)).toHaveAttribute('data-caret', 'true');
-      await expect.element(getSlot1(r)).toHaveAttribute('data-caret', 'false');
+      await expect.element(getSlot3(r)).toHaveAttribute('data-caret');
+      await expect.element(getSlot1(r)).not.toHaveAttribute('data-caret');
     });
 
     it('submits value via form (input contributes)', async () => {

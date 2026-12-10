@@ -23,7 +23,7 @@ export default function SoftLimitError() {
         <TextArea
           id={id}
           rows={6}
-          fullWidth
+          style={{ width: '100%' }}
           value={bio}
           aria-invalid={invalid}
           aria-describedby={messageId}

@@ -37,7 +37,7 @@ export default function CheckboxListInsideADrawer() {
       <DrawerTrigger asChild>
         <Button variant='secondary' appearance='ghost'>Filters ({applied.length})</Button>
       </DrawerTrigger>
-      <DrawerContent shadowed aria-labelledby='issue-filters-title'>
+      <DrawerContent aria-labelledby='issue-filters-title' style={{ boxShadow: 'var(--surface-shadow)' }}>
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--spacing-8)' }}>
           <Heading id='issue-filters-title' as='h2' size={4} fontWeight={600}>Filter issues</Heading>
           <DrawerClose asChild>

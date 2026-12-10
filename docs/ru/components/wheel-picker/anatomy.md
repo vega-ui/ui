@@ -12,7 +12,7 @@
 
 ### `WheelPickerColumn`
 
-Рендерит `<div role="spinbutton" tabindex="0">` с `aria-valuetext`, `aria-valuenow`, `aria-valuemin` и `aria-valuemax`, а также `data-disabled` и `data-readonly` для своих состояний. Она сама — вертикальный [SnapScroller](../snap-scroller/), поэтому её `className`, `style` и `ref` попадают на прокручиваемый элемент. С `loop` опции повторяются ещё на 15 строк за каждым концом, и когда колесо останавливается, прокрутка переходит к той же опции ближе всего к середине, что выглядит так же. Назовите её через `aria-label` или `aria-labelledby`.
+Рендерит `<div role="spinbutton" tabindex="0">` с `aria-valuetext`, `aria-valuenow`, `aria-valuemin` и `aria-valuemax`, а также `aria-disabled` и `aria-readonly` для своих состояний. Она сама — вертикальный [SnapScroller](../snap-scroller/), поэтому её `className`, `style` и `ref` попадают на прокручиваемый элемент. С `loop` опции повторяются ещё на 15 строк за каждым концом, и когда колесо останавливается, прокрутка переходит к той же опции ближе всего к середине, что выглядит так же. Назовите её через `aria-label` или `aria-labelledby`.
 
 ### `WheelPickerOption`
 

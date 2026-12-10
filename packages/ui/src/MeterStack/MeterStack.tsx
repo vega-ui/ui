@@ -29,11 +29,6 @@ export interface MeterStackProps extends HTMLAttributes<HTMLDivElement> {
    * Required. Clamped between `min` and `max`.
    */
   value: number
-
-  /**
-   * Whether the meter should expand to fill the width with its container.
-   */
-  fullWidth?: boolean
 }
 
 /** MeterStack is a composite UI component used to display a meter segmented into parts, where each part represents a portion of the total. */
@@ -44,7 +39,6 @@ export const MeterStack: FC<MeterStackProps> = ({
   value,
   max = 1,
   min = 0,
-  fullWidth,
   style: cssStyles,
   ...props
 }) => {
@@ -54,7 +48,6 @@ export const MeterStack: FC<MeterStackProps> = ({
     <MeterStackProvider min={min} max={max}>
       <div
         role='group'
-        data-full-width={fullWidth}
         className={csx(style.meter, className)}
         style={meterStyle}
         data-size={size}

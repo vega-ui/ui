@@ -17,7 +17,7 @@ Users need to enter long text, but the visible area feels cramped.
 
 ### Fix
 
-Use `fullWidth`, increase available space, or reconsider the form layout.
+Set `width: 100%` on the field, increase available space, or reconsider the form layout.
 
 ## Error Styling Shows But Users Still Miss The Problem
 

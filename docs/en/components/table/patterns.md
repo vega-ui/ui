@@ -9,7 +9,7 @@ When to use:
 Composition notes:
 
 - Keep column labels explicit in `TableHead`.
-- Prefer `fullWidth` when the table should read as a primary content block.
+- Set `width: 100%` on the table when it should read as a primary content block.
 
 Trade-offs:
 
@@ -45,7 +45,7 @@ export const layout = 'wide';
 export default function PlanComparisonTable() {
   return (
     <div role='region' aria-label='Compare plans' tabIndex={0} style={{ width: '100%', overflowX: 'auto', border: '1px solid var(--separator-opaque)', borderRadius: 'var(--radius-4)', background: 'var(--surface-primary)' }}>
-      <Table fullWidth edgePadded dataAlign='center' style={{ borderStyle: 'hidden' }}>
+      <Table dataAlign='center' style={{ width: '100%', borderStyle: 'hidden' }}>
         <caption style={{ captionSide: 'top', textAlign: 'start', padding: 'var(--spacing-6)', paddingBlockEnd: 0, fontWeight: 600 }}>
           Compare plans
         </caption>
@@ -123,7 +123,7 @@ export default function SummaryTableWithFooterTotals() {
 
   return (
     <div style={{ width: '100%', border: '1px solid var(--separator-opaque)', borderRadius: 'var(--radius-4)', background: 'var(--surface-primary)' }}>
-      <Table fullWidth edgePadded style={{ borderStyle: 'hidden' }}>
+      <Table style={{ width: '100%', borderStyle: 'hidden' }}>
         <TableHead>
           <TableRow>
             <TableHeading scope='col'>Item</TableHeading>
@@ -227,7 +227,7 @@ export default function BillingTableInsideADialog() {
           </DialogClose>
         </div>
         <div role='region' aria-labelledby={titleId} tabIndex={0} style={{ maxHeight: 280, overflowY: 'auto' }}>
-          <Table fullWidth>
+          <Table style={{ width: '100%' }}>
             <TableHead>
               <TableRow>
                 <TableHeading scope='col' style={{ position: 'sticky', insetBlockStart: 0, background: 'var(--surface-primary)' }}>Date</TableHeading>

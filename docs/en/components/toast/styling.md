@@ -36,11 +36,11 @@ The region sets these on each `Toast` while it is shown. Read them in your style
 
 ## State And Variant Interaction
 
-- `data-expanded="true"` on the region while the pointer or the focus is on the toasts, `"false"` otherwise.
+- `data-expanded` on the region while the pointer or the focus is on the toasts; select the collapsed deck with `:not([data-expanded])`.
 - `data-placement` on the region: `top-start`, `top`, `top-end`, `bottom-start`, `bottom` or `bottom-end`, from the `placement` prop. At the bottom the deck grows upward, toasts enter from below and a swipe down takes them off the screen.
-- `data-index` on each toast, the same as `--toast-index`, and `data-front="true"` on the front toast while it is open.
-- `data-status="open"` while the toast is shown, `"closing"` while it plays its exit.
-- `data-swiping="true"` while a swipe drags the toast, and `data-swipe-direction` (`up`, `down`, `left` or `right`) once a swipe has closed it and throws it out.
+- `data-index` on each toast, the same as `--toast-index`; the front toast is `[data-index='0'][data-status='open']`.
+- `data-status="open"` while the toast is shown, `"close"` while it plays its exit.
+- `data-swiping` while a swipe drags the toast, and `data-swipe-direction` (`up`, `down`, `left` or `right`) once a swipe has closed it and throws it out.
 - `[role='alert']` on the toasts you render as alerts, to give them a look of their own.
 - `@media (prefers-reduced-motion: reduce)`: the parts replace the slide, the scale and the throw with a fade.
 
@@ -61,7 +61,7 @@ Pass `className='notifications'` to `ToastRegion` for more room around and betwe
   background: linear-gradient(color-mix(in oklch, var(--color-error) 10%, transparent) 0 0) color-mix(in srgb, var(--surface-floating-base) var(--surface-floating-veil), transparent);
 }
 
-.notifications > [data-swiping='true'] {
+.notifications > [data-swiping] {
   cursor: grabbing;
 }
 ```

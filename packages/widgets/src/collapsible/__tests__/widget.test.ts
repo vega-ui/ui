@@ -19,7 +19,7 @@ describe('Critical User Paths', () => {
 
     collapsible.send(pointer.press, { part: TRIGGER })
     expect(onChangeOpen).toHaveBeenLastCalledWith(false)
-    expect(contentOf(collapsible.state)).toMatchObject({ hidden: undefined, 'data-open': false })
+    expect(contentOf(collapsible.state)).toMatchObject({ hidden: undefined, 'data-open': undefined })
     expect(collapsible.actions).toEqual([act.animateHeight(CONTENT, false), act.awaitAnimations(CONTENT)])
 
     collapsible.send(browser.animationEnd, { part: CONTENT })

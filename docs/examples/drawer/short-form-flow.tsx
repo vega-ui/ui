@@ -70,7 +70,7 @@ export default function ShortFormFlow() {
             </div>
             <div style={{ display: 'grid', gap: 'var(--spacing-3)' }}>
               <Label htmlFor={messageId}>Personal note (optional)</Label>
-              <TextArea id={messageId} name='message' rows={3} fullWidth />
+              <TextArea id={messageId} name='message' rows={3} style={{ width: '100%' }} />
             </div>
             <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 'var(--spacing-4)', marginBlockStart: 'var(--spacing-4)' }}>
               <DrawerClose asChild>

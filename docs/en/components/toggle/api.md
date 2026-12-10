@@ -33,7 +33,7 @@ Also accepts all `<button>` attributes.
 - Uncontrolled: `defaultPressed` sets the state on mount, and the toggle keeps it.
 - Controlled: `pressed` sets the state, and `onChangePressed` reports the state a click, Enter or Space asks for. Without an update from the parent, the toggle stays as `pressed` says.
 - `aria-pressed` and `data-pressed` mark the state.
-- `variant` and `appearance` stay `secondary` and `transparent`; the pressed look is CSS on `[data-pressed='true']`.
+- `variant` and `appearance` stay `secondary` and `transparent`; the pressed look is CSS on `[data-pressed]`.
 
 ## Integration Notes
 

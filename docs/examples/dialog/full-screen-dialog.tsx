@@ -51,7 +51,7 @@ export default function FullScreenDialog() {
             </div>
             <div style={{ display: 'grid', gap: 'var(--spacing-3)' }}>
               <Label htmlFor={bodyId}>Message</Label>
-              <TextArea id={bodyId} name='body' rows={12} fullWidth required />
+              <TextArea id={bodyId} name='body' rows={12} style={{ width: '100%' }} required />
             </div>
             <div style={{ display: 'flex', justifyContent: 'flex-end', marginBlockStart: 'var(--spacing-4)' }}>
               <Button type='submit'>Send</Button>

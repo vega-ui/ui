@@ -3,7 +3,6 @@ import { csx } from '@vega-ui/utils';
 import { Button, ButtonSize } from '../../../Button';
 import { ButtonBaseAppearance, ButtonBaseVariant } from '../../../ButtonBase';
 import { useTextFieldContext } from '../../../TextField/contexts';
-import { useFileFieldContext } from '../../contexts';
 import style from './style.module.css';
 
 export interface FileFieldTriggerProps extends LabelHTMLAttributes<HTMLLabelElement> {
@@ -44,11 +43,10 @@ export interface FileFieldTriggerProps extends LabelHTMLAttributes<HTMLLabelElem
  */
 export const FileFieldTrigger: FC<FileFieldTriggerProps> = ({ ref, size, variant, appearance, square, className, children, ...props }) => {
   const { size: fieldSize } = useTextFieldContext()
-  const { disabled } = useFileFieldContext()
 
   return (
     <Button asChild size={size ?? fieldSize} variant={variant} appearance={appearance}>
-      <label ref={ref} data-square={square || undefined} data-disabled={disabled || undefined} className={csx(style.trigger, className)} {...props}>
+      <label ref={ref} data-square={square || undefined} className={csx(style.trigger, className)} {...props}>
         {children}
       </label>
     </Button>

@@ -22,7 +22,7 @@ export default function IssueDescription() {
         id={id}
         name='description'
         rows={4}
-        fullWidth
+        style={{ width: '100%' }}
         placeholder='Steps to reproduce, what you expected and what happened instead'
         aria-describedby={hintId}
       />
@@ -59,7 +59,7 @@ export default function ReleaseNotesCounter() {
         <TextArea
           id={id}
           rows={4}
-          fullWidth
+          style={{ width: '100%' }}
           value={notes}
           maxLength={MAX_LENGTH}
           aria-describedby={counterId}
@@ -121,7 +121,7 @@ export default function SupportRequestForm() {
           id={id}
           name='message'
           rows={5}
-          fullWidth
+          style={{ width: '100%' }}
           required
           minLength={20}
           aria-describedby={`${id}-hint`}
@@ -143,7 +143,7 @@ export default function SupportRequestForm() {
 
 ### Раскладка/оверлей: форма отзыва в диалоге
 
-Поле с `fullWidth` заполняет диалог, а `autoFocus` ставит в него курсор при открытии. Enter добавляет новую строку, а не отправляет форму; Escape по-прежнему закрывает диалог.
+Поле с `width: '100%'` в `style` заполняет диалог, а `autoFocus` ставит в него курсор при открытии. Enter добавляет новую строку, а не отправляет форму; Escape по-прежнему закрывает диалог.
 
 <!-- example: text-area/feedback-in-dialog.tsx -->
 ```tsx
@@ -197,7 +197,7 @@ export default function FeedbackInDialog() {
           <form method='dialog' onSubmit={onSubmit} style={{ display: 'grid', gap: 'var(--spacing-12)', marginBlockStart: 'var(--spacing-8)' }}>
             <div style={{ display: 'grid', gap: 'var(--spacing-3)' }}>
               <Label htmlFor={id}>What could be better?</Label>
-              <TextArea id={id} name='feedback' rows={6} fullWidth required autoFocus aria-describedby={`${id}-hint`} />
+              <TextArea id={id} name='feedback' rows={6} style={{ width: '100%' }} required autoFocus aria-describedby={`${id}-hint`} />
               <HelperText id={`${id}-hint`}>Escape closes the dialog; Enter adds a new line.</HelperText>
             </div>
             <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 'var(--spacing-4)' }}>
@@ -266,7 +266,7 @@ export default function CompactInternalNote() {
       </ul>
       <form onSubmit={onSubmit} style={{ display: 'grid', gap: 'var(--spacing-3)' }}>
         <Label htmlFor={id} size='sm'>Internal note</Label>
-        <TextArea id={id} name='note' size='sm' rows={2} fullWidth placeholder='Visible to your team only' />
+        <TextArea id={id} name='note' size='sm' rows={2} style={{ width: '100%' }} placeholder='Visible to your team only' />
         <Button type='submit' size='sm' variant='secondary' appearance='ghost' style={{ justifySelf: 'end', marginBlockStart: 'var(--spacing-1)' }}>Add note</Button>
       </form>
     </div>
@@ -308,7 +308,7 @@ export default function SoftLimitError() {
         <TextArea
           id={id}
           rows={6}
-          fullWidth
+          style={{ width: '100%' }}
           value={bio}
           aria-invalid={invalid}
           aria-describedby={messageId}
@@ -360,7 +360,7 @@ export default function DisabledWhileSending() {
       <Fieldset disabled={sending} style={{ display: 'grid', gap: 'var(--spacing-12)' }}>
         <div style={{ display: 'grid', gap: 'var(--spacing-3)' }}>
           <Label htmlFor={id}>Comment</Label>
-          <TextArea id={id} name='comment' rows={3} fullWidth placeholder='Reply to the reviewer' />
+          <TextArea id={id} name='comment' rows={3} style={{ width: '100%' }} placeholder='Reply to the reviewer' />
         </div>
         <Button type='submit' style={{ justifySelf: 'start' }}>{sending ? 'Posting…' : 'Post comment'}</Button>
       </Fieldset>
@@ -394,10 +394,9 @@ export default function AutoGrowingNotes() {
       <TextArea
         id={id}
         rows={2}
-        fullWidth
         aria-describedby={`${id}-hint`}
         defaultValue={'Enable the new checkout for 10% of EU traffic on Monday.\nWatch the payment error rate for 24 hours before going to 50%.'}
-        style={{ fieldSizing: 'content', maxHeight: 240, resize: 'none' } as CSSProperties}
+        style={{ width: '100%', fieldSizing: 'content', maxHeight: 240, resize: 'none' } as CSSProperties}
       />
       <HelperText id={`${id}-hint`}>
         Grows with its content up to 240 px, then scrolls. Browsers without field-sizing keep two rows.

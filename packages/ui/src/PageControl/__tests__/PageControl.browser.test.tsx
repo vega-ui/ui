@@ -94,7 +94,7 @@ describe('PageControl', () => {
           await expect.element(getTab(r, 0)).toHaveAttribute('tabindex', '-1');
         });
         
-        it('does nothing when clicking element without data-index', async () => {
+        it('does nothing when clicking an element that is not an item', async () => {
           r.rerender(
             <PageControlTest defaultActive={0}>
               <span data-testid='no-index'>x</span>

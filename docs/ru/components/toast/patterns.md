@@ -477,7 +477,6 @@ export default function UploadErrorExample() {
                       valueText={failed ? `Failed at ${upload.progress}%` : `${upload.progress}%`}
                       aria-label={upload.name}
                       size='sm'
-                      fullWidth
                       style={failed ? { '--progress-track-color': 'var(--color-error)' } as CSSProperties : undefined}
                     >
                       <ProgressTrack />
@@ -545,7 +544,7 @@ export default function UploadErrorExample() {
 
 Заметки о композиции:
 
-- Передайте `ref` в `ToastRegion`, слушайте `keydown` на `document` и по своей клавише переводите фокус на первый фокусируемый элемент переднего тоста, `[data-front="true"]`.
+- Передайте `ref` в `ToastRegion`, слушайте `keydown` на `document` и по своей клавише переводите фокус на первый фокусируемый элемент переднего тоста, `[data-index="0"][data-status="open"]`.
 - Вызывайте `preventDefault()`, только когда есть тост, на который можно перевести фокус, чтобы иначе клавиша работала как обычно.
 - Расскажите пользователям о клавише, например в `aria-label` области и в подсказке. Когда фокус в тостах, таймеры на паузе, Tab идёт по кнопкам, Escape закрывает тост в фокусе, а после закрытия последнего тоста фокус возвращается туда, где был.
 - Для Alt+T сравнивайте `event.code === 'KeyT'` вместе с `event.altKey`: на macOS с зажатым Option `event.key` равен «†».
@@ -605,7 +604,7 @@ export default function Hotkey() {
     const focusNewest = (event: KeyboardEvent) => {
       if (event.key !== 'F8') return;
 
-      const newest = region.current?.querySelector('[data-front="true"]');
+      const newest = region.current?.querySelector('[data-index="0"][data-status="open"]');
       const target = newest?.querySelector<HTMLElement>(FOCUSABLE);
       if (!target) return;
 

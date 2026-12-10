@@ -39,7 +39,7 @@
   cursor: pointer;
 }
 
-.sc-option[data-checked='true'] {
+.sc-option[data-checked] {
   border-color: var(--color-primary-500);
 }
 

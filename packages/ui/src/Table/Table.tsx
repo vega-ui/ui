@@ -16,23 +16,6 @@ export interface TableProps extends TableHTMLAttributes<HTMLTableElement> {
   dataAlign?: 'start' | 'center' | 'end' | 'between'
 
   /**
-   * Adds horizontal padding to the edges of the table container.
-   * Useful when the table should not stretch to the viewport edge.
-   */
-  edgePadded?: boolean
-
-  /**
-   * Makes the table stretch to fill the full width of its container.
-   */
-  fullWidth?: boolean
-
-  /**
-   * Makes the table stretch to fill the full height of its container.
-   * Useful for layouts with scrollable or pinned regions.
-   */
-  fullHeight?: boolean
-
-  /**
    * Ref to the native HTML `<table>` element.
    * Useful for focus, measurement, or imperative access.
    */
@@ -42,17 +25,14 @@ export interface TableProps extends TableHTMLAttributes<HTMLTableElement> {
 /** The Table component is a flexible, styled wrapper around the native table element that supports responsive layout, alignment control, and customizable container behavior for rendering structured data */
 export const Table: FC<TableProps> = ({
   dataAlign = 'between',
-  fullHeight,
-  fullWidth,
-  edgePadded = false,
   className,
   children,
   ref,
   ...props
 }) => {
   return (
-    <TableProvider dataAlign={dataAlign} edgePadded={edgePadded}>
-      <table {...props} data-edge-padded={edgePadded} data-full-width={fullWidth} data-full-height={fullHeight} ref={ref}
+    <TableProvider dataAlign={dataAlign}>
+      <table {...props} ref={ref}
              className={csx(style.table, className)} data-align={dataAlign}>
         {children}
       </table>

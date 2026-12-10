@@ -42,7 +42,7 @@ export default function CompactInternalNote() {
       </ul>
       <form onSubmit={onSubmit} style={{ display: 'grid', gap: 'var(--spacing-3)' }}>
         <Label htmlFor={id} size='sm'>Internal note</Label>
-        <TextArea id={id} name='note' size='sm' rows={2} fullWidth placeholder='Visible to your team only' />
+        <TextArea id={id} name='note' size='sm' rows={2} style={{ width: '100%' }} placeholder='Visible to your team only' />
         <Button type='submit' size='sm' variant='secondary' appearance='ghost' style={{ justifySelf: 'end', marginBlockStart: 'var(--spacing-1)' }}>Add note</Button>
       </form>
     </div>

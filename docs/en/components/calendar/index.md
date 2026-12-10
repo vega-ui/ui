@@ -214,7 +214,6 @@ export function MyCalendar<SelectionMode extends CalendarSelection = 'single'>({
 export default function Recipe() {
   return (
     <MyCalendar
-      compact
       locale='en-US'
       defaultValue='2026-11-24'
       previousLabel='Previous month'
@@ -255,7 +254,7 @@ Typical composition:
 - Selection: `single`, `multiple`, `range`
 - View switching: day, month, year
 - Granularity: a day (`granularity='day'`, the default), a week (`granularity='week'`, the row of the picked day) or a month (`granularity='month'`, months as the base view; see [MonthField](../month-field/) for the field)
-- Density: `compact` plus size variants
+- Density: size variants; the calendar is as wide as its content, and your class can stretch it
 - Composition depth: default views versus custom cell templates
 - Locale and calendar system: `locale` and `calendar` root props, defaulting to `"en-US"` and the Gregorian calendar; see [Dates And Calendar Systems](../../i18n.md#locale-and-calendar-props)
 

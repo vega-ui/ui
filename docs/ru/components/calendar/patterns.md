@@ -80,7 +80,6 @@ export default function BookingCalendar() {
     <div style={{ display: 'grid', gap: 'var(--spacing-12)', justifyItems: 'start', width: '100%' }}>
       <div style={{ display: 'grid', gap: 'var(--spacing-3)', justifyItems: 'start' }}>
         <Calendar
-          compact
           locale='en-US'
           selection='range'
           min='2026-11-01'
@@ -536,7 +535,7 @@ export default function OneDateInTwoCalendars() {
   return (
     <div style={{ display: 'grid', gap: 'var(--spacing-6)', width: '100%' }}>
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--spacing-16)', alignItems: 'start' }}>
-        <Calendar compact locale='en-GB' value={date} onChangeValue={setDate}>
+        <Calendar locale='en-GB' value={date} onChangeValue={setDate}>
           <CalendarHeader>
             <CalendarPrevButton square aria-label='Previous month'><Icon><ChevronLeftIcon /></Icon></CalendarPrevButton>
             <CalendarHeading>
@@ -559,7 +558,7 @@ export default function OneDateInTwoCalendars() {
             </CalendarDays>
           </CalendarContent>
         </Calendar>
-        <Calendar compact dir='rtl' locale='ar-SA' calendar={islamicCalendar} value={date} onChangeValue={setDate}>
+        <Calendar dir='rtl' locale='ar-SA' calendar={islamicCalendar} value={date} onChangeValue={setDate}>
           <CalendarHeader>
             <CalendarPrevButton square aria-label='الشهر السابق'><Icon><ChevronLeftIcon /></Icon></CalendarPrevButton>
             <CalendarHeading>
@@ -685,8 +684,8 @@ function AppCalendar<S extends CalendarSelection = 'single'>(props: Omit<Calenda
 export default function AppWideLocale() {
   return (
     <div style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--spacing-16)', alignItems: 'start', justifyContent: 'center', width: '100%' }}>
-      <AppCalendar compact defaultValue='2026-11-03' />
-      <AppCalendar compact selection='range' locale='fr-FR' defaultValue={['2026-11-09', '2026-11-13']} />
+      <AppCalendar defaultValue='2026-11-03' />
+      <AppCalendar selection='range' locale='fr-FR' defaultValue={['2026-11-09', '2026-11-13']} />
     </div>
   );
 }

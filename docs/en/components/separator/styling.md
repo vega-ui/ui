@@ -14,7 +14,7 @@
 
 ### Root
 
-The root starts as a full-width horizontal line and switches dimensions based on `data-orientation`.
+The root starts as a full-width horizontal line and switches dimensions based on `aria-orientation`.
 
 ## State And Variant Interaction
 

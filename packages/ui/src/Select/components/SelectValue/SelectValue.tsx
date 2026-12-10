@@ -42,7 +42,7 @@ export const SelectValue: FC<SelectValueProps> = ({ className, placeholder, chil
   return (
     <span
       ref={ref}
-      data-placeholder={hasPlaceholder && !hasSelected}
+      data-placeholder={(hasPlaceholder && !hasSelected) || undefined}
       className={csx(style.value, className)}
       {...props}
     >

@@ -73,13 +73,13 @@ const revealing = listening<TabsSnapshot>([browser.reveal], (state, input) => {
 
 export const tabPart = tabsShape.part(
   (state, key) => [idOf(state, 'tab', key), idOf(state, 'panel', key), selectedOf(state) === key, tabStopOf(state) === key] as const,
-  ([id, panelId, selected, stop]) => ({ id, role: 'tab', 'aria-selected': selected, 'aria-controls': panelId, tabIndex: stop ? 0 : -1, 'data-selected': selected }),
+  ([id, panelId, selected, stop]) => ({ id, role: 'tab', 'aria-selected': selected, 'aria-controls': panelId, tabIndex: stop ? 0 : -1 }),
 )
 
 export const panelPart = {
   ...tabsShape.part(
     (state, key) => [idOf(state, PANEL, key), idOf(state, 'tab', key), selectedOf(state) === key] as const,
-    ([id, tabId, selected]) => ({ id, role: 'tabpanel', 'aria-labelledby': tabId, tabIndex: selected ? 0 : undefined, hidden: selected ? undefined : 'until-found', 'aria-hidden': selected ? undefined : true, 'data-selected': selected }),
+    ([id, tabId, selected]) => ({ id, role: 'tabpanel', 'aria-labelledby': tabId, tabIndex: selected ? 0 : undefined, hidden: selected ? undefined : 'until-found', 'aria-hidden': selected ? undefined : true }),
   ),
   live: tabsShape.part(
     (state, key) => [selectedOf(state) === key] as const,

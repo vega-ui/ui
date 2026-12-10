@@ -299,7 +299,7 @@ export default function UnsavedChangesGuard() {
             <TextArea
               id={fieldId}
               rows={4}
-              fullWidth
+              style={{ width: '100%' }}
               value={draft}
               aria-describedby={confirming ? warningId : undefined}
               onChange={(event) => {

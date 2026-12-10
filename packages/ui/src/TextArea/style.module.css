@@ -15,10 +15,6 @@
     min-height: var(--textarea-height);
 }
 
-.textarea:where([data-full-width='true']) {
-    width: 100%;
-}
-
 .textarea:where([data-size='sm']) {
     --textarea-height: var(--spacing-18);
 

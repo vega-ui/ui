@@ -228,7 +228,7 @@ export const Search = () => {
           {shortcut && <Kbd size={1} className={styles.shortcut}>{shortcut}</Kbd>}
         </Button>
       </DialogTrigger>
-      <DialogContent closedBy='any' blurred={false} aria-label={t.search.label} className={styles.dialog}>
+      <DialogContent closedBy='any' aria-label={t.search.label} className={styles.dialog}>
         <TextField className={styles.field}>
           <Icon size='sm' className={styles.fieldIcon}><SearchIcon /></Icon>
           <TextFieldInput

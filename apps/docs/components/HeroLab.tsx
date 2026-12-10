@@ -53,7 +53,7 @@ export const HeroLab = ({ intro, caption, template }: HeroLabProps) => {
   const vars = previewVars({ ...DEFAULT_THEME, accent: chosen, radius }, scheme) as CSSProperties;
 
   return (
-    <div className={styles.lab} data-inspect={inspect}>
+    <div className={styles.lab} data-inspect={inspect || undefined}>
       {intro}
       <div role='group' aria-label={lab.label} className={styles.panel}>
         <div role='radiogroup' aria-label={lab.accent} className={styles.swatches}>

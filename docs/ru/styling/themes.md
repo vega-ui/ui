@@ -41,7 +41,7 @@ VegaUI поставляет отдельный слой темы в `@vega-ui/th
 | `--fills-secondary` | нейтральная дорожка или приглушённая заливка | `Progress`, `Meter`, `MeterStack`, `Slider`, `Code`, выключенный `Switch` |
 | `--label-primary` | выразительная подпись индикатора | активные индикаторы page control и производные акцентные заливки |
 | `--label-secondary` | приглушённый второстепенный текст | текст legend в `Fieldset`, цвет текста `Code`, второстепенные метаданные |
-| `--surface-shadow` | тень приподнятой поверхности | `Dialog`, `Drawer`, `Sheet`, `Popover`, `Tooltip`, `SelectListbox` |
+| `--surface-shadow` | тень плавающих поверхностей; у `Dialog` и `Drawer` её нет, они берут её из вашего класса | `PopoverContent`, `MenuContent`, `SelectListbox`, `ComboboxListbox`, `TooltipContent`, `Toast` |
 
 ## Типы семантических токенов
 

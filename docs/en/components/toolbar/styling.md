@@ -17,15 +17,15 @@
 
 ## Part-Level Variables
 
-- `Toolbar`: `display: flex`, `align-items: center` and `gap: var(--spacing-2)`; with `data-orientation="vertical"`, `flex-direction: column` and `align-items: stretch`.
+- `Toolbar`: `display: flex`, `align-items: center` and `gap: var(--spacing-2)`; with `aria-orientation="vertical"`, `flex-direction: column` and `align-items: stretch`.
 - A direct child `Separator` with `aria-orientation="vertical"` gets `align-self: stretch`, `height: auto` and a margin of `var(--spacing-2)` on both sides; one with `aria-orientation="horizontal"` gets the same margin above and below.
 - `ToolbarItem`: no styles.
 - `ToggleGroup` inside the toolbar: `display: inline-flex` with a gap of `var(--spacing-1)`, a row in both orientations.
 
 ## State And Variant Interaction
 
-- `data-orientation` on the root is `horizontal` or `vertical`; style a vertical toolbar with `[data-orientation='vertical']`.
-- `[aria-pressed='true']` marks a pressed `Toggle` or an item of a `ToggleGroup` with `multiple`, and `[aria-checked='true']` the pressed item of a `ToggleGroup`; `[data-pressed='true']` marks both.
+- `aria-orientation` on the root is `horizontal` or `vertical`; style a vertical toolbar with `[aria-orientation='vertical']`.
+- `[aria-pressed='true']` marks a pressed `Toggle` or an item of a `ToggleGroup` with `multiple`, and `[aria-checked='true']` the pressed item of a `ToggleGroup`; `[data-pressed]` marks both.
 - `:disabled` marks a disabled item, `[aria-expanded='true']` a `MenuTrigger` whose menu is open, and `:focus-visible` the item the keyboard moved to.
 
 ## Examples
@@ -41,7 +41,7 @@ Pass `className='editorToolbar'` to `Toolbar` for a tinted bar with tighter item
   background: var(--fills-tertiary);
 }
 
-.editorToolbar[data-orientation='vertical'] {
+.editorToolbar[aria-orientation='vertical'] {
   width: max-content;
 }
 

@@ -8,15 +8,14 @@ import { useSelectContext } from '../../contexts';
 export type SelectIconProps = IconProps
 
 /**
- * The icon of the Select trigger, sized by the Select. It has `data-open` while the list is shown. Pass the icon as its children, such as a chevron.
+ * The icon of the Select trigger, sized by the Select. It turns while its `SelectCombobox` has `aria-expanded="true"`. Pass the icon as its children, such as a chevron.
  */
 export const SelectIcon: FC<SelectIconProps> = ({ children, className, ...props }) => {
-  const { size, open } = useSelectContext()
+  const { size } = useSelectContext()
   
   return (
     <Icon
       className={csx(style.icon, className)}
-      data-open={open}
       size={sizeMapper(size ?? 'md')}
       {...props}
     >

@@ -20,7 +20,7 @@
 - `MonthField`: наследует вид поля от `TextField`.
 - `MonthFieldInput`: использует ту же поверхность и оформление текста, что и другие текстовые поля.
 - `MonthFieldTrigger`: прозрачная вторичная `Button`, чьи локальные переменные ссылаются на токены темы, такие как `--text-color` и `--fills-quaternary-hover`.
-- `MonthFieldCalendar`: следует контрактам стилизации `Calendar` и `Popover`. При гранулярности месяца `CalendarMonths` получает `data-base` и стоит в потоке, а не поверх дней.
+- `MonthFieldCalendar`: следует контрактам стилизации `Calendar` и `Popover`. При гранулярности месяца `CalendarMonths` стоит в потоке, а не поверх дней.
 
 ## Взаимодействие состояний и вариантов
 

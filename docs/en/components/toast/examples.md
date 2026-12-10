@@ -668,7 +668,6 @@ export default function UploadErrorExample() {
                       valueText={failed ? `Failed at ${upload.progress}%` : `${upload.progress}%`}
                       aria-label={upload.name}
                       size='sm'
-                      fullWidth
                       style={failed ? { '--progress-track-color': 'var(--color-error)' } as CSSProperties : undefined}
                     >
                       <ProgressTrack />
@@ -1038,7 +1037,7 @@ function ExportToast() {
           <Text id={titleId} size={2} fontWeight={500}>Exporting {job.name}</Text>
           <Text size={2} aria-hidden style={{ ...muted, fontVariantNumeric: 'tabular-nums' }}>{job.progress}%</Text>
         </div>
-        <Progress value={job.progress} size='sm' fullWidth aria-labelledby={titleId}>
+        <Progress value={job.progress} size='sm' aria-labelledby={titleId}>
           <ProgressTrack />
         </Progress>
       </div>

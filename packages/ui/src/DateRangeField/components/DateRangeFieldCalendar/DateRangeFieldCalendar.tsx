@@ -48,7 +48,6 @@ export const DateRangeFieldCalendar: FC<DateRangeFieldCalendarProps> = ({ onChan
   return (
     <Calendar
       role='dialog'
-      compact
       size={size}
       autoFocus={open}
       readOnly={readOnly}

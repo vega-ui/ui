@@ -8,7 +8,7 @@
 
 ### `Toolbar`
 
-Рендерит `<div role="toolbar" aria-orientation>` с `data-orientation`. Принимает все HTML-атрибуты и `ref`. Раскладывает дочерние элементы в строку, а с `orientation="vertical"` — в столбец, с промежутком между ними. Своего имени у панели нет: передайте `aria-label` или `aria-labelledby`.
+Рендерит `<div role="toolbar" aria-orientation>`. Принимает все HTML-атрибуты и `ref`. Раскладывает дочерние элементы в строку, а с `orientation="vertical"` — в столбец, с промежутком между ними. Своего имени у панели нет: передайте `aria-label` или `aria-labelledby`.
 
 ### `ToolbarItem`
 

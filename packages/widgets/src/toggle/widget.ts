@@ -17,6 +17,6 @@ export const toggleWidget = defineWidget({
   step: [pressing],
 
   output: {
-    root: toggleShape.part((state) => [state.pressed] as const, ([pressed]) => ({ 'aria-pressed': pressed, 'data-pressed': pressed })),
+    root: toggleShape.part((state) => [state.pressed] as const, ([pressed]) => ({ 'aria-pressed': pressed, 'data-pressed': pressed || undefined })),
   },
 })

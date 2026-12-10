@@ -146,7 +146,7 @@ const invoices = [
 export default function InvoicesTable() {
   return (
     <div style={{ width: '100%', overflowX: 'auto' }}>
-      <Table aria-label='Recent invoices' fullWidth dataAlign='start'>
+      <Table aria-label='Recent invoices' style={{ width: '100%' }} dataAlign='start'>
         <TableHead>
           <TableRow>
             <TableHeading><Text size={2} style={{ color: 'var(--label-secondary)' }}>Customer</Text></TableHeading>

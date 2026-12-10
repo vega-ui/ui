@@ -8,7 +8,7 @@
   transition: transform var(--transition-fast-state-delay) ease-in-out;
 }
 
-.picker:where([data-visible='false']) {
+.picker:where(:not([data-visible])) {
   transform: translateY(100%);
 }
 

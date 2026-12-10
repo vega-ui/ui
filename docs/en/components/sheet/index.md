@@ -187,7 +187,7 @@ export default function Recipe() {
 - Trigger-driven versus [controlled](../../glossary.md#controlled) open state
 - Snap-point based sheets versus fully open sheets
 - `closedBy` on `SheetContent`: closed by any action, by `Escape` only, or not by the user at all
-- Dimmed versus transparent backdrop (`overlay` on `SheetContent`); the sheet stays modal either way
+- Dimmed versus transparent backdrop (`background: none` on the `::backdrop` of a `SheetContent` class); the sheet stays modal either way
 - Mobile-first presentation versus broader cross-device panel usage
 
 ## Migrating From 2.x

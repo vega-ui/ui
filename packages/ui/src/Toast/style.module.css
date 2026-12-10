@@ -38,7 +38,7 @@
     transition-behavior: allow-discrete;
 }
 
-.toast:not([data-front='true'])::after {
+.toast:not([data-index='0'][data-status='open'])::after {
     content: '';
     position: absolute;
     inset-inline: 0;
@@ -63,36 +63,36 @@
     transition: opacity var(--duration-exit) var(--ease-exit);
 }
 
-[data-expanded='false'] > .toast:not([data-index='0']) {
+:not([data-expanded]) > .toast:not([data-index='0']) {
     --toast-unclip-delay: 0s;
     overflow: hidden;
     max-block-size: var(--toast-front-height, max-content);
 }
 
 @supports not (interpolate-size: allow-keywords) {
-    [data-expanded='true'] > .toast {
+    [data-expanded] > .toast {
         max-block-size: var(--toast-height, max-content);
     }
 }
 
-[data-expanded='false'] > .toast:not([data-index='0']) > * {
+:not([data-expanded]) > .toast:not([data-index='0']) > * {
     opacity: 0;
 }
 
-[data-expanded='true'] > .toast {
+[data-expanded] > .toast {
     --toast-scale: 1;
     --toast-y: calc(var(--toast-offset) + var(--toast-index) * var(--toast-gap));
 }
 
-[data-expanded='true'] > .toast:not(:last-child) {
+[data-expanded] > .toast:not(:last-child) {
     clip-path: inset(-100vmax -100vmax calc(-1 * var(--toast-gap)));
 }
 
-:where([data-placement^='bottom'])[data-expanded='true'] > .toast:not(:last-child) {
+:where([data-placement^='bottom'])[data-expanded] > .toast:not(:last-child) {
     clip-path: inset(calc(-1 * var(--toast-gap)) -100vmax -100vmax);
 }
 
-.toast[data-swiping='true'] {
+.toast[data-swiping] {
     will-change: translate;
     transition:
             scale var(--duration-spring) var(--ease-spring),
@@ -105,23 +105,23 @@
         opacity: 0;
     }
 
-    .toast[data-front='true'] {
+    .toast[data-index='0'][data-status='open'] {
         opacity: 1;
         translate: 0 calc(var(--toast-sign) * (-100% - var(--toast-inset) * 2));
     }
 }
 
-.toast[data-status='closing'] {
+.toast[data-status='close'] {
     pointer-events: none;
     opacity: 0;
     scale: calc(var(--toast-scale) * 0.9);
 }
 
-.toast[data-status='closing'][data-index='0'] {
+.toast[data-status='close'][data-index='0'] {
     z-index: 101;
 }
 
-.toast[data-status='closing'][data-index='0']:not([data-swipe-direction]) {
+.toast[data-status='close'][data-index='0']:not([data-swipe-direction]) {
     opacity: 1;
     scale: var(--toast-scale);
     translate: 0 calc(var(--toast-sign) * (-100% - var(--toast-inset) * 2));
@@ -172,13 +172,13 @@
     .toast,
     .toast[data-swipe-direction],
     .toast[data-swipe-direction='down'],
-    .toast[data-status='closing'][data-index='0']:not([data-swipe-direction]) {
+    .toast[data-status='close'][data-index='0']:not([data-swipe-direction]) {
         transition: opacity var(--duration-exit) var(--ease-exit);
     }
 
-    .toast[data-status='closing'],
+    .toast[data-status='close'],
     .toast[data-swipe-direction],
-    .toast[data-status='closing'][data-index='0']:not([data-swipe-direction]) {
+    .toast[data-status='close'][data-index='0']:not([data-swipe-direction]) {
         opacity: 0;
         scale: var(--toast-scale);
         translate: var(--toast-resting);
@@ -186,7 +186,7 @@
 
     @starting-style {
         .toast,
-        .toast[data-front='true'] {
+        .toast[data-index='0'][data-status='open'] {
             opacity: 0;
             translate: var(--toast-resting);
         }

@@ -10,9 +10,9 @@ import { Text } from '../Text';
 import { Heading } from '../Heading';
 import { subcomponentArgs } from '../../../../.storybook/subcomponentArgs';
 
-type DialogStoryProps = DialogProps & Pick<DialogContentProps, 'closedBy' | 'blurred' | 'overlay' | 'shadowed'>;
+type DialogStoryProps = DialogProps & Pick<DialogContentProps, 'closedBy'>;
 
-const content = subcomponentArgs(DialogContent, ['closedBy', 'blurred', 'overlay', 'shadowed']);
+const content = subcomponentArgs(DialogContent, ['closedBy']);
 
 const meta = {
   title: 'Overlay/Dialog',
@@ -36,9 +36,6 @@ const meta = {
   },
   args: {
     closedBy: 'closerequest',
-    blurred: true,
-    overlay: true,
-    shadowed: true,
   },
 } satisfies Meta<DialogStoryProps>;
 

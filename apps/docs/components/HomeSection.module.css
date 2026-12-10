@@ -155,7 +155,7 @@
     color: var(--site-faint);
 }
 
-.state dd[data-value='true'] {
+.state dd[data-value] {
     color: var(--site-link);
 }
 

@@ -1242,7 +1242,7 @@ export const PREVIEWS: Record<string, Preview> = {
   },
   table: {
     node: (
-      <Table fullWidth className={styles.numbers}>
+      <Table style={{ width: '100%' }} className={styles.numbers}>
         <TableHead>
           <TableRow><TableHeading>Plan</TableHeading><TableHeading className={styles.end}>Per month</TableHeading></TableRow>
         </TableHead>
@@ -1319,7 +1319,7 @@ export const PREVIEWS: Record<string, Preview> = {
           <Text id='preview-meter-label' size={2} fontWeight={500}>Cloud storage</Text>
           <Text size={2} className={styles.value}>36 of 50 GB</Text>
         </div>
-        <Meter value={36} max={50} valueText='36 GB of 50 GB used' aria-labelledby='preview-meter-label' fullWidth>
+        <Meter value={36} max={50} valueText='36 GB of 50 GB used' aria-labelledby='preview-meter-label'>
           <MeterTrack />
         </Meter>
       </div>
@@ -1332,7 +1332,7 @@ export const PREVIEWS: Record<string, Preview> = {
           <Text id='preview-meter-stack-label' size={2} fontWeight={500}>Storage</Text>
           <Text size={2} className={styles.value}>46 of 64 GB</Text>
         </div>
-        <MeterStack value={46} max={64} aria-labelledby='preview-meter-stack-label' fullWidth>
+        <MeterStack value={46} max={64} aria-labelledby='preview-meter-stack-label'>
           {STORAGE.map((item) => (
             <MeterStackSegment
               key={item.label}
@@ -1353,7 +1353,7 @@ export const PREVIEWS: Record<string, Preview> = {
           <Text id='preview-progress-label' size={2} fontWeight={500}>Uploading report.pdf</Text>
           <Text size={2} className={styles.value}>64%</Text>
         </div>
-        <Progress value={64} aria-labelledby='preview-progress-label' fullWidth><ProgressTrack /></Progress>
+        <Progress value={64} aria-labelledby='preview-progress-label'><ProgressTrack /></Progress>
       </div>
     ),
   },

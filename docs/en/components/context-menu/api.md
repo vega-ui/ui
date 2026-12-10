@@ -47,7 +47,7 @@ Also accepts all `<div>` attributes.
 ## State Model
 
 - `ContextMenu` has no `open` or `defaultOpen`: a menu opens only at a point the user gives, so the parent follows it through `onChangeOpen`, which is called when the menu is shown or hidden for any reason: a right click, a long touch, the context menu key, an item, Escape, Tab, Shift+Tab or a click outside.
-- `data-open` marks the area while the menu is shown, `data-size` the content and the items, and `aria-checked` and `data-checked` a checked item.
+- `data-open` marks the area while the menu is shown, `data-size` the content and the items, and `aria-checked` a checked item.
 
 ## Integration Notes
 

@@ -59,7 +59,7 @@ Also accepts all `<span>` attributes.
 
 ## `SelectIcon`
 
-Optional trigger icon. Pass the icon as its children, such as a chevron from any icon set; it is sized by the Select and has `data-open` while the list is shown.
+Optional trigger icon. Pass the icon as its children, such as a chevron from any icon set; it is sized by the Select and turns while `SelectCombobox`, its parent, has `aria-expanded="true"`; style the turn with `[aria-expanded='true'] > .myIcon`.
 
 <!-- AUTO-GENERATED:PART_API:SelectIcon:start -->
 | Prop | Type | Default | Required | Description |

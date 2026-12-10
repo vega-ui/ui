@@ -29,7 +29,7 @@ export function MyMeterStack({ label, summary, segments, ...props }: MyMeterStac
           <Text id={labelId} size={2} fontWeight={500}>{label}</Text>
           <Text size={2} style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>{summary}</Text>
         </div>
-        <MeterStack aria-labelledby={labelId} fullWidth {...props}>
+        <MeterStack aria-labelledby={labelId} {...props}>
           {segments.map((segment) => (
             <MeterStackSegment
               key={segment.label}

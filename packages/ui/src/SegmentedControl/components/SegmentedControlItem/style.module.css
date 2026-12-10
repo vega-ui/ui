@@ -64,7 +64,7 @@
     transition: color var(--transition-fast-state-delay) ease, background-color 0s;
 }
 
-.item:where([data-disabled='true']) {
+.item:where(:has(input:disabled)) {
     --item-background-color-hover: transparent;
     --item-background-color-active: transparent;
 
@@ -72,11 +72,11 @@
     opacity: var(--disabled-opacity);
 }
 
-.item:not([data-disabled='true']):hover {
+.item:not(:has(input:disabled)):hover {
     background-color: var(--item-background-color-hover);
 }
 
-.item:not([data-disabled='true']):active {
+.item:not(:has(input:disabled)):active {
     background-color: var(--item-background-color-active);
 }
 

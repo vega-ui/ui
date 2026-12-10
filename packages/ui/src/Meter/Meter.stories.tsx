@@ -44,9 +44,6 @@ const meta = {
     optimum: {
       control: 'number',
     },
-    fullWidth: {
-      control: 'boolean',
-    },
   },
   args: {
     'aria-label': 'Storage used',

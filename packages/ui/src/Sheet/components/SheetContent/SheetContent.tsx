@@ -18,21 +18,6 @@ export interface SheetContentProps extends DialogHTMLAttributes<HTMLDialogElemen
    */
   ref?: Ref<HTMLDialogElement>
 
-  /**
-   * Applies a visual shadow to the sheet panel.
-   * Adds depth and separation from the background.
-   */
-  shadowed?: boolean
-
-  /**
-   * Blurs the page behind the sheet.
-   */
-  blurred?: boolean
-
-  /**
-   * Dims the page behind the sheet. When false, the page stays visible and the sheet stays modal.
-   */
-  overlay?: boolean
 
   /**
    * Which user actions close the sheet, like the native `closedby` attribute:
@@ -55,9 +40,6 @@ export const SheetContent: FC<SheetContentProps> = ({
   className,
   ref,
   children,
-  shadowed,
-  blurred = false,
-  overlay = true,
   closedBy = 'any',
   container,
   style,
@@ -81,9 +63,6 @@ export const SheetContent: FC<SheetContentProps> = ({
       className={csx(styles.content, className)}
       ref={mergedRef}
       style={style}
-      data-shadow={shadowed}
-      data-blurred={blurred}
-      data-overlay={overlay}
       {...handle.listen({}, props)}
     >
       <div ref={handle.part(SURFACE, sheetWidget.output.surface)} className={styles.surface} />

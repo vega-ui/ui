@@ -25,7 +25,7 @@ export default function DisabledWhileSending() {
       <Fieldset disabled={sending} style={{ display: 'grid', gap: 'var(--spacing-12)' }}>
         <div style={{ display: 'grid', gap: 'var(--spacing-3)' }}>
           <Label htmlFor={id}>Comment</Label>
-          <TextArea id={id} name='comment' rows={3} fullWidth placeholder='Reply to the reviewer' />
+          <TextArea id={id} name='comment' rows={3} style={{ width: '100%' }} placeholder='Reply to the reviewer' />
         </div>
         <Button type='submit' style={{ justifySelf: 'start' }}>{sending ? 'Posting…' : 'Post comment'}</Button>
       </Fieldset>

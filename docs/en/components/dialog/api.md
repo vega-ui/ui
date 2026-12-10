@@ -40,9 +40,6 @@ The native modal `<dialog>`.
 <!-- AUTO-GENERATED:PART_API:DialogContent:start -->
 | Prop | Type | Default | Required | Description |
 | --- | --- | --- | --- | --- |
-| `shadowed` | `boolean` | `true` | No | Applies a visual shadow to the dialog panel. Adds depth and separation from the background. |
-| `blurred` | `boolean` | `true` | No | Blurs the page behind the dialog. |
-| `overlay` | `boolean` | `true` | No | Dims the page behind the dialog. When false, the page stays visible and the dialog stays modal. |
 | `closedBy` | `ModalDialogClosedBy` | `'closerequest'` | No | Which user actions close the dialog, like the native `closedby` attribute: `any` a backdrop click or `Escape`, `closerequest` only `Escape`, `none` neither. |
 | `container` | `Element \| DocumentFragment \| null` | `document.body` | No | The element the dialog is rendered into through a portal. |
 | `ref` | `Ref<HTMLDialogElement>` | — | No | Ref forwarded to the native `<dialog>` element. Useful for managing focus, animations, or measurements. |
@@ -52,7 +49,7 @@ Also accepts all `<dialog>` attributes.
 <!-- AUTO-GENERATED:PART_API:DialogContent:end -->
 
 - It sets no `id` or `aria-labelledby` itself: name it with `aria-labelledby` pointing to your heading's `id`, or with `aria-label`. `onCancel` and `onClose` run before the internal handlers.
-- `blurred` (default `true`) blurs the page behind the dialog; `overlay` (default `true`) dims it, and with `overlay={false}` the dialog stays modal over a transparent backdrop; `shadowed` (default `true`) adds the surface shadow.
+- The backdrop always dims the page behind the dialog with `--overlay` and blurs it with `backdrop-filter: blur(20px)`; `background: none` and `backdrop-filter: none` on the `::backdrop` of your class leave the page visible while the dialog stays modal; the panel has no shadow, add one with `box-shadow: var(--surface-shadow)` on your class.
 - `closedBy` sets which user actions close the dialog, like the native `closedby` attribute: `'any'` (a backdrop click or `Escape`), `'closerequest'` (`Escape` only, the default), or `'none'`. A backdrop click does not close the dialog unless `closedBy='any'`.
 - Closes on submit of a `<form method="dialog">` inside it, also with `closedBy='none'`. The close goes through `onChangeOpen(false)`, so the close transition plays and a controlled parent can keep it open; the submit button's `value` becomes the dialog's `returnValue`.
 - Stays mounted only while open and while the close transition plays.

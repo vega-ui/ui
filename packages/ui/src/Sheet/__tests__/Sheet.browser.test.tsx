@@ -282,14 +282,14 @@ describe('Sheet', () => {
         fireEvent.pointerDown(getMain(r), { ...pointer, clientY: 300 });
         fireEvent.pointerMove(getMain(r), { ...pointer, clientY: 250 });
 
-        await expect.element(getContent(r)).toHaveAttribute('data-dragging', 'true');
+        await expect.element(getContent(r)).toHaveAttribute('data-dragging');
         expect(getContent(r).getBoundingClientRect().top).toBeCloseTo(top - 50, 1);
 
         fireEvent.pointerMove(getMain(r), { ...pointer, clientY: 150 });
         expect(getContent(r).getBoundingClientRect().top).toBeCloseTo(top - 150, 1);
 
         fireEvent.pointerUp(getMain(r), { ...pointer, clientY: 150 });
-        await expect.element(getContent(r)).toHaveAttribute('data-dragging', 'false');
+        await expect.element(getContent(r)).not.toHaveAttribute('data-dragging');
       });
 
       it('glides to the snap point it is released at after its first open', async () => {
@@ -543,7 +543,7 @@ describe('Sheet', () => {
         fireEvent.pointerMove(getMain(r), { ...pointer, clientY: 340 });
         fireEvent.pointerCancel(getMain(r), { ...pointer, clientX: 0, clientY: 0 });
 
-        await expect.element(getContent(r)).toHaveAttribute('data-dragging', 'false');
+        await expect.element(getContent(r)).not.toHaveAttribute('data-dragging');
         await expect.poll(() => getOffset(r)).toBe(200);
       });
 

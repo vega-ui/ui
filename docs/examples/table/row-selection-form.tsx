@@ -51,7 +51,7 @@ export default function RowSelectionForm() {
   return (
     <form onSubmit={handleSubmit} style={{ display: 'grid', gap: 'var(--spacing-8)', width: '100%' }}>
       <div role='region' aria-label='Members' tabIndex={0} style={{ width: '100%', overflowX: 'auto', border: '1px solid var(--separator-opaque)', borderRadius: 'var(--radius-4)', background: 'var(--surface-primary)' }}>
-        <Table fullWidth edgePadded dataAlign='start' style={{ borderStyle: 'hidden' }}>
+        <Table dataAlign='start' style={{ width: '100%', borderStyle: 'hidden' }}>
           <TableHead>
             <TableRow>
               <TableHeading scope='col' style={{ width: 40 }}>

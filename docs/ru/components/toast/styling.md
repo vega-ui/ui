@@ -36,11 +36,11 @@
 
 ## Взаимодействие состояний и вариантов
 
-- `data-expanded="true"` у области, пока указатель или фокус на тостах, иначе `"false"`.
+- `data-expanded` у области, пока указатель или фокус на тостах; свёрнутую колоду выбирайте через `:not([data-expanded])`.
 - `data-placement` у области: `top-start`, `top`, `top-end`, `bottom-start`, `bottom` или `bottom-end`, из пропа `placement`. Внизу колода растёт вверх, тосты появляются снизу, а свайп вниз уводит их за край экрана.
-- `data-index` у каждого тоста, то же, что `--toast-index`, и `data-front="true"` у переднего тоста, пока он открыт.
-- `data-status="open"`, пока тост показан, и `"closing"`, пока он проигрывает уход.
-- `data-swiping="true"`, пока свайп тянет тост, и `data-swipe-direction` (`up`, `down`, `left` или `right`), когда свайп закрыл тост и бросает его.
+- `data-index` у каждого тоста, то же, что `--toast-index`; передний тост — `[data-index='0'][data-status='open']`.
+- `data-status="open"`, пока тост показан, и `"close"`, пока он проигрывает уход.
+- `data-swiping`, пока свайп тянет тост, и `data-swipe-direction` (`up`, `down`, `left` или `right`), когда свайп закрыл тост и бросает его.
 - `[role='alert']` у тостов, которые вы рендерите как alert, чтобы дать им свой вид.
 - `@media (prefers-reduced-motion: reduce)`: части заменяют въезд, масштаб и бросок на проявление.
 
@@ -61,7 +61,7 @@
   background: linear-gradient(color-mix(in oklch, var(--color-error) 10%, transparent) 0 0) color-mix(in srgb, var(--surface-floating-base) var(--surface-floating-veil), transparent);
 }
 
-.notifications > [data-swiping='true'] {
+.notifications > [data-swiping] {
   cursor: grabbing;
 }
 ```

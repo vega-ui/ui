@@ -181,7 +181,6 @@ export const selectWidget = defineWidget({
         'aria-expanded': shown,
         'aria-controls': listboxId,
         'aria-activedescendant': shown && activeId !== null ? activeId : undefined,
-        'data-open': shown,
         popoverTarget: disabled || readOnly ? undefined : listboxId,
       }),
     ),

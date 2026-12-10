@@ -48,7 +48,7 @@ export default function FeedbackInDialog() {
           <form method='dialog' onSubmit={onSubmit} style={{ display: 'grid', gap: 'var(--spacing-12)', marginBlockStart: 'var(--spacing-8)' }}>
             <div style={{ display: 'grid', gap: 'var(--spacing-3)' }}>
               <Label htmlFor={id}>What could be better?</Label>
-              <TextArea id={id} name='feedback' rows={6} fullWidth required autoFocus aria-describedby={`${id}-hint`} />
+              <TextArea id={id} name='feedback' rows={6} style={{ width: '100%' }} required autoFocus aria-describedby={`${id}-hint`} />
               <HelperText id={`${id}-hint`}>Escape closes the dialog; Enter adds a new line.</HelperText>
             </div>
             <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 'var(--spacing-4)' }}>

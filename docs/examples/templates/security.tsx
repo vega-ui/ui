@@ -411,7 +411,6 @@ export default function Security() {
                     optimum={4}
                     valueText={password.next === '' ? 'No password yet' : strengths[score]}
                     aria-labelledby={`${id}-strength`}
-                    fullWidth
                   >
                     <MeterTrack />
                   </Meter>
@@ -583,7 +582,7 @@ export default function Security() {
           tabIndex={0}
           style={{ minWidth: 0, overflowX: 'auto', border: '1px solid var(--separator-opaque)', borderRadius: 'var(--radius-4)', background: 'var(--surface-primary)' }}
         >
-          <Table fullWidth edgePadded style={{ borderStyle: 'hidden' }}>
+          <Table style={{ width: '100%', borderStyle: 'hidden' }}>
             <TableHead>
               <TableRow>
                 <TableHeading scope='col' dataAlign='start'>Device</TableHeading>
@@ -663,7 +662,7 @@ export default function Security() {
                   { value: 'app', title: 'Authenticator app', description: 'Use an app like 1Password, Google Authenticator or Authy. Works offline.', icon: <KeyRoundIcon /> },
                   { value: 'sms', title: 'Text message', description: 'Get a code by SMS. Needs mobile signal.', icon: <MessageSquareIcon /> },
                 ] as const).map((option) => (
-                  <label key={option.value} htmlFor={`${id}-method-${option.value}`} className='sc-option' data-checked={method === option.value}>
+                  <label key={option.value} htmlFor={`${id}-method-${option.value}`} className='sc-option' data-checked={(method === option.value) || undefined}>
                     <Radio
                       id={`${id}-method-${option.value}`}
                       name='method'

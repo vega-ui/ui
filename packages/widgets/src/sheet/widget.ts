@@ -352,8 +352,8 @@ const paintStyles = (paint: Paint | null) => {
     '--sheet-gap': `${paint.gap}px`,
     '--sheet-expansion': `${paint.expansion}`,
     '--sheet-clip': `${paint.clip}px`,
-    'data-clipped': String(paint.clipped),
-    'data-floating': String(paint.floating),
+    'data-clipped': paint.clipped || undefined,
+    'data-floating': paint.floating || undefined,
   }
 }
 
@@ -363,8 +363,8 @@ const renderDialog = ([open, paint, progress, dragging, keyboardInset, releaseDu
   '--sheet-progress': `${progress}`,
   '--sheet-keyboard-inset': `${keyboardInset}px`,
   '--sheet-release-duration': releaseDuration === null ? undefined : `${releaseDuration}ms`,
-  'data-dragging': dragging ? 'true' : 'false',
-  'data-painted': painted ? 'true' : undefined,
+  'data-dragging': dragging || undefined,
+  'data-painted': painted || undefined,
 })
 
 export const sheetWidget = defineWidget({

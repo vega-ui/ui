@@ -9,11 +9,11 @@
     transition: transform var(--transition-fast-state-delay) ease-in-out;
 }
 
-.picker:where([data-visible='false']) {
+.picker:where(:not([data-visible])) {
     transform: translateY(calc(-100% - var(--spacing-1)));
 }
 
-.picker:where([data-visible='true']) {
+.picker:where([data-visible]) {
     transform: translateY(0);
 }
 
@@ -22,12 +22,12 @@
     padding: 0;
 }
 
-.picker:where([data-base][data-visible='false']) {
+.picker:where([data-base]:not([data-visible])) {
     transform: translateY(100%);
 }
 
 @starting-style {
-    .picker:where([data-visible='true']:not([data-base])) {
+    .picker:where([data-visible]:not([data-base])) {
         transform: translateY(calc(-100% - var(--spacing-1)));
     }
 }

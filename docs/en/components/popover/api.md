@@ -36,7 +36,6 @@ The native `popover="auto"` panel.
 <!-- AUTO-GENERATED:PART_API:PopoverContent:start -->
 | Prop | Type | Default | Required | Description |
 | --- | --- | --- | --- | --- |
-| `shadowed` | `boolean` | `true` | No | Applies a visual shadow to the component container. Adds elevation and depth, visually separating the content from the background. |
 | `ref` | `Ref<HTMLDivElement>` | — | No | Ref forwarded to the native `[popover]` element. Useful for focus management, animations, or measuring position. |
 
 Also accepts all `<div>` attributes.
@@ -46,7 +45,7 @@ Also accepts all `<div>` attributes.
 - The browser closes it on an outside click or `Escape`, stacks nested popovers, and returns focus to the trigger.
 - Opening does not move the focus into the content; put `autoFocus` on the element that should take it. Without it, `Tab` from the trigger enters the content; Safari does not do this.
 - It does not limit its height. For long content, set `max-height` and `overflow: auto` on it.
-- `shadowed` (default `true`) adds the surface shadow.
+- The content always has the surface shadow; remove it with `box-shadow: none` on your class.
 
 ## `PopoverAnchor`
 

@@ -117,9 +117,6 @@ const meta = {
   parameters: { layout: 'centered' },
   tags: ['autodocs'],
   argTypes: {
-    compact: {
-      control: 'boolean',
-    },
     locale: {
       control: 'select',
       options: ['en-US', 'de-DE', 'ja-JP', 'ar-EG', 'he-IL'],
@@ -200,7 +197,7 @@ export const Matrix: Story = {
       {variants.map((variant) => sizes.map((size) => (
         <div key={`${variant}-${size}`} style={cell}>
           <Text size={2}>{`${variant} / ${size}`}</Text>
-          <Calendar compact variant={variant} size={size} defaultValue={today}>
+          <Calendar variant={variant} size={size} defaultValue={today}>
             <CalendarParts />
           </Calendar>
         </div>
@@ -214,19 +211,19 @@ export const SelectionModes: Story = {
     <div style={grid}>
       <div style={cell}>
         <Text size={2}>single</Text>
-        <Calendar compact selection='single' defaultValue={today}>
+        <Calendar selection='single' defaultValue={today}>
           <CalendarParts />
         </Calendar>
       </div>
       <div style={cell}>
         <Text size={2}>multiple</Text>
-        <Calendar compact selection='multiple' defaultValue={[shift(-3), today, shift(3)]}>
+        <Calendar selection='multiple' defaultValue={[shift(-3), today, shift(3)]}>
           <CalendarParts />
         </Calendar>
       </div>
       <div style={cell}>
         <Text size={2}>range</Text>
-        <Calendar compact selection='range' defaultValue={[shift(-2), shift(4)]}>
+        <Calendar selection='range' defaultValue={[shift(-2), shift(4)]}>
           <CalendarParts />
         </Calendar>
       </div>
@@ -239,19 +236,19 @@ export const States: Story = {
     <div style={grid}>
       <div style={cell}>
         <Text size={2}>min / max</Text>
-        <Calendar compact min={shift(-7)} max={shift(30)}>
+        <Calendar min={shift(-7)} max={shift(30)}>
           <CalendarParts />
         </Calendar>
       </div>
       <div style={cell}>
         <Text size={2}>disabledDates</Text>
-        <Calendar compact disabledDates={isWeekend}>
+        <Calendar disabledDates={isWeekend}>
           <CalendarParts />
         </Calendar>
       </div>
       <div style={cell}>
         <Text size={2}>disabled</Text>
-        <Calendar compact disabled defaultValue={today}>
+        <Calendar disabled defaultValue={today}>
           <CalendarParts />
         </Calendar>
       </div>
@@ -265,7 +262,7 @@ export const Formats: Story = {
       {formats.map(({ caption, view, parts }) => (
         <div key={caption} style={cell}>
           <Text size={2}>{caption}</Text>
-          <Calendar compact defaultView={view}>
+          <Calendar defaultView={view}>
             <CalendarParts {...parts} />
           </Calendar>
         </div>
@@ -280,7 +277,7 @@ export const Locales: Story = {
       {locales.map((locale) => (
         <div key={locale} style={cell}>
           <Text size={2}>{locale}</Text>
-          <Calendar compact locale={locale} defaultValue={today}>
+          <Calendar locale={locale} defaultValue={today}>
             <CalendarParts />
           </Calendar>
         </div>
@@ -295,7 +292,7 @@ export const CalendarSystems: Story = {
       {calendarSystems.map(({ name, locale, calendar }) => (
         <div key={name} style={cell}>
           <Text size={2}>{`${name} / ${locale}`}</Text>
-          <Calendar compact locale={locale} calendar={calendar} defaultValue={today}>
+          <Calendar locale={locale} calendar={calendar} defaultValue={today}>
             <CalendarParts weekday='narrow' />
           </Calendar>
         </div>

@@ -48,14 +48,14 @@ Heading and data cells do not line up or numeric values feel visually inconsiste
 
 ### Likely Cause
 
-`dataAlign` and edge-padding choices do not match the intended content model.
+`dataAlign` and the padding of the edge cells do not match the intended content model.
 
 ### How To Verify
 
 - Compare heading and data alignment in the same column.
-- Check first and last cell padding with `edgePadded` on and off.
+- Check the padding of the first and last cells, with and without your flush-edge class.
 
 ### Fix
 
 - Use one consistent `dataAlign` strategy for the table.
-- Adjust edge padding only when the surrounding layout already provides the needed spacing.
+- Remove the edge padding only when the surrounding layout already provides the needed spacing.

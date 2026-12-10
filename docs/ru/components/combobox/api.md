@@ -100,7 +100,7 @@
 <!-- AUTO-GENERATED:PART_API:ComboboxIcon:end -->
 
 - Размер берётся из окружающего `TextField`: полям `xs` и `sm` достаётся иконка `xs`, `md` — `sm`, `lg` и `xl` — `md`
-- Имеет `data-open='true'`, пока список показан, и переворачивается
+- Переворачивается, пока у её родителя `ComboboxTrigger` есть `aria-expanded="true"`; стилизуйте поворот через `[aria-expanded='true'] > .myIcon`
 
 ## `ListboxOption`
 

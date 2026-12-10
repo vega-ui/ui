@@ -25,7 +25,7 @@
 
 ## Взаимодействие состояний и вариантов
 
-- `data-open="true"` отмечает область, пока её меню показано; стилизуйте по нему область с открытым меню.
+- `data-open` отмечает область, пока её меню показано; стилизуйте по нему область с открытым меню.
 - `data-side="point"` отмечает `MenuContent`, который открывается в точке.
 - `:focus`, `:active`, `[aria-disabled="true"]` и `[aria-checked="true"]` у пунктов, а также `data-size` у содержимого и пунктов работают как в `Menu`.
 - `:popover-open` у содержимого срабатывает, пока меню показано.
@@ -36,7 +36,7 @@
 
 <!-- example: context-menu/styling-examples.css -->
 ```css
-.fileRow[data-open='true'] {
+.fileRow[data-open] {
   background: var(--fills-secondary);
   border-color: var(--color-primary-500);
 }

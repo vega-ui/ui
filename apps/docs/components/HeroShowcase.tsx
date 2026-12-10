@@ -114,7 +114,7 @@ export const HeroShowcase = ({ name, scheme, style, tuned, dir, inspect, watch }
   const scale = Math.min(1, width / canvas);
 
   return (
-    <div className={`${styles.window} ${scheme}`} style={style} data-tuned={tuned}>
+    <div className={`${styles.window} ${scheme}`} style={style} data-tuned={tuned || undefined}>
       <div className={styles.bar}>
         <span className={styles.dot} />
         <span className={styles.dot} />
@@ -127,7 +127,7 @@ export const HeroShowcase = ({ name, scheme, style, tuned, dir, inspect, watch }
           </div>
         )}
         {inspect && marks.map((mark) => (
-          <div key={`${mark.label}-${mark.top}-${mark.left}`} data-nested={mark.nested} className={styles.mark} style={{ top: mark.top, left: mark.left, width: mark.width, height: mark.height }}>
+          <div key={`${mark.label}-${mark.top}-${mark.left}`} data-nested={mark.nested || undefined} className={styles.mark} style={{ top: mark.top, left: mark.left, width: mark.width, height: mark.height }}>
             {!mark.repeat && <span className={styles.markLabel}>{mark.label}</span>}
           </div>
         ))}

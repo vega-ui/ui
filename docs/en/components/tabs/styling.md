@@ -24,7 +24,7 @@
 
 ## State And Variant Interaction
 
-- `[aria-selected="true"]` or `[data-selected="true"]` marks the selected tab and its panel.
+- `[aria-selected="true"]` marks the selected tab; the selected panel is the one without `hidden`, `:not([hidden])`.
 - `size` sets `data-size` on the list and the tabs: `sm`, `md` or `lg`.
 - `variant` sets `data-variant` on the root: `primary` draws the line in the primary color, `secondary` (the default) in the secondary one.
 - `orientation` sets `aria-orientation` on the list and `data-orientation` on the root: a vertical list has its rail and line at the inline start.

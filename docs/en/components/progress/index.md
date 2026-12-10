@@ -37,7 +37,7 @@ import { Progress, ProgressTrack } from '@vega-ui/react';
 
 export default function MinimalComposition() {
   return (
-    <Progress value={40} aria-label='Upload progress' fullWidth>
+    <Progress value={40} aria-label='Upload progress'>
       <ProgressTrack />
     </Progress>
   );
@@ -72,7 +72,7 @@ export function MyProgress({ label, valueText, ...props }: MyProgressProps) {
         <Text id={labelId} size={2} fontWeight={500}>{label}</Text>
         <Text size={2} style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>{valueText}</Text>
       </div>
-      <Progress valueText={valueText} aria-labelledby={labelId} fullWidth {...props}>
+      <Progress valueText={valueText} aria-labelledby={labelId} {...props}>
         <ProgressTrack />
       </Progress>
     </div>
@@ -108,7 +108,7 @@ export default function Recipe() {
 
 - Sizes: `sm`, `md`, `lg`
 - Variants: `primary`, `secondary`
-- States: determinate, indeterminate, full-width
+- States: determinate and indeterminate; the bar is as wide as its container, or takes a width from your class
 
 ## Related Docs
 

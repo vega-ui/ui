@@ -10,14 +10,14 @@ import { Text } from '../Text';
 import { Heading } from '../Heading';
 import { subcomponentArgs } from '../../../../.storybook/subcomponentArgs';
 
-type SheetStoryProps = SheetProps & Pick<SheetContentProps, 'closedBy' | 'blurred' | 'overlay' | 'shadowed' | 'style'>;
+type SheetStoryProps = SheetProps & Pick<SheetContentProps, 'closedBy' | 'style'>;
 
 const PLACES = Array.from({ length: 30 }, (_, index) => ({
   name: `Coffee place ${index + 1}`,
   details: `${(index + 1) * 120} m · Open until 22:00`,
 }));
 
-const content = subcomponentArgs(SheetContent, ['closedBy', 'blurred', 'overlay', 'shadowed']);
+const content = subcomponentArgs(SheetContent, ['closedBy']);
 
 const meta = {
   title: 'Overlay/Sheet',
@@ -46,9 +46,6 @@ const meta = {
   args: {
     steppedSnapPoints: false,
     closedBy: 'any',
-    blurred: false,
-    overlay: true,
-    shadowed: false,
   },
 } satisfies Meta<SheetStoryProps>;
 

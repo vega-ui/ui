@@ -9,15 +9,12 @@
     --meter-track-suboptimum-color: var(--color-amber-500);
     --meter-track-even-less-good-color: var(--color-red-500);
 
+    width: 100%;
     height: var(--meter-height);
     border-radius: calc(var(--meter-height) * var(--meter-br-ratio));
 
     background-color: var(--fills-secondary);
     overflow-x: clip;
-}
-
-.meter:where([data-full-width='true']) {
-    width: 100%;
 }
 
 .meter:where([data-size='sm']) {

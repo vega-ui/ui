@@ -3,6 +3,6 @@
     transition: transform var(--transition-fast-state-delay) ease-in-out;
 }
 
-.icon:where([data-open='true']) {
+:where([aria-expanded='true']) > .icon {
     transform: rotate(180deg);
 }
