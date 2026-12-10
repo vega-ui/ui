@@ -5,11 +5,6 @@ import { CalendarDateFields } from '@vega-ui/i18n';
 
 export interface MonthPickerCellContextData {
   /**
-   * Column index within the row.
-   */
-  col: number
-
-  /**
    * The first day of the month as a `YYYY-MM-DD` string.
    */
   date: string
@@ -25,8 +20,14 @@ export interface MonthPickerCellContextData {
   label: string
 }
 
-export const [MonthPickerCellProvider, useMonthPickerCellContext] = createContext<MonthPickerCellContextData>('MonthPickerCell', {
+export interface MonthPickerCellInternalContextData extends MonthPickerCellContextData {
+  col: number
+}
+
+export const [MonthPickerCellProvider, useMonthPickerCellInternalContext] = createContext<MonthPickerCellInternalContextData>('MonthPickerCell', {
   col: 0,
   date: '',
   label: '',
 })
+
+export const useMonthPickerCellContext = (): MonthPickerCellContextData => useMonthPickerCellInternalContext()

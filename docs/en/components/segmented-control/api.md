@@ -65,4 +65,4 @@ Also accepts all `<input>` attributes.
 - `onChange` of `SegmentedControlItemInput` runs before `onChange` of the root, like a native `change` event bubbling from the radio to the group; `event.stopPropagation()` in it keeps the root's `onChange` from running.
 - In uncontrolled mode the native radio group owns the selection: clicks, keyboard, form reset and programmatic `checked` changes all apply without React state.
 - `SegmentedControlIndicator` is anchored to the checked segment in CSS, so it follows any of those changes.
-- `useSegmentedControlContext` is available for advanced wrappers and custom compositions.
+- `useSegmentedControlContext` returns `{ name, disabled, size, variant }` of the root for advanced wrappers and custom compositions. The value is not part of it: it lives on the native radios, like in a radio group.

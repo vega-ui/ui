@@ -3,7 +3,7 @@ import { createCalendarDateFormatter } from '@vega-ui/i18n';
 import { createMonthPickerGrid } from '../../helpers';
 import { MonthPickerRowGroup, type MonthPickerRowGroupProps } from '../MonthPickerRowGroup';
 import { MonthPickerRow } from '../MonthPickerRow';
-import { MonthPickerCellProvider, useMonthPickerContext } from '../../contexts';
+import { MonthPickerCellProvider, useMonthPickerInternalContext } from '../../contexts';
 
 export interface MonthPickerLayoutProps extends MonthPickerRowGroupProps {
   /**
@@ -42,7 +42,7 @@ export const MonthPickerLayout: FC<MonthPickerLayoutProps> = ({
   children,
   ...props
 }) => {
-  const { year, calendar, locale: contextLocale } = useMonthPickerContext()
+  const { year, calendar, locale: contextLocale } = useMonthPickerInternalContext()
   const locale = _locale ?? contextLocale
 
   const grid = useMemo(() => {

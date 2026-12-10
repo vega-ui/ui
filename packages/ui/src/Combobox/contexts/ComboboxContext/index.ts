@@ -1,1 +1,1 @@
-export { useComboboxContext, ComboboxProvider, type ComboboxContextState } from './context'
+export { useComboboxContext, useComboboxInternalContext, type ComboboxContextState, ComboboxProvider } from './context'

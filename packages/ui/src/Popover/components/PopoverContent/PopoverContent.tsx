@@ -5,7 +5,7 @@ import { csx } from '@vega-ui/utils';
 import { useMergeRefs } from '@vega-ui/hooks';
 import { useOutput, useSnapshot } from '../../../internals/widget';
 import styles from './style.module.css';
-import { usePopoverContext } from '../../contexts';
+import { usePopoverInternalContext } from '../../contexts';
 import { CONTENT, isRendered, popoverWidget } from '@vega-ui/widgets/popover';
 
 export interface PopoverContentProps extends HTMLAttributes<HTMLDivElement> {
@@ -24,7 +24,7 @@ export const PopoverContent: FC<PopoverContentProps> = ({
   style,
   ...props
 }) => {
-  const { handle, contentId, placement = 'bottom', anchorName, setContent } = usePopoverContext()
+  const { handle, contentId, placement = 'bottom', anchorName, setContent } = usePopoverInternalContext()
   const attrs = useOutput(handle, popoverWidget.output.content)
   const rendered = useSnapshot(handle, isRendered)
   const mergedRef = useMergeRefs([handle.rootAt(CONTENT), setContent, ref])

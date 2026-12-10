@@ -6,7 +6,7 @@ import { comboboxWidget, TRIGGER } from '@vega-ui/widgets/combobox';
 import { Button, ButtonProps, ButtonShape } from '../../../Button';
 import { useTextFieldContext } from '../../../TextField/contexts';
 import { useOutput } from '../../../internals/widget';
-import { useComboboxContext } from '../../contexts';
+import { useComboboxInternalContext } from '../../contexts';
 import style from './style.module.css';
 import { csx } from '@vega-ui/utils';
 
@@ -19,7 +19,7 @@ export type ComboboxTriggerProps = ButtonProps
  */
 export const ComboboxTrigger: FC<ComboboxTriggerProps & ButtonShape> = ({ ref, className, onMouseDown: _onMouseDown, type = 'button', ...props }) => {
   const { size } = useTextFieldContext()
-  const { handle } = useComboboxContext()
+  const { handle } = useComboboxInternalContext()
   const attrs = useOutput(handle, comboboxWidget.output.trigger)
   const mergedRef = useMergeRefs([handle.part(TRIGGER), ref])
 

@@ -170,7 +170,7 @@ export default function CustomGridRendering() {
 Заметки о композиции:
 
 - дочерние элементы `YearPickerLayout` и `YearPickerScrollerLayout` рендерятся по одному разу на каждый год внутри контекста ячейки
-- читайте год через `useYearPickerCellContext()`: `{ col, date, fields, label }`; `date` — первый день года
+- читайте год через `useYearPickerCellContext()`: `{ date, fields, label }`; `date` — первый день года
 - рендерите содержимое внутри `YearPickerCell`, чтобы ячейка сохраняла состояния выбора, фокуса и отключения
 - берите номера лет из `label` или `fields`, а не из ISO-строки `date`; в негригорианских календарях они отличаются, а смена эры даёт две ячейки в одном григорианском году
 - ищите данные по `date` — он одинаков во всех календарных системах

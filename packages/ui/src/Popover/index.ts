@@ -1,5 +1,5 @@
 export { Popover, type PopoverProps } from './Popover'
-export { usePopoverContext } from './contexts'
+export { usePopoverContext, type PopoverContextState } from './contexts'
 export {
   PopoverAnchor, type PopoverAnchorProps,
   PopoverClose, type PopoverCloseProps,

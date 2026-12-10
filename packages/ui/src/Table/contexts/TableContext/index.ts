@@ -1,1 +1,1 @@
-export { useTableContext, TableProvider } from './context'
+export { useTableContext, type TableContextData, TableProvider } from './context'

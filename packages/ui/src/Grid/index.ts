@@ -10,7 +10,7 @@ export {
   GridRowHeader, type GridRowHeaderProps,
   GridScroller, type GridScrollerProps,
 } from './components'
-export { useGridRowContext } from './contexts'
+export { useGridRowContext, type GridRowContextState } from './contexts'
 export { useGridActive, useGridDisabled, useGridRange, useGridSelected } from './hooks'
 export {
   type GridKey,

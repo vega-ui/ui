@@ -6,4 +6,4 @@ export {
   AccordionHeader, type AccordionHeaderProps,
   AccordionIcon, type AccordionIconProps,
 } from './components'
-export { useAccordionContext, useAccordionItemContext } from './contexts'
+export { useAccordionContext, useAccordionItemContext, type AccordionContextState, type AccordionItemContextState } from './contexts'

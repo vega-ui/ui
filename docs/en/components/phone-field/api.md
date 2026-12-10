@@ -62,7 +62,7 @@ Also accepts all `<div>` attributes.
 
 ## `usePhoneFieldContext`
 
-Advanced hook for custom wrappers and integrations.
+Advanced hook for custom wrappers and integrations. Returns `value` (the number in E.164), `country` and `disabled` of the root, controlled or not, with `changeValue(value)` and `changeCountry(country)`. They work like the parent changing a controlled `value` or `country`: an uncontrolled field takes it and calls `onChangeValue` or `onChangeCountry`; a controlled one only calls the callback, and the parent decides. Like a native property setter, they fire no DOM events.
 
 ## Types
 

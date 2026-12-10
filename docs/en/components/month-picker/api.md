@@ -127,9 +127,9 @@ Also accepts all `<div>` attributes.
 - The tab stop is the focused month when it can be focused, otherwise the selected or the current month of the shown year, otherwise its first available month.
 - `today` defaults to the date of the device, read after hydration, so the server and the client render the same markup. Without `today`, `defaultFocusedDate`, or a selection the server renders no months; pass one of them to render the year on the server.
 - `locale` defaults to `en-US`, not to the runtime locale, so labels do not depend on the environment.
-- The root provides the shown `year` (its first day, `undefined` until it is known) and `calendar` through `useMonthPickerContext`.
+- The root provides `value` and `focusedDate`, controlled or not, the shown `year` (its first day, `undefined` until it is known), `selection`, `readOnly`, `min`, `max`, `calendar`, `locale`, `size`, and `variant` through `useMonthPickerContext`. Its `changeValue(value)` and `changeFocusedDate(date)` work like the parent changing a controlled `value` or `focusedDate`: an uncontrolled picker takes the new value and calls `onChangeValue` or `onChangeFocusedDate`; a controlled one only calls the callback, and the parent decides. Like a native property setter, they fire no DOM events.
 - `createMonthPickerGrid({ year, calendar, cols })` derives the rows from the months of the year: 12, or 13 in Hebrew leap years.
 - `MonthPickerLayout` formats labels with `Intl.DateTimeFormat` in the picker's calendar system.
 - Children of `MonthPickerLayout` are the template of a cell, rendered once per month inside a cell context. The children are required, usually `<MonthPickerCell />`, which shows the formatted label.
-- `useMonthPickerCellContext()` returns `{ col, date, fields, label }`; `date` is the first day of the month. Take month numbers from `label` or `fields`, never from the ISO `date` string.
+- `useMonthPickerCellContext()` returns `{ date, fields, label }`; `date` is the first day of the month. Take month numbers from `label` or `fields`, never from the ISO `date` string.
 - `locale` and `calendar` are root props; the layouts accept their own `locale` override.

@@ -5,11 +5,6 @@ import { CalendarDateFields } from '@vega-ui/i18n';
 
 export interface DayPickerCellContextData {
   /**
-   * Column index within the row.
-   */
-  col: number
-
-  /**
    * The day as a `YYYY-MM-DD` string, or `undefined` for an empty overflow cell.
    */
   date?: string
@@ -35,9 +30,15 @@ export interface DayPickerCellContextData {
   isToday: boolean
 }
 
-export const [DayPickerCellProvider, useDayPickerCellContext] = createContext<DayPickerCellContextData>('DayPickerCell', {
+export interface DayPickerCellInternalContextData extends DayPickerCellContextData {
+  col: number
+}
+
+export const [DayPickerCellProvider, useDayPickerCellInternalContext] = createContext<DayPickerCellInternalContextData>('DayPickerCell', {
   col: 0,
   label: '',
   inMonth: false,
   isToday: false,
 })
+
+export const useDayPickerCellContext = (): DayPickerCellContextData => useDayPickerCellInternalContext()

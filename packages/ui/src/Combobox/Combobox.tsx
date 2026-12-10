@@ -113,7 +113,7 @@ export const Combobox = <Value extends string | number>({
   const anchorName = anchorNameOf(useId())
 
   return (
-    <ComboboxProvider handle={handle} anchorName={anchorName}>
+    <ComboboxProvider handle={handle} anchorName={anchorName} disabled={disabled} readOnly={readOnly} size={size} autocomplete={autocomplete}>
       <ListboxProvider handle={handle} size={size} disabled={disabled} option={comboboxWidget.output.option}>
         <div
           data-size={size}

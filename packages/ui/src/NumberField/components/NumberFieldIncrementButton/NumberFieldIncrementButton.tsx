@@ -3,7 +3,7 @@ import { useMergeRefs } from '@vega-ui/hooks';
 import { Button, ButtonProps, ButtonShape } from '../../../Button';
 import { useSnapshot } from '../../../internals/widget';
 import { INCREMENT } from '@vega-ui/widgets/number-field';
-import { useNumberFieldContext } from '../../contexts';
+import { useNumberFieldInternalContext } from '../../contexts';
 import { csx } from '@vega-ui/utils';
 import style from './style.module.css';
 
@@ -28,7 +28,7 @@ export const NumberFieldIncrementButton: FC<NumberFieldIncrementProps & ButtonSh
   type = 'button',
   ...props
 }) => {
-  const { handle, disabled: _disabled, isMax, size } = useNumberFieldContext()
+  const { handle, disabled: _disabled, isMax, size } = useNumberFieldInternalContext()
   const readOnly = useSnapshot(handle, (state) => state.readOnly)
   const mergedRef = useMergeRefs([handle.rootAt(INCREMENT), ref])
 

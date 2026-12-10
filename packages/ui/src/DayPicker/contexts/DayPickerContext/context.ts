@@ -1,10 +1,14 @@
 'use client';
 
+import { createPeriodPicker, dayRules, PeriodShape, PeriodValue } from '@vega-ui/widgets/dates';
 import { createContext } from '../../../internals/context';
+import { createHandle, useChange, useTracked, WidgetHandle } from '../../../internals/widget';
 import { CalendarSystem, gregorianCalendar } from '@vega-ui/i18n';
-import { GridItemSize, GridItemVariant } from '../../../Grid';
+import { GridItemSize, GridItemVariant, GridSelection } from '../../../Grid';
 
-export interface DayPickerContextData {
+export interface DayPickerInternalContextData {
+  handle: WidgetHandle<PeriodShape, unknown>
+
   /**
    * First day of the month of the focused day, `undefined` until the focused
    * day is known (on the server without `today`).
@@ -23,10 +27,49 @@ export interface DayPickerContextData {
   show(date: string, page: HTMLElement): void
 }
 
-export const [DayPickerProvider, useDayPickerContext] = createContext<DayPickerContextData>('DayPickerContext', {
+const defaultPicker = createPeriodPicker(dayRules)
+
+const defaultHandle = createHandle(defaultPicker, defaultPicker.emptyOptions, { id: 'dayPicker' })
+
+export const [DayPickerProvider, useDayPickerInternalContext] = createContext<DayPickerInternalContextData>('DayPickerContext', {
+  handle: defaultHandle,
   calendar: gregorianCalendar,
   size: 'xs',
   variant: 'secondary',
   locale: 'en-US',
   show() {},
 })
+
+export interface DayPickerContextState {
+  value: PeriodValue
+  focusedDate: string | undefined
+  month: string | undefined
+  selection: GridSelection
+  readOnly: boolean
+  min: string | undefined
+  max: string | undefined
+  today: string | undefined
+  calendar: CalendarSystem
+  locale: string
+  size: GridItemSize
+  variant: GridItemVariant
+  changeValue(value: PeriodValue): void
+  changeFocusedDate(date: string): void
+}
+
+const tracked = {
+  value: (state: PeriodShape['__snapshot']) => state.value,
+  focusedDate: (state: PeriodShape['__snapshot']) => state.focusedDate,
+  selection: (state: PeriodShape['__snapshot']) => state.options.selection ?? 'single',
+  readOnly: (state: PeriodShape['__snapshot']) => state.options.readOnly ?? false,
+  min: (state: PeriodShape['__snapshot']) => state.options.min,
+  max: (state: PeriodShape['__snapshot']) => state.options.max,
+}
+
+export const useDayPickerContext = (): DayPickerContextState => {
+  const { handle, month, today, calendar, locale, size, variant } = useDayPickerInternalContext()
+  const changeValue = useChange(handle, 'value')
+  const changeFocusedDate = useChange(handle, 'focusedDate')
+
+  return useTracked(handle, tracked, { month, today, calendar, locale, size, variant, changeValue, changeFocusedDate })
+}

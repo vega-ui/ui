@@ -299,6 +299,40 @@ describe('Calendar', () => {
         expect(getSelectedDays(r)).toHaveLength(0);
       });
     
+      it('selects a day from a part of the user through the context and leaves the choice to a controlling parent', async () => {
+        const onChangeValue = vi.fn();
+        const Pick = () => {
+          const { value, changeValue } = useCalendarContext();
+          return <button onClick={() => changeValue('2026-01-20')}>{`Picked ${value ?? 'nothing'}`}</button>;
+        };
+        const PickingCalendar = (props: ComponentProps<typeof Calendar>) => (
+          <Calendar defaultFocusedDate='2026-01-01' onChangeValue={onChangeValue} {...props}>
+            <Pick />
+            <CalendarContent data-testid='content'>
+              <CalendarDays data-testid='day-picker'>
+                <CalendarWeeks>
+                  <LabeledDay />
+                </CalendarWeeks>
+              </CalendarDays>
+            </CalendarContent>
+          </Calendar>
+        );
+        const r = render(<PickingCalendar />);
+
+        await userEvent.click(r.getByRole('button', { name: 'Picked nothing' }));
+
+        await expect.element(getDay(r, '2026-01-20')).toHaveAttribute('aria-selected', 'true');
+        await expect.element(r.getByRole('button', { name: 'Picked 2026-01-20' })).toBeInTheDocument();
+        expect(onChangeValue).toHaveBeenCalledExactlyOnceWith('2026-01-20');
+
+        r.rerender(<PickingCalendar value='2026-01-15' />);
+        await userEvent.click(r.getByRole('button', { name: 'Picked 2026-01-15' }));
+
+        expect(onChangeValue).toHaveBeenLastCalledWith('2026-01-20');
+        await expect.element(getDay(r, '2026-01-15')).toHaveAttribute('aria-selected', 'true');
+        expect(getSelectedDays(r)).toHaveLength(1);
+      });
+
       it('treats a malformed or non-existent value as unselected', async () => {
         const r = render(<CalendarTest value='2026-02-31' defaultFocusedDate='2026-02-01' onChangeValue={vi.fn()} />);
       

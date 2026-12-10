@@ -202,7 +202,7 @@ When to use:
 Composition notes:
 
 - children of `DayPickerLayout` and `DayPickerScrollerLayout` are rendered once per day inside a cell context
-- read the day with `useDayPickerCellContext()`: `{ col, date, fields, label, inMonth }`; `date` is `undefined` for an empty overflow cell
+- read the day with `useDayPickerCellContext()`: `{ date, fields, label, inMonth, isToday }`; `date` is `undefined` for an empty overflow cell
 - render the content inside `DayPickerCell` so the cell keeps selection, focus, and disabled states
 - take day numbers from `label` or `fields`, never from the ISO `date` string; they differ in non-Gregorian calendars
 - look data up by `date`, which is the same in every calendar system

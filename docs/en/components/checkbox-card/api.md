@@ -90,7 +90,7 @@ Also accepts all `<input>` attributes.
 
 ## `useCheckboxCardContext`
 
-Advanced hook for custom card-control wrappers that need size or variant.
+Advanced hook for custom card-control wrappers that need size or variant: returns `{ size, variant }` of the root.
 
 ## Types
 

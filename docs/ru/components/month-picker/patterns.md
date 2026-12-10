@@ -164,7 +164,7 @@ export default function CustomGridRendering() {
 Заметки о композиции:
 
 - children у `MonthPickerLayout` рендерятся по одному разу на месяц внутри контекста ячейки
-- читайте месяц через `useMonthPickerCellContext()`: `{ col, date, fields, label }`; `date` — первый день месяца
+- читайте месяц через `useMonthPickerCellContext()`: `{ date, fields, label }`; `date` — первый день месяца
 - рендерьте содержимое внутри `MonthPickerCell`, чтобы ячейка сохраняла состояния выбора, фокуса и отключения
 - номер месяца берите из `label` или `fields`, но никогда из ISO-строки `date`; в негригорианских календарях они различаются
 - ищите данные по `date` — он одинаков во всех календарных системах

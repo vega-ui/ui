@@ -1,10 +1,14 @@
 'use client';
 
+import { createPeriodPicker, monthRules, PeriodShape, PeriodValue } from '@vega-ui/widgets/dates';
 import { createContext } from '../../../internals/context';
+import { createHandle, useChange, useTracked, WidgetHandle } from '../../../internals/widget';
 import { CalendarSystem, gregorianCalendar } from '@vega-ui/i18n';
-import { GridItemSize, GridItemVariant } from '../../../Grid';
+import { GridItemSize, GridItemVariant, GridSelection } from '../../../Grid';
 
-export interface MonthPickerContextData {
+export interface MonthPickerInternalContextData {
+  handle: WidgetHandle<PeriodShape, unknown>
+
   /**
    * First day of the year of the focused month, `undefined` until the focused
    * month is known (on the server without `today`).
@@ -16,9 +20,47 @@ export interface MonthPickerContextData {
   locale: string
 }
 
-export const [MonthPickerProvider, useMonthPickerContext] = createContext<MonthPickerContextData>('MonthPickerContext', {
+const defaultPicker = createPeriodPicker(monthRules)
+
+const defaultHandle = createHandle(defaultPicker, defaultPicker.emptyOptions, { id: 'monthPicker' })
+
+export const [MonthPickerProvider, useMonthPickerInternalContext] = createContext<MonthPickerInternalContextData>('MonthPickerContext', {
+  handle: defaultHandle,
   calendar: gregorianCalendar,
   size: 'xs',
   variant: 'secondary',
   locale: 'en-US',
 })
+
+export interface MonthPickerContextState {
+  value: PeriodValue
+  focusedDate: string | undefined
+  year: string | undefined
+  selection: GridSelection
+  readOnly: boolean
+  min: string | undefined
+  max: string | undefined
+  calendar: CalendarSystem
+  locale: string
+  size: GridItemSize
+  variant: GridItemVariant
+  changeValue(value: PeriodValue): void
+  changeFocusedDate(date: string): void
+}
+
+const tracked = {
+  value: (state: PeriodShape['__snapshot']) => state.value,
+  focusedDate: (state: PeriodShape['__snapshot']) => state.focusedDate,
+  selection: (state: PeriodShape['__snapshot']) => state.options.selection ?? 'single',
+  readOnly: (state: PeriodShape['__snapshot']) => state.options.readOnly ?? false,
+  min: (state: PeriodShape['__snapshot']) => state.options.min,
+  max: (state: PeriodShape['__snapshot']) => state.options.max,
+}
+
+export const useMonthPickerContext = (): MonthPickerContextState => {
+  const { handle, year, calendar, locale, size, variant } = useMonthPickerInternalContext()
+  const changeValue = useChange(handle, 'value')
+  const changeFocusedDate = useChange(handle, 'focusedDate')
+
+  return useTracked(handle, tracked, { year, calendar, locale, size, variant, changeValue, changeFocusedDate })
+}

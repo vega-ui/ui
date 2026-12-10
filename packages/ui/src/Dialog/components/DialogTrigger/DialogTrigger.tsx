@@ -3,7 +3,7 @@
 import { ButtonHTMLAttributes, FC, MouseEvent, Ref } from 'react';
 import { createInput } from '@vega-ui/core';
 import { Slot } from '../../../Slot';
-import { useDialogContext } from '../../contexts';
+import { useDialogInternalContext } from '../../contexts';
 import { OPEN_DIALOG } from '@vega-ui/widgets/modal-dialog';
 
 export interface DialogTriggerProps extends ButtonHTMLAttributes<HTMLButtonElement> {
@@ -26,7 +26,7 @@ export interface DialogTriggerProps extends ButtonHTMLAttributes<HTMLButtonEleme
 export const DialogTrigger: FC<DialogTriggerProps> = ({ asChild, children, onClick: _onClick, ...props }) => {
   const Element = asChild ? Slot : 'button'
 
-  const { handle } = useDialogContext()
+  const { handle } = useDialogInternalContext()
 
   const onClick = (event: MouseEvent<HTMLButtonElement>) => {
     _onClick?.(event)

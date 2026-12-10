@@ -129,6 +129,8 @@ Also accepts all `<select>` attributes.
 
 Advanced hook for custom wrappers around the shipped parts.
 
+Returns the state of the root, controlled or not: `value`, `open`, `disabled`, `readOnly`, `size` and `variant`, with `changeValue(value)` and `changeOpen(open)`. They work like the parent changing a controlled `value` or `open`: an uncontrolled select takes the value or shows and hides its list and calls `onChangeValue` or `onChangeOpen`; a controlled one only calls the callback, and the parent decides. Like a native property setter, they fire no DOM events.
+
 Use it only when the exported parts are insufficient for the desired composition.
 
 ## Types

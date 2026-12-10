@@ -5,6 +5,7 @@ import { commands, userEvent } from 'vitest/browser';
 
 import { Dialog } from '../Dialog';
 import { DialogClose, DialogContent, DialogTrigger } from '../components';
+import { useDialogContext } from '../contexts';
 import { Select, SelectCombobox, SelectListbox, SelectOption, SelectValue } from '../../Select';
 
 afterEach(cleanup);
@@ -230,6 +231,21 @@ describe('Dialog', () => {
   });
   
   describe('Edge Cases', () => {
+    it('closes from a part of the user through the context, with the exit and the report of a close', async () => {
+      const onChangeOpen = vi.fn();
+      const Done = () => {
+        const { open, changeOpen } = useDialogContext();
+        return <button onClick={() => changeOpen(false)}>{open ? 'Done' : 'Closed'}</button>;
+      };
+      const r = render(<DialogTest defaultOpen onChangeOpen={onChangeOpen}><Done /></DialogTest>);
+      await toBeOpened(r);
+
+      await userEvent.click(r.getByRole('button', { name: 'Done' }));
+
+      await toBeClosed(r);
+      expect(onChangeOpen).toHaveBeenCalledExactlyOnceWith(false);
+    });
+
     it('does not submit the surrounding form on trigger click', async () => {
       const onSubmit = vi.fn();
       const r = render(

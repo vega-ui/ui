@@ -1,1 +1,1 @@
-export { useNumberFieldContext, NumberFieldProvider } from './context'
+export { useNumberFieldContext, useNumberFieldInternalContext, type NumberFieldContextState, NumberFieldProvider } from './context'

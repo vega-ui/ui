@@ -4,5 +4,5 @@ export {
   PinFieldSeparator, type PinFieldSeparatorProps,
   PinFieldInput, type PinFieldInputProps
 } from './components'
-export { usePinFieldContext } from './contexts'
+export { usePinFieldContext, type PinFieldContextState } from './contexts'
 export type { PinFieldSize } from './types'

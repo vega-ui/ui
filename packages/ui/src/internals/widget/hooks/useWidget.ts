@@ -111,6 +111,7 @@ export interface WidgetHandle<WidgetShape extends AnyShape, Data = undefined> {
   rootAt(name: PartOf<WidgetShape>, output?: Part<SnapshotOf<WidgetShape>, KeyOf<WidgetShape>>): (element: Element | null) => void
   part(name: PartOf<WidgetShape>, output?: Part<SnapshotOf<WidgetShape>, KeyOf<WidgetShape>>): (element: Element | null) => void
   send(input: Input<KeyOf<WidgetShape>>): Dispatched
+  change<Name extends keyof OptionsOf<WidgetShape> & string>(name: Name, value: OptionsOf<WidgetShape>[Name]): void
   merge(attrs: Attrs, props?: Props): Props
   listen(attrs: Attrs, props?: Props): Props
 }
@@ -250,6 +251,11 @@ export const createHandle = <WidgetShape extends AnyShape, Data>(widget: Widget<
       return ref
     },
     send: (input) => (connection.current ?? (connection.current = open())).send(input),
+    change(name, value) {
+      const { actions } = instance.change(name, value)
+      connection.current?.paint()
+      connection.current?.apply(actions)
+    },
     merge,
     listen: (attrs, props = {}) => mergeProps<Props>(attrs, props, listeners as unknown as Props),
   }

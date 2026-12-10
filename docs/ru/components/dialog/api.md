@@ -135,7 +135,7 @@ export default function CloseWithHandler() {
 
 ## `useDialogContext`
 
-Продвинутый хук для кастомных обёрток. Возвращает `{ handle }` — ручку виджета диалога: `open` читается через `useSnapshot(handle, (state) => state.open)`. Для действия закрытия используйте `DialogClose` с `asChild`.
+Продвинутый хук для кастомных обёрток. Возвращает `{ open, changeOpen }`: `open` — состояние открытия, контролируемое или нет. `changeOpen(open)` работает так, будто родитель поменял контролируемый `open`: неконтролируемый диалог открывается или закрывается со своей анимацией и вызывает `onChangeOpen`; контролируемый только вызывает `onChangeOpen`, а решает родитель. Как и запись нативного свойства, он не вызывает DOM-событий. Для кнопки закрытия используйте `DialogClose` с `asChild`.
 
 Ваши обработчики идут первыми: `event.preventDefault()` в `onClick` у `DialogTrigger` или `DialogClose`, в `onCancel` или `onSubmit` у `DialogContent` оставляет диалог как есть.
 

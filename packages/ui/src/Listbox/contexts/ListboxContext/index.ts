@@ -1,1 +1,1 @@
-export { ListboxProvider, useListboxContext, type ListboxContextState } from './context'
+export { ListboxProvider, useListboxContext, useListboxInternalContext, type ListboxContextState } from './context'

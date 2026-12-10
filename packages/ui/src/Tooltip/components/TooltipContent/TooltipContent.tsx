@@ -4,7 +4,7 @@ import { csx } from '@vega-ui/utils';
 import { useMergeRefs } from '@vega-ui/hooks';
 import { useOutput, useSnapshot } from '../../../internals/widget';
 import styles from './style.module.css';
-import { useTooltipContext } from '../../contexts';
+import { useTooltipInternalContext } from '../../contexts';
 import { CONTENT, isRendered, tooltipWidget } from '@vega-ui/widgets/tooltip';
 
 export interface TooltipContentProps extends HTMLAttributes<HTMLDivElement> {
@@ -23,7 +23,7 @@ export const TooltipContent: FC<TooltipContentProps> = ({
   style,
   ...props
 }) => {
-  const { handle, contentId, placement = 'bottom', anchorName, setContent } = useTooltipContext()
+  const { handle, contentId, placement = 'bottom', anchorName, setContent } = useTooltipInternalContext()
   const attrs = useOutput(handle, tooltipWidget.output.content)
   const rendered = useSnapshot(handle, isRendered)
   const mergedRef = useMergeRefs([handle.rootAt(CONTENT, tooltipWidget.output.content), setContent, ref])

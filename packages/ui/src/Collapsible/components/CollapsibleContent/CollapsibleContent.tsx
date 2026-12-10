@@ -4,7 +4,7 @@ import { useMergeRefs } from '@vega-ui/hooks';
 import { useOutput } from '../../../internals/widget';
 import { csx } from '@vega-ui/utils';
 import style from './style.module.css';
-import { useCollapsibleContext } from '../../contexts';
+import { useCollapsibleInternalContext } from '../../contexts';
 import { collapsibleWidget, CONTENT } from '@vega-ui/widgets/collapsible';
 
 export interface CollapsibleContentProps extends Omit<HTMLAttributes<HTMLDivElement>, 'id'> {
@@ -22,7 +22,7 @@ export const CollapsibleContent: FC<CollapsibleContentProps> = ({
   children,
   ...props
 }) => {
-  const { handle } = useCollapsibleContext()
+  const { handle } = useCollapsibleInternalContext()
   const attrs = useOutput(handle, collapsibleWidget.output.content)
   const contentRef = useMergeRefs([handle.part(CONTENT, collapsibleWidget.output.content), ref])
 

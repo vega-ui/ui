@@ -1,1 +1,1 @@
-export { CheckboxProvider, useCheckboxContext } from './context'
+export { CheckboxProvider, useCheckboxContext, type CheckboxContextState } from './context'

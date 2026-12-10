@@ -4,7 +4,7 @@ import { createInput } from '@vega-ui/core';
 import { useSnapshot } from '../../../internals/widget';
 import { Collapsible } from '../../../Collapsible';
 import style from './style.module.css'
-import { AccordionItemProvider, useAccordionContext } from '../../contexts';
+import { AccordionItemProvider, useAccordionInternalContext } from '../../contexts';
 import { TOGGLE_ITEM } from '@vega-ui/widgets/accordion';
 import { AccordionSize } from '../../types';
 import { csx } from '@vega-ui/utils';
@@ -60,7 +60,7 @@ export const AccordionItem: FC<AccordionItemProps> = ({
   children,
   ...props
 }) => {
-  const { handle, size: _size = 'md' } = useAccordionContext()
+  const { handle, size: _size } = useAccordionInternalContext()
   const opened = useSnapshot(handle, (state) => state.opened.includes(value))
 
   const onChange = (state: boolean) => {
@@ -69,7 +69,7 @@ export const AccordionItem: FC<AccordionItemProps> = ({
   }
 
   return (
-    <AccordionItemProvider size={size ?? _size}>
+    <AccordionItemProvider value={value} open={open ?? opened} size={size ?? _size} changeOpen={onChange}>
       <li className={csx(className, style.item)} {...props}>
         <Collapsible contentId={contentId} open={open ?? opened} onChangeOpen={onChange}>
           {children}

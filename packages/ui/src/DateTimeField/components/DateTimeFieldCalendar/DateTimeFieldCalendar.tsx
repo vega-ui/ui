@@ -2,7 +2,7 @@ import { FC } from 'react';
 import { useTextFieldContext } from '../../../TextField/contexts';
 import { useSnapshot } from '../../../internals/widget';
 import { Calendar, CalendarProps, CalendarSize } from '../../../Calendar';
-import { usePopoverContext } from '../../../Popover';
+import { usePopoverInternalContext } from '../../../Popover/contexts';
 import { useDateTimeFieldContext } from '../../contexts';
 import { createInput } from '@vega-ui/core';
 import { getISODatePart } from '@vega-ui/utils';
@@ -34,7 +34,7 @@ export const DateTimeFieldCalendar: FC<DateTimeFieldCalendarProps> = ({ onChange
   const { size } = useTextFieldContext()
   const { handle, max, min, calendar, locale, today, disabledDates, readOnly } = useDateTimeFieldContext()
   const dateTime = useSnapshot(handle, (state) => state.value)
-  const popover = usePopoverContext()
+  const popover = usePopoverInternalContext()
   const open = useSnapshot(popover.handle, (state) => state.open)
 
   const onChangeValue = (iso: string) => {

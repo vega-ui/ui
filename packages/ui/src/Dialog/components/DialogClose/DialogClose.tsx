@@ -3,7 +3,7 @@
 import { ButtonHTMLAttributes, FC, MouseEvent, Ref } from 'react';
 import { createInput } from '@vega-ui/core';
 import { Slot } from '../../../Slot';
-import { useDialogContext } from '../../contexts';
+import { useDialogInternalContext } from '../../contexts';
 import { CLOSE_DIALOG } from '@vega-ui/widgets/modal-dialog';
 
 export interface DialogCloseProps extends ButtonHTMLAttributes<HTMLButtonElement> {
@@ -25,7 +25,7 @@ export interface DialogCloseProps extends ButtonHTMLAttributes<HTMLButtonElement
 export const DialogClose: FC<DialogCloseProps> = ({ asChild, children, onClick: _onClick, ...props }) => {
   const Element = asChild ? Slot : 'button'
 
-  const { handle } = useDialogContext()
+  const { handle } = useDialogInternalContext()
 
   const onClick = (event: MouseEvent<HTMLButtonElement>) => {
     _onClick?.(event)

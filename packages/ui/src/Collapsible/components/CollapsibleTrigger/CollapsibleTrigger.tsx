@@ -2,7 +2,7 @@
 import { ButtonHTMLAttributes, FC, Ref } from 'react';
 import { useMergeRefs } from '@vega-ui/hooks';
 import { useOutput } from '../../../internals/widget';
-import { useCollapsibleContext } from '../../contexts';
+import { useCollapsibleInternalContext } from '../../contexts';
 import { collapsibleWidget, TRIGGER } from '@vega-ui/widgets/collapsible';
 import { Slot } from '../../../Slot';
 
@@ -28,7 +28,7 @@ export const CollapsibleTrigger: FC<CollapsibleTriggerProps> = ({
 }) => {
   const Element = asChild ? Slot : 'button';
 
-  const { handle } = useCollapsibleContext()
+  const { handle } = useCollapsibleInternalContext()
   const attrs = useOutput(handle, collapsibleWidget.output.trigger)
   const triggerRef = useMergeRefs([handle.rootAt(TRIGGER), ref])
 

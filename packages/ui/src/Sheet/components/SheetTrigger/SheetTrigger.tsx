@@ -3,7 +3,7 @@
 import { ButtonHTMLAttributes, FC, MouseEvent, Ref } from 'react';
 import { createInput } from '@vega-ui/core';
 import { Slot } from '../../../Slot';
-import { useSheetContext } from '../../contexts';
+import { useSheetInternalContext } from '../../contexts';
 import { OPEN_DIALOG } from '@vega-ui/widgets/modal-dialog';
 
 export interface SheetTriggerProps extends ButtonHTMLAttributes<HTMLButtonElement> {
@@ -26,7 +26,7 @@ export interface SheetTriggerProps extends ButtonHTMLAttributes<HTMLButtonElemen
 export const SheetTrigger: FC<SheetTriggerProps> = ({ asChild, children, onClick: _onClick, ...props }) => {
   const Element = asChild ? Slot : 'button'
 
-  const { handle } = useSheetContext()
+  const { handle } = useSheetInternalContext()
 
   const onClick = (event: MouseEvent<HTMLButtonElement>) => {
     _onClick?.(event)

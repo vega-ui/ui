@@ -202,7 +202,7 @@ export default function CustomGridRendering() {
 Заметки по композиции:
 
 - дочерние элементы `DayPickerLayout` и `DayPickerScrollerLayout` рендерятся по разу на каждый день внутри контекста ячейки
-- читайте день через `useDayPickerCellContext()`: `{ col, date, fields, label, inMonth }`; `date` равен `undefined` для пустой ячейки за пределами месяца
+- читайте день через `useDayPickerCellContext()`: `{ date, fields, label, inMonth, isToday }`; `date` равен `undefined` для пустой ячейки за пределами месяца
 - рендерите содержимое внутри `DayPickerCell`, чтобы ячейка сохраняла состояния выбора, фокуса и отключения
 - берите номера дней из `label` или `fields`, а не из ISO-строки `date`; в негригорианских календарях они различаются
 - ищите данные по `date` — он одинаков в любой календарной системе

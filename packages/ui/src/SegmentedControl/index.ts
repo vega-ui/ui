@@ -4,5 +4,5 @@ export {
   SegmentedControlIndicator, type SegmentedControlIndicatorProps,
   SegmentedControlItemInput, type SegmentedControlItemInputProps,
 } from './components'
-export { useSegmentedControlContext } from './contexts'
+export { useSegmentedControlContext, type SegmentedControlContextState } from './contexts'
 export type { SegmentedControlSize, SegmentedControlValue, SegmentedControlVariant } from './types'

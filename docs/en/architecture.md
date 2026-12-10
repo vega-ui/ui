@@ -66,6 +66,16 @@ Example:
 - [packages/ui/src/Avatar/style.module.css](../../packages/ui/src/Avatar/style.module.css)
 - [packages/ui/src/Avatar/__tests__/Avatar.browser.test.tsx](../../packages/ui/src/Avatar/__tests__/Avatar.browser.test.tsx)
 
+### Public contexts
+
+A context has two hooks in its `context.ts`: `use<Part>InternalContext`, which the parts of the library read and which is never exported from the package, and the public `use<Part>Context`, exported with its return type `<Part>ContextState` or `<Part>ContextData`. The public hook gives:
+
+- on a root: the resolved values of its props under the same names, defaults and uncontrolled state included, read-only, and `changeX(value)` for every value the root owns. `changeX` goes through the widget like a parent changing the controlled prop (`WidgetInstance.change`): an uncontrolled root takes the value and reacts to it, and `onChangeX` reports it; a controlled root only reports it. No DOM event fires
+- on a generated item (a cell, an option, a thumb, a page, a toast): its data
+- never the widget handle, ids, refs, anchor names, element setters or functions of the library
+
+A value read from the widget goes through `useTracked`, so a part re-renders only when a field it read changes; a cell template never re-renders for a value it does not read.
+
 ## Widgets
 
 Components with behavior beyond the native element, such as `Listbox`, `Select`, `Grid` and the pickers and `Calendar` built on it, keep that behavior in a widget: plain TypeScript in `packages/widgets/src/<component>/widget.ts` (or `packages/widgets/src/<segment>` when two widgets share it) that imports nothing from React or the DOM. The React component is a thin adapter around it. Components that are close to a native element, like `Button` or `Switch`, have no widget; `Checkbox` has one only for the `indeterminate` property its input cannot take as an attribute.

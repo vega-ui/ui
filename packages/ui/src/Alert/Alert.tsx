@@ -33,7 +33,7 @@ export const Alert: FC<AlertProps> = ({
   ...props
 }) => {
   return (
-    <AlertProvider variant={variant}>
+    <AlertProvider variant={variant} appearance={appearance}>
       <div
         ref={ref}
         data-appearance={appearance}

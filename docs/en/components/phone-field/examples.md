@@ -503,8 +503,8 @@ const countries = [
 ] as const;
 
 function SelectedFlag() {
-  const { selected } = useSelectContext();
-  const country = countries.find((item) => item.code === selected);
+  const { value } = useSelectContext();
+  const country = countries.find((item) => item.code === value);
 
   if (!country) return null;
 

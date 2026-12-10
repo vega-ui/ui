@@ -1,1 +1,1 @@
-export { AlertProvider, useAlertContext } from './context'
+export { AlertProvider, useAlertContext, type AlertContextState } from './context'

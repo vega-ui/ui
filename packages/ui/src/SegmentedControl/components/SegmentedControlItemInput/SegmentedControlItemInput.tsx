@@ -1,6 +1,6 @@
 import { FC, InputHTMLAttributes } from 'react';
 import { VisuallyHidden } from '../../../VisuallyHidden';
-import { useSegmentedControlContext, useSegmentedControlItemContext } from '../../contexts';
+import { useSegmentedControlInternalContext, useSegmentedControlItemContext } from '../../contexts';
 import { csx } from '@vega-ui/utils';
 import style from './style.module.css'
 
@@ -18,7 +18,7 @@ export type SegmentedControlItemInputProps = Omit<InputHTMLAttributes<HTMLInputE
  *   correct context and behavior
  */
 export const SegmentedControlItemInput: FC<SegmentedControlItemInputProps> = ({ className, onChange: _onChange, ...props }) => {
-  const { onChangeValue, name, selected, defaultSelected } = useSegmentedControlContext()
+  const { onChangeValue, name, selected, defaultSelected } = useSegmentedControlInternalContext()
   const { value, disabled } = useSegmentedControlItemContext()
   
   const controlled = selected !== undefined

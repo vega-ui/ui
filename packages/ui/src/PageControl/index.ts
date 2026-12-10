@@ -3,4 +3,4 @@ export {
   PageControlItem, type PageControlItemProps,
   PageControlProgress, type PageControlProgressProps,
 } from './components'
-export { usePageControlContext } from './contexts'
+export { usePageControlContext, type PageControlContextState } from './contexts'

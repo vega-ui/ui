@@ -1,1 +1,1 @@
-export { useAccordionItemContext, AccordionItemProvider } from './context'
+export { useAccordionItemContext, AccordionItemProvider, type AccordionItemContextState } from './context'

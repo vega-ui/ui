@@ -1,6 +1,6 @@
 import { FC, LabelHTMLAttributes, Ref } from 'react';
 import style from './style.module.css';
-import { SegmentedControlItemProvider, useSegmentedControlContext } from '../../contexts';
+import { SegmentedControlItemProvider, useSegmentedControlInternalContext } from '../../contexts';
 import { csx } from '@vega-ui/utils';
 import { SegmentedControlSize, SegmentedControlValue, SegmentedControlVariant } from '../../types';
 
@@ -43,7 +43,7 @@ export const SegmentedControlItem: FC<SegmentedControlItemProps> = ({
   ref,
   ...props
 }) => {
-  const { size: _size, variant: _variant, disabled: _disabled } = useSegmentedControlContext()
+  const { size: _size, variant: _variant, disabled: _disabled } = useSegmentedControlInternalContext()
   const itemDisabled = disabled ?? _disabled
 
   return (

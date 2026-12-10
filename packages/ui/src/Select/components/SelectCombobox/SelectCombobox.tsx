@@ -3,7 +3,7 @@ import { csx, mergeEventHandlers } from '@vega-ui/utils';
 import { useMergeRefs } from '@vega-ui/hooks';
 import { useOutput } from '../../../internals/widget';
 import style from './style.module.css';
-import { useSelectContext } from '../../contexts';
+import { useSelectInternalContext } from '../../contexts';
 import { COMBOBOX, selectWidget } from '@vega-ui/widgets/select';
 
 export interface SelectComboboxProps extends HTMLAttributes<HTMLButtonElement> {
@@ -33,7 +33,7 @@ export const SelectCombobox: FC<SelectComboboxProps> = ({
   ref,
   ...props
 }) => {
-  const { handle, size, variant, anchorName } = useSelectContext()
+  const { handle, size, variant, anchorName } = useSelectInternalContext()
   const attrs = useOutput(handle, selectWidget.output.combobox)
   const mergedRef = useMergeRefs([ref, handle.part(COMBOBOX)])
 

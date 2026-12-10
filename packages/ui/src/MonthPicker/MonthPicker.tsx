@@ -170,7 +170,7 @@ export const MonthPicker = <SelectionMode extends GridSelection = 'single'>({
   const rootRef = useMergeRefs([handle.root, ref])
 
   return (
-    <MonthPickerProvider size={size} variant={variant} year={year} calendar={calendar} locale={locale}>
+    <MonthPickerProvider handle={handle} size={size} variant={variant} year={year} calendar={calendar} locale={locale}>
       <GridProvider {...eraseKey({ handle, grid: widget })}>
         <Element ref={rootRef} className={csx(style.grid, className)} {...handle.listen(attrs, props)}>
           {children}

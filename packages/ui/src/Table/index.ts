@@ -7,4 +7,4 @@ export {
   TableRow, type TableRowProps,
   TableHeading, type TableHeadingProps,
 } from './components'
-export { useTableContext } from './contexts'
+export { useTableContext, type TableContextData } from './contexts'

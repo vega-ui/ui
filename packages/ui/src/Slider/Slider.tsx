@@ -127,6 +127,8 @@ export const Slider = <Value extends number | number[] = number>({
       step={step}
       gap={gap}
       orientation={orientation}
+      size={size}
+      variant={variant}
       disabled={disabled}
       name={name}
       values={values}

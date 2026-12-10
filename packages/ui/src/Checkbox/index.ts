@@ -6,4 +6,4 @@ export {
   CheckboxCheckedIcon, type CheckboxCheckedIconProps,
   CheckboxIndeterminateIcon, type CheckboxIndeterminateIconProps,
 } from './components'
-export { useCheckboxContext } from './contexts'
+export { useCheckboxContext, type CheckboxContextState } from './contexts'

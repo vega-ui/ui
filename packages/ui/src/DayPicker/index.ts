@@ -10,4 +10,4 @@ export {
   DayPickerScrollerContent, type DayPickerScrollerContentProps,
   DayPickerScrollerLayout, type DayPickerScrollerLayoutProps,
 } from './components'
-export { useDayPickerScrollerContext, useDayPickerContext, useDayPickerCellContext, type DayPickerCellContextData } from './contexts'
+export { useDayPickerScrollerContext, useDayPickerContext, useDayPickerCellContext, type DayPickerCellContextData, type DayPickerContextState, type DayPickerScrollerContextData } from './contexts'

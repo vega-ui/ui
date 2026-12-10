@@ -1,6 +1,6 @@
 import { FC } from 'react';
 import { GridCell, GridCellProps, GridItem, GridItemSize, GridItemVariant } from '../../../Grid';
-import { useMonthPickerContext } from '../../contexts';
+import { useMonthPickerInternalContext } from '../../contexts';
 
 export interface MonthPickerItemProps extends Omit<GridCellProps, 'value' | 'asChild'> {
   /**
@@ -25,7 +25,7 @@ export interface MonthPickerItemProps extends Omit<GridCellProps, 'value' | 'asC
  * come from the MonthPicker unless set on the item.
  */
 export const MonthPickerItem: FC<MonthPickerItemProps> = ({ value, size, variant, children, ...props }) => {
-  const { size: _size, variant: _variant } = useMonthPickerContext()
+  const { size: _size, variant: _variant } = useMonthPickerInternalContext()
 
   return (
     <GridCell value={value} {...props} asChild>

@@ -1,7 +1,7 @@
 import { FC, PropsWithChildren } from 'react';
 import { addCalendarYears, getCalendarYearsDistance } from '@vega-ui/i18n';
 import { useMergeRefs } from '@vega-ui/hooks';
-import { useYearPickerContext } from '../../contexts';
+import { useYearPickerInternalContext } from '../../contexts';
 import { GridScroller, type GridScrollerProps } from '../../../Grid';
 
 export interface YearPickerScrollerProps extends GridScrollerProps {
@@ -27,7 +27,7 @@ export const YearPickerScroller: FC<PropsWithChildren<YearPickerScrollerProps>> 
   ref,
   ...props
 }) => {
-  const { year, anchor, calendar, period, show, pages } = useYearPickerContext()
+  const { year, anchor, calendar, period, show, pages } = useYearPickerInternalContext()
   const mergedRef = useMergeRefs([pages, ref])
 
   if (year === undefined || anchor === undefined) return null

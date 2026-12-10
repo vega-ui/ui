@@ -1,7 +1,7 @@
 import { DetailedHTMLProps, FC, InputHTMLAttributes, Ref, useState } from 'react';
 import { useMergeRefs } from '@vega-ui/hooks';
 import { useOutput } from '../../../internals/widget';
-import { usePinFieldContext } from '../../contexts';
+import { usePinFieldInternalContext } from '../../contexts';
 import { pinFieldWidget } from '@vega-ui/widgets/pin-field';
 import { VisuallyHidden } from '../../../VisuallyHidden';
 
@@ -25,7 +25,7 @@ export interface PinFieldInputProps extends Omit<DetailedHTMLProps<InputHTMLAttr
  * the selection natively. Selecting the whole code marks every slot active.
  */
 export const PinFieldInput: FC<PinFieldInputProps> = ({ ref, inputMode = 'numeric', ...props }) => {
-  const { handle, disabled, placeholder, maxLength } = usePinFieldContext()
+  const { handle, disabled, placeholder, maxLength } = usePinFieldInternalContext()
   const [defaultValue] = useState(() => handle.instance.state.value)
   const attrs = useOutput(handle, pinFieldWidget.output.root)
   const mergedRef = useMergeRefs([handle.root, ref])

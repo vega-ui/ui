@@ -26,7 +26,7 @@ Renders a `<button type="button">` that closes its toast after your `onClick`, u
 
 ### `useToastContext()`
 
-Reads the toast in the template: `content`, the value passed to `add()`, typed with `useToastContext<Notice>()`; `key`, the key `add()` returned; `index`, the place in the stack, 0 for the newest; and `close()`, which closes the toast like a `ToastClose`.
+Reads the toast in the template: `content`, the value passed to `add()`, typed with `useToastContext<Notice>()`; `key`, the key `add()` returned; and `index`, the place in the stack, 0 for the newest. To close the toast, use a `ToastClose` or `queue.close(key)`.
 
 ## Composition Order
 

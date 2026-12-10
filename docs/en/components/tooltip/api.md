@@ -57,5 +57,5 @@ Also accepts all `<div>` attributes.
 - `delayOpen` applies to hover only. On keyboard focus, and right after another tooltip of its `group` closes, the tooltip shows without a delay. All tooltips share one group unless they get their own from `createTooltipGroup()`, such as the tooltips of one toolbar.
 - A group shows one tooltip at a time: when the next one shows, the previous one hides at once instead of waiting for `delayClose`.
 - The user's handlers on `TooltipTrigger` and `TooltipContent` run first: `event.preventDefault()` in `onKeyDown` keeps the tooltip open on `Escape`.
-- `useTooltipContext()` returns the widget `handle` for advanced wrappers: `useSnapshot(handle, (state) => state.open)` reads the open state. It no longer exposes `show`, `hide` and the other timing functions.
+- `useTooltipContext()` returns `{ open, placement, changeOpen }` for advanced wrappers: `open` is the open state, controlled or not. `changeOpen(open)` works like the parent changing a controlled `open`: an uncontrolled tooltip shows or hides and calls `onChangeOpen`; a controlled one only calls `onChangeOpen`, and the parent decides. Like a native property setter, it fires no DOM events. It no longer exposes `show`, `hide` and the other timing functions.
 - Tooltip timing should stay in service of supplemental information, not product-critical instructions.

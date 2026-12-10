@@ -214,6 +214,7 @@ export const createPeriodPicker = (rules: PeriodRules) => {
     activeOf,
     focusedOf,
     originOf,
+    emptyOptions: periodOptions(),
   }
 }
 

@@ -1,5 +1,5 @@
 export { YearPicker, type YearPickerProps } from './YearPicker'
-export { useYearPickerContext, useYearPickerCellContext, type YearPickerCellContextData } from './contexts'
+export { useYearPickerContext, useYearPickerCellContext, type YearPickerCellContextData, type YearPickerContextState } from './contexts'
 export { createYearPickerGrid } from './helpers'
 export {
   YearPickerItem, type YearPickerItemProps,

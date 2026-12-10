@@ -1,15 +1,32 @@
 'use client';
 
 import { createContext } from '../../../internals/context';
-import { createHandle, WidgetHandle } from '../../../internals/widget';
+import { createHandle, useChange, useTracked, WidgetHandle } from '../../../internals/widget';
 import { drawerShape, drawerWidget } from '@vega-ui/widgets/drawer';
 import { DrawerPosition } from '../../types';
 
-export interface DrawerContextState {
+export interface DrawerInternalContextState {
   handle: WidgetHandle<typeof drawerShape>
   position?: DrawerPosition
 }
 
-export const [DrawerProvider, useDrawerContext] = createContext<DrawerContextState>('DrawerContext', {
+export const [DrawerProvider, useDrawerInternalContext] = createContext<DrawerInternalContextState>('DrawerContext', {
   handle: createHandle(drawerWidget, { position: 'end' }, { id: 'drawer' }),
 })
+
+export interface DrawerContextState {
+  open: boolean
+  position: DrawerPosition
+  changeOpen(open: boolean): void
+}
+
+const tracked = {
+  open: (state: typeof drawerShape.__snapshot) => state.open,
+}
+
+export const useDrawerContext = (): DrawerContextState => {
+  const { handle, position = 'end' } = useDrawerInternalContext()
+  const changeOpen = useChange(handle, 'open')
+
+  return useTracked(handle, tracked, { position, changeOpen })
+}

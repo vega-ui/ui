@@ -3,7 +3,7 @@
 import { ButtonHTMLAttributes, FC, MouseEvent, Ref } from 'react';
 import { createInput } from '@vega-ui/core';
 import { Slot } from '../../../Slot';
-import { useSheetContext } from '../../contexts';
+import { useSheetInternalContext } from '../../contexts';
 import { CLOSE_DIALOG } from '@vega-ui/widgets/modal-dialog';
 
 export interface SheetCloseProps extends ButtonHTMLAttributes<HTMLButtonElement> {
@@ -25,7 +25,7 @@ export interface SheetCloseProps extends ButtonHTMLAttributes<HTMLButtonElement>
 export const SheetClose: FC<SheetCloseProps> = ({ asChild, children, onClick: _onClick, ...props }) => {
   const Element = asChild ? Slot : 'button'
 
-  const { handle } = useSheetContext()
+  const { handle } = useSheetInternalContext()
 
   const onClick = (event: MouseEvent<HTMLButtonElement>) => {
     _onClick?.(event)

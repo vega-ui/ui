@@ -1,12 +1,14 @@
 'use client';
 
 import { createContext } from '../../../internals/context';
-import { AlertVariant } from '../../types';
+import { AlertAppearance, AlertVariant } from '../../types';
 
 export interface AlertContextState {
   variant: AlertVariant
+  appearance: AlertAppearance
 }
 
 export const [AlertProvider, useAlertContext] = createContext<AlertContextState>('AlertContext', {
-  variant: 'info'
+  variant: 'info',
+  appearance: 'fill',
 })

@@ -4,4 +4,4 @@ export {
   SwitchIndicator, type SwitchIndicatorProps
 } from './components'
 export type { SwitchVariant, SwitchSize } from './types'
-export { useSwitchContext } from './contexts'
+export { useSwitchContext, type SwitchContextState } from './contexts'

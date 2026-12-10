@@ -3,7 +3,7 @@
 import { FC, HTMLAttributes, Ref } from 'react';
 import { useMergeRefs } from '@vega-ui/hooks';
 import { Slot } from '../../../Slot';
-import { usePopoverContext } from '../../contexts';
+import { usePopoverInternalContext } from '../../contexts';
 
 export interface PopoverAnchorProps extends HTMLAttributes<HTMLDivElement> {
   /**
@@ -23,7 +23,7 @@ export interface PopoverAnchorProps extends HTMLAttributes<HTMLDivElement> {
 export const PopoverAnchor: FC<PopoverAnchorProps> = ({ asChild, ref, style, children, ...props }) => {
   const Element = asChild ? Slot : 'div'
 
-  const { anchorName, setAnchor } = usePopoverContext()
+  const { anchorName, setAnchor } = usePopoverInternalContext()
   const mergedRef = useMergeRefs([setAnchor, ref])
 
   return (

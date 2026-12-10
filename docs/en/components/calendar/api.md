@@ -362,14 +362,21 @@ Advanced hook for custom parts. Exposes the root state:
 
 | Field | Type | Notes |
 | --- | --- | --- |
+| `value` | `CalendarValue \| undefined` | Selected value, controlled or not. |
+| `focusedDate` | `string \| undefined` | Focused day, controlled or not. |
+| `view` | `CalendarView` | Open view, controlled or not. |
+| `selection` | `CalendarSelection` | Root `selection`. |
+| `min`, `max` | `string \| undefined` | Root `min` and `max`. |
+| `disabled`, `readOnly` | `boolean` | Root `disabled` and `readOnly`. |
 | `today` | `string \| undefined` | `today` prop, or the device date after hydration. |
-| `view` | `CalendarView` | Open view. |
 | `locale`, `calendar` | `string`, `CalendarSystem` | Locale and calendar system of the root. |
-| `headingId` | `string \| undefined` | `id` of `CalendarHeading`. |
-| `changeFocusedDate(date)` | `(date: string) => void` | Moves the focused day and fires `onChangeFocusedDate`. |
-| `toggleView(view)`, `closeView()`, `prev()`, `next()` | functions | Same actions as the view and navigation buttons. |
+| `size`, `variant` | `CalendarSize`, `CalendarVariant` | Root `size` and `variant`. |
+| `changeValue(value)` | `(value: CalendarValue) => void` | Selects like a controlled `value` change and calls `onChangeValue`. |
+| `changeFocusedDate(date)` | `(date: string) => void` | Moves the focused day like a controlled `focusedDate` change and calls `onChangeFocusedDate`. |
+| `changeView(view)` | `(view: CalendarView) => void` | Opens the view like a controlled `view` change and calls `onChangeView`. |
+| `prev()`, `next()` | functions | Same actions as the navigation buttons. |
 
-It holds only what rarely changes, so a cell template that reads `locale` or `calendar` from it does not re-render when the focus moves. The focused day, the shown month, the tab stop, `min`/`max` and the disabled days are not part of it; the parts get them internally. `changeActiveDay`, `changePeriod` and the picker `apiRef`s of 2.x are gone: navigation of any kind is `changeFocusedDate`.
+`changeValue`, `changeFocusedDate` and `changeView` work like the parent changing the controlled prop: an uncontrolled calendar takes the new value and calls the callback; a controlled one only calls the callback, and the parent decides. Like a native property setter, they fire no DOM events. The disabled days and the tab stop are not part of the context; the parts get them internally. `changeActiveDay`, `changePeriod` and the picker `apiRef`s of 2.x are gone: navigation of any kind is `changeFocusedDate`.
 
 ### `useCalendarWeekdayContext`
 
@@ -377,7 +384,6 @@ Weekday of the surrounding `CalendarWeekdays` template:
 
 | Field | Type | Notes |
 | --- | --- | --- |
-| `col` | `number` | Column index within the row. |
 | `weekday` | `number` | Day of the week as in `Date#getDay()`: `0` is Sunday, `6` is Saturday. |
 | `label` | `string` | Weekday name in the locale of the root. |
 
@@ -387,7 +393,6 @@ Day of the surrounding `CalendarWeeks` template:
 
 | Field | Type | Notes |
 | --- | --- | --- |
-| `col` | `number` | Column index within the week. |
 | `date` | `string \| undefined` | ISO `YYYY-MM-DD` day; `undefined` for an empty overflow cell. |
 | `fields` | `CalendarDateFields \| undefined` | Day in the calendar system: `{ era?, year, month, day }`. |
 | `label` | `string` | Formatted day number in the locale and calendar system. |
@@ -395,7 +400,7 @@ Day of the surrounding `CalendarWeeks` template:
 
 ### `useCalendarMonthContext` / `useCalendarYearContext`
 
-Month or year of the surrounding `CalendarMonthsGrid` / `CalendarYearsGrid` template: `col`, `date` (first day of the month or year, ISO), `fields`, and `label`.
+Month or year of the surrounding `CalendarMonthsGrid` / `CalendarYearsGrid` template: `date` (first day of the month or year, ISO), `fields`, and `label`.
 
 Take the day, month, or year number from `label` or `fields`, never from the ISO `date` string: in non-Gregorian calendars they differ.
 

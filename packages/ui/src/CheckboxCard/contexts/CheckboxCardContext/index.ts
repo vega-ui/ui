@@ -1,1 +1,1 @@
-export { CheckboxCardProvider, useCheckboxCardContext } from './context'
+export { CheckboxCardProvider, useCheckboxCardContext, type CheckboxCardContextState } from './context'

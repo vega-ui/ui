@@ -79,7 +79,8 @@ Reads the toast the template is rendered for. Call it inside the children of `To
 | `content` | `Content` | The content passed to `add()`. |
 | `key` | `string` | The key `add()` returned. |
 | `index` | `number` | The place of the toast in the stack, 0 for the newest. |
-| `close` | `() => void` | Closes the toast, like a `ToastClose`. |
+
+To close the toast from the template, use a `ToastClose` or `queue.close(key)` with its `key`.
 
 ## Types
 
@@ -95,7 +96,7 @@ Reads the toast the template is rendered for. Call it inside the children of `To
 - The queue holds the toasts, newest first; `add()` and `close()` change it, from React or from anywhere else.
 - The region shows the `limit` newest toasts of the queue. The older ones wait with their timers paused, and appear as shown toasts close.
 - The timer of a toast starts when it is shown, pauses while the pointer or the focus is on the toasts, while the window has no focus and while the tab is hidden, and runs on with the time it had left.
-- A toast closes when its time runs out, on Escape while the focus is in it, on a swipe in one of `swipeDirections`, on a `ToastClose`, on `close()` from `useToastContext()` and on `queue.close(key)`. It plays its exit and then leaves the queue and the document.
+- A toast closes when its time runs out, on Escape while the focus is in it, on a swipe in one of `swipeDirections`, on a `ToastClose` and on `queue.close(key)`. It plays its exit and then leaves the queue and the document.
 - `data-expanded` marks the region while the deck is expanded; `data-index`, `data-status`, `data-swiping` and `data-swipe-direction` mark each toast, with the CSS variables in [Styling](./styling.md).
 
 ## Integration Notes

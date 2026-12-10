@@ -1,1 +1,1 @@
-export { CalendarWeekdayProvider, useCalendarWeekdayContext, type CalendarWeekdayContextData } from './context'
+export { CalendarWeekdayProvider, useCalendarWeekdayContext, useCalendarWeekdayInternalContext, type CalendarWeekdayContextData } from './context'

@@ -2,7 +2,7 @@
 
 import { ButtonHTMLAttributes, FC, Ref } from 'react';
 import { Slot } from '../../../Slot';
-import { usePopoverContext } from '../../contexts';
+import { usePopoverInternalContext } from '../../contexts';
 
 export interface PopoverCloseProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   /**
@@ -23,7 +23,7 @@ export interface PopoverCloseProps extends ButtonHTMLAttributes<HTMLButtonElemen
 export const PopoverClose: FC<PopoverCloseProps> = ({ asChild, children, ...props }) => {
   const Element = asChild ? Slot : 'button'
 
-  const { contentId } = usePopoverContext()
+  const { contentId } = usePopoverInternalContext()
 
   return (
     <Element type='button' popoverTarget={contentId} popoverTargetAction='hide' {...props}>

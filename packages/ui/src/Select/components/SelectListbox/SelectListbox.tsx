@@ -4,7 +4,7 @@ import { useMergeRefs } from '@vega-ui/hooks';
 import { useOutput } from '../../../internals/widget';
 import { isTextEntry } from '@vega-ui/core';
 import styles from './style.module.css';
-import { useSelectContext } from '../../contexts';
+import { useSelectInternalContext } from '../../contexts';
 import { LISTBOX, selectWidget } from '@vega-ui/widgets/select';
 
 export interface SelectListboxProps extends Omit<HTMLAttributes<HTMLDivElement>, 'id'> {
@@ -32,7 +32,7 @@ export const SelectListbox: FC<SelectListboxProps> = ({
   ref,
   ...props
 }) => {
-  const { handle, variant, anchorName } = useSelectContext()
+  const { handle, variant, anchorName } = useSelectInternalContext()
   const attrs = useOutput(handle, selectWidget.output.listbox)
   const mergedRef = useMergeRefs([handle.part(LISTBOX), ref])
 

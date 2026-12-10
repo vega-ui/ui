@@ -1,10 +1,14 @@
 'use client';
 
+import { createPeriodPicker, yearRules, PeriodShape, PeriodValue } from '@vega-ui/widgets/dates';
 import { createContext } from '../../../internals/context';
+import { createHandle, useChange, useTracked, WidgetHandle } from '../../../internals/widget';
 import { CalendarSystem, gregorianCalendar } from '@vega-ui/i18n';
-import { GridItemSize, GridItemVariant } from '../../../Grid';
+import { GridItemSize, GridItemVariant, GridSelection } from '../../../Grid';
 
-export interface YearPickerContextData {
+export interface YearPickerInternalContextData {
+  handle: WidgetHandle<PeriodShape, unknown>
+
   /**
    * First day of the focused year, `undefined` until the focused year is known
    * (on the server without `today`).
@@ -32,7 +36,12 @@ export interface YearPickerContextData {
   pages(element: Element | null): void
 }
 
-export const [YearPickerProvider, useYearPickerContext] = createContext<YearPickerContextData>('YearPickerContext', {
+const defaultPicker = createPeriodPicker(yearRules)
+
+const defaultHandle = createHandle(defaultPicker, defaultPicker.emptyOptions, { id: 'yearPicker' })
+
+export const [YearPickerProvider, useYearPickerInternalContext] = createContext<YearPickerInternalContextData>('YearPickerContext', {
+  handle: defaultHandle,
   calendar: gregorianCalendar,
   size: 'xs',
   variant: 'secondary',
@@ -41,3 +50,36 @@ export const [YearPickerProvider, useYearPickerContext] = createContext<YearPick
   period: 12,
   pages() {},
 })
+
+export interface YearPickerContextState {
+  value: PeriodValue
+  focusedDate: string | undefined
+  year: string | undefined
+  selection: GridSelection
+  readOnly: boolean
+  min: string | undefined
+  max: string | undefined
+  calendar: CalendarSystem
+  locale: string
+  size: GridItemSize
+  variant: GridItemVariant
+  changeValue(value: PeriodValue): void
+  changeFocusedDate(date: string): void
+}
+
+const tracked = {
+  value: (state: PeriodShape['__snapshot']) => state.value,
+  focusedDate: (state: PeriodShape['__snapshot']) => state.focusedDate,
+  selection: (state: PeriodShape['__snapshot']) => state.options.selection ?? 'single',
+  readOnly: (state: PeriodShape['__snapshot']) => state.options.readOnly ?? false,
+  min: (state: PeriodShape['__snapshot']) => state.options.min,
+  max: (state: PeriodShape['__snapshot']) => state.options.max,
+}
+
+export const useYearPickerContext = (): YearPickerContextState => {
+  const { handle, year, calendar, locale, size, variant } = useYearPickerInternalContext()
+  const changeValue = useChange(handle, 'value')
+  const changeFocusedDate = useChange(handle, 'focusedDate')
+
+  return useTracked(handle, tracked, { year, calendar, locale, size, variant, changeValue, changeFocusedDate })
+}

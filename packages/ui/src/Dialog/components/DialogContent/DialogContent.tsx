@@ -6,7 +6,7 @@ import { useMergeRefs } from '@vega-ui/hooks';
 import { useSnapshot } from '../../../internals/widget';
 import { DIALOG, isMounted, isRendered, ModalDialogClosedBy, modalDialogWidget } from '@vega-ui/widgets/modal-dialog';
 import styles from './style.module.css';
-import { useDialogContext } from '../../contexts';
+import { useDialogInternalContext } from '../../contexts';
 
 export interface DialogContentProps extends DialogHTMLAttributes<HTMLDialogElement> {
   /**
@@ -45,7 +45,7 @@ export const DialogContent: FC<DialogContentProps> = ({
   children,
   ...props
 }) => {
-  const { handle } = useDialogContext()
+  const { handle } = useDialogInternalContext()
   const mounted = useSnapshot(handle, isMounted)
   const rendered = useSnapshot(handle, isRendered)
   const mergedRef = useMergeRefs([handle.rootAt(DIALOG, modalDialogWidget.output.dialog), ref])

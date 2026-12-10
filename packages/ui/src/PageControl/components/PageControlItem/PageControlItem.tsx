@@ -3,7 +3,7 @@ import { useMergeRefs } from '@vega-ui/hooks';
 import { useItem, useOutput } from '../../../internals/widget';
 import { csx } from '@vega-ui/utils';
 import style from './style.module.css'
-import { usePageControlContext } from '../../contexts';
+import { usePageControlInternalContext } from '../../contexts';
 import { currentTabOf, tabPart } from '@vega-ui/widgets/page-control';
 import { PageControlSize } from '../../types';
 
@@ -41,7 +41,7 @@ export const PageControlItem: FC<PageControlItemProps> = ({
   ref,
   ...props
 }) => {
-  const { handle, size: _size } = usePageControlContext()
+  const { handle, size: _size } = usePageControlInternalContext()
   const register = useItem(handle, index, { disabled: disabled === true })
   const itemRef = useMergeRefs([register, ref])
   const attrs = useOutput(handle, tabPart, index)

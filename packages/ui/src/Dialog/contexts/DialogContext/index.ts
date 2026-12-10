@@ -1,1 +1,1 @@
-export { useDialogContext, DialogProvider } from './context'
+export { useDialogContext, useDialogInternalContext, type DialogContextState, DialogProvider } from './context'

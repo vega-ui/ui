@@ -24,5 +24,5 @@ export {
   CalendarYearsGrid, type CalendarYearsGridProps,
   CalendarYear, type CalendarYearProps,
 } from './components'
-export { useCalendarContext, useCalendarDayContext, useCalendarWeekdayContext, useCalendarMonthContext, useCalendarYearContext } from './contexts'
+export { useCalendarContext, useCalendarDayContext, useCalendarWeekdayContext, useCalendarMonthContext, useCalendarYearContext, type CalendarContextState, type CalendarWeekdayContextData } from './contexts'
 export { type CalendarView, type CalendarGranularity, type CalendarSelection, type CalendarDatesDisabled, type CalendarValue, type CalendarSize, type CalendarVariant } from './types'

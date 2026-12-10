@@ -4,7 +4,7 @@ import { DayPickerRowGroup, type DayPickerRowGroupProps } from '../DayPickerRowG
 import { DayPickerRow } from '../DayPickerRow';
 
 import { createCalendarDayFormatter, getFirstDayOfWeek } from '@vega-ui/i18n';
-import { DayPickerCellProvider, useDayPickerContext } from '../../contexts';
+import { DayPickerCellProvider, useDayPickerInternalContext } from '../../contexts';
 
 export interface DayPickerLayoutProps extends DayPickerRowGroupProps {
   /**
@@ -83,7 +83,7 @@ export const DayPickerLayout: FC<DayPickerLayoutProps> = ({
   children,
   ...props
 }) => {
-  const { month: contextMonth, calendar, locale: contextLocale, today } = useDayPickerContext()
+  const { month: contextMonth, calendar, locale: contextLocale, today } = useDayPickerInternalContext()
   const locale = _locale ?? contextLocale
   const month = _month ?? contextMonth
   const weekStartsOn = _weekStartsOn ?? getFirstDayOfWeek(locale)

@@ -4,7 +4,7 @@ import { FC, InputHTMLAttributes, Ref } from 'react';
 import { useMergeRefs } from '@vega-ui/hooks';
 import { csx } from '@vega-ui/utils';
 import { useOutput } from '../../../internals/widget';
-import { useSliderContext, useSliderThumbContext } from '../../contexts';
+import { useSliderInternalContext, useSliderThumbInternalContext } from '../../contexts';
 import { sliderWidget, thumbPart } from '@vega-ui/widgets/slider';
 import style from './style.module.css'
 
@@ -24,8 +24,8 @@ export const SliderThumbInput: FC<SliderThumbInputProps> = ({
   ref,
   ...props
 }) => {
-  const { disabled: _disabled, name: _name, handle } = useSliderContext()
-  const { index } = useSliderThumbContext()
+  const { disabled: _disabled, name: _name, handle } = useSliderInternalContext()
+  const { index } = useSliderThumbInternalContext()
   const attrs = useOutput(handle, sliderWidget.output.input, index)
   const mergedRef = useMergeRefs([handle.rootAt(thumbPart(index)), ref])
 
