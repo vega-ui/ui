@@ -59,6 +59,7 @@ Also accepts all `<input>` attributes.
 - `ColorAreaInput axis='x'` holds the saturation and `axis='y'` the brightness, as whole percents from `0` to `100`. Changing one axis rounds the other to a whole percent too.
 - A primary press moves the color to the point and focuses the saturation input; a drag follows the pointer, also outside the area, clamped to its edges. In a right-to-left layout the saturation grows to the left.
 - The arrow keys, Page Up, Page Down, Home and End work on either input; see [Accessibility](./accessibility.md#keyboard-behavior). A value an assistive technology sets on an input changes its axis.
+- Like a native range, a drag fires `input` on the inputs at every move and `change` once the pointer is released, only on the inputs whose axis moved; a key fires both on every step.
 - The root gets `--color-area-x` and `--color-area-y`, the point as fractions from `0` to `1`, `--color-area-hue`, the pure hue, and `--color-area-color`, the color, as inline styles for `ColorAreaThumb` and your own CSS.
 - `disabled` disables both inputs and the pointer; `disabled` on one `ColorAreaInput` overrides it for that input.
 - The inputs submit their percent under a `name` you give them; to submit the color, keep it from `onChangeValue` and render a hidden input of your own, as in [Form/Integration](./examples.md#formintegration).
