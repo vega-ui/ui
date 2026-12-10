@@ -47,6 +47,20 @@ describe('Critical User Paths', () => {
     expect(field.state.text).toBe('#ff8000')
   })
 
+  it('takes any other pasted CSS color as the whole color and keeps a pasted text of hex digits as digits', () => {
+    const field = simulateField()
+
+    typeInto(field, 'rgb(0 128 255)', 'insertFromPaste')
+    expect(field.state.text).toBe('#0080ff')
+
+    typeInto(field, ' Tomato ', 'insertFromPaste')
+    expect(field.state.text).toBe('#ff6347')
+
+    const digits = simulateField()
+    typeInto(digits, 'bad', 'insertFromPaste')
+    expect(digits.state.text).toBe('#bad')
+  })
+
   it('writes a picked color into the text', () => {
     const field = simulateField().send(lifecycle.connect)
 

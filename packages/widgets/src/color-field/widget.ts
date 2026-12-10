@@ -14,6 +14,16 @@ type ColorFieldSnapshot = typeof colorFieldShape.__snapshot
 
 const MISMATCH: ValidationAttributes = { pattern: '\\d', value: '-' }
 
+const HEX_TEXT = /^#?[\da-f]*$/i
+
+const isColorText = (text: string) => {
+  const trimmed = text.trim()
+  if (trimmed.startsWith('color(')) return true
+  if (HEX_TEXT.test(trimmed)) return false
+
+  return parseColor(trimmed) !== undefined
+}
+
 const hexDigitsOf = (text: string) => text.replace(/[^\da-f]/gi, '').toLowerCase()
 
 const lengthOf = (state: ColorFieldSnapshot) => (state.options.alpha ? 8 : 6)
@@ -50,7 +60,7 @@ const colorField = maskedField<ColorFieldSnapshot, string, string>({
   committed: colorFieldShape.committed,
   touched: colorFieldShape.touched,
   edit: (state, field, edit) => {
-    if (edit.data.trim().startsWith('color(')) {
+    if (isColorText(edit.data)) {
       const value = formatted(state, edit.data)
       if (value === '') return undefined
 
