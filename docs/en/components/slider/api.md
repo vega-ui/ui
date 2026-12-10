@@ -94,15 +94,16 @@ Root state, available anywhere inside `Slider`:
 
 | Field | Type | Notes |
 | --- | --- | --- |
+| `value` | `number \| number[]` | Root `value`, controlled or not: a number or an array, as the root takes it. |
 | `min` | `number` | Root `min`. |
 | `max` | `number` | Root `max`. |
 | `step` | `number \| 'any'` | Root `step`. |
-| `gap` | `number` | Minimum distance between neighbouring thumbs: `minStepsBetweenThumbs * step`, `0` with `step='any'`. |
 | `orientation` | `SliderOrientation` | Root `orientation`. |
-| `disabled` | `boolean \| undefined` | Root `disabled`. |
+| `disabled` | `boolean` | Root `disabled`. |
 | `name` | `string \| undefined` | Root `name`. |
-| `values` | `number[]` | Current values of all thumbs by `index`, snapped to the step grid and sorted, an array even for one thumb. |
-| `handle` | `WidgetHandle` | The slider widget: a custom input becomes a thumb with `` ref={handle.rootAt(`thumb-${index}`)} `` and `{...handle.listen({}, props)}`. |
+| `size` | `SliderSize` | Root `size`. |
+| `variant` | `SliderVariant` | Root `variant`. |
+| `changeValue(value)` | `(value: number \| number[]) => void` | Works like the parent changing a controlled `value`: an uncontrolled slider moves its thumbs and calls `onChangeValue`; a controlled one only calls `onChangeValue`, and the parent decides. Fires no DOM events. |
 
 ### `useSliderThumbContext`
 
@@ -111,8 +112,7 @@ The surrounding `SliderThumb`:
 | Field | Type | Notes |
 | --- | --- | --- |
 | `index` | `number` | `index` of the thumb. |
-| `low` | `number` | Lowest value the thumb may take: the previous thumb plus `gap`, or `min`. |
-| `high` | `number` | Highest value the thumb may take: the next thumb minus `gap`, or `max`. |
+| `value` | `number` | Value of the thumb, snapped to the step grid. |
 
 A value bubble that also works without `value` on the root:
 
@@ -126,13 +126,11 @@ import {
   SliderThumbInput,
   SliderTrack,
   Text,
-  useSliderContext,
   useSliderThumbContext,
 } from '@vega-ui/react';
 
 function ThumbValue() {
-  const { values } = useSliderContext();
-  const { index } = useSliderThumbContext();
+  const { value } = useSliderThumbContext();
 
   return (
     <span
@@ -146,7 +144,7 @@ function ThumbValue() {
       }}
     >
       <Text size={1} fontWeight={600} style={{ whiteSpace: 'nowrap', fontVariantNumeric: 'tabular-nums' }}>
-        {values[index]}°C
+        {value}°C
       </Text>
     </span>
   );

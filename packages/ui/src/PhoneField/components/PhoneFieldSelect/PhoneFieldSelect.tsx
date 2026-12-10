@@ -4,7 +4,7 @@ import { useSnapshot } from '../../../internals/widget';
 import { csx } from '@vega-ui/utils';
 import { Select, SelectProps } from '../../../Select';
 import style from './style.module.css'
-import { usePhoneFieldContext } from '../../contexts';
+import { usePhoneFieldInternalContext } from '../../contexts';
 import { PhoneCountry } from '@vega-ui/i18n';
 import { useTextFieldContext } from '../../../TextField/contexts';
 import { SELECT_COUNTRY } from '@vega-ui/widgets/phone-field';
@@ -29,7 +29,7 @@ export type PhoneFieldSelectProps = Omit<SelectProps, 'defaultValue' | 'value'>
  * It should always be rendered within a PhoneField.
  */
 export const PhoneFieldSelect: FC<PhoneFieldSelectProps> = ({ className, onChangeValue: _onChangeValue, ...props }) => {
-  const { handle, disabled } = usePhoneFieldContext()
+  const { handle, disabled } = usePhoneFieldInternalContext()
   const country = useSnapshot(handle, (state) => state.country)
   const { size } = useTextFieldContext()
 

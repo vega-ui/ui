@@ -3,7 +3,7 @@ import { useMergeRefs } from '@vega-ui/hooks';
 import { useItem } from '../../../internals/widget';
 import { csx } from '@vega-ui/utils';
 import { Slot } from '../../../Slot';
-import { useSnapScrollerContext } from '../../contexts';
+import { useSnapScrollerInternalContext } from '../../contexts';
 import style from './style.module.css'
 
 export interface SnapScrollerContentProps extends HTMLAttributes<HTMLDivElement> {
@@ -34,7 +34,7 @@ export const SnapScrollerContent: FC<PropsWithChildren<SnapScrollerContentProps>
   children,
   ...props
 }) => {
-  const { handle } = useSnapScrollerContext()
+  const { handle } = useSnapScrollerInternalContext()
   const register = useItem(handle, index)
   const mergedRef = useMergeRefs([register, ref])
 

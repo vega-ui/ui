@@ -6,13 +6,11 @@ import {
   SliderThumbInput,
   SliderTrack,
   Text,
-  useSliderContext,
   useSliderThumbContext,
 } from '@vega-ui/react';
 
 function ThumbValue() {
-  const { values } = useSliderContext();
-  const { index } = useSliderThumbContext();
+  const { value } = useSliderThumbContext();
 
   return (
     <span
@@ -26,7 +24,7 @@ function ThumbValue() {
       }}
     >
       <Text size={1} fontWeight={600} style={{ whiteSpace: 'nowrap', fontVariantNumeric: 'tabular-nums' }}>
-        {values[index]}°C
+        {value}°C
       </Text>
     </span>
   );

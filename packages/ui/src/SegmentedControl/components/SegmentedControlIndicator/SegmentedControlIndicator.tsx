@@ -1,6 +1,6 @@
 import { FC, HTMLAttributes } from 'react';
 import style from './style.module.css';
-import { useSegmentedControlContext } from '../../contexts';
+import { useSegmentedControlInternalContext } from '../../contexts';
 import { csx } from '@vega-ui/utils';
 
 export type SegmentedControlIndicatorProps = HTMLAttributes<HTMLDivElement>
@@ -15,7 +15,7 @@ export type SegmentedControlIndicatorProps = HTMLAttributes<HTMLDivElement>
  * element that animates between segments
  */
 export const SegmentedControlIndicator: FC<SegmentedControlIndicatorProps> = ({ className, ...props }) => {
-  const { size, disabled, variant } = useSegmentedControlContext()
+  const { size, disabled, variant } = useSegmentedControlInternalContext()
   
   return (
     <div

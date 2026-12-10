@@ -3,7 +3,7 @@ import { useMergeRefs } from '@vega-ui/hooks';
 import { ROOT } from '@vega-ui/core';
 import { useOutput } from '../../../internals/widget';
 import { TextFieldInput, TextFieldInputProps } from '../../../TextField';
-import { usePhoneFieldContext } from '../../contexts';
+import { usePhoneFieldInternalContext } from '../../contexts';
 import { defaultTextOf, phoneFieldWidget } from '@vega-ui/widgets/phone-field';
 
 export type PhoneFieldInputProps = Omit<TextFieldInputProps, 'value' | 'defaultValue'>
@@ -23,7 +23,7 @@ export type PhoneFieldInputProps = Omit<TextFieldInputProps, 'value' | 'defaultV
  * submit check work natively.
  */
 export const PhoneFieldInput: FC<PhoneFieldInputProps> = ({ ref, ...props }) => {
-  const { handle, disabled } = usePhoneFieldContext()
+  const { handle, disabled } = usePhoneFieldInternalContext()
   const [defaultValue] = useState(() => defaultTextOf(handle.instance.state))
   const attrs = useOutput(handle, phoneFieldWidget.output.root)
   const mergedRef = useMergeRefs([handle.rootAt(ROOT, phoneFieldWidget.output.root), ref])

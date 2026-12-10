@@ -3,7 +3,7 @@
 import { FC } from 'react';
 import { addCalendarMonths } from '@vega-ui/i18n';
 import { DayPickerLayout, type DayPickerLayoutProps } from '../DayPickerLayout';
-import { useDayPickerContext, useDayPickerScrollerContext } from '../../contexts';
+import { useDayPickerInternalContext, useDayPickerScrollerInternalContext } from '../../contexts';
 import { useIndexedSnapScrollerContext } from '../../../IndexedSnapScroller';
 
 export type DayPickerScrollerLayoutProps = Omit<DayPickerLayoutProps, 'month' | 'offset'>
@@ -15,8 +15,8 @@ export type DayPickerScrollerLayoutProps = Omit<DayPickerLayoutProps, 'month' | 
  */
 export const DayPickerScrollerLayout: FC<DayPickerScrollerLayoutProps> = (props) => {
   const { index } = useIndexedSnapScrollerContext()
-  const { referenceMonth } = useDayPickerScrollerContext()
-  const { calendar } = useDayPickerContext()
+  const { referenceMonth } = useDayPickerScrollerInternalContext()
+  const { calendar } = useDayPickerInternalContext()
   
   return <DayPickerLayout month={addCalendarMonths(calendar, referenceMonth, index)} offset={index} {...props} />
 }

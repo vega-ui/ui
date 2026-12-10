@@ -3,7 +3,7 @@
 import { ButtonHTMLAttributes, FC, Ref } from 'react';
 import { useSnapshot } from '../../../internals/widget';
 import { Slot } from '../../../Slot';
-import { useTooltipContext } from '../../contexts';
+import { useTooltipInternalContext } from '../../contexts';
 import { TRIGGER } from '@vega-ui/widgets/tooltip';
 import { csx } from '@vega-ui/utils';
 import { useMergeRefs } from '@vega-ui/hooks';
@@ -33,7 +33,7 @@ export const TooltipTrigger: FC<TooltipTriggerProps> = ({
 }) => {
   const Element = asChild ? Slot : 'button'
 
-  const { handle, contentId, anchorName } = useTooltipContext()
+  const { handle, contentId, anchorName } = useTooltipInternalContext()
   const open = useSnapshot(handle, (state) => state.open)
   const mergedRef = useMergeRefs([handle.rootAt(TRIGGER), ref])
 

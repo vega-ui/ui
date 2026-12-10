@@ -1,1 +1,1 @@
-export { DayPickerCellProvider, useDayPickerCellContext, type DayPickerCellContextData } from './context'
+export { DayPickerCellProvider, useDayPickerCellContext, useDayPickerCellInternalContext, type DayPickerCellContextData } from './context'

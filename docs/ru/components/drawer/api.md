@@ -119,7 +119,7 @@ export default function MinimalComposition() {
 
 ## `useDrawerContext`
 
-Возвращает `{ handle, position }` для продвинутых обёрток и собственных элементов управления: `useSnapshot(handle, (state) => state.open)` читает состояние открытия. `onClick` пользователя у `DrawerTrigger` и `DrawerClose`, `onCancel` и `onSubmit` у `DrawerContent` выполняются первыми, поэтому `event.preventDefault()` в них оставляет панель как есть.
+Возвращает `{ open, position, changeOpen }` для продвинутых обёрток и собственных элементов управления: `open` — состояние открытия, контролируемое или нет, `position` — сторона панели. `changeOpen(open)` работает так, будто родитель поменял контролируемый `open`: неконтролируемая панель открывается или закрывается со своей анимацией и вызывает `onChangeOpen`; контролируемая только вызывает `onChangeOpen`, а решает родитель. Как и запись нативного свойства, он не вызывает DOM-событий. `onClick` пользователя у `DrawerTrigger` и `DrawerClose`, `onCancel` и `onSubmit` у `DrawerContent` выполняются первыми, поэтому `event.preventDefault()` в них оставляет панель как есть.
 
 ## Типы
 

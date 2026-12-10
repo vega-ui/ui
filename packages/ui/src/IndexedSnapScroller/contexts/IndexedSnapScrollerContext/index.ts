@@ -1,1 +1,1 @@
-export { useIndexedSnapScrollerContext, IndexedSnapScrollerProvider } from './context'
+export { useIndexedSnapScrollerContext, type IndexedSnapScrollerContextState, IndexedSnapScrollerProvider } from './context'

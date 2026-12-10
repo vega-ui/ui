@@ -1,6 +1,6 @@
 import { FC } from 'react';
 import { GridCell, GridCellProps, GridItem, GridItemSize, GridItemVariant } from '../../../Grid';
-import { useDayPickerContext } from '../../contexts';
+import { useDayPickerInternalContext } from '../../contexts';
 
 export interface DayPickerItemProps extends Omit<GridCellProps, 'value' | 'asChild'> {
   /**
@@ -25,7 +25,7 @@ export interface DayPickerItemProps extends Omit<GridCellProps, 'value' | 'asChi
  * come from the DayPicker unless set on the item.
  */
 export const DayPickerItem: FC<DayPickerItemProps> = ({ value, size, variant, children, ...props }) => {
-  const { size: _size, variant: _variant } = useDayPickerContext()
+  const { size: _size, variant: _variant } = useDayPickerInternalContext()
 
   return (
     <GridCell value={value} {...props} asChild>

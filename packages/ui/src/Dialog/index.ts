@@ -4,5 +4,5 @@ export {
   DialogTrigger, type DialogTriggerProps,
   DialogClose, type DialogCloseProps,
 } from './components'
-export { useDialogContext } from './contexts'
+export { useDialogContext, type DialogContextState } from './contexts'
 export { type ModalDialogClosedBy } from '@vega-ui/widgets/modal-dialog'

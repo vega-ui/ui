@@ -1,7 +1,7 @@
 import { FC } from 'react';
 import { TextFieldInput, TextFieldInputProps } from '../../../TextField';
 import { useOutput } from '../../../internals/widget';
-import { usePasswordFieldContext } from '../../contexts';
+import { usePasswordFieldInternalContext } from '../../contexts';
 import { passwordFieldWidget } from '@vega-ui/widgets/password-field';
 
 export type PasswordFieldInputProps = TextFieldInputProps
@@ -17,7 +17,7 @@ export type PasswordFieldInputProps = TextFieldInputProps
  * relying on context for visibility and disabled state.
  */
 export const PasswordFieldInput: FC<PasswordFieldInputProps> = ({ disabled, ...props }) => {
-  const { handle, disabled: _disabled } = usePasswordFieldContext()
+  const { handle, disabled: _disabled } = usePasswordFieldInternalContext()
   const attrs = useOutput(handle, passwordFieldWidget.output.input)
   
   return (

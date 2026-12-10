@@ -198,7 +198,7 @@ export const DayPicker = <SelectionMode extends GridSelection = 'single'>({
   const rootRef = useMergeRefs([handle.root, ref])
 
   return (
-    <DayPickerProvider size={size} variant={variant} month={month} anchor={anchor} calendar={calendar} locale={locale} today={today} show={show}>
+    <DayPickerProvider handle={handle} size={size} variant={variant} month={month} anchor={anchor} calendar={calendar} locale={locale} today={today} show={show}>
       <GridProvider {...eraseKey({ handle, grid: widget })}>
         <Element ref={rootRef} className={csx(style.grid, className)} {...handle.listen(attrs, props)}>
           {children}

@@ -5,11 +5,6 @@ import { CalendarDateFields } from '@vega-ui/i18n';
 
 export interface YearPickerCellContextData {
   /**
-   * Column index within the row.
-   */
-  col: number
-
-  /**
    * The first day of the year as a `YYYY-MM-DD` string.
    */
   date: string
@@ -25,8 +20,14 @@ export interface YearPickerCellContextData {
   label: string
 }
 
-export const [YearPickerCellProvider, useYearPickerCellContext] = createContext<YearPickerCellContextData>('YearPickerCell', {
+export interface YearPickerCellInternalContextData extends YearPickerCellContextData {
+  col: number
+}
+
+export const [YearPickerCellProvider, useYearPickerCellInternalContext] = createContext<YearPickerCellInternalContextData>('YearPickerCell', {
   col: 0,
   date: '',
   label: '',
 })
+
+export const useYearPickerCellContext = (): YearPickerCellContextData => useYearPickerCellInternalContext()

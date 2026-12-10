@@ -1,6 +1,6 @@
 import { FC } from 'react';
 import { YearPickerItem, YearPickerItemProps } from '../YearPickerItem';
-import { useYearPickerCellContext } from '../../contexts';
+import { useYearPickerCellInternalContext } from '../../contexts';
 
 export type YearPickerCellProps = Omit<YearPickerItemProps, 'col' | 'value'>
 
@@ -10,7 +10,7 @@ export type YearPickerCellProps = Omit<YearPickerItemProps, 'col' | 'value'>
  * layout's children with custom content inside.
  */
 export const YearPickerCell: FC<YearPickerCellProps> = ({ children, ...props }) => {
-  const { col, date, label } = useYearPickerCellContext()
+  const { col, date, label } = useYearPickerCellInternalContext()
 
   return (
     <YearPickerItem

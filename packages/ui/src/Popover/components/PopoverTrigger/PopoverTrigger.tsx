@@ -2,7 +2,7 @@
 
 import { ButtonHTMLAttributes, FC, Ref } from 'react';
 import { Slot } from '../../../Slot';
-import { usePopoverContext } from '../../contexts';
+import { usePopoverInternalContext } from '../../contexts';
 
 export interface PopoverTriggerProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   /**
@@ -28,7 +28,7 @@ export const PopoverTrigger: FC<PopoverTriggerProps> = ({
 }) => {
   const Element = asChild ? Slot : 'button'
 
-  const { role, contentId, anchorName, anchored } = usePopoverContext()
+  const { role, contentId, anchorName, anchored } = usePopoverInternalContext()
 
   return (
     <Element

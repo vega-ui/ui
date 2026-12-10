@@ -1,6 +1,6 @@
 import { FC } from 'react';
 import { MonthPickerItem, MonthPickerItemProps } from '../MonthPickerItem';
-import { useMonthPickerCellContext } from '../../contexts';
+import { useMonthPickerCellInternalContext } from '../../contexts';
 
 export type MonthPickerCellProps = Omit<MonthPickerItemProps, 'col' | 'value'>
 
@@ -10,7 +10,7 @@ export type MonthPickerCellProps = Omit<MonthPickerItemProps, 'col' | 'value'>
  * layout's children with custom content inside.
  */
 export const MonthPickerCell: FC<MonthPickerCellProps> = ({ children, ...props }) => {
-  const { col, date, label } = useMonthPickerCellContext()
+  const { col, date, label } = useMonthPickerCellInternalContext()
 
   return (
     <MonthPickerItem

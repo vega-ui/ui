@@ -1,1 +1,1 @@
-export { usePaginationContext, PaginationProvider } from './context'
+export { usePaginationContext, type PaginationContextState, PaginationProvider } from './context'

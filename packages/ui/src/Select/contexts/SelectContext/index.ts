@@ -1,1 +1,1 @@
-export { useSelectContext, SelectProvider, type SelectContextState } from './context'
+export { useSelectContext, useSelectInternalContext, type SelectContextState, SelectProvider } from './context'

@@ -37,6 +37,7 @@ export interface WidgetInstance<WidgetShape extends AnyShape> {
   dispatch(input: Input<KeyOf<WidgetShape>>, observed?: ObservedValues): Dispatched<KeyOf<WidgetShape>>
   observe(values: ObservedValues): void
   setOptions(options: OptionsOf<WidgetShape>): Dispatched<KeyOf<WidgetShape>>
+  change<Name extends keyof OptionsOf<WidgetShape> & string>(name: Name, value: OptionsOf<WidgetShape>[Name]): Dispatched<KeyOf<WidgetShape>>
   render(part: Part<SnapshotOf<WidgetShape>, KeyOf<WidgetShape>>, key?: KeyOf<WidgetShape>): Attrs
   subscribe(listener: () => void): () => void
 }
@@ -98,20 +99,21 @@ export const createWidget = <WidgetShape extends AnyShape>(widget: Widget<Widget
     return { ...state, timers }
   }
 
+  const reportChange = (name: string, value: unknown) => {
+    const onChange = (current.options as Mutable)[`onChange${capitalize(name)}`]
+    if (typeof onChange !== 'function') return
+
+    try {
+      onChange(value)
+    } catch (error) {
+      fail(error)
+    }
+  }
+
   const notifyChanges = (before: State, after: State) => {
     for (const name of shape.owned) {
-      const previous = (before as Mutable)[name]
       const value = (after as Mutable)[name]
-      if (Object.is(previous, value)) continue
-
-      const onChange = (after.options as Mutable)[`onChange${capitalize(name)}`]
-      if (typeof onChange !== 'function') continue
-
-      try {
-        onChange(value)
-      } catch (error) {
-        fail(error)
-      }
+      if (!Object.is((before as Mutable)[name], value)) reportChange(name, value)
     }
   }
 
@@ -205,6 +207,17 @@ export const createWidget = <WidgetShape extends AnyShape>(widget: Widget<Widget
       if (owned !== undefined && environment.strict) throw new Error(`A step changed the owned value "${owned}" on lifecycle.options`)
 
       return dispatched
+    },
+
+    change(name, value) {
+      if (!shape.owned.includes(name) || Object.is((current as Mutable)[name], value)) return PASSED
+      if ((current.options as Mutable)[name] !== undefined) {
+        reportChange(name, value)
+        return PASSED
+      }
+      if (!commit({ ...current, [name]: value })) return PASSED
+
+      return dispatch(createInput(lifecycle.options, { changed: [name] }), undefined, false)
     },
 
     render(part, key) {

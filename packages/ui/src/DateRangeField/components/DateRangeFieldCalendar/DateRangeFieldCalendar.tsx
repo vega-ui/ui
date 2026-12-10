@@ -2,7 +2,7 @@ import { FC } from 'react';
 import { useTextFieldContext } from '../../../TextField/contexts';
 import { useSnapshot } from '../../../internals/widget';
 import { Calendar, CalendarProps, CalendarSize } from '../../../Calendar';
-import { usePopoverContext } from '../../../Popover';
+import { usePopoverInternalContext } from '../../../Popover/contexts';
 import { useDateRangeFieldContext } from '../../contexts';
 import { createInput } from '@vega-ui/core';
 import { PICK_VALUE } from '@vega-ui/widgets/date-range-field';
@@ -34,7 +34,7 @@ export const DateRangeFieldCalendar: FC<DateRangeFieldCalendarProps> = ({ onChan
   const { size } = useTextFieldContext()
   const { handle, max, min, calendar, locale, today, disabledDates, readOnly } = useDateRangeFieldContext()
   const date = useSnapshot(handle, (state) => state.value)
-  const popover = usePopoverContext()
+  const popover = usePopoverInternalContext()
   const open = useSnapshot(popover.handle, (state) => state.open)
 
   const onChangeValue = (range: [start: string, end: string]) => {

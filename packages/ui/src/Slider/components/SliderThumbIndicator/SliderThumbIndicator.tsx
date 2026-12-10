@@ -2,7 +2,7 @@
 
 import { FC, HTMLAttributes, Ref } from 'react';
 import { csx } from '@vega-ui/utils';
-import { useSliderContext } from '../../contexts';
+import { useSliderInternalContext } from '../../contexts';
 import style from './style.module.css'
 
 export interface SliderThumbIndicatorProps extends HTMLAttributes<HTMLDivElement> {
@@ -16,7 +16,7 @@ export interface SliderThumbIndicatorProps extends HTMLAttributes<HTMLDivElement
  *  hidden from assistive technologies and lets the pointer through to the native input,
  *  so it may contain any content. */
 export const SliderThumbIndicator: FC<SliderThumbIndicatorProps> = ({ className, ...props }) => {
-  const { orientation } = useSliderContext()
+  const { orientation } = useSliderInternalContext()
 
   return (
     <div

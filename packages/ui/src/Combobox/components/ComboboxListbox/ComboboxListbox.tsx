@@ -6,7 +6,7 @@ import { useMergeRefs } from '@vega-ui/hooks';
 import { comboboxWidget, LISTBOX } from '@vega-ui/widgets/combobox';
 import { useOutput } from '../../../internals/widget';
 import styles from './style.module.css';
-import { useComboboxContext } from '../../contexts';
+import { useComboboxInternalContext } from '../../contexts';
 
 export interface ComboboxListboxProps extends Omit<HTMLAttributes<HTMLDivElement>, 'id'> {
   /**
@@ -30,7 +30,7 @@ export const ComboboxListbox: FC<ComboboxListboxProps> = ({
   ref,
   ...props
 }) => {
-  const { handle, anchorName } = useComboboxContext()
+  const { handle, anchorName } = useComboboxInternalContext()
   const attrs = useOutput(handle, comboboxWidget.output.listbox)
   const mergedRef = useMergeRefs([handle.part(LISTBOX), ref])
 

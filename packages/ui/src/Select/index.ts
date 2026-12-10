@@ -7,5 +7,5 @@ export {
   SelectIcon, type SelectIconProps,
   SelectHiddenSelect, type SelectHiddenSelectProps,
 } from './components'
-export { useSelectContext } from './contexts'
+export { useSelectContext, type SelectContextState } from './contexts'
 export type { SelectSize, SelectVariant } from './types'

@@ -164,7 +164,7 @@ When to use:
 Composition notes:
 
 - children of `MonthPickerLayout` are rendered once per month inside a cell context
-- read the month with `useMonthPickerCellContext()`: `{ col, date, fields, label }`; `date` is the first day of the month
+- read the month with `useMonthPickerCellContext()`: `{ date, fields, label }`; `date` is the first day of the month
 - render the content inside `MonthPickerCell` so the cell keeps selection, focus, and disabled states
 - take month numbers from `label` or `fields`, never from the ISO `date` string; they differ in non-Gregorian calendars
 - look data up by `date`, which is the same in every calendar system

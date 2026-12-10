@@ -13,6 +13,7 @@ import {
   SelectOption,
   SelectValue,
 } from '../components';
+import { useSelectContext } from '../contexts';
 
 afterEach(cleanup);
 
@@ -244,6 +245,37 @@ describe('Select', () => {
   });
   
   describe('Edge Cases', () => {
+    it('clears the value from a part of the user through the context and leaves it to a controlling parent', async () => {
+      const onChangeValue = vi.fn();
+      const Clear = () => {
+        const { value, changeValue } = useSelectContext();
+        return <button onClick={() => changeValue(null)}>{`Clear ${value}`}</button>;
+      };
+      const ClearableSelect: FC<ComponentProps<typeof Select>> = (props) => (
+        <Select {...props} onChangeValue={onChangeValue}>
+          <SelectCombobox data-testid={TESTID_COMBOBOX}>
+            <SelectValue data-testid={TESTID_VALUE} placeholder={PLACEHOLDER} />
+          </SelectCombobox>
+          <Clear />
+          <SelectListbox data-testid={TESTID_LISTBOX}>
+            <SelectOption value={VALUE_MOSCOW}>{LABEL_MOSCOW}</SelectOption>
+          </SelectListbox>
+        </Select>
+      );
+      const r = render(<ClearableSelect defaultValue={VALUE_MOSCOW} />);
+
+      await userEvent.click(r.getByRole('button', { name: `Clear ${VALUE_MOSCOW}` }));
+
+      await expect.element(getValue(r)).toHaveTextContent(PLACEHOLDER);
+      expect(onChangeValue).toHaveBeenCalledExactlyOnceWith(null);
+
+      r.rerender(<ClearableSelect value={VALUE_MOSCOW} />);
+      await userEvent.click(r.getByRole('button', { name: `Clear ${VALUE_MOSCOW}` }));
+
+      expect(onChangeValue).toHaveBeenLastCalledWith(null);
+      await expect.element(getValue(r)).toHaveTextContent(LABEL_MOSCOW);
+    });
+
     it('hides a closing list at once where the browser cannot keep it in the top layer for the fade', async () => {
       document.documentElement.dataset.motion = '';
       onTestFinished(() => {

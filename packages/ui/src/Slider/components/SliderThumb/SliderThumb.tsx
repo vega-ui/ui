@@ -3,7 +3,7 @@
 import { FC, HTMLAttributes, Ref } from 'react';
 import { csx } from '@vega-ui/utils';
 import { useOutput } from '../../../internals/widget';
-import { SliderThumbProvider, useSliderContext } from '../../contexts';
+import { SliderThumbProvider, useSliderInternalContext } from '../../contexts';
 import { getThumbBounds, sliderWidget } from '@vega-ui/widgets/slider';
 import style from './style.module.css'
 
@@ -24,12 +24,12 @@ export interface SliderThumbProps extends HTMLAttributes<HTMLDivElement> {
  *  `<input type="range">` laid over the track between its neighbors, and a
  *  `SliderThumbIndicator` drawn at its value. */
 export const SliderThumb: FC<SliderThumbProps> = ({ index = 0, className, style: cssStyle, ...props }) => {
-  const { min, max, gap, values, handle } = useSliderContext()
+  const { min, max, gap, values, handle } = useSliderInternalContext()
   const [low, high] = getThumbBounds(values, index, { min, max, gap })
   const attrs = useOutput(handle, sliderWidget.output.thumb, index)
 
   return (
-    <SliderThumbProvider index={index} low={low} high={high}>
+    <SliderThumbProvider index={index} value={values[index]} low={low} high={high}>
       <div
         data-slider-thumb
         className={csx(style.thumb, className)}

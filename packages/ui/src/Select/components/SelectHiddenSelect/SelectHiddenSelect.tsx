@@ -1,6 +1,6 @@
 import { FC, FocusEvent, SelectHTMLAttributes } from 'react';
 import { VisuallyHidden } from '../../../VisuallyHidden';
-import { useSelectContext } from '../../contexts';
+import { useSelectInternalContext } from '../../contexts';
 
 export type SelectHiddenSelectProps = SelectHTMLAttributes<HTMLSelectElement>
 
@@ -11,7 +11,7 @@ export type SelectHiddenSelectProps = SelectHTMLAttributes<HTMLSelectElement>
  * value, so that forms submit it under `name`.
  */
 export const SelectHiddenSelect: FC<SelectHiddenSelectProps> = ({ onFocus: _onFocus, ...props }) => {
-  const { selected, disabled, focusCombobox } = useSelectContext()
+  const { selected, disabled, focusCombobox } = useSelectInternalContext()
   const value = selected ?? ''
 
   const onFocus = (event: FocusEvent<HTMLSelectElement>) => {

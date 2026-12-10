@@ -1,1 +1,1 @@
-export { useSegmentedControlContext, SegmentedControlProvider } from './context'
+export { useSegmentedControlContext, useSegmentedControlInternalContext, SegmentedControlProvider, type SegmentedControlContextState } from './context'

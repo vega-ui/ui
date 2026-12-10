@@ -170,7 +170,7 @@ When to use:
 Composition notes:
 
 - children of `YearPickerLayout` and `YearPickerScrollerLayout` are rendered once per year inside a cell context
-- read the year with `useYearPickerCellContext()`: `{ col, date, fields, label }`; `date` is the first day of the year
+- read the year with `useYearPickerCellContext()`: `{ date, fields, label }`; `date` is the first day of the year
 - render the content inside `YearPickerCell` so the cell keeps selection, focus, and disabled states
 - take year numbers from `label` or `fields`, never from the ISO `date` string; they differ in non-Gregorian calendars, and an era change gives two cells in one Gregorian year
 - look data up by `date`, which is the same in every calendar system

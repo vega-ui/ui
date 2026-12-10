@@ -1,1 +1,1 @@
-export { useSliderContext, SliderProvider } from './context'
+export { useSliderContext, useSliderInternalContext, type SliderContextState, SliderProvider } from './context'

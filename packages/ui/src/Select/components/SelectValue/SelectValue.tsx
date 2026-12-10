@@ -1,7 +1,7 @@
 import { FC, HTMLAttributes, Ref } from 'react';
 import { csx } from '@vega-ui/utils';
 import style from './style.module.css';
-import { useSelectContext } from '../../contexts';
+import { useSelectInternalContext } from '../../contexts';
 
 export interface SelectValueProps extends HTMLAttributes<HTMLSpanElement> {
   /**
@@ -33,7 +33,7 @@ export interface SelectValueProps extends HTMLAttributes<HTMLSpanElement> {
  * or when the content of an option should not be copied.
  */
 export const SelectValue: FC<SelectValueProps> = ({ className, placeholder, children, ref, ...props }) => {
-  const { selected, setValueElement } = useSelectContext()
+  const { selected, setValueElement } = useSelectInternalContext()
 
   const hasSelected = selected !== '' && selected !== null && selected !== undefined
   const hasPlaceholder = placeholder !== undefined

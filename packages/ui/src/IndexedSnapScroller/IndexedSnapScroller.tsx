@@ -111,7 +111,7 @@ export const IndexedSnapScroller: FC<PropsWithChildren<IndexedSnapScrollerProps>
   useImperativeHandle(apiRef, () => api, [api])
 
   return (
-    <SnapScrollerProvider handle={handle}>
+    <SnapScrollerProvider handle={handle} orientation='horizontal'>
       <div
         ref={mergedRef}
         tabIndex={-1}

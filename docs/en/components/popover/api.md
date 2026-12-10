@@ -88,6 +88,6 @@ Also accepts all `<button>` attributes.
 - A close made by the browser (outside click, `Escape`, a trigger click, another popover opening) is final, as a native popover cannot be kept open: a controlled popover stays hidden until `open` changes, so set `open={false}` in `onChangeOpen`. An open from the trigger is final the same way: a controlled popover stays shown until `open` changes, so set `open={true}` in `onChangeOpen`.
 - `PopoverClose` closes through the browser, so its close is final like a light dismiss.
 - The children of `PopoverContent` render once the browser shows the popover and stay until its closing animations end, so `autoFocus` inside works.
-- `usePopoverContext` is available for advanced wrappers: it returns the widget `handle` and `close()`, which closes the popover unless a controlled parent keeps `open`. It no longer exposes the floating-ui context and props.
+- `usePopoverContext` is available for advanced wrappers: it returns `{ open, placement, role, changeOpen }`, with `open` the open state, controlled or not. `changeOpen(open)` works like the parent changing a controlled `open`: an uncontrolled popover shows or hides and calls `onChangeOpen`; a controlled one only calls `onChangeOpen`, and the parent decides. Like a native property setter, it fires no DOM events. It no longer exposes the floating-ui context and props.
 - `PopoverContent` renders in the top layer via `popover="auto"`; no portal is needed.
 - A popover with a dimmed backdrop is a modal pattern: use `Dialog` or `Sheet` instead.

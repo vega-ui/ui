@@ -70,6 +70,28 @@ describe('Critical User Paths', () => {
 
     expect(widget.state.seen).toEqual([['page'], ['count', 'page']])
   })
+
+  it('changes an owned value from outside as a parent would: sets and reports it when uncontrolled, only reports it when controlled, and hands the change to the steps', () => {
+    const counted = state({ options: {}, owns: { count: controlled(0) }, internal: { seen: internal([] as (readonly string[] | undefined)[]) } })
+    const counter = defineWidget({
+      state: counted,
+      step: [(current, input) => (input.is(lifecycle.options) ? keep(counted.seen.set(current, [...current.seen, input.changed]), [act.restoreFocus()]) : undefined)],
+      output: {},
+    })
+    const onChangeCount = vi.fn()
+    const free = createWidget(counter, { onChangeCount }, { id: 'free' })
+
+    expect(free.change('count', 2).actions).toEqual([act.restoreFocus()])
+    expect(free.change('count', 2)).toMatchObject({ answer: 'pass' })
+    expect(free.state).toMatchObject({ count: 2, seen: [['count']] })
+    expect(onChangeCount).toHaveBeenCalledExactlyOnceWith(2)
+
+    const held = createWidget(counter, { count: 1, onChangeCount }, { id: 'held' })
+    held.change('count', 3)
+
+    expect(held.state).toMatchObject({ count: 1, seen: [] })
+    expect(onChangeCount).toHaveBeenLastCalledWith(3)
+  })
 })
 
 describe('Error handling', () => {

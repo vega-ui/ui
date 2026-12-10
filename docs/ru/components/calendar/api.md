@@ -362,14 +362,21 @@
 
 | Поле | Тип | Примечания |
 | --- | --- | --- |
+| `value` | `CalendarValue \| undefined` | Выбранное значение, контролируемое или нет. |
+| `focusedDate` | `string \| undefined` | День в фокусе, контролируемый или нет. |
+| `view` | `CalendarView` | Открытый вид, контролируемый или нет. |
+| `selection` | `CalendarSelection` | `selection` корня. |
+| `min`, `max` | `string \| undefined` | `min` и `max` корня. |
+| `disabled`, `readOnly` | `boolean` | `disabled` и `readOnly` корня. |
 | `today` | `string \| undefined` | Проп `today` или дата устройства после гидрации. |
-| `view` | `CalendarView` | Открытый вид. |
 | `locale`, `calendar` | `string`, `CalendarSystem` | Локаль и календарная система корня. |
-| `headingId` | `string \| undefined` | `id` элемента `CalendarHeading`. |
-| `changeFocusedDate(date)` | `(date: string) => void` | Переносит день в фокусе и вызывает `onChangeFocusedDate`. |
-| `toggleView(view)`, `closeView()`, `prev()`, `next()` | функции | Те же действия, что у кнопок видов и навигации. |
+| `size`, `variant` | `CalendarSize`, `CalendarVariant` | `size` и `variant` корня. |
+| `changeValue(value)` | `(value: CalendarValue) => void` | Выбирает, как при смене контролируемого `value`, и вызывает `onChangeValue`. |
+| `changeFocusedDate(date)` | `(date: string) => void` | Переносит день в фокусе, как при смене контролируемого `focusedDate`, и вызывает `onChangeFocusedDate`. |
+| `changeView(view)` | `(view: CalendarView) => void` | Открывает вид, как при смене контролируемого `view`, и вызывает `onChangeView`. |
+| `prev()`, `next()` | функции | Те же действия, что у кнопок навигации. |
 
-В нём только то, что меняется редко, поэтому шаблон ячейки, читающий из него `locale` или `calendar`, не перерисовывается при движении фокуса. День в фокусе, показанный месяц, точка Tab, `min`/`max` и отключённые дни в него не входят — части получают их внутри. `changeActiveDay`, `changePeriod` и `apiRef` пикеров из 2.x удалены: любая навигация — это `changeFocusedDate`.
+`changeValue`, `changeFocusedDate` и `changeView` работают так, будто родитель поменял контролируемый проп: неконтролируемый календарь принимает новое значение и вызывает колбэк; контролируемый только вызывает колбэк, а решает родитель. Как и запись нативного свойства, они не вызывают DOM-событий. Отключённые дни и точка Tab в контекст не входят — части получают их внутри. `changeActiveDay`, `changePeriod` и `apiRef` пикеров из 2.x удалены: любая навигация — это `changeFocusedDate`.
 
 ### `useCalendarWeekdayContext`
 
@@ -377,7 +384,6 @@
 
 | Поле | Тип | Примечания |
 | --- | --- | --- |
-| `col` | `number` | Индекс колонки в строке. |
 | `weekday` | `number` | День недели как в `Date#getDay()`: `0` — воскресенье, `6` — суббота. |
 | `label` | `string` | Название дня недели в локали корня. |
 
@@ -387,7 +393,6 @@
 
 | Поле | Тип | Примечания |
 | --- | --- | --- |
-| `col` | `number` | Индекс колонки в неделе. |
 | `date` | `string \| undefined` | День в формате ISO `YYYY-MM-DD`; `undefined` для пустой ячейки соседнего месяца. |
 | `fields` | `CalendarDateFields \| undefined` | День в календарной системе: `{ era?, year, month, day }`. |
 | `label` | `string` | Отформатированный номер дня в локали и календарной системе. |
@@ -395,7 +400,7 @@
 
 ### `useCalendarMonthContext` / `useCalendarYearContext`
 
-Месяц или год из окружающего шаблона `CalendarMonthsGrid` / `CalendarYearsGrid`: `col`, `date` (первый день месяца или года, ISO), `fields` и `label`.
+Месяц или год из окружающего шаблона `CalendarMonthsGrid` / `CalendarYearsGrid`: `date` (первый день месяца или года, ISO), `fields` и `label`.
 
 Берите номер дня, месяца или года из `label` или `fields`, а не из ISO-строки `date`: в негригорианских календарях они различаются.
 

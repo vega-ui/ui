@@ -1,1 +1,1 @@
-export { useTooltipContext, TooltipProvider } from './context'
+export { useTooltipContext, useTooltipInternalContext, type TooltipContextState, TooltipProvider } from './context'

@@ -1,1 +1,1 @@
-export { AvatarStackProvider, useAvatarStackContext } from './context'
+export { AvatarStackProvider, useAvatarStackContext, type AvatarStackContextState } from './context'

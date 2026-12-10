@@ -82,7 +82,7 @@ export const SnapScroller: FC<PropsWithChildren<SnapScrollerProps>> = ({
   useImperativeHandle(apiRef, () => api, [api])
 
   return (
-    <SnapScrollerProvider handle={handle}>
+    <SnapScrollerProvider handle={handle} orientation={orientation}>
       <div
         ref={mergedRef}
         className={csx(className, style.scrollView)}

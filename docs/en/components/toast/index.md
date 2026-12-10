@@ -268,7 +268,7 @@ export default function Recipe() {
 ## Optional Parts
 
 - `ToastClose`: a button that closes its toast after your `onClick`, or with `asChild` your own button, like an Undo or an icon dismiss button
-- `useToastContext()`: the content, the key, the place in the stack and `close()` of the toast, read in the template
+- `useToastContext()`: the content, the key and the place in the stack of the toast, read in the template
 
 ## Composition Order
 

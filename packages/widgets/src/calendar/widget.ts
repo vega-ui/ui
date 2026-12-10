@@ -12,7 +12,7 @@ import {
 import { clampDate, DateAvailability, getAvailableDate } from '../dates'
 import { FOCUS as FOCUS_GRID } from '../grid'
 import { SNAP_NEXT, SNAP_PREVIOUS } from '../snap-scroller'
-import { CalendarGranularity, CalendarView } from './types'
+import { CalendarGranularity, CalendarValue, CalendarView } from './types'
 
 export const PREVIOUS = command('previous')
 export const NEXT = command('next')
@@ -54,6 +54,7 @@ const createCalendarShape = () => state({
   owns: {
     view: controlled('day' as CalendarView),
     focusedDate: controlled(undefined as string | undefined),
+    value: controlled(undefined as CalendarValue),
   },
   internal: {
     focusedYear: internal(undefined as string | undefined),
@@ -323,7 +324,9 @@ export const createCalendar = () => {
     output: { previous: stepPart(-1), next: stepPart(1), monthView: viewPart('month'), yearView: viewPart('year') },
   })
 
-  return { ...widget, focusedOf, focusedYearOf, monthOf, requestedOf, focusesOf, mountedOf, baseOf, viewOf }
+  const valueOf = (state: State) => state.value
+
+  return { ...widget, focusedOf, focusedYearOf, monthOf, requestedOf, focusesOf, mountedOf, baseOf, viewOf, valueOf }
 }
 
 export type CalendarWidget = ReturnType<typeof createCalendar>

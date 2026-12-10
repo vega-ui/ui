@@ -4,8 +4,8 @@ import { createContext } from '../../../internals/context';
 import { PaginationSize, PaginationVariant } from '../../types';
 
 export interface PaginationContextState {
-  size?: PaginationSize
-  variant?: PaginationVariant
+  size: PaginationSize
+  variant: PaginationVariant
 }
 
 export const [PaginationProvider, usePaginationContext] = createContext<PaginationContextState>('PaginationContext', {

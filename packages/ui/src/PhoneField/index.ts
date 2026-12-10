@@ -1,5 +1,5 @@
 export { PhoneField, type PhoneFieldProps } from './PhoneField'
-export { usePhoneFieldContext } from './contexts'
+export { usePhoneFieldContext, type PhoneFieldContextState } from './contexts'
 export {
   PhoneFieldInput, type PhoneFieldInputProps,
   PhoneFieldSelect, type PhoneFieldSelectProps,

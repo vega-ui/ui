@@ -4,7 +4,7 @@ import { useOutput } from '../../../internals/widget';
 import style from '../../style.module.css';
 import { TextFieldInput, TextFieldInputProps } from '../../../TextField';
 import { csx } from '@vega-ui/utils';
-import { useNumberFieldContext } from '../../contexts';
+import { useNumberFieldInternalContext } from '../../contexts';
 import { defaultTextOf, numberFieldWidget } from '@vega-ui/widgets/number-field';
 
 export type NumberFieldInputProps = Omit<TextFieldInputProps, 'value' | 'defaultValue'>
@@ -21,7 +21,7 @@ export type NumberFieldInputProps = Omit<TextFieldInputProps, 'value' | 'default
  * `NumberFieldInput` is designed to be used only as a child of `NumberField`.
  */
 export const NumberFieldInput: FC<NumberFieldInputProps> = ({ ref, disabled, className, ...props }) => {
-  const { handle, disabled: _disabled } = useNumberFieldContext()
+  const { handle, disabled: _disabled } = useNumberFieldInternalContext()
   const [defaultValue] = useState(() => defaultTextOf(handle.instance.state))
   const attrs = useOutput(handle, numberFieldWidget.output.root)
   const mergedRef = useMergeRefs([handle.root, ref])

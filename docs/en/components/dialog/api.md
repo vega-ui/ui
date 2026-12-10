@@ -135,7 +135,7 @@ export default function CloseWithHandler() {
 
 ## `useDialogContext`
 
-Advanced hook for custom wrappers. Returns `{ handle }`, the widget handle of the dialog: read `open` with `useSnapshot(handle, (state) => state.open)`. For a close action use `DialogClose` with `asChild`.
+Advanced hook for custom wrappers. Returns `{ open, changeOpen }`: `open` is the open state, controlled or not. `changeOpen(open)` works like the parent changing a controlled `open`: an uncontrolled dialog opens or closes with its animation and calls `onChangeOpen`; a controlled one only calls `onChangeOpen`, and the parent decides. Like a native property setter, it fires no DOM events. For a close button use `DialogClose` with `asChild`.
 
 The handlers you pass run first: `event.preventDefault()` in `onClick` of `DialogTrigger` or `DialogClose`, or in `onCancel` or `onSubmit` of `DialogContent`, keeps the dialog as it is.
 

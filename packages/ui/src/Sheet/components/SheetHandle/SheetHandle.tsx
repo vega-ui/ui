@@ -3,7 +3,7 @@ import { FC, HTMLAttributes, MouseEvent, Ref } from 'react';
 import { createInput } from '@vega-ui/core';
 import { useSnapshot } from '../../../internals/widget';
 import { csx } from '@vega-ui/utils';
-import { useSheetContext } from '../../contexts';
+import { useSheetInternalContext } from '../../contexts';
 import { hasSnapPoints, NEXT_SNAP_POINT } from '@vega-ui/widgets/sheet';
 import style from './style.module.css'
 
@@ -21,7 +21,7 @@ export const SheetHandle: FC<SheetHandleProps> = ({
   onClick: _onClick,
   ...props
 }) => {
-  const { handle } = useSheetContext()
+  const { handle } = useSheetInternalContext()
   const resizable = useSnapshot(handle, hasSnapPoints)
 
   const onClick = (event: MouseEvent<HTMLButtonElement>) => {

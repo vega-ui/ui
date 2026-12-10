@@ -5,4 +5,4 @@ export {
   SheetHandle, type SheetHandleProps,
   SheetClose, type SheetCloseProps,
 } from './components'
-export { useSheetContext } from './contexts'
+export { useSheetContext, type SheetContextState } from './contexts'

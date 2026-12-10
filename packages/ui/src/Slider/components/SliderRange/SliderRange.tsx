@@ -2,7 +2,7 @@
 
 import { FC, HTMLAttributes, Ref } from 'react';
 import { csx } from '@vega-ui/utils';
-import { useSliderContext } from '../../contexts';
+import { useSliderInternalContext } from '../../contexts';
 import style from './style.module.css'
 
 export interface SliderRangeProps extends HTMLAttributes<HTMLDivElement> {
@@ -12,7 +12,7 @@ export interface SliderRangeProps extends HTMLAttributes<HTMLDivElement> {
 
 /** SliderRange fills the `SliderTrack` from `min` to the thumb, or between the first and the last thumbs. */
 export const SliderRange: FC<SliderRangeProps> = ({ className, ...props }) => {
-  const { orientation } = useSliderContext()
+  const { orientation } = useSliderInternalContext()
 
   return <div className={csx(style.range, className)} data-orientation={orientation} {...props} />
 }

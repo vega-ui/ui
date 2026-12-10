@@ -1,6 +1,6 @@
 import { FC } from 'react';
 import { Text, TextProps } from '../../../Text';
-import { useCalendarInternalContext, useCalendarWeekdayContext } from '../../contexts';
+import { useCalendarInternalContext, useCalendarWeekdayInternalContext } from '../../contexts';
 import { getWeekdayTextSize } from '../../helpers';
 import { csx } from '@vega-ui/utils';
 import { GridColumnHeader } from '../../../Grid';
@@ -14,7 +14,7 @@ export type CalendarWeekdayProps = TextProps
  * It is a `GridColumnHeader` of the day grid, excluded from the keyboard navigation.
  */
 export const CalendarWeekday: FC<CalendarWeekdayProps> = ({ children, className, ...props }) => {
-  const { col, label } = useCalendarWeekdayContext()
+  const { col, label } = useCalendarWeekdayInternalContext()
   const { size } = useCalendarInternalContext()
 
   return (

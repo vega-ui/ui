@@ -3,7 +3,7 @@
 import { ButtonHTMLAttributes, FC, MouseEvent, Ref } from 'react';
 import { createInput } from '@vega-ui/core';
 import { Slot } from '../../../Slot';
-import { useDrawerContext } from '../../contexts';
+import { useDrawerInternalContext } from '../../contexts';
 import { OPEN_DIALOG } from '@vega-ui/widgets/modal-dialog';
 
 export interface DrawerTriggerProps extends ButtonHTMLAttributes<HTMLButtonElement> {
@@ -26,7 +26,7 @@ export interface DrawerTriggerProps extends ButtonHTMLAttributes<HTMLButtonEleme
 export const DrawerTrigger: FC<DrawerTriggerProps> = ({ asChild, children, onClick: _onClick, ...props }) => {
   const Element = asChild ? Slot : 'button'
 
-  const { handle } = useDrawerContext()
+  const { handle } = useDrawerInternalContext()
 
   const onClick = (event: MouseEvent<HTMLButtonElement>) => {
     _onClick?.(event)

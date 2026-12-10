@@ -3,7 +3,7 @@ import { createCalendarDateFormatter, getCalendarYearsDistance } from '@vega-ui/
 import { createYearPickerGrid } from '../../helpers';
 import { YearPickerRowGroup, YearPickerRowGroupProps } from '../YearPickerRowGroup';
 import { YearPickerRow } from '../YearPickerRow';
-import { YearPickerCellProvider, useYearPickerContext } from '../../contexts';
+import { YearPickerCellProvider, useYearPickerInternalContext } from '../../contexts';
 
 export interface YearPickerLayoutProps extends YearPickerRowGroupProps {
   /**
@@ -67,7 +67,7 @@ export const YearPickerLayout: FC<YearPickerLayoutProps> = ({
   children,
   ...props
 }) => {
-  const { year, anchor, calendar, locale: contextLocale } = useYearPickerContext()
+  const { year, anchor, calendar, locale: contextLocale } = useYearPickerInternalContext()
   const locale = _locale ?? contextLocale
   const start = _start ?? anchor
 

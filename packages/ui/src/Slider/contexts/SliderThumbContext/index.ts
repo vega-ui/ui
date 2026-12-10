@@ -1,1 +1,1 @@
-export { useSliderThumbContext, SliderThumbProvider } from './context'
+export { useSliderThumbContext, useSliderThumbInternalContext, SliderThumbProvider, type SliderThumbContextState } from './context'

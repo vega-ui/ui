@@ -4,4 +4,4 @@ export {
   DrawerTrigger, type DrawerTriggerProps,
   DrawerClose, type DrawerCloseProps,
 } from './components'
-export { useDrawerContext } from './contexts'
+export { useDrawerContext, type DrawerContextState } from './contexts'

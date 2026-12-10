@@ -1,1 +1,1 @@
-export { useSwitchContext, SwitchProvider } from './context'
+export { useSwitchContext, type SwitchContextState, SwitchProvider } from './context'

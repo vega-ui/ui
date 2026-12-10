@@ -46,4 +46,4 @@ Also accepts all `<div>` attributes.
 
 - The visible root mostly provides size and variant context.
 - Checked and disabled semantics typically live on `SwitchInput`.
-- `useSwitchContext` is available for advanced wrappers and custom compositions.
+- `useSwitchContext` returns `{ size, variant }` of the root for advanced wrappers and custom compositions.

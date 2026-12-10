@@ -6,5 +6,5 @@ export {
   SliderThumbInput, type SliderThumbInputProps,
   SliderThumbIndicator, type SliderThumbIndicatorProps,
 } from './components'
-export { useSliderContext, useSliderThumbContext } from './contexts'
+export { useSliderContext, type SliderContextState, useSliderThumbContext, type SliderThumbContextState } from './contexts'
 export type { SliderSize, SliderVariant, SliderOrientation } from './types'

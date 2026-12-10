@@ -119,7 +119,7 @@ export default function MinimalComposition() {
 
 ## `useDrawerContext`
 
-Returns `{ handle, position }` for advanced wrappers and custom controls: `useSnapshot(handle, (state) => state.open)` reads the open state. The user's `onClick` of `DrawerTrigger` and `DrawerClose`, and `onCancel` and `onSubmit` of `DrawerContent`, run first, so `event.preventDefault()` in them keeps the drawer as it is.
+Returns `{ open, position, changeOpen }` for advanced wrappers and custom controls: `open` is the open state, controlled or not, and `position` the side of the drawer. `changeOpen(open)` works like the parent changing a controlled `open`: an uncontrolled drawer opens or closes with its animation and calls `onChangeOpen`; a controlled one only calls `onChangeOpen`, and the parent decides. Like a native property setter, it fires no DOM events. The user's `onClick` of `DrawerTrigger` and `DrawerClose`, and `onCancel` and `onSubmit` of `DrawerContent`, run first, so `event.preventDefault()` in them keeps the drawer as it is.
 
 ## Types
 

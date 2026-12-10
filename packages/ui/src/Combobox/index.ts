@@ -5,6 +5,6 @@ export {
   ComboboxListbox, type ComboboxListboxProps,
   ComboboxTrigger, type ComboboxTriggerProps,
 } from './components'
-export { useComboboxContext } from './contexts'
+export { useComboboxContext, type ComboboxContextState } from './contexts'
 export type { ComboboxSize } from './types'
 export type { ComboboxAutocomplete } from '@vega-ui/widgets/combobox'

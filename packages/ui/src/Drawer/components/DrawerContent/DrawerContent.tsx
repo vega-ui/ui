@@ -7,7 +7,7 @@ import { useSnapshot } from '../../../internals/widget';
 import { DIALOG, isMounted, isRendered, ModalDialogClosedBy } from '@vega-ui/widgets/modal-dialog';
 import { drawerWidget } from '@vega-ui/widgets/drawer';
 import style from './style.module.css'
-import { useDrawerContext } from '../../contexts';
+import { useDrawerInternalContext } from '../../contexts';
 
 export interface DrawerContentProps extends DialogHTMLAttributes<HTMLDialogElement> {
   /**
@@ -42,7 +42,7 @@ export const DrawerContent: FC<DrawerContentProps> = ({
   style: _style,
   ...props
 }) => {
-  const { handle, position } = useDrawerContext()
+  const { handle, position } = useDrawerInternalContext()
   const mounted = useSnapshot(handle, isMounted)
   const rendered = useSnapshot(handle, isRendered)
   const mergedRef = useMergeRefs([handle.rootAt(DIALOG, drawerWidget.output.dialog), ref])

@@ -117,6 +117,7 @@ export const NumberField: FC<NumberFieldProps> = ({
       isMin={isMin}
       max={max}
       min={min}
+      step={step}
       disabled={disabled}
     >
       <TextField

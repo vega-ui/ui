@@ -3,7 +3,7 @@ import { useMergeRefs } from '@vega-ui/hooks';
 import { Button, ButtonProps, ButtonShape } from '../../../Button';
 import { useTextFieldContext } from '../../../TextField/contexts';
 import { useOutput } from '../../../internals/widget';
-import { usePasswordFieldContext } from '../../contexts';
+import { usePasswordFieldInternalContext } from '../../contexts';
 import { passwordFieldWidget, TOGGLE } from '@vega-ui/widgets/password-field';
 import style from './style.module.css';
 import { csx } from '@vega-ui/utils';
@@ -15,7 +15,7 @@ export type PasswordFieldToggleProps = ButtonProps
  */
 export const PasswordFieldToggle: FC<PasswordFieldToggleProps & ButtonShape> = ({ ref, disabled, className, children, type = 'button', ...props }) => {
   const { size } = useTextFieldContext()
-  const { handle, disabled: _disabled } = usePasswordFieldContext()
+  const { handle, disabled: _disabled } = usePasswordFieldInternalContext()
   const attrs = useOutput(handle, passwordFieldWidget.output.toggle)
   const mergedRef = useMergeRefs([handle.part(TOGGLE), ref])
 

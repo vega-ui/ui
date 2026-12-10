@@ -4,7 +4,7 @@ import { useCallback, useId } from 'react';
 import { useMergeRefs } from '@vega-ui/hooks';
 import { useOutput } from '../../../internals/widget';
 import { Option, OptionProps } from '../../../Option';
-import { useListboxContext } from '../../contexts'
+import { useListboxInternalContext } from '../../contexts'
 import { optionPart } from '@vega-ui/widgets/listbox';
 
 export interface ListboxOptionProps<Value> extends Omit<OptionProps, 'id' | 'selected' | 'active'> {
@@ -28,7 +28,7 @@ export const ListboxOption = <Value extends string | number>({
   ref,
   ...props
 }: ListboxOptionProps<Value>) => {
-  const { handle, size: listSize, disabled: listDisabled, option = optionPart } = useListboxContext()
+  const { handle, size: listSize, disabled: listDisabled, option = optionPart } = useListboxInternalContext()
   const key = useId()
   const optionDisabled = disabled || listDisabled
   const register = useCallback(

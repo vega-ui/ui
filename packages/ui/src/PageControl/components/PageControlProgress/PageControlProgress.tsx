@@ -2,7 +2,7 @@ import { FC, Ref, CSSProperties } from 'react';
 import style from './style.module.css'
 import { PageControlItem, PageControlItemProps } from '../PageControlItem';
 import { csx } from '@vega-ui/utils';
-import { usePageControlContext } from '../../contexts';
+import { usePageControlInternalContext } from '../../contexts';
 import { PageControlSize } from '../../types';
 
 export interface PageControlProgressProps extends PageControlItemProps {
@@ -45,7 +45,7 @@ export const PageControlProgress: FC<PageControlProgressProps> = ({
   style: _style,
   ...props
 }) => {
-  const { size: _size } = usePageControlContext()
+  const { size: _size } = usePageControlInternalContext()
 
   return (
     <PageControlItem

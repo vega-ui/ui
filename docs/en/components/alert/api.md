@@ -76,4 +76,4 @@ Also accepts all `<span>` attributes.
 
 - `Alert` is stateless from the component API perspective.
 - Consumer state usually decides whether the alert is rendered, dismissed, or replaced.
-- `useAlertContext` is available for advanced wrappers and custom child parts.
+- `useAlertContext` returns `{ variant, appearance }` of the root for advanced wrappers and custom child parts.

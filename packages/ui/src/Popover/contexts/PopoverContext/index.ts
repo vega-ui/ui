@@ -1,1 +1,1 @@
-export { usePopoverContext, PopoverProvider } from './context'
+export { usePopoverContext, usePopoverInternalContext, type PopoverContextState, PopoverProvider } from './context'

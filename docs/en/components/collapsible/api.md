@@ -54,4 +54,4 @@ Also accepts all `<button>` attributes.
 - `aria-expanded` on the trigger and `data-open` on the content follow what is shown, not the raw `open`: they change once the content starts to open or close.
 - Collapsed content has `hidden="until-found"`. When find in page reveals it, the section opens without animation, `onChangeOpen` is called with `true`, and the section stays open even if a controlled parent keeps `open` false, until the parent passes a new `open`.
 - The trigger runs your `onClick` first: `event.preventDefault()` in it keeps the section as it is.
-- `useCollapsibleContext` returns `{ handle }`, the widget handle of the section, for advanced wrappers and custom compositions.
+- `useCollapsibleContext` returns `{ open, changeOpen }` for advanced wrappers and custom compositions: `open` is the open state, controlled or not. `changeOpen(open)` works like the parent changing a controlled `open`: an uncontrolled section opens or closes with its animation and calls `onChangeOpen`; a controlled one only calls `onChangeOpen`, and the parent decides. Like a native property setter, it fires no DOM events.

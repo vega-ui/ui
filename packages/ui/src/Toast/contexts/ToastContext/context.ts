@@ -1,10 +1,6 @@
 'use client';
 
-import { useCallback } from 'react';
-import { createInput } from '@vega-ui/core';
-import { CLOSE_TOAST } from '@vega-ui/widgets/toast';
 import { createContext } from '../../../internals/context';
-import { useToastRegionContext } from '../ToastRegionContext';
 
 export interface ToastItemContextState {
   toastKey: string
@@ -19,8 +15,6 @@ export interface ToastContextState<Content> {
   content: Content
   /** The place of the toast in the stack, 0 for the newest. */
   index: number
-  /** Closes the toast, like a ToastClose. */
-  close(): void
 }
 
 export const [ToastItemProvider, useToastItemContext] = createContext<ToastItemContextState>('ToastContext', {
@@ -30,9 +24,7 @@ export const [ToastItemProvider, useToastItemContext] = createContext<ToastItemC
 })
 
 export const useToastContext = <Content = unknown>(): ToastContextState<Content> => {
-  const { handle } = useToastRegionContext()
   const { toastKey, content, index } = useToastItemContext()
-  const close = useCallback(() => void handle.send(createInput(CLOSE_TOAST, { key: toastKey })), [handle, toastKey])
 
-  return { key: toastKey, content: content as Content, index, close }
+  return { key: toastKey, content: content as Content, index }
 }

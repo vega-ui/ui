@@ -1,6 +1,6 @@
 import { FC, PropsWithChildren } from 'react';
 import { addCalendarMonths, getCalendarMonthsDistance } from '@vega-ui/i18n';
-import { DayPickerScrollerProvider, useDayPickerContext } from '../../contexts';
+import { DayPickerScrollerProvider, useDayPickerInternalContext } from '../../contexts';
 import { IndexedSnapScroller, type IndexedSnapScrollerProps } from '../../../IndexedSnapScroller';
 
 export interface DayPickerScrollerProps extends IndexedSnapScrollerProps {
@@ -26,7 +26,7 @@ export const DayPickerScroller: FC<PropsWithChildren<DayPickerScrollerProps>> = 
   onScrollSnapChanging: _onScrollSnapChanging,
   ...props
 }) => {
-  const { month, anchor: referenceMonth, calendar, show } = useDayPickerContext()
+  const { month, anchor: referenceMonth, calendar, show } = useDayPickerInternalContext()
   if (referenceMonth === undefined || month === undefined) return null
 
   const onSnapChanging = (element: HTMLElement, index: number) => {

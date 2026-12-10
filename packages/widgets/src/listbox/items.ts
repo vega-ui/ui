@@ -12,7 +12,7 @@ export interface ListboxItemData {
 export type ListboxEntry = Entry<string, ListboxItemData>
 
 export interface ListboxState extends Browser, Identified {
-  readonly options: { readonly items: readonly ListboxEntry[] }
+  readonly options: { readonly items: readonly ListboxEntry[]; readonly value?: ListboxSelected }
   readonly collection: Collection<string>
   readonly timers: ReadonlyMap<string, number>
   readonly value: ListboxSelected

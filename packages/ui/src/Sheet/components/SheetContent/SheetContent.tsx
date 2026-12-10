@@ -7,7 +7,7 @@ import { csx } from '@vega-ui/utils';
 import { useMergeRefs } from '@vega-ui/hooks';
 import { useSnapshot } from '../../../internals/widget';
 import { DIALOG, isMounted, isRendered, ModalDialogClosedBy } from '@vega-ui/widgets/modal-dialog';
-import { useSheetContext } from '../../contexts';
+import { useSheetInternalContext } from '../../contexts';
 import { MEASURE_SHEET, sheetWidget, SURFACE } from '@vega-ui/widgets/sheet';
 import styles from './style.module.css'
 
@@ -45,7 +45,7 @@ export const SheetContent: FC<SheetContentProps> = ({
   style,
   ...props
 }) => {
-  const { handle } = useSheetContext()
+  const { handle } = useSheetInternalContext()
   const mounted = useSnapshot(handle, isMounted)
   const rendered = useSnapshot(handle, isRendered)
   const [dialog, setDialog] = useState<HTMLDialogElement | null>(null)

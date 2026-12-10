@@ -4,11 +4,6 @@ import { createContext } from '../../../internals/context';
 
 export interface CalendarWeekdayContextData {
   /**
-   * Column index within the row of weekdays.
-   */
-  col: number
-
-  /**
    * Day of the week as in `Date#getDay()`: 0 is Sunday, 6 is Saturday.
    */
   weekday: number
@@ -19,12 +14,18 @@ export interface CalendarWeekdayContextData {
   label: string
 }
 
+export interface CalendarWeekdayInternalContextData extends CalendarWeekdayContextData {
+  col: number
+}
+
 /**
  * The weekday of the surrounding `CalendarWeekday` template: its column, day
  * of the week and the formatted name.
  */
-export const [CalendarWeekdayProvider, useCalendarWeekdayContext] = createContext<CalendarWeekdayContextData>('CalendarWeekdayContext', {
+export const [CalendarWeekdayProvider, useCalendarWeekdayInternalContext] = createContext<CalendarWeekdayInternalContextData>('CalendarWeekdayContext', {
   col: 0,
   weekday: 0,
   label: '',
 })
+
+export const useCalendarWeekdayContext = (): CalendarWeekdayContextData => useCalendarWeekdayInternalContext()

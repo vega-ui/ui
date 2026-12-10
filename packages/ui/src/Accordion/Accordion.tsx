@@ -69,7 +69,7 @@ export const Accordion: FC<AccordionProps> = ({
   }, widgetEnvironment)
 
   return (
-    <AccordionProvider handle={handle} size={size}>
+    <AccordionProvider handle={handle} size={size} multiple={multiple}>
       <ul {...props} className={csx(className, style.accordion)}>
         {children}
       </ul>

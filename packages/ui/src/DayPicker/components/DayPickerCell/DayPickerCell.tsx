@@ -1,6 +1,6 @@
 import { FC } from 'react';
 import { DayPickerItem, DayPickerItemProps } from '../DayPickerItem';
-import { useDayPickerCellContext } from '../../contexts';
+import { useDayPickerCellInternalContext } from '../../contexts';
 
 export type DayPickerCellProps = Omit<DayPickerItemProps, 'col' | 'value'>
 
@@ -10,7 +10,7 @@ export type DayPickerCellProps = Omit<DayPickerItemProps, 'col' | 'value'>
  * layout's children with custom content inside. Today has `aria-current="date"`.
  */
 export const DayPickerCell: FC<DayPickerCellProps> = ({ children, ...props }) => {
-  const { col, date, label, inMonth, isToday } = useDayPickerCellContext()
+  const { col, date, label, inMonth, isToday } = useDayPickerCellInternalContext()
 
   return (
     <DayPickerItem

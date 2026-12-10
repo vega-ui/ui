@@ -3,7 +3,7 @@ import { createInput } from '@vega-ui/core';
 import { useOutput, useSnapshot } from '../../../internals/widget';
 import style from './style.module.css';
 import { csx } from '@vega-ui/utils';
-import { usePinFieldContext } from '../../contexts';
+import { usePinFieldInternalContext } from '../../contexts';
 import { SELECT_SLOT, slotGlyphOf, slotPart } from '@vega-ui/widgets/pin-field';
 
 export interface PinFieldSlotProps extends HTMLAttributes<HTMLDivElement> {
@@ -20,7 +20,7 @@ export const PinFieldSlot: FC<PinFieldSlotProps> = ({
   onPointerDown: _onPointerDown,
   ...props
 }) => {
-  const { handle, placeholder, size } = usePinFieldContext()
+  const { handle, placeholder, size } = usePinFieldInternalContext()
   const attrs = useOutput(handle, slotPart, index)
   const glyph = useSnapshot(handle, (state) => slotGlyphOf(state, index))
 

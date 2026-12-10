@@ -5,7 +5,7 @@ import { useMergeRefs } from '@vega-ui/hooks';
 import { comboboxWidget, INPUT } from '@vega-ui/widgets/combobox';
 import { useOutput } from '../../../internals/widget';
 import { TextFieldInput, TextFieldInputProps } from '../../../TextField';
-import { useComboboxContext } from '../../contexts';
+import { useComboboxInternalContext } from '../../contexts';
 
 export type ComboboxInputProps = TextFieldInputProps
 
@@ -16,7 +16,7 @@ export type ComboboxInputProps = TextFieldInputProps
  * Picking an option writes the option label and fires `input`, so `onChange` receives it.
  */
 export const ComboboxInput: FC<ComboboxInputProps> = ({ ref, ...props }) => {
-  const { handle } = useComboboxContext()
+  const { handle } = useComboboxInternalContext()
   const attrs = useOutput(handle, comboboxWidget.output.input)
   const mergedRef = useMergeRefs([handle.part(INPUT), ref])
 

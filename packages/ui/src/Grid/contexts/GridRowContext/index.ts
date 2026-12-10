@@ -1,1 +1,1 @@
-export { useGridRowContext, GridRowProvider } from './context'
+export { useGridRowContext, type GridRowContextState, GridRowProvider } from './context'
