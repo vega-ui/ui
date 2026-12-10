@@ -106,6 +106,11 @@ describe('Error handling', () => {
 })
 
 describe('Edge Cases', () => {
+  it('takes a value with seconds equal to max without them as within max', () => {
+    expect(invalidityOf(simulateDateTime({ value: '2026-01-15T18:00:00', max: '2026-01-15T18:00' }).state)).toBeUndefined()
+    expect(invalidityOf(simulateDateTime({ value: '2026-01-15T18:00', min: '2026-01-15T18:00:00' }).state)).toBeUndefined()
+  })
+
   it('stops the arrows at min and max', () => {
     const dateTimeField = simulateDateTime({ defaultValue: '2026-03-15T09:30', min: '2026-03-15T09:00', max: '2026-03-15T10:00' })
 
