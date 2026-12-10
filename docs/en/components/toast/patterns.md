@@ -254,7 +254,7 @@ Composition notes:
 
 - A short message without an action: about 4 to 6 seconds, longer for longer text.
 - A toast with an action, like Undo: long enough to read it and reach the action, 6 to 10 seconds.
-- An error, or anything the user must act on: no `timeout`, and `role="alert"` on `Toast`. It stays until the user closes it, retries or fixes the cause.
+- An error, or anything the user must act on: no `timeout`, in a `ToastRegion` with `aria-live="assertive"`. It stays until the user closes it, retries or fixes the cause.
 - The timers already wait for the user: see [Timers That Wait For The User](#timers-that-wait-for-the-user).
 
 Trade-offs:
@@ -270,12 +270,12 @@ When to use:
 Composition notes:
 
 - Show the failure in place too, like a red "Failed" with Retry in the row of the file.
-- Add the toast without `timeout`, with `role="alert"` and an `aria-labelledby` that points at its title.
+- Add the toast without `timeout` to a `ToastRegion` of its own with `aria-live="assertive"`, with an `aria-labelledby` that points at its title.
 - Put the recovery action, like Try again, into the toast as a `ToastClose`, and close the toast with `queue.close(key)` when the user retries from the row.
 
 Trade-offs:
 
-- An alert interrupts the screen reader, so keep it for what is urgent; news that can wait stays a `role="status"`.
+- An assertive region interrupts the screen reader, so keep it for what is urgent; news that can wait goes to the polite region. Two regions at the same `placement` stack over each other, so give the urgent one its own.
 
 <!-- example: toast/upload-error.tsx -->
 ```tsx
@@ -336,7 +336,7 @@ function UploadErrorToast() {
   const titleId = useId();
 
   return (
-    <Toast role='alert' aria-labelledby={titleId} style={{ display: 'flex', alignItems: 'center', gap: 'var(--spacing-4)' }}>
+    <Toast aria-labelledby={titleId} style={{ display: 'flex', alignItems: 'center', gap: 'var(--spacing-4)' }}>
       <span
         aria-hidden='true'
         style={{
@@ -495,7 +495,7 @@ export default function UploadErrorExample() {
           })}
         </ul>
       </section>
-      <ToastRegion queue={uploadToasts} aria-label='Notifications'>
+      <ToastRegion queue={uploadToasts} aria-label='Upload errors' aria-live='assertive'>
         <UploadErrorToast />
       </ToastRegion>
     </div>

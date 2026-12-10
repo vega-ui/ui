@@ -55,7 +55,7 @@ function UploadErrorToast() {
   const titleId = useId();
 
   return (
-    <Toast role='alert' aria-labelledby={titleId} style={{ display: 'flex', alignItems: 'center', gap: 'var(--spacing-4)' }}>
+    <Toast aria-labelledby={titleId} style={{ display: 'flex', alignItems: 'center', gap: 'var(--spacing-4)' }}>
       <span
         aria-hidden='true'
         style={{
@@ -214,7 +214,7 @@ export default function UploadErrorExample() {
           })}
         </ul>
       </section>
-      <ToastRegion queue={uploadToasts} aria-label='Notifications'>
+      <ToastRegion queue={uploadToasts} aria-label='Upload errors' aria-live='assertive'>
         <UploadErrorToast />
       </ToastRegion>
     </div>

@@ -77,7 +77,7 @@ export default function MinimalComposition() {
 
 ## Your Own Component
 
-The minimal composition above shows the parts in place. In an app, make the queue once in a module of its own, like `toasts.ts`, compose the template once with your icon set, and render the region once near the root, so any screen, store or request handler shows a toast with `notices.add()`. `notices` is the queue of `Notice` objects. `MyToastRegion` passes its props to `ToastRegion`, including the `aria-label` of the region, and renders `MyToast` as the template. `MyToast` reads the toast with `useToastContext()`, names it by its title with `aria-labelledby`, makes an error a `role="alert"`, renders the action of the notice as a `ToastClose` that runs it and closes the toast, and an icon dismiss button that takes its `aria-label` from the `dismissLabel` prop. See [Component recipes](../../recipes.md).
+The minimal composition above shows the parts in place. In an app, make the queue once in a module of its own, like `toasts.ts`, compose the template once with your icon set, and render the region once near the root, so any screen, store or request handler shows a toast with `notices.add()`. `notices` is the queue of `Notice` objects. `MyToastRegion` passes its props to `ToastRegion`, including the `aria-label` of the region, and renders `MyToast` as the template. `MyToast` reads the toast with `useToastContext()`, names it by its title with `aria-labelledby`, renders the action of the notice as a `ToastClose` that runs it and closes the toast, and an icon dismiss button that takes its `aria-label` from the `dismissLabel` prop. See [Component recipes](../../recipes.md).
 
 <!-- example: toast/recipe.tsx -->
 ```tsx
@@ -155,11 +155,7 @@ function MyToast({ dismissLabel }: { dismissLabel: string }) {
   );
 
   return (
-    <Toast
-      role={content.tone === 'error' ? 'alert' : 'status'}
-      aria-labelledby={titleId}
-      style={{ display: 'flex', alignItems: 'center', gap: 'var(--spacing-4)' }}
-    >
+    <Toast aria-labelledby={titleId} style={{ display: 'flex', alignItems: 'center', gap: 'var(--spacing-4)' }}>
       {content.tone && <ToneIcon tone={content.tone} large={Boolean(content.description)} />}
       <div style={{ display: 'grid', flex: 1, minWidth: 0, paddingBlock: 'var(--spacing-2)' }}>
         <Text id={titleId} size={2} fontWeight={500}>{content.title}</Text>
@@ -263,7 +259,7 @@ export default function Recipe() {
 
 - `createToastQueue()`: the queue, made once outside React; `add(content, { timeout })` shows a toast and returns its key, `close(key)` closes it
 - `ToastRegion`: the named `role="region"` live region in the top layer that shows the toasts of the queue, rendered once
-- `Toast`: one toast, the root of the template, a `role="status"` by default
+- `Toast`: one toast, the root of the template, read through the live region of `ToastRegion`
 
 ## Optional Parts
 
@@ -280,7 +276,7 @@ export default function Recipe() {
 
 ## Variants
 
-- `role="status"` (the default) for news that can wait, `role="alert"` for an urgent toast, like an error
+- A polite region for news that can wait, and a second `ToastRegion` with `aria-live="assertive"` and its own `placement` for urgent toasts, like errors
 - With `timeout` in `add()` the toast closes by itself; without it the toast stays until it is closed. There is no default timeout.
 - `placement` on the region: `top-start`, `top`, `top-end` (the default), `bottom-start`, `bottom` or `bottom-end`; at the start and the end they follow the direction of the page, and on a screen up to 40rem wide they are always centered
 - `limit` on the region: how many of the newest toasts are shown at once, 3 by default

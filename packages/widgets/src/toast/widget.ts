@@ -451,7 +451,7 @@ export const toastRegionWidget = defineWidget({
       ([expanded]) => ({ role: 'region', 'aria-live': 'polite', 'aria-relevant': 'additions text', popover: 'manual', 'data-expanded': expanded || undefined }),
     ),
     toast: {
-      ...toastRegionShape.part(() => [] as const, () => ({ role: 'status', 'aria-atomic': true })),
+      ...toastRegionShape.part(() => [] as const, () => ({ 'aria-atomic': true })),
       live: toastRegionShape.part(
         (state, toastKey) => {
           const index = indexOf(state, toastKey)

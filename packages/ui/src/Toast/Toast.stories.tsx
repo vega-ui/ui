@@ -63,7 +63,7 @@ const Notification = () => {
   const actionAside = content.description ? undefined : content.action
 
   return (
-    <Toast role={content.tone === 'error' ? 'alert' : 'status'} aria-labelledby={titleId} style={{ display: 'flex', alignItems: 'center', gap: 'var(--spacing-4)' }}>
+    <Toast aria-labelledby={titleId} style={{ display: 'flex', alignItems: 'center', gap: 'var(--spacing-4)' }}>
       {content.tone && <ToneIcon tone={content.tone} large={Boolean(content.description)} />}
       <div style={{ display: 'grid', flex: 1, minWidth: 0, paddingBlock: 'var(--spacing-2)' }}>
         <Text id={titleId} size={2} fontWeight={500}>{content.title}</Text>

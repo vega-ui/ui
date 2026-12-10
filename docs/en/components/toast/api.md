@@ -19,7 +19,7 @@ The toasts start at the queue and `ToastRegion`, which you render once; `Toast` 
 Also accepts all HTML attributes.
 <!-- AUTO-GENERATED:PART_API:ToastRegion:end -->
 
-- A `<section role="region" aria-live="polite" aria-relevant="additions text" popover="manual">`, rendered into a container of its own at the end of `<body>` and shown in the top layer before the first toast. Name it with `aria-label`.
+- A `<section role="region" aria-live="polite" aria-relevant="additions text" popover="manual">`, rendered into a container of its own at the end of `<body>` and shown in the top layer before the first toast. Name it with `aria-label`, and pass `aria-live="assertive"` for a region of urgent toasts.
 - Over an open modal `<dialog>` it moves its container into the topmost one, and back when the dialog closes, so the toasts stay above the dialog and take the pointer and the focus.
 - `data-expanded` is present while the pointer or the focus is on the toasts.
 - `limit` and `swipeDirections` can change at any time; a lower `limit` sends the older shown toasts back to wait.
@@ -34,7 +34,7 @@ Also accepts all HTML attributes.
 Also accepts all `<div>` attributes.
 <!-- AUTO-GENERATED:ROOT_API:end -->
 
-- A `<div role="status" aria-atomic="true">`; pass `role="alert"` for an urgent toast.
+- A `<div aria-atomic="true">` with no role of its own: the screen reader reads it through the live region of `ToastRegion`.
 - It must be the root of the template, and it reads its toast from the region: a `Toast` rendered outside a `ToastRegion` shows nothing useful.
 
 ## Child Parts API

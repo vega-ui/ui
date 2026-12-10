@@ -77,7 +77,7 @@ export default function MinimalComposition() {
 
 ## Свой компонент
 
-Минимальная композиция выше показывает части на месте. В приложении создайте очередь один раз в отдельном модуле, например `toasts.ts`, соберите шаблон один раз со своим набором иконок и отрендерите область один раз рядом с корнем, чтобы любой экран, стор или обработчик запроса показывал тост через `notices.add()`. `notices` — очередь объектов `Notice`. `MyToastRegion` передаёт свои пропсы в `ToastRegion`, включая `aria-label` области, и рендерит `MyToast` как шаблон. `MyToast` читает тост через `useToastContext()`, называет его по заголовку через `aria-labelledby`, делает ошибку `role="alert"`, рендерит действие уведомления как `ToastClose`, который выполняет его и закрывает тост, и кнопку закрытия с иконкой, которая берёт `aria-label` из пропа `dismissLabel`. См. [Рецепты компонентов](../../recipes.md).
+Минимальная композиция выше показывает части на месте. В приложении создайте очередь один раз в отдельном модуле, например `toasts.ts`, соберите шаблон один раз со своим набором иконок и отрендерите область один раз рядом с корнем, чтобы любой экран, стор или обработчик запроса показывал тост через `notices.add()`. `notices` — очередь объектов `Notice`. `MyToastRegion` передаёт свои пропсы в `ToastRegion`, включая `aria-label` области, и рендерит `MyToast` как шаблон. `MyToast` читает тост через `useToastContext()`, называет его по заголовку через `aria-labelledby`, рендерит действие уведомления как `ToastClose`, который выполняет его и закрывает тост, и кнопку закрытия с иконкой, которая берёт `aria-label` из пропа `dismissLabel`. См. [Рецепты компонентов](../../recipes.md).
 
 <!-- example: toast/recipe.tsx -->
 ```tsx
@@ -155,11 +155,7 @@ function MyToast({ dismissLabel }: { dismissLabel: string }) {
   );
 
   return (
-    <Toast
-      role={content.tone === 'error' ? 'alert' : 'status'}
-      aria-labelledby={titleId}
-      style={{ display: 'flex', alignItems: 'center', gap: 'var(--spacing-4)' }}
-    >
+    <Toast aria-labelledby={titleId} style={{ display: 'flex', alignItems: 'center', gap: 'var(--spacing-4)' }}>
       {content.tone && <ToneIcon tone={content.tone} large={Boolean(content.description)} />}
       <div style={{ display: 'grid', flex: 1, minWidth: 0, paddingBlock: 'var(--spacing-2)' }}>
         <Text id={titleId} size={2} fontWeight={500}>{content.title}</Text>
@@ -263,7 +259,7 @@ export default function Recipe() {
 
 - `createToastQueue()`: очередь, созданная один раз вне React; `add(content, { timeout })` показывает тост и возвращает его ключ, `close(key)` закрывает его
 - `ToastRegion`: именованная live-область `role="region"` в верхнем слое, которая показывает тосты очереди; рендерится один раз
-- `Toast`: один тост, корень шаблона, по умолчанию `role="status"`
+- `Toast`: один тост, корень шаблона, который читается через живую область `ToastRegion`
 
 ## Необязательные части
 
@@ -280,7 +276,7 @@ export default function Recipe() {
 
 ## Варианты
 
-- `role="status"` (по умолчанию) для новостей, которые могут подождать, `role="alert"` для срочного тоста, например ошибки
+- Вежливая область для новостей, которые могут подождать, и вторая `ToastRegion` с `aria-live="assertive"` и своим `placement` для срочных тостов, например ошибок
 - С `timeout` в `add()` тост закрывается сам; без него он остаётся, пока его не закроют. Таймаута по умолчанию нет.
 - `placement` у области: `top-start`, `top`, `top-end` (по умолчанию), `bottom-start`, `bottom` или `bottom-end`; начало и конец строки следуют направлению страницы, а на экране шириной до 40rem тосты всегда по центру
 - `limit` у области: сколько самых новых тостов видно одновременно, по умолчанию 3

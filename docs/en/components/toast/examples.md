@@ -466,7 +466,7 @@ export default function NewMessage() {
 
 ### Controlled/Stateful: an upload error that waits for the user
 
-Three files upload in the background, and one of them fails. The row of the file shows the failure in place, with Retry, for the user who is looking at it; the toast tells the user who went on with something else. The toast is a `role="alert"` with no `timeout`, so it stays until the user reads it: Try again retries the upload and closes the toast, and Retry in the row closes the toast with `queue.close(key)`.
+Three files upload in the background, and one of them fails. The row of the file shows the failure in place, with Retry, for the user who is looking at it; the toast tells the user who went on with something else. The toast is in a region of its own with `aria-live="assertive"`, read at once, and has no `timeout`, so it stays until the user reads it: Try again retries the upload and closes the toast, and Retry in the row closes the toast with `queue.close(key)`.
 
 <!-- example: toast/upload-error.tsx -->
 ```tsx
@@ -527,7 +527,7 @@ function UploadErrorToast() {
   const titleId = useId();
 
   return (
-    <Toast role='alert' aria-labelledby={titleId} style={{ display: 'flex', alignItems: 'center', gap: 'var(--spacing-4)' }}>
+    <Toast aria-labelledby={titleId} style={{ display: 'flex', alignItems: 'center', gap: 'var(--spacing-4)' }}>
       <span
         aria-hidden='true'
         style={{
@@ -686,7 +686,7 @@ export default function UploadErrorExample() {
           })}
         </ul>
       </section>
-      <ToastRegion queue={uploadToasts} aria-label='Notifications'>
+      <ToastRegion queue={uploadToasts} aria-label='Upload errors' aria-live='assertive'>
         <UploadErrorToast />
       </ToastRegion>
     </div>
@@ -697,7 +697,7 @@ export default function UploadErrorExample() {
 
 ### Controlled/Stateful: a deploy that ends in success or a failure
 
-Deploy builds the next commit and shows a toast with a `Spinner` and no `timeout`: the build takes as long as it takes, so the code closes the toast with `queue.close(key)` once the build ends. Then it adds the result: a success with a check icon that closes after six seconds, or a failure with an alert icon, `role="alert"` and no `timeout`, whose Retry is a `ToastClose` that starts the build again. The same retry stays in the row of the failed deployment, as an icon button, and the badge of the row shows the status, so nothing is lost when a toast closes. The icons are `aria-hidden` in the colors of `Alert`; the title says what happened. Every second deploy fails, to show both.
+Deploy builds the next commit and shows a toast with a `Spinner` and no `timeout`: the build takes as long as it takes, so the code closes the toast with `queue.close(key)` once the build ends. Then it adds the result: a success with a check icon that closes after six seconds, or a failure with an alert icon and no `timeout`, whose Retry is a `ToastClose` that starts the build again. The same retry stays in the row of the failed deployment, as an icon button, and the badge of the row shows the status, so nothing is lost when a toast closes. The icons are `aria-hidden` in the colors of `Alert`; the title says what happened. Every second deploy fails, to show both.
 
 <!-- example: toast/deploy-status.tsx -->
 ```tsx
@@ -767,11 +767,7 @@ function DeployToast() {
   const titleId = useId();
 
   return (
-    <Toast
-      role={content.tone === 'error' ? 'alert' : 'status'}
-      aria-labelledby={titleId}
-      style={{ display: 'flex', alignItems: 'center', gap: 'var(--spacing-4)' }}
-    >
+    <Toast aria-labelledby={titleId} style={{ display: 'flex', alignItems: 'center', gap: 'var(--spacing-4)' }}>
       <ToneIcon tone={content.tone} />
       <div style={{ display: 'grid', flex: 1, minWidth: 0, paddingBlock: 'var(--spacing-2)' }}>
         <Text id={titleId} size={2} fontWeight={500}>{content.title}</Text>

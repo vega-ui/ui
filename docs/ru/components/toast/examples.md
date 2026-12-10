@@ -466,7 +466,7 @@ export default function NewMessage() {
 
 ### Контролируемый/с состоянием: ошибка загрузки, которая ждёт пользователя
 
-Три файла загружаются в фоне, и один из них не загружается. Строка файла показывает сбой на месте, с кнопкой Retry, для того, кто на неё смотрит; тост сообщает тому, кто занялся другим. Тост — это `role="alert"` без `timeout`, поэтому он остаётся, пока пользователь его не прочитает: Try again повторяет загрузку и закрывает тост, а Retry в строке закрывает тост через `queue.close(key)`.
+Три файла загружаются в фоне, и один из них не загружается. Строка файла показывает сбой на месте, с кнопкой Retry, для того, кто на неё смотрит; тост сообщает тому, кто занялся другим. Тост лежит в отдельной области с `aria-live="assertive"`, которая читает его сразу, и у него нет `timeout`, поэтому он остаётся, пока пользователь его не прочитает: Try again повторяет загрузку и закрывает тост, а Retry в строке закрывает тост через `queue.close(key)`.
 
 <!-- example: toast/upload-error.tsx -->
 ```tsx
@@ -527,7 +527,7 @@ function UploadErrorToast() {
   const titleId = useId();
 
   return (
-    <Toast role='alert' aria-labelledby={titleId} style={{ display: 'flex', alignItems: 'center', gap: 'var(--spacing-4)' }}>
+    <Toast aria-labelledby={titleId} style={{ display: 'flex', alignItems: 'center', gap: 'var(--spacing-4)' }}>
       <span
         aria-hidden='true'
         style={{
@@ -686,7 +686,7 @@ export default function UploadErrorExample() {
           })}
         </ul>
       </section>
-      <ToastRegion queue={uploadToasts} aria-label='Notifications'>
+      <ToastRegion queue={uploadToasts} aria-label='Upload errors' aria-live='assertive'>
         <UploadErrorToast />
       </ToastRegion>
     </div>
@@ -697,7 +697,7 @@ export default function UploadErrorExample() {
 
 ### Контролируемый/с состоянием: деплой, который заканчивается успехом или сбоем
 
-Deploy собирает следующий коммит и показывает тост со `Spinner` и без `timeout`: сборка идёт столько, сколько идёт, поэтому код закрывает тост через `queue.close(key)`, когда она закончилась. Затем он добавляет результат: успех с иконкой галочки, который закрывается через шесть секунд, или сбой с иконкой предупреждения, `role="alert"` и без `timeout`, где Retry — это `ToastClose`, который запускает сборку заново. Тот же повтор остаётся в строке упавшего деплоя кнопкой с иконкой, а бейдж строки показывает статус, поэтому ничего не теряется, когда тост закрывается. Иконки помечены `aria-hidden` и окрашены в цвета `Alert`; что случилось, говорит заголовок. Каждый второй деплой падает, чтобы показать оба исхода.
+Deploy собирает следующий коммит и показывает тост со `Spinner` и без `timeout`: сборка идёт столько, сколько идёт, поэтому код закрывает тост через `queue.close(key)`, когда она закончилась. Затем он добавляет результат: успех с иконкой галочки, который закрывается через шесть секунд, или сбой с иконкой предупреждения и без `timeout`, где Retry — это `ToastClose`, который запускает сборку заново. Тот же повтор остаётся в строке упавшего деплоя кнопкой с иконкой, а бейдж строки показывает статус, поэтому ничего не теряется, когда тост закрывается. Иконки помечены `aria-hidden` и окрашены в цвета `Alert`; что случилось, говорит заголовок. Каждый второй деплой падает, чтобы показать оба исхода.
 
 <!-- example: toast/deploy-status.tsx -->
 ```tsx
@@ -767,11 +767,7 @@ function DeployToast() {
   const titleId = useId();
 
   return (
-    <Toast
-      role={content.tone === 'error' ? 'alert' : 'status'}
-      aria-labelledby={titleId}
-      style={{ display: 'flex', alignItems: 'center', gap: 'var(--spacing-4)' }}
-    >
+    <Toast aria-labelledby={titleId} style={{ display: 'flex', alignItems: 'center', gap: 'var(--spacing-4)' }}>
       <ToneIcon tone={content.tone} />
       <div style={{ display: 'grid', flex: 1, minWidth: 0, paddingBlock: 'var(--spacing-2)' }}>
         <Text id={titleId} size={2} fontWeight={500}>{content.title}</Text>
