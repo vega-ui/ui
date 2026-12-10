@@ -3408,8 +3408,8 @@
     "ru": "Значение этого варианта, которое передаётся в колбэк изменения при его выборе."
   },
   "SelectValue.placeholder": {
-    "en": "Placeholder text shown when no option is selected. Displayed when the select value is empty or undefined. Once a value is selected, the placeholder is replaced by the selected option’s content.",
-    "ru": "Текст-заполнитель, который показывается, когда не выбран ни один вариант. Отображается, когда значение select пустое или undefined. После выбора значения заполнитель заменяется содержимым выбранного варианта."
+    "en": "Placeholder text shown when no option is selected. Displayed while the value is `null`, or `''` when no option has that value. Once a value is selected, the placeholder is replaced by the selected option’s content.",
+    "ru": "Текст-заполнитель, который показывается, когда не выбран ни один вариант. Отображается, пока значение равно `null` или `''`, если ни у одного варианта нет такого значения. После выбора значения заполнитель заменяется содержимым выбранного варианта."
   },
   "SelectValue.ref": {
     "en": "Ref forwarded to the root span element.",

@@ -55,6 +55,12 @@ export const isShown = (state: SelectSnapshot) => state.shown
 
 const selected = selectedKeys(selectShape.value)
 
+export const isEmptyOf = (state: SelectSnapshot) => {
+  if (valuesOf(state.value).some((value) => value !== '')) return false
+
+  return selected.get(state).length === 0
+}
+
 const navigable = (state: SelectSnapshot, key: string | null | undefined): key is string => collection.has(state.collection, key) && collection.isNavigable(state.collection, key)
 
 const activate = (state: SelectSnapshot, at: string | null) => selectShape.moved.set(selectShape.active.set(state, at), false)
