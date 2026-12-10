@@ -24,21 +24,23 @@ export default function PriceBreakdown() {
         <Text size={3} fontWeight={500}>Total due today</Text>
         <Text size={3} fontWeight={500} style={{ fontVariantNumeric: 'tabular-nums' }}>$124.24</Text>
       </div>
-      <Collapsible>
-        <CollapsibleTrigger asChild>
-          <Button size='sm' variant='secondary' appearance='ghost' style={{ justifySelf: 'start' }}>Price breakdown</Button>
-        </CollapsibleTrigger>
-        <CollapsibleContent>
-          <dl style={{ margin: 0, display: 'grid', gridTemplateColumns: '1fr auto', gap: 'var(--spacing-4) var(--spacing-8)' }}>
-            {lines.map((line) => (
-              <div key={line.label} style={{ display: 'contents' }}>
-                <dt><Text size={2} style={{ color: 'var(--label-secondary)' }}>{line.label}</Text></dt>
-                <dd style={{ margin: 0, textAlign: 'end' }}><Text size={2} style={{ fontVariantNumeric: 'tabular-nums' }}>{line.amount}</Text></dd>
-              </div>
-            ))}
-          </dl>
-        </CollapsibleContent>
-      </Collapsible>
+      <div style={{ display: 'grid' }}>
+        <Collapsible>
+          <CollapsibleTrigger asChild>
+            <Button size='sm' variant='secondary' appearance='ghost' style={{ justifySelf: 'start' }}>Price breakdown</Button>
+          </CollapsibleTrigger>
+          <CollapsibleContent>
+            <dl style={{ margin: 0, paddingBlockStart: 'var(--spacing-6)', display: 'grid', gridTemplateColumns: '1fr auto', gap: 'var(--spacing-4) var(--spacing-8)' }}>
+              {lines.map((line) => (
+                <div key={line.label} style={{ display: 'contents' }}>
+                  <dt><Text size={2} style={{ color: 'var(--label-secondary)' }}>{line.label}</Text></dt>
+                  <dd style={{ margin: 0, textAlign: 'end' }}><Text size={2} style={{ fontVariantNumeric: 'tabular-nums' }}>{line.amount}</Text></dd>
+                </div>
+              ))}
+            </dl>
+          </CollapsibleContent>
+        </Collapsible>
+      </div>
     </div>
   );
 }
@@ -83,34 +85,36 @@ export default function AdvancedFilters() {
 
   return (
     <div style={{ display: 'grid', gap: 'var(--spacing-6)', width: '100%', maxWidth: 420 }}>
-      <Collapsible open={open} onChangeOpen={setOpen}>
-        <div style={{ display: 'flex', gap: 'var(--spacing-4)', alignItems: 'center' }}>
-          <CollapsibleTrigger asChild>
-            <Button size='sm' variant='secondary' appearance='ghost'>
-              {open ? 'Hide advanced filters' : 'Show advanced filters'}
-            </Button>
-          </CollapsibleTrigger>
-          {activeCount > 0 && (
-            <Button size='sm' variant='secondary' appearance='ghost' onClick={clear}>Clear</Button>
-          )}
-        </div>
-        <CollapsibleContent>
-          <div style={{ display: 'grid', gap: 'var(--spacing-8)' }}>
-            <div style={{ display: 'grid', gap: 'var(--spacing-3)' }}>
-              <Label htmlFor='filter-owner'>Owner</Label>
-              <TextField>
-                <TextFieldInput id='filter-owner' value={owner} onChange={(event) => setOwner(event.target.value)} />
-              </TextField>
-            </div>
-            <div style={{ display: 'grid', gap: 'var(--spacing-3)' }}>
-              <Label htmlFor='filter-tag'>Tag</Label>
-              <TextField>
-                <TextFieldInput id='filter-tag' value={tag} onChange={(event) => setTag(event.target.value)} />
-              </TextField>
-            </div>
+      <div style={{ display: 'grid' }}>
+        <Collapsible open={open} onChangeOpen={setOpen}>
+          <div style={{ display: 'flex', gap: 'var(--spacing-4)', alignItems: 'center' }}>
+            <CollapsibleTrigger asChild>
+              <Button size='sm' variant='secondary' appearance='ghost'>
+                {open ? 'Hide advanced filters' : 'Show advanced filters'}
+              </Button>
+            </CollapsibleTrigger>
+            {activeCount > 0 && (
+              <Button size='sm' variant='secondary' appearance='ghost' onClick={clear}>Clear</Button>
+            )}
           </div>
-        </CollapsibleContent>
-      </Collapsible>
+          <CollapsibleContent>
+            <div style={{ display: 'grid', gap: 'var(--spacing-8)', paddingBlockStart: 'var(--spacing-6)' }}>
+              <div style={{ display: 'grid', gap: 'var(--spacing-3)' }}>
+                <Label htmlFor='filter-owner'>Owner</Label>
+                <TextField>
+                  <TextFieldInput id='filter-owner' value={owner} onChange={(event) => setOwner(event.target.value)} />
+                </TextField>
+              </div>
+              <div style={{ display: 'grid', gap: 'var(--spacing-3)' }}>
+                <Label htmlFor='filter-tag'>Tag</Label>
+                <TextField>
+                  <TextFieldInput id='filter-tag' value={tag} onChange={(event) => setTag(event.target.value)} />
+                </TextField>
+              </div>
+            </div>
+          </CollapsibleContent>
+        </Collapsible>
+      </div>
       <Text size={2} style={{ color: 'var(--label-secondary)' }}>
         {summary}
       </Text>
@@ -163,29 +167,31 @@ export default function InvoiceDetailsForm() {
             <TextFieldInput id='invoice-email' name='email' type='email' autoComplete='email' required />
           </TextField>
         </div>
-        <Collapsible open={open} onChangeOpen={setOpen}>
-          <CollapsibleTrigger asChild>
-            <Button size='sm' variant='secondary' appearance='ghost' style={{ justifySelf: 'start' }}>
-              {open ? 'Remove company details' : 'Add company details for the invoice'}
-            </Button>
-          </CollapsibleTrigger>
-          <CollapsibleContent>
-            <fieldset disabled={!open} style={{ border: 0, margin: 0, padding: 0, display: 'grid', gap: 'var(--spacing-8)' }}>
-              <div style={{ display: 'grid', gap: 'var(--spacing-3)' }}>
-                <Label htmlFor='invoice-company'>Company name</Label>
-                <TextField>
-                  <TextFieldInput id='invoice-company' name='company' autoComplete='organization' required />
-                </TextField>
-              </div>
-              <div style={{ display: 'grid', gap: 'var(--spacing-3)' }}>
-                <Label htmlFor='invoice-vat'>VAT ID</Label>
-                <TextField>
-                  <TextFieldInput id='invoice-vat' name='vatId' required />
-                </TextField>
-              </div>
-            </fieldset>
-          </CollapsibleContent>
-        </Collapsible>
+        <div style={{ display: 'grid' }}>
+          <Collapsible open={open} onChangeOpen={setOpen}>
+            <CollapsibleTrigger asChild>
+              <Button size='sm' variant='secondary' appearance='ghost' style={{ justifySelf: 'start' }}>
+                {open ? 'Remove company details' : 'Add company details for the invoice'}
+              </Button>
+            </CollapsibleTrigger>
+            <CollapsibleContent>
+              <fieldset disabled={!open} style={{ border: 0, margin: 0, padding: 0, paddingBlockStart: 'var(--spacing-8)', display: 'grid', gap: 'var(--spacing-8)' }}>
+                <div style={{ display: 'grid', gap: 'var(--spacing-3)' }}>
+                  <Label htmlFor='invoice-company'>Company name</Label>
+                  <TextField>
+                    <TextFieldInput id='invoice-company' name='company' autoComplete='organization' required />
+                  </TextField>
+                </div>
+                <div style={{ display: 'grid', gap: 'var(--spacing-3)' }}>
+                  <Label htmlFor='invoice-vat'>VAT ID</Label>
+                  <TextField>
+                    <TextFieldInput id='invoice-vat' name='vatId' required />
+                  </TextField>
+                </div>
+              </fieldset>
+            </CollapsibleContent>
+          </Collapsible>
+        </div>
       </div>
       <div style={{ display: 'flex', gap: 'var(--spacing-4)' }}>
         <Button type='submit'>Pay $124.24</Button>
@@ -319,33 +325,35 @@ export default function PromoCode() {
 
   return (
     <div style={{ display: 'grid', gap: 'var(--spacing-6)', width: '100%', maxWidth: 360 }}>
-      <Collapsible>
-        <CollapsibleTrigger asChild>
-          <Button size='sm' variant='secondary' appearance='ghost' style={{ justifySelf: 'start' }}>Have a promo code?</Button>
-        </CollapsibleTrigger>
-        <CollapsibleContent>
-          <form onSubmit={apply} style={{ display: 'grid', gap: 'var(--spacing-3)' }}>
-            <Label htmlFor='promo-code'>Promo code</Label>
-            <div style={{ display: 'flex', gap: 'var(--spacing-4)' }}>
-              <TextField style={{ flex: 1 }}>
-                <TextFieldInput
-                  id='promo-code'
-                  placeholder='WELCOME10'
-                  value={code}
-                  onChange={(event) => {
-                    setCode(event.target.value);
-                    setError('');
-                  }}
-                  aria-invalid={error !== ''}
-                  aria-describedby={error ? 'promo-code-error' : undefined}
-                />
-              </TextField>
-              <Button type='submit' variant='secondary' appearance='ghost'>Apply</Button>
-            </div>
-            {error && <HelperText id='promo-code-error' invalid>{error}</HelperText>}
-          </form>
-        </CollapsibleContent>
-      </Collapsible>
+      <div style={{ display: 'grid' }}>
+        <Collapsible>
+          <CollapsibleTrigger asChild>
+            <Button size='sm' variant='secondary' appearance='ghost' style={{ justifySelf: 'start' }}>Have a promo code?</Button>
+          </CollapsibleTrigger>
+          <CollapsibleContent>
+            <form onSubmit={apply} style={{ display: 'grid', gap: 'var(--spacing-3)', paddingBlockStart: 'var(--spacing-6)' }}>
+              <Label htmlFor='promo-code'>Promo code</Label>
+              <div style={{ display: 'flex', gap: 'var(--spacing-4)' }}>
+                <TextField style={{ flex: 1 }}>
+                  <TextFieldInput
+                    id='promo-code'
+                    placeholder='WELCOME10'
+                    value={code}
+                    onChange={(event) => {
+                      setCode(event.target.value);
+                      setError('');
+                    }}
+                    aria-invalid={error !== ''}
+                    aria-describedby={error ? 'promo-code-error' : undefined}
+                  />
+                </TextField>
+                <Button type='submit' variant='secondary' appearance='ghost'>Apply</Button>
+              </div>
+              {error && <HelperText id='promo-code-error' invalid>{error}</HelperText>}
+            </form>
+          </CollapsibleContent>
+        </Collapsible>
+      </div>
       <Text size={2} role='status' style={{ color: 'var(--label-secondary)' }}>{discount > 0 ? `${discount}% discount applied` : ''}</Text>
     </div>
   );
@@ -388,19 +396,21 @@ export default function LockedOrder() {
         <Text id='order-lock-reason' size={2} style={{ color: 'var(--label-secondary)' }}>
           {locked ? 'The order has shipped. Unlock it to change the delivery notes.' : 'Delivery notes can be edited.'}
         </Text>
-        <Collapsible>
-          <CollapsibleTrigger asChild>
-            <Button size='sm' variant='secondary' appearance='ghost' style={{ justifySelf: 'start' }}>Delivery notes</Button>
-          </CollapsibleTrigger>
-          <CollapsibleContent>
-            <div style={{ display: 'grid', gap: 'var(--spacing-3)' }}>
-              <Label htmlFor='order-notes'>Notes for the courier</Label>
-              <TextField>
-                <TextFieldInput id='order-notes' defaultValue='Leave at the reception desk' />
-              </TextField>
-            </div>
-          </CollapsibleContent>
-        </Collapsible>
+        <div style={{ display: 'grid' }}>
+          <Collapsible>
+            <CollapsibleTrigger asChild>
+              <Button size='sm' variant='secondary' appearance='ghost' style={{ justifySelf: 'start' }}>Delivery notes</Button>
+            </CollapsibleTrigger>
+            <CollapsibleContent>
+              <div style={{ display: 'grid', gap: 'var(--spacing-3)', paddingBlockStart: 'var(--spacing-6)' }}>
+                <Label htmlFor='order-notes'>Notes for the courier</Label>
+                <TextField>
+                  <TextFieldInput id='order-notes' defaultValue='Leave at the reception desk' />
+                </TextField>
+              </div>
+            </CollapsibleContent>
+          </Collapsible>
+        </div>
       </fieldset>
     </div>
   );
@@ -438,7 +448,7 @@ export default function LiveLog() {
   }, [hidden]);
 
   return (
-    <div style={{ display: 'grid', gap: 'var(--spacing-6)', width: '100%', maxWidth: 480 }}>
+    <div style={{ display: 'grid', width: '100%', maxWidth: 480 }}>
       <Collapsible onChangeHidden={setHidden}>
         <div style={{ display: 'flex', gap: 'var(--spacing-6)', alignItems: 'center' }}>
           <CollapsibleTrigger asChild>
@@ -449,7 +459,7 @@ export default function LiveLog() {
           </Text>
         </div>
         <CollapsibleContent>
-          <pre aria-label='Request log' tabIndex={0} style={{ margin: 0, height: 160, overflow: 'auto', fontSize: 'var(--font-size-1)', lineHeight: 1.6, fontVariantNumeric: 'tabular-nums', padding: 'var(--spacing-6)', borderRadius: 'var(--radius-3)', background: 'var(--fills-tertiary)', color: 'var(--label-secondary)' }}>
+          <pre aria-label='Request log' tabIndex={0} style={{ margin: 0, marginBlockStart: 'var(--spacing-6)', height: 160, overflow: 'auto', fontSize: 'var(--font-size-1)', lineHeight: 1.6, fontVariantNumeric: 'tabular-nums', padding: 'var(--spacing-6)', borderRadius: 'var(--radius-3)', background: 'var(--fills-tertiary)', color: 'var(--label-secondary)' }}>
             {lines.join('\n')}
           </pre>
         </CollapsibleContent>

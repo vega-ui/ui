@@ -25,19 +25,21 @@ export default function LockedOrder() {
         <Text id='order-lock-reason' size={2} style={{ color: 'var(--label-secondary)' }}>
           {locked ? 'The order has shipped. Unlock it to change the delivery notes.' : 'Delivery notes can be edited.'}
         </Text>
-        <Collapsible>
-          <CollapsibleTrigger asChild>
-            <Button size='sm' variant='secondary' appearance='ghost' style={{ justifySelf: 'start' }}>Delivery notes</Button>
-          </CollapsibleTrigger>
-          <CollapsibleContent>
-            <div style={{ display: 'grid', gap: 'var(--spacing-3)' }}>
-              <Label htmlFor='order-notes'>Notes for the courier</Label>
-              <TextField>
-                <TextFieldInput id='order-notes' defaultValue='Leave at the reception desk' />
-              </TextField>
-            </div>
-          </CollapsibleContent>
-        </Collapsible>
+        <div style={{ display: 'grid' }}>
+          <Collapsible>
+            <CollapsibleTrigger asChild>
+              <Button size='sm' variant='secondary' appearance='ghost' style={{ justifySelf: 'start' }}>Delivery notes</Button>
+            </CollapsibleTrigger>
+            <CollapsibleContent>
+              <div style={{ display: 'grid', gap: 'var(--spacing-3)', paddingBlockStart: 'var(--spacing-6)' }}>
+                <Label htmlFor='order-notes'>Notes for the courier</Label>
+                <TextField>
+                  <TextFieldInput id='order-notes' defaultValue='Leave at the reception desk' />
+                </TextField>
+              </div>
+            </CollapsibleContent>
+          </Collapsible>
+        </div>
       </fieldset>
     </div>
   );

@@ -29,6 +29,15 @@
     justify-self: start;
 }
 
+.disclosure {
+    display: grid;
+    width: 100%;
+}
+
+.disclosureBody {
+    padding-block-start: var(--spacing-4);
+}
+
 .center {
     text-align: center;
 }

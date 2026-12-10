@@ -33,29 +33,31 @@ export default function InvoiceDetailsForm() {
             <TextFieldInput id='invoice-email' name='email' type='email' autoComplete='email' required />
           </TextField>
         </div>
-        <Collapsible open={open} onChangeOpen={setOpen}>
-          <CollapsibleTrigger asChild>
-            <Button size='sm' variant='secondary' appearance='ghost' style={{ justifySelf: 'start' }}>
-              {open ? 'Remove company details' : 'Add company details for the invoice'}
-            </Button>
-          </CollapsibleTrigger>
-          <CollapsibleContent>
-            <fieldset disabled={!open} style={{ border: 0, margin: 0, padding: 0, display: 'grid', gap: 'var(--spacing-8)' }}>
-              <div style={{ display: 'grid', gap: 'var(--spacing-3)' }}>
-                <Label htmlFor='invoice-company'>Company name</Label>
-                <TextField>
-                  <TextFieldInput id='invoice-company' name='company' autoComplete='organization' required />
-                </TextField>
-              </div>
-              <div style={{ display: 'grid', gap: 'var(--spacing-3)' }}>
-                <Label htmlFor='invoice-vat'>VAT ID</Label>
-                <TextField>
-                  <TextFieldInput id='invoice-vat' name='vatId' required />
-                </TextField>
-              </div>
-            </fieldset>
-          </CollapsibleContent>
-        </Collapsible>
+        <div style={{ display: 'grid' }}>
+          <Collapsible open={open} onChangeOpen={setOpen}>
+            <CollapsibleTrigger asChild>
+              <Button size='sm' variant='secondary' appearance='ghost' style={{ justifySelf: 'start' }}>
+                {open ? 'Remove company details' : 'Add company details for the invoice'}
+              </Button>
+            </CollapsibleTrigger>
+            <CollapsibleContent>
+              <fieldset disabled={!open} style={{ border: 0, margin: 0, padding: 0, paddingBlockStart: 'var(--spacing-8)', display: 'grid', gap: 'var(--spacing-8)' }}>
+                <div style={{ display: 'grid', gap: 'var(--spacing-3)' }}>
+                  <Label htmlFor='invoice-company'>Company name</Label>
+                  <TextField>
+                    <TextFieldInput id='invoice-company' name='company' autoComplete='organization' required />
+                  </TextField>
+                </div>
+                <div style={{ display: 'grid', gap: 'var(--spacing-3)' }}>
+                  <Label htmlFor='invoice-vat'>VAT ID</Label>
+                  <TextField>
+                    <TextFieldInput id='invoice-vat' name='vatId' required />
+                  </TextField>
+                </div>
+              </fieldset>
+            </CollapsibleContent>
+          </Collapsible>
+        </div>
       </div>
       <div style={{ display: 'flex', gap: 'var(--spacing-4)' }}>
         <Button type='submit'>Pay $124.24</Button>

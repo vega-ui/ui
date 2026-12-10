@@ -68,12 +68,16 @@ interface MyCollapsibleProps extends CollapsibleProps {
 
 export function MyCollapsible({ summary, children, ...props }: MyCollapsibleProps) {
   return (
-    <Collapsible {...props}>
-      <CollapsibleTrigger asChild>
-        <Button size='sm' variant='secondary' appearance='ghost' style={{ justifySelf: 'start' }}>{summary}</Button>
-      </CollapsibleTrigger>
-      <CollapsibleContent>{children}</CollapsibleContent>
-    </Collapsible>
+    <div style={{ display: 'grid' }}>
+      <Collapsible {...props}>
+        <CollapsibleTrigger asChild>
+          <Button size='sm' variant='secondary' appearance='ghost' style={{ justifySelf: 'start' }}>{summary}</Button>
+        </CollapsibleTrigger>
+        <CollapsibleContent>
+          <div style={{ paddingBlockStart: 'var(--spacing-6)' }}>{children}</div>
+        </CollapsibleContent>
+      </Collapsible>
+    </div>
   );
 }
 

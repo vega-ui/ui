@@ -21,6 +21,7 @@
 - Open and hidden state are related but not identical during transitions.
 - `asChild` composition means the visible trigger style often comes from another component, such as `Button`.
 - Open content has `height: auto`, so content that grows or shrinks after opening, including nested collapsibles, needs no extra work.
+- The height animation covers what is inside `CollapsibleContent`, not the `gap` of its parent or its own padding, which stays while the content is hidden for find in page. Keep the trigger and content in a container without `gap` and space them with a padding or margin of the element inside the content; otherwise the space disappears in a jump after the content collapses.
 
 ## Examples
 
