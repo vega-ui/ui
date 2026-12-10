@@ -10,7 +10,7 @@
 | `size` | `ButtonSize` | `'md'` | No | Defines the size of the button. Affects padding, font size, and overall dimensions. |
 | `variant` | `ButtonBaseVariant` | `'primary'` | No | Defines the visual style of the button, affecting color schemes and emphasis. |
 | `appearance` | `ButtonBaseAppearance` | `'fill'` | No | Adjusts the button's structural appearance (background, border, etc.). |
-| `disabled` | `boolean` | — | No | Disables the button when true. Prevents user interaction and applies a visually disabled state. Not applied with `asChild`: the child element owns its disabled state, for example, `aria-disabled` or a link without `href`. |
+| `disabled` | `boolean` | — | No | Disables the button when true. Prevents user interaction and applies a visually disabled state. With `asChild` it is set on the child, like any other prop; a link has no `disabled`, so give it `aria-disabled` and no `href` instead. |
 | `className` | `string` | — | No | Optional custom CSS class for the button element. Useful for design system overrides or scoped styles. |
 | `children` | `ReactNode` | — | No | Content of the button — text, icon, or any React node. |
 | `ref` | `Ref<HTMLButtonElement>` | — | No | Ref forwarded to the native `<button>` element. Allows direct DOM access for focus management or measuring. |
@@ -35,4 +35,4 @@ Also accepts all `<button>` attributes.
 - `Button` is mostly stateless from the component API perspective.
 - Disabled, loading, and visual state are usually driven by the consumer.
 - `asChild` changes rendering semantics while preserving VegaUI button styling.
-- `disabled` is not applied with `asChild`, because the child element owns its semantics. A disabled link is an `<a>` without `href`; add `aria-disabled="true"` to get the disabled styling and announcement.
+- With `asChild`, `disabled` is set on the child like any other prop, so a `<button>` child is disabled. A link has no `disabled`: a disabled link is an `<a>` without `href`; add `aria-disabled="true"` to get the disabled styling and announcement.
