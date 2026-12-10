@@ -62,7 +62,7 @@ export const ColorPicker: FC<PropsWithChildren<ColorPickerProps>> = ({
   colorSpace = 'limited-srgb',
   children,
 }) => {
-  const handle = useWidget(colorWidget, { alpha, colorSpace, value, defaultValue, onChangeValue }, widgetEnvironment)
+  const handle = useWidget(colorWidget, { alpha, colorSpace, value, defaultValue, onChangeValue, onCommitValue: undefined }, widgetEnvironment)
 
   return <ColorPickerProvider handle={handle}>{children}</ColorPickerProvider>
 }

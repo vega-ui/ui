@@ -6,7 +6,7 @@ import { useSnapshot, useWidget, widgetEnvironment } from '../internals/widget';
 import { TextField, TextFieldProps } from '../TextField';
 import { ColorPickerProvider } from '../ColorPicker/contexts';
 import { colorWidget } from '@vega-ui/widgets/color';
-import { colorFieldValueOf, colorFieldWidget, PICK_COLOR } from '@vega-ui/widgets/color-field';
+import { COMMIT_PREVIEWED_COLOR, colorFieldValueOf, colorFieldWidget, PREVIEW_COLOR } from '@vega-ui/widgets/color-field';
 import { ColorFieldProvider } from './contexts';
 
 export interface ColorFieldProps extends Omit<TextFieldProps, 'defaultValue'> {
@@ -75,10 +75,14 @@ export const ColorField: FC<ColorFieldProps> = ({
   const current = useSnapshot(handle, colorFieldValueOf)
 
   const pick = (picked: string) => {
-    handle.send(createInput(PICK_COLOR, { to: picked }))
+    handle.send(createInput(PREVIEW_COLOR, { to: picked }))
   }
 
-  const color = useWidget(colorWidget, { alpha, colorSpace: 'limited-srgb', value: current, onChangeValue: pick }, widgetEnvironment)
+  const commit = () => {
+    handle.send(createInput(COMMIT_PREVIEWED_COLOR))
+  }
+
+  const color = useWidget(colorWidget, { alpha, colorSpace: 'limited-srgb', value: current, onChangeValue: pick, onCommitValue: commit }, widgetEnvironment)
 
   return (
     <ColorFieldProvider handle={handle} disabled={disabled} readOnly={readOnly}>

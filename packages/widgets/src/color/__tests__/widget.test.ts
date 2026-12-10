@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest'
-import { browser } from '@vega-ui/core'
+import { act, browser, text } from '@vega-ui/core'
 import { simulate } from '@vega-ui/core/test'
 import { colorOf, colorValueOf, colorWidget, isSameColorValue, SET_COLOR_CHANNELS, SET_COLOR_VALUE } from '../widget'
 
@@ -48,6 +48,16 @@ describe('Error handling', () => {
 })
 
 describe('Edge Cases', () => {
+  it('reports the color a part commits only to a commit callback and leaves the change to others without one', () => {
+    const onCommitValue = vi.fn()
+    const committed = simulateColor({ defaultValue: '#ff0000', onCommitValue })
+    committed.send(text.commit)
+    expect(committed.actions).toEqual([act.emit('commitValue', '#ff0000')])
+
+    const plain = simulateColor({ defaultValue: '#ff0000' })
+    expect(plain.send(text.commit).answer).toBe('pass')
+  })
+
   it('takes an empty value as no color, keeping the hue for the next color, and matches it only with another empty value', () => {
     const onChangeValue = vi.fn()
     const widget = simulateColor({ defaultValue: '#3b82f6', onChangeValue })
@@ -74,7 +84,7 @@ describe('Edge Cases', () => {
   it('shows black for a value the parent sets that is not a color, also after a change', () => {
     const widget = simulateColor({ value: '#ff0000' })
 
-    widget.send(SET_COLOR_CHANNELS, { to: { hue: 217 } }).setOptions({ alpha: false, colorSpace: 'limited-srgb', value: 'nope' })
+    widget.send(SET_COLOR_CHANNELS, { to: { hue: 217 } }).setOptions({ alpha: false, colorSpace: 'limited-srgb', onCommitValue: undefined, value: 'nope' })
     expect(colorValueOf(widget.state)).toBe('#000000')
   })
 
@@ -121,7 +131,7 @@ describe('Edge Cases', () => {
   it('follows a value the parent sets instead of the color last set', () => {
     const widget = simulateColor({ value: '#ff0000' })
 
-    widget.send(SET_COLOR_CHANNELS, { to: { hue: 120 } }).setOptions({ alpha: false, colorSpace: 'limited-srgb', value: '#ff0000' })
+    widget.send(SET_COLOR_CHANNELS, { to: { hue: 120 } }).setOptions({ alpha: false, colorSpace: 'limited-srgb', onCommitValue: undefined, value: '#ff0000' })
     expect(colorOf(widget.state).hue).toBe(0)
   })
 

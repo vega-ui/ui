@@ -84,7 +84,7 @@ const colorField = maskedField<ColorFieldSnapshot, string, string>({
   same: (first, second) => canonical(first) === canonical(second),
 })
 
-export const { defaultTextOf, pick: PICK_COLOR } = colorField
+export const { defaultTextOf, pick: PICK_COLOR, preview: PREVIEW_COLOR, commitPreview: COMMIT_PREVIEWED_COLOR } = colorField
 
 /**
  * Returns the color of the field in its canonical format, `''` for a value
