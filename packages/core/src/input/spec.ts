@@ -87,6 +87,7 @@ export interface Payload<Key = unknown> {
   readonly primary?: boolean
   readonly text?: boolean
   readonly textEntry?: boolean
+  readonly disabled?: boolean
   readonly scroller?: ScrollBox
   readonly delta?: Point
   readonly field?: TextState
@@ -148,6 +149,7 @@ export const createInput = <Key = unknown, Carried = unknown>(base: InputSpec<Ca
     primary: payload.primary,
     text: payload.text,
     textEntry: payload.textEntry,
+    disabled: payload.disabled,
     scroller: payload.scroller,
     delta: payload.delta,
     field: payload.field,
@@ -159,7 +161,7 @@ export const createInput = <Key = unknown, Carried = unknown>(base: InputSpec<Ca
   return input
 }
 
-export const payloadOf = <Key>({ char, key, part, inside, content, keys, value, files, fileTypes, point, to, backdrop, measured, pointerType, time, primary, text, textEntry, scroller, delta, field, edit, changed }: Payload<Key>): Payload<Key> => ({ char, key, part, inside, content, keys, value, files, fileTypes, point, to, backdrop, measured, pointerType, time, primary, text, textEntry, scroller, delta, field, edit, changed })
+export const payloadOf = <Key>({ char, key, part, inside, content, keys, value, files, fileTypes, point, to, backdrop, measured, pointerType, time, primary, text, textEntry, disabled, scroller, delta, field, edit, changed }: Payload<Key>): Payload<Key> => ({ char, key, part, inside, content, keys, value, files, fileTypes, point, to, backdrop, measured, pointerType, time, primary, text, textEntry, disabled, scroller, delta, field, edit, changed })
 
 export const mod: Record<ModName, Mod> = {
   shift: { mod: 'shift' },

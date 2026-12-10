@@ -286,6 +286,14 @@ describe('Critical User Paths', () => {
 })
 
 describe('Edge Cases', () => {
+  it('stays closed on a press of a combobox that a disabled fieldset disables, like a native select', () => {
+    const select = simulate(selectWidget, base)
+
+    select.send(pointer.down, { part: COMBOBOX, disabled: true })
+    expect(select.state.open).toBe(false)
+    expect(select.actions).toEqual([])
+  })
+
   it('points the active descendant only at an option that exists, while the parent controls an active key the list lacks', () => {
     const select = simulate(selectWidget, { ...base, open: true, active: 'gone' }).send(lifecycle.connect).observe({ shown: true })
     expect(renderPart(selectWidget.output.combobox, select.state, undefined as never).attrs['aria-activedescendant']).toBeUndefined()

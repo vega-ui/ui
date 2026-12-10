@@ -32,3 +32,10 @@ export const yieldsToNative = (target: Element, input: Input): boolean => {
 
   return input.char !== undefined && !input.mods.has('alt')
 }
+
+export const inDisabledControl = (target: EventTarget | null): boolean => {
+  if (!(target instanceof Element)) return false
+
+  const control = target.closest('button, input, select, textarea')
+  return control !== null && control.matches(':disabled')
+}

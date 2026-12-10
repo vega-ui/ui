@@ -1468,6 +1468,33 @@ describe('Edge Cases', () => {
     expect(instance.state.active).toBe('fig')
   })
 
+  it('marks a press on a native control that a disabled fieldset disables, which the browser sends no click', () => {
+    const fieldset = document.createElement('fieldset')
+    fieldset.disabled = true
+    document.body.appendChild(fieldset)
+    const root = document.createElement('div')
+    const button = document.createElement('button')
+    root.appendChild(button)
+    fieldset.appendChild(root)
+    const elements = createElements<string>()
+    elements.setRoot(root)
+
+    const pressed = vi.fn()
+    const pressing = defineWidget({ state: shape, step: [listening([pointerInput.down], (state, input) => {
+      if (input.is(pointerInput.down)) pressed(input.disabled)
+      return keep(state)
+    })], output: {} })
+    const connection = connect(createWidget(pressing, { items: fruits, mode: 'single' }, { id: 'widget' }), elements)
+    connection.listen(root)
+
+    pointer(button, 'pointerdown')
+    pointer(document, 'pointerup', { buttons: 0 })
+    fieldset.disabled = false
+    pointer(button, 'pointerdown')
+
+    expect(pressed.mock.calls).toEqual([[true], [false]])
+  })
+
   it('retries a focus action once the element is rendered', () => {
     const root = document.createElement('div')
     document.body.appendChild(root)

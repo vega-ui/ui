@@ -112,6 +112,7 @@ const onToggle = listening<SelectSnapshot>([browser.toggle], (state, input) => {
 
 const pressCombobox = listening<SelectSnapshot>([pointer.down, pointer.press], (state, input) => {
   if (input.part !== COMBOBOX) return undefined
+  if (input.disabled) return keep(state)
   if (input.is(pointer.down)) return state.shown ? handled(closed(state), [...HIDE, ...FOCUS]) : opened(state, startAt(state), FOCUS)
   if (input.is(pointer.press)) return handled(state)
 
