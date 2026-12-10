@@ -58,7 +58,7 @@ Also accepts all `<div>` attributes.
 <!-- AUTO-GENERATED:PART_API:SliderThumb:start -->
 | Prop | Type | Default | Required | Description |
 | --- | --- | --- | --- | --- |
-| `index` | `number` | `0` | No | Position of the thumb among the thumbs of the `Slider`, its entry of the root `value`. Defaults to `0`. |
+| `index` | `number` | `0` | No | Position of the thumb among the thumbs of the `Slider`, its entry of the root `value`. Defaults to `0`. Several thumbs need an array in `value` or `defaultValue` with an entry for every index: a thumb past its end is not tracked. |
 | `ref` | `Ref<HTMLDivElement>` | — | No | Ref to the thumb element. |
 
 Also accepts all `<div>` attributes.
@@ -190,7 +190,7 @@ export default function Usesliderthumbcontext() {
 
 `Slider` owns the values of its thumbs. The shape follows `value` or `defaultValue`: a number for one thumb, an array with one entry per `SliderThumb` by its `index` for several. `onChangeValue` receives the same shape.
 
-- Uncontrolled: `defaultValue` sets the start; a reset of the form of the thumbs restores it, including a form linked with the `form` attribute. Without `value` and `defaultValue` the slider has one thumb in the middle of the range and reports numbers, like `<input type="range">`.
+- Uncontrolled: `defaultValue` sets the start; a reset of the form of the thumbs restores it, including a form linked with the `form` attribute. Without `value` and `defaultValue` the slider has one thumb in the middle of the range and reports numbers, like `<input type="range">`. Several thumbs need an array in `defaultValue` or `value`: the root does not count its thumbs, and a thumb past the end of the value shows the native middle of its bounds but is not tracked, moved by the keys or reported.
 - Controlled: `value` with `onChangeValue`. A change the parent does not apply is rolled back, like a controlled input.
 - Each thumb is a controlled native input: pointer, Home, End, focus, forms and assistive technologies come from the browser. The slider steps the arrows and Page Up and Page Down itself, the same in every browser, and `onChange` on a thumb fires for every change.
 - Values off the step grid or outside `min`/`max` are snapped like `<input type="range">` does, without calling `onChangeValue`.
