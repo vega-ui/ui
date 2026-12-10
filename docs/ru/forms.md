@@ -219,6 +219,8 @@ export default function NativeValidityMessage() {
 
 `NumberField`, `PhoneField`, `PinField`, `DateField`, `MonthField`, `DateRangeField`, `DateTimeField`, `TimeField` и `ColorField` сами записывают текст своего input, а Chromium и WebKit не считают такой текст правкой пользователя, поэтому после такой правки input не подходит под `:user-invalid`. Эти поля помечают правку сами: когда пользователь уходит из input, изменив его текст, input вызывает `change` и получает `data-user-edited`, а вид ошибки следует и за `[data-user-edited]:invalid`. Значение, заданное через пропсы, не помечает поле, а сброс формы снимает атрибут. В своём CSS для этих полей пишите `:is(:user-invalid, [data-user-edited]:invalid)`.
 
+Эти же поля отменяют нативный `beforeinput`, чтобы записать текст, поэтому `onBeforeInput` на их input не вызывается в Chromium и Firefox: React строит его на событии `textInput`, которое эти браузеры отправляют после `beforeinput` и только если его никто не отменил. Чтобы запретить ввод, вызывайте `event.preventDefault()` в `onKeyDown`, а чтобы запретить вставку — в `onPaste`.
+
 ## Отключение группы
 
 `Fieldset` рендерит нативный `<fieldset>`, поэтому `disabled` на нём отключает все элементы внутри по правилам браузера: поля перестают принимать фокус и ввод, а отключённые элементы не попадают в `FormData`. Объясните причину рядом с группой через `HelperText`, а не отключайте её молча.

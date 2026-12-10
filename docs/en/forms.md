@@ -219,6 +219,8 @@ Controls without a native constraint, such as a `Select` without a choice, are v
 
 `NumberField`, `PhoneField`, `PinField`, `DateField`, `MonthField`, `DateRangeField`, `DateTimeField`, `TimeField` and `ColorField` write the text of their input themselves, and Chromium and WebKit do not count such a text as an edit of the user, so the input does not match `:user-invalid` after it. These fields mark the edit themselves: when the user leaves the input after changing its text, the input fires `change` and gets `data-user-edited`, and the error look also follows `[data-user-edited]:invalid`. A value set through props does not mark the field, and a form reset removes the attribute. In your own CSS for these inputs, write `:is(:user-invalid, [data-user-edited]:invalid)`.
 
+The same fields cancel the native `beforeinput` to write the text, so `onBeforeInput` on their inputs does not run in Chromium and Firefox: React builds it on the `textInput` event, which these browsers send after `beforeinput` and only when nothing cancels it. To block typing, call `event.preventDefault()` in `onKeyDown`, and to block a paste, in `onPaste`.
+
 ## Disabling A Group
 
 `Fieldset` renders a native `<fieldset>`, so `disabled` on it disables every control inside by browser rules: the inputs stop taking focus and input, and disabled controls are left out of `FormData`. Put a reason next to the group with `HelperText` instead of disabling silently.
