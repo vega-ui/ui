@@ -576,6 +576,14 @@ export const connect = <WidgetShape extends AnyShape>(instance: WidgetInstance<W
         element.close(action.returnValue)
         return false
       }
+      case 'requestClose': {
+        const element = elements.part(action.part)
+        if (!(element instanceof HTMLDialogElement)) return waits
+        if (action.light && 'closedBy' in element) return false
+        element.dispatchEvent(new Event('cancel', { cancelable: true }))
+        send(createInput(browser.closeRequested, { part: action.part }))
+        return false
+      }
       case 'scrub': {
         const element = elements.part(action.part)
         if (!element) return false

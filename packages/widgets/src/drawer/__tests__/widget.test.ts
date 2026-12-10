@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest'
-import { act, measure, pointer } from '@vega-ui/core'
+import { act, browser, measure, pointer } from '@vega-ui/core'
 import { simulate } from '@vega-ui/core/test'
 import { DIALOG } from '../../modal-dialog'
 import { drawerWidget } from '../widget'
@@ -29,8 +29,12 @@ describe('Critical User Paths', () => {
     expect(drawer.actions).toEqual([act.claimPointer()])
 
     drawer.send(pointer.release, { point: { x: 0, y: 210 }, time: 500 })
-    expect(onChangeOpen).toHaveBeenLastCalledWith(false)
+    expect(drawer.actions).toEqual([act.requestClose(DIALOG)])
     expect(drawer.state.drag).toBe(null)
+    expect(onChangeOpen).not.toHaveBeenCalled()
+
+    drawer.send(browser.cancel, { part: DIALOG })
+    expect(onChangeOpen).toHaveBeenLastCalledWith(false)
   })
 })
 
@@ -61,7 +65,7 @@ describe('Edge Cases', () => {
     expect(onChangeOpen).not.toHaveBeenCalled()
 
     drawer.send(pointer.down, from).send(measure.done, sized).send(pointer.drag, { point: { x: 170, y: 0 }, time: 48 })
-    drawer.send(pointer.release, { point: { x: 140, y: 0 }, time: 96 })
+    drawer.send(pointer.release, { point: { x: 140, y: 0 }, time: 96 }).send(browser.cancel, { part: DIALOG })
     expect(onChangeOpen).toHaveBeenLastCalledWith(false)
   })
 

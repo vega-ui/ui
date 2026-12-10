@@ -42,7 +42,7 @@
 Также принимает все атрибуты `<dialog>`.
 <!-- AUTO-GENERATED:PART_API:DrawerContent:end -->
 
-- Сам не задаёт `id` или `aria-labelledby`: дайте ему имя через `aria-labelledby`, указывающий на `id` вашего заголовка, или через `aria-label`. `onCancel` и `onClose` вызываются после внутренних обработчиков. `ref` указывает на элемент `<dialog>`.
+- Сам не задаёт `id` или `aria-labelledby`: дайте ему имя через `aria-labelledby`, указывающий на `id` вашего заголовка, или через `aria-label`. `onCancel` и `onClose` вызываются до внутренних обработчиков. Escape, нажатие на подложку и свайп к краю сначала вызывают `cancel`, как у нативного `<dialog>`, поэтому `event.preventDefault()` в `onCancel` оставляет его открытым. `ref` указывает на элемент `<dialog>`.
 - `::backdrop` всегда размывает страницу за панелью, `backdrop-filter: blur(20px)`; отключите размытие через `.my-drawer::backdrop { backdrop-filter: none; }` на своём классе.
 - `::backdrop` всегда затемняет страницу через `--overlay`; `.my-drawer::backdrop { background: none; }` на вашем классе оставляет страницу видимой, а панель — модальной.
 - У панели нет тени; добавьте её через `box-shadow: var(--surface-shadow)` на своём классе или в `style`. Размер панели задаёт её содержимое; растяните её через `width: 100%` или `height: 100%` на своём классе или в `style`.

@@ -103,6 +103,10 @@ describe('Edge Cases', () => {
     expect(dialog.state.open).toBe(true)
 
     dialog.send(pointer.down, { part: DIALOG, backdrop: true }).send(pointer.press, { part: DIALOG, backdrop: true })
+    expect(dialog.actions).toEqual([act.requestClose(DIALOG, { light: true })])
+    expect(dialog.state.open).toBe(true)
+
+    dialog.send(browser.cancel, { part: DIALOG })
     expect(dialog.state.open).toBe(false)
   })
 })

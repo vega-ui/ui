@@ -47,6 +47,7 @@ export type Action<Key = unknown, PartName extends string = string> =
   | { readonly type: 'awaitAnimationsAt'; readonly key: Key }
   | { readonly type: 'showModal'; readonly part: PartName }
   | { readonly type: 'closeDialog'; readonly part: PartName; readonly returnValue?: string }
+  | { readonly type: 'requestClose'; readonly part: PartName; readonly light: boolean }
   | { readonly type: 'watchKeys' }
   | { readonly type: 'claimPointer' }
   | { readonly type: 'scrub'; readonly part: PartName; readonly scrub: Scrub }
@@ -85,6 +86,7 @@ export const act = {
   awaitAnimationsAt: <Key>(key: Key): Action<Key, never> => ({ type: 'awaitAnimationsAt', key }),
   showModal: <PartName extends string>(part: PartName): Action<never, PartName> => ({ type: 'showModal', part }),
   closeDialog: <PartName extends string>(part: PartName, returnValue?: string): Action<never, PartName> => (returnValue === undefined ? { type: 'closeDialog', part } : { type: 'closeDialog', part, returnValue }),
+  requestClose: <PartName extends string>(part: PartName, { light = false }: { readonly light?: boolean } = {}): Action<never, PartName> => ({ type: 'requestClose', part, light }),
   watchKeys: (): Action<never, never> => ({ type: 'watchKeys' }),
   claimPointer: (): Action<never, never> => ({ type: 'claimPointer' }),
   scrub: <PartName extends string>(part: PartName, scrub: Scrub): Action<never, PartName> => ({ type: 'scrub', part, scrub }),

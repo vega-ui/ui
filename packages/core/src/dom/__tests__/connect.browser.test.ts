@@ -212,6 +212,66 @@ describe('Critical User Paths', () => {
     expect(parts).toEqual(['trigger'])
   })
 
+  it('asks a dialog to close with a cancelable cancel, which a handler keeps it open with, like Escape', () => {
+    const { root, elements } = mount({ items: fruits, mode: 'single' })
+    const dialog = document.createElement('dialog')
+    root.appendChild(dialog)
+    elements.setPart('dialog', dialog)
+    dialog.showModal()
+
+    const asking = command()('ask')
+    const heard: string[] = []
+    const closing = defineWidget({
+      state: shape,
+      step: [
+        (state, input) => (input.is(asking) ? keep(state, [act.requestClose('dialog')]) : undefined),
+        listening([browser.cancel, browser.closeRequested], (state, input) => {
+          if (input.is(browser.closeRequested)) {
+            heard.push(`answered while ${dialog.open ? 'open' : 'closed'}`)
+            return keep(state)
+          }
+          if (!input.is(browser.cancel)) return undefined
+
+          heard.push(input.part ?? '')
+          return keep(state, [act.closeDialog('dialog')])
+        }),
+      ],
+    })
+    const keepOpen = (event: Event) => event.preventDefault()
+    dialog.addEventListener('cancel', keepOpen)
+    const connection = connect(createWidget(closing, { items: fruits, mode: 'single' }, { id: 'widget', strict: true }), elements)
+    connection.listen(dialog)
+
+    connection.send(createInput(asking))
+    expect(heard).toEqual(['answered while open'])
+    expect(dialog.open).toBe(true)
+
+    dialog.removeEventListener('cancel', keepOpen)
+    connection.send(createInput(asking))
+    expect(heard).toEqual(['answered while open', 'dialog', 'answered while closed'])
+    expect(dialog.open).toBe(false)
+  })
+
+  it('leaves a light dismiss to a browser that closes a dialog by closedby itself', () => {
+    const { root, elements } = mount({ items: fruits, mode: 'single' })
+    const dialog = document.createElement('dialog')
+    root.appendChild(dialog)
+    elements.setPart('dialog', dialog)
+    dialog.showModal()
+
+    const asking = command()('ask')
+    const closing = defineWidget({
+      state: shape,
+      step: [(state, input) => (input.is(asking) ? keep(state, [act.requestClose('dialog', { light: true })]) : undefined)],
+    })
+    const connection = connect(createWidget(closing, { items: fruits, mode: 'single' }, { id: 'widget', strict: true }), elements)
+    const onCancel = vi.fn()
+    dialog.addEventListener('cancel', onCancel)
+
+    connection.send(createInput(asking))
+    expect(onCancel).toHaveBeenCalledTimes('closedBy' in dialog ? 0 : 1)
+  })
+
   it('delivers an input to the widget whose root is a part of another widget', () => {
     const outer = document.createElement('div')
     document.body.appendChild(outer)

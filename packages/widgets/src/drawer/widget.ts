@@ -1,6 +1,6 @@
 import { act, defineWidget, internal, keep, listening, matching, measure, Point, pointer, ScrollBox, state, Step } from '@vega-ui/core'
 import { projectMomentum, rubberBand } from '@vega-ui/utils'
-import { closeModalDialog, DIALOG, modalDialogStatus, modalDialogSteps, modalDialogValues } from '../modal-dialog'
+import { DIALOG, modalDialogStatus, modalDialogSteps, modalDialogValues } from '../modal-dialog'
 import { dragIntentOf, Sample, velocityOf, withSample } from '../drag'
 import { DrawerPosition } from './types'
 
@@ -123,7 +123,7 @@ const releasing = listening<DrawerSnapshot>([pointer.release, pointer.cancel], (
   const velocity = velocityOf(withSample(gesture.samples, { time: input.time ?? 0, position }))
   if ((delta + projectMomentum(velocity)) * directionOf(state) <= state.size / 2) return keep(ended)
 
-  return closeModalDialog(ended)
+  return keep(ended, [act.requestClose(DIALOG)])
 })
 
 export const drawerWidget = defineWidget({

@@ -46,7 +46,7 @@ The native modal `<dialog>`.
 Also accepts all `<dialog>` attributes.
 <!-- AUTO-GENERATED:PART_API:SheetContent:end -->
 
-- It sets no `id` or `aria-labelledby` itself: name it with `aria-labelledby` pointing to your heading's `id`, or with `aria-label`. `onCancel` and `onClose` run after the internal handlers. `ref` points to the `<dialog>` element.
+- It sets no `id` or `aria-labelledby` itself: name it with `aria-labelledby` pointing to your heading's `id`, or with `aria-label`. `onCancel` and `onClose` run before the internal handlers. Escape, a press on the backdrop and a drag or flick down all fire `cancel` first, like a native `<dialog>`, so `event.preventDefault()` in `onCancel` keeps it open. `ref` points to the `<dialog>` element.
 - The sheet does not blur the page behind it; add a blur with `.my-sheet::backdrop { backdrop-filter: blur(16px); }` on your class.
 - The `::backdrop` always dims the page with `--overlay`; `.my-sheet::backdrop { background: none; }` on your class leaves the page visible while the sheet stays modal.
 - The sheet has no shadow.

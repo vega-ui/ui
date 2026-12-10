@@ -42,7 +42,7 @@ The native modal `<dialog>`, positioned by the root `position`.
 Also accepts all `<dialog>` attributes.
 <!-- AUTO-GENERATED:PART_API:DrawerContent:end -->
 
-- It sets no `id` or `aria-labelledby` itself: name it with `aria-labelledby` pointing to your heading's `id`, or with `aria-label`. `onCancel` and `onClose` run after the internal handlers. `ref` points to the `<dialog>` element.
+- It sets no `id` or `aria-labelledby` itself: name it with `aria-labelledby` pointing to your heading's `id`, or with `aria-label`. `onCancel` and `onClose` run before the internal handlers. Escape, a press on the backdrop and a swipe toward its edge all fire `cancel` first, like a native `<dialog>`, so `event.preventDefault()` in `onCancel` keeps it open. `ref` points to the `<dialog>` element.
 - The `::backdrop` always blurs the page behind the drawer, `backdrop-filter: blur(20px)`; turn it off with `.my-drawer::backdrop { backdrop-filter: none; }` on your class.
 - The `::backdrop` always dims the page with `--overlay`; `.my-drawer::backdrop { background: none; }` on your class leaves the page visible while the drawer stays modal.
 - The panel has no shadow; add one with `box-shadow: var(--surface-shadow)` on your class or in `style`. The panel is sized by its content; stretch it with `width: 100%` or `height: 100%` on your class or in `style`.
