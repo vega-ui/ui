@@ -47,7 +47,7 @@ export interface ColorPickerHandleOptions {
  */
 export const useColorPickerHandle = ({ value, defaultValue = '#000000', onChangeValue, alpha = false, colorSpace = 'limited-srgb' }: ColorPickerHandleOptions) => {
   const picker = useColorPickerContext()
-  const own = useWidget(colorWidget, { alpha, colorSpace, value, defaultValue, onChangeValue }, widgetEnvironment)
+  const own = useWidget(colorWidget, { alpha, colorSpace, value, defaultValue, onChangeValue, onCommitValue: undefined }, widgetEnvironment)
 
   return picker?.handle ?? own
 }

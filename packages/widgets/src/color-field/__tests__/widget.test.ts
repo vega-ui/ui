@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from 'vitest'
-import { createInput, focus, lifecycle, text } from '@vega-ui/core'
+import { act, createInput, focus, lifecycle, ROOT, text } from '@vega-ui/core'
 import { simulate } from '@vega-ui/core/test'
-import { colorFieldValueOf, colorFieldWidget, defaultTextOf, PICK_COLOR } from '../widget'
+import { COMMIT_PREVIEWED_COLOR, colorFieldValueOf, colorFieldWidget, defaultTextOf, PICK_COLOR, PREVIEW_COLOR } from '../widget'
 
 type ColorFieldOptions = Parameters<typeof simulate<typeof colorFieldWidget.shape>>[1]
 
@@ -59,6 +59,21 @@ describe('Critical User Paths', () => {
     const digits = simulateField()
     typeInto(digits, 'bad', 'insertFromPaste')
     expect(digits.state.text).toBe('#bad')
+  })
+
+  it('writes a previewed color with input only and commits it once, like a picker that is still open', () => {
+    const onChangeValue = vi.fn()
+    const field = simulateField({ defaultValue: '#000000', onChangeValue }).send(lifecycle.connect)
+
+    field.send(PREVIEW_COLOR, { to: '#ff0000' })
+    expect(field.actions).toEqual([act.setText(ROOT, '#ff0000', [7, 7])])
+    expect(onChangeValue).toHaveBeenLastCalledWith('#ff0000')
+
+    field.send(COMMIT_PREVIEWED_COLOR)
+    expect(field.actions).toEqual([act.commit(ROOT)])
+
+    field.send(COMMIT_PREVIEWED_COLOR)
+    expect(field.actions).toEqual([])
   })
 
   it('writes a picked color into the text', () => {
