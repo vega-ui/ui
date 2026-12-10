@@ -4,12 +4,13 @@ import { HTMLAttributes, Ref, useRef } from 'react';
 import { useMergeRefs } from '@vega-ui/hooks';
 import { csx } from '@vega-ui/utils';
 import { createInput } from '@vega-ui/core';
-import { useSnapshot } from '../internals/widget';
+import { useSnapshot, useWidget, widgetEnvironment } from '../internals/widget';
 import { IDLE_COLOR_HANDLE, useColorPickerContext } from '../ColorPicker/contexts';
 import { ColorSwatchSize } from '../ColorSwatch';
 import { SET_COLOR_VALUE } from '@vega-ui/widgets/color';
+import { ColorSwatchEntry, colorSwatchPickerWidget, includesSwatchColor, isSameSwatchColor } from '@vega-ui/widgets/color-swatch-picker';
 import { ColorSwatchPickerProvider } from './contexts';
-import { getCheckedColors, includesSwatchColor, isSameSwatchColor } from './helpers';
+import { getCheckedColors } from './helpers';
 import style from './style.module.css';
 
 type Selection<Multiple extends boolean> = Multiple extends true ? string[] : string
@@ -101,6 +102,7 @@ export const ColorSwatchPicker = <Multiple extends boolean = false>({
   const picker = multiple ? null : context
   const pickerValue = useSnapshot(picker?.handle ?? IDLE_COLOR_HANDLE, (state) => state.value)
   const selected = picker ? pickerValue : value
+  const handle = useWidget(colorSwatchPickerWidget, (items: readonly ColorSwatchEntry[]) => ({ items, value: selected }), widgetEnvironment)
 
   const select = (color: string, input: HTMLInputElement) => {
     if (picker) picker.handle.send(createInput(SET_COLOR_VALUE, { to: color }))
@@ -117,6 +119,7 @@ export const ColorSwatchPicker = <Multiple extends boolean = false>({
 
   return (
     <ColorSwatchPickerProvider
+      handle={handle}
       multiple={Boolean(multiple)}
       name={name}
       disabled={disabled}
