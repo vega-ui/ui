@@ -175,6 +175,16 @@ describe('Collapsible', () => {
       await expect.poll(() => content.getBoundingClientRect().height).toBeGreaterThan(0);
     });
 
+    it('keeps closed content findable in page after it closes', async () => {
+      const r = render(<CollapsibleTest defaultOpen />);
+
+      await userEvent.click(getTrigger(r));
+
+      await expect.poll(() => getContent(r).getAttribute('hidden')).toBe('until-found');
+      r.rerender(<CollapsibleTest defaultOpen />);
+      expect(getContent(r).getAttribute('hidden')).toBe('until-found');
+    });
+
     it('does not toggle when the trigger handler prevents the default', async () => {
       const r = render(
         <CollapsibleTest>
