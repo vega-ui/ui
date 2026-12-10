@@ -18,7 +18,7 @@ export interface ColorSwatchPickerContextState {
 }
 
 export const [ColorSwatchPickerProvider, useColorSwatchPickerContext] = createContext<ColorSwatchPickerContextState>('ColorSwatchPickerContext', {
-  handle: createHandle(colorSwatchPickerWidget, { items: [], value: undefined }, { id: 'color-swatch-picker' }),
+  handle: createHandle(colorSwatchPickerWidget, { items: [], value: undefined, format: undefined }, { id: 'color-swatch-picker' }),
   multiple: false,
   size: 'md',
   isSelected: () => undefined,
