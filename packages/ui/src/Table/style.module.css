@@ -1,11 +1,3 @@
 .table {
     border-collapse: collapse;
 }
-
-.table:where([data-full-width='true']) {
-    width: 100%;
-}
-
-.table:where([data-full-height='true']) {
-    height: 100%;
-}

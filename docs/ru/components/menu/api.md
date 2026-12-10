@@ -179,7 +179,7 @@
 - Когда контролирующий родитель ставит `open` в `true`, меню открывается с фокусом на первом пункте.
 - `MenuCheckboxItem` неконтролируемый через `defaultChecked` или контролируемый через `checked` и `onChangeChecked`. `MenuRadioGroup` неконтролируемая через `defaultValue` или контролируемая через `value` и `onChangeValue`; отключённый радиопункт никогда не отмечается.
 - Пункты получают `id`, `role`, `tabIndex`, `aria-disabled` и `aria-checked` от меню; `id` не является пропсом ни триггера, ни содержимого, ни пунктов.
-- `aria-expanded` и `data-open` отмечают триггер показанного меню, `data-checked` и `aria-checked` — отмеченный пункт, `data-size` — содержимое и пункты, а `data-side` и `data-align` — содержимое.
+- `aria-expanded` отмечает триггер показанного меню, `aria-checked` — отмеченный пункт, `data-size` — содержимое и пункты, а `data-side` и `data-align` — содержимое.
 
 ## Заметки по интеграции
 

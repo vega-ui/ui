@@ -49,7 +49,6 @@ export const MonthFieldCalendar: FC<MonthFieldCalendarProps> = ({ onChangeValue:
   return (
     <Calendar
       role='dialog'
-      compact
       granularity='month'
       size={size}
       autoFocus={open}

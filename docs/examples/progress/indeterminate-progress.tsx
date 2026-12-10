@@ -54,7 +54,6 @@ export default function IndeterminateProgress() {
           valueText={preparing ? 'Reading file' : `${imported} of ${total} contacts`}
           aria-labelledby={labelId}
           aria-busy={preparing}
-          fullWidth
         >
           <ProgressTrack />
         </Progress>

@@ -88,7 +88,7 @@ const getScroller = (r: RenderResult) =>
   r.getByTestId('day-picker').querySelector<HTMLElement>('[class*="scrollView"]')!;
 
 const isPageVisible = (cell: Locator) => {
-  const cellPage = cell.query()?.closest('[data-index]');
+  const cellPage = cell.query()?.closest('[class*="scrollView"] > *');
   const scroller = cellPage?.parentElement;
   if (!cellPage || !scroller) return false;
 
@@ -140,8 +140,8 @@ describe('Calendar in a right-to-left context', () => {
     await expect.poll(() => isPageVisible(getDay(r, '2026-03-15'))).toBe(true);
     await nextFrame();
 
-    const april = getDay(r, '2026-04-15').element().closest('[data-index]')!;
-    const march = getDay(r, '2026-03-15').element().closest('[data-index]')!;
+    const april = getDay(r, '2026-04-15').element().closest('[class*="scrollView"] > *')!;
+    const march = getDay(r, '2026-03-15').element().closest('[class*="scrollView"] > *')!;
     expect(april.getBoundingClientRect().left).toBeLessThan(march.getBoundingClientRect().left);
 
     await userEvent.click(r.getByTestId('next'));

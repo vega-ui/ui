@@ -24,7 +24,7 @@ export const passwordFieldWidget = defineWidget({
   output: {
     input: passwordFieldShape.part((state) => [state.shown] as const, ([shown]) => ({ type: shown ? 'text' : 'password' })),
     toggle: passwordFieldShape.part((state) => [state.shown] as const, ([shown]) => ({ 'aria-pressed': shown })),
-    shownIcon: passwordFieldShape.part((state) => [state.shown] as const, ([shown]) => ({ 'data-hidden': shown })),
-    hiddenIcon: passwordFieldShape.part((state) => [state.shown] as const, ([shown]) => ({ 'data-hidden': !shown })),
+    shownIcon: passwordFieldShape.part((state) => [state.shown] as const, ([shown]) => ({ hidden: shown || undefined })),
+    hiddenIcon: passwordFieldShape.part((state) => [state.shown] as const, ([shown]) => ({ hidden: !shown || undefined })),
   },
 })

@@ -309,7 +309,7 @@ export const createCalendar = () => {
 
   const stepPart = (step: -1 | 1) => shape.part(
     (state) => [pagesTo(state, step), state.options.disabled] as const,
-    ([visible, disabled]) => ({ disabled: disabled || !visible, 'data-visible': visible }),
+    ([visible, disabled]) => ({ disabled: disabled || !visible, 'data-visible': visible || undefined }),
   )
 
   const viewPart = (view: OpenableView) => shape.part(

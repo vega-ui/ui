@@ -19,7 +19,7 @@
 - `Accordion`: resets list layout and spacing.
 - `AccordionTrigger`: controls full-width layout, inherited typography, and focus ring.
 - `AccordionContent`: adds open-state spacing rather than owning a large visual surface.
-- `AccordionIcon`: rotates on open state and inherits surrounding color.
+- `AccordionIcon`: rotates while its trigger has `aria-expanded="true"`, `:where([aria-expanded='true']) > .icon`, and inherits surrounding color. Style the turn with `[aria-expanded='true'] > .myIcon`.
 
 ## State And Variant Interaction
 

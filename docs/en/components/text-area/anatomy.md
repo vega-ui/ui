@@ -8,7 +8,7 @@
 
 ### `TextArea`
 
-Required. The native `<textarea>`: it owns the value, the size, the error and full-width styles, and takes `name`, `rows`, `required`, `maxLength` and the other native attributes.
+Required. The native `<textarea>`: it owns the value, the size and the error styles, and takes `name`, `rows`, `required`, `maxLength` and the other native attributes.
 
 ## Optional Parts
 
@@ -46,7 +46,7 @@ export default function IssueDescription() {
         id={id}
         name='description'
         rows={4}
-        fullWidth
+        style={{ width: '100%' }}
         placeholder='Steps to reproduce, what you expected and what happened instead'
         aria-describedby={hintId}
       />
@@ -57,7 +57,7 @@ export default function IssueDescription() {
 ```
 <!-- /example -->
 
-The `Label` points at the textarea by `id`, and the hint below is linked with `aria-describedby`. The textarea is the form control itself, so `name`, `rows` and `fullWidth` go on it directly.
+The `Label` points at the textarea by `id`, and the hint below is linked with `aria-describedby`. The textarea is the form control itself, so `name`, `rows` and its width go on it directly.
 
 ## Invalid Composition Patterns
 

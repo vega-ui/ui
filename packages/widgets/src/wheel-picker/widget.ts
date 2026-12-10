@@ -295,8 +295,6 @@ export const wheelPickerWidget = defineWidget({
         'aria-valuetext': label,
         'aria-disabled': disabled || undefined,
         'aria-readonly': readOnly || undefined,
-        'data-disabled': disabled || undefined,
-        'data-readonly': readOnly || undefined,
       }),
     ),
   },

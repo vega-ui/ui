@@ -26,7 +26,6 @@ export default function OverloadedQuotaBreakdown() {
          
           aria-labelledby={titleId}
           aria-describedby={overloaded ? errorId : undefined}
-          fullWidth
         >
           <MeterStackSegment value={admins} aria-label='Admins' style={{ '--meter-stack-segment-color': 'var(--color-purple-500)' } as CSSProperties} />
           <MeterStackSegment value={members} aria-label='Members' style={{ '--meter-stack-segment-color': 'var(--color-blue-500)' } as CSSProperties} />

@@ -47,7 +47,6 @@ export const DateFieldCalendar: FC<DateFieldCalendarProps> = ({ onChangeValue: _
   return (
     <Calendar
       role='dialog'
-      compact
       size={size}
       autoFocus={open}
       readOnly={readOnly}

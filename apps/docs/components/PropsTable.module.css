@@ -81,7 +81,7 @@
         color: var(--site-muted);
     }
 
-    .value[data-empty='true'] {
+    .value[data-empty] {
         display: none;
     }
 

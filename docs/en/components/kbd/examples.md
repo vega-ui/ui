@@ -99,7 +99,7 @@ export default function SendOnEnter() {
         id='project-message'
         name='message'
         rows={3}
-        fullWidth
+        style={{ width: '100%' }}
         placeholder='Share an update with the team'
         aria-describedby='project-message-hint'
         onKeyDown={onKeyDown}

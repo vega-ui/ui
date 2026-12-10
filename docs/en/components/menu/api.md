@@ -179,7 +179,7 @@ Also accepts all `<button>` attributes.
 - When a controlled parent sets `open` to `true`, the menu opens with the focus on its first item.
 - A `MenuCheckboxItem` is uncontrolled through `defaultChecked` or controlled through `checked` and `onChangeChecked`. A `MenuRadioGroup` is uncontrolled through `defaultValue` or controlled through `value` and `onChangeValue`; a disabled radio item is never checked.
 - The items take their `id`, `role`, `tabIndex`, `aria-disabled` and `aria-checked` from the menu; `id` is not a prop of the trigger, the content or the items.
-- `aria-expanded` and `data-open` mark the trigger of a shown menu, `data-checked` and `aria-checked` a checked item, `data-size` the content and the items, and `data-side` and `data-align` the content.
+- `aria-expanded` marks the trigger of a shown menu, `aria-checked` a checked item, `data-size` the content and the items, and `data-side` and `data-align` the content.
 
 ## Integration Notes
 

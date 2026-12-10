@@ -19,7 +19,7 @@ export const SegmentedControlIndicator: FC<SegmentedControlIndicatorProps> = ({ 
   
   return (
     <div
-      data-disabled={disabled}
+      data-disabled={disabled || undefined}
       data-variant={variant}
       data-size={size}
       className={csx(style.indicator, className)}

@@ -77,8 +77,8 @@ function AppCalendar<S extends CalendarSelection = 'single'>(props: Omit<Calenda
 export default function AppWideLocale() {
   return (
     <div style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--spacing-16)', alignItems: 'start', justifyContent: 'center', width: '100%' }}>
-      <AppCalendar compact defaultValue='2026-11-03' />
-      <AppCalendar compact selection='range' locale='fr-FR' defaultValue={['2026-11-09', '2026-11-13']} />
+      <AppCalendar defaultValue='2026-11-03' />
+      <AppCalendar selection='range' locale='fr-FR' defaultValue={['2026-11-09', '2026-11-13']} />
     </div>
   );
 }

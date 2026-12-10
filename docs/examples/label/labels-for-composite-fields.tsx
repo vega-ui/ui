@@ -47,7 +47,7 @@ export default function LabelsForCompositeFields() {
       </div>
       <div style={{ display: 'grid', gap: 'var(--spacing-3)' }}>
         <Label htmlFor={`${id}-notes`}>Notes for the on-call team</Label>
-        <TextArea id={`${id}-notes`} name='notes' rows={3} fullWidth />
+        <TextArea id={`${id}-notes`} name='notes' rows={3} style={{ width: '100%' }} />
       </div>
     </form>
   );

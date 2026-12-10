@@ -10,7 +10,6 @@
 | --- | --- | --- |
 | `--surface-primary` | `SheetContent` | Main sheet surface. |
 | `--sheet-background` | `SheetContent` | Color of the sheet surface; defaults to `--surface-primary`. |
-| `--surface-shadow` | `SheetContent` | Optional elevated shadow. |
 | `--separator-opaque` | `SheetHandle` | Handle color. |
 | `--overlay` | `SheetContent::backdrop` | Backdrop dimming. |
 | `--sheet-inset` | `SheetContent` | Gap at the sides and the bottom while the sheet rests below the top of the viewport; `0` keeps the sheet full width. |
@@ -22,8 +21,8 @@
 - Give a scrollable area inside the sheet `overscroll-behavior: contain`, so that its scroll does not chain to the page behind.
 - The surface of the sheet is a separate layer behind its content. Set its color with `--sheet-background` on `SheetContent`, not `background`. The `::after` of `SheetContent` is part of it, so it is not available for your own styles.
 - Set `--sheet-inset` and `--sheet-background` on `SheetContent` itself: a value from an ancestor does not reach them.
-- The backdrop is the `::backdrop` of `SheetContent`. It uses `--overlay`, a blur when `blurred` is `true`, and no background when `overlay` is `false`. Style it through the `SheetContent` class (`.my-sheet::backdrop`).
-- Like an iOS sheet, `SheetContent` floats as a card with rounded corners, `--sheet-inset` (default `var(--spacing-8)`) clear of the sides and the bottom, while it rests below the top of the viewport, and widens to the edges as it rises to the top. The content keeps its width throughout, so it does not reflow between snap points: `SheetContent` adds `--sheet-inset` to its side padding. At a lower snap point the part below the gap is clipped, so the card grows from its bottom edge as it rises. Set `--sheet-inset: 0` to keep it full width. While clipped, `shadowed` shows no shadow. A sheet as tall as the viewport is always full width.
+- The backdrop is the `::backdrop` of `SheetContent`. It always uses `--overlay` and has no blur. Style it through the `SheetContent` class: `.my-sheet::backdrop { background: none; }` leaves the page visible while the sheet stays modal, and `backdrop-filter: blur(16px)` adds a blur.
+- Like an iOS sheet, `SheetContent` floats as a card with rounded corners, `--sheet-inset` (default `var(--spacing-8)`) clear of the sides and the bottom, while it rests below the top of the viewport, and widens to the edges as it rises to the top. The content keeps its width throughout, so it does not reflow between snap points: `SheetContent` adds `--sheet-inset` to its side padding. At a lower snap point the part below the gap is clipped, so the card grows from its bottom edge as it rises. Set `--sheet-inset: 0` to keep it full width. A sheet as tall as the viewport is always full width.
 - `SheetContent` sets `--sheet-expansion` on itself, and it is not inherited: `0` at its lowest position and `1` when its top reaches the top of the viewport, following the drag. Use it for your own styles that change as the sheet rises, and read `data-dragging` to skip transitions while the finger moves. To read it in a child or `::before`, copy it to your own variable on `SheetContent`; that variable is inherited, so everything inside recalculates its style on every move of a drag.
 
 <!-- example: sheet/part-level-variables.css -->
@@ -50,7 +49,7 @@
 ## State And Variant Interaction
 
 - Snap points and closability are interaction contracts.
-- `overlay={false}` and `blurred` on `SheetContent` change the backdrop presentation, not the modal behavior.
+- `background` and `backdrop-filter` on the `::backdrop` change the backdrop presentation, not the modal behavior.
 - Styling should keep the handle visible enough that the sheet still reads as draggable where that behavior exists.
 
 ## Examples

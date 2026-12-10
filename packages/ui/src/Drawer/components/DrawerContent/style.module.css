@@ -34,23 +34,15 @@
     --drawer-inline-sign: -1;
 }
 
-.drawer:where([data-dragging='true']) {
+.drawer:where([data-dragging]) {
     transition: none;
 }
 
 .drawer::backdrop {
     inset: -100vh -100vw;
     background: var(--overlay);
-    transition: opacity var(--transition-state-delay) ease;
-}
-
-.drawer:where([data-blurred='true'])::backdrop {
     backdrop-filter: blur(20px);
-}
-
-.drawer:where([data-overlay='false'])::backdrop {
-    background: none;
-    backdrop-filter: none;
+    transition: opacity var(--transition-state-delay) ease;
 }
 
 .drawer:where([data-status='close']) {
@@ -73,18 +65,6 @@
     .drawer:where([open])::backdrop {
         opacity: 0;
     }
-}
-
-.drawer:where([data-full-width='true']) {
-    width: 100%;
-}
-
-.drawer:where([data-full-height='true']) {
-    height: 100%;
-}
-
-.drawer:where([data-shadow='true']) {
-    box-shadow: var(--surface-shadow);
 }
 
 .drawer:where([data-position^='top'], [data-position^='bottom']) {

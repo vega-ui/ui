@@ -79,7 +79,7 @@ export default function FormAttachmentUpload() {
             <AttachmentThumbnail><Icon><FilePlayIcon /></Icon></AttachmentThumbnail>
             <div style={{ display: 'grid', gap: 'var(--spacing-2)', flex: 1, minWidth: 0 }}>
               <Text id={progressLabelId} size={2} title={fileName} style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{fileName}</Text>
-              <Progress value={percent} valueText={`${percent}%`} aria-labelledby={progressLabelId} size='sm' fullWidth>
+              <Progress value={percent} valueText={`${percent}%`} aria-labelledby={progressLabelId} size='sm'>
                 <ProgressTrack />
               </Progress>
             </div>

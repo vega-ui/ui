@@ -42,11 +42,6 @@ export interface MeterProps extends HTMLAttributes<HTMLDivElement> {
   valueText?: string
 
   /**
-   * Whether the meter should expand to fill the width with its container.
-   */
-  fullWidth?: boolean
-
-  /**
    * The "optimal" value for the meter.
    * Used to determine which region (low, high, optimum) is preferred.
    */
@@ -74,7 +69,6 @@ export const Meter: FC<MeterProps> = ({
   max = 1,
   value,
   valueText,
-  fullWidth,
   optimum,
   low,
   high,
@@ -88,7 +82,6 @@ export const Meter: FC<MeterProps> = ({
     <div
       role='meter'
       data-state={state}
-      data-full-width={fullWidth}
       aria-valuetext={valueText}
       aria-valuenow={value}
       aria-valuemax={max}

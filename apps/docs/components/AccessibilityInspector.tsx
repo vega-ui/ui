@@ -112,7 +112,7 @@ export const AccessibilityInspector = ({ slug, example, keys }: { slug: string, 
             </thead>
             <tbody>
               {rows.map((row, index) => (
-                <tr key={`${row.keys.join()}-${index}`} data-pressed={pressed.includes(index)} className={styles.row}>
+                <tr key={`${row.keys.join()}-${index}`} data-pressed={pressed.includes(index) || undefined} className={styles.row}>
                   <td className={styles.keys}>
                     {row.keys.map((key) => <Kbd key={key} size={1} className={styles.kbd}>{key}</Kbd>)}
                   </td>

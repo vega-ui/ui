@@ -115,7 +115,7 @@ describe('Critical User Paths', () => {
     const group = simulate(menuRadioGroupWidget, { items: radios, defaultValue: 'fit', onChangeValue })
     group.send(CHECK, { value: '200' }).send(CHECK, { value: '100' })
     expect(onChangeValue).toHaveBeenCalledExactlyOnceWith('100')
-    expect(menuRadioGroupWidget.output.radio.render(menuRadioGroupWidget.output.radio.select(group.state, '100'))).toEqual({ 'aria-checked': true, 'data-checked': true })
+    expect(menuRadioGroupWidget.output.radio.render(menuRadioGroupWidget.output.radio.select(group.state, '100'))).toEqual({ 'aria-checked': true })
   })
 
   it('opens from its item on Enter, Space or the arrow into it with the focus on the first item, and leaves the arrows along the menu to the parent', () => {
@@ -394,7 +394,6 @@ describe('Accessibility', () => {
       'aria-expanded': false,
       'aria-controls': 'widget-content',
       popoverTarget: 'widget-content',
-      'data-open': false,
     })
     expect(content.render(content.select(widget.state, undefined as never))).toEqual({ id: 'widget-content', role: 'menu', tabIndex: -1, 'aria-labelledby': 'widget-trigger' })
     expect(render(itemPart, 'copy')).toEqual({ role: 'menuitem', tabIndex: -1, 'aria-disabled': undefined })

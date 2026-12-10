@@ -12,7 +12,7 @@
 
 ## Part-Level Variables
 
-- `Table`: handles full-width and full-height layout flags.
+- `Table`: keeps the native shrink-to-fit size; stretch it with `width: 100%` or `height: 100%` on your class or in `style`.
 - `TableRow`: applies row borders through `--border-color`.
 - `TableHeading`: owns heading padding and alignment behavior. Inside `TableHead` it draws the line under the row itself, so the line stays with sticky headings.
 - `TableData`: owns cell padding and alignment behavior.
@@ -20,8 +20,8 @@
 ## State And Variant Interaction
 
 - `dataAlign` changes both heading and data cell alignment. The default `between` aligns the last column to the end and the others to the start.
-- `edgePadded={false}` removes first and last cell edge padding to align with surrounding layout.
-- `fullWidth` and `fullHeight` affect layout but do not change the semantic structure.
+- `TableData` and `TableHeading` have the same `--spacing-6` padding on all sides, the first and last cells too. For cells flush with the table's edges, use your class: `.my-table :is(td, th):first-child { padding-inline-start: 0; }` and `.my-table :is(td, th):last-child { padding-inline-end: 0; }`.
+- A width or height from your class affects layout but does not change the semantic structure.
 
 ## Examples
 

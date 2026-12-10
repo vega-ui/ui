@@ -303,7 +303,7 @@ An action that cannot run yet, like a focus on an element that is not rendered, 
 
 ```ts
 const sheet = {
-  ...shape.part((state) => [state.open] as const, ([open]) => ({ role: 'dialog', 'data-open': open })),
+  ...shape.part((state) => [state.open] as const, ([open]) => ({ role: 'dialog', 'data-open': open || undefined })),
   live: shape.part((state) => [state.drag] as const, ([drag]) => ({ '--sheet-drag': drag === null ? undefined : `${drag}px` })),
   props: shape.part((state) => [state.mixed] as const, ([mixed]) => ({ indeterminate: mixed })),
 }

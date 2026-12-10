@@ -46,7 +46,7 @@ export default function BillingTableInsideADialog() {
           </DialogClose>
         </div>
         <div role='region' aria-labelledby={titleId} tabIndex={0} style={{ maxHeight: 280, overflowY: 'auto' }}>
-          <Table fullWidth>
+          <Table style={{ width: '100%' }}>
             <TableHead>
               <TableRow>
                 <TableHeading scope='col' style={{ position: 'sticky', insetBlockStart: 0, background: 'var(--surface-primary)' }}>Date</TableHeading>

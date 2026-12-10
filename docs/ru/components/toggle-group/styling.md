@@ -21,8 +21,8 @@
 ## Взаимодействие состояний и вариантов
 
 - `[role='radiogroup']` и `[role='group']` различают два режима группы.
-- `[aria-checked='true']` отмечает нажатый элемент группы без `multiple`, а `[aria-pressed='true']` — нажатые элементы группы с `multiple`. `[data-pressed='true']` отмечает их все.
-- `[data-variant='secondary']` и `[data-appearance='transparent']` элемента одинаковы в обоих состояниях: нажатые элементы выбирайте по `[data-pressed='true']`.
+- `[aria-checked='true']` отмечает нажатый элемент группы без `multiple`, а `[aria-pressed='true']` — нажатые элементы группы с `multiple`. `[data-pressed]` отмечает их все.
+- `[data-variant='secondary']` и `[data-appearance='transparent']` элемента одинаковы в обоих состояниях: нажатые элементы выбирайте по `[data-pressed]`.
 - `:disabled`, `:hover`, `:active` и `:focus-visible` работают как у кнопки.
 
 ## Примеры

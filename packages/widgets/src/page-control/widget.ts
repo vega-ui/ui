@@ -49,7 +49,6 @@ const tabOf = (selected: boolean, focusable = selected) => ({
   role: 'tab',
   tabIndex: focusable ? 0 : -1,
   'aria-selected': selected,
-  'data-active': selected,
 })
 
 export const currentTabOf = (current: boolean) => ({ ...tabOf(current), 'aria-current': current ? 'page' : undefined })

@@ -2,7 +2,7 @@
 
 ## Overview
 
-`Toggle` has the look of a [Button](../button/styling.md), with or without `square`, in two states. It renders `variant="secondary"` and `appearance="transparent"` and draws the pressed state with the variables of `primary` `ghost` on `[data-pressed='true']`, so it takes no `variant` or `appearance` of its own. Change the look through the button variables on the pressed and released states. The layout of a [ToggleGroup](../toggle-group/styling.md) is on its own page.
+`Toggle` has the look of a [Button](../button/styling.md), with or without `square`, in two states. It renders `variant="secondary"` and `appearance="transparent"` and draws the pressed state with the variables of `primary` `ghost` on `[data-pressed]`, so it takes no `variant` or `appearance` of its own. Change the look through the button variables on the pressed and released states. The layout of a [ToggleGroup](../toggle-group/styling.md) is on its own page.
 
 ## Public CSS Variables
 
@@ -22,8 +22,8 @@
 
 ## State And Variant Interaction
 
-- `[aria-pressed='true']` and `[data-pressed='true']` mark a pressed toggle.
-- `[data-variant='secondary']` and `[data-appearance='transparent']` stay the same in both states: select the pressed state by `[data-pressed='true']`.
+- `[aria-pressed='true']` and `[data-pressed]` mark a pressed toggle.
+- `[data-variant='secondary']` and `[data-appearance='transparent']` stay the same in both states: select the pressed state by `[data-pressed]`.
 - `:disabled`, `:hover`, `:active` and `:focus-visible` work as on a button.
 
 ## Examples
@@ -32,7 +32,7 @@ Pass `className='markToggle'` to a toggle for a neutral pressed state instead of
 
 <!-- example: toggle/styling-examples.css -->
 ```css
-.markToggle[data-pressed='true'] {
+.markToggle[data-pressed] {
   --button-color: var(--label-primary);
   --button-color-hover: var(--label-primary);
   --button-color-active: var(--label-primary);

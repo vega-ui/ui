@@ -18,7 +18,7 @@ export const layout = 'wide';
 export default function LongCellContent() {
   return (
     <div style={{ width: '100%', border: '1px solid var(--separator-opaque)', borderRadius: 'var(--radius-4)', background: 'var(--surface-primary)' }}>
-      <Table fullWidth edgePadded style={{ tableLayout: 'fixed', borderStyle: 'hidden' }}>
+      <Table style={{ width: '100%', tableLayout: 'fixed', borderStyle: 'hidden' }}>
         <colgroup>
           <col />
           <col style={{ width: '35%' }} />

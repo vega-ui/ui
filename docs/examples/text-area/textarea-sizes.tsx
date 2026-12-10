@@ -10,7 +10,7 @@ export default function TextareaSizes() {
           key={size}
           size={size}
           rows={2}
-          fullWidth
+          style={{ width: '100%' }}
           aria-label={`Comment, size ${size}`}
           placeholder={`Leave a comment (${size})`}
         />

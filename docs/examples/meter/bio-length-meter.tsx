@@ -35,7 +35,7 @@ export default function BioLengthMeter() {
           value={bio}
           onChange={(event) => setBio(event.target.value)}
           aria-describedby={counterId}
-          fullWidth
+          style={{ width: '100%' }}
         />
         <Meter
           value={bio.length}
@@ -46,7 +46,6 @@ export default function BioLengthMeter() {
           valueText={`${bio.length} of ${limit} characters`}
           aria-label='Bio length'
           size='sm'
-          fullWidth
         >
           <MeterTrack />
         </Meter>

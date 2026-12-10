@@ -28,12 +28,6 @@ export interface CalendarProps<SelectionMode extends CalendarSelection = 'single
   size?: CalendarSize;
 
   /**
-   * Shrinks the calendar to the width of its content: the root gets
-   * `data-compact="true"`.
-   */
-  compact?: boolean;
-
-  /**
    * Latest selectable date as a `YYYY-MM-DD` string.
    * - Months and years beyond this date become unavailable.
    * - Day, Month, and Year pickers use this to disable or clamp navigation.
@@ -218,7 +212,6 @@ export const Calendar = <SelectionMode extends CalendarSelection = 'single'>({
   calendar = gregorianCalendar,
   locale: _locale,
   variant = 'secondary',
-  compact,
   className,
   selection = 'single' as SelectionMode,
   granularity = 'day',
@@ -383,9 +376,7 @@ export const Calendar = <SelectionMode extends CalendarSelection = 'single'>({
           <div
             ref={handle.root}
             className={csx(style.calendar, className)}
-            data-compact={compact}
             aria-disabled={disabled || undefined}
-            data-disabled={disabled || undefined}
             lang={_locale}
             {...handle.listen({}, props)}
           >

@@ -27,7 +27,7 @@
 }
 
 .buttonBase:disabled,
-.buttonBase:is([aria-disabled='true'], [data-disabled='true']) {
+.buttonBase:is([aria-disabled='true'], :has(input:disabled)) {
     cursor: not-allowed;
     opacity: var(--disabled-opacity);
 }
@@ -37,17 +37,17 @@
     outline: 3px solid var(--focus-color);
 }
 
-.buttonBase:is([aria-disabled='true'], [data-disabled='true']):focus-visible {
+.buttonBase:is([aria-disabled='true'], :has(input:disabled)):focus-visible {
     opacity: 1;
 }
 
-.buttonBase:not(:disabled):not(:is([aria-disabled='true'], [data-disabled='true'])):hover {
+.buttonBase:not(:disabled):not(:is([aria-disabled='true'], :has(input:disabled))):hover {
     color: var(--button-color-hover);
     background: var(--button-background-color-hover);
     border-color: var(--button-border-color-hover);
 }
 
-.buttonBase:not(:disabled):not(:is([aria-disabled='true'], [data-disabled='true'])):active {
+.buttonBase:not(:disabled):not(:is([aria-disabled='true'], :has(input:disabled))):active {
     color: var(--button-color-active);
     background: var(--button-background-color-active);
     border-color: var(--button-border-color-active);

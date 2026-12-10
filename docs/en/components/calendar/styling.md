@@ -30,7 +30,7 @@ Navigation buttons rely on transition tokens and shared button styling patterns.
 
 ## State And Variant Interaction
 
-- `compact` changes density expectations
+- the root is as wide as its content, `width: min-content`; stretch it with `width: 100%` on your class
 - size changes the content width and view spacing
 - custom day templates affect perceived density more than root styling does
 
@@ -49,7 +49,7 @@ Navigation buttons rely on transition tokens and shared button styling patterns.
 
 ### Dense embedded calendar
 
-`compact` shrinks the root to its content, and `size` and `variant` on the root reach every part through context. Shorter formats (`format='short'` on the month label and months, `format='narrow'` on the weekdays) keep the header and the month view inside the narrow width.
+The root is always as wide as its content, and `size` and `variant` on the root reach every part through context. Shorter formats (`format='short'` on the month label and months, `format='narrow'` on the weekdays) keep the header and the month view inside the narrow width.
 
 <!-- example: calendar/dense-embedded-calendar.tsx -->
 ```tsx
@@ -84,7 +84,7 @@ import { ChevronLeftIcon, ChevronRightIcon } from '@vega-ui/icons';
 
 export default function DenseEmbeddedCalendar() {
   return (
-    <Calendar compact size='xs' variant='primary' locale='en-US' defaultValue='2026-11-18'>
+    <Calendar size='xs' variant='primary' locale='en-US' defaultValue='2026-11-18'>
       <CalendarHeader>
         <CalendarPrevButton square aria-label='Previous month'><Icon><ChevronLeftIcon /></Icon></CalendarPrevButton>
         <CalendarHeading>

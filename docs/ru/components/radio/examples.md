@@ -419,7 +419,7 @@ export default function RepeatedGroupsUniqueNames() {
   };
 
   return (
-    <Table fullWidth>
+    <Table style={{ width: '100%' }}>
       <TableHead>
         <TableRow>
           <TableHeading>Member</TableHeading>

@@ -171,7 +171,7 @@ export default function ShortFormFlow() {
             </div>
             <div style={{ display: 'grid', gap: 'var(--spacing-3)' }}>
               <Label htmlFor={messageId}>Personal note (optional)</Label>
-              <TextArea id={messageId} name='message' rows={3} fullWidth />
+              <TextArea id={messageId} name='message' rows={3} style={{ width: '100%' }} />
             </div>
             <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 'var(--spacing-4)', marginBlockStart: 'var(--spacing-4)' }}>
               <DrawerClose asChild>
@@ -240,7 +240,7 @@ export default function ActivityPanel() {
       <DrawerTrigger asChild>
         <Button variant='secondary' appearance='ghost'>Activity</Button>
       </DrawerTrigger>
-      <DrawerContent fullHeight aria-labelledby={titleId} style={{ width: 400 }}>
+      <DrawerContent aria-labelledby={titleId} style={{ height: '100%', width: 400 }}>
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--spacing-8)' }}>
           <Heading id={titleId} as='h2' size={4} fontWeight={600}>Activity</Heading>
           <DrawerClose asChild>

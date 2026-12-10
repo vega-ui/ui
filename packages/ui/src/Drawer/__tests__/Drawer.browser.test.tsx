@@ -329,7 +329,7 @@ describe('Drawer', () => {
         fireEvent.pointerDown(getContent(r), touchAt(getContent(r)));
         fireEvent.pointerMove(getContent(r), touchAt(getContent(r), 50));
 
-        await expect.element(getContent(r)).toHaveAttribute('data-dragging', 'true');
+        await expect.element(getContent(r)).toHaveAttribute('data-dragging');
         expect(getDrag(r)).toBe(50);
         fireEvent.pointerUp(getContent(r), touchAt(getContent(r), 50));
       });

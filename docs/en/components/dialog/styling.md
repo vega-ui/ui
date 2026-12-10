@@ -11,7 +11,7 @@ The current implementation does not expose a large documented `--dialog-*` varia
 | Variable | Used By | Purpose |
 | --- | --- | --- |
 | `--surface-primary` | `DialogContent` | main dialog surface |
-| `--surface-shadow` | `DialogContent` | elevated shadow when `data-shadowed='true'` |
+| `--surface-shadow` | your class on `DialogContent` | The panel has no shadow; add `box-shadow: var(--surface-shadow)` for an edge without the overlay or in the dark theme. |
 | `--spacing-14` / `--spacing-12` | `DialogContent` | inner padding |
 | `--radius-6` | `DialogContent` | border radius |
 
@@ -22,13 +22,12 @@ The current implementation does not expose a large documented `--dialog-*` varia
 [DialogContent](../../../../packages/ui/src/Dialog/components/DialogContent/style.module.css) uses:
 
 - `--surface-primary`
-- `--surface-shadow`
 - spacing tokens for padding
 - radius tokens for shape
 
 ### Backdrop
 
-The backdrop is the `::backdrop` of `DialogContent`. It uses `--overlay` when `data-overlay='true'` and a blur when `data-blurred='true'`. Style it through the `DialogContent` class:
+The backdrop is the `::backdrop` of `DialogContent`. It always uses `--overlay` and `backdrop-filter: blur(20px)`; `background: none` and `backdrop-filter: none` leave the page visible while the dialog stays modal. Style it through the `DialogContent` class:
 
 <!-- example: dialog/backdrop.css -->
 ```css
@@ -40,10 +39,7 @@ The backdrop is the `::backdrop` of `DialogContent`. It uses `--overlay` when `d
 
 ## State And Variant Interaction
 
-- `data-shadowed='true'` enables `--surface-shadow`
 - `data-status='close'` drives the close transition; the open transition starts from `@starting-style`
-- `data-blurred='true'` blurs the page behind the dialog
-- `data-overlay='true'` dims the page behind the dialog
 
 ## Examples
 
@@ -53,7 +49,6 @@ The backdrop is the `::backdrop` of `DialogContent`. It uses `--overlay` when `d
 ```css
 .brand-theme {
   --surface-primary: oklch(99.2% 0.006 80);
-  --surface-shadow: 0 20px 60px oklch(20% 0.02 60 / 0.18);
 }
 ```
 <!-- /example -->
@@ -117,7 +112,7 @@ export default function FullScreenDialog() {
             </div>
             <div style={{ display: 'grid', gap: 'var(--spacing-3)' }}>
               <Label htmlFor={bodyId}>Message</Label>
-              <TextArea id={bodyId} name='body' rows={12} fullWidth required />
+              <TextArea id={bodyId} name='body' rows={12} style={{ width: '100%' }} required />
             </div>
             <div style={{ display: 'flex', justifyContent: 'flex-end', marginBlockStart: 'var(--spacing-4)' }}>
               <Button type='submit'>Send</Button>

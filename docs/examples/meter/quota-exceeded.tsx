@@ -29,7 +29,6 @@ export default function QuotaExceeded({ locale = 'en-US' }: { locale?: string })
           valueText={summary}
           aria-labelledby={labelId}
           aria-describedby={exceeded ? errorId : undefined}
-          fullWidth
         >
           <MeterTrack />
         </Meter>

@@ -31,7 +31,7 @@
     pointer-events: none;
 }
 
-.lab[data-inspect='true']::before {
+.lab[data-inspect]::before {
     opacity: 1;
 }
 

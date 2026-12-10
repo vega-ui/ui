@@ -51,7 +51,7 @@ The height is fixed, so rows with two lines of content need `height: 'auto'`.
 ## State And Variant Interaction
 
 - `aria-selected='true'` switches the row to the primary colors.
-- `data-active='true'` marks the option the list points to with `aria-activedescendant` and gives it the hover background, so the keyboard position stays visible while the focus is on the list.
+- `data-active` marks the option the list points to with `aria-activedescendant` and gives it the hover background, so the keyboard position stays visible while the focus is on the list.
 - `:focus-visible` on the list draws a 2px outline in `--focus-color`. Options never take the focus themselves.
 - `aria-disabled='true'` on a row keeps its colors, dims it with `opacity: var(--disabled-opacity)`, turns off the hover and active fills and shows a `not-allowed` cursor; `disabled` on the list sets it on every row.
 - With `multiple`, adjacent selected rows join: their facing corners are squared and the gap between them is filled, so a run of choices reads as one block.
@@ -189,6 +189,6 @@ export default function SeveralChoices() {
 ## Do Not Override
 
 - the `outline` of the list on `:focus-visible`: it is the only focus indicator, because options never take the focus
-- the background of `data-active='true'` rows: it is how keyboard users see where they are
+- the background of `[data-active]` rows: it is how keyboard users see where they are
 - the selected colors in a way that makes selected and unselected rows look alike
 - `overflow` on the list: without it a list with a height limit stops scrolling and the active option can leave the view

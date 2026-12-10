@@ -218,7 +218,7 @@ describe('Edge Cases', () => {
   it('marks no slot active before the field has the focus', () => {
     const pinField = simulatePin().send(lifecycle.connect)
 
-    expect(slotsOf(pinField.state).map((slot) => slot['data-active'])).toEqual([false, false, false, false])
+    expect(slotsOf(pinField.state).map((slot) => slot['data-active'])).toEqual([undefined, undefined, undefined, undefined])
   })
 
   it('marks the slot of the caret, every slot of a selected code and the empty slots', () => {
@@ -226,9 +226,9 @@ describe('Edge Cases', () => {
 
     pinField.send(text.edit, typed('12', [2, 2], '3'))
     expect(slotsOf(pinField.state).map((slot) => [slot['data-caret'], slot['data-active'], slot['data-placeholder']])).toEqual([
-      [false, false, false],
-      [false, false, false],
-      [false, false, false],
+      [undefined, undefined, undefined],
+      [undefined, undefined, undefined],
+      [undefined, undefined, undefined],
       [true, true, true],
     ])
 

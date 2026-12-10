@@ -81,13 +81,13 @@ export const ComponentFacts = ({ facts }: { facts: ComponentFactsData }) => {
   };
 
   return (
-    <section aria-label={t.facts.label} className={styles.facts} data-expanded={expanded}>
+    <section aria-label={t.facts.label} className={styles.facts} data-expanded={expanded || undefined}>
       <Button size='sm' variant='secondary' appearance='transparent' className={styles.trigger} data-compact aria-expanded={expanded} onClick={() => setExpanded(!expanded)}>
         <span className={styles.summary}>
           {[baseline, size, facts.tests > 0 && testCount].filter(Boolean).join(' · ')}
           {facts.tests > 0 && passed && <Icon size='xs' className={styles.passed}><CircleCheck /></Icon>}
         </span>
-        <Icon size='xs' className={styles.chevron} data-open={expanded}><ChevronDown /></Icon>
+        <Icon size='xs' className={styles.chevron} data-open={expanded || undefined}><ChevronDown /></Icon>
       </Button>
       <dl className={styles.list}>
         <div className={styles.item}>
@@ -175,7 +175,7 @@ export const ComponentFacts = ({ facts }: { facts: ComponentFactsData }) => {
                   {t.facts.uses}: {preview.map((feature) => feature.name).join(', ')}
                   {rest > 0 && ` ${fill(t.facts.more, { count: String(rest) })}`}
                 </span>
-                <Icon size='xs' className={styles.chevron} data-open={open}><ChevronDown /></Icon>
+                <Icon size='xs' className={styles.chevron} data-open={open || undefined}><ChevronDown /></Icon>
               </Button>
             </CollapsibleTrigger>
             <CollapsibleContent>

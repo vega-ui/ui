@@ -33,7 +33,7 @@ export default function StorageUsage() {
         <Text id={labelId} size={2} fontWeight={500}>Cloud storage</Text>
         <Text size={2} style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>{summary}</Text>
       </div>
-      <Meter value={usedGb} max={limitGb} valueText={summary} aria-labelledby={labelId} fullWidth>
+      <Meter value={usedGb} max={limitGb} valueText={summary} aria-labelledby={labelId}>
         <MeterTrack />
       </Meter>
     </div>
@@ -98,7 +98,6 @@ export default function MeterInsideACard({ locale = 'en-US' }: { locale?: string
                 valueText={summary}
                 aria-labelledby={labelId}
                 size='sm'
-                fullWidth
               >
                 <MeterTrack />
               </Meter>
@@ -164,7 +163,6 @@ export default function BatteryLevel() {
           valueText={`${level}%`}
           aria-labelledby={labelId}
           aria-describedby={statusId}
-          fullWidth
         >
           <MeterTrack />
         </Meter>

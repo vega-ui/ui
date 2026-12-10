@@ -29,7 +29,7 @@ export default function ActivityPanel() {
       <DrawerTrigger asChild>
         <Button variant='secondary' appearance='ghost'>Activity</Button>
       </DrawerTrigger>
-      <DrawerContent fullHeight aria-labelledby={titleId} style={{ width: 400 }}>
+      <DrawerContent aria-labelledby={titleId} style={{ height: '100%', width: 400 }}>
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--spacing-8)' }}>
           <Heading id={titleId} as='h2' size={4} fontWeight={600}>Activity</Heading>
           <DrawerClose asChild>

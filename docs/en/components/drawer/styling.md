@@ -9,18 +9,18 @@
 | Variable | Used By | Purpose |
 | --- | --- | --- |
 | `--surface-primary` | `DrawerContent` | Main drawer surface. |
-| `--surface-shadow` | `DrawerContent` | Elevated panel shadow. |
+| `--surface-shadow` | your class on `DrawerContent` | The panel has no shadow; add `box-shadow: var(--surface-shadow)` for a floating panel. |
 | `--overlay` | `DrawerContent::backdrop` | Backdrop dimming. |
 
 ## Part-Level Variables
 
 - `DrawerContent` relies on theme surface tokens plus local sizing and layout rules.
-- The backdrop is the `::backdrop` of `DrawerContent`. It uses `--overlay`, a blur when `blurred` is `true`, and no background when `overlay` is `false`. Style it through the `DrawerContent` class (`.my-drawer::backdrop`).
+- The backdrop is the `::backdrop` of `DrawerContent`. It always uses `--overlay` and `backdrop-filter: blur(20px)`. Style it through the `DrawerContent` class: `.my-drawer::backdrop { background: none; backdrop-filter: none; }` leaves the page visible while the drawer stays modal.
 - Headings and close buttons inside `DrawerContent` should usually inherit the panel surface rather than introduce separate colors.
 
 ## State And Variant Interaction
 
-- `overlay={false}` and `blurred={false}` on `DrawerContent` change the backdrop presentation, not the modal behavior.
+- `background` and `backdrop-filter` on the `::backdrop` change the backdrop presentation, not the modal behavior.
 - Long content requires layout decisions more than theme overrides.
 - If the drawer behaves like a floating inspector, keep contrast and shadow cues strong enough to separate it from page content.
 

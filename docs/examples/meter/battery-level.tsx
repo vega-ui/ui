@@ -32,7 +32,6 @@ export default function BatteryLevel() {
           valueText={`${level}%`}
           aria-labelledby={labelId}
           aria-describedby={statusId}
-          fullWidth
         >
           <MeterTrack />
         </Meter>

@@ -63,7 +63,6 @@ export default function ProgressInsideADialog() {
             max={total}
             valueText={`${exported} of ${total} invoices`}
             aria-labelledby={titleId}
-            fullWidth
           >
             <ProgressTrack />
           </Progress>

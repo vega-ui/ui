@@ -163,7 +163,7 @@ export default function Onboarding() {
             <Text size={2} style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>{`Step ${step + 1} of ${steps.length}`}</Text>
             <Text size={2} style={{ color: 'var(--label-secondary)' }}>{steps.join(' · ')}</Text>
           </div>
-          <Progress value={step + 1} max={steps.length} valueText={`Step ${step + 1} of ${steps.length}: ${steps[step]}`} aria-label='Setup progress' fullWidth>
+          <Progress value={step + 1} max={steps.length} valueText={`Step ${step + 1} of ${steps.length}: ${steps[step]}`} aria-label='Setup progress'>
             <ProgressTrack />
           </Progress>
         </div>
@@ -254,7 +254,7 @@ export default function Onboarding() {
                 id={`${id}-invites`}
                 name='invites'
                 rows={3}
-                fullWidth
+                style={{ width: '100%' }}
                 spellCheck={false}
                 placeholder='dana@northwind.io, sam@northwind.io'
                 value={invites}

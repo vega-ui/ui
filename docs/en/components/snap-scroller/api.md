@@ -25,7 +25,7 @@ Also accepts all `<div>` attributes.
 <!-- AUTO-GENERATED:PART_API:SnapScrollerContent:start -->
 | Prop | Type | Default | Required | Description |
 | --- | --- | --- | --- | --- |
-| `index` | `number` | — | Yes | Sequential index of the item inside SnapScroller. Used to derive the snapped page via the element's `data-index`. |
+| `index` | `number` | — | Yes | Sequential index of the item inside SnapScroller, under which the item is registered. |
 | `asChild` | `boolean` | `false` | No | Render the content as a child (via `Slot`) instead of a native `<div>`. Keeps attributes/refs bound to the passed child element. |
 | `ref` | `Ref<HTMLDivElement>` | — | No | External ref to the item's root element. Merged with the ref that registers the item with the scroller under its `index`. |
 

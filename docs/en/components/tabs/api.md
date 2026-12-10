@@ -75,7 +75,7 @@ Also accepts all `<div>` attributes.
 - `activation='automatic'` shows a tab as soon as the arrow keys move to it. `activation='manual'` only moves the focus; Enter, Space or a click shows the focused tab. Use it when showing a panel is slow, for example when it loads data.
 - Hidden panels stay mounted with `hidden="until-found"`. When find in page or a text fragment link reveals text in one, its tab is selected and `onChangeValue` is called; a controlled parent that keeps `value` hides that panel again.
 - `TabsTab` and `TabsPanel` take their `id`, `role`, `aria-selected`, `aria-controls`, `aria-labelledby` and `tabIndex` from the tabs; `id` is not a prop of either.
-- `data-selected` marks the selected tab and its panel, `data-size` the list and the tabs, and `data-orientation` and `data-variant` the root.
+- `aria-selected='true'` marks the selected tab, and the selected panel is the one without `hidden`; `data-size` marks the list and the tabs, and `data-orientation` and `data-variant` the root.
 
 ## Integration Notes
 

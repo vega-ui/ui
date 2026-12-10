@@ -79,7 +79,7 @@ describe('Listbox', () => {
       getListbox(r).focus();
 
       await toBeActive(r, 'Alpha');
-      await expect.element(getOption(r, 'Alpha')).toHaveAttribute('data-active', 'true');
+      await expect.element(getOption(r, 'Alpha')).toHaveAttribute('data-active');
     });
 
     it('selects and scrolls inside a shadow root', async () => {
@@ -180,7 +180,7 @@ describe('Listbox', () => {
 
       await toBeActive(r, 'Aleph');
       expect(getOption(r, 'Alpha').id).not.toBe(getOption(r, 'Aleph').id);
-      await expect.element(getOption(r, 'Alpha')).not.toHaveAttribute('data-active', 'true');
+      await expect.element(getOption(r, 'Alpha')).not.toHaveAttribute('data-active');
     });
 
     it('scrolls back up to the active option', async () => {
@@ -207,7 +207,7 @@ describe('Listbox', () => {
 
       await expect.element(getListbox(r)).toHaveFocus();
       await toBeActive(r, 'Alpha');
-      await expect.element(getOption(r, 'Alpha')).toHaveAttribute('data-active', 'true');
+      await expect.element(getOption(r, 'Alpha')).toHaveAttribute('data-active');
     });
 
     it('moves by typeahead, Home and End', async () => {

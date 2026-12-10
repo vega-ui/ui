@@ -1,4 +1,4 @@
-.fileRow[data-open='true'] {
+.fileRow[data-open] {
   background: var(--fills-secondary);
   border-color: var(--color-primary-500);
 }

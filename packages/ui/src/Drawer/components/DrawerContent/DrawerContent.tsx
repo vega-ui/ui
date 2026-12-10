@@ -17,21 +17,6 @@ export interface DrawerContentProps extends DialogHTMLAttributes<HTMLDialogEleme
   ref?: Ref<HTMLDialogElement>
 
   /**
-   * Adds a shadow to the drawer panel for depth and separation.
-   */
-  shadowed?: boolean
-
-  /**
-   * Blurs the page behind the drawer.
-   */
-  blurred?: boolean
-
-  /**
-   * Dims the page behind the drawer. When false, the page stays visible and the drawer stays modal.
-   */
-  overlay?: boolean
-
-  /**
    * Which user actions close the drawer, like the native `closedby` attribute:
    * `any` a backdrop click, a touch swipe toward its edge or `Escape`, `closerequest` only `Escape`, `none` neither.
    *
@@ -45,26 +30,11 @@ export interface DrawerContentProps extends DialogHTMLAttributes<HTMLDialogEleme
    * @default document.body
    */
   container?: Element | DocumentFragment | null
-
-  /**
-   * Makes the drawer stretch to fill the full width of its parent container.
-   */
-  fullWidth?: boolean
-
-  /**
-   * Makes the drawer stretch to fill the full height of its parent container.
-   */
-  fullHeight?: boolean
 }
 
 /** The DrawerContent component renders the drawer panel as a native modal `<dialog>`, with its backdrop, slide transitions, and full-size configurations for flexible and responsive panel design */
 export const DrawerContent: FC<DrawerContentProps> = ({
   className,
-  fullHeight,
-  fullWidth,
-  shadowed,
-  blurred = true,
-  overlay = true,
   closedBy = 'any',
   container,
   children,
@@ -83,11 +53,6 @@ export const DrawerContent: FC<DrawerContentProps> = ({
     <dialog
       closedby={closedBy}
       data-position={position}
-      data-full-width={fullWidth}
-      data-full-height={fullHeight}
-      data-shadow={shadowed}
-      data-blurred={blurred}
-      data-overlay={overlay}
       ref={mergedRef}
       className={csx(style.drawer, className)}
       style={_style}

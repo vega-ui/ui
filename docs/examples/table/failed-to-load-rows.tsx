@@ -40,7 +40,7 @@ export default function FailedToLoadRows() {
 
   return (
     <div style={{ width: '100%', border: '1px solid var(--separator-opaque)', borderRadius: 'var(--radius-4)', background: 'var(--surface-primary)' }}>
-      <Table fullWidth edgePadded aria-busy={status === 'loading'} style={{ borderStyle: 'hidden' }}>
+      <Table aria-busy={status === 'loading'} style={{ width: '100%', borderStyle: 'hidden' }}>
         <TableHead>
           <TableRow>
             {columns.map((column) => <TableHeading key={column} scope='col'>{column}</TableHeading>)}

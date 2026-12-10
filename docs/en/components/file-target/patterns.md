@@ -252,7 +252,7 @@ export default function SupportRequest() {
         <FileFieldTarget style={{ display: 'grid', gap: 'var(--spacing-6)' }}>
           <div style={{ display: 'grid', gap: 'var(--spacing-3)' }}>
             <Label htmlFor={`${id}-message`}>What went wrong?</Label>
-            <TextArea id={`${id}-message`} name='message' rows={4} fullWidth required aria-describedby={`${id}-hint`} />
+            <TextArea id={`${id}-message`} name='message' rows={4} style={{ width: '100%' }} required aria-describedby={`${id}-hint`} />
             <HelperText id={`${id}-hint`}>Paste a screenshot right into the message, or drop it on the form.</HelperText>
           </div>
           <div style={{ display: 'grid', gap: 'var(--spacing-3)' }}>

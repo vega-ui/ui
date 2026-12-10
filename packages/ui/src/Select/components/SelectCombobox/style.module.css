@@ -52,7 +52,7 @@
 
 /* combobox/field/focus */
 
-.combobox:where([data-variant='field'][data-open='true']),
+.combobox:where([data-variant='field'][aria-expanded='true']),
 .combobox:where([data-variant='field']):focus-visible {
     outline-color: var(--color-primary-500);
 }
@@ -68,7 +68,7 @@
 
 /* combobox/inline/focus */
 
-.combobox:where([data-variant='inline'][data-open='true']),
+.combobox:where([data-variant='inline'][aria-expanded='true']),
 .combobox:where([data-variant='inline']):focus-visible {
     outline-color: var(--color-primary-500);
     background-color: transparent;

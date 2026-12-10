@@ -10,22 +10,6 @@ import { useDialogContext } from '../../contexts';
 
 export interface DialogContentProps extends DialogHTMLAttributes<HTMLDialogElement> {
   /**
-   * Applies a visual shadow to the dialog panel.
-   * Adds depth and separation from the background.
-   */
-  shadowed?: boolean
-
-  /**
-   * Blurs the page behind the dialog.
-   */
-  blurred?: boolean
-
-  /**
-   * Dims the page behind the dialog. When false, the page stays visible and the dialog stays modal.
-   */
-  overlay?: boolean
-
-  /**
    * Which user actions close the dialog, like the native `closedby` attribute:
    * `any` a backdrop click or `Escape`, `closerequest` only `Escape`, `none` neither.
    *
@@ -54,9 +38,6 @@ export interface DialogContentProps extends DialogHTMLAttributes<HTMLDialogEleme
 
 /** The DialogContent component renders the native modal `<dialog>` with the dialog's content, its backdrop, and open and close transitions */
 export const DialogContent: FC<DialogContentProps> = ({
-  shadowed = true,
-  blurred = true,
-  overlay = true,
   closedBy = 'closerequest',
   container,
   ref,
@@ -74,9 +55,6 @@ export const DialogContent: FC<DialogContentProps> = ({
   return createPortal(
     <dialog
       closedby={closedBy}
-      data-shadowed={shadowed}
-      data-blurred={blurred}
-      data-overlay={overlay}
       className={csx(styles.dialog, className)}
       ref={mergedRef}
       {...handle.listen({}, props)}

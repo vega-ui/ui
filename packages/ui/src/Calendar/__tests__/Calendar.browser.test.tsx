@@ -133,7 +133,7 @@ const getYear = (r: RenderResult, year: number) =>
   page.elementLocator(getYearPicker(r)).getByRole('gridcell', { name: String(year), exact: true });
 
 const isPageVisible = (cell: Locator) => {
-  const cellPage = cell.query()?.closest('[data-index]');
+  const cellPage = cell.query()?.closest('[class*="scrollView"] > *');
   const scroller = cellPage?.parentElement;
   if (!cellPage || !scroller) return false;
   
@@ -210,10 +210,10 @@ describe('Calendar', () => {
 
       for (const [button, picker] of [[getMonthBtn, 'month-picker'], [getYearBtn, 'year-picker']] as const) {
         await userEvent.click(button(r));
-        await expect.element(page.getByTestId(picker)).toHaveAttribute('data-visible', 'true');
+        await expect.element(page.getByTestId(picker)).toHaveAttribute('data-visible');
         flushSync(() => button(r).click());
 
-        expect(r.getByTestId(picker)).toHaveAttribute('data-visible', 'false');
+        expect(r.getByTestId(picker)).not.toHaveAttribute('data-visible');
         expect(r.getByTestId(picker)).toHaveAttribute('inert');
         await expect.poll(() => r.queryByTestId(picker)).toBeNull();
       }
@@ -370,7 +370,7 @@ describe('Calendar', () => {
             onChangeValue(next);
           };
         
-          return <Calendar selection='range' value={value} defaultFocusedDate='2026-01-01' onChangeValue={change}><CalendarDays data-testid='day-picker'><CalendarDaysScroller><CalendarDaysScrollerContent><CalendarWeeks><LabeledDay /></CalendarWeeks></CalendarDaysScrollerContent></CalendarDaysScroller></CalendarDays></Calendar>;
+          return <Calendar selection='range' value={value} defaultFocusedDate='2026-01-01' onChangeValue={change}><CalendarContent><CalendarDays data-testid='day-picker'><CalendarDaysScroller><CalendarDaysScrollerContent><CalendarWeeks><LabeledDay /></CalendarWeeks></CalendarDaysScrollerContent></CalendarDaysScroller></CalendarDays></CalendarContent></Calendar>;
         };
       
         const onChangeValue = vi.fn();
@@ -480,7 +480,7 @@ describe('Calendar', () => {
       it('opens the view given by defaultView', async () => {
         const r = render(<CalendarTest defaultView='month' />);
       
-        await expect.element(getMonthPicker(r)).toHaveAttribute('data-visible', 'true');
+        await expect.element(getMonthPicker(r)).toHaveAttribute('data-visible');
         await expect.element(getMonthBtn(r)).toHaveAttribute('aria-pressed', 'true');
       });
     
@@ -496,7 +496,7 @@ describe('Calendar', () => {
       it('pages through years with the previous and next buttons in the year view', async () => {
         const r = render(<CalendarTest defaultView='year' defaultFocusedDate='2026-03-01' style={{ width: 320 }} />);
       
-        await expect.element(getNext(r)).toHaveAttribute('data-visible', 'true');
+        await expect.element(getNext(r)).toHaveAttribute('data-visible');
         await expect.poll(() => isPageVisible(getYear(r, 2026))).toBe(true);
       
         await userEvent.click(getNext(r));
@@ -819,8 +819,8 @@ describe('Calendar', () => {
       const onChangeValue = vi.fn();
       const r = render(<CalendarTest granularity='month' view='day' defaultFocusedDate='2026-01-15' onChangeValue={onChangeValue} />);
 
-      await expect.element(getDayPicker(r)).toHaveAttribute('data-visible', 'false');
-      await expect.element(getMonthPicker(r)).toHaveAttribute('data-visible', 'true');
+      await expect.element(getDayPicker(r)).not.toHaveAttribute('data-visible');
+      await expect.element(getMonthPicker(r)).toHaveAttribute('data-visible');
       await expect.element(getMonthBtn(r)).toBeDisabled();
       await expect.element(getYearBtn(r)).toBeEnabled();
 
@@ -833,7 +833,7 @@ describe('Calendar', () => {
       const onChangeValue = vi.fn();
       const r = render(<CalendarTest granularity='week' selection='range' defaultFocusedDate='2026-01-15' onChangeValue={onChangeValue} />);
 
-      await expect.element(getDayPicker(r)).toHaveAttribute('data-visible', 'true');
+      await expect.element(getDayPicker(r)).toHaveAttribute('data-visible');
 
       await userEvent.click(getDayInPicker(r, '2026-01-07'));
       await userEvent.click(getDayInPicker(r, '2026-01-14'));
@@ -880,7 +880,7 @@ describe('Calendar', () => {
       const r = render(<CalendarTest defaultValue='2026-03-10' />);
 
       await userEvent.click(getMonthBtn(r));
-      await expect.element(getMonthPicker(r)).toHaveAttribute('data-visible', 'true');
+      await expect.element(getMonthPicker(r)).toHaveAttribute('data-visible');
       await expect.poll(() => getDayPicker(r).getAnimations().length).toBe(0);
 
       const offsets: number[] = [];
@@ -968,7 +968,7 @@ describe('Calendar', () => {
         const onChangeFocusedDate = vi.fn();
         const r = render(
           <div>
-            <CalendarTest compact defaultFocusedDate='2026-01-01' onChangeFocusedDate={onChangeFocusedDate}>
+            <CalendarTest defaultFocusedDate='2026-01-01' onChangeFocusedDate={onChangeFocusedDate}>
               <CalendarContent data-testid='content'>
                 <CalendarDays data-testid='day-picker'>
                   <CalendarWeekdays>

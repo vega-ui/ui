@@ -78,14 +78,6 @@
     transition: opacity var(--sheet-release-duration) var(--ease-smooth);
 }
 
-.content:where([data-blurred='true'])::backdrop {
-    backdrop-filter: blur(16px);
-}
-
-.content:where([data-overlay='false'])::backdrop {
-    background: none;
-    backdrop-filter: none;
-}
 
 .surface,
 .content::after {
@@ -105,29 +97,25 @@
     inset: var(--radius-6) 0 -100%;
 }
 
-.content:where([data-floating='true'])::after {
+.content:where([data-floating])::after {
     display: none;
 }
 
-.content:where([data-shadow='true']) > .surface {
-    box-shadow: var(--surface-shadow);
-}
-
-.content:where([data-painted='true']) {
+.content:where([data-painted]) {
     transition-property: --sheet-offset, --sheet-gap, --sheet-expansion, --sheet-clip, --sheet-hidden;
 }
 
-.content:where([data-painted='true']) > .surface {
+.content:where([data-painted]) > .surface {
     transition: --sheet-gap var(--sheet-release-duration) var(--ease-exit);
 }
 
-.content:where([data-clipped='true']) {
+.content:where([data-clipped]) {
     clip-path: inset(0 var(--sheet-gap) var(--sheet-clip) var(--sheet-gap) round var(--radius-6) var(--radius-6) calc(var(--radius-6) * (1 - var(--sheet-expansion))) calc(var(--radius-6) * (1 - var(--sheet-expansion))));
 }
 
-.content:where([data-dragging='true']),
-.content:where([data-dragging='true'])::backdrop,
-.content:where([data-dragging='true']) > .surface {
+.content:where([data-dragging]),
+.content:where([data-dragging])::backdrop,
+.content:where([data-dragging]) > .surface {
     transition: none;
 }
 
@@ -155,7 +143,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .content:where([data-painted='true']) > .surface {
+    .content:where([data-painted]) > .surface {
         transition: none;
     }
 

@@ -4,6 +4,6 @@
     transition: transform var(--transition-state-delay) ease;
 }
 
-.icon:where([data-open='true']) {
+:where([aria-expanded='true']) > .icon {
     transform: rotate(180deg);
 }

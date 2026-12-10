@@ -10,12 +10,6 @@ import { CONTENT, isRendered, popoverWidget } from '@vega-ui/widgets/popover';
 
 export interface PopoverContentProps extends HTMLAttributes<HTMLDivElement> {
   /**
-   * Applies a visual shadow to the component container.
-   * Adds elevation and depth, visually separating the content from the background.
-   */
-  shadowed?: boolean
-
-  /**
    * Ref forwarded to the native `[popover]` element.
    * Useful for focus management, animations, or measuring position.
    */
@@ -25,7 +19,6 @@ export interface PopoverContentProps extends HTMLAttributes<HTMLDivElement> {
 /** The PopoverContent component is the native `popover="auto"` panel of a Popover: the browser shows it in the top layer, closes it on an outside click or `Escape`, and returns focus to the trigger, while its children render only while it is open */
 export const PopoverContent: FC<PopoverContentProps> = ({
   ref,
-  shadowed = true,
   className,
   children,
   style,
@@ -42,7 +35,6 @@ export const PopoverContent: FC<PopoverContentProps> = ({
       id={contentId}
       ref={mergedRef}
       style={{ positionAnchor: anchorName, ...style }}
-      data-shadowed={shadowed}
       data-side={side}
       data-align={align}
       className={csx(styles.content, className)}

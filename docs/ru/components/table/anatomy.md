@@ -2,13 +2,13 @@
 
 ## Обзор
 
-`Table` владеет общим контекстом выравнивания и краевых отступов для семантической структуры таблицы. Это [составной компонент](../../glossary.md#составной-компонент-compound-component), потому что корень и секции работают вместе по одному контракту отображения данных.
+`Table` владеет общим контекстом выравнивания для семантической структуры таблицы. Это [составной компонент](../../glossary.md#составной-компонент-compound-component), потому что корень и секции работают вместе по одному контракту отображения данных.
 
 ## Обязательные части
 
 ### `Table`
 
-Обязательная. Отвечает за выравнивание, краевые отступы и флаги раскладки на всю ширину или высоту.
+Обязательная. Отвечает за выравнивание.
 
 ### `TableRow`
 
@@ -70,7 +70,7 @@ export default function SummaryTableWithFooterTotals() {
 
   return (
     <div style={{ width: '100%', border: '1px solid var(--separator-opaque)', borderRadius: 'var(--radius-4)', background: 'var(--surface-primary)' }}>
-      <Table fullWidth edgePadded style={{ borderStyle: 'hidden' }}>
+      <Table style={{ width: '100%', borderStyle: 'hidden' }}>
         <TableHead>
           <TableRow>
             <TableHeading scope='col'>Item</TableHeading>

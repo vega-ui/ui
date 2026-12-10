@@ -8,8 +8,7 @@ import style from './style.module.css'
 
 export interface SnapScrollerContentProps extends HTMLAttributes<HTMLDivElement> {
   /**
-   * Sequential index of the item inside SnapScroller.
-   * Used to derive the snapped page via the element's `data-index`.
+   * Sequential index of the item inside SnapScroller, under which the item is registered.
    */
   index: number;
   
@@ -43,7 +42,6 @@ export const SnapScrollerContent: FC<PropsWithChildren<SnapScrollerContentProps>
 
   return (
     <Element
-      data-index={index}
       className={csx(style.content, className)}
       ref={mergedRef}
       {...props}

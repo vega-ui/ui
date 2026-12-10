@@ -2,7 +2,7 @@
 
 ## Overview
 
-`MenuContent` is a popover on the secondary surface, glass over the blurred content beneath, with the surface shadow, laid out as a column of items. It is placed against the trigger with CSS anchor positioning and `position-area`, flips to the other side when there is no room, and keeps a small gap from the trigger. It scales in from the side of the trigger when it opens and fades out when it closes; with `prefers-reduced-motion: reduce` it only fades. The focused item is highlighted: the pointer moves the focus, so hover and keyboard show the same highlight.
+`MenuContent` is a popover on the secondary surface, glass that blurs the content beneath, with the surface shadow, laid out as a column of items. It is placed against the trigger with CSS anchor positioning and `position-area`, flips to the other side when there is no room, and keeps a small gap from the trigger. It scales in from the side of the trigger when it opens and fades out when it closes; with `prefers-reduced-motion: reduce` it only fades. The focused item is highlighted: the pointer moves the focus, so hover and keyboard show the same highlight.
 
 ## Public CSS Variables
 
@@ -31,10 +31,10 @@
 - `:focus` on an item uses `--menu-item-background-color-focus`. Under `forced-colors: active` the focused item gets a `Highlight` outline instead.
 - `:active` uses `--menu-item-background-color-active`, except on a disabled item.
 - `[aria-disabled="true"]` keeps the item colors and dims it with `opacity: var(--disabled-opacity)`, with a `not-allowed` cursor and a neutral focus background.
-- `[aria-checked="true"]` or `[data-checked="true"]` marks a checked checkbox or radio item and shows its `MenuItemIndicator`.
+- `[aria-checked="true"]` marks a checked checkbox or radio item and shows its `MenuItemIndicator`.
 - `size` sets `data-size` on the content and the items: `xs`, `sm`, `md`, `lg` or `xl`, with a smaller or larger item height and font size.
 - `placement` sets `data-side` (`top`, `right`, `bottom` or `left`) and `data-align` (`start`, `center` or `end`) on the content; they choose the `position-area` and the side the menu scales from.
-- `aria-expanded="true"` and `data-open="true"` mark the trigger while the menu is shown; style an open trigger with them.
+- `[aria-expanded="true"]` marks the trigger while the menu is shown, a submenu trigger too; style an open trigger with it.
 - `:popover-open` on the content is true while the menu is shown.
 
 ## Examples

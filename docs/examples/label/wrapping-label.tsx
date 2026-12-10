@@ -5,7 +5,7 @@ export default function WrappingLabel() {
     <div style={{ display: 'grid', gap: 'var(--spacing-8)', width: '100%' }}>
       <Label style={{ display: 'grid', gap: 'var(--spacing-3)' }}>
         Delivery instructions
-        <TextArea name='instructions' rows={3} fullWidth placeholder='Gate code, floor, where to leave the parcel' />
+        <TextArea name='instructions' rows={3} style={{ width: '100%' }} placeholder='Gate code, floor, where to leave the parcel' />
       </Label>
       <div style={{ display: 'grid', gap: 'var(--spacing-3)' }}>
         <Label fontWeight={400} style={{ display: 'flex', alignItems: 'center', gap: 'var(--spacing-4)' }}>

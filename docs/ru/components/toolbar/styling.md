@@ -17,15 +17,15 @@
 
 ## Переменные на уровне частей
 
-- `Toolbar`: `display: flex`, `align-items: center` и `gap: var(--spacing-2)`; с `data-orientation="vertical"` — `flex-direction: column` и `align-items: stretch`.
+- `Toolbar`: `display: flex`, `align-items: center` и `gap: var(--spacing-2)`; с `aria-orientation="vertical"` — `flex-direction: column` и `align-items: stretch`.
 - Прямой дочерний `Separator` с `aria-orientation="vertical"` получает `align-self: stretch`, `height: auto` и отступ `var(--spacing-2)` с обеих сторон; с `aria-orientation="horizontal"` — такой же отступ сверху и снизу.
 - `ToolbarItem`: стилей нет.
 - `ToggleGroup` внутри панели: `display: inline-flex` с промежутком `var(--spacing-1)`, строкой в обеих ориентациях.
 
 ## Взаимодействие состояний и вариантов
 
-- `data-orientation` на корне — `horizontal` или `vertical`; вертикальную панель стилизуйте через `[data-orientation='vertical']`.
-- `[aria-pressed='true']` отмечает нажатый `Toggle` или элемент `ToggleGroup` с `multiple`, а `[aria-checked='true']` — нажатый элемент `ToggleGroup`; `[data-pressed='true']` отмечает и то, и другое.
+- `aria-orientation` на корне — `horizontal` или `vertical`; вертикальную панель стилизуйте через `[aria-orientation='vertical']`.
+- `[aria-pressed='true']` отмечает нажатый `Toggle` или элемент `ToggleGroup` с `multiple`, а `[aria-checked='true']` — нажатый элемент `ToggleGroup`; `[data-pressed]` отмечает и то, и другое.
 - `:disabled` отмечает отключённый элемент, `[aria-expanded='true']` — `MenuTrigger` с открытым меню, а `:focus-visible` — элемент, на который фокус перенесла клавиатура.
 
 ## Примеры
@@ -41,7 +41,7 @@
   background: var(--fills-tertiary);
 }
 
-.editorToolbar[data-orientation='vertical'] {
+.editorToolbar[aria-orientation='vertical'] {
   width: max-content;
 }
 

@@ -8,6 +8,7 @@
     background: color-mix(in srgb, var(--surface-floating-base) var(--surface-floating-veil), transparent);
     backdrop-filter: var(--surface-floating-backdrop);
     border-radius: var(--radius-5);
+    box-shadow: var(--surface-shadow);
     width: max-content;
     padding: var(--spacing-8);
     opacity: 0;
@@ -75,10 +76,6 @@
 
 .content:where([data-side='right'][data-align='end']) {
     position-area: right span-top;
-}
-
-.content:where([data-shadowed='true']) {
-    box-shadow: var(--surface-shadow);
 }
 
 .content:where(:popover-open[data-status='open']) {

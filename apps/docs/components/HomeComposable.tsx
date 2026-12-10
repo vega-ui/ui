@@ -119,7 +119,7 @@ export const HomeComposable = ({ snippets }: HomeComposableProps) => {
                 type='button'
                 className={styles.callout}
                 data-part={callout.part}
-                data-active={part === callout.part}
+                data-active={(part === callout.part) || undefined}
                 {...hover(callout.part)}
               >
                 {callout.text}
@@ -144,7 +144,7 @@ export const HomeComposable = ({ snippets }: HomeComposableProps) => {
                 <button
                   type='button'
                   className={styles.line}
-                  data-active={part === line.part}
+                  data-active={(part === line.part) || undefined}
                   style={{ paddingInlineStart: `calc(${line.depth} * 2ch)` }}
                   {...hover(line.part)}
                 >

@@ -28,7 +28,7 @@ export default function SupportRequestForm() {
           id={id}
           name='message'
           rows={5}
-          fullWidth
+          style={{ width: '100%' }}
           required
           minLength={20}
           aria-describedby={`${id}-hint`}

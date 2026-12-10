@@ -37,7 +37,7 @@
 }
 
 .callout:hover,
-.callout[data-active='true'] {
+.callout[data-active] {
     border-color: var(--color-primary-500);
     background: color-mix(in oklch, var(--color-primary-500) 12%, var(--background-color));
     color: var(--site-text);
@@ -133,7 +133,7 @@
     color: var(--site-text);
 }
 
-.line[data-active='true'] {
+.line[data-active] {
     outline: 2px solid var(--color-primary-500);
     outline-offset: -2px;
     color: var(--site-text);

@@ -54,7 +54,7 @@
     border-block-end: 0;
 }
 
-.row[data-pressed='true'] td {
+.row[data-pressed] td {
     background: color-mix(in oklch, var(--color-primary-500) 10%, transparent);
     color: var(--site-text);
 }
@@ -73,7 +73,7 @@
     margin-inline-end: var(--spacing-2);
 }
 
-.row[data-pressed='true'] .kbd {
+.row[data-pressed] .kbd {
     background-color: color-mix(in oklch, var(--color-primary-500) 18%, transparent);
 }
 

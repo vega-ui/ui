@@ -24,7 +24,7 @@ The root sets size-specific padding, type scale, min height, and state colors.
 ## State And Variant Interaction
 
 - `data-size` maps to spacing and typography
-- `data-full-width='true'` sets `width: 100%`
+- the width is native, from `cols`; stretch the field with `width: 100%` on your class or in `style`
 - `[aria-invalid='true']` and `:user-invalid` switch the outline to error color
 - disabled keeps the field colors, dims it with `opacity: var(--disabled-opacity)` and turns off the hover fill
 
@@ -32,7 +32,7 @@ The root sets size-specific padding, type scale, min height, and state colors.
 
 ### Sizes
 
-Each `size` sets padding, type scale and the minimum height; `rows` can still make the field taller. A one-row field is as tall as a `TextField` or a `Button` of the same size. `fullWidth` stretches it to the container.
+Each `size` sets padding, type scale and the minimum height; `rows` can still make the field taller. A one-row field is as tall as a `TextField` or a `Button` of the same size.
 
 <!-- example: text-area/textarea-sizes.tsx -->
 ```tsx
@@ -48,7 +48,7 @@ export default function TextareaSizes() {
           key={size}
           size={size}
           rows={2}
-          fullWidth
+          style={{ width: '100%' }}
           aria-label={`Comment, size ${size}`}
           placeholder={`Leave a comment (${size})`}
         />

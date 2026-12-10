@@ -36,7 +36,7 @@ import { MeterStack, MeterStackSegment } from '@vega-ui/react';
 
 export default function MinimalComposition() {
   return (
-    <MeterStack value={0.8} max={1} aria-label='Disk usage' fullWidth>
+    <MeterStack value={0.8} max={1} aria-label='Disk usage'>
       <MeterStackSegment value={0.5} aria-label='Apps' />
       <MeterStackSegment value={0.3} aria-label='Photos' />
     </MeterStack>
@@ -82,7 +82,7 @@ export function MyMeterStack({ label, summary, segments, ...props }: MyMeterStac
           <Text id={labelId} size={2} fontWeight={500}>{label}</Text>
           <Text size={2} style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>{summary}</Text>
         </div>
-        <MeterStack aria-labelledby={labelId} fullWidth {...props}>
+        <MeterStack aria-labelledby={labelId} {...props}>
           {segments.map((segment) => (
             <MeterStackSegment
               key={segment.label}
@@ -145,7 +145,7 @@ export default function Recipe() {
 ## Variants
 
 - Size: `sm`, `md`, `lg`
-- Layout: fixed width or `fullWidth`
+- Layout: as wide as the container, or a width from your class
 - Segment model: any number of ordered segments
 
 ## Related Docs

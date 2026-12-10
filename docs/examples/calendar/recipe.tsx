@@ -99,7 +99,6 @@ export function MyCalendar<SelectionMode extends CalendarSelection = 'single'>({
 export default function Recipe() {
   return (
     <MyCalendar
-      compact
       locale='en-US'
       defaultValue='2026-11-24'
       previousLabel='Previous month'

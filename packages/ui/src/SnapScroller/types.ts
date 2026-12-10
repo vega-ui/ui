@@ -7,7 +7,7 @@
  * Methods:
  * - `next()` — scrolls to the next snap-aligned item.
  * - `prev()` — scrolls to the previous snap-aligned item.
- * - `scrollToElementByKey(key, behavior)` — scrolls to the item whose `data-index` equals `key`.
+ * - `scrollToElementByKey(key, behavior)` — scrolls to the item whose `index` equals `key`.
  */
 export interface SnapScrollerApiRef<Key = number> {
   next(): void

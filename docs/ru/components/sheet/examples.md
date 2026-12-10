@@ -297,7 +297,7 @@ export default function SheetWithFormContent() {
             </div>
             <div style={{ display: 'grid', gap: 'var(--spacing-3)' }}>
               <Label htmlFor={noteId}>Note (optional)</Label>
-              <TextArea id={noteId} name='note' rows={3} maxLength={200} fullWidth />
+              <TextArea id={noteId} name='note' rows={3} maxLength={200} style={{ width: '100%' }} />
             </div>
             <Button type='submit' style={{ marginBlockStart: 'var(--spacing-4)' }}>Send</Button>
           </form>

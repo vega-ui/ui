@@ -20,17 +20,10 @@
 .dialog::backdrop {
     inset: -100vh -100vw;
     background: var(--overlay);
+    backdrop-filter: blur(20px);
     transition: opacity var(--duration-spring) var(--ease-smooth);
 }
 
-.dialog:where([data-blurred='true'])::backdrop {
-    backdrop-filter: blur(20px);
-}
-
-.dialog:where([data-overlay='false'])::backdrop {
-    background: none;
-    backdrop-filter: none;
-}
 
 .dialog:where([data-status='close']),
 .dialog:where([data-status='close'])::backdrop {
@@ -52,10 +45,6 @@
     .dialog:where([open])::backdrop {
         opacity: 0;
     }
-}
-
-.dialog:where([data-shadowed='true']) {
-    box-shadow: var(--surface-shadow);
 }
 
 @media (prefers-reduced-motion: reduce) {

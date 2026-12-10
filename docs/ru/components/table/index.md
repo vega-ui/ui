@@ -148,7 +148,7 @@ export default function Recipe() {
 
   return (
     <div role='region' aria-label='Invoices' tabIndex={0} style={{ width: '100%', overflowX: 'auto', border: '1px solid var(--separator-opaque)', borderRadius: 'var(--radius-4)', background: 'var(--surface-primary)' }}>
-      <Table fullWidth edgePadded style={{ borderStyle: 'hidden' }}>
+      <Table style={{ width: '100%', borderStyle: 'hidden' }}>
         <TableHead>
           <TableRow>
             <MyTableSortHeading aria-sort={sortOf('customer')} onSort={() => sortBy('customer')}>Customer</MyTableSortHeading>
@@ -195,8 +195,8 @@ export default function Recipe() {
 ## Варианты
 
 - Выравнивание данных через `dataAlign`
-- Варианты раскладки `fullWidth` и `fullHeight`
-- Края с отступами или вровень через `edgePadded`
+- Нативная ширина по содержимому или `width: 100%` и `height: 100%` из вашего класса
+- Края с отступами или вровень: у каждой ячейки отступ `--spacing-6`, и ваш класс может убрать его у первой и последней ячеек
 
 ## Связанные документы
 

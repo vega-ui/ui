@@ -37,7 +37,7 @@ import { Meter, MeterTrack } from '@vega-ui/react';
 
 export default function MinimalComposition() {
   return (
-    <Meter value={0.72} valueText='72%' aria-label='Disk usage' fullWidth>
+    <Meter value={0.72} valueText='72%' aria-label='Disk usage'>
       <MeterTrack />
     </Meter>
   );
@@ -74,7 +74,7 @@ export function MyMeter({ label, valueText, ...props }: MyMeterProps) {
         <Text id={labelId} size={2}>{label}</Text>
         <Text size={2} style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>{valueText}</Text>
       </div>
-      <Meter valueText={valueText} aria-labelledby={labelId} fullWidth {...props}>
+      <Meter valueText={valueText} aria-labelledby={labelId} {...props}>
         <MeterTrack />
       </Meter>
     </div>

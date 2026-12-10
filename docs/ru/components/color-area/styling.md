@@ -17,14 +17,14 @@
 
 ## Переменные частей
 
-- `ColorArea`: `data-color-area` для ваших селекторов; `border-radius: var(--radius-3)` и внутреннее кольцо `--separator-non-opaque`. В раскладке справа налево белый градиент идёт влево.
+- `ColorArea`: `border-radius: var(--radius-3)` и внутреннее кольцо `--separator-non-opaque`. В раскладке справа налево белый градиент идёт влево.
 - `ColorAreaThumb`: позиционируется через `inset-inline-start` и `bottom` из `--color-area-x` и `--color-area-y`, с внутренним кольцом `--color-white` и внешним `--separator-non-opaque`, которые оставляют его заметным на любом цвете.
 - `ColorAreaInput`: визуально скрыт через `clip-path`; не стилизуйте его.
 
 ## Взаимодействие состояний и вариантов
 
-- Пока её input отключены, через `disabled` или отключённый `<fieldset>`, область становится серой через `filter: grayscale(1)` и приглушается через `opacity: var(--disabled-opacity)`; выбирайте её селектором `[data-color-area]:has(input:disabled)`. Нажатия игнорируются и без CSS.
-- `[data-color-area]:has(input:focus-visible)` добавляет бегунку обводку `--focus-color`.
+- Пока её input отключены, через `disabled` или отключённый `<fieldset>`, область становится серой через `filter: grayscale(1)` и приглушается через `opacity: var(--disabled-opacity)`; выбирайте её по своему классу через `:has(input:disabled)`. Нажатия игнорируются и без CSS.
+- `:has(input:focus-visible)` на области добавляет бегунку обводку `--focus-color`.
 - `width` или `inline-size` на корне переопределяют `--color-area-size`; для прямоугольника задайте и `width`, и `height`.
 
 ## Примеры

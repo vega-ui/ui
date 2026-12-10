@@ -108,9 +108,9 @@ export const toggleGroupWidget = defineWidget({
     item: toggleGroupShape.part(
       (state, key) => [state.options.multiple, isPressed(state, key), tabIndexOf(state, key)] as const,
       ([multiple, pressed, tabIndex]) => {
-        if (multiple) return { 'aria-pressed': pressed, 'data-pressed': pressed, tabIndex }
+        if (multiple) return { 'aria-pressed': pressed, 'data-pressed': pressed || undefined, tabIndex }
 
-        return { role: 'radio', 'aria-checked': pressed, 'data-pressed': pressed, tabIndex }
+        return { role: 'radio', 'aria-checked': pressed, 'data-pressed': pressed || undefined, tabIndex }
       },
     ),
   },

@@ -41,7 +41,7 @@ export const CalendarMonths: FC<CalendarMonthsProps> = ({ children, ref, classNa
     <MonthPicker
       {...months}
       ref={rootRef}
-      data-visible={open}
+      data-visible={open || undefined}
       data-base={base || undefined}
       inert={!open}
       className={csx(style.picker, className)}

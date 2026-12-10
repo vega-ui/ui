@@ -41,7 +41,7 @@ Also accepts all `<button>` attributes.
 ## State Model
 
 - The toolbar has no value of its own and no props to control it: it keeps which item had the focus last, and that item holds the Tab stop. Before the focus enters, and when that item becomes disabled, the first enabled item holds it.
-- `aria-orientation` and `data-orientation` on the root follow `orientation`.
+- `aria-orientation` on the root follows `orientation`.
 - Every item has `tabIndex={0}` when it holds the Tab stop and `tabIndex={-1}` otherwise.
 - The state of the controls stays with them: a `Toggle` keeps `pressed`, a `ToggleGroup` keeps `value`, a `Menu` keeps whether it is open.
 

@@ -100,6 +100,6 @@ Also accepts all HTML attributes.
 - `Accordion` can be uncontrolled through `defaultOpened` or [controlled](../../glossary.md#controlled) through `opened` and `onChangeOpened`.
 - `multiple={false}` behaves like a classic accordion where opening one item closes the others.
 - `multiple={true}` allows the root to behave like a grouped disclosure surface.
-- `aria-expanded` on the trigger and `data-open` follow what is shown. Collapsed content has `hidden="until-found"`; when find in page reveals it, the item opens without animation and `onChangeOpened` is called, and the item stays open even if a controlled parent keeps its `opened`, until the parent passes a new one.
+- `aria-expanded` on the trigger and `data-open` on the content follow what is shown; `AccordionIcon` turns while its trigger has `aria-expanded="true"`. Collapsed content has `hidden="until-found"`; when find in page reveals it, the item opens without animation and `onChangeOpened` is called, and the item stays open even if a controlled parent keeps its `opened`, until the parent passes a new one.
 - The trigger runs your `onClick` first: `event.preventDefault()` in it keeps the item as it is.
 - `useAccordionContext` returns `{ handle, size }`, with the widget handle of the accordion, and `useAccordionItemContext` returns `{ size }`, for advanced wrappers and custom compositions.

@@ -9,7 +9,6 @@
 | `placeholder` | `string` | — | No | Placeholder text shown when the textarea is empty. |
 | `value` | `string \| number` | — | No | The current value of the textarea. Can be a string or number. |
 | `size` | `TextAreaSize` | `'md'` | No | Visual size of the textarea. Controls padding, font size, and height presets. |
-| `fullWidth` | `boolean` | — | No | Makes the textarea expand to fill the full width of its container. |
 | `ref` | `Ref<HTMLTextAreaElement>` | — | No | Ref forwarded to the native `<textarea>` element. Useful for focus control, measurement, or integrations. |
 
 Also accepts all `<textarea>` attributes.

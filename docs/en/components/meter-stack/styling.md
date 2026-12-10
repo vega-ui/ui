@@ -31,7 +31,7 @@ Each segment computes width from `value / max` and can override its color with `
 ## State And Variant Interaction
 
 - size changes the track height
-- `fullWidth` sets width to 100%
+- the root is always `width: 100%`; a narrower bar takes its width from your class
 - segment color is per-item rather than root-wide
 
 ## Examples
@@ -45,7 +45,7 @@ import { CSSProperties } from 'react';
 
 export default function CustomBlueScale() {
   return (
-    <MeterStack value={0.85} max={1} aria-label='Traffic by region' size='lg' fullWidth>
+    <MeterStack value={0.85} max={1} aria-label='Traffic by region' size='lg'>
       <MeterStackSegment value={0.4} aria-label='Europe' style={{ '--meter-stack-segment-color': 'var(--color-blue-accent-700)' } as CSSProperties} />
       <MeterStackSegment value={0.3} aria-label='North America' style={{ '--meter-stack-segment-color': 'var(--color-blue-accent-500)' } as CSSProperties} />
       <MeterStackSegment value={0.15} aria-label='Asia' style={{ '--meter-stack-segment-color': 'var(--color-blue-accent-300)' } as CSSProperties} />

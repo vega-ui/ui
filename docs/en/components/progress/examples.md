@@ -31,7 +31,6 @@ export default function UploadStatusRow() {
           valueText={`${percent}%, ${uploadedMb} of ${totalMb} MB`}
           aria-labelledby={nameId}
           size='sm'
-          fullWidth
         >
           <ProgressTrack />
         </Progress>
@@ -92,7 +91,7 @@ export default function ParentOwnedUploadProgress() {
           <Text id={labelId} size={2} fontWeight={500}>product-demo.mp4 · 48 MB</Text>
           <Text size={2} style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>{percent}%</Text>
         </div>
-        <Progress value={percent} valueText={`${percent}%`} aria-labelledby={labelId} fullWidth>
+        <Progress value={percent} valueText={`${percent}%`} aria-labelledby={labelId}>
           <ProgressTrack />
         </Progress>
         <Text size={2} role='status' style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>{status}</Text>
@@ -200,7 +199,7 @@ export default function FormAttachmentUpload() {
             <AttachmentThumbnail><Icon><FilePlayIcon /></Icon></AttachmentThumbnail>
             <div style={{ display: 'grid', gap: 'var(--spacing-2)', flex: 1, minWidth: 0 }}>
               <Text id={progressLabelId} size={2} title={fileName} style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{fileName}</Text>
-              <Progress value={percent} valueText={`${percent}%`} aria-labelledby={progressLabelId} size='sm' fullWidth>
+              <Progress value={percent} valueText={`${percent}%`} aria-labelledby={progressLabelId} size='sm'>
                 <ProgressTrack />
               </Progress>
             </div>
@@ -287,7 +286,6 @@ export default function ProgressInsideADialog() {
             max={total}
             valueText={`${exported} of ${total} invoices`}
             aria-labelledby={titleId}
-            fullWidth
           >
             <ProgressTrack />
           </Progress>
@@ -368,7 +366,6 @@ export default function FailedProgressFlowWithStoppedCompletion() {
           aria-labelledby={labelId}
           aria-describedby={failed ? errorId : undefined}
           style={trackStyle}
-          fullWidth
         >
           <ProgressTrack />
         </Progress>
@@ -452,7 +449,6 @@ export default function IndeterminateProgress() {
           valueText={preparing ? 'Reading file' : `${imported} of ${total} contacts`}
           aria-labelledby={labelId}
           aria-busy={preparing}
-          fullWidth
         >
           <ProgressTrack />
         </Progress>

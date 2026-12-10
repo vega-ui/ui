@@ -35,9 +35,6 @@ const meta = {
     indeterminate: {
       control: 'boolean',
     },
-    fullWidth: {
-      control: 'boolean',
-    },
   },
   args: {
     'aria-label': 'Upload progress',

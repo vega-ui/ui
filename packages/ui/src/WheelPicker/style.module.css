@@ -96,16 +96,16 @@
     block-size: var(--wheel-picker-inset);
 }
 
-.picker .column[data-disabled],
-.picker .column[data-readonly] {
+.picker .column[aria-disabled='true'],
+.picker .column[aria-readonly='true'] {
     overflow-y: hidden;
 }
 
-.column[data-disabled] {
+.column[aria-disabled='true'] {
     opacity: var(--disabled-opacity);
 }
 
-.column[data-disabled] * {
+.column[aria-disabled='true'] * {
     --disabled-opacity: 1;
 }
 

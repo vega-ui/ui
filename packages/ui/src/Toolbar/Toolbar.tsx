@@ -35,7 +35,6 @@ export const Toolbar: FC<ToolbarProps> = ({
     <ToolbarProvider handle={handle} inside>
       <div
         ref={rootRef}
-        data-orientation={orientation}
         className={csx(style.toolbar, className)}
         {...handle.listen(attrs, props)}
       />

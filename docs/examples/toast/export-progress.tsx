@@ -99,7 +99,7 @@ function ExportToast() {
           <Text id={titleId} size={2} fontWeight={500}>Exporting {job.name}</Text>
           <Text size={2} aria-hidden style={{ ...muted, fontVariantNumeric: 'tabular-nums' }}>{job.progress}%</Text>
         </div>
-        <Progress value={job.progress} size='sm' fullWidth aria-labelledby={titleId}>
+        <Progress value={job.progress} size='sm' aria-labelledby={titleId}>
           <ProgressTrack />
         </Progress>
       </div>

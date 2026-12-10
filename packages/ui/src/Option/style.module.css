@@ -65,7 +65,7 @@
 }
 
 .option:not([aria-disabled='true']):hover,
-.option:not([aria-disabled='true'])[data-active='true'] {
+.option:not([aria-disabled='true'])[data-active] {
     background-color: var(--option-background-color-hover);
 }
 

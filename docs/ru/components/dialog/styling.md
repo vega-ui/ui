@@ -11,7 +11,7 @@
 | Переменная | Где используется | Назначение |
 | --- | --- | --- |
 | `--surface-primary` | `DialogContent` | основная поверхность диалога |
-| `--surface-shadow` | `DialogContent` | тень приподнятой поверхности при `data-shadowed='true'` |
+| `--surface-shadow` | ваш класс на `DialogContent` | У панели нет тени; добавьте `box-shadow: var(--surface-shadow)`, если нужен край без оверлея или в тёмной теме. |
 | `--spacing-14` / `--spacing-12` | `DialogContent` | внутренние отступы |
 | `--radius-6` | `DialogContent` | скругление углов |
 
@@ -22,13 +22,12 @@
 [DialogContent](../../../../packages/ui/src/Dialog/components/DialogContent/style.module.css) использует:
 
 - `--surface-primary`
-- `--surface-shadow`
 - токены отступов для внутренних отступов
 - токены скругления для формы
 
 ### Подложка
 
-Подложка — это `::backdrop` элемента `DialogContent`. Она использует `--overlay` при `data-overlay='true'` и размытие при `data-blurred='true'`. Стилизуйте её через класс `DialogContent`:
+Подложка — это `::backdrop` элемента `DialogContent`. Она всегда использует `--overlay` и `backdrop-filter: blur(20px)`; `background: none` и `backdrop-filter: none` оставляют страницу видимой, и диалог остаётся модальным. Стилизуйте её через класс `DialogContent`:
 
 <!-- example: dialog/backdrop.css -->
 ```css
@@ -40,10 +39,7 @@
 
 ## Взаимодействие состояний и вариантов
 
-- `data-shadowed='true'` включает `--surface-shadow`
 - `data-status='close'` управляет переходом закрытия; переход открытия начинается из `@starting-style`
-- `data-blurred='true'` размывает страницу за диалогом
-- `data-overlay='true'` затемняет страницу за диалогом
 
 ## Примеры
 
@@ -53,7 +49,6 @@
 ```css
 .brand-theme {
   --surface-primary: oklch(99.2% 0.006 80);
-  --surface-shadow: 0 20px 60px oklch(20% 0.02 60 / 0.18);
 }
 ```
 <!-- /example -->
@@ -117,7 +112,7 @@ export default function FullScreenDialog() {
             </div>
             <div style={{ display: 'grid', gap: 'var(--spacing-3)' }}>
               <Label htmlFor={bodyId}>Message</Label>
-              <TextArea id={bodyId} name='body' rows={12} fullWidth required />
+              <TextArea id={bodyId} name='body' rows={12} style={{ width: '100%' }} required />
             </div>
             <div style={{ display: 'flex', justifyContent: 'flex-end', marginBlockStart: 'var(--spacing-4)' }}>
               <Button type='submit'>Send</Button>

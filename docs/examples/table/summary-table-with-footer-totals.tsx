@@ -22,7 +22,7 @@ export default function SummaryTableWithFooterTotals() {
 
   return (
     <div style={{ width: '100%', border: '1px solid var(--separator-opaque)', borderRadius: 'var(--radius-4)', background: 'var(--surface-primary)' }}>
-      <Table fullWidth edgePadded style={{ borderStyle: 'hidden' }}>
+      <Table style={{ width: '100%', borderStyle: 'hidden' }}>
         <TableHead>
           <TableRow>
             <TableHeading scope='col'>Item</TableHeading>

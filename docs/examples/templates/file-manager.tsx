@@ -400,7 +400,7 @@ export default function FileManager() {
 
   const sortHeading = (key: SortKey, label: string, align: 'start' | 'end', className?: string) => (
     <TableHeading scope='col' dataAlign={align} className={className} aria-sort={sort.key === key ? sort.direction : undefined}>
-      <Button size='xs' type='button' {...quiet} className='fm-sort' data-active={sort.key === key} onClick={() => sortBy(key)}>
+      <Button size='xs' type='button' {...quiet} className='fm-sort' data-active={(sort.key === key) || undefined} onClick={() => sortBy(key)}>
         {label}
         <Icon size='xs' aria-hidden='true' className='fm-sort-icon'>{sortIcon(key)}</Icon>
       </Button>
@@ -612,7 +612,7 @@ export default function FileManager() {
               </div>
             </div>
   
-            <div className='fm-bar' data-active={chosen.length > 0}>
+            <div className='fm-bar' data-active={(chosen.length > 0) || undefined}>
               {chosen.length === 0 && (
                 <Text size={2} style={{ ...tabular, color: 'var(--label-secondary)' }}>
                   {`${plural(visible.length, 'item')} · ${formatSize(visible.reduce((total, item) => total + sizeOf(item), 0))}`}
@@ -649,7 +649,7 @@ export default function FileManager() {
                 tabIndex={0}
                 style={{ minWidth: 0, overflowX: 'auto', border: '1px solid var(--separator-opaque)', borderRadius: 'var(--radius-4)', background: 'var(--surface-primary)' }}
               >
-                <Table fullWidth edgePadded style={{ borderStyle: 'hidden' }}>
+                <Table style={{ width: '100%', borderStyle: 'hidden' }}>
                   <TableHead>
                     <TableRow>
                       <TableHeading scope='col' dataAlign='start' style={{ width: 32 }}>
@@ -670,7 +670,7 @@ export default function FileManager() {
                   </TableHead>
                   <TableBody>
                     {visible.map((item) => (
-                      <TableRow key={item.id} data-selected={chosen.includes(item.id)} className='fm-row'>
+                      <TableRow key={item.id} data-selected={chosen.includes(item.id) || undefined} className='fm-row'>
                         <TableData dataAlign='start'>{selectBox(item)}</TableData>
                         <TableData dataAlign='start' style={{ width: '100%', maxWidth: 0 }}>
                           <span style={{ display: 'flex', alignItems: 'center', gap: 'var(--spacing-5)', minWidth: 0 }}>
@@ -697,7 +697,7 @@ export default function FileManager() {
             {view === 'grid' && visible.length > 0 && (
               <ul aria-label={`Files in ${title}`} className='fm-grid'>
                 {visible.map((item) => (
-                  <li key={item.id} className='fm-tile' data-selected={chosen.includes(item.id)}>
+                  <li key={item.id} className='fm-tile' data-selected={chosen.includes(item.id) || undefined}>
                     <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--spacing-4)' }}>
                       {selectBox(item)}
                       {itemActions(item)}
@@ -726,7 +726,7 @@ export default function FileManager() {
           <Card style={{ gap: 'var(--spacing-8)' }}>
             <div style={{ display: 'grid', gap: 'var(--spacing-4)' }}>
               <Heading id={`${id}-storage`} as='h2' size={3} fontWeight={600}>Storage</Heading>
-              <Meter value={used} max={QUOTA} high={QUOTA * 0.9} valueText={`${formatSize(used)} of ${formatSize(QUOTA)} used`} aria-labelledby={`${id}-storage`} fullWidth>
+              <Meter value={used} max={QUOTA} high={QUOTA * 0.9} valueText={`${formatSize(used)} of ${formatSize(QUOTA)} used`} aria-labelledby={`${id}-storage`}>
                 <MeterTrack />
               </Meter>
               <Text size={2} style={{ ...tabular, color: 'var(--label-secondary)' }}>{`${formatSize(used)} of ${formatSize(QUOTA)} used`}</Text>

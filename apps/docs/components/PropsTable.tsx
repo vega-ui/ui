@@ -14,7 +14,7 @@ export const PropsTable = ({ rows: json }: { rows: string }) => {
 
   return (
     <div className={styles.wrapper}>
-      <Table dataAlign='start' edgePadded className={styles.table}>
+      <Table dataAlign='start' className={styles.table}>
         <TableHead>
           <TableRow>
             <TableHeading>{t.prop}</TableHeading>
@@ -30,7 +30,7 @@ export const PropsTable = ({ rows: json }: { rows: string }) => {
                 {row.required && <span className={styles.required}>{t.required}</span>}
               </TableData>
               <TableData className={styles.type} data-label={t.type}>{renderInline(row.type)}</TableData>
-              <TableData className={styles.value} data-label={t.default} data-empty={row.value === '—'}>{renderInline(row.value)}</TableData>
+              <TableData className={styles.value} data-label={t.default} data-empty={(row.value === '—') || undefined}>{renderInline(row.value)}</TableData>
             </TableRow>
             <TableRow>
               <TableData colSpan={3} className={styles.description}>{renderInline(row.description)}</TableData>

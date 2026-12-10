@@ -12,7 +12,7 @@ Renders `<div>` around the parts. It holds no value of its own: it reads the fil
 
 ### `FileFieldTrigger`
 
-Renders `<label>` with the classes of a [Button](../button/), so it takes `size`, `variant`, `appearance` and `square`. A click on a label opens the picker of the input inside it, so the trigger needs no script. It draws the focus ring of the input with `:has(:focus-visible)` and the disabled look with `data-disabled`. Its text names the input. Inside a `TextField` its size follows the field, so it sits flush with the edge of the field.
+Renders `<label>` with the classes of a [Button](../button/), so it takes `size`, `variant`, `appearance` and `square`. A click on a label opens the picker of the input inside it, so the trigger needs no script. It draws the focus ring of the input with `:has(:focus-visible)` and the disabled look with `:has(input:disabled)`. Its text names the input. Inside a `TextField` its size follows the field, so it sits flush with the edge of the field.
 
 ### `FileFieldInput`
 

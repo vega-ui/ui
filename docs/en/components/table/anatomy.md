@@ -2,13 +2,13 @@
 
 ## Overview
 
-`Table` owns shared alignment and edge-padding context for a semantic table structure. It is a [compound component](../../glossary.md#compound-component) because root and section parts cooperate through one data-display contract.
+`Table` owns the shared alignment context for a semantic table structure. It is a [compound component](../../glossary.md#compound-component) because root and section parts cooperate through one data-display contract.
 
 ## Required Parts
 
 ### `Table`
 
-Required. Owns alignment, edge padding, and full-width or full-height layout flags.
+Required. Owns alignment.
 
 ### `TableRow`
 
@@ -70,7 +70,7 @@ export default function SummaryTableWithFooterTotals() {
 
   return (
     <div style={{ width: '100%', border: '1px solid var(--separator-opaque)', borderRadius: 'var(--radius-4)', background: 'var(--surface-primary)' }}>
-      <Table fullWidth edgePadded style={{ borderStyle: 'hidden' }}>
+      <Table style={{ width: '100%', borderStyle: 'hidden' }}>
         <TableHead>
           <TableRow>
             <TableHeading scope='col'>Item</TableHeading>

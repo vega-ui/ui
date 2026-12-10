@@ -49,7 +49,6 @@ export const SegmentedControlItem: FC<SegmentedControlItemProps> = ({
   return (
     <SegmentedControlItemProvider value={value} disabled={itemDisabled}>
       <label
-        data-disabled={itemDisabled}
         data-size={size ?? _size}
         data-variant={variant ?? _variant}
         className={csx(style.item, className)}

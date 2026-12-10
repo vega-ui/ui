@@ -33,7 +33,7 @@
 - Неконтролируемая: `defaultPressed` задаёт состояние при монтировании, и переключатель хранит его сам.
 - Контролируемая: `pressed` задаёт состояние, а `onChangePressed` сообщает состояние, которое просит клик, Enter или Space. Если родитель его не обновил, переключатель остаётся таким, как говорит `pressed`.
 - `aria-pressed` и `data-pressed` отмечают состояние.
-- `variant` и `appearance` остаются `secondary` и `transparent`; нажатый вид задаёт CSS на `[data-pressed='true']`.
+- `variant` и `appearance` остаются `secondary` и `transparent`; нажатый вид задаёт CSS на `[data-pressed]`.
 
 ## Заметки по интеграции
 

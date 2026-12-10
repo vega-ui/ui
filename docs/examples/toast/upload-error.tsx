@@ -196,7 +196,6 @@ export default function UploadErrorExample() {
                       valueText={failed ? `Failed at ${upload.progress}%` : `${upload.progress}%`}
                       aria-label={upload.name}
                       size='sm'
-                      fullWidth
                       style={failed ? { '--progress-track-color': 'var(--color-error)' } as CSSProperties : undefined}
                     >
                       <ProgressTrack />

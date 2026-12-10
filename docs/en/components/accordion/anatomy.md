@@ -30,7 +30,7 @@ Required. Renders the expandable content for the item.
 
 ### `AccordionIcon`
 
-Optional indicator of the open state. It draws no icon of its own: pass one as its children, such as a chevron from any icon set, and it gets `data-open` while the item is expanded, for the rotation. It should remain part of the trigger, not become a separate click target.
+Optional indicator of the open state. It draws no icon of its own: pass one as its children, such as a chevron from any icon set, and it turns while its `AccordionTrigger` has `aria-expanded="true"`; style the turn with `[aria-expanded='true'] > .myIcon`. It should remain part of the trigger, not become a separate click target.
 
 ## Composition Order
 

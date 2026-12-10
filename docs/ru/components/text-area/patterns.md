@@ -32,7 +32,7 @@ export default function IssueDescription() {
         id={id}
         name='description'
         rows={4}
-        fullWidth
+        style={{ width: '100%' }}
         placeholder='Steps to reproduce, what you expected and what happened instead'
         aria-describedby={hintId}
       />
@@ -51,7 +51,7 @@ export default function IssueDescription() {
 
 Заметки по композиции:
 
-- используйте `fullWidth`
+- задайте полю `width: 100%`
 - сохраняйте предсказуемые ограничения ширины вокруг
 
 Компромиссы:
@@ -74,10 +74,9 @@ export default function AutoGrowingNotes() {
       <TextArea
         id={id}
         rows={2}
-        fullWidth
         aria-describedby={`${id}-hint`}
         defaultValue={'Enable the new checkout for 10% of EU traffic on Monday.\nWatch the payment error rate for 24 hours before going to 50%.'}
-        style={{ fieldSizing: 'content', maxHeight: 240, resize: 'none' } as CSSProperties}
+        style={{ width: '100%', fieldSizing: 'content', maxHeight: 240, resize: 'none' } as CSSProperties}
       />
       <HelperText id={`${id}-hint`}>
         Grows with its content up to 240 px, then scrolls. Browsers without field-sizing keep two rows.
@@ -150,7 +149,7 @@ export default function CompactInternalNote() {
       </ul>
       <form onSubmit={onSubmit} style={{ display: 'grid', gap: 'var(--spacing-3)' }}>
         <Label htmlFor={id} size='sm'>Internal note</Label>
-        <TextArea id={id} name='note' size='sm' rows={2} fullWidth placeholder='Visible to your team only' />
+        <TextArea id={id} name='note' size='sm' rows={2} style={{ width: '100%' }} placeholder='Visible to your team only' />
         <Button type='submit' size='sm' variant='secondary' appearance='ghost' style={{ justifySelf: 'end', marginBlockStart: 'var(--spacing-1)' }}>Add note</Button>
       </form>
     </div>

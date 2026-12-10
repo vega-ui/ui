@@ -48,7 +48,7 @@ export default function PasswordStrengthBreakdown() {
             aria-describedby={strengthId}
           />
         </TextField>
-        <MeterStack value={score} max={checks.length} aria-hidden='true' size='sm' fullWidth>
+        <MeterStack value={score} max={checks.length} aria-hidden='true' size='sm'>
           {checks.slice(0, score).map((_, index) => (
             <MeterStackSegment
               key={index}

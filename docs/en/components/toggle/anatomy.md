@@ -8,7 +8,7 @@
 
 ### `Toggle`
 
-Renders a [Button](../button/), `<button type="button" aria-pressed>`, with `data-pressed`. With `square` it is as wide as it is high, for a single icon. With `asChild` it renders its only child, which must be a button element, with the same attributes and the look of the toggle. It takes all `Button` props except `variant`, `appearance` and `fullWidth`: the look follows the pressed state.
+Renders a [Button](../button/), `<button type="button" aria-pressed>`, with `data-pressed`. With `square` it is as wide as it is high, for a single icon. With `asChild` it renders its only child, which must be a button element, with the same attributes and the look of the toggle. It takes all `Button` props except `variant` and `appearance`: the look follows the pressed state.
 
 ## Optional Parts
 

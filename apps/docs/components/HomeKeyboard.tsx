@@ -95,7 +95,7 @@ export const HomeKeyboard = ({ rows, count }: HomeKeyboardProps) => {
           </thead>
           <tbody>
             {table.map((row, index) => (
-              <tr key={row.keys.join()} data-pressed={pressed === index} className={styles.row}>
+              <tr key={row.keys.join()} data-pressed={(pressed === index) || undefined} className={styles.row}>
                 <td className={styles.keys}>
                   {row.keys.map((key) => <Kbd key={key} size={1} className={styles.kbd}>{key}</Kbd>)}
                 </td>

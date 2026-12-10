@@ -21,8 +21,8 @@
 ## State And Variant Interaction
 
 - `[role='radiogroup']` and `[role='group']` tell the two modes of the group apart.
-- `[aria-checked='true']` marks the pressed item of a group without `multiple`, and `[aria-pressed='true']` the pressed items of a group with `multiple`. `[data-pressed='true']` marks all of them.
-- `[data-variant='secondary']` and `[data-appearance='transparent']` of an item stay the same in both states: select the pressed items by `[data-pressed='true']`.
+- `[aria-checked='true']` marks the pressed item of a group without `multiple`, and `[aria-pressed='true']` the pressed items of a group with `multiple`. `[data-pressed]` marks all of them.
+- `[data-variant='secondary']` and `[data-appearance='transparent']` of an item stay the same in both states: select the pressed items by `[data-pressed]`.
 - `:disabled`, `:hover`, `:active` and `:focus-visible` work as on a button.
 
 ## Examples

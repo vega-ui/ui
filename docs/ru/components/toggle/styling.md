@@ -2,7 +2,7 @@
 
 ## Обзор
 
-`Toggle` выглядит как [Button](../button/styling.md), с `square` или без, в двух состояниях. Он рендерит `variant="secondary"` и `appearance="transparent"`, а нажатое состояние рисует переменными `primary` `ghost` на `[data-pressed='true']`, поэтому своих `variant` и `appearance` не принимает. Меняйте вид через переменные кнопки на нажатом и отжатом состояниях. Раскладка [ToggleGroup](../toggle-group/styling.md) описана на её странице.
+`Toggle` выглядит как [Button](../button/styling.md), с `square` или без, в двух состояниях. Он рендерит `variant="secondary"` и `appearance="transparent"`, а нажатое состояние рисует переменными `primary` `ghost` на `[data-pressed]`, поэтому своих `variant` и `appearance` не принимает. Меняйте вид через переменные кнопки на нажатом и отжатом состояниях. Раскладка [ToggleGroup](../toggle-group/styling.md) описана на её странице.
 
 ## Публичные CSS-переменные
 
@@ -22,8 +22,8 @@
 
 ## Взаимодействие состояний и вариантов
 
-- `[aria-pressed='true']` и `[data-pressed='true']` отмечают нажатый переключатель.
-- `[data-variant='secondary']` и `[data-appearance='transparent']` одинаковы в обоих состояниях: нажатое выбирайте по `[data-pressed='true']`.
+- `[aria-pressed='true']` и `[data-pressed]` отмечают нажатый переключатель.
+- `[data-variant='secondary']` и `[data-appearance='transparent']` одинаковы в обоих состояниях: нажатое выбирайте по `[data-pressed]`.
 - `:disabled`, `:hover`, `:active` и `:focus-visible` работают как у кнопки.
 
 ## Примеры
@@ -32,7 +32,7 @@
 
 <!-- example: toggle/styling-examples.css -->
 ```css
-.markToggle[data-pressed='true'] {
+.markToggle[data-pressed] {
   --button-color: var(--label-primary);
   --button-color-hover: var(--label-primary);
   --button-color-active: var(--label-primary);

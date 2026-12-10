@@ -22,7 +22,7 @@
     transform: translateX(calc(-100% - var(--spacing-2)));
 }
 
-.button:where([data-visible='true']) {
+.button:where([data-visible]) {
     transform: translateX(0);
 }
 

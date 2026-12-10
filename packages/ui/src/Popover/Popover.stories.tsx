@@ -2,21 +2,16 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Placement } from '../internals/anchor';
 
 import { Popover, PopoverProps } from './Popover';
-import { PopoverContent, PopoverContentProps, PopoverTrigger } from './components';
+import { PopoverContent, PopoverTrigger } from './components';
 import { Button } from '../Button';
 import { Text } from '../Text';
 import { Heading } from '../Heading';
-import { subcomponentArgs } from '../../../../.storybook/subcomponentArgs';
-
-type PopoverStoryProps = PopoverProps & Pick<PopoverContentProps, 'shadowed'>;
 
 const PLACEMENTS: Placement[] = [
   'top-start', 'top', 'top-end',
   'left', 'right',
   'bottom-start', 'bottom', 'bottom-end',
 ];
-
-const content = subcomponentArgs(PopoverContent, ['shadowed']);
 
 const meta = {
   title: 'Overlay/Popover',
@@ -43,27 +38,23 @@ const meta = {
       control: 'radio',
       options: ['dialog', 'listbox'],
     },
-    ...content.argTypes,
   },
   args: {
     placement: 'bottom',
-    shadowed: true,
   },
-} satisfies Meta<PopoverStoryProps>;
+} satisfies Meta<PopoverProps>;
 
 export default meta;
-type Story = StoryObj<PopoverStoryProps>;
+type Story = StoryObj<PopoverProps>;
 
 export const Playground: Story = {
   render: (args) => {
-    const [contentProps, popoverProps] = content.split(args);
-
     return (
-      <Popover {...popoverProps}>
+      <Popover {...args}>
         <PopoverTrigger asChild>
           <Button>Share</Button>
         </PopoverTrigger>
-        <PopoverContent {...contentProps}>
+        <PopoverContent>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 8, maxWidth: 260 }}>
             <Heading size={5} fontWeight={600} as='h3'>Share project</Heading>
             <Text size={2}>Anyone with the link can view this project.</Text>

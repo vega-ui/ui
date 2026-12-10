@@ -248,7 +248,7 @@ export default function CheckboxListInsideADrawer() {
       <DrawerTrigger asChild>
         <Button variant='secondary' appearance='ghost'>Filters ({applied.length})</Button>
       </DrawerTrigger>
-      <DrawerContent shadowed aria-labelledby='issue-filters-title'>
+      <DrawerContent aria-labelledby='issue-filters-title' style={{ boxShadow: 'var(--surface-shadow)' }}>
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--spacing-8)' }}>
           <Heading id='issue-filters-title' as='h2' size={4} fontWeight={600}>Filter issues</Heading>
           <DrawerClose asChild>
@@ -347,7 +347,7 @@ export default function TableRowSelection() {
         <Text size={2} style={{ fontVariantNumeric: 'tabular-nums' }}>{selected.length} selected</Text>
         <Button size='sm' variant='secondary' appearance='ghost' disabled={selected.length === 0}>Download PDF</Button>
       </div>
-      <Table fullWidth dataAlign='start' style={{ whiteSpace: 'nowrap' }}>
+      <Table dataAlign='start' style={{ width: '100%', whiteSpace: 'nowrap' }}>
         <TableHead>
           <TableRow>
             <TableHeading style={{ width: 40 }}>

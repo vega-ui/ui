@@ -24,7 +24,7 @@
 ## Взаимодействие состояний и вариантов
 
 - `data-size` определяет отступы и типографику
-- `data-full-width='true'` задаёт `width: 100%`
+- ширина нативная, по `cols`; растяните поле через `width: 100%` на своём классе или в `style`
 - `[aria-invalid='true']` и `:user-invalid` переключают обводку на цвет ошибки
 - отключённое состояние сохраняет цвета поля, приглушает его через `opacity: var(--disabled-opacity)` и отключает заливку при наведении
 
@@ -32,7 +32,7 @@
 
 ### Размеры
 
-Каждый `size` задаёт отступы, кегль и минимальную высоту; `rows` по-прежнему может сделать поле выше. Поле в одну строку такой же высоты, как `TextField` или `Button` того же размера. `fullWidth` растягивает его на ширину контейнера.
+Каждый `size` задаёт отступы, кегль и минимальную высоту; `rows` по-прежнему может сделать поле выше. Поле в одну строку такой же высоты, как `TextField` или `Button` того же размера.
 
 <!-- example: text-area/textarea-sizes.tsx -->
 ```tsx
@@ -48,7 +48,7 @@ export default function TextareaSizes() {
           key={size}
           size={size}
           rows={2}
-          fullWidth
+          style={{ width: '100%' }}
           aria-label={`Comment, size ${size}`}
           placeholder={`Leave a comment (${size})`}
         />

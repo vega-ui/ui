@@ -8,6 +8,7 @@ import {
   TableRow,
 } from '@vega-ui/react';
 import { useState } from 'react';
+import './flush-edges-without-extra-padding.css';
 
 const details = [
   ['Plan', 'Team'],
@@ -16,16 +17,16 @@ const details = [
 ];
 
 export default function FlushEdgesWithoutExtraPadding() {
-  const [edgePadded, setEdgePadded] = useState(false);
+  const [flush, setFlush] = useState(true);
 
   return (
     <div style={{ display: 'grid', gap: 'var(--spacing-8)', justifyItems: 'start', width: '100%' }}>
-      <Button size='sm' variant='secondary' appearance='ghost' aria-pressed={edgePadded} onClick={() => setEdgePadded(!edgePadded)}>
-        edgePadded: {String(edgePadded)}
+      <Button size='sm' variant='secondary' appearance='ghost' aria-pressed={flush} onClick={() => setFlush(!flush)}>
+        Flush edges
       </Button>
       <Card appearance='outline' size='sm' style={{ width: '100%', maxWidth: 360 }}>
         <Heading as='h3' size={4} fontWeight={600}>Subscription</Heading>
-        <Table fullWidth edgePadded={edgePadded}>
+        <Table className={flush ? 'flushEdges' : undefined} style={{ width: '100%' }}>
           <TableBody>
             {details.map(([label, value]) => (
               <TableRow key={label}>

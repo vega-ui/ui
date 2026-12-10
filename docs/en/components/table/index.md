@@ -148,7 +148,7 @@ export default function Recipe() {
 
   return (
     <div role='region' aria-label='Invoices' tabIndex={0} style={{ width: '100%', overflowX: 'auto', border: '1px solid var(--separator-opaque)', borderRadius: 'var(--radius-4)', background: 'var(--surface-primary)' }}>
-      <Table fullWidth edgePadded style={{ borderStyle: 'hidden' }}>
+      <Table style={{ width: '100%', borderStyle: 'hidden' }}>
         <TableHead>
           <TableRow>
             <MyTableSortHeading aria-sort={sortOf('customer')} onSort={() => sortBy('customer')}>Customer</MyTableSortHeading>
@@ -195,8 +195,8 @@ export default function Recipe() {
 ## Variants
 
 - Data alignment through `dataAlign`
-- `fullWidth` and `fullHeight` layout variants
-- Edge-padded versus flush edge treatment through `edgePadded`
+- Native shrink-to-fit width, or `width: 100%` and `height: 100%` from your class
+- Padded or flush edges: every cell has `--spacing-6` padding, and your class can remove it at the first and last cells
 
 ## Related Docs
 

@@ -1,4 +1,4 @@
-.toggle[data-pressed='true'] {
+.toggle[data-pressed] {
     --button-chroma-ratio: 0.03;
 
     --button-color: var(--color-primary-500);

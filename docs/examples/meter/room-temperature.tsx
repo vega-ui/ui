@@ -36,7 +36,6 @@ export default function RoomTemperature() {
               optimum={21.5}
               valueText={`${room.celsius} °C, ${verdict.toLowerCase()}`}
               aria-labelledby={labelId}
-              fullWidth
             >
               <MeterTrack />
             </Meter>

@@ -96,6 +96,6 @@ describe('Accessibility', () => {
     const active = pageControlWidget.output.tab.render(pageControlWidget.output.tab.select(simulate(pageControlWidget, { items: pages([0]), defaultActive: 0 }).state, 0))
 
     expect(currentTabOf(true)).toEqual({ ...active, 'aria-current': 'page' })
-    expect(currentTabOf(false)).toEqual({ role: 'tab', tabIndex: -1, 'aria-selected': false, 'data-active': false, 'aria-current': undefined })
+    expect(currentTabOf(false)).toEqual({ role: 'tab', tabIndex: -1, 'aria-selected': false, 'aria-current': undefined })
   })
 })

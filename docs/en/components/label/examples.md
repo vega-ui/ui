@@ -83,7 +83,7 @@ export default function LabelsForCompositeFields() {
       </div>
       <div style={{ display: 'grid', gap: 'var(--spacing-3)' }}>
         <Label htmlFor={`${id}-notes`}>Notes for the on-call team</Label>
-        <TextArea id={`${id}-notes`} name='notes' rows={3} fullWidth />
+        <TextArea id={`${id}-notes`} name='notes' rows={3} style={{ width: '100%' }} />
       </div>
     </form>
   );
@@ -104,7 +104,7 @@ export default function WrappingLabel() {
     <div style={{ display: 'grid', gap: 'var(--spacing-8)', width: '100%' }}>
       <Label style={{ display: 'grid', gap: 'var(--spacing-3)' }}>
         Delivery instructions
-        <TextArea name='instructions' rows={3} fullWidth placeholder='Gate code, floor, where to leave the parcel' />
+        <TextArea name='instructions' rows={3} style={{ width: '100%' }} placeholder='Gate code, floor, where to leave the parcel' />
       </Label>
       <div style={{ display: 'grid', gap: 'var(--spacing-3)' }}>
         <Label fontWeight={400} style={{ display: 'flex', alignItems: 'center', gap: 'var(--spacing-4)' }}>

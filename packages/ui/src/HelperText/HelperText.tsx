@@ -25,7 +25,7 @@ export const HelperText: FC<HelperTextProps> = ({ className, size = 'md', invali
     <Text
       asChild
       className={csx(style.helperText, className)}
-      data-invalid={invalid}
+      data-invalid={invalid || undefined}
       size={sizeMapper(size)}
       {...props}
     >

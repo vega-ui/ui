@@ -39,11 +39,3 @@ thead > tr > .heading::after {
 .heading:where([data-align='between']):last-child {
     text-align: end;
 }
-
-.headingNotEdgePadded:first-child {
-    padding-inline-start: 0;
-}
-
-.headingNotEdgePadded:last-child {
-    padding-inline-end: 0;
-}

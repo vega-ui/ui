@@ -21,7 +21,7 @@ export function MyMeter({ label, valueText, ...props }: MyMeterProps) {
         <Text id={labelId} size={2}>{label}</Text>
         <Text size={2} style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>{valueText}</Text>
       </div>
-      <Meter valueText={valueText} aria-labelledby={labelId} fullWidth {...props}>
+      <Meter valueText={valueText} aria-labelledby={labelId} {...props}>
         <MeterTrack />
       </Meter>
     </div>

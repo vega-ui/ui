@@ -41,7 +41,7 @@ export const Shortcuts = () => {
 
   return (
     <Dialog open={open} onChangeOpen={setOpen}>
-      <DialogContent closedBy='any' blurred={false} aria-labelledby={id} className={styles.dialog}>
+      <DialogContent closedBy='any' aria-labelledby={id} className={styles.dialog}>
         <div className={styles.header}>
           <Heading id={id} as='h2' className={styles.title}>{t.title}</Heading>
           <DialogClose asChild>

@@ -92,7 +92,7 @@ describe('Critical User Paths', () => {
     swipe(region, 'c', [{ x: 0, y: 0, time: 0 }, { x: 10, y: 0, time: 16 }, { x: 60, y: 0, time: 32 }, { x: 110, y: 0, time: 48 }])
 
     expect(region.actions).toContainEqual(act.emit('close', 'c'))
-    expect(liveOf(region, 'c')).toMatchObject({ 'data-status': 'closing', 'data-swipe-direction': 'right', '--toast-swipe-x': '110px' })
+    expect(liveOf(region, 'c')).toMatchObject({ 'data-status': 'close', 'data-swipe-direction': 'right', '--toast-swipe-x': '110px' })
   })
 
   it('springs a toast back when the swipe is short and slow', () => {
@@ -101,7 +101,7 @@ describe('Critical User Paths', () => {
     swipe(region, 'c', [{ x: 0, y: 0, time: 0 }, { x: 10, y: 0, time: 100 }, { x: 40, y: 0, time: 400 }, { x: 40, y: 0, time: 800 }])
 
     expect(region.actions).not.toContainEqual(act.emit('close', 'c'))
-    expect(liveOf(region, 'c')).toMatchObject({ 'data-status': 'open', 'data-swiping': 'false', '--toast-swipe-x': undefined })
+    expect(liveOf(region, 'c')).toMatchObject({ 'data-status': 'open', 'data-swiping': undefined, '--toast-swipe-x': undefined })
   })
 })
 
@@ -118,7 +118,7 @@ describe('Edge Cases', () => {
     const region = simulateRegion().send(pointer.press, { key: 'b', part: CLOSE })
 
     expect(region.actions).toContainEqual(act.emit('close', 'b'))
-    expect(liveOf(region, 'b')).toMatchObject({ 'data-status': 'closing' })
+    expect(liveOf(region, 'b')).toMatchObject({ 'data-status': 'close' })
   })
 
   it('throws a swiped toast over the distance to the edge of the screen, not only its own length', () => {
@@ -162,7 +162,7 @@ describe('Edge Cases', () => {
     expect(region.actions).toEqual([act.claimPointer(), act.pauseTimer('toast:c'), act.pauseTimer('toast:b'), act.pauseTimer('toast:a')])
 
     region.send(pointer.drag, { point: { x: 80, y: 0 }, time: 32 })
-    expect(liveOf(region, 'c')).toMatchObject({ 'data-swiping': 'true', '--toast-swipe-x': '80px' })
+    expect(liveOf(region, 'c')).toMatchObject({ 'data-swiping': true, '--toast-swipe-x': '80px' })
 
     region.send(pointer.drag, { point: { x: -80, y: 0 }, time: 48 })
     const resisted = parseFloat(String(liveOf(region, 'c')['--toast-swipe-x']))
@@ -186,11 +186,11 @@ describe('Edge Cases', () => {
     region.send(createInput(CLOSE_TOAST, { key: 'b' }))
     region.setOptions(options({ toasts: toastsOf('c', 'a') }))
     expect(renderedOf(region.state).map((entry) => entry.toast.key)).toEqual(['c', 'b', 'a'])
-    expect(liveOf(region, 'b')).toMatchObject({ 'data-status': 'closing', 'data-index': '1' })
+    expect(liveOf(region, 'b')).toMatchObject({ 'data-status': 'close', 'data-index': '1' })
 
     region.send(browser.animationEnd, { key: 'b' })
     expect(renderedOf(region.state).map((entry) => entry.toast.key)).toEqual(['c', 'a'])
-    expect(liveOf(region, 'b')).toMatchObject({ 'data-status': 'closing', 'data-index': '1' })
+    expect(liveOf(region, 'b')).toMatchObject({ 'data-status': 'close', 'data-index': '1' })
   })
 
   it('animates out a toast the queue dropped without the region', () => {
@@ -198,7 +198,7 @@ describe('Edge Cases', () => {
 
     region.setOptions(options({ toasts: toastsOf('c', 'a') }))
     expect(region.actions).toEqual(expect.arrayContaining([act.cancelTimer('toast:b'), act.awaitAnimationsAt('b')]))
-    expect(liveOf(region, 'b')).toMatchObject({ 'data-status': 'closing' })
+    expect(liveOf(region, 'b')).toMatchObject({ 'data-status': 'close' })
   })
 
   it('pauses the timer of a toast a newer one pushed out and resumes it once it is shown again', () => {
@@ -239,7 +239,7 @@ describe('Edge Cases', () => {
     region.send(focus.enter, { key: 'a' }).send(createInput(CLOSE_TOAST, { key: 'a' }))
     region.setOptions(options({ toasts: toastsOf('b') }))
 
-    expect(toastRegionWidget.output.root.render(toastRegionWidget.output.root.select(region.state))).toMatchObject({ 'data-expanded': false })
+    expect(toastRegionWidget.output.root.render(toastRegionWidget.output.root.select(region.state))).toMatchObject({ 'data-expanded': undefined })
   })
 
   it('does not expand the stack on a touch', () => {
@@ -251,8 +251,8 @@ describe('Edge Cases', () => {
   it('stacks each toast below the heights of the newer ones', () => {
     const region = simulateRegion().send(measure.done, sized('c', 'b', 'a'))
 
-    expect(liveOf(region, 'c')).toMatchObject({ 'data-front': 'true', '--toast-offset': '0px', '--toast-front-height': '60px' })
-    expect(liveOf(region, 'a')).toMatchObject({ 'data-front': 'false', 'data-index': '2', '--toast-offset': '120px' })
+    expect(liveOf(region, 'c')).toMatchObject({ 'data-index': '0', 'data-status': 'open', '--toast-offset': '0px', '--toast-front-height': '60px' })
+    expect(liveOf(region, 'a')).toMatchObject({ 'data-index': '2', '--toast-offset': '120px' })
   })
 })
 

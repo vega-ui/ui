@@ -216,15 +216,15 @@ describe('Edge Cases', () => {
     const render = (state: typeof widget.state, step: 'previous' | 'next') => calendar.output[step].render(calendar.output[step].select(state, undefined as never))
     const widget = simulate(calendar, options({ min: '2026-03-01', max: '2026-04-01' }))
 
-    expect(render(widget.state, 'previous')).toEqual({ disabled: true, 'data-visible': false })
+    expect(render(widget.state, 'previous')).toEqual({ disabled: true, 'data-visible': undefined })
     expect(render(widget.state, 'next')).toEqual({ disabled: false, 'data-visible': true })
 
     widget.send(NEXT)
     expect(render(widget.state, 'previous')).toEqual({ disabled: false, 'data-visible': true })
-    expect(render(widget.state, 'next')).toEqual({ disabled: true, 'data-visible': false })
+    expect(render(widget.state, 'next')).toEqual({ disabled: true, 'data-visible': undefined })
 
     widget.send(TOGGLE_VIEW, { value: 'month' })
-    expect(render(widget.state, 'previous')).toEqual({ disabled: true, 'data-visible': false })
+    expect(render(widget.state, 'previous')).toEqual({ disabled: true, 'data-visible': undefined })
 
     widget.send(TOGGLE_VIEW, { value: 'year' })
     expect(render(widget.state, 'next')).toEqual({ disabled: false, 'data-visible': true })
@@ -265,11 +265,11 @@ describe('Edge Cases', () => {
 
     widget.send(NEXT)
     expect(widget.state.focusedDate).toBe('2027-02-01')
-    expect(render(widget.state, 'next')).toEqual({ disabled: true, 'data-visible': false })
+    expect(render(widget.state, 'next')).toEqual({ disabled: true, 'data-visible': undefined })
 
     widget.send(PREVIOUS).send(PREVIOUS)
     expect(widget.state.focusedDate).toBe('2025-06-01')
-    expect(render(widget.state, 'previous')).toEqual({ disabled: true, 'data-visible': false })
+    expect(render(widget.state, 'previous')).toEqual({ disabled: true, 'data-visible': undefined })
   })
 
   it('clamps the picked day to min and max', () => {

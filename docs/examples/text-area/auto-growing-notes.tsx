@@ -11,10 +11,9 @@ export default function AutoGrowingNotes() {
       <TextArea
         id={id}
         rows={2}
-        fullWidth
         aria-describedby={`${id}-hint`}
         defaultValue={'Enable the new checkout for 10% of EU traffic on Monday.\nWatch the payment error rate for 24 hours before going to 50%.'}
-        style={{ fieldSizing: 'content', maxHeight: 240, resize: 'none' } as CSSProperties}
+        style={{ width: '100%', fieldSizing: 'content', maxHeight: 240, resize: 'none' } as CSSProperties}
       />
       <HelperText id={`${id}-hint`}>
         Grows with its content up to 240 px, then scrolls. Browsers without field-sizing keep two rows.

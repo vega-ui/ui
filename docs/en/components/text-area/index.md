@@ -6,7 +6,7 @@
 
 ## Summary
 
-`TextArea` is the multiline text input for longer free-form content. It combines native textarea semantics with size, full-width, and error styling when the product value is intentionally multiline.
+`TextArea` is the multiline text input for longer free-form content. It combines native textarea semantics with size and error styling when the product value is intentionally multiline.
 
 ## Imports
 
@@ -37,7 +37,7 @@ export default function IssueDescription() {
         id={id}
         name='description'
         rows={4}
-        fullWidth
+        style={{ width: '100%' }}
         placeholder='Steps to reproduce, what you expected and what happened instead'
         aria-describedby={hintId}
       />
@@ -52,7 +52,7 @@ export default function IssueDescription() {
 
 - Size: `sm`, `md`, `lg`
 - State: default, invalid (`aria-invalid` or `:user-invalid`), disabled
-- Layout: regular width or `fullWidth`
+- Layout: the native width from `cols`, or a width from your class such as `width: 100%`
 - Value model: controlled or uncontrolled
 
 ## Related Docs
@@ -69,7 +69,7 @@ export default function IssueDescription() {
 ## Edge Cases
 
 - Long content and resize behavior should be tested in constrained layouts.
-- `fullWidth` changes width, not height strategy.
+- A width from your class changes width, not height strategy.
 - `TextArea` is better for multiline content than forcing multi-line behavior into `TextField`.
 - Validation, helper text, and layout should account for long content, not just the first visible lines.
 

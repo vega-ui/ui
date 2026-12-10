@@ -44,11 +44,6 @@ export interface ProgressProps extends HTMLAttributes<HTMLDivElement> {
    * The value is not announced while it is on.
    */
   indeterminate?: boolean
-
-  /**
-   * Whether the progress bar should stretch to fill the container width.
-   */
-  fullWidth?: boolean
 }
 
 /** Progress is a UI component that visually represents the completion status of a task or operation, typically as a horizontal bar that fills from 0% to 100%, indicating how much of the process is done and how much remains. */
@@ -60,7 +55,6 @@ export const Progress: FC<ProgressProps> = ({
   max = 100,
   value,
   valueText,
-  fullWidth,
   indeterminate,
   style,
   ...props
@@ -75,12 +69,11 @@ export const Progress: FC<ProgressProps> = ({
   return (
     <div
       role='progressbar'
-      data-indeterminate={indeterminate}
+      data-indeterminate={indeterminate || undefined}
       aria-valuemax={max}
       aria-valuemin={min}
       aria-valuetext={valueText}
       aria-valuenow={indeterminate ? undefined : value}
-      data-full-width={fullWidth}
       className={csx(styles.progress, className)}
       data-variant={variant}
       data-size={size}

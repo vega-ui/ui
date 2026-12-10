@@ -21,7 +21,7 @@ Also accepts all HTML attributes.
 
 - A `<section role="region" aria-live="polite" aria-relevant="additions text" popover="manual">`, rendered into a container of its own at the end of `<body>` and shown in the top layer before the first toast. Name it with `aria-label`.
 - Over an open modal `<dialog>` it moves its container into the topmost one, and back when the dialog closes, so the toasts stay above the dialog and take the pointer and the focus.
-- `data-expanded` is `true` while the pointer or the focus is on the toasts.
+- `data-expanded` is present while the pointer or the focus is on the toasts.
 - `limit` and `swipeDirections` can change at any time; a lower `limit` sends the older shown toasts back to wait.
 
 ### `Toast`
@@ -96,7 +96,7 @@ Reads the toast the template is rendered for. Call it inside the children of `To
 - The region shows the `limit` newest toasts of the queue. The older ones wait with their timers paused, and appear as shown toasts close.
 - The timer of a toast starts when it is shown, pauses while the pointer or the focus is on the toasts, while the window has no focus and while the tab is hidden, and runs on with the time it had left.
 - A toast closes when its time runs out, on Escape while the focus is in it, on a swipe in one of `swipeDirections`, on a `ToastClose`, on `close()` from `useToastContext()` and on `queue.close(key)`. It plays its exit and then leaves the queue and the document.
-- `data-expanded` marks the region while the deck is expanded; `data-index`, `data-front`, `data-status`, `data-swiping` and `data-swipe-direction` mark each toast, with the CSS variables in [Styling](./styling.md).
+- `data-expanded` marks the region while the deck is expanded; `data-index`, `data-status`, `data-swiping` and `data-swipe-direction` mark each toast, with the CSS variables in [Styling](./styling.md).
 
 ## Integration Notes
 

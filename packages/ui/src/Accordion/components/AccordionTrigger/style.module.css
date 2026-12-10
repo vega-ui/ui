@@ -32,7 +32,7 @@
     outline: 2px solid var(--focus-color);
 }
 
-.triggerButton:where([data-open='false']) {
+.triggerButton:where([aria-expanded='false']) {
     cursor: pointer;
 }
 

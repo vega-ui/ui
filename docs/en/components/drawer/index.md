@@ -184,7 +184,7 @@ Typical composition:
 
 - Position is the primary source-level variant for drawers.
 - Common product variants are navigation drawer, filter drawer, and detail drawer.
-- Dimmed and transparent backdrops (`overlay` on `DrawerContent`); the drawer stays modal either way.
+- Dimmed and transparent backdrops (`background: none` on the `::backdrop` of a `DrawerContent` class); the drawer stays modal either way.
 
 ## Migrating From 2.x
 

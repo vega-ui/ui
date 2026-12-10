@@ -249,7 +249,6 @@ export const comboboxWidget = defineWidget({
         'aria-expanded': shown,
         'aria-controls': listboxId,
         'aria-activedescendant': shown && activeId !== null ? activeId : undefined,
-        'data-open': shown,
       }),
     ),
     listbox: comboboxShape.part(
@@ -264,10 +263,6 @@ export const comboboxWidget = defineWidget({
         'aria-controls': listboxId,
         'aria-expanded': shown,
       }),
-    ),
-    icon: comboboxShape.part(
-      (state) => [state.shown] as const,
-      ([shown]) => ({ 'data-open': shown }),
     ),
     option: comboboxOptionPart,
   },

@@ -47,7 +47,7 @@
 }
 
 .item:focus,
-.item:where([data-open='true']) {
+.item:where([aria-expanded='true']) {
     background-color: var(--menu-item-background-color-focus);
 }
 

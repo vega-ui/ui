@@ -1,0 +1,4 @@
+.inspectorDrawer::backdrop {
+  background: none;
+  backdrop-filter: none;
+}

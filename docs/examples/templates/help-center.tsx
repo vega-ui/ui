@@ -386,7 +386,7 @@ export default function HelpCenter() {
                       name='message'
                       rows={5}
                       maxLength={MESSAGE_LIMIT}
-                      fullWidth
+                      style={{ width: '100%' }}
                       value={message}
                       placeholder='What were you trying to do, and what happened instead?'
                       aria-invalid={errors.message !== undefined}

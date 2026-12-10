@@ -21,7 +21,6 @@ export default function UploadStatusRow() {
           valueText={`${percent}%, ${uploadedMb} of ${totalMb} MB`}
           aria-labelledby={nameId}
           size='sm'
-          fullWidth
         >
           <ProgressTrack />
         </Progress>

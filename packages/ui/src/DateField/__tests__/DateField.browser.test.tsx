@@ -283,7 +283,7 @@ describe('DateField', () => {
       const settle = () => new Promise((resolve) => setTimeout(resolve, 300));
 
       const isPageVisible = (cell: Locator) => {
-        const cellPage = cell.query()?.closest('[data-index]');
+        const cellPage = cell.query()?.closest('[class*="scrollView"] > *');
         const scroller = cellPage?.parentElement;
         if (!cellPage || !scroller) return false;
 
@@ -294,7 +294,7 @@ describe('DateField', () => {
       };
 
       const isPageCentered = (cell: Locator) => {
-        const cellPage = cell.query()?.closest('[data-index]');
+        const cellPage = cell.query()?.closest('[class*="scrollView"] > *');
         const scroller = cellPage?.parentElement;
         if (!cellPage || !scroller) return false;
 

@@ -60,7 +60,7 @@ export default function ServiceHealthByPeriod() {
           <Text id={titleId} size={2} fontWeight={500}>Checkout API</Text>
           <Text size={2} style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>{uptime}% healthy</Text>
         </div>
-        <MeterStack value={total} max={total} aria-labelledby={titleId} fullWidth>
+        <MeterStack value={total} max={total} aria-labelledby={titleId}>
           <MeterStackSegment
             value={healthy}
             aria-label='Healthy'
@@ -158,7 +158,7 @@ export default function PasswordStrengthBreakdown() {
             aria-describedby={strengthId}
           />
         </TextField>
-        <MeterStack value={score} max={checks.length} aria-hidden='true' size='sm' fullWidth>
+        <MeterStack value={score} max={checks.length} aria-hidden='true' size='sm'>
           {checks.slice(0, score).map((_, index) => (
             <MeterStackSegment
               key={index}
@@ -220,7 +220,7 @@ export default function RevenueSplitSummary() {
         <Heading id={titleId} as='h3' size={4} fontWeight={600}>Q3 revenue by channel</Heading>
         <Text size={2} style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>{currency.format(total)} total</Text>
       </div>
-      <MeterStack value={total} max={total} aria-labelledby={titleId} size='lg' fullWidth>
+      <MeterStack value={total} max={total} aria-labelledby={titleId} size='lg'>
         {channels.map((channel) => (
           <MeterStackSegment
             key={channel.id}

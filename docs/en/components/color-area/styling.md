@@ -17,14 +17,14 @@ The root draws the square from three layers: a black gradient upwards, a white g
 
 ## Part-Level Variables
 
-- `ColorArea`: `data-color-area` for your selectors; `border-radius: var(--radius-3)` and an inset `--separator-non-opaque` ring. In a right-to-left layout the white gradient runs to the left.
+- `ColorArea`: `border-radius: var(--radius-3)` and an inset `--separator-non-opaque` ring. In a right-to-left layout the white gradient runs to the left.
 - `ColorAreaThumb`: positioned with `inset-inline-start` and `bottom` from `--color-area-x` and `--color-area-y`, with an inner ring of `--color-white` and an outer ring of `--separator-non-opaque` that keep it visible on any color.
 - `ColorAreaInput`: visually hidden with `clip-path`; do not style it.
 
 ## State And Variant Interaction
 
-- While its inputs are disabled, by `disabled` or a disabled `<fieldset>`, the area turns gray with `filter: grayscale(1)` and dims with `opacity: var(--disabled-opacity)`; select it with `[data-color-area]:has(input:disabled)`. Presses are ignored without any CSS.
-- `[data-color-area]:has(input:focus-visible)` puts a `--focus-color` outline on the thumb.
+- While its inputs are disabled, by `disabled` or a disabled `<fieldset>`, the area turns gray with `filter: grayscale(1)` and dims with `opacity: var(--disabled-opacity)`; select it by your class with `:has(input:disabled)`. Presses are ignored without any CSS.
+- `:has(input:focus-visible)` on the area puts a `--focus-color` outline on the thumb.
 - A `width` or `inline-size` on the root overrides `--color-area-size`; set both `width` and `height` for a rectangle.
 
 ## Examples

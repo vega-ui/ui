@@ -12,7 +12,7 @@ Renders `<div role="group">` with the selection band as `::before`. `rows` sets 
 
 ### `WheelPickerColumn`
 
-Renders `<div role="spinbutton" tabindex="0">` with `aria-valuetext`, `aria-valuenow`, `aria-valuemin` and `aria-valuemax`, and `data-disabled` and `data-readonly` for its states. It is a vertical [SnapScroller](../snap-scroller/) itself, so its `className`, `style` and `ref` reach the element that scrolls. With `loop` it repeats the options for 15 rows past each end and, once the wheel stops, moves the scroll to the same option nearest the middle, which looks the same. Name it with `aria-label` or `aria-labelledby`.
+Renders `<div role="spinbutton" tabindex="0">` with `aria-valuetext`, `aria-valuenow`, `aria-valuemin` and `aria-valuemax`, and `aria-disabled` and `aria-readonly` for its states. It is a vertical [SnapScroller](../snap-scroller/) itself, so its `className`, `style` and `ref` reach the element that scrolls. With `loop` it repeats the options for 15 rows past each end and, once the wheel stops, moves the scroll to the same option nearest the middle, which looks the same. Name it with `aria-label` or `aria-labelledby`.
 
 ### `WheelPickerOption`
 

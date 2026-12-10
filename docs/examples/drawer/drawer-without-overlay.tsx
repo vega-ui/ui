@@ -10,6 +10,7 @@ import {
   Text,
 } from '@vega-ui/react';
 import { XIcon } from '@vega-ui/icons';
+import './drawer-without-overlay.css';
 
 const metrics = [
   { label: 'Source', value: 'Warehouse · orders_daily' },
@@ -26,7 +27,7 @@ export default function DrawerWithoutOverlay() {
       <DrawerTrigger asChild>
         <Button variant='secondary' appearance='ghost'>Inspect revenue widget</Button>
       </DrawerTrigger>
-      <DrawerContent shadowed overlay={false} blurred={false} aria-labelledby={titleId} style={{ width: 320 }}>
+      <DrawerContent className='inspectorDrawer' aria-labelledby={titleId} style={{ width: 320, boxShadow: 'var(--surface-shadow)' }}>
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--spacing-8)' }}>
           <Heading id={titleId} as='h2' size={4} fontWeight={600}>Revenue widget</Heading>
           <DrawerClose asChild>

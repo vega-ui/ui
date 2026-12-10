@@ -119,7 +119,7 @@ export const HomeWorld = () => {
             {rows.map((row) => (
               <div key={`${row.name}-${row.value}`} className={section.state}>
                 <dt>{row.name}</dt>
-                <dd data-value={row.name === t.value}>{row.value}</dd>
+                <dd data-value={(row.name === t.value) || undefined}>{row.value}</dd>
               </div>
             ))}
             <div key={shown} className={section.state}>

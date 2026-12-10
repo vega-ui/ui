@@ -57,8 +57,7 @@ describe('Collapsible', () => {
         it('content is hidden', async () => {
           await expect.element(getContent(r)).toHaveAttribute('hidden');
           await expect.element(getTrigger(r)).toHaveAttribute('aria-expanded', 'false');
-          await expect.element(getTrigger(r)).toHaveAttribute('data-open', 'false');
-          await expect.element(getContent(r)).toHaveAttribute('data-open', 'false');
+          await expect.element(getContent(r)).not.toHaveAttribute('data-open');
         });
         
         describe('when clicking trigger', () => {
@@ -66,10 +65,9 @@ describe('Collapsible', () => {
             await userEvent.click(getTrigger(r));
           });
           
-          it('sets aria-expanded=true and data-open=true', async () => {
+          it('sets aria-expanded=true and data-open on the content', async () => {
             await expect.element(getTrigger(r)).toHaveAttribute('aria-expanded', 'true');
-            await expect.element(getTrigger(r)).toHaveAttribute('data-open', 'true');
-            await expect.element(getContent(r)).toHaveAttribute('data-open', 'true');
+            await expect.element(getContent(r)).toHaveAttribute('data-open');
           });
           
           it('closes (still visible until the animation ends)', async () => {
@@ -78,7 +76,7 @@ describe('Collapsible', () => {
             await userEvent.click(getTrigger(r));
 
             await expect.element(getTrigger(r)).toHaveAttribute('aria-expanded', 'false');
-            await expect.element(getContent(r)).toHaveAttribute('data-open', 'false');
+            await expect.element(getContent(r)).not.toHaveAttribute('data-open');
             await expect.element(getContent(r)).not.toHaveAttribute('hidden');
           });
         });
@@ -107,7 +105,7 @@ describe('Collapsible', () => {
         it('starts opened (not hidden)', async () => {
           await expect.element(getContent(r)).not.toHaveAttribute('hidden');
           await expect.element(getTrigger(r)).toHaveAttribute('aria-expanded', 'true');
-          await expect.element(getContent(r)).toHaveAttribute('data-open', 'true');
+          await expect.element(getContent(r)).toHaveAttribute('data-open');
         });
       });
     });
@@ -160,12 +158,12 @@ describe('Collapsible', () => {
       const r = render(<CollapsibleTest open={false} />);
       
       await expect.element(getTrigger(r)).toHaveAttribute('aria-expanded', 'false');
-      await expect.element(getContent(r)).toHaveAttribute('data-open', 'false');
+      await expect.element(getContent(r)).not.toHaveAttribute('data-open');
       
       await userEvent.click(getTrigger(r));
       
       await expect.element(getTrigger(r)).toHaveAttribute('aria-expanded', 'false');
-      await expect.element(getContent(r)).toHaveAttribute('data-open', 'false');
+      await expect.element(getContent(r)).not.toHaveAttribute('data-open');
     });
   });
   

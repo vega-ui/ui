@@ -428,9 +428,8 @@ const px = (value: number | undefined) => (value === undefined ? undefined : `${
 
 const renderToast = ([index, open, offset, height, frontHeight, axis, swipeOffset, direction, duration]: readonly [number, boolean, number, number | undefined, number | undefined, 'x' | 'y' | undefined, number | undefined, SwipeDirection | undefined, number | undefined]) => ({
   'data-index': String(index),
-  'data-front': open && index === 0 ? 'true' : 'false',
-  'data-status': open ? 'open' : 'closing',
-  'data-swiping': open && axis !== undefined ? 'true' : 'false',
+  'data-status': open ? 'open' : 'close',
+  'data-swiping': (open && axis !== undefined) || undefined,
   'data-swipe-direction': direction,
   '--toast-index': String(index),
   '--toast-offset': px(offset),
@@ -449,7 +448,7 @@ export const toastRegionWidget = defineWidget({
   output: {
     root: toastRegionShape.part(
       (state) => [isExpanded(state)] as const,
-      ([expanded]) => ({ role: 'region', 'aria-live': 'polite', 'aria-relevant': 'additions text', popover: 'manual', 'data-expanded': expanded }),
+      ([expanded]) => ({ role: 'region', 'aria-live': 'polite', 'aria-relevant': 'additions text', popover: 'manual', 'data-expanded': expanded || undefined }),
     ),
     toast: {
       ...toastRegionShape.part(() => [] as const, () => ({ role: 'status', 'aria-atomic': true })),

@@ -30,7 +30,7 @@
 
 ## Взаимодействие состояний и вариантов
 
-- `compact` меняет ожидания по плотности
+- корень шириной со своё содержимое, `width: min-content`; растяните его через `width: 100%` на своём классе
 - размер меняет ширину содержимого и отступы видов
 - пользовательские шаблоны дней влияют на воспринимаемую плотность сильнее, чем стили корня
 
@@ -49,7 +49,7 @@
 
 ### Плотный встроенный календарь
 
-`compact` сжимает корень до содержимого, а `size` и `variant` на корне доходят до всех частей через контекст. Короткие форматы (`format='short'` у подписи и вида месяцев, `format='narrow'` у дней недели) удерживают заголовок и вид месяцев в узкой ширине.
+Корень всегда шириной со своё содержимое, а `size` и `variant` на корне доходят до всех частей через контекст. Короткие форматы (`format='short'` у подписи и вида месяцев, `format='narrow'` у дней недели) удерживают заголовок и вид месяцев в узкой ширине.
 
 <!-- example: calendar/dense-embedded-calendar.tsx -->
 ```tsx
@@ -84,7 +84,7 @@ import { ChevronLeftIcon, ChevronRightIcon } from '@vega-ui/icons';
 
 export default function DenseEmbeddedCalendar() {
   return (
-    <Calendar compact size='xs' variant='primary' locale='en-US' defaultValue='2026-11-18'>
+    <Calendar size='xs' variant='primary' locale='en-US' defaultValue='2026-11-18'>
       <CalendarHeader>
         <CalendarPrevButton square aria-label='Previous month'><Icon><ChevronLeftIcon /></Icon></CalendarPrevButton>
         <CalendarHeading>

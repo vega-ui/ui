@@ -359,7 +359,7 @@ export default function Billing() {
                 <Text id={`${id}-api`} size={2} fontWeight={500}>API calls</Text>
                 <Text size={2} style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>{`${count.format(API_CALLS)} of ${count.format(API_LIMIT)}`}</Text>
               </div>
-              <Meter value={API_CALLS} max={API_LIMIT} high={API_LIMIT * 0.9} valueText={`${count.format(API_CALLS)} of ${count.format(API_LIMIT)} calls`} aria-labelledby={`${id}-api`} fullWidth>
+              <Meter value={API_CALLS} max={API_LIMIT} high={API_LIMIT * 0.9} valueText={`${count.format(API_CALLS)} of ${count.format(API_LIMIT)} calls`} aria-labelledby={`${id}-api`}>
                 <MeterTrack />
               </Meter>
             </div>
@@ -369,7 +369,7 @@ export default function Billing() {
                   <Text id={`${id}-storage`} size={2} fontWeight={500}>Storage</Text>
                   <Text size={2} style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>{`${storageUsed} of ${STORAGE_LIMIT} GB`}</Text>
                 </div>
-                <MeterStack value={storageUsed} max={STORAGE_LIMIT} aria-labelledby={`${id}-storage`} fullWidth>
+                <MeterStack value={storageUsed} max={STORAGE_LIMIT} aria-labelledby={`${id}-storage`}>
                   {storage.map((item) => (
                     <MeterStackSegment
                       key={item.id}
@@ -395,7 +395,7 @@ export default function Billing() {
                 <Text id={`${id}-seats`} size={2} fontWeight={500}>Seats</Text>
                 <Text size={2} style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>{`${SEATS} of ${SEAT_LIMIT}`}</Text>
               </div>
-              <Meter value={SEATS} max={SEAT_LIMIT} valueText={`${SEATS} of ${SEAT_LIMIT} seats`} aria-labelledby={`${id}-seats`} fullWidth>
+              <Meter value={SEATS} max={SEAT_LIMIT} valueText={`${SEATS} of ${SEAT_LIMIT} seats`} aria-labelledby={`${id}-seats`}>
                 <MeterTrack />
               </Meter>
             </div>
@@ -523,7 +523,7 @@ export default function Billing() {
           tabIndex={0}
           style={{ minWidth: 0, overflowX: 'auto', border: '1px solid var(--separator-opaque)', borderRadius: 'var(--radius-4)', background: 'var(--surface-primary)' }}
         >
-          <Table fullWidth edgePadded style={{ borderStyle: 'hidden' }}>
+          <Table style={{ width: '100%', borderStyle: 'hidden' }}>
             <TableHead>
               <TableRow>
                 <TableHeading scope='col' dataAlign='start'>Date</TableHeading>

@@ -34,16 +34,16 @@ describe('Critical User Paths', () => {
     expect(partsOf(passwordField.state)).toEqual({
       input: { type: 'password' },
       toggle: { 'aria-pressed': false },
-      shownIcon: { 'data-hidden': false },
-      hiddenIcon: { 'data-hidden': true },
+      shownIcon: { hidden: undefined },
+      hiddenIcon: { hidden: true },
     })
 
     passwordField.send(pointer.press, { part: TOGGLE })
     expect(partsOf(passwordField.state)).toEqual({
       input: { type: 'text' },
       toggle: { 'aria-pressed': true },
-      shownIcon: { 'data-hidden': true },
-      hiddenIcon: { 'data-hidden': false },
+      shownIcon: { hidden: true },
+      hiddenIcon: { hidden: undefined },
     })
   })
 })

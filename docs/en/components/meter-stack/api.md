@@ -10,7 +10,6 @@
 | `max` | `number` | `1` | No | Maximum possible value of the meter. Default is 1. |
 | `min` | `number` | `0` | No | Minimum possible value of the meter. Default is 0. |
 | `value` | `number` | — | Yes | The current numeric value displayed by the meter. Required. Clamped between `min` and `max`. |
-| `fullWidth` | `boolean` | — | No | Whether the meter should expand to fill the width with its container. |
 
 Also accepts all `<div>` attributes.
 <!-- AUTO-GENERATED:ROOT_API:end -->

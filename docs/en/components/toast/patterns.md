@@ -477,7 +477,6 @@ export default function UploadErrorExample() {
                       valueText={failed ? `Failed at ${upload.progress}%` : `${upload.progress}%`}
                       aria-label={upload.name}
                       size='sm'
-                      fullWidth
                       style={failed ? { '--progress-track-color': 'var(--color-error)' } as CSSProperties : undefined}
                     >
                       <ProgressTrack />
@@ -545,7 +544,7 @@ When to use:
 
 Composition notes:
 
-- Pass a `ref` to `ToastRegion`, listen to `keydown` on `document`, and on your key focus the first focusable element of the front toast, `[data-front="true"]`.
+- Pass a `ref` to `ToastRegion`, listen to `keydown` on `document`, and on your key focus the first focusable element of the front toast, `[data-index="0"][data-status="open"]`.
 - Call `preventDefault()` only when there is a toast to focus, so the key keeps its default otherwise.
 - Tell the users about the key, like in the `aria-label` of the region and in a hint. Once the focus is in the toasts, the timers pause, Tab moves through the buttons, Escape closes the focused toast, and the focus goes back where it was after the last toast closes.
 - For Alt+T, compare `event.code === 'KeyT'` with `event.altKey`: on macOS `event.key` is "†" with Option held.
@@ -605,7 +604,7 @@ export default function Hotkey() {
     const focusNewest = (event: KeyboardEvent) => {
       if (event.key !== 'F8') return;
 
-      const newest = region.current?.querySelector('[data-front="true"]');
+      const newest = region.current?.querySelector('[data-index="0"][data-status="open"]');
       const target = newest?.querySelector<HTMLElement>(FOCUSABLE);
       if (!target) return;
 

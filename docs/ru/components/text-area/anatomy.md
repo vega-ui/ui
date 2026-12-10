@@ -8,7 +8,7 @@
 
 ### `TextArea`
 
-Обязательная. Нативный `<textarea>`: владеет значением, размером, стилями ошибки и полной ширины и принимает `name`, `rows`, `required`, `maxLength` и другие нативные атрибуты.
+Обязательная. Нативный `<textarea>`: владеет значением, размером и стилями ошибки и принимает `name`, `rows`, `required`, `maxLength` и другие нативные атрибуты.
 
 ## Необязательные части
 
@@ -46,7 +46,7 @@ export default function IssueDescription() {
         id={id}
         name='description'
         rows={4}
-        fullWidth
+        style={{ width: '100%' }}
         placeholder='Steps to reproduce, what you expected and what happened instead'
         aria-describedby={hintId}
       />
@@ -57,7 +57,7 @@ export default function IssueDescription() {
 ```
 <!-- /example -->
 
-`Label` указывает на textarea по `id`, а подсказка под ним связана через `aria-describedby`. Textarea сам является элементом формы, поэтому `name`, `rows` и `fullWidth` задаются прямо на нём.
+`Label` указывает на textarea по `id`, а подсказка под ним связана через `aria-describedby`. Textarea сам является элементом формы, поэтому `name`, `rows` и его ширина задаются прямо на нём.
 
 ## Недопустимые паттерны композиции
 

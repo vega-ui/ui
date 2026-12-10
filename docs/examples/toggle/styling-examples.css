@@ -1,4 +1,4 @@
-.markToggle[data-pressed='true'] {
+.markToggle[data-pressed] {
   --button-color: var(--label-primary);
   --button-color-hover: var(--label-primary);
   --button-color-active: var(--label-primary);
