@@ -46,6 +46,7 @@ export interface DomHandlers {
   focusout(event: FocusEvent): boolean
   beforeinput(event: InputEvent): boolean
   input(event: Event): boolean
+  change(event: Event): boolean
   toggle(event: Event): boolean
   load(event: Event): boolean
   error(event: Event): boolean
@@ -390,6 +391,11 @@ export const connect = <WidgetShape extends AnyShape>(instance: WidgetInstance<W
   const unwatchRoots = elements.watchRoots(observeRoots)
 
   const seen = new WeakSet<Event>()
+
+  const ownEvent = (event: Event) => {
+    seen.add(event)
+    return event
+  }
   const painted = new WeakMap<Element, Partial<Record<ChannelName, Painted>>>()
 
   const cross = readsCrossAxis(instance.listens)
@@ -613,7 +619,7 @@ export const connect = <WidgetShape extends AnyShape>(instance: WidgetInstance<W
           const changed = new InputEvent('input', { bubbles: true, inputType: 'insertReplacementText' })
           seen.add(changed)
           element.dispatchEvent(changed)
-          if (action.commit) element.dispatchEvent(new Event('change', { bubbles: true }))
+          if (action.commit) element.dispatchEvent(ownEvent(new Event('change', { bubbles: true })))
         }
         if (action.selection && element.ownerDocument.activeElement === element) element.setSelectionRange(...action.selection)
         return false
@@ -648,7 +654,7 @@ export const connect = <WidgetShape extends AnyShape>(instance: WidgetInstance<W
       case 'commit': {
         const element = elements.part(action.part)
         if (!element) return waits
-        element.dispatchEvent(new Event('change', { bubbles: true }))
+        element.dispatchEvent(ownEvent(new Event('change', { bubbles: true })))
         return false
       }
       case 'scrollTo': {
@@ -1133,6 +1139,11 @@ export const connect = <WidgetShape extends AnyShape>(instance: WidgetInstance<W
       return dispatch(event, createInput(text.change, { value: field?.value, part: partAt(event.target), field, files: filesOf(event.target), values: selectedValuesOf(event.target) }))
     },
 
+    change(event) {
+      if (!accepts(event)) return false
+      return dispatch(event, createInput(text.commit, { value: fieldOf(event.target)?.value, key: keyAt(event.target), part: partAt(event.target) }))
+    },
+
     toggle(event) {
       if (!accepts(event)) return false
       const open = (event as ToggleEvent).newState === 'open'
@@ -1203,6 +1214,7 @@ export const connect = <WidgetShape extends AnyShape>(instance: WidgetInstance<W
       focusout: () => on('focusout', handlers.focusout),
       beforeinput: () => on('beforeinput', handlers.beforeinput),
       input: () => on('input', handlers.input),
+      change: () => on('change', handlers.change),
       toggle: () => on('toggle', handlers.toggle),
       load: () => on('load', handlers.load),
       error: () => on('error', handlers.error),

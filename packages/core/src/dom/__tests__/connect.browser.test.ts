@@ -876,6 +876,40 @@ describe('Critical User Paths', () => {
     expect(onChange).toHaveBeenCalledTimes(2)
   })
 
+  it('hands a step the change a field of another widget or the user commits, but not the one it commits itself', () => {
+    const field = document.createElement('input')
+    document.body.appendChild(field)
+    const elements = createElements<string>()
+    elements.setRoot(field)
+    const others = createElements<string>()
+    others.setRoot(field)
+
+    const commits: string[] = []
+    const committing = (name: string) => defineWidget({
+      state: shape,
+      step: [listening([text.commit], (state, input) => {
+        if (input.is(command('leave'))) return handled(state, [act.commitText('root', 'left')])
+        if (input.is(text.commit)) commits.push(`${name}: ${input.value}`)
+        return keep(state)
+      })],
+    })
+    const connection = connect(createWidget(committing('widget'), { items: fruits, mode: 'single' }, { id: 'widget', strict: true }), elements)
+    const other = connect(createWidget(committing('other'), { items: fruits, mode: 'single' }, { id: 'other', strict: true }), others)
+    connection.listen(field)
+    other.listen(field)
+    expect(connection.events).toContain('change')
+
+    field.value = 'typed'
+    field.dispatchEvent(new Event('change', { bubbles: true }))
+    expect(commits).toEqual(['widget: typed'])
+
+    connection.send(createInput(command('leave')))
+    expect(commits).toEqual(['widget: typed', 'other: left'])
+    connection.disconnect()
+    other.disconnect()
+    field.remove()
+  })
+
   it('hands a step the files a file input holds', () => {
     const input = Object.assign(document.createElement('input'), { type: 'file', multiple: true })
     document.body.appendChild(input)

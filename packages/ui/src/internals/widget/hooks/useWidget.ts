@@ -55,7 +55,7 @@ export interface Listeners {
   onPaste(event: ClipboardEvent): void
 }
 
-const NATIVE = ['touchmove', 'scroll', 'scrollend', 'beforeinput'] as const
+const NATIVE = ['touchmove', 'scroll', 'scrollend', 'beforeinput', 'change'] as const
 
 type NativeEvent = (typeof NATIVE)[number]
 
@@ -179,6 +179,7 @@ export const createHandle = <WidgetShape extends AnyShape, Data>(widget: Widget<
   const handleNatively = (current: Connection, event: Event) => {
     if (event.type === 'touchmove') return current.touchmove(event as TouchEvent)
     if (event.type === 'beforeinput') return current.beforeinput(event as InputEvent)
+    if (event.type === 'change') return current.change(event)
     if (event.type === 'wheel') return current.wheel(event as globalThis.WheelEvent)
 
     return current.scroll(event)
