@@ -92,6 +92,20 @@ describe('Error handling', () => {
 })
 
 describe('Edge Cases', () => {
+  it('changes one digit of a month without losing the rest of the range', () => {
+    const onChangeValue = vi.fn()
+    const rangeField = paste(simulateRange({ onChangeValue }).send(lifecycle.connect), '0103202420032024')
+    const shown = rangeField.state.text
+    const caret = shown.lastIndexOf('03') + 2
+
+    rangeField.send(text.edit, { field: { value: shown, selection: [caret, caret] }, edit: { type: 'deleteContentBackward', data: '' } })
+    expect(rangeField.state.text).toBe(shown.slice(0, caret - 1) + '_' + shown.slice(caret))
+
+    rangeField.send(text.edit, { field: { value: rangeField.state.text, selection: [caret - 1, caret - 1] }, edit: { type: 'insertText', data: '4' } })
+    expect(rangeField.state.text).toBe(shown.slice(0, caret - 1) + '4' + shown.slice(caret))
+    expect(onChangeValue).toHaveBeenLastCalledWith(['2024-03-01', '2024-04-20'])
+  })
+
   it('writes the range again when the range separator changes', () => {
     const rangeField = simulateRange({ defaultValue: ['2026-02-01', '2026-02-05'] }).send(lifecycle.connect)
 

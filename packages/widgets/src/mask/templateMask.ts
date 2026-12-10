@@ -8,6 +8,8 @@ const BACKWARD = new Set(['deleteContentBackward', 'deleteWordBackward', 'delete
 
 const WORD = /[\p{L}\p{N}_]/u
 
+const PLACEHOLDER = '_'
+
 const isFixed = (entry: MaskEntry | undefined): entry is string => typeof entry === 'string'
 
 export const fits = (char: string, mask: readonly MaskEntry[]) => mask.some((entry) => (isFixed(entry) ? entry === char : entry.test(char)))
@@ -37,7 +39,8 @@ export const calibrateMask = (value: string, mask: readonly MaskEntry[], pad?: s
     const entry = mask[probe]
     if (entry === undefined) break
 
-    if (!isFixed(entry) && !entry.test(char)) {
+    const placeholder = pad !== undefined && char === PLACEHOLDER && !isFixed(entry)
+    if (!isFixed(entry) && !entry.test(char) && !placeholder) {
       if (pad === undefined || fixed !== '' || filled === 0) continue
 
       const end = segmentEndAt(mask, probe, char)
@@ -108,7 +111,18 @@ const insert = (field: TextState, typed: string, mask: readonly MaskEntry[], pad
   return { value: next, selection: collapsed(caret) }
 }
 
-const remove = (field: TextState, type: string, mask: readonly MaskEntry[], pad?: string): TextState => {
+const withoutTrailingPlaceholders = (field: TextState): TextState => {
+  let end = field.value.length
+  while (end > 0 && field.value[end - 1] === PLACEHOLDER) end--
+  if (end === field.value.length) return field
+
+  return { value: field.value.slice(0, end), selection: collapsed(Math.min(field.selection[0], end)) }
+}
+
+const cleared = (value: string, from: number, to: number, mask: readonly MaskEntry[]) =>
+  [...value].map((char, index) => (index >= from && index < to && !isFixed(mask[index]) ? PLACEHOLDER : char)).join('')
+
+const removeShifting = (field: TextState, type: string, mask: readonly MaskEntry[], pad?: string): TextState => {
   const [from, to] = deletedRange(field, type)
   if (from === to) return field
 
@@ -117,6 +131,20 @@ const remove = (field: TextState, type: string, mask: readonly MaskEntry[], pad?
   if (next === field.value) return { value: next, selection: collapsed(BACKWARD.has(type) ? from : to) }
 
   return { value: next, selection: collapsed(calibrateMask(raw.slice(0, from), mask, pad).length) }
+}
+
+const removeWithPad = (field: TextState, type: string, mask: readonly MaskEntry[], pad: string): TextState => {
+  const [from, to] = deletedRange(field, type)
+  const touched = mask.slice(from, to).some((entry) => !isFixed(entry))
+  if (to < field.value.length && touched) return withoutTrailingPlaceholders({ value: cleared(field.value, from, to, mask), selection: collapsed(from) })
+
+  return withoutTrailingPlaceholders(removeShifting(field, type, mask, pad))
+}
+
+const remove = (field: TextState, type: string, mask: readonly MaskEntry[], pad?: string): TextState => {
+  if (pad === undefined) return removeShifting(field, type, mask)
+
+  return removeWithPad(field, type, mask, pad)
 }
 
 /**
@@ -142,8 +170,11 @@ export const applyEdit = (field: TextState, edit: TextEdit): TextState | undefin
  * Applies an edit of the browser to a field masked by `mask`, like the
  * `beforeinput` of the user would: typed characters replace the ones after
  * the caret, a fixed character is inserted before a character that follows
- * it, and deleting a fixed character only moves the caret. Returns
- * `undefined` for an edit it does not apply, like an undo.
+ * it, and deleting a fixed character only moves the caret. With a `pad`, a
+ * deletion that ends before the end of the text puts `_` in place of the
+ * digits it takes, so no other digit moves and the text stays incomplete
+ * until a digit is typed into the place.
+ * Returns `undefined` for an edit it does not apply, like an undo.
  */
 export const applyMaskEdit = (field: TextState, edit: TextEdit, mask: readonly MaskEntry[], pad?: string): TextState | undefined => {
   if (INSERTS.has(edit.type)) return insert(field, edit.data, mask, pad)

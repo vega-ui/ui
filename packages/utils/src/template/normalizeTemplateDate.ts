@@ -17,7 +17,8 @@ export interface NormalizeTemplateDateOptions {
  * (the day to the length of the month, the month to the months of the year),
  * and a single digit that cannot start a two-digit segment is padded with a
  * zero, so typing `4` into the day gives `04`. A two-digit year is kept as
- * typed. Digits of other
+ * typed, and a segment with a character other than a digit, like the `_` of
+ * a deleted digit, is left as it is. Digits of other
  * numbering systems are replaced with Latin digits.
  */
 export const normalizeTemplateDate = (
@@ -38,6 +39,7 @@ export const normalizeTemplateDate = (
 
     const part = value.slice(segment.start, segment.end)
     if (part.length < segment.end - segment.start) continue
+    if (!/^\d+$/.test(part)) continue
 
     if (type === 'y' && part.length === 2) {
       fields.y = expandTwoDigitYear(calendar, part, options.referenceDate)
@@ -55,6 +57,8 @@ export const normalizeTemplateDate = (
   if (!last || last.end - last.start !== 2) return result
 
   const digit = value.slice(last.start)
+  if (!/^\d+$/.test(digit)) return result
+
   const [, max] = getTemplateSegmentRange(calendar, last.type, fields)
   if (Number(digit) * 10 <= max) return result
 

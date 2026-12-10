@@ -179,6 +179,23 @@ describe('Edge Cases', () => {
     expect(timeField.state.value).toBe('10:15')
   })
 
+  it('puts a placeholder in place of a digit deleted in the middle, so the time never turns into another one, takes the digit typed into it and steps it as a zero', () => {
+    const timeField = typeInto(simulateTime({ onChangeValue: vi.fn() }), '1830')
+    timeField.send(text.edit, { ...at('18:30', 2), edit: { type: 'deleteContentBackward', data: '' } })
+
+    expect(timeField.state.text).toBe('1_:30')
+    expect(timeField.state.value).toBe('')
+
+    timeField.send(text.edit, { ...at('1_:30', 1), edit: { type: 'insertText', data: '9' } })
+    expect(timeField.state.text).toBe('19:30')
+    expect(timeField.state.value).toBe('19:30')
+
+    const stepped = typeInto(simulateTime(), '1830')
+    stepped.send(text.edit, { ...at('18:30', 2), edit: { type: 'deleteContentBackward', data: '' } })
+    stepped.send(key.arrowUp, at('1_:30', 0))
+    expect(stepped.state.text).toBe('11:30')
+  })
+
   it('keeps a time outside min and max, typed or made so by a new bound, and makes the field invalid without reporting a change', () => {
     const onChangeValue = vi.fn()
     const early = typeInto(simulateTime({ min: '09:00', max: '18:30' }), '0800')
