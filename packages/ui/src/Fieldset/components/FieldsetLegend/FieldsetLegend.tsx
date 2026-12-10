@@ -1,5 +1,6 @@
 import { FC } from 'react';
 import { Text, TextProps } from '../../../Text';
+import { csx } from '@vega-ui/utils';
 import style from './style.module.css';
 
 export type FieldsetLegendProps = TextProps
@@ -17,9 +18,9 @@ export type FieldsetLegendProps = TextProps
  * Place `FieldsetLegend` as the first child of `Fieldset`, not inside
  * `FieldsetHeader`: only a first-child `<legend>` names the group.
  */
-export const FieldsetLegend: FC<FieldsetLegendProps> = ({ children, ...props }) => {
+export const FieldsetLegend: FC<FieldsetLegendProps> = ({ children, className, ...props }) => {
   return (
-    <Text className={style.legend} size={3} fontWeight={500} asChild {...props}>
+    <Text className={csx(style.legend, className)} size={3} fontWeight={500} asChild {...props}>
       <legend>{children}</legend>
     </Text>
   )
