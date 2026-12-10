@@ -7,8 +7,8 @@ import style from './style.module.css';
 
 export interface ColorSwatchPickerItemProps extends Omit<InputHTMLAttributes<HTMLInputElement>, 'value' | 'type' | 'checked' | 'defaultChecked' | 'size'> {
   /**
-   * The color of the swatch, a hex or `color()` text, or `''` for a "no
-   * color" swatch drawn struck through. It is also the value submitted with
+   * The color of the swatch, any CSS color, or `''` for a "no color"
+   * swatch drawn struck through. It is also the value submitted with
    * the form and reported by `onChangeValue`.
    */
   value: string

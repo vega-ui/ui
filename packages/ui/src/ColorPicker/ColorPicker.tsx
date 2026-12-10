@@ -11,7 +11,7 @@ export interface ColorPickerProps {
    * `<input type="color">`; `#rrggbbaa` with `alpha`, where a native input
    * gives `color(srgb r g b / a)`, kept as hex so a `ColorField` value equals
    * its text; or `color(display-p3 r g b)` with `colorSpace="display-p3"`;
-   * `''` for no color. Any hex or `color()` text is read; a text that is not
+   * `''` for no color. Any CSS color is read, like `red` or `oklch()`; a text that is not
    * a color is black.
    */
   value?: string

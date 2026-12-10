@@ -14,15 +14,15 @@ export interface ColorFieldProps extends Omit<TextFieldProps, 'defaultValue'> {
    * Controlled color as a lowercase hex: `#rrggbb`, like the value of a
    * native `<input type="color">`, or `#rrggbbaa` with `alpha`, where a
    * native input gives `color(srgb r g b / a)`, so the value equals the
-   * typed text and what the form submits. It is `''` while the typed text is not a whole color. Any hex or `color()` text is
-   * read; a text that is not a color is taken as `''`, like a native input
+   * typed text and what the form submits. It is `''` while the typed text is not a whole color. Any CSS color is read, like
+   * `red` or `oklch()`; a text that is not a color is taken as `''`, like a native input
    * sanitizes its value, without calling `onChangeValue`.
    */
   value?: string
 
   /**
-   * Initial color for uncontrolled usage, any hex or `color()` text; a
-   * text that is not a color is taken as `''`.
+   * Initial color for uncontrolled usage, any CSS color; a text that is
+   * not a color is taken as `''`.
    * @default ""
    */
   defaultValue?: string

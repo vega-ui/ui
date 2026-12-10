@@ -66,6 +66,26 @@ describe('ColorPicker', () => {
   })
 
   describe('Edge Cases', () => {
+    it('takes named colors for the value and the swatches, like a native color input', async () => {
+      const onChangeValue = vi.fn()
+      render(
+        <ColorPicker defaultValue='red' onChangeValue={onChangeValue}>
+          <ColorSwatch data-testid='swatch' />
+          <ColorSwatchPicker aria-label='Presets'>
+            <ColorSwatchPickerItem value='red' aria-label='Red preset' />
+            <ColorSwatchPickerItem value='blue' aria-label='Blue preset' />
+          </ColorSwatchPicker>
+        </ColorPicker>
+      )
+      expect(swatchColor()).toBe('#ff0000')
+      await expect.element(page.getByRole('radio', { name: 'Red preset' })).toBeChecked()
+
+      await userEvent.click(page.getByRole('radio', { name: 'Blue preset' }))
+
+      expect(onChangeValue).toHaveBeenLastCalledWith('#0000ff')
+      await expect.element(page.getByRole('radio', { name: 'Blue preset' })).toBeChecked()
+    })
+
     it('writes the display-p3 format with colorSpace, without the alpha of an opaque color, like a native color input', async () => {
       const onChangeValue = vi.fn()
       render(<PickerTest alpha colorSpace='display-p3' defaultValue='#ff0000' onChangeValue={onChangeValue} />)

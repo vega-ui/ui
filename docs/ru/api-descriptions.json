@@ -4892,8 +4892,8 @@
     "ru": "Ref на корневой элемент."
   },
   "ColorSwatchPickerItem.value": {
-    "en": "The color of the swatch, a hex or `color()` text, or `''` for a \"no color\" swatch drawn struck through. It is also the value submitted with the form and reported by `onChangeValue`.",
-    "ru": "Цвет образца, hex или текст `color()`, или `''` для образца «без цвета», нарисованного перечёркнутым. Это же значение отправляется с формой и сообщается в `onChangeValue`."
+    "en": "The color of the swatch, any CSS color, or `''` for a \"no color\" swatch drawn struck through. It is also the value submitted with the form and reported by `onChangeValue`.",
+    "ru": "Цвет образца — любой цвет CSS — или `''` для образца «без цвета», нарисованного перечёркнутым. Это же значение отправляется с формой и сообщается в `onChangeValue`."
   },
   "ColorSwatchPickerItem.ref": {
     "en": "Ref to the native `<input>` element.",
@@ -4952,8 +4952,8 @@
     "ru": "Ref на элемент дорожки."
   },
   "ColorPicker.value": {
-    "en": "Controlled color: a lowercase `#rrggbb`, like a native `<input type=\"color\">`; `#rrggbbaa` with `alpha`, where a native input gives `color(srgb r g b / a)`, kept as hex so a `ColorField` value equals its text; or `color(display-p3 r g b)` with `colorSpace=\"display-p3\"`; `''` for no color. Any hex or `color()` text is read; a text that is not a color is black.",
-    "ru": "Контролируемый цвет: `#rrggbb` в нижнем регистре, как у нативного `<input type=\"color\">`; `#rrggbbaa` с `alpha`, где нативное поле даёт `color(srgb r g b / a)`, — hex сохранён, чтобы значение `ColorField` совпадало с его текстом; или `color(display-p3 r g b)` с `colorSpace=\"display-p3\"`; `''` — без цвета. Читается любой hex-текст или текст `color()`; текст, который не является цветом, — чёрный."
+    "en": "Controlled color: a lowercase `#rrggbb`, like a native `<input type=\"color\">`; `#rrggbbaa` with `alpha`, where a native input gives `color(srgb r g b / a)`, kept as hex so a `ColorField` value equals its text; or `color(display-p3 r g b)` with `colorSpace=\"display-p3\"`; `''` for no color. Any CSS color is read, like `red` or `oklch()`; a text that is not a color is black.",
+    "ru": "Контролируемый цвет: `#rrggbb` в нижнем регистре, как у нативного `<input type=\"color\">`; `#rrggbbaa` с `alpha`, где нативное поле даёт `color(srgb r g b / a)`, — hex сохранён, чтобы значение `ColorField` совпадало с его текстом; или `color(display-p3 r g b)` с `colorSpace=\"display-p3\"`; `''` — без цвета. Читается любой цвет CSS, например `red` или `oklch()`; текст, который не является цветом, — чёрный."
   },
   "ColorPicker.defaultValue": {
     "en": "Initial color for uncontrolled usage, in any format of `value`.",
@@ -5008,8 +5008,8 @@
     "ru": "Принимает восемь цифр, последние две — альфа-канал, как атрибут `alpha` нативного поля цвета. Шесть цифр тогда означают непрозрачный цвет."
   },
   "ColorField.defaultValue": {
-    "en": "Initial color for uncontrolled usage, any hex or `color()` text; a text that is not a color is taken as `''`.",
-    "ru": "Начальный цвет для неконтролируемого использования: любой текст hex или `color()`; текст, который не является цветом, считается `''`."
+    "en": "Initial color for uncontrolled usage, any CSS color; a text that is not a color is taken as `''`.",
+    "ru": "Начальный цвет для неконтролируемого использования: любой цвет CSS; текст, который не является цветом, считается `''`."
   },
   "ColorField.disabled": {
     "en": "Disables the input and the trigger.",
@@ -5032,8 +5032,8 @@
     "ru": "Визуальный размер текстового поля. Влияет на отступы, размер шрифта и общую высоту. 'sm': компактное поле; 'md': по умолчанию; 'lg': просторная раскладка"
   },
   "ColorField.value": {
-    "en": "Controlled color as a lowercase hex: `#rrggbb`, like the value of a native `<input type=\"color\">`, or `#rrggbbaa` with `alpha`, where a native input gives `color(srgb r g b / a)`, so the value equals the typed text and what the form submits. It is `''` while the typed text is not a whole color. Any hex or `color()` text is read; a text that is not a color is taken as `''`, like a native input sanitizes its value, without calling `onChangeValue`.",
-    "ru": "Контролируемый цвет как hex в нижнем регистре: `#rrggbb`, как значение нативного `<input type=\"color\">`, или `#rrggbbaa` с `alpha`, где нативное поле даёт `color(srgb r g b / a)`, — так значение совпадает с введённым текстом и с тем, что отправляет форма. Равен `''`, пока введённый текст не является полным цветом. Читается любой текст hex или `color()`; текст, который не является цветом, считается `''`, как нативное поле очищает своё значение, и `onChangeValue` при этом не вызывается."
+    "en": "Controlled color as a lowercase hex: `#rrggbb`, like the value of a native `<input type=\"color\">`, or `#rrggbbaa` with `alpha`, where a native input gives `color(srgb r g b / a)`, so the value equals the typed text and what the form submits. It is `''` while the typed text is not a whole color. Any CSS color is read, like `red` or `oklch()`; a text that is not a color is taken as `''`, like a native input sanitizes its value, without calling `onChangeValue`.",
+    "ru": "Контролируемый цвет как hex в нижнем регистре: `#rrggbb`, как значение нативного `<input type=\"color\">`, или `#rrggbbaa` с `alpha`, где нативное поле даёт `color(srgb r g b / a)`, — так значение совпадает с введённым текстом и с тем, что отправляет форма. Равен `''`, пока введённый текст не является полным цветом. Читается любой цвет CSS, например `red` или `oklch()`; текст, который не является цветом, считается `''`, как нативное поле очищает своё значение, и `onChangeValue` при этом не вызывается."
   },
   "ColorFieldInput.ref": {
     "en": "Ref forwarded to the underlying native `<input>` element.",
