@@ -10,7 +10,7 @@ import { isComposing, keyInput } from './keys'
 import { pressesText, readMeasure, scrollerBelow, scrollOf } from './measure'
 import { animateScroll, scrubWithScroll } from './scrolling'
 import { cancels, delivers, DomEvent, eventsFor, hears, spins } from './sources'
-import { inOpenPopup, isTextEntry, yieldsToNative } from './yield'
+import { inDisabledControl, inOpenPopup, isTextEntry, yieldsToNative } from './yield'
 
 export interface Bound<Key> {
   readonly element: Element
@@ -949,6 +949,7 @@ export const connect = <WidgetShape extends AnyShape>(instance: WidgetInstance<W
         primary: event.isPrimary && event.button === 0,
         text: drags ? pressesText(event.target) : undefined,
         textEntry: event.target instanceof Element && isTextEntry(event.target),
+        disabled: inDisabledControl(event.target),
         scroller: scroller ? scrollOf(scroller) : undefined,
       }))
     },
