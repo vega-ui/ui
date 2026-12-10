@@ -1,4 +1,4 @@
-import { command, controlled, defineWidget, emptyCollection, handled, internal, state, Step } from '@vega-ui/core'
+import { browser, command, controlled, defineWidget, emptyCollection, handled, internal, keep, listening, state, Step } from '@vega-ui/core'
 import { ColorSpace, convertColor, formatColor, hsbToRgb, HSBColor, parseColor, RGBColor } from '@vega-ui/utils'
 import { ColorChannel, getColorChannel, getColorChannelStops, hsbIn, keepHue, setColorChannel } from './channels'
 
@@ -121,10 +121,17 @@ const settingValue: Step<ColorSnapshot> = (state, input) => {
   return handled(colorShape.value.set(next, formatColorValue(color, state.options)))
 }
 
+const resetting = listening<ColorSnapshot>([browser.reset], (state, input) => {
+  if (!input.is(browser.reset)) return undefined
+  if (state.options.value !== undefined) return keep(state)
+
+  return keep(colorShape.value.set(colorShape.hsb.set(state, undefined), state.options.defaultValue ?? ''))
+})
+
 export const colorWidget = defineWidget({
   state: colorShape,
 
-  step: [settingChannels, settingValue],
+  step: [settingChannels, settingValue, resetting],
 
   output: {
     area: colorShape.part(

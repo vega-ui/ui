@@ -1,6 +1,6 @@
 'use client';
 
-import { HTMLAttributes, Ref, useRef } from 'react';
+import { HTMLAttributes, Ref, useId, useRef } from 'react';
 import { useMergeRefs } from '@vega-ui/hooks';
 import { csx } from '@vega-ui/utils';
 import { createInput } from '@vega-ui/core';
@@ -99,9 +99,10 @@ export const ColorSwatchPicker = <Multiple extends boolean = false>({
   ...props
 }: ColorSwatchPickerProps<Multiple>) => {
   const rootRef = useRef<HTMLDivElement>(null)
-  const mergedRef = useMergeRefs([rootRef, ref])
+  const pickerRoot = useId()
   const context = useColorPickerContext()
   const picker = multiple ? null : context
+  const mergedRef = useMergeRefs([rootRef, picker?.handle.rootAt(pickerRoot), ref])
   const pickerHandle = picker?.handle ?? IDLE_COLOR_HANDLE
   const pickerValue = useSnapshot(pickerHandle, (state) => state.value)
   const pickerAlpha = useSnapshot(pickerHandle, (state) => state.options.alpha)

@@ -31,6 +31,7 @@
 
 - `ColorPicker` ничего не отправляет. Сохраните цвет из `onChangeValue` и отправьте его через свой `<input type='hidden' name='…' value={color} />`.
 - `ColorSlider` с `name` отправляет значение своего канала, а `ColorSwatchPicker` с `name` — выбранный образец: это значения канала и пресета, а не цвет.
+- Сброс формы, в которой стоит `ColorArea`, `ColorSlider` или `ColorSwatchPicker` пикера, возвращает неконтролируемый `ColorPicker` к `defaultValue`, как нативный color input. Контролируемый сохраняет `value`; нужный цвет задайте в `onReset` формы.
 
 ## Риски доступности
 
