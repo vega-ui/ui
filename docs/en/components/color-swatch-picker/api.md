@@ -27,7 +27,7 @@ Also accepts all `<div>` attributes.
 <!-- AUTO-GENERATED:PART_API:ColorSwatchPickerItem:start -->
 | Prop | Type | Default | Required | Description |
 | --- | --- | --- | --- | --- |
-| `value` | `string` | — | Yes | The color of the swatch, a hex or `color()` text, or `''` for a "no color" swatch drawn struck through. It is also the value submitted with the form and reported by `onChangeValue`. |
+| `value` | `string` | — | Yes | The color of the swatch, any CSS color, or `''` for a "no color" swatch drawn struck through. It is also the value submitted with the form and reported by `onChangeValue`. |
 | `ref` | `Ref<HTMLInputElement>` | — | No | Ref to the native `<input>` element. |
 
 Also accepts all `<input>` attributes.

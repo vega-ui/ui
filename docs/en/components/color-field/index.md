@@ -214,7 +214,7 @@ export default function Recipe() {
 - While the typed text is not a whole color, the value is `''`, the swatch is struck through as no color and the input is invalid as a format mismatch.
 - A short `#f80` is expanded to `#ff8800` when the focus leaves the input; until then it is incomplete.
 - With `alpha`, six digits are an opaque color: typing `#ff8000` reports `#ff8000ff`.
-- `defaultValue` and `value` read any hex or `color()` text, in any case: `#ABCDEF` shows `#abcdef`, and a `color(display-p3 …)` value is converted to an sRGB hex.
+- `defaultValue` and `value` read any CSS color, in any case: `#ABCDEF` shows `#abcdef`, `red` shows `#ff0000`, and an `oklch()` or `color(display-p3 …)` value is converted to an sRGB hex, clipped to its gamut.
 
 ## Common Mistakes
 

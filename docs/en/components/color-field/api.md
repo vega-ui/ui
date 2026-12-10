@@ -5,8 +5,8 @@
 <!-- AUTO-GENERATED:ROOT_API:start -->
 | Prop | Type | Default | Required | Description |
 | --- | --- | --- | --- | --- |
-| `value` | `string` | — | No | Controlled color as a lowercase hex: `#rrggbb`, like the value of a native `<input type="color">`, or `#rrggbbaa` with `alpha`, where a native input gives `color(srgb r g b / a)`, so the value equals the typed text and what the form submits. It is `''` while the typed text is not a whole color. Any hex or `color()` text is read; a text that is not a color is taken as `''`, like a native input sanitizes its value, without calling `onChangeValue`. |
-| `defaultValue` | `string` | `''` | No | Initial color for uncontrolled usage, any hex or `color()` text; a text that is not a color is taken as `''`. |
+| `value` | `string` | — | No | Controlled color as a lowercase hex: `#rrggbb`, like the value of a native `<input type="color">`, or `#rrggbbaa` with `alpha`, where a native input gives `color(srgb r g b / a)`, so the value equals the typed text and what the form submits. It is `''` while the typed text is not a whole color. Any CSS color is read, like `red` or `oklch()`; a text that is not a color is taken as `''`, like a native input sanitizes its value, without calling `onChangeValue`. |
+| `defaultValue` | `string` | `''` | No | Initial color for uncontrolled usage, any CSS color; a text that is not a color is taken as `''`. |
 | `onChangeValue` | `(value: string) => void` | — | No | Called with the color, or `''`, when the typed or picked color changes. |
 | `alpha` | `boolean` | `false` | No | Takes eight digits, the last two the alpha, like the `alpha` attribute of a native color input. Six digits are then opaque. |
 | `disabled` | `boolean` | — | No | Disables the input and the trigger. |
@@ -58,7 +58,7 @@ Also accepts all `<button>` attributes.
 
 ## State Model
 
-- The root owns the color shared by the input and the parts in the popover. `value` and `onChangeValue` use a lowercase `#rrggbb`, like a native `<input type="color">`, or `#rrggbbaa` with `alpha`, where a native input gives `color(srgb r g b / a)`: the value stays hex so it equals the typed text and what the form submits. `defaultValue` and `value` read any hex or `color()` text and show it as that hex.
+- The root owns the color shared by the input and the parts in the popover. `value` and `onChangeValue` use a lowercase `#rrggbb`, like a native `<input type="color">`, or `#rrggbbaa` with `alpha`, where a native input gives `color(srgb r g b / a)`: the value stays hex so it equals the typed text and what the form submits. `defaultValue` and `value` read any CSS color, like `red` or `oklch()`, and show it as that hex.
 - `ColorFieldInput` masks the text: it starts with `#`, keeps only hex digits, lowercases them and cuts them at six, or eight with `alpha`. A paste with or without `#` works the same, and a pasted `color()` text replaces the whole field with its hex. The input still fires its own `onChange` and `onInput`.
 - While the text is empty or not a whole color, the value is `''`. A short `#f80`, or `#f80c` with `alpha`, is expanded to six or eight digits when the focus leaves the input.
 - The root is also a `ColorPicker` in sRGB for the parts inside it. A `ColorSwatch` shows the color, struck through as no color while the value is `''`. A `ColorArea`, `ColorSlider` or `ColorSwatchPicker` in the popover changes it: the pick is written into the input with `input` and `change` events, and the popover stays open. A "no color" `ColorSwatchPickerItem value=''` clears the input, and the value is `''`.

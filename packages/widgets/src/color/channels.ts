@@ -1,4 +1,4 @@
-import { ColorSpace, convertColor, formatColor, hsbToRgb, HSBColor, RGBColor, rgbToHsb } from '@vega-ui/utils'
+import { clamp, ColorSpace, convertColor, formatColor, hsbToRgb, HSBColor, RGBColor, rgbToHsb } from '@vega-ui/utils'
 
 /**
  * A channel of a color: the hue, saturation and brightness of HSB, the red,
@@ -66,9 +66,14 @@ export const setColorChannel = (color: HSBColor, channel: ColorChannel, value: n
 }
 
 /**
- * Returns the color in the given space as HSB.
+ * Returns the color in the given space as HSB, a color outside the gamut of
+ * the space clipped to it, like a native color input.
  */
-export const hsbIn = (color: RGBColor, space: ColorSpace) => rgbToHsb(convertColor(color, space))
+export const hsbIn = (color: RGBColor, space: ColorSpace) => {
+  const { red, green, blue, alpha } = convertColor(color, space)
+
+  return rgbToHsb({ space, red: clamp(0, red, 1), green: clamp(0, green, 1), blue: clamp(0, blue, 1), alpha })
+}
 
 const HUE_STOPS = 6
 

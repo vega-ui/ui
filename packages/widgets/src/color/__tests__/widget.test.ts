@@ -26,11 +26,20 @@ describe('Critical User Paths', () => {
     translucent.send(SET_COLOR_VALUE, { to: '#ff880080' })
     expect(translucent.state.value).toBe('#ff880080')
   })
+
+  it('takes any CSS color, like a native color input, and clips one outside the gamut of its space', () => {
+    const widget = simulateColor({ defaultValue: 'red' })
+    expect(colorValueOf(widget.state)).toBe('#ff0000')
+
+    widget.send(SET_COLOR_VALUE, { to: 'oklch(0.7 0.4 150)' })
+    expect(colorValueOf(widget.state)).toBe('#00d600')
+    expect(colorOf(widget.state).saturation).toBe(100)
+  })
 })
 
 describe('Error handling', () => {
   it('ignores a text that is not a color and shows black for a value that is not one', () => {
-    const widget = simulateColor({ defaultValue: 'tomato' })
+    const widget = simulateColor({ defaultValue: 'not a color' })
 
     expect(widget.send(SET_COLOR_VALUE, { to: 'nope' }).answer).not.toBe('handled')
     expect(colorValueOf(widget.state)).toBe('#000000')
