@@ -75,6 +75,23 @@ describe('ColorField', () => {
       expect(page.getByTestId('swatch').element().hasAttribute('data-empty')).toBe(true)
     })
 
+    it('replaces the text with the hex of a pasted CSS color', async () => {
+      const onChangeValue = vi.fn()
+      render(<FieldTest onChangeValue={onChangeValue} />)
+      const source = document.createElement('textarea')
+      source.value = 'oklch(0.7 0.1 200)'
+      document.body.append(source)
+      source.select()
+      await userEvent.copy()
+      source.remove()
+
+      await userEvent.click(page.getByRole('textbox', { name: 'Brand color' }))
+      await userEvent.paste()
+
+      await expect.element(page.getByRole('textbox', { name: 'Brand color' })).toHaveValue('#40b1b7')
+      expect(onChangeValue).toHaveBeenLastCalledWith('#40b1b7')
+    })
+
     it('takes a default value that is not a color as no color', async () => {
       const onChangeValue = vi.fn()
       render(<FieldTest defaultValue='#12' onChangeValue={onChangeValue} />)
