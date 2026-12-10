@@ -4,6 +4,8 @@
 
 Meters should usually have nearby text that explains what is being measured.
 
+Name the meter with `aria-label`, or with `aria-labelledby` pointing at the `id` of that text. `<label for>` does not name it: the root is a `<div role="meter">`, since a native `<meter>` draws its own bar and does not render the parts inside it, and a `<label>` names only native controls.
+
 ## Keyboard Behavior
 
 - Static meters usually do not need focus.

@@ -66,6 +66,28 @@ describe('Meter', () => {
         await expect.element(root).toHaveAttribute('aria-valuemin', String(DEFAULT_MIN));
         await expect.element(root).toHaveAttribute('aria-valuemax', String(DEFAULT_MAX));
       });
+
+      it('reports the value clamped into min and max, and 0 without a value, like a native meter', async () => {
+        const r = render(
+          <>
+            <Meter aria-label='Above' value={1.5} />
+            <Meter aria-label='Below' value={-1} />
+            <Meter aria-label='Empty' />
+          </>
+        );
+
+        await expect.element(r.getByRole('meter', { name: 'Above' })).toHaveAttribute('aria-valuenow', '1');
+        await expect.element(r.getByRole('meter', { name: 'Below' })).toHaveAttribute('aria-valuenow', '0');
+        await expect.element(r.getByRole('meter', { name: 'Empty' })).toHaveAttribute('aria-valuenow', '0');
+      });
+
+      it('raises a max below min to min, like a native meter', async () => {
+        const r = render(<MeterTest value={7} min={10} max={5} />);
+        const root = getMeter(r);
+
+        await expect.element(root).toHaveAttribute('aria-valuemax', '10');
+        await expect.element(root).toHaveAttribute('aria-valuenow', '10');
+      });
     });
   });
 });
