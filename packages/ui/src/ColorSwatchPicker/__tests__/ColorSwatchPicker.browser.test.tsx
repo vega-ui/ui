@@ -87,7 +87,7 @@ describe('ColorSwatchPicker', () => {
       expect(submitted()).toEqual(['#34c759'])
     })
 
-    it('keeps the color of a ColorPicker checked after a form reset', async () => {
+    it('checks the default color of a ColorPicker again after a form reset', async () => {
       render(
         <form aria-label='Profile'>
           <ColorPicker defaultValue='#ff3b30'>
@@ -102,8 +102,8 @@ describe('ColorSwatchPicker', () => {
       await userEvent.click(page.getByRole('radio', { name: 'Blue' }))
       await userEvent.click(page.getByRole('button', { name: 'Reset' }))
 
-      await expect.element(page.getByRole('radio', { name: 'Blue' })).toBeChecked()
-      expect(submitted()).toEqual(['#007aff'])
+      await expect.element(page.getByRole('radio', { name: 'Red' })).toBeChecked()
+      expect(submitted()).toEqual(['#ff3b30'])
     })
 
     it('takes an empty value as a no-color swatch', async () => {

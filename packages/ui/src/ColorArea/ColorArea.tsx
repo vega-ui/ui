@@ -1,6 +1,6 @@
 'use client';
 
-import { FC, HTMLAttributes, MouseEvent, Ref, useMemo } from 'react';
+import { FC, HTMLAttributes, MouseEvent, Ref, useId, useMemo } from 'react';
 import { createInput } from '@vega-ui/core';
 import { useMergeRefs } from '@vega-ui/hooks';
 import { csx } from '@vega-ui/utils';
@@ -60,7 +60,7 @@ export const ColorArea: FC<ColorAreaProps> = ({
   const point = useMemo(() => [saturation, brightness] as const, [saturation, brightness])
   const handle = useWidget(colorAreaWidget, { value: point, onChangeValue: change }, widgetEnvironment)
   const attrs = useOutput(handle, colorAreaWidget.output.root)
-  const mergedRef = useMergeRefs([handle.root, ref])
+  const mergedRef = useMergeRefs([handle.root, color.rootAt(useId()), ref])
 
   const onMouseDown = (event: MouseEvent<HTMLDivElement>) => {
     _onMouseDown?.(event)

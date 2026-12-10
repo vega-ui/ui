@@ -1,6 +1,7 @@
 'use client';
 
-import { FC } from 'react';
+import { FC, useId } from 'react';
+import { useMergeRefs } from '@vega-ui/hooks';
 import { createInput } from '@vega-ui/core';
 import { csx } from '@vega-ui/utils';
 import { useOutput, useSnapshot } from '../internals/widget';
@@ -37,11 +38,13 @@ export const ColorSlider: FC<ColorSliderProps> = ({
   colorSpace,
   className,
   style: cssStyle,
+  ref,
   ...props
 }) => {
   const handle = useColorPickerHandle({ value, defaultValue, onChangeValue, alpha, colorSpace })
   const current = useSnapshot(handle, (state) => colorChannelValueOf(state, channel))
   const attrs = useOutput(handle, colorWidget.output.slider, channel)
+  const mergedRef = useMergeRefs([handle.rootAt(useId()), ref])
   const { min, max, step } = COLOR_CHANNEL_RANGES[channel]
 
   const change = (next: number) => {
@@ -58,6 +61,7 @@ export const ColorSlider: FC<ColorSliderProps> = ({
       value={current}
       onChangeValue={change}
       style={{ ...attrs.style, ...cssStyle }}
+      ref={mergedRef}
       {...props}
     />
   )

@@ -1,4 +1,5 @@
 import { describe, expect, it, vi } from 'vitest'
+import { browser } from '@vega-ui/core'
 import { simulate } from '@vega-ui/core/test'
 import { colorOf, colorValueOf, colorWidget, isSameColorValue, SET_COLOR_CHANNELS, SET_COLOR_VALUE } from '../widget'
 
@@ -75,6 +76,17 @@ describe('Edge Cases', () => {
 
     widget.send(SET_COLOR_CHANNELS, { to: { hue: 217 } }).setOptions({ alpha: false, colorSpace: 'limited-srgb', value: 'nope' })
     expect(colorValueOf(widget.state)).toBe('#000000')
+  })
+
+  it('returns an uncontrolled color to its default on a form reset, like a native color input, and leaves a controlled one to the parent', () => {
+    const uncontrolled = simulateColor({ defaultValue: '#ff0000' })
+    uncontrolled.send(SET_COLOR_VALUE, { to: '#0000ff' }).send(browser.reset)
+    expect(colorValueOf(uncontrolled.state)).toBe('#ff0000')
+    expect(colorOf(uncontrolled.state).hue).toBe(0)
+
+    const controlled = simulateColor({ value: '#0000ff' })
+    controlled.send(browser.reset)
+    expect(colorValueOf(controlled.state)).toBe('#0000ff')
   })
 
   it('changes the given channels and keeps the exact value of a channel given as it is shown', () => {
