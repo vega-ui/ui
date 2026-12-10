@@ -178,6 +178,14 @@ describe('Edge Cases', () => {
     expect(numberField.state.value).toBe(5)
   })
 
+  it('leaves the buttons and the keys alone in a disabled field', () => {
+    const numberField = simulateNumber({ defaultValue: 5, min: 1, max: 9 }).send(lifecycle.connect).observe({ disabled: true })
+
+    numberField.send(pointer.press, { part: INCREMENT }).send(key.arrowUp).send(key.home)
+    expect(numberField.answer).toBe('pass')
+    expect(numberField.state.value).toBe(5)
+  })
+
   it('reads a comma as the decimal point and digits of other scripts', () => {
     expect(typeInto(simulateNumber(), '1,5').state.value).toBe(1.5)
     expect(typeInto(simulateNumber(), '١٢').state.value).toBe(12)
