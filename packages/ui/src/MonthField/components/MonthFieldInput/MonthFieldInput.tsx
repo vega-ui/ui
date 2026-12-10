@@ -6,7 +6,7 @@ import { TextFieldInput, TextFieldInputProps } from '../../../TextField';
 import { useMonthFieldContext } from '../../contexts';
 import { defaultTextOf, dateFieldWidget } from '@vega-ui/widgets/date-field';
 
-export type MonthFieldInputProps = Omit<TextFieldInputProps, 'value' | 'defaultValue'>
+export type MonthFieldInputProps = Omit<TextFieldInputProps, 'value' | 'defaultValue' | 'maxLength' | 'minLength'>
 
 /**
  * MonthFieldInput — a masked month text input used inside MonthField.

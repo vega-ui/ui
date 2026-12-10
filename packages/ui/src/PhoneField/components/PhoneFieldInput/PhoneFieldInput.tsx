@@ -6,7 +6,7 @@ import { TextFieldInput, TextFieldInputProps } from '../../../TextField';
 import { usePhoneFieldInternalContext } from '../../contexts';
 import { defaultTextOf, phoneFieldWidget } from '@vega-ui/widgets/phone-field';
 
-export type PhoneFieldInputProps = Omit<TextFieldInputProps, 'value' | 'defaultValue'>
+export type PhoneFieldInputProps = Omit<TextFieldInputProps, 'value' | 'defaultValue' | 'maxLength' | 'minLength'>
 
 /**
  * `PhoneFieldInput` is the input element used within `PhoneField`.

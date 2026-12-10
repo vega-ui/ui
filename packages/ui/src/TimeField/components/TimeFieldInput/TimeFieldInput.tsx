@@ -6,7 +6,7 @@ import { TextFieldInput, TextFieldInputProps } from '../../../TextField';
 import { useTimeFieldContext } from '../../contexts';
 import { defaultTextOf, timeFieldWidget } from '@vega-ui/widgets/time-field';
 
-export type TimeFieldInputProps = Omit<TextFieldInputProps, 'value' | 'defaultValue'>
+export type TimeFieldInputProps = Omit<TextFieldInputProps, 'value' | 'defaultValue' | 'maxLength' | 'minLength'>
 
 /**
  * TimeFieldInput — the masked text input of a TimeField.

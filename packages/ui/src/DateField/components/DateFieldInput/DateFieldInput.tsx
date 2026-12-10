@@ -6,7 +6,7 @@ import { TextFieldInput, TextFieldInputProps } from '../../../TextField';
 import { useDateFieldContext } from '../../contexts';
 import { defaultTextOf, dateFieldWidget } from '@vega-ui/widgets/date-field';
 
-export type DateFieldInputProps = Omit<TextFieldInputProps, 'value' | 'defaultValue'>
+export type DateFieldInputProps = Omit<TextFieldInputProps, 'value' | 'defaultValue' | 'maxLength' | 'minLength'>
 
 /**
  * DateFieldInput — a masked date text input used inside DateField.
