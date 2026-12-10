@@ -355,32 +355,32 @@ export default function Checkout() {
           <TableBody>
             {items.map((item) => (
               <TableRow key={item.name}>
-                <TableHeading scope='row' dataAlign='start' style={{ fontWeight: 400 }}>
+                <TableHeading scope='row' style={{ fontWeight: 400 }}>
                   <span style={{ display: 'grid', gap: 'var(--spacing-1)' }}>
                     <Text size={2} fontWeight={500}>{item.name}</Text>
                     <Text size={2} style={{ color: 'var(--label-secondary)' }}>{`${item.variant} · Qty ${item.quantity}`}</Text>
                   </span>
                 </TableHeading>
-                <TableData dataAlign='end' style={amount}>{currency.format(item.quantity * item.price)}</TableData>
+                <TableData style={{ ...amount, textAlign: 'end' }}>{currency.format(item.quantity * item.price)}</TableData>
               </TableRow>
             ))}
           </TableBody>
           <TableFoot>
             <TableRow>
-              <TableHeading scope='row' dataAlign='start' style={{ fontWeight: 400 }}>Subtotal</TableHeading>
-              <TableData dataAlign='end' style={amount}>{currency.format(subtotal)}</TableData>
+              <TableHeading scope='row' style={{ fontWeight: 400 }}>Subtotal</TableHeading>
+              <TableData style={{ ...amount, textAlign: 'end' }}>{currency.format(subtotal)}</TableData>
             </TableRow>
             <TableRow>
-              <TableHeading scope='row' dataAlign='start' style={{ fontWeight: 400 }}>Shipping</TableHeading>
-              <TableData dataAlign='end' style={amount}>{delivery === 0 ? 'Free' : currency.format(delivery)}</TableData>
+              <TableHeading scope='row' style={{ fontWeight: 400 }}>Shipping</TableHeading>
+              <TableData style={{ ...amount, textAlign: 'end' }}>{delivery === 0 ? 'Free' : currency.format(delivery)}</TableData>
             </TableRow>
             <TableRow>
-              <TableHeading scope='row' dataAlign='start' style={{ fontWeight: 400 }}>Estimated tax</TableHeading>
-              <TableData dataAlign='end' style={amount}>{currency.format(tax)}</TableData>
+              <TableHeading scope='row' style={{ fontWeight: 400 }}>Estimated tax</TableHeading>
+              <TableData style={{ ...amount, textAlign: 'end' }}>{currency.format(tax)}</TableData>
             </TableRow>
             <TableRow>
-              <TableHeading scope='row' dataAlign='start'>Total</TableHeading>
-              <TableData dataAlign='end' aria-live='polite' style={{ ...amount, fontWeight: 600 }}>{currency.format(total)}</TableData>
+              <TableHeading scope='row'>Total</TableHeading>
+              <TableData aria-live='polite' style={{ textAlign: 'end', ...amount, fontWeight: 600 }}>{currency.format(total)}</TableData>
             </TableRow>
           </TableFoot>
         </Table>

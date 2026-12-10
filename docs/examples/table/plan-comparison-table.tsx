@@ -26,18 +26,18 @@ export const layout = 'wide';
 export default function PlanComparisonTable() {
   return (
     <div role='region' aria-label='Compare plans' tabIndex={0} style={{ width: '100%', overflowX: 'auto', border: '1px solid var(--separator-opaque)', borderRadius: 'var(--radius-4)', background: 'var(--surface-primary)' }}>
-      <Table dataAlign='center' style={{ width: '100%', borderStyle: 'hidden' }}>
+      <Table style={{ textAlign: 'center', width: '100%', borderStyle: 'hidden' }}>
         <TableCaption>Compare plans</TableCaption>
         <TableHead>
           <TableRow>
-            <TableHeading scope='col' dataAlign='start'>Feature</TableHeading>
+            <TableHeading scope='col' style={{ textAlign: 'start' }}>Feature</TableHeading>
             {plans.map((plan) => <TableHeading key={plan} scope='col'>{plan}</TableHeading>)}
           </TableRow>
         </TableHead>
         <TableBody>
           {features.map((feature) => (
             <TableRow key={feature.name}>
-              <TableHeading scope='row' dataAlign='start' style={{ fontWeight: 400, whiteSpace: 'nowrap' }}>{feature.name}</TableHeading>
+              <TableHeading scope='row' style={{ textAlign: 'start', fontWeight: 400, whiteSpace: 'nowrap' }}>{feature.name}</TableHeading>
               {feature.values.map((value, index) => {
                 if (typeof value === 'string') {
                   return <TableData key={plans[index]}>{value}</TableData>;

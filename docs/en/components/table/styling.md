@@ -14,12 +14,12 @@
 
 - `Table`: keeps the native shrink-to-fit size; stretch it with `width: 100%` or `height: 100%` on your class or in `style`.
 - `TableRow`: applies row borders through `--border-color`.
-- `TableHeading`: owns heading padding and alignment behavior. Inside `TableHead` it draws the line under the row itself, so the line stays with sticky headings.
-- `TableData`: owns cell padding and alignment behavior.
+- `TableHeading`: owns heading padding. Inside `TableHead` it draws the line under the row itself, so the line stays with sticky headings.
+- `TableData`: owns cell padding.
 
 ## State And Variant Interaction
 
-- `dataAlign` changes both heading and data cell alignment. The default `between` aligns the last column to the end and the others to the start.
+- Cells align to the start and inherit `text-align`, headings too, unlike the centered native `<th>`: set it on the `Table` or a `TableRow` for many cells, or on a cell, like `style={{ textAlign: 'end' }}` for an amount.
 - `TableData` and `TableHeading` have the same `--spacing-6` padding on all sides, the first and last cells too. For cells flush with the table's edges, use your class: `.my-table :is(td, th):first-child { padding-inline-start: 0; }` and `.my-table :is(td, th):last-child { padding-inline-end: 0; }`.
 - A width or height from your class affects layout but does not change the semantic structure.
 

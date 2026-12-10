@@ -6,7 +6,6 @@
 <!-- AUTO-GENERATED:ROOT_API:start -->
 | Prop | Type | Default | Required | Description |
 | --- | --- | --- | --- | --- |
-| `dataAlign` | `'start' \| 'center' \| 'end' \| 'between'` | `'between'` | No | Defines the alignment strategy for table data cells. 'start': Aligns content to the left; 'center': Centers content; 'end': Aligns content to the right; 'between': Aligns the last column to the end and the others to the start |
 | `ref` | `Ref<HTMLTableElement>` | — | No | Ref to the native HTML `<table>` element. Useful for focus, measurement, or imperative access. |
 
 Also accepts all `<table>` attributes.
@@ -37,10 +36,6 @@ Also accepts all `<caption>` attributes.
 ### `TableData`
 
 <!-- AUTO-GENERATED:PART_API:TableData:start -->
-| Prop | Type | Default | Required | Description |
-| --- | --- | --- | --- | --- |
-| `dataAlign` | `TableProps['dataAlign']` | — | No | Controls horizontal alignment of the cell’s content. Inherits from TableProps and typically affects text alignment or flex layout. 'start' \| 'center' \| 'end' \| 'between' |
-
 Also accepts all HTML attributes.
 <!-- AUTO-GENERATED:PART_API:TableData:end -->
 
@@ -65,10 +60,6 @@ Also accepts all `<tr>` attributes.
 ### `TableHeading`
 
 <!-- AUTO-GENERATED:PART_API:TableHeading:start -->
-| Prop | Type | Default | Required | Description |
-| --- | --- | --- | --- | --- |
-| `dataAlign` | `TableProps['dataAlign']` | — | No | Controls horizontal alignment of the heading content. Inherits from TableProps and typically affects text or layout alignment. 'start' \| 'center' \| 'end' \| 'between' |
-
 Also accepts all HTML attributes.
 <!-- AUTO-GENERATED:PART_API:TableHeading:end -->
 
@@ -86,5 +77,3 @@ Also accepts all HTML attributes.
 ## State Model
 
 - `Table` does not own interactive row state the way `Grid` does.
-- The root provides the `dataAlign` context to cell parts.
-- `useTableContext` returns `{ dataAlign }` for advanced wrappers and custom compositions.

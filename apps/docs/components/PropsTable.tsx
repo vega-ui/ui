@@ -14,7 +14,7 @@ export const PropsTable = ({ rows: json }: { rows: string }) => {
 
   return (
     <div className={styles.wrapper}>
-      <Table dataAlign='start' className={styles.table}>
+      <Table className={styles.table}>
         <TableHead>
           <TableRow>
             <TableHeading>{t.prop}</TableHeading>

@@ -349,22 +349,22 @@ export default function Pricing() {
           <Table style={{ width: '100%' }} className='pricingTable'>
             <TableHead>
               <TableRow>
-                <TableHeading scope='col' dataAlign='start'><VisuallyHidden>Feature</VisuallyHidden></TableHeading>
+                <TableHeading scope='col'><VisuallyHidden>Feature</VisuallyHidden></TableHeading>
                 {plans.map((plan) => (
-                  <TableHeading key={plan.id} scope='col' dataAlign='center'>{plan.title}</TableHeading>
+                  <TableHeading key={plan.id} scope='col' style={{ textAlign: 'center' }}>{plan.title}</TableHeading>
                 ))}
               </TableRow>
             </TableHead>
             {comparison.map((group) => (
               <TableBody key={group.section}>
                 <TableRow className='pricingSection'>
-                  <TableHeading scope='colgroup' colSpan={4} dataAlign='start'><span>{group.section}</span></TableHeading>
+                  <TableHeading scope='colgroup' colSpan={4}><span>{group.section}</span></TableHeading>
                 </TableRow>
                 {group.rows.map((row) => (
                   <TableRow key={row.feature}>
-                    <TableHeading scope='row' dataAlign='start' style={{ fontWeight: 400 }}>{row.feature}</TableHeading>
+                    <TableHeading scope='row' style={{ fontWeight: 400 }}>{row.feature}</TableHeading>
                     {row.values.map((value, index) => (
-                      <TableData key={plans[index].id} dataAlign='center'>
+                      <TableData key={plans[index].id} style={{ textAlign: 'center' }}>
                         <FeatureValue value={value} />
                       </TableData>
                     ))}

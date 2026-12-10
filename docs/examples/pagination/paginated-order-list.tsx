@@ -42,16 +42,16 @@ export default function PaginatedOrderList() {
           <TableHead>
             <TableRow>
               <TableHeading scope='col'>Order</TableHeading>
-              <TableHeading scope='col' dataAlign='start'>Customer</TableHeading>
-              <TableHeading scope='col'>Total</TableHeading>
+              <TableHeading scope='col'>Customer</TableHeading>
+              <TableHeading scope='col' style={{ textAlign: 'end' }}>Total</TableHeading>
             </TableRow>
           </TableHead>
           <TableBody>
             {visible.map((order) => (
               <TableRow key={order.id}>
                 <TableData>{order.id}</TableData>
-                <TableData dataAlign='start'>{order.customer}</TableData>
-                <TableData style={{ fontVariantNumeric: 'tabular-nums' }}>${order.total}.00</TableData>
+                <TableData>{order.customer}</TableData>
+                <TableData style={{ textAlign: 'end', fontVariantNumeric: 'tabular-nums' }}>${order.total}.00</TableData>
               </TableRow>
             ))}
           </TableBody>

@@ -8,4 +8,3 @@ export {
   TableRow, type TableRowProps,
   TableHeading, type TableHeadingProps,
 } from './components'
-export { useTableContext, type TableContextData } from './contexts'

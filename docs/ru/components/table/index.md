@@ -154,14 +154,14 @@ export default function Recipe() {
         <TableHead>
           <TableRow>
             <MyTableSortHeading aria-sort={sortOf('customer')} onSort={() => sortBy('customer')}>Customer</MyTableSortHeading>
-            <MyTableSortHeading aria-sort={sortOf('amount')} onSort={() => sortBy('amount')}>Amount</MyTableSortHeading>
+            <MyTableSortHeading aria-sort={sortOf('amount')} onSort={() => sortBy('amount')} style={{ textAlign: 'end' }}>Amount</MyTableSortHeading>
           </TableRow>
         </TableHead>
         <TableBody>
           {sorted.map((invoice) => (
             <TableRow key={invoice.id}>
               <TableData>{invoice.customer}</TableData>
-              <TableData style={{ whiteSpace: 'nowrap', fontVariantNumeric: 'tabular-nums' }}>{currency.format(invoice.amount)}</TableData>
+              <TableData style={{ textAlign: 'end', whiteSpace: 'nowrap', fontVariantNumeric: 'tabular-nums' }}>{currency.format(invoice.amount)}</TableData>
             </TableRow>
           ))}
         </TableBody>
@@ -198,7 +198,7 @@ export default function Recipe() {
 
 ## Варианты
 
-- Выравнивание данных через `dataAlign`
+- Выравнивание через наследуемый `text-align`
 - Нативная ширина по содержимому или `width: 100%` и `height: 100%` из вашего класса
 - Края с отступами или вровень: у каждой ячейки отступ `--spacing-6`, и ваш класс может убрать его у первой и последней ячеек
 

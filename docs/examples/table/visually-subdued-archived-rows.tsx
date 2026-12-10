@@ -26,7 +26,7 @@ export default function VisuallySubduedArchivedRows() {
           <TableRow>
             <TableHeading scope='col'>Project</TableHeading>
             <TableHeading scope='col'>Owner</TableHeading>
-            <TableHeading scope='col'>Actions</TableHeading>
+            <TableHeading scope='col' style={{ textAlign: 'end' }}>Actions</TableHeading>
           </TableRow>
         </TableHead>
         <TableBody>
@@ -39,7 +39,7 @@ export default function VisuallySubduedArchivedRows() {
                 </span>
               </TableData>
               <TableData style={{ whiteSpace: 'nowrap' }}>{project.owner}</TableData>
-              <TableData>
+              <TableData style={{ textAlign: 'end' }}>
                 <Button size='sm' variant='secondary' appearance='ghost' disabled={project.archived} aria-label={`Edit ${project.name}`}>
                   Edit
                 </Button>

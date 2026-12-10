@@ -252,19 +252,19 @@ export default function Analytics() {
           <Table style={{ width: '100%', borderStyle: 'hidden' }}>
             <TableHead>
               <TableRow>
-                <TableHeading scope='col' dataAlign='start'>Page</TableHeading>
-                <TableHeading scope='col' dataAlign='end'>Views</TableHeading>
-                <TableHeading scope='col' dataAlign='end'>Share</TableHeading>
-                <TableHeading scope='col' dataAlign='end'>Avg. time</TableHeading>
+                <TableHeading scope='col'>Page</TableHeading>
+                <TableHeading scope='col' style={{ textAlign: 'end' }}>Views</TableHeading>
+                <TableHeading scope='col' style={{ textAlign: 'end' }}>Share</TableHeading>
+                <TableHeading scope='col' style={{ textAlign: 'end' }}>Avg. time</TableHeading>
               </TableRow>
             </TableHead>
             <TableBody>
               {pages.map((page) => (
                 <TableRow key={page.path}>
-                  <TableData dataAlign='start' style={{ overflowWrap: 'anywhere' }}>{page.path}</TableData>
-                  <TableData dataAlign='end' style={nowrap}>{number.format(Math.round(data.views[0] * page.share))}</TableData>
-                  <TableData dataAlign='end' style={{ ...nowrap, color: 'var(--label-secondary)' }}>{percent.format(page.share)}</TableData>
-                  <TableData dataAlign='end' style={nowrap}>{formatDuration(page.time)}</TableData>
+                  <TableData style={{ overflowWrap: 'anywhere' }}>{page.path}</TableData>
+                  <TableData style={{ ...nowrap, textAlign: 'end' }}>{number.format(Math.round(data.views[0] * page.share))}</TableData>
+                  <TableData style={{ textAlign: 'end', ...nowrap, color: 'var(--label-secondary)' }}>{percent.format(page.share)}</TableData>
+                  <TableData style={{ ...nowrap, textAlign: 'end' }}>{formatDuration(page.time)}</TableData>
                 </TableRow>
               ))}
             </TableBody>

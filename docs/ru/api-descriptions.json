@@ -3647,21 +3647,9 @@
     "en": "Ref forwarded to the underlying native `<input>` element",
     "ru": "Ref, передаваемый на нижележащий нативный элемент `<input>`"
   },
-  "Table.dataAlign": {
-    "en": "Defines the alignment strategy for table data cells. 'start': Aligns content to the left; 'center': Centers content; 'end': Aligns content to the right; 'between': Aligns the last column to the end and the others to the start",
-    "ru": "Определяет стратегию выравнивания ячеек данных таблицы. 'start': выравнивает содержимое по левому краю; 'center': центрирует содержимое; 'end': выравнивает содержимое по правому краю; 'between': выравнивает последнюю колонку по концу, остальные — по началу"
-  },
   "Table.ref": {
     "en": "Ref to the native HTML `<table>` element. Useful for focus, measurement, or imperative access.",
     "ru": "Ref на нативный HTML-элемент `<table>`. Полезен для фокуса, измерений или императивного доступа."
-  },
-  "TableData.dataAlign": {
-    "en": "Controls horizontal alignment of the cell’s content. Inherits from TableProps and typically affects text alignment or flex layout. 'start' | 'center' | 'end' | 'between'",
-    "ru": "Управляет горизонтальным выравниванием содержимого ячейки. Наследуется от TableProps и обычно влияет на выравнивание текста или flex-раскладку. 'start' | 'center' | 'end' | 'between'"
-  },
-  "TableHeading.dataAlign": {
-    "en": "Controls horizontal alignment of the heading content. Inherits from TableProps and typically affects text or layout alignment. 'start' | 'center' | 'end' | 'between'",
-    "ru": "Управляет горизонтальным выравниванием содержимого заголовка. Наследуется от TableProps и обычно влияет на выравнивание текста или раскладки. 'start' | 'center' | 'end' | 'between'"
   },
   "Text.asChild": {
     "en": "If true, renders the text as a child component using `Slot`. Useful for compatibility with native elements or other components.",

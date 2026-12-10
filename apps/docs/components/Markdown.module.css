@@ -71,7 +71,7 @@
     border-radius: calc(14px * var(--site-radius-scale));
 }
 
-.table :is(th, td)[data-align] {
+.table :is(th, td) {
     padding: var(--spacing-5) var(--spacing-4);
     text-align: start;
     vertical-align: top;

@@ -21,7 +21,7 @@ export default function RepeatedGroupsUniqueNames() {
         <TableRow>
           <TableHeading>Member</TableHeading>
           {roles.map((role) => (
-            <TableHeading key={role} dataAlign='center' style={{ textTransform: 'capitalize' }}>{role}</TableHeading>
+            <TableHeading key={role} style={{ textAlign: 'center', textTransform: 'capitalize' }}>{role}</TableHeading>
           ))}
         </TableRow>
       </TableHead>
@@ -30,7 +30,7 @@ export default function RepeatedGroupsUniqueNames() {
           <TableRow key={member.id}>
             <TableData>{member.name}</TableData>
             {roles.map((role) => (
-              <TableData key={role} dataAlign='center'>
+              <TableData key={role} style={{ textAlign: 'center' }}>
                 <Radio
                   name={`role-${member.id}`}
                   value={role}

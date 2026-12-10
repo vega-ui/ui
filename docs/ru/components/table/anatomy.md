@@ -80,7 +80,7 @@ export default function SummaryTableWithFooterTotals() {
           <TableRow>
             <TableHeading scope='col'>Item</TableHeading>
             <TableHeading scope='col'>Qty</TableHeading>
-            <TableHeading scope='col'>Amount</TableHeading>
+            <TableHeading scope='col' style={{ textAlign: 'end' }}>Amount</TableHeading>
           </TableRow>
         </TableHead>
         <TableBody>
@@ -88,22 +88,22 @@ export default function SummaryTableWithFooterTotals() {
             <TableRow key={line.item}>
               <TableData>{line.item}</TableData>
               <TableData>{line.quantity}</TableData>
-              <TableData style={{ fontVariantNumeric: 'tabular-nums' }}>{currency.format(line.quantity * line.unitPrice)}</TableData>
+              <TableData style={{ textAlign: 'end', fontVariantNumeric: 'tabular-nums' }}>{currency.format(line.quantity * line.unitPrice)}</TableData>
             </TableRow>
           ))}
         </TableBody>
         <TableFoot>
           <TableRow>
-            <TableHeading scope='row' colSpan={2} dataAlign='start' style={{ fontWeight: 400 }}>Subtotal</TableHeading>
-            <TableData style={{ fontVariantNumeric: 'tabular-nums' }}>{currency.format(subtotal)}</TableData>
+            <TableHeading scope='row' colSpan={2} style={{ fontWeight: 400 }}>Subtotal</TableHeading>
+            <TableData style={{ textAlign: 'end', fontVariantNumeric: 'tabular-nums' }}>{currency.format(subtotal)}</TableData>
           </TableRow>
           <TableRow>
-            <TableHeading scope='row' colSpan={2} dataAlign='start' style={{ fontWeight: 400 }}>VAT 20%</TableHeading>
-            <TableData style={{ fontVariantNumeric: 'tabular-nums' }}>{currency.format(tax)}</TableData>
+            <TableHeading scope='row' colSpan={2} style={{ fontWeight: 400 }}>VAT 20%</TableHeading>
+            <TableData style={{ textAlign: 'end', fontVariantNumeric: 'tabular-nums' }}>{currency.format(tax)}</TableData>
           </TableRow>
           <TableRow>
-            <TableHeading scope='row' colSpan={2} dataAlign='start'>Total due</TableHeading>
-            <TableData style={{ fontWeight: 600, fontVariantNumeric: 'tabular-nums' }}>{currency.format(subtotal + tax)}</TableData>
+            <TableHeading scope='row' colSpan={2}>Total due</TableHeading>
+            <TableData style={{ textAlign: 'end', fontWeight: 600, fontVariantNumeric: 'tabular-nums' }}>{currency.format(subtotal + tax)}</TableData>
           </TableRow>
         </TableFoot>
       </Table>

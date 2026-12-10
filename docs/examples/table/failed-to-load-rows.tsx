@@ -49,14 +49,14 @@ export default function FailedToLoadRows() {
         <TableBody>
           {status === 'loading' && (
             <TableRow>
-              <TableData colSpan={columns.length} dataAlign='center' style={{ height: 'var(--spacing-52)' }}>
+              <TableData colSpan={columns.length} style={{ textAlign: 'center', height: 'var(--spacing-52)' }}>
                 <Spinner size={3} aria-label='Loading deploys' style={{ marginInline: 'auto' }} />
               </TableData>
             </TableRow>
           )}
           {status === 'error' && (
             <TableRow>
-              <TableData colSpan={columns.length} dataAlign='center' style={{ height: 'var(--spacing-52)' }}>
+              <TableData colSpan={columns.length} style={{ textAlign: 'center', height: 'var(--spacing-52)' }}>
                 <div style={{ display: 'grid', gap: 'var(--spacing-6)', justifyItems: 'center' }}>
                   <HelperText invalid role='alert'>Could not load deploys: the request timed out.</HelperText>
                   <Button size='sm' variant='secondary' appearance='ghost' onClick={retry}>Retry</Button>

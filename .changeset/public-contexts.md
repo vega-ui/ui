@@ -19,7 +19,7 @@ Every exported `use…Context()` hook follows one rule: a root gives the resolve
   - `useSegmentedControlContext()`: `{ name, disabled, size, variant }`; the value stays on the native radios, as in a radio group
   - `useToastContext()`: `close()` removed, close with `ToastClose` or `queue.close(key)`
   - the cell contexts of the pickers and `Calendar` and `useCalendarWeekdayContext()`: `col` removed
-- `useAlertContext()` gives `appearance` too; `useAvatarStackContext()`, `useCheckboxContext()`, `usePaginationContext()` and `useTableContext()` give the resolved `size`, `variant` or `dataAlign` instead of `undefined`.
+- `useAlertContext()` gives `appearance` too; `useAvatarStackContext()`, `useCheckboxContext()` and `usePaginationContext()` give the resolved `size` or `variant` instead of `undefined`.
 - Every hook exports its return type, like `SelectContextState`.
 - `Calendar` keeps its value in its widget and hands it to its views, so `useCalendarContext().value` is the selected date in either mode.
 - `@vega-ui/core`: `WidgetInstance.change(name, value)` changes an owned value from outside as a parent would.
