@@ -92,7 +92,7 @@ In nested drawers `Escape` closes only the top one.
 
 Focus handling comes from the native `<dialog>`: the rest of the page is inert while the drawer is open, `Tab` stays inside the drawer (it can still reach the browser UI), and closing restores focus to the element that was focused before opening.
 
-On open the drawer itself takes focus, so nothing inside is highlighted and screen readers announce its title; `Tab` moves to the first control. Put `autoFocus` on a child to focus it instead, for example the first field of a form.
+On open the drawer itself takes focus, so nothing inside is highlighted and screen readers announce its title; `Tab` moves to the first control. Put `autoFocus` on a child to focus it instead, for example the first field of a form. This differs from a native `<dialog>`, which focuses its first control: that is often a close button, or a control far down a long drawer, which the drawer then scrolls to. For the native behavior, put `autoFocus` on the first control.
 
 ## Screen Reader Semantics
 

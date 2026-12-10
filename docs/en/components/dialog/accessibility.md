@@ -123,7 +123,7 @@ In nested dialogs `Escape` closes only the top one.
 
 Focus handling comes from the native `<dialog>`: the rest of the page is inert while the dialog is open, and closing restores focus to the element that was focused before opening. In Safari a mouse click does not focus a button, so after a mouse-opened dialog closes focus returns to the page body; keyboard activation returns it to the trigger.
 
-On open the dialog itself takes focus, so nothing inside is highlighted and screen readers announce its title; `Tab` moves to the first control. Put `autoFocus` on a child to focus it instead, for example the first field of a form.
+On open the dialog itself takes focus, so nothing inside is highlighted and screen readers announce its title; `Tab` moves to the first control. Put `autoFocus` on a child to focus it instead, for example the first field of a form. This differs from a native `<dialog>`, which focuses its first control: that is often a close button, or a control far down a long dialog, which the dialog then scrolls to. For the native behavior, put `autoFocus` on the first control.
 
 ## Screen Reader Semantics
 
