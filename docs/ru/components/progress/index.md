@@ -84,7 +84,7 @@ export default function Recipe() {
   return (
     <div style={{ display: 'grid', gap: 'var(--spacing-10)', width: '100%', maxWidth: 360 }}>
       <MyProgress label='quarterly-report.pdf' value={35} valueText='4.2 of 12 MB' size='sm' />
-      <MyProgress label='team-offsite.mov' indeterminate valueText='Preparing…' size='sm' />
+      <MyProgress label='team-offsite.mov' valueText='Preparing…' size='sm' />
     </div>
   );
 }

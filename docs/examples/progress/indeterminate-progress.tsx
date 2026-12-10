@@ -48,7 +48,6 @@ export default function IndeterminateProgress() {
       <div style={{ display: 'grid', gap: 'var(--spacing-3)' }}>
         <Text id={labelId} size={2} style={{ fontVariantNumeric: 'tabular-nums' }}>{status}</Text>
         <Progress
-          indeterminate={preparing}
           value={preparing ? undefined : imported}
           max={preparing ? undefined : Math.max(total, 1)}
           aria-valuetext={preparing ? 'Reading file' : `${imported} of ${total} contacts`}

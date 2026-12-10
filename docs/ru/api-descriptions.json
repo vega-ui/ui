@@ -3207,25 +3207,17 @@
     "en": "Ref forwarded to the underlying trigger element. Useful for focus control, measurement, or integrations.",
     "ru": "Ref, передаваемый на нижележащий элемент триггера. Полезен для управления фокусом, измерений или интеграций."
   },
-  "Progress.indeterminate": {
-    "en": "Shows a looping animation instead of the fill, for work whose amount is not known yet. The value is not announced while it is on.",
-    "ru": "Показывает зацикленную анимацию вместо заполнения — для работы, объём которой пока неизвестен. Пока он включён, значение не озвучивается."
-  },
   "Progress.max": {
-    "en": "Maximum value of the progress range. Default is 100.",
-    "ru": "Максимальное значение диапазона прогресса. По умолчанию 100."
-  },
-  "Progress.min": {
-    "en": "Minimum value of the progress range. Default is 0.",
-    "ru": "Минимальное значение диапазона прогресса. По умолчанию 0."
+    "en": "Maximum value of the progress range, from `0`. Default is 100, for percents, where a native `<progress>` defaults to `1`; a `max` that is not above `0` falls back to it.",
+    "ru": "Максимальное значение диапазона прогресса, от `0`. По умолчанию 100 — под проценты, тогда как у нативного `<progress>` по умолчанию `1`; `max` не больше `0` заменяется умолчанием."
   },
   "Progress.size": {
     "en": "Visual size of the progress bar.",
     "ru": "Визуальный размер полосы прогресса."
   },
   "Progress.value": {
-    "en": "Current value representing the progress completion.",
-    "ru": "Текущее значение, отражающее степень выполнения."
+    "en": "Current value representing the progress completion, clamped between `0` and `max`. Without it the progress is indeterminate, like a native `<progress>`: it shows a looping animation and announces no value.",
+    "ru": "Текущее значение выполнения, ограниченное `0` и `max`. Без него прогресс неопределённый, как нативный `<progress>`: показывает зацикленную анимацию и не озвучивает значение."
   },
   "Progress.variant": {
     "en": "Visual style of the progress bar. Typically mapped to theme color variants.",

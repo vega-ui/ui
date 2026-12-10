@@ -389,7 +389,7 @@ export default function FailedProgressFlowWithStoppedCompletion() {
 
 ### Пограничный случай: сначала неизвестная длительность, потом известный итог
 
-Пока файл читается, итог неизвестен, поэтому полоса `indeterminate` и без `value`. Как только число строк известно, та же полоса переходит к определённому значению с `max`, равным этому числу.
+Пока файл читается, итог неизвестен, поэтому у полосы нет `value`, и она неопределённая. Как только число строк известно, та же полоса переходит к определённому значению с `max`, равным этому числу.
 
 <!-- example: progress/indeterminate-progress.tsx -->
 ```tsx
@@ -443,7 +443,6 @@ export default function IndeterminateProgress() {
       <div style={{ display: 'grid', gap: 'var(--spacing-3)' }}>
         <Text id={labelId} size={2} style={{ fontVariantNumeric: 'tabular-nums' }}>{status}</Text>
         <Progress
-          indeterminate={preparing}
           value={preparing ? undefined : imported}
           max={preparing ? undefined : Math.max(total, 1)}
           aria-valuetext={preparing ? 'Reading file' : `${imported} of ${total} contacts`}
