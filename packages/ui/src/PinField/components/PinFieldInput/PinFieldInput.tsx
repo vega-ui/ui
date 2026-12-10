@@ -2,10 +2,11 @@ import { DetailedHTMLProps, FC, InputHTMLAttributes, Ref, useState } from 'react
 import { useMergeRefs } from '@vega-ui/hooks';
 import { useOutput } from '../../../internals/widget';
 import { usePinFieldInternalContext } from '../../contexts';
+import { ROOT } from '@vega-ui/core';
 import { pinFieldWidget } from '@vega-ui/widgets/pin-field';
 import { VisuallyHidden } from '../../../VisuallyHidden';
 
-export interface PinFieldInputProps extends Omit<DetailedHTMLProps<InputHTMLAttributes<HTMLInputElement>, HTMLInputElement>, 'disabled' | 'maxLength' | 'value' | 'defaultValue'> {
+export interface PinFieldInputProps extends Omit<DetailedHTMLProps<InputHTMLAttributes<HTMLInputElement>, HTMLInputElement>, 'disabled' | 'maxLength' | 'minLength' | 'value' | 'defaultValue'> {
   ref?: Ref<HTMLInputElement>
 }
 
@@ -15,7 +16,7 @@ export interface PinFieldInputProps extends Omit<DetailedHTMLProps<InputHTMLAttr
  * It stores the full PIN value in one place while the visible pin “cells” render the
  * per-character representation. The input is hidden via `VisuallyHidden` but remains
  * focusable and accessible for keyboard input, screen readers, and browser autofill.
- * The code, `disabled` and `maxLength` come from `PinField`, so the slots and the
+ * The code, `disabled`, `maxLength` and `minLength` come from `PinField`, so the slots and the
  * input always agree; `onChange` and `onInput` still report each edit of the text.
  *
  * The caret always selects one character, so typing replaces the character of
@@ -25,10 +26,10 @@ export interface PinFieldInputProps extends Omit<DetailedHTMLProps<InputHTMLAttr
  * the selection natively. Selecting the whole code marks every slot active.
  */
 export const PinFieldInput: FC<PinFieldInputProps> = ({ ref, inputMode = 'numeric', ...props }) => {
-  const { handle, disabled, placeholder, maxLength } = usePinFieldInternalContext()
+  const { handle, disabled, placeholder, maxLength, minLength } = usePinFieldInternalContext()
   const [defaultValue] = useState(() => handle.instance.state.value)
   const attrs = useOutput(handle, pinFieldWidget.output.root)
-  const mergedRef = useMergeRefs([handle.root, ref])
+  const mergedRef = useMergeRefs([handle.rootAt(ROOT, pinFieldWidget.output.root), ref])
 
   return (
     <VisuallyHidden asChild>
@@ -38,6 +39,7 @@ export const PinFieldInput: FC<PinFieldInputProps> = ({ ref, inputMode = 'numeri
         defaultValue={defaultValue}
         inputMode={inputMode}
         maxLength={maxLength}
+        minLength={minLength}
         ref={mergedRef}
         {...handle.listen(attrs, props)}
       />

@@ -1,4 +1,4 @@
-import { act, browser, command, controlled, defineWidget, focus, handled, Input, internal, keep, key, lifecycle, listening, matching, nav, ROOT, source, state, Step, text, TextState } from '@vega-ui/core'
+import { act, browser, command, controlled, defineWidget, focus, handled, Input, internal, keep, key, lifecycle, listening, matching, nav, ROOT, source, state, Step, text, TextState, ValidationAttributes } from '@vega-ui/core'
 import { clamp } from '@vega-ui/utils'
 import { applyEdit, applyMaskEdit, calibrateMask, fits, MaskEntry } from '../mask'
 
@@ -21,6 +21,7 @@ const slotsOf = (maxLength: number) => {
 export const pinFieldShape = state({
   options: {
     maxLength: 4,
+    minLength: undefined as number | undefined,
     mask: undefined as readonly MaskEntry[] | RegExp | undefined,
     disabled: false as boolean | undefined,
   },
@@ -202,12 +203,22 @@ export const slotPart = pinFieldShape.part(
   }),
 )
 
+const MISMATCH: ValidationAttributes = { pattern: '\\d', value: '-' }
+
+const isTooShort = ({ value, options }: PinFieldSnapshot) => {
+  if (value === '' || options.minLength === undefined) return false
+  return value.length < options.minLength
+}
+
 export const pinFieldWidget = defineWidget({
   state: pinFieldShape,
 
   step: [syncing, editing, changing, moving, focusing, slotting, selecting, resetting],
 
   output: {
-    root: pinFieldShape.part((state) => [state.touched] as const, ([touched]) => ({ 'data-user-edited': touched || undefined })),
+    root: {
+      ...pinFieldShape.part((state) => [state.touched] as const, ([touched]) => ({ 'data-user-edited': touched || undefined })),
+      props: pinFieldShape.part((state) => [isTooShort(state)] as const, ([tooShort]) => ({ invalidAs: tooShort ? MISMATCH : undefined })),
+    },
   },
 })

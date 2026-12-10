@@ -241,6 +241,19 @@ describe('PinField', () => {
     });
   });
   
+  describe('Error handling', () => {
+    it('marks a code shorter than minLength as invalid, like a native input', async () => {
+      const r = render(<PinFieldTest minLength={4} />);
+      getInput(r).focus();
+
+      await userEvent.keyboard(VALUE_12);
+      expect(getInput(r).validity.valid).toBe(false);
+
+      await userEvent.keyboard('34');
+      expect(getInput(r).validity.valid).toBe(true);
+    });
+  });
+
   describe('Edge Cases', () => {
     it('shows bullets in the slots while the input is a password and the characters once it is not', async () => {
       const PasswordPinField = ({ type }: { type: string }) => (

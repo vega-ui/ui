@@ -11,10 +11,11 @@ export interface PinFieldInternalContextState {
   placeholder?: string
   disabled?: boolean
   maxLength: number
+  minLength?: number
 }
 
 export const [PinFieldProvider, usePinFieldInternalContext] = createContext<PinFieldInternalContextState>('PinFieldContext', {
-  handle: createHandle(pinFieldWidget, { maxLength: 4, mask: undefined, disabled: false }, { id: 'pin-field' }),
+  handle: createHandle(pinFieldWidget, { maxLength: 4, minLength: undefined, mask: undefined, disabled: false }, { id: 'pin-field' }),
   size: 'md',
   disabled: false,
   maxLength: 4,
@@ -23,6 +24,7 @@ export const [PinFieldProvider, usePinFieldInternalContext] = createContext<PinF
 export interface PinFieldContextState {
   value: string
   maxLength: number
+  minLength: number | undefined
   placeholder: string | undefined
   disabled: boolean
   size: PinFieldSize
@@ -34,8 +36,8 @@ const tracked = {
 }
 
 export const usePinFieldContext = (): PinFieldContextState => {
-  const { handle, maxLength, placeholder, disabled = false, size = 'md' } = usePinFieldInternalContext()
+  const { handle, maxLength, minLength, placeholder, disabled = false, size = 'md' } = usePinFieldInternalContext()
   const changeValue = useChange(handle, 'value')
 
-  return useTracked(handle, tracked, { maxLength, placeholder, disabled, size, changeValue })
+  return useTracked(handle, tracked, { maxLength, minLength, placeholder, disabled, size, changeValue })
 }

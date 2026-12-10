@@ -54,6 +54,12 @@ export interface PinFieldProps extends Omit<HTMLAttributes<HTMLDivElement>, 'def
    * Number of characters in the code. Defaults to `4`.
    */
   maxLength?: number
+
+  /**
+   * Fewest characters of a code the form accepts, like `minLength` of a native
+   * input. A shorter code that is not empty makes the input invalid.
+   */
+  minLength?: number
 }
 
 /** A PinField is a UI component that allows users to input OTP/Pin codes, commonly used for forms. */
@@ -66,17 +72,19 @@ export const PinField: FC<PinFieldProps> = ({
   children,
   disabled,
   maxLength = 4,
+  minLength,
   value: controlledValue,
   defaultValue = '',
   onChangeValue,
   ...props
 }) => {
-  const handle = useWidget(pinFieldWidget, { maxLength, mask, disabled, value: controlledValue, defaultValue, onChangeValue }, widgetEnvironment)
+  const handle = useWidget(pinFieldWidget, { maxLength, minLength, mask, disabled, value: controlledValue, defaultValue, onChangeValue }, widgetEnvironment)
 
   return (
     <PinFieldProvider
       handle={handle}
       maxLength={maxLength}
+      minLength={minLength}
       disabled={disabled}
       size={size}
       placeholder={placeholder}

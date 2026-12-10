@@ -5,7 +5,7 @@ import { pinFieldWidget, SELECT_SLOT, slotGlyphOf, slotPart } from '../widget'
 
 type PinFieldOptions = Parameters<typeof simulate<typeof pinFieldWidget.shape>>[1]
 
-const options = (overrides: Partial<PinFieldOptions> = {}): PinFieldOptions => ({ maxLength: 4, mask: undefined, disabled: false, ...overrides })
+const options = (overrides: Partial<PinFieldOptions> = {}): PinFieldOptions => ({ maxLength: 4, minLength: undefined, mask: undefined, disabled: false, ...overrides })
 
 const simulatePin = (overrides: Partial<PinFieldOptions> = {}) => simulate(pinFieldWidget, options(overrides), { orientation: 'horizontal' })
 
@@ -14,6 +14,13 @@ const field = (value: string, selection: readonly [number, number] = [value.leng
 const typed = (value: string, selection: readonly [number, number], data: string, type = 'insertText') => ({ ...field(value, selection), edit: { type, data } })
 
 const rootOf = (state: Parameters<typeof pinFieldWidget.output.root.select>[0]) => pinFieldWidget.output.root.render(pinFieldWidget.output.root.select(state, undefined as never))
+
+const invalidityOf = (state: Parameters<typeof pinFieldWidget.output.root.select>[0]) => {
+  const { props } = pinFieldWidget.output.root
+  if (!props) return undefined
+
+  return props.render(props.select(state, undefined as never)).invalidAs
+}
 
 const slotsOf = (state: Parameters<typeof slotPart.select>[0]) => [0, 1, 2, 3].map((slot) => slotPart.render(slotPart.select(state, slot)))
 
@@ -144,6 +151,13 @@ describe('Critical User Paths', () => {
     expect(onChangeValue).toHaveBeenLastCalledWith('12')
     expect(pinField.actions).toEqual([act.setText(ROOT, '12')])
     expect(rootOf(pinField.state)).toEqual({ 'data-user-edited': undefined })
+  })
+
+  it('makes a code shorter than minLength invalid, and an empty or long enough one valid', () => {
+    expect(invalidityOf(simulatePin({ minLength: 4, defaultValue: '12' }).state)).toEqual({ pattern: '\\d', value: '-' })
+    expect(invalidityOf(simulatePin({ minLength: 4, defaultValue: '' }).state)).toBeUndefined()
+    expect(invalidityOf(simulatePin({ minLength: 4, defaultValue: '1234' }).state)).toBeUndefined()
+    expect(invalidityOf(simulatePin({ defaultValue: '12' }).state)).toBeUndefined()
   })
 })
 
