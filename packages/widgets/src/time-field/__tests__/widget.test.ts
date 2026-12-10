@@ -199,6 +199,13 @@ describe('Edge Cases', () => {
     expect(invalidityOf(timeField.state)).toEqual({ type: 'time', min: '09:00', value: '08:00' })
   })
 
+  it('takes a time with seconds equal to a bound without them as within min and max, and the other way round', () => {
+    expect(invalidityOf(typeInto(simulateTime({ format: 'HH:mm:ss', min: '09:00', max: '18:00' }), '180000').state)).toBeUndefined()
+    expect(invalidityOf(typeInto(simulateTime({ format: 'HH:mm:ss', min: '09:00', max: '18:00' }), '090000').state)).toBeUndefined()
+    expect(invalidityOf(typeInto(simulateTime({ min: '09:00:00', max: '18:00:00' }), '0900').state)).toBeUndefined()
+    expect(invalidityOf(typeInto(simulateTime({ format: 'HH:mm:ss', max: '18:00' }), '180001').state)).toEqual({ type: 'time', max: '18:00', value: '18:00:01' })
+  })
+
   it('ignores a min that is not a time', () => {
     expect(invalidityOf(typeInto(simulateTime({ min: '9 am' }), '0800').state)).toBeUndefined()
   })
