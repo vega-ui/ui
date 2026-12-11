@@ -4,7 +4,7 @@ Vega UI fields are native form controls, so a plain `<form>` submits them, valid
 
 ## Native Inputs Do The Work
 
-Every field part renders a real element: `TextFieldInput`, `PasswordFieldInput`, `NumberFieldInput`, `PhoneFieldInput`, `DateFieldInput` and `TimeFieldInput` are `<input>`, `TextArea` is a `<textarea>`, `Radio` is an `<input type="radio">`, and `CheckboxInput`, `SwitchInput`, `SegmentedControlItemInput` and `SliderThumbInput` are the inputs inside their components. `PinField` keeps the code in one visually hidden input behind its slots.
+Every field part renders a real element: `TextFieldInput`, `PasswordFieldInput`, `NumberFieldInput`, `PhoneFieldInput`, `DateFieldInput` and `TimeFieldInput` are `<input>`, `TextArea` is a `<textarea>`, `Radio` is an `<input type="radio">`, and `CheckboxInput`, `SwitchInput`, `SegmentedControlItemInput` and `SliderThumbInput` are the inputs inside their components. `PinField` keeps the code in one visually hidden input behind its slots. `SelectHiddenSelect` and `ListboxHiddenSelect` are visually hidden native `<select>` elements: a choice of the user fires `input` and `change` on them, so React `onChange` on a `<form>` and form libraries hear `Select` and `Listbox` like a native `select`.
 
 That gives forms the browser behavior for free:
 
@@ -73,8 +73,9 @@ A native input submits the text it shows. For most fields that is the value itse
 | `Checkbox`, `Radio`, `Switch`, `SegmentedControl` | `value` of each checked input | — |
 | `Slider` | each thumb value; `name` on the root applies to every thumb | `value` / `defaultValue` as an array |
 | `Select` | the selected value, through `SelectHiddenSelect` with a `name` | `value` / `defaultValue` |
+| `Listbox` | each selected value, through `ListboxHiddenSelect` with a `name` | `value` / `defaultValue` |
 
-When the server expects the root value of `NumberField`, `PhoneField` or a date field rather than the shown text, mirror it into a hidden input from `onChangeValue`. `Listbox` has no form part at all: render one hidden input per selected value, as in [Listbox in a form](./components/listbox/examples.md).
+When the server expects the root value of `NumberField`, `PhoneField` or a date field rather than the shown text, mirror it into a hidden input from `onChangeValue`. `Listbox` submits through `ListboxHiddenSelect`, as in [Listbox in a form](./components/listbox/examples.md).
 
 <!-- example: select/native-form-participation.tsx -->
 ```tsx
@@ -294,6 +295,7 @@ A `<button type='reset'>` restores every uncontrolled field to its default:
 - native parts return to `defaultValue` or `defaultChecked`
 - `NumberField`, `PhoneField`, `PinField`, `DateField`, `MonthField`, `DateRangeField`, `DateTimeField`, `TimeField`, `ColorField` and `Slider` restore the `defaultValue` of their root, also for a form linked with the `form` attribute
 - a controlled field keeps its `value`, because the parent owns it: reset that state in `onReset` on the form
+- `Listbox` keeps its selection, controlled or not: keep it in state and reset it in `onReset`
 
 `onReset` is also the place to clear submit results and error messages kept in state.
 

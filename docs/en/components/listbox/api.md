@@ -31,6 +31,10 @@ Also accepts all `<div>` attributes.
 
 Groups related options like a native `optgroup`. Name it with `aria-labelledby` pointing to your heading, or with `aria-label`. `disabled` disables every option of the group like a disabled `optgroup`: the keyboard, typeahead and `Ctrl+A` skip them and a click does nothing. `useListboxContext().disabled` still reports the list.
 
+### ListboxHiddenSelect
+
+A visually hidden native `<select>` with the selection, for forms. It takes the attributes of a native `select` (`name`, `required`, `form`, `autoComplete`), is `multiple` with the list and disabled with it. A choice of the user, by a click or the keyboard, selects the new options in it and fires `input` and then `change`, after `onChangeValue`; without `multiple` every keyboard move fires them, like in a `select` with `size`. A parent that keeps its `value` still gets the events and the hidden select returns to its value, like a controlled native `select`.
+
 ### `ListboxOption`
 
 <!-- AUTO-GENERATED:PART_API:ListboxOption:start -->
@@ -57,11 +61,18 @@ Also accepts all `<div>` attributes.
 Also accepts all `<div>` attributes.
 <!-- AUTO-GENERATED:PART_API:ListboxGroup:end -->
 
+### `ListboxHiddenSelect`
+
+<!-- AUTO-GENERATED:PART_API:ListboxHiddenSelect:start -->
+Also accepts all `<select>` attributes.
+<!-- AUTO-GENERATED:PART_API:ListboxHiddenSelect:end -->
+
 ## Types
 
 - `ListboxProps<V, M>`: `V` is the type of the values, `M` is `true` with `multiple`
 - `ListboxOptionProps<V>`
 - `ListboxGroupProps`
+- `ListboxHiddenSelectProps`
 - `ListboxValue<V, M>`
 
 ## State Model

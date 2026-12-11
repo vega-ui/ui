@@ -4,7 +4,7 @@
 
 ## Работу делают нативные поля
 
-Каждая часть поля рендерит настоящий элемент: `TextFieldInput`, `PasswordFieldInput`, `NumberFieldInput`, `PhoneFieldInput`, `DateFieldInput` и `TimeFieldInput` — это `<input>`, `TextArea` — `<textarea>`, `Radio` — `<input type="radio">`, а `CheckboxInput`, `SwitchInput`, `SegmentedControlItemInput` и `SliderThumbInput` — поля внутри своих компонентов. `PinField` хранит код в одном визуально скрытом поле за своими ячейками.
+Каждая часть поля рендерит настоящий элемент: `TextFieldInput`, `PasswordFieldInput`, `NumberFieldInput`, `PhoneFieldInput`, `DateFieldInput` и `TimeFieldInput` — это `<input>`, `TextArea` — `<textarea>`, `Radio` — `<input type="radio">`, а `CheckboxInput`, `SwitchInput`, `SegmentedControlItemInput` и `SliderThumbInput` — поля внутри своих компонентов. `PinField` хранит код в одном визуально скрытом поле за своими ячейками. `SelectHiddenSelect` и `ListboxHiddenSelect` — визуально скрытые нативные `<select>`: выбор пользователя вызывает на них `input` и `change`, поэтому React `onChange` на `<form>` и библиотеки форм слышат `Select` и `Listbox`, как нативный `select`.
 
 Поэтому формы получают поведение браузера бесплатно:
 
@@ -73,8 +73,9 @@ export default function ProfileFormSubmit() {
 | `Checkbox`, `Radio`, `Switch`, `SegmentedControl` | `value` каждого отмеченного поля | — |
 | `Slider` | значение каждого бегунка; `name` на корне применяется ко всем бегункам | `value` / `defaultValue` массивом |
 | `Select` | выбранное значение через `SelectHiddenSelect` с `name` | `value` / `defaultValue` |
+| `Listbox` | каждое выбранное значение через `ListboxHiddenSelect` с `name` | `value` / `defaultValue` |
 
-Если сервер ждёт значение корня `NumberField`, `PhoneField` или поля даты, а не показанный текст, повторите его в скрытом поле из `onChangeValue`. У `Listbox` нет части для формы: рендерите по скрытому полю на каждое выбранное значение, как в [Listbox в форме](./components/listbox/examples.md).
+Если сервер ждёт значение корня `NumberField`, `PhoneField` или поля даты, а не показанный текст, повторите его в скрытом поле из `onChangeValue`. `Listbox` отправляется через `ListboxHiddenSelect`, как в [Listbox в форме](./components/listbox/examples.md).
 
 <!-- example: select/native-form-participation.tsx -->
 ```tsx
@@ -294,6 +295,7 @@ export default function DisabledByFieldset() {
 - нативные части возвращаются к `defaultValue` или `defaultChecked`
 - `NumberField`, `PhoneField`, `PinField`, `DateField`, `MonthField`, `DateRangeField`, `DateTimeField`, `TimeField`, `ColorField` и `Slider` восстанавливают `defaultValue` своего корня, в том числе для формы, связанной атрибутом `form`
 - контролируемое поле сохраняет свой `value`, потому что им владеет родитель: сбросьте это состояние в `onReset` формы
+- `Listbox` сохраняет выбор, контролируемый он или нет: храните его в состоянии и сбрасывайте в `onReset`
 
 В `onReset` же удобно очищать результаты отправки и сообщения об ошибках, которые хранятся в состоянии.
 

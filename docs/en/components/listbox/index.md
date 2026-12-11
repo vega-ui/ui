@@ -11,7 +11,7 @@
 ## Imports
 
 ```tsx
-import { Listbox, ListboxGroup, ListboxOption, type ListboxGroupProps, type ListboxOptionProps, type ListboxProps, type ListboxValue } from '@vega-ui/react';
+import { Listbox, ListboxGroup, ListboxHiddenSelect, ListboxOption, type ListboxGroupProps, type ListboxHiddenSelectProps, type ListboxOptionProps, type ListboxProps, type ListboxValue } from '@vega-ui/react';
 ```
 
 ## Exported Types
@@ -19,6 +19,7 @@ import { Listbox, ListboxGroup, ListboxOption, type ListboxGroupProps, type List
 - `ListboxProps`
 - `ListboxOptionProps`
 - `ListboxGroupProps`
+- `ListboxHiddenSelectProps`
 - `ListboxValue`
 
 ## Basic Usage

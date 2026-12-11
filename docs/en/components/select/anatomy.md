@@ -63,6 +63,8 @@ Hidden native select for form submission and browser form semantics.
 - Required: no
 - Recommended: yes for native forms
 - Omit only when the component is used outside normal form submission
+- A pick of the user fires `input` and `change` on it, so `onChange` on the form sees the select
+- When an invalid form focuses it, the focus moves to the combobox
 
 ### `SelectIcon`
 

@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from 'vitest'
-import { createInput, createWidget, focus, key, measure, mod, pointer, renderPart, SelectionMode, timer, TYPEAHEAD } from '@vega-ui/core'
+import { act, browser, createInput, createWidget, focus, key, measure, mod, pointer, renderPart, ROOT, SelectionMode, timer, TYPEAHEAD } from '@vega-ui/core'
 import { simulate } from '@vega-ui/core/test'
-import { isSelected, ListboxEntry } from '../items'
+import { HIDDEN, isSelected, ListboxEntry } from '../items'
 import { listboxWidget } from '../widget'
 
 const letters: readonly ListboxEntry[] = [
@@ -52,6 +52,47 @@ describe('Critical User Paths', () => {
 
     listbox.send(key.space)
     expect(listbox.state.value).toEqual(['a'])
+  })
+
+  it('tells the hidden select about each value the user selects, by every move in single mode, but never about one the parent sets', () => {
+    const selectsValues = (values: string[]) => expect.arrayContaining([act.selectValues(HIDDEN, values)])
+    const numbers: readonly ListboxEntry[] = [{ key: 'one', data: { value: 1, label: 'One' } }, { key: 'two', data: { value: 2, label: 'Two' } }]
+    const listbox = simulate(listboxWidget, { ...single, items: numbers, value: 1 })
+
+    listbox.send(focus.enter).send(key.arrowDown)
+    expect(listbox.actions).toEqual(selectsValues(['2']))
+
+    listbox.setOptions({ ...single, items: numbers, value: 1 })
+    expect(listbox.actions).toEqual([])
+
+    listbox.type('t')
+    expect(listbox.actions).toEqual(selectsValues(['2']))
+
+    listbox.pressAt('one')
+    expect(listbox.actions).toEqual(selectsValues(['1']))
+
+    const several = simulate(listboxWidget, multiple)
+    several.send(focus.enter).send(key.space).send(key.arrowDown)
+    expect(several.actions).not.toEqual(selectsValues(['a']))
+
+    several.send(key.space)
+    expect(several.actions).toEqual(selectsValues(['a', 'c']))
+  })
+
+  it('puts the values back into the hidden select a form reset cleared, quietly and keeping its own value, as the list does not follow the form', () => {
+    const listbox = simulate(listboxWidget, { ...multiple, defaultValue: ['a'] })
+
+    listbox.pressAt('c').send(browser.reset)
+    expect(listbox.state.value).toEqual(['a', 'c'])
+    expect(listbox.actions).toEqual([act.restoreValues(HIDDEN, ['a', 'c'])])
+  })
+
+  it('passes the focus the hidden select gets, as an invalid form reports it, to the list', () => {
+    const listbox = simulate(listboxWidget, single)
+
+    listbox.send(focus.enter, { part: HIDDEN })
+    expect(listbox.actions).toEqual([act.focusPart(ROOT)])
+    expect(listbox.state.active).toBeNull()
   })
 
   it('keeps a controlled value until the parent updates it', () => {

@@ -83,6 +83,7 @@ This is especially important for:
 - regular HTML form submit flows
 - browser autofill or form tooling expectations
 - integrations that read `FormData`
+- form libraries and React `onChange` on a `<form>`, which hear the `input` and `change` a pick of the user fires on it, like on a native `select`; a change through `value`, the context or a form reset fires nothing
 
 If `SelectHiddenSelect` is omitted, the component can still work visually, but form semantics become weaker.
 

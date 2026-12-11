@@ -1,5 +1,6 @@
 import {
   act,
+  browser,
   collection,
   controlled,
   defineWidget,
@@ -21,7 +22,7 @@ import {
   typeahead,
   TYPEAHEAD,
 } from '@vega-ui/core'
-import { activeIdOf, entries, keysOf, ListboxEntry, ListboxSelected, ListboxValue, optionInvariants, optionPart, valueOf, valuesOf } from './items'
+import { activeIdOf, announcing, entries, HIDDEN, keysOf, ListboxEntry, ListboxSelected, ListboxValue, optionInvariants, optionPart, passingFocus, valueOf, valuesOf } from './items'
 
 export const listboxShape = state({
   options: { items: [] as readonly ListboxEntry[], mode: 'single' as SelectionMode, disabled: false, typeahead: true },
@@ -74,6 +75,12 @@ const following: Field<ListboxSnapshot, string | null> = {
   },
 }
 
+const onReset = listening<ListboxSnapshot>([browser.reset], (state, input) => {
+  if (!input.is(browser.reset)) return undefined
+
+  return keep(state, [act.restoreValues(HIDDEN, valuesOf(state.value).map(String))])
+})
+
 const activating = roving({ active: listboxShape.active, strategy: 'activedescendant', hover: true, page: 10, pageIn: ROOT })
 const selecting = roving({ active: following, strategy: 'activedescendant', page: 10, pageIn: ROOT })
 
@@ -87,18 +94,20 @@ export const listboxWidget = defineWidget({
   state: listboxShape,
 
   step: [
+    onReset,
+    passingFocus(ROOT),
     whenEnabled,
     startFromSelected,
-    moving,
-    selection({
+    announcing(moving),
+    announcing(selection({
       value: selectedKeys,
       active: listboxShape.active,
       anchor: listboxShape.anchor,
       mode: listboxShape.options.mode,
       strategy: 'activedescendant',
       keys: [key.space, key.enter],
-    }),
-    typeahead({ active: following, typed: listboxShape.typed, strategy: 'activedescendant', enabled: listboxShape.options.typeahead }),
+    })),
+    announcing(typeahead({ active: following, typed: listboxShape.typed, strategy: 'activedescendant', enabled: listboxShape.options.typeahead })),
   ],
 
   output: {

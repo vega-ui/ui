@@ -1,4 +1,4 @@
-import { Button, Listbox, ListboxOption, Text } from '@vega-ui/react';
+import { Button, Listbox, ListboxHiddenSelect, ListboxOption, Text } from '@vega-ui/react';
 import { FormEvent, useId, useState } from 'react';
 
 const initialChannels = ['email'];
@@ -27,14 +27,12 @@ export default function ListboxInForm() {
     >
       <Text id={labelId} size={3} fontWeight={500}>Notify me about new orders by</Text>
       <Listbox aria-labelledby={labelId} multiple value={channels} onChangeValue={setChannels} style={{ border: '1px solid var(--separator-opaque)' }}>
+        <ListboxHiddenSelect name='channel' />
         <ListboxOption value='email'>Email</ListboxOption>
         <ListboxOption value='sms'>SMS</ListboxOption>
         <ListboxOption value='push'>Push notification</ListboxOption>
         <ListboxOption value='slack'>Slack</ListboxOption>
       </Listbox>
-      {channels.map((channel) => (
-        <input key={channel} type='hidden' name='channel' value={channel} />
-      ))}
       <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 'var(--spacing-4)', marginBlockStart: 'var(--spacing-9)' }}>
         <Button type='reset' variant='secondary' appearance='ghost'>Reset</Button>
         <Button type='submit'>Save</Button>

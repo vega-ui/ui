@@ -1,4 +1,6 @@
-import { AnyShape, Browser, collection, Collection, Entry, Field, Identified, idOf, Invariant, Part, source, TYPEAHEAD } from '@vega-ui/core'
+import { act, AnyShape, Browser, collection, Collection, Entry, Field, focus, Identified, idOf, Invariant, keep, listening, Part, source, Step, TYPEAHEAD } from '@vega-ui/core'
+
+export const HIDDEN = 'hidden'
 
 export type ListboxValue = string | number
 export type ListboxSelected = ListboxValue | null | readonly ListboxValue[]
@@ -101,4 +103,17 @@ export const optionInvariants = <State extends ListboxState & { readonly typed: 
     check: (state) => state.typed === '' || state.timers.has(TYPEAHEAD),
     repair: (state) => fields.typed.set(state, ''),
   },
+})
+
+export const announcing = <State extends ListboxState, PartName extends string>(step: Step<State, string, PartName>): Step<State, string, PartName | typeof HIDDEN> => listening<State, string, PartName | typeof HIDDEN>(step.listens ?? [], (state, input) => {
+  const result = step(state, input)
+  if (!result || result.state.value === state.value) return result
+
+  return { ...result, actions: [...result.actions, act.selectValues(HIDDEN, valuesOf(result.state.value).map(String))] }
+})
+
+export const passingFocus = <State extends ListboxState, PartName extends string>(part: PartName): Step<State, string, PartName> => listening([focus.enter, focus.move], (state, input) => {
+  if (input.part !== HIDDEN) return undefined
+
+  return keep(state, [act.focusPart(part)])
 })

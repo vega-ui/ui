@@ -60,6 +60,7 @@ export type Action<Key = unknown, PartName extends string = string> =
   | { readonly type: 'setText'; readonly part: PartName; readonly value: string; readonly selection?: readonly [number, number]; readonly commit?: boolean }
   | { readonly type: 'commit'; readonly part: PartName }
   | { readonly type: 'setFiles'; readonly part: PartName; readonly files: readonly File[] }
+  | { readonly type: 'selectValues'; readonly part: PartName; readonly values: readonly string[]; readonly quiet?: boolean }
   | { readonly type: 'emit'; readonly name: string; readonly value: unknown }
 
 export const act = {
@@ -98,6 +99,8 @@ export const act = {
   commitText: <PartName extends string>(part: PartName, value: string): Action<never, PartName> => ({ type: 'setText', part, value, commit: true }),
   commit: <PartName extends string>(part: PartName): Action<never, PartName> => ({ type: 'commit', part }),
   setFiles: <PartName extends string>(part: PartName, files: readonly File[]): Action<never, PartName> => ({ type: 'setFiles', part, files }),
+  selectValues: <PartName extends string>(part: PartName, values: readonly string[]): Action<never, PartName> => ({ type: 'selectValues', part, values }),
+  restoreValues: <PartName extends string>(part: PartName, values: readonly string[]): Action<never, PartName> => ({ type: 'selectValues', part, values, quiet: true }),
   emit: (name: string, value: unknown): Action<never, never> => ({ type: 'emit', name, value }),
 }
 

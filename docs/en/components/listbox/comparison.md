@@ -2,7 +2,7 @@
 
 ## Quick Decision Rule
 
-Choose `Listbox` when the options should stay visible as one list, the user picks one or several of them, and the list may be long enough to scroll. Choose a compact field or native inputs when space is tight or the value must submit with a form by itself.
+Choose `Listbox` when the options should stay visible as one list, the user picks one or several of them, and the list may be long enough to scroll. Choose a compact field or native inputs when space is tight.
 
 ## `Listbox` vs `Select`
 
@@ -37,7 +37,7 @@ Use `Radio` when:
 
 Trade-off:
 
-- `Listbox` is one tab stop with list navigation and no native form value
+- `Listbox` is one tab stop with list navigation and submits through `ListboxHiddenSelect`
 - `Radio` is native and form-ready, but long groups become hard to scan
 
 ## `Listbox` vs `Checkbox`
@@ -74,7 +74,7 @@ Use `SegmentedControl` when:
 - the options should always be visible
 - one or several values are picked from the same set
 - the list may be long and needs keyboard navigation and typeahead
-- the value lives in state, and the form wiring is done by you
+- the selection goes into a form through `ListboxHiddenSelect`, or lives in state
 
 ## Do Not Choose This Component When
 

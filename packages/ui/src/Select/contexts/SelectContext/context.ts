@@ -19,7 +19,6 @@ export interface SelectInternalContextState {
   valueElement?: HTMLSpanElement | null
   setValueElement?(element: HTMLSpanElement | null): void
   anchorName?: string
-  focusCombobox?(): void
 }
 
 export const [SelectProvider, useSelectInternalContext] = createContext<SelectInternalContextState>('SelectContext', {

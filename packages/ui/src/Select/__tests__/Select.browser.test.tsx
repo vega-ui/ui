@@ -213,6 +213,84 @@ describe('Select', () => {
       })
     })
     
+    describe('native events', () => {
+      const listen = (select: HTMLSelectElement, log: string[]) => {
+        for (const type of ['input', 'change']) select.addEventListener(type, (event) => log.push(`${type}:${select.value}:${event.bubbles}`));
+      };
+
+      it('fires input and then change on the hidden select once after onChangeValue when the user picks, with the new value, reaching onChange of the root and the form', async () => {
+        const log: string[] = [];
+        const r = render(
+          <form data-testid={FORM_TESTID} onChange={(event) => log.push(`form:${(event.target as HTMLSelectElement).value}`)}>
+            <SelectTest
+              defaultValue={VALUE_MOSCOW}
+              onChangeValue={(value) => log.push(`value:${value}`)}
+              onChange={(event) => log.push(`root:${(event.target as HTMLSelectElement).value}`)}
+            />
+          </form>
+        );
+        listen(getHiddenSelect(r), log);
+
+        await openByClick(r);
+        await userEvent.click(getOptionByName(r, LABEL_SPB));
+        await toBeClosed(r);
+
+        expect(log).toEqual([`value:${VALUE_SPB}`, `input:${VALUE_SPB}:true`, `change:${VALUE_SPB}:true`, `root:${VALUE_SPB}`, `form:${VALUE_SPB}`]);
+        expect(new FormData(r.getByTestId(FORM_TESTID) as HTMLFormElement).get(NAME)).toBe(VALUE_SPB);
+      });
+
+      it('fires no events when the parent, a form reset or the context changes the value, like a script', async () => {
+        const log: string[] = [];
+        const Pick = () => {
+          const { changeValue } = useSelectContext();
+          return <button type='button' onClick={() => changeValue(VALUE_NSK)}>Pick</button>;
+        };
+        const EventsTest: FC<ComponentProps<typeof Select>> = (props) => (
+          <form data-testid={FORM_TESTID}>
+            <Select {...props}>
+              <SelectHiddenSelect data-testid={TESTID_HIDDEN_SELECT} name={NAME} />
+              <SelectCombobox data-testid={TESTID_COMBOBOX} aria-label='City'><SelectValue /></SelectCombobox>
+              <Pick />
+              <SelectListbox data-testid={TESTID_LISTBOX}>
+                <SelectOption value={VALUE_MOSCOW}>{LABEL_MOSCOW}</SelectOption>
+                <SelectOption value={VALUE_SPB}>{LABEL_SPB}</SelectOption>
+                <SelectOption value={VALUE_NSK}>{LABEL_NSK}</SelectOption>
+              </SelectListbox>
+            </Select>
+          </form>
+        );
+        const r = render(<EventsTest defaultValue={VALUE_MOSCOW} />);
+        listen(getHiddenSelect(r), log);
+
+        await userEvent.click(r.getByRole('button', { name: 'Pick' }));
+        await expect.poll(() => getHiddenSelect(r).value).toBe(VALUE_NSK);
+
+        (r.getByTestId(FORM_TESTID) as HTMLFormElement).reset();
+        await expect.poll(() => getHiddenSelect(r).value).toBe(VALUE_MOSCOW);
+
+        cleanup();
+        const controlled = render(<EventsTest value={VALUE_MOSCOW} />);
+        listen(getHiddenSelect(controlled), log);
+        controlled.rerender(<EventsTest value={VALUE_SPB} />);
+        await expect.poll(() => getHiddenSelect(controlled).value).toBe(VALUE_SPB);
+
+        expect(log).toEqual([]);
+      });
+
+      it('fires the events for a parent that keeps its value and then returns the hidden select to it, like a controlled native select', async () => {
+        const log: string[] = [];
+        const r = render(<SelectTest value={VALUE_MOSCOW} onChangeValue={vi.fn()} />);
+        listen(getHiddenSelect(r), log);
+
+        await openByClick(r);
+        await userEvent.click(getOptionByName(r, LABEL_SPB));
+        await toBeClosed(r);
+
+        expect(log).toEqual([`input:${VALUE_SPB}:true`, `change:${VALUE_SPB}:true`]);
+        expect(getHiddenSelect(r).value).toBe(VALUE_MOSCOW);
+      });
+    });
+
     describe('disabled', () => {
       let r: RenderResult;
       

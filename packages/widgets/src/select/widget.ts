@@ -3,7 +3,6 @@ import {
   Action,
   browser,
   collection,
-  command,
   controlled,
   defineWidget,
   focus,
@@ -27,12 +26,10 @@ import {
   typeahead,
   TYPEAHEAD,
 } from '@vega-ui/core'
-import { activeIdOf, entries, keysOf, ListboxEntry, ListboxValue, optionInvariants, optionPart, valueOf } from '../listbox'
+import { activeIdOf, announcing, entries, HIDDEN, keysOf, ListboxEntry, ListboxValue, optionInvariants, optionPart, passingFocus, valueOf } from '../listbox'
 
 export const COMBOBOX = 'combobox'
 export const LISTBOX = 'listbox'
-
-export const FOCUS_COMBOBOX = command('focusCombobox')
 
 export const selectShape = state({
   options: { items: [] as readonly ListboxEntry[], disabled: false, readOnly: false, typeahead: true },
@@ -41,7 +38,7 @@ export const selectShape = state({
   internal: { typed: internal(''), moved: internal(false) },
   observes: { shown: matching(LISTBOX, ':popover-open') },
   collection: (options) => entries.of(options.items),
-  parts: [COMBOBOX, LISTBOX],
+  parts: [COMBOBOX, LISTBOX, HIDDEN],
 })
 
 type SelectSnapshot = typeof selectShape.__snapshot
@@ -80,8 +77,6 @@ const onReset = listening<SelectSnapshot>([browser.reset], (state, input) => {
 
   return keep(selectShape.value.set(state, state.options.defaultValue ?? null))
 })
-
-const onCommand: Step<SelectSnapshot> = (state, input) => (input.is(FOCUS_COMBOBOX) ? keep(state, FOCUS) : undefined)
 
 const whenEnabled: Step<SelectSnapshot> = (state, input) => {
   if (input.is(timer(TYPEAHEAD))) return undefined
@@ -160,13 +155,13 @@ export const selectWidget = defineWidget({
 
   step: [
     onReset,
-    onCommand,
+    passingFocus(COMBOBOX),
     followOpen,
     onToggle,
     whenEnabled,
     pressCombobox,
     whileClosed,
-    whileOpen,
+    announcing(whileOpen),
     byKeyboard(roving({ active: selectShape.active, strategy: 'activedescendant', hover: true, page: 10, pageIn: LISTBOX })),
     byKeyboard(search),
   ],

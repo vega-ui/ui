@@ -122,6 +122,9 @@ Also accepts all `<select>` attributes.
 
 - Recommended for forms
 - Helps with native submission and form tooling integration
+- The same part as `ListboxHiddenSelect`: a pick of the user selects the new option in it and fires `input` and then `change`, after `onChangeValue`, so React `onChange` on the root or on a `<form>` fires like for a native `select`
+- A parent that keeps its `value` still gets the events, and the hidden select returns to its value, like a controlled native `select`
+- A change through `value`, `useSelectContext().changeValue` or a form reset fires nothing, like a property set by a script
 
 ## Hooks
 
@@ -153,6 +156,6 @@ Use it only when the exported parts are insufficient for the desired composition
 
 ## Integration Notes
 
-- Use `SelectHiddenSelect` when the value should participate in native form submission.
+- Use `SelectHiddenSelect` when the value should participate in native form submission or a form library listens to `change`.
 - The listbox renders in the top layer, so `overflow`, transforms, and modal dialogs do not clip or cover it.
 - Avoid object values. The public API is built for `string` and `number` values only.

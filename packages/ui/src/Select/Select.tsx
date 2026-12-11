@@ -1,7 +1,6 @@
 'use client';
 
 import { HTMLAttributes, Ref, useId, useState } from 'react';
-import { createInput } from '@vega-ui/core';
 import { csx } from '@vega-ui/utils';
 import styles from './style.module.css';
 import { useMergeRefs } from '@vega-ui/hooks';
@@ -9,7 +8,7 @@ import { useSnapshot, useWidget, widgetEnvironment } from '../internals/widget';
 import { anchorNameOf } from '../internals/anchor';
 import { ListboxEntry, ListboxValue } from '@vega-ui/widgets/listbox'
 import { ListboxProvider } from '../Listbox/contexts';
-import { FOCUS_COMBOBOX, isShown, selectWidget } from '@vega-ui/widgets/select';
+import { isShown, selectWidget } from '@vega-ui/widgets/select';
 import { SelectProvider } from './contexts';
 import { SelectSize, SelectVariant } from './types';
 
@@ -132,8 +131,6 @@ export const Select = <Value extends string | number>({
 
   const anchorName = anchorNameOf(useId())
 
-  const focusCombobox = () => void handle.send(createInput(FOCUS_COMBOBOX))
-
   return (
     <SelectProvider
       handle={handle}
@@ -146,7 +143,6 @@ export const Select = <Value extends string | number>({
       setValueElement={setValueElement}
       selected={selected}
       anchorName={anchorName}
-      focusCombobox={focusCombobox}
     >
       <ListboxProvider handle={handle} size={size} disabled={disabled}>
         <div

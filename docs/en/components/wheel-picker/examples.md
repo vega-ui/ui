@@ -115,7 +115,7 @@ export default function RepeatReminder() {
 
 ### Form/Integration: submit the wheels as hidden inputs
 
-The columns render no inputs, so the form gets the values from two `<input type="hidden">` that mirror the state. The minutes column offers steps of five minutes and loops.
+The columns render no inputs and fire no native events, so the form gets the values from two `<input type="hidden">` that mirror the state set in `onChangeValue`. The minutes column offers steps of five minutes and loops.
 
 <!-- example: wheel-picker/alarm-form.tsx -->
 ```tsx

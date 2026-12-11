@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from 'vitest'
 import { act, browser, focus, key, lifecycle, measure, Metrics, mod, pointer, renderPart, timer, TYPEAHEAD } from '@vega-ui/core'
 import { simulate } from '@vega-ui/core/test'
-import { isSelected, ListboxEntry } from '../../listbox'
+import { HIDDEN, isSelected, ListboxEntry } from '../../listbox'
 import { COMBOBOX, LISTBOX, selectWidget } from '../widget'
 
 const letters: readonly ListboxEntry[] = [
@@ -36,7 +36,7 @@ describe('Critical User Paths', () => {
     expect(select.state.value).toBe('d')
     expect(select.state.open).toBe(false)
     expect(select.state.active).toBeNull()
-    expect(select.actions).toEqual([HIDE])
+    expect(select.actions).toEqual([HIDE, act.selectValues(HIDDEN, ['d'])])
     expect(onChangeValue).toHaveBeenCalledExactlyOnceWith('d')
   })
 
@@ -51,7 +51,7 @@ describe('Critical User Paths', () => {
     select.pressAt('a')
     expect(select.state.value).toBe('a')
     expect(select.state.open).toBe(false)
-    expect(select.actions).toEqual([HIDE])
+    expect(select.actions).toEqual([HIDE, act.selectValues(HIDDEN, ['a'])])
     expect(onChangeValue).toHaveBeenCalledExactlyOnceWith('a')
   })
 
@@ -109,7 +109,7 @@ describe('Critical User Paths', () => {
     select.observe({ shown: true }).send(key.arrowDown).send(key.with(key.arrowUp, mod.alt))
     expect(select.state.value).toBe('c')
     expect(select.state.open).toBe(false)
-    expect(select.actions).toEqual([HIDE])
+    expect(select.actions).toEqual([HIDE, act.selectValues(HIDDEN, ['c'])])
   })
 
   it('moves the active option with PageDown and PageUp by the options that fit in the listbox less one, by ten when nothing is measured, and stops at the ends', () => {
@@ -207,7 +207,7 @@ describe('Critical User Paths', () => {
     expect(select.state.value).toBe('d')
     expect(select.state.open).toBe(false)
     expect(select.answer).toBe('keep')
-    expect(select.actions).toEqual([HIDE])
+    expect(select.actions).toEqual([HIDE, act.selectValues(HIDDEN, ['d'])])
   })
 
   it('keeps the value on Tab when the keyboard did not move the active option', () => {
@@ -278,6 +278,37 @@ describe('Critical User Paths', () => {
     select.type('z').observe({ shown: true }).send(key.enter)
 
     expect(onChangeValue).toHaveBeenCalledExactlyOnceWith(0)
+  })
+
+  it('tells the hidden select only about a value the user picks, never about one a reset or the parent sets, and for a parent that keeps its value too', () => {
+    const numbers: readonly ListboxEntry[] = [{ key: 'one', data: { value: 1, label: 'One' } }, { key: 'two', data: { value: 2, label: 'Two' } }]
+    const select = simulate(selectWidget, { ...base, items: numbers, defaultValue: 1 })
+
+    select.send(key.arrowDown).observe({ shown: true }).send(key.arrowDown).send(key.enter)
+    expect(select.actions).toEqual([HIDE, act.selectValues(HIDDEN, ['2'])])
+
+    select.send(browser.reset)
+    expect(select.state.value).toBe(1)
+    expect(select.actions).toEqual([])
+
+    const onChangeValue = vi.fn()
+    const controlled = simulate(selectWidget, { ...base, value: 'c', onChangeValue })
+    controlled.setOptions({ ...base, value: 'a', onChangeValue })
+    expect(controlled.actions).not.toContainEqual(expect.objectContaining({ type: 'selectValues' }))
+
+    controlled.send(key.arrowDown).observe({ shown: true }).send(key.arrowDown).send(key.enter)
+    expect(onChangeValue).toHaveBeenCalledExactlyOnceWith('c')
+    expect(controlled.actions).toEqual([HIDE, act.selectValues(HIDDEN, ['c'])])
+  })
+
+  it('passes the focus the hidden select gets, as an invalid form reports it, to the combobox', () => {
+    const select = simulate(selectWidget, { ...base, readOnly: true })
+
+    select.send(focus.enter, { part: HIDDEN })
+    expect(select.actions).toEqual([act.focusPart(COMBOBOX)])
+
+    select.send(focus.enter, { part: COMBOBOX })
+    expect(select.actions).toEqual([])
   })
 
   it('restores the default value on a form reset, but leaves a value the parent controls to the parent', () => {

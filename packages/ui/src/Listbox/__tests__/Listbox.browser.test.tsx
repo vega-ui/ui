@@ -4,7 +4,7 @@ import { afterEach, describe, expect, it, onTestFinished, vi } from 'vitest';
 import { cleanup, render, type RenderResult } from '@testing-library/react';
 import { userEvent } from 'vitest/browser';
 import { Listbox } from '../Listbox';
-import { ListboxGroup, ListboxOption } from '../components';
+import { ListboxGroup, ListboxHiddenSelect, ListboxOption } from '../components';
 import { useListboxContext } from '../contexts';
 
 afterEach(cleanup);
@@ -57,6 +57,68 @@ describe('Listbox', () => {
         await expect.element(getOption(r, 'Gamma')).toHaveAttribute('aria-selected', 'true');
       });
 
+    });
+
+    describe('form', () => {
+      const FORM = 'form';
+      const HIDDEN = 'hidden';
+      const getHidden = (r: RenderResult) => r.getByTestId(HIDDEN) as HTMLSelectElement;
+      const getForm = (r: RenderResult) => r.getByTestId(FORM) as HTMLFormElement;
+      const listen = (select: HTMLSelectElement, log: string[]) => {
+        for (const type of ['input', 'change']) select.addEventListener(type, () => log.push(`${type}:${Array.from(select.selectedOptions, (option) => option.value)}`));
+      };
+
+      it('fires input and change on the hidden select for each option the keyboard selects, like a select with size, and submits the value', async () => {
+        const log: string[] = [];
+        const r = render(
+          <form data-testid={FORM} onChange={(event) => log.push(`form:${(event.target as HTMLSelectElement).value}`)}>
+            <Listbox data-testid={LISTBOX} aria-label='Letters' defaultValue='a'>
+              <ListboxHiddenSelect data-testid={HIDDEN} name='letter' />
+              {options}
+            </Listbox>
+          </form>
+        );
+        listen(getHidden(r), log);
+
+        getListbox(r).focus();
+        await userEvent.keyboard('{ArrowDown}');
+        await toBeActive(r, 'Gamma');
+        await userEvent.keyboard('{ArrowDown}');
+        await toBeActive(r, 'Delta');
+
+        expect(log).toEqual(['input:c', 'change:c', 'form:c', 'input:d', 'change:d', 'form:d']);
+        expect(new FormData(getForm(r)).get('letter')).toBe('d');
+      });
+
+      it('submits every selected value of a multiple list, still after a form reset, and fires no events when the context or the reset changes the selection', async () => {
+        const log: string[] = [];
+        const Pick = () => {
+          const { changeValue } = useListboxContext();
+          return <button type='button' onClick={() => changeValue(['a', 'd'])}>Pick</button>;
+        };
+        const r = render(
+          <form data-testid={FORM}>
+            <Listbox data-testid={LISTBOX} aria-label='Letters' multiple defaultValue={['a']}>
+              <ListboxHiddenSelect data-testid={HIDDEN} name='letters' />
+              {options}
+              <Pick />
+            </Listbox>
+          </form>
+        );
+        listen(getHidden(r), log);
+
+        await userEvent.click(getOption(r, 'Gamma'));
+        expect(log).toEqual(['input:a,c', 'change:a,c']);
+        expect(new FormData(getForm(r)).getAll('letters')).toEqual(['a', 'c']);
+
+        await userEvent.click(r.getByRole('button', { name: 'Pick' }));
+        await expect.poll(() => new FormData(getForm(r)).getAll('letters')).toEqual(['a', 'd']);
+
+        getForm(r).reset();
+        await expect.poll(() => new FormData(getForm(r)).getAll('letters')).toEqual(['a', 'd']);
+        await expect.element(getOption(r, 'Delta')).toHaveAttribute('aria-selected', 'true');
+        expect(log).toEqual(['input:a,c', 'change:a,c']);
+      });
     });
 
     it('follows the DOM order when options are reordered', async () => {
