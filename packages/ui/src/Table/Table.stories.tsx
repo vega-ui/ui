@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Table } from './Table';
 import { Text } from '../Text';
-import { TableBody, TableData, TableFoot, TableHead, TableHeading, TableRow } from './components';
+import { TableBody, TableCaption, TableData, TableFoot, TableHead, TableHeading, TableRow } from './components';
 
 const products = [
   { model: 'iPhone 16 Pro', storage: '256 GB', price: '$1,099' },
@@ -13,6 +13,7 @@ const meta = {
   title: 'Data/Table',
   component: Table,
   subcomponents: {
+    TableCaption,
     TableHead,
     TableBody,
     TableFoot,
@@ -32,6 +33,7 @@ const meta = {
   },
   args: {
     children: [
+      <TableCaption key='caption'>iPhone lineup</TableCaption>,
       <TableHead key='head'>
         <TableRow>
           <TableHeading><Text>Model</Text></TableHeading>

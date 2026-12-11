@@ -1,6 +1,7 @@
 export { Table, type TableProps } from './Table'
 export {
   TableBody, type TableBodyProps,
+  TableCaption, type TableCaptionProps,
   TableData, type TableDataProps,
   TableFoot, type TableFootProps,
   TableHead, type TableHeadProps,

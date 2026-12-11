@@ -14,6 +14,7 @@
 
 ## Дочерние части
 
+- `TableCaption`: нативный `<caption>`, который называет таблицу.
 - `TableHead`: семантическая секция заголовка.
 - `TableBody`: семантическая секция тела.
 - `TableFoot`: семантическая секция подвала.
@@ -26,6 +27,12 @@
 <!-- AUTO-GENERATED:PART_API:TableBody:start -->
 Также принимает все атрибуты `<tbody>`.
 <!-- AUTO-GENERATED:PART_API:TableBody:end -->
+
+### `TableCaption`
+
+<!-- AUTO-GENERATED:PART_API:TableCaption:start -->
+Также принимает все атрибуты `<caption>`.
+<!-- AUTO-GENERATED:PART_API:TableCaption:end -->
 
 ### `TableData`
 
@@ -68,6 +75,7 @@
 ## Типы
 
 - `TableProps`
+- `TableCaptionProps`
 - `TableHeadProps`
 - `TableBodyProps`
 - `TableFootProps`

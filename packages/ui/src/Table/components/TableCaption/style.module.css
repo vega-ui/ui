@@ -1,0 +1,7 @@
+.caption {
+    caption-side: top;
+    padding: var(--spacing-6);
+    padding-block-end: 0;
+    text-align: start;
+    font-weight: 600;
+}

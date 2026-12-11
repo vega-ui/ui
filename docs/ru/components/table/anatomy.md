@@ -20,6 +20,10 @@
 
 ## Необязательные части
 
+### `TableCaption`
+
+Называет таблицу нативным `<caption>`. Размещается первой внутри `Table`; стоит над таблицей и выровнена по началу строки.
+
 ### `TableHead`
 
 Рекомендуется для подписей столбцов и доступной структуры столбцов.
@@ -35,12 +39,13 @@
 ## Порядок композиции
 
 1. `Table`
-2. `TableHead`
-3. `TableBody`
-4. `TableFoot`
-5. `TableRow`
-6. `TableHeading`
-7. `TableData`
+2. `TableCaption`
+3. `TableHead`
+4. `TableBody`
+5. `TableFoot`
+6. `TableRow`
+7. `TableHeading`
+8. `TableData`
 
 ## Корректные паттерны композиции
 

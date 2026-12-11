@@ -13,6 +13,7 @@
 ```tsx
 import {
   Table,
+  TableCaption,
   TableHead,
   TableBody,
   TableRow,
@@ -26,6 +27,7 @@ import {
 ## Экспортируемые типы
 
 - `TableProps`
+- `TableCaptionProps`
 - `TableHeadProps`
 - `TableBodyProps`
 - `TableRowProps`
@@ -178,6 +180,7 @@ export default function Recipe() {
 
 ## Необязательные части
 
+- `TableCaption`: нативная подпись, которая называет таблицу
 - `TableHead`: секция заголовка для подписей столбцов
 - `TableBody`: секция тела для строк данных
 - `TableFoot`: секция подвала для сводок и итогов
@@ -185,12 +188,13 @@ export default function Recipe() {
 ## Порядок композиции
 
 1. `Table`
-2. `TableHead`
-3. `TableBody`
-4. `TableFoot`
-5. `TableRow`
-6. `TableHeading`
-7. `TableData`
+2. `TableCaption`
+3. `TableHead`
+4. `TableBody`
+5. `TableFoot`
+6. `TableRow`
+7. `TableHeading`
+8. `TableData`
 
 ## Варианты
 

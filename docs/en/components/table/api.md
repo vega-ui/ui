@@ -14,6 +14,7 @@ Also accepts all `<table>` attributes.
 
 ## Child Parts
 
+- `TableCaption`: native `<caption>` that names the table.
 - `TableHead`: semantic header section.
 - `TableBody`: semantic body section.
 - `TableFoot`: semantic footer section.
@@ -26,6 +27,12 @@ Also accepts all `<table>` attributes.
 <!-- AUTO-GENERATED:PART_API:TableBody:start -->
 Also accepts all `<tbody>` attributes.
 <!-- AUTO-GENERATED:PART_API:TableBody:end -->
+
+### `TableCaption`
+
+<!-- AUTO-GENERATED:PART_API:TableCaption:start -->
+Also accepts all `<caption>` attributes.
+<!-- AUTO-GENERATED:PART_API:TableCaption:end -->
 
 ### `TableData`
 
@@ -68,6 +75,7 @@ Also accepts all HTML attributes.
 ## Types
 
 - `TableProps`
+- `TableCaptionProps`
 - `TableHeadProps`
 - `TableBodyProps`
 - `TableFootProps`

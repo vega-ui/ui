@@ -20,6 +20,10 @@ Required. Provide the actual semantic cells for a row.
 
 ## Optional Parts
 
+### `TableCaption`
+
+Names the table with a native `<caption>`. Place it first inside `Table`; it sits above the table, aligned to the start.
+
 ### `TableHead`
 
 Recommended for column labels and accessible column structure.
@@ -35,12 +39,13 @@ Optional footer for totals, summaries, or aggregated values.
 ## Composition Order
 
 1. `Table`
-2. `TableHead`
-3. `TableBody`
-4. `TableFoot`
-5. `TableRow`
-6. `TableHeading`
-7. `TableData`
+2. `TableCaption`
+3. `TableHead`
+4. `TableBody`
+5. `TableFoot`
+6. `TableRow`
+7. `TableHeading`
+8. `TableData`
 
 ## Valid Composition Patterns
 

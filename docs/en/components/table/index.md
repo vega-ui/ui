@@ -13,6 +13,7 @@
 ```tsx
 import {
   Table,
+  TableCaption,
   TableHead,
   TableBody,
   TableRow,
@@ -26,6 +27,7 @@ import {
 ## Exported Types
 
 - `TableProps`
+- `TableCaptionProps`
 - `TableHeadProps`
 - `TableBodyProps`
 - `TableRowProps`
@@ -178,6 +180,7 @@ export default function Recipe() {
 
 ## Optional Parts
 
+- `TableCaption`: native caption that names the table
 - `TableHead`: header section for column labels
 - `TableBody`: body section for data rows
 - `TableFoot`: footer section for summaries or totals
@@ -185,12 +188,13 @@ export default function Recipe() {
 ## Composition Order
 
 1. `Table`
-2. `TableHead`
-3. `TableBody`
-4. `TableFoot`
-5. `TableRow`
-6. `TableHeading`
-7. `TableData`
+2. `TableCaption`
+3. `TableHead`
+4. `TableBody`
+5. `TableFoot`
+6. `TableRow`
+7. `TableHeading`
+8. `TableData`
 
 ## Variants
 
