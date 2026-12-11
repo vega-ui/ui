@@ -289,6 +289,7 @@ describe('Dialog', () => {
         </DialogTest>
       );
       await toBeOpened(r);
+      await expect.poll(() => getContent(r).getAnimations({ subtree: true }).length).toBe(0);
 
       await userEvent.click(r.getByRole('button', { name: 'Submit' }));
 
