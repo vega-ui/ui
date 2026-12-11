@@ -3847,6 +3847,10 @@
     "en": "Callback fired when the selection changes.",
     "ru": "Колбэк, вызываемый при изменении выбора."
   },
+  "Tree.disabled": {
+    "en": "Prevents interaction and removes the tree from the tab order.",
+    "ru": "Запрещает взаимодействие и убирает дерево из порядка обхода по Tab."
+  },
   "Tree.ref": {
     "en": "Ref forwarded to the `<ul role=\"tree\">` element.",
     "ru": "Ref, передаваемый элементу `<ul role=\"tree\">`."

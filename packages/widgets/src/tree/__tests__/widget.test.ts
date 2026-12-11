@@ -300,6 +300,20 @@ describe('Edge Cases', () => {
     expect(widget.state.value).toBeNull()
   })
 
+  it('takes a disabled tree out of the tab order and never opens or selects its nodes', () => {
+    const widget = simulate(treeWidget, { items: files, selection: 'single', disabled: true })
+    const { root, label } = treeWidget.output
+
+    expect(root.render(root.select(widget.state) as never)['aria-disabled']).toBe(true)
+    expect(itemOf(widget.state, 'src')).toMatchObject({ tabIndex: undefined, 'aria-disabled': true })
+    expect(label.render(label.select(widget.state, 'src') as never)['data-disabled']).toBe(true)
+
+    widget.send(pointer.press, { key: 'src', part: TRIGGER })
+    widget.send(pointer.press, { key: 'readme', part: LABEL })
+    expect(widget.state.expanded).toEqual([])
+    expect(widget.state.value).toBeNull()
+  })
+
   it('opens every ancestor of a group the browser reveals for find-in-page', () => {
     const widget = simulate(treeWidget, { items: files })
 

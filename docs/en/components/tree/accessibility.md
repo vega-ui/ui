@@ -39,7 +39,7 @@
 - `Tree` is a `tree`, with `aria-multiselectable` when `multiple` is set. Each `TreeItem` is a `treeitem` with `aria-level`, `aria-posinset` and `aria-setsize`, and each `TreeGroup` is a `group`. `aria-level` comes from the nesting, already in the server HTML. Until an item registers with the tree, `aria-posinset` and `aria-setsize` are left out, and the browser computes them from the nesting of the lists.
 - Only items with a `TreeGroup` get `aria-expanded`, so screen readers announce "collapsed" or "expanded" only where there is something to open. An item learns that it has a `TreeGroup` when the group registers, so in the server HTML only the open items have `aria-expanded`.
 - Items get `aria-selected` only in a tree with selection; in a tree without selection nothing is announced as selected or not selected.
-- Disabled items have `aria-disabled="true"` and are announced as unavailable.
+- Disabled items have `aria-disabled="true"` and are announced as unavailable. A disabled `Tree` has `aria-disabled="true"` too, and so does each of its items.
 - In forced colors, the selected row uses the system `SelectedItem` and `SelectedItemText` colors, and the focus outline uses `Highlight`.
 - `TreeItemTrigger` is `aria-hidden`: the open state is already announced by `aria-expanded` on the item.
 - A closed group is hidden with `hidden="until-found"` and `aria-hidden="true"`, so its items are not in the accessibility tree until it opens. An empty group with `aria-busy` tells assistive technologies that its children are loading.

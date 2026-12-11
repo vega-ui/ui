@@ -56,6 +56,7 @@ const meta = {
       control: 'radio',
       options: ['xs', 'sm', 'md', 'lg', 'xl'] as TreeProps['size'][],
     },
+    disabled: { control: 'boolean' },
   },
   args: {
     'aria-label': 'Files',
