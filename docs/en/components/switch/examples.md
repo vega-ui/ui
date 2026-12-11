@@ -202,6 +202,48 @@ export default function OverlayToggleList() {
 ```
 <!-- /example -->
 
+### Layout/Overlay: the whole row toggles the switch
+
+Each row is a `<label>`, so a click anywhere on it toggles the switch. `Switch` takes `asChild` and renders through a `<span>`, because a label cannot hold another label. The title names the switch through `aria-labelledby`, so the description is read once, as its description.
+
+<!-- example: switch/clickable-row.tsx -->
+```tsx
+import { Switch, SwitchIndicator, SwitchInput, Text } from '@vega-ui/react';
+
+const settings = [
+  { id: 'row-wifi', title: 'Wi-Fi', description: 'Join known networks automatically.', checked: true },
+  { id: 'row-bluetooth', title: 'Bluetooth', description: 'Keep accessories connected.', checked: true },
+  { id: 'row-hotspot', title: 'Personal hotspot', description: 'Share the connection with nearby devices.', checked: false },
+];
+
+export default function ClickableRow() {
+  return (
+    <div style={{ width: '100%', maxWidth: 420, border: '1px solid var(--separator-opaque)', borderRadius: 'var(--radius-4)', background: 'var(--surface-primary)' }}>
+      {settings.map((setting, index) => (
+        <label
+          key={setting.id}
+          style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--spacing-8)', padding: 'var(--spacing-6)', borderBlockStart: index === 0 ? undefined : '1px solid var(--separator-opaque)', cursor: 'pointer' }}
+        >
+          <span style={{ display: 'grid', gap: 'var(--spacing-1)' }}>
+            <Text id={`${setting.id}-title`} fontWeight={500}>{setting.title}</Text>
+            <Text id={`${setting.id}-description`} size={2} style={{ color: 'var(--label-secondary)' }}>
+              {setting.description}
+            </Text>
+          </span>
+          <Switch asChild style={{ flexShrink: 0 }}>
+            <span>
+              <SwitchInput defaultChecked={setting.checked} aria-labelledby={`${setting.id}-title`} aria-describedby={`${setting.id}-description`} />
+              <SwitchIndicator />
+            </span>
+          </Switch>
+        </label>
+      ))}
+    </div>
+  );
+}
+```
+<!-- /example -->
+
 ## Error
 
 ### Error: rule across several switches
