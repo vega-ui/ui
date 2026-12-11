@@ -2,7 +2,6 @@ import { useState } from 'react';
 import {
   Grid,
   GridCell,
-  GridColumnHeader,
   GridRow,
   GridRowGroup,
   Text,
@@ -42,7 +41,7 @@ export default function CustomRangeResolution() {
       >
         <GridRowGroup>
           <GridRow row={0}>
-            {weekdays.map((day, col) => <GridColumnHeader key={day} col={col} excluded>{day}</GridColumnHeader>)}
+            {weekdays.map((day) => <div key={day} role='columnheader'>{day}</div>)}
           </GridRow>
         </GridRowGroup>
         <GridRowGroup>

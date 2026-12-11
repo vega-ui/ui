@@ -4,7 +4,7 @@
 
 ### Basic: date and time with a calendar popover
 
-One field for a date and a time. The calendar picks the day and keeps the typed time, or uses `00:00` while there is no complete time yet. `dateSeparator`, `separator`, and `timeFormat` here are the defaults, shown explicitly; `defaultValue` is a `YYYY-MM-DDTHH:mm` string.
+One field for a date and a time. The calendar picks the day and keeps the typed time, or uses `00:00` while there is no complete time yet. `format` holds the date, the text between the date and the time, and the time; `defaultValue` is a `YYYY-MM-DDTHH:mm` string.
 
 <!-- example: date-time-field/date-and-time-with-a-calendar-popover.tsx -->
 ```tsx
@@ -53,10 +53,7 @@ export default function DateAndTimeWithACalendarPopover({ locale = 'en-US' }: { 
       <Label htmlFor='starts-at'>Webinar starts at</Label>
       <DateTimeField
         locale={locale}
-        dateFormat='dd.MM.yyyy'
-        dateSeparator='.'
-        separator=', '
-        timeFormat='HH:mm'
+        format='dd.MM.yyyy, HH:mm'
         defaultValue='2026-07-15T18:30'
       >
         <DateTimeFieldInput id='starts-at' placeholder='dd.mm.yyyy, hh:mm' aria-describedby='starts-at-hint' />
@@ -115,7 +112,7 @@ export default function DateAndTimeWithACalendarPopover({ locale = 'en-US' }: { 
 
 ### Basic: a calendar with a time button
 
-The day and the time in one popover, as on iOS: picking a day keeps the popover open, and the time button under the calendar shows `DateTimeFieldTime` and opens the wheels in a nested popover. `DateTimeFieldColumn` with `unit='hour'` and `unit='minute'` turns the time and keeps the day, the minutes go by `timeStep`; while the field is empty, the wheels take `today` for the date. `Escape` closes only the wheels and returns the focus to the time button. The button is named by the "Time" label and its own text, so it reads as "Time 18:30". Rows use `<TimeFieldOption><WheelPickerFace /></TimeFieldOption>` as their template, as in `TimeField`.
+The day and the time in one popover, as on iOS: picking a day keeps the popover open, and the time button under the calendar shows `DateTimeFieldTime` and opens the wheels in a nested popover. `DateTimeFieldColumn` with `unit='hour'` and `unit='minute'` turns the time and keeps the day, the minutes go by `step`, 300 seconds; while the field is empty, the wheels take `today` for the date. `Escape` closes only the wheels and returns the focus to the time button. The button is named by the "Time" label and its own text, so it reads as "Time 18:30". Rows use `<TimeFieldOption><WheelPickerFace /></TimeFieldOption>` as their template, as in `TimeField`.
 
 <!-- example: date-time-field/calendar-and-time-wheels.tsx -->
 ```tsx
@@ -173,8 +170,8 @@ export default function CalendarAndTimeWheels() {
       <div style={{ display: 'grid', gap: 'var(--spacing-3)' }}>
         <Label htmlFor='call-starts-at'>Call starts at</Label>
         <DateTimeField
-          dateFormat='dd.MM.yyyy'
-          timeStep={5}
+          format='dd.MM.yyyy, HH:mm'
+          step={300}
           today='2026-07-15'
           value={startsAt}
           onChangeValue={setStartsAt}
@@ -340,7 +337,7 @@ export default function MeetingTimes() {
       <FieldsetLegend>Meeting</FieldsetLegend>
       <div style={{ display: 'grid', gap: 'var(--spacing-3)' }}>
         <Label htmlFor='meeting-start'>Starts</Label>
-        <DateTimeField dateFormat='dd.MM.yyyy' timeStep={15} value={start} onChangeValue={changeStart}>
+        <DateTimeField format='dd.MM.yyyy, HH:mm' step={900} value={start} onChangeValue={changeStart}>
           <DateTimeFieldInput id='meeting-start' placeholder='dd.mm.yyyy, hh:mm' />
           <Popover placement='bottom-end'>
             <PopoverTrigger asChild>
@@ -392,8 +389,8 @@ export default function MeetingTimes() {
       <div style={{ display: 'grid', gap: 'var(--spacing-3)' }}>
         <Label htmlFor='meeting-end'>Ends</Label>
         <DateTimeField
-          dateFormat='dd.MM.yyyy'
-          timeStep={15}
+          format='dd.MM.yyyy, HH:mm'
+          step={900}
           min={start}
           value={end}
           onChangeValue={setEnd}
@@ -529,7 +526,7 @@ export default function SnoozePresets() {
     <div style={{ display: 'grid', gap: 'var(--spacing-8)', width: '100%', maxWidth: 320 }}>
       <div style={{ display: 'grid', gap: 'var(--spacing-3)' }}>
         <Label htmlFor='remind-at'>Remind me at</Label>
-        <DateTimeField dateFormat='dd.MM.yyyy' value={remindAt} onChangeValue={setRemindAt}>
+        <DateTimeField format='dd.MM.yyyy, HH:mm' value={remindAt} onChangeValue={setRemindAt}>
           <DateTimeFieldInput id='remind-at' placeholder='dd.mm.yyyy, hh:mm' />
           <Popover placement='bottom-end'>
             <PopoverTrigger asChild>
@@ -660,7 +657,7 @@ export default function SchedulePostForm() {
     <form onSubmit={onSubmit} onReset={onReset} style={{ display: 'grid', gap: 'var(--spacing-12)', width: '100%', maxWidth: 320 }}>
       <div style={{ display: 'grid', gap: 'var(--spacing-3)' }}>
         <Label htmlFor='publish-at'>Publish at</Label>
-        <DateTimeField dateFormat='dd.MM.yyyy' timeStep={15} min='2026-07-01T00:00' value={publishAt} onChangeValue={setPublishAt}>
+        <DateTimeField format='dd.MM.yyyy, HH:mm' step={900} min='2026-07-01T00:00' value={publishAt} onChangeValue={setPublishAt}>
           <DateTimeFieldInput
             id='publish-at'
             required
@@ -816,7 +813,7 @@ export default function ReschedulingInsideASheet() {
           >
             <div style={{ display: 'grid', gap: 'var(--spacing-3)' }}>
               <Label htmlFor='new-time'>New time</Label>
-              <DateTimeField dateFormat='dd.MM.yyyy' timeStep={15} value={draft} onChangeValue={setDraft}>
+              <DateTimeField format='dd.MM.yyyy, HH:mm' step={900} value={draft} onChangeValue={setDraft}>
                 <DateTimeFieldInput id='new-time' required />
                 <Popover placement='bottom-end'>
                   <PopoverTrigger asChild>
@@ -943,7 +940,7 @@ export default function MaintenanceWindowForm() {
     <form onSubmit={(event) => event.preventDefault()} style={{ display: 'grid', gap: 'var(--spacing-12)', width: '100%', maxWidth: 320 }}>
       <div style={{ display: 'grid', gap: 'var(--spacing-3)' }}>
         <Label htmlFor='maintenance-start'>Maintenance starts</Label>
-        <DateTimeField dateFormat='dd.MM.yyyy'>
+        <DateTimeField format='dd.MM.yyyy, HH:mm'>
           <DateTimeFieldInput
             name='maintenanceStart'
             id='maintenance-start'
@@ -1060,7 +1057,7 @@ export default function LockedExecutionTime() {
   return (
     <div style={{ display: 'grid', gap: 'var(--spacing-3)', width: '100%', maxWidth: 320 }}>
       <Label htmlFor='executed-at'>Executed at</Label>
-      <DateTimeField dateFormat='dd.MM.yyyy' disabled defaultValue='2026-07-15T09:30'>
+      <DateTimeField format='dd.MM.yyyy, HH:mm' disabled defaultValue='2026-07-15T09:30'>
         <DateTimeFieldInput id='executed-at' aria-describedby='executed-at-hint' />
         <Popover placement='bottom-end'>
           <PopoverTrigger asChild>
@@ -1174,7 +1171,7 @@ export default function BusinessHoursWindow() {
       <div style={{ display: 'grid', gap: 'var(--spacing-3)' }}>
         <Label htmlFor='delivery-slot'>Delivery slot</Label>
         <DateTimeField
-          dateFormat='dd.MM.yyyy'
+          format='dd.MM.yyyy, HH:mm'
           min={FIRST_SLOT}
           max={LAST_SLOT}
          
@@ -1243,7 +1240,7 @@ export default function BusinessHoursWindow() {
 
 ### Edge: quarter-hour steps
 
-`timeStep` sets how far `ArrowUp` and `ArrowDown` move the minutes under the caret, wrapping from `45` to `00` without changing the hour. On the hours the arrows still move by one, like a native `datetime-local` input with `step`. Typed minutes are kept as typed.
+`step` is in seconds, like a native `datetime-local` input: `900` makes `ArrowUp` and `ArrowDown` move the minutes under the caret by 15, wrapping from `45` to `00` without changing the hour. The hours still move by one, as 900 seconds is not a whole number of hours. A typed time off the quarter hour is kept as typed and makes the input invalid, like a native `stepMismatch`.
 
 <!-- example: date-time-field/quarter-hour-steps.tsx -->
 ```tsx
@@ -1288,7 +1285,7 @@ export default function QuarterHourSteps() {
   return (
     <div style={{ display: 'grid', gap: 'var(--spacing-3)', width: '100%', maxWidth: 320 }}>
       <Label htmlFor='pickup-time'>Pickup</Label>
-      <DateTimeField dateFormat='dd.MM.yyyy' timeStep={15} defaultValue='2026-07-15T12:45'>
+      <DateTimeField format='dd.MM.yyyy, HH:mm' step={900} defaultValue='2026-07-15T12:45'>
         <DateTimeFieldInput id='pickup-time' aria-describedby='pickup-time-hint' />
         <Popover placement='bottom-end'>
           <PopoverTrigger asChild>
@@ -1345,7 +1342,7 @@ export default function QuarterHourSteps() {
 
 ### Edge: seconds precision
 
-`timeFormat='HH:mm:ss'` adds a seconds segment; the value then has seconds too, and `min` and `max` can include them.
+`ss` in `format` adds a seconds segment; the value then has seconds too, and `min` and `max` can include them. With `ss` the default `step` is `1`, so every second is taken, as on a native `datetime-local` input whose step is below a minute.
 
 <!-- example: date-time-field/seconds-precision.tsx -->
 ```tsx
@@ -1395,8 +1392,7 @@ export default function SecondsPrecision() {
       <div style={{ display: 'grid', gap: 'var(--spacing-3)' }}>
         <Label htmlFor='logged-at'>Log entry time</Label>
         <DateTimeField
-          dateFormat='dd.MM.yyyy'
-          timeFormat='HH:mm:ss'
+          format='dd.MM.yyyy, HH:mm:ss'
           min='2026-07-01T00:00:00'
           value={loggedAt}
           onChangeValue={setLoggedAt}
@@ -1514,7 +1510,7 @@ export default function WeekdaysOnly() {
       <div style={{ display: 'grid', gap: 'var(--spacing-3)' }}>
         <Label htmlFor='office-meeting'>Office meeting</Label>
         <DateTimeField
-          dateFormat='dd.MM.yyyy'
+          format='dd.MM.yyyy, HH:mm'
           disabledDates={isWeekend}
         >
           <DateTimeFieldInput

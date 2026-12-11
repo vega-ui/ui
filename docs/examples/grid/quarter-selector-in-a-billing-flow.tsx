@@ -40,14 +40,13 @@ export default function QuarterSelectorInABillingFlow() {
           wrap='horizontal'
           value={quarter}
           onChangeValue={setQuarter}
-          disabled='2026-Q4'
           defaultActive={initialQuarter}
           style={{ width: '100%' }}
         >
           <GridRowGroup>
             <GridRow row={0}>
               {quarters.map((value, col) => (
-                <GridCell key={value} col={col} value={value} asChild>
+                <GridCell key={value} col={col} value={value} disabled={value === '2026-Q4'} asChild>
                   <GridItem>{value.slice(5)}</GridItem>
                 </GridCell>
               ))}

@@ -1,12 +1,12 @@
 import { describe, expect, it, vi } from 'vitest'
-import { act, browser, focus, lifecycle } from '@vega-ui/core'
+import { act, browser, focus, lifecycle, renderPart } from '@vega-ui/core'
 import { simulate } from '@vega-ui/core/test'
 import { CLOSE_POPOVER, CONTENT, isRendered, popoverWidget } from '../widget'
 
 describe('Critical User Paths', () => {
   it('follows the browser: reports its opens and closes and keeps the children until the closing animations end', () => {
     const onChangeOpen = vi.fn()
-    const popover = simulate(popoverWidget, { role: undefined, onChangeOpen })
+    const popover = simulate(popoverWidget, { onChangeOpen })
 
     popover.observe({ shown: true }).send(browser.toggle, { part: CONTENT, to: true })
     expect(onChangeOpen).toHaveBeenLastCalledWith(true)
@@ -24,7 +24,7 @@ describe('Critical User Paths', () => {
 
 describe('Edge Cases', () => {
   it('waits again for a closing animation the connection lost', () => {
-    const popover = simulate(popoverWidget, { role: undefined })
+    const popover = simulate(popoverWidget, {})
     popover.observe({ shown: true }).send(browser.toggle, { part: CONTENT, to: true })
     popover.observe({ shown: false }).send(browser.toggle, { part: CONTENT, to: false })
 
@@ -35,7 +35,7 @@ describe('Edge Cases', () => {
   })
 
   it('keeps the children between the hide and its toggle event, so a closing popover does not empty for a frame', () => {
-    const popover = simulate(popoverWidget, { role: undefined })
+    const popover = simulate(popoverWidget, {})
     popover.observe({ shown: true }).send(browser.toggle, { part: CONTENT, to: true })
 
     popover.observe({ shown: false })
@@ -46,7 +46,7 @@ describe('Edge Cases', () => {
   })
 
   it('keeps the children when it reopens during the closing animation and that animation ends late', () => {
-    const popover = simulate(popoverWidget, { role: undefined })
+    const popover = simulate(popoverWidget, {})
     popover.observe({ shown: true }).send(browser.toggle, { part: CONTENT, to: true })
     popover.observe({ shown: false }).send(browser.toggle, { part: CONTENT, to: false })
     popover.observe({ shown: true }).send(browser.toggle, { part: CONTENT, to: true }).send(browser.animationEnd, { part: CONTENT })
@@ -56,20 +56,20 @@ describe('Edge Cases', () => {
   })
 
   it('hides itself on a close request only when no parent controls open, so a parent may keep it open', () => {
-    const own = simulate(popoverWidget, { role: undefined, defaultOpen: true })
+    const own = simulate(popoverWidget, { defaultOpen: true })
     own.observe({ shown: true }).send(CLOSE_POPOVER)
     expect(own.actions).toEqual([act.hidePopover(CONTENT)])
 
-    const controlled = simulate(popoverWidget, { role: undefined, open: true })
+    const controlled = simulate(popoverWidget, { open: true })
     controlled.observe({ shown: true }).send(CLOSE_POPOVER)
     expect(controlled.actions).toEqual([])
 
-    controlled.setOptions({ role: undefined, open: false })
+    controlled.setOptions({ open: false })
     expect(controlled.actions).toEqual([act.hidePopover(CONTENT)])
   })
 
   it('returns the focus that a closing popover still holds, as browsers do not for a nested one', () => {
-    const popover = simulate(popoverWidget, { role: undefined })
+    const popover = simulate(popoverWidget, {})
 
     popover.observe({ shown: true }).send(browser.toggle, { part: CONTENT, to: true })
     popover.observe({ shown: false, focusedWithin: true }).send(browser.toggle, { part: CONTENT, to: false })
@@ -81,7 +81,7 @@ describe('Edge Cases', () => {
   })
 
   it('returns the focus that a hidden popover lost before its toggle came, and not the focus the user moves out of an open one', () => {
-    const popover = simulate(popoverWidget, { role: undefined })
+    const popover = simulate(popoverWidget, {})
 
     popover.observe({ shown: true }).send(browser.toggle, { part: CONTENT, to: true })
     popover.send(focus.leave)
@@ -92,10 +92,20 @@ describe('Edge Cases', () => {
   })
 
   it('ignores the toggle of a popover nested in the content', () => {
-    const popover = simulate(popoverWidget, { role: undefined, defaultOpen: true })
+    const popover = simulate(popoverWidget, { defaultOpen: true })
 
     popover.observe({ shown: true }).send(browser.toggle, { to: false })
 
     expect(popover.state.open).toBe(true)
+  })
+})
+
+describe('Accessibility', () => {
+  it('gives the trigger aria-haspopup from a popup role of the content and leaves it off for any other role', () => {
+    const popover = simulate(popoverWidget, {})
+    const popupOf = (role: string | undefined) => renderPart(popoverWidget.output.trigger, popover.observe({ role }).state, undefined).attrs['aria-haspopup']
+
+    expect(['menu', 'listbox', 'tree', 'grid', 'dialog'].map(popupOf)).toEqual(['menu', 'listbox', 'tree', 'grid', 'dialog'])
+    expect(['group', 'alertdialog', undefined].map(popupOf)).toEqual([undefined, undefined, undefined])
   })
 })

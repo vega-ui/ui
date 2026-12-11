@@ -20,7 +20,7 @@ export interface DayPickerCellContextData {
   label: string
 
   /**
-   * Whether the day belongs to the rendered month; overflow days are not.
+   * Whether the day belongs to the rendered month; overflow days are not and are `outsideMonth` items.
    */
   inMonth: boolean
 

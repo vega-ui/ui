@@ -22,7 +22,7 @@ function getYear(key: string) {
 export default function PagedYearsWithOwnButtons() {
   const scrollerRef = useRef<IndexedSnapScrollerApiRef>(null);
   const [page, setPage] = useState(FIRST_YEAR);
-  const [selected, setSelected] = useState<string | null>(null);
+  const [selected, setSelected] = useState('');
 
   const firstYear = getYear(page);
   const lastYear = firstYear + PERIOD - 1;

@@ -16,7 +16,7 @@ Required for trigger-driven usage. Toggles the popover through the native `popov
 
 ### `PopoverContent`
 
-Required. Renders the floating content surface as a native `popover="auto"` element in the top layer, so no portal part is needed. It is always rendered and hidden while closed; its children render only while it is open.
+Required. Renders the floating content surface as a native `popover="auto"` element in the top layer, so no portal part is needed. It is always rendered and hidden while closed; its children render only while it is open. Like a native `<div popover>`, it has no role of its own: set `role` on it, such as `role='dialog'`.
 
 ## Optional Parts
 
@@ -56,11 +56,11 @@ export default function MinimalComposition() {
   const titleId = useId();
 
   return (
-    <Popover role='dialog'>
+    <Popover>
       <PopoverTrigger asChild>
         <Button variant='secondary' appearance='ghost'>Storage · 82% used</Button>
       </PopoverTrigger>
-      <PopoverContent aria-labelledby={titleId}>
+      <PopoverContent role='dialog' aria-labelledby={titleId}>
         <div style={{ display: 'grid', gap: 'var(--spacing-2)', maxWidth: 280 }}>
           <Heading id={titleId} as='h3' size={5} fontWeight={600}>16.4 GB of 20 GB used</Heading>
           <Text size={2} style={{ color: 'var(--label-secondary)' }}>Videos take 11.2 GB. Old exports are removed after 90 days.</Text>

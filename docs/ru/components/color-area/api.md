@@ -7,16 +7,16 @@
 | --- | --- | --- | --- | --- |
 | `disabled` | `boolean` | — | Нет | Отключает оба input области. |
 | `ref` | `Ref<HTMLDivElement>` | — | Нет | Ref на элемент области. |
-| `value` | `string` | — | Нет | Контролируемый цвет в формате нативного `<input type="color">`: `#rrggbb` в нижнем регистре, `#rrggbbaa` с `alpha` или `color(display-p3 r g b)` с `colorSpace="display-p3"`, `''` — «без цвета». Игнорируется внутри `ColorPicker` или `ColorField`, чей цвет меняет часть. |
+| `value` | `string` | — | Нет | Контролируемый цвет: `#rrggbb` в нижнем регистре, как у нативного `<input type="color">`; `#rrggbbaa` с `alpha`, где нативное поле даёт `color(srgb r g b / a)`; или `color(display-p3 r g b)` с `colorSpace="display-p3"`; `''` — «без цвета». Игнорируется внутри `ColorPicker` или `ColorField`, чей цвет меняет часть. |
 | `defaultValue` | `string` | `"#000000"` | Нет | Начальный цвет для неконтролируемого использования, в любом формате `value`. Игнорируется внутри `ColorPicker` или `ColorField`. |
 | `onChangeValue` | `(value: string) => void` | — | Нет | Вызывается с цветом в формате `value`, когда его меняет часть. Внутри `ColorPicker` или `ColorField` используйте их `onChangeValue`. |
 | `alpha` | `boolean` | `false` | Нет | Есть ли у цвета альфа-канал, как атрибут `alpha` нативного поля цвета. Игнорируется внутри `ColorPicker` или `ColorField`. |
-| `colorSpace` | `ColorSpace` | `"srgb"` | Нет | Цветовое пространство значения и каналов, как атрибут `colorspace` нативного поля цвета. Игнорируется внутри `ColorPicker` или `ColorField`. |
+| `colorSpace` | `ColorInputSpace` | `"limited-srgb"` | Нет | Цветовое пространство значения и каналов, как атрибут `colorspace` нативного поля цвета. Игнорируется внутри `ColorPicker` или `ColorField`. |
 
 Также принимает все атрибуты `<div>`.
 <!-- AUTO-GENERATED:ROOT_API:end -->
 
-`value`, `defaultValue`, `onChangeValue`, `alpha` и `colorSpace` работают как у [`ColorPicker`](../color-picker/api.md) и только для области вне `ColorPicker`: значение — `#rrggbb` в нижнем регистре, `#rrggbbaa` с `alpha` или `color(display-p3 r g b)` с `colorSpace="display-p3"`; по умолчанию `defaultValue` — `'#000000'`, `alpha` — `false`, `colorSpace` — `'srgb'`.
+`value`, `defaultValue`, `onChangeValue`, `alpha` и `colorSpace` работают как у [`ColorPicker`](../color-picker/api.md) и только для области вне `ColorPicker`: значение — `#rrggbb` в нижнем регистре, `#rrggbbaa` с `alpha` или `color(display-p3 r g b)` с `colorSpace="display-p3"`; по умолчанию `defaultValue` — `'#000000'`, `alpha` — `false`, `colorSpace` — `'limited-srgb'`.
 
 ## Дочерние части
 
@@ -54,7 +54,7 @@
 
 ## Модель состояния
 
-- Внутри `ColorPicker` область читает и меняет цвет пикера; вне его хранит собственный цвет через `value`, `defaultValue` и `onChangeValue`. Значение в формате нативного `<input type="color">`: `#rrggbb` в нижнем регистре, `#rrggbbaa` с `alpha`.
+- Внутри `ColorPicker` область читает и меняет цвет пикера; вне его хранит собственный цвет через `value`, `defaultValue` и `onChangeValue`. Значение — `#rrggbb` в нижнем регистре, как у нативного `<input type="color">`, или `#rrggbbaa` с `alpha`, где нативное поле даёт `color(srgb r g b / a)`.
 - Область меняет два канала цвета: насыщенность по горизонтали, от `0` в начале до `100` в конце, и яркость вверх, от `0` внизу до `100` вверху. Тон и альфа остаются; фон — квадрат тона.
 - `ColorAreaInput axis='x'` хранит насыщенность, а `axis='y'` — яркость, в целых процентах от `0` до `100`. Изменение одной оси округляет до целого процента и другую.
 - Нажатие основной кнопкой переносит цвет в точку и фокусирует input насыщенности; перетаскивание следует за указателем, в том числе за пределами области, ограничиваясь её краями. В раскладке справа налево насыщенность растёт влево.

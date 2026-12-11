@@ -1,14 +1,20 @@
-import { act, browser, command, controlled, defineWidget, focus, internal, keep, lifecycle, listening, matching, state, Step } from '@vega-ui/core'
+import { act, attributeOf, browser, command, controlled, defineWidget, focus, internal, keep, lifecycle, listening, matching, state, Step } from '@vega-ui/core'
 
 export const CONTENT = 'content'
 
 export const CLOSE_POPOVER = command('closePopover')
 
+const POPUP_ROLES = ['menu', 'listbox', 'tree', 'grid', 'dialog'] as const
+
+type PopupRole = (typeof POPUP_ROLES)[number]
+
+const isPopupRole = (role: string | undefined): role is PopupRole => POPUP_ROLES.some((popup) => popup === role)
+
 export const popoverShape = state({
-  options: { role: undefined as 'listbox' | 'dialog' | undefined },
+  options: {},
   owns: { open: controlled(false) },
   internal: { mounted: internal(false) },
-  observes: { shown: matching(CONTENT, ':popover-open'), focusedWithin: matching(CONTENT, ':focus-within') },
+  observes: { shown: matching(CONTENT, ':popover-open'), focusedWithin: matching(CONTENT, ':focus-within'), role: attributeOf(CONTENT, 'role') },
   parts: [CONTENT],
 })
 
@@ -64,9 +70,14 @@ export const popoverWidget = defineWidget({
   step: [following, closing, toggling, losing, settling],
 
   output: {
+    trigger: popoverShape.part(
+      (state) => [isPopupRole(state.role) ? state.role : undefined] as const,
+      ([popup]) => ({ 'aria-haspopup': popup }),
+    ),
+
     content: popoverShape.part(
-      (state) => [state.shown, state.options.role] as const,
-      ([shown, role]) => ({ popover: 'auto', role, 'data-status': shown ? 'open' : 'close' }),
+      (state) => [state.shown] as const,
+      ([shown]) => ({ popover: 'auto', 'data-status': shown ? 'open' : 'close' }),
     ),
   },
 })

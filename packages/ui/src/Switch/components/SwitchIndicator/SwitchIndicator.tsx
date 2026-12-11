@@ -2,7 +2,7 @@ import { FC, HTMLAttributes } from 'react';
 import style from './style.module.css'
 import { csx } from '@vega-ui/utils';
 
-export type SwitchIndicatorProps = HTMLAttributes<HTMLDivElement>
+export type SwitchIndicatorProps = HTMLAttributes<HTMLSpanElement>
 
 /**
  * A visual indicator element for the `Switch` component that represents
@@ -10,6 +10,6 @@ export type SwitchIndicatorProps = HTMLAttributes<HTMLDivElement>
  */
 export const SwitchIndicator: FC<SwitchIndicatorProps> = ({ className, ...props }) => {
   return (
-    <div className={csx(style.indicator, className)} {...props} />
+    <span className={csx(style.indicator, className)} {...props} />
   )
 }

@@ -10,7 +10,7 @@
 <!-- AUTO-GENERATED:KEYBOARD:start -->
 | Key | Action |
 | --- | --- |
-| <kbd>↑</kbd> / <kbd>↓</kbd> | With the caret in the hours: steps them by one. In the minutes or seconds: steps them by `step` (1 by default). A segment wraps around its range without changing the others. `step={0}` turns stepping off. |
+| <kbd>↑</kbd> / <kbd>↓</kbd> | Moves the segment under the caret to its next value on `step` (seconds, 60 by default and 1 with seconds in the format, counted from `min`) and wraps around its range without changing the others: the minutes by `step / 60`, the hours by `step / 3600` and the seconds by `step`, each when that divides the next unit; a segment the step passes only in whole larger units stays put, and any other step moves by one. By default the hours and the minutes move by one, and the seconds stay, or move by one with seconds in the format. |
 <!-- AUTO-GENERATED:KEYBOARD:end -->
 
 - Keyboard entry remains native text input behavior shaped by the mask.

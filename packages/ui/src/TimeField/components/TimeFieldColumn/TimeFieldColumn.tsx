@@ -7,7 +7,7 @@ import { TimeFieldOptionProvider, useTimeFieldContext } from '../../contexts';
 
 export interface TimeFieldColumnProps extends Omit<WheelPickerColumnProps<string>, 'value' | 'defaultValue' | 'onChangeValue' | 'loop' | 'children'> {
   /**
-   * Part of the time the column turns: the hours 00 to 23, or the minutes or the seconds by `step`.
+   * Part of the time the column turns: the hours, the minutes or the seconds, offering the values `step` reaches from `min` like the arrows.
    * The seconds go with `format="HH:mm:ss"`.
    */
   unit: TimeFieldUnit

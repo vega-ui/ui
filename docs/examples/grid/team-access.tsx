@@ -8,7 +8,6 @@ import {
   CheckboxInput,
   Grid,
   GridCell,
-  GridColumnHeader,
   GridRow,
   GridRowGroup,
   GridRowHeader,
@@ -89,9 +88,9 @@ export default function TeamAccess() {
         <GridRowGroup>
           <GridRow row={-1}>
             {headers.map((header, col) => (
-              <GridColumnHeader key={header} col={col} excluded>
+              <div key={header} role='columnheader'>
                 {col === 0 ? <VisuallyHidden>{header}</VisuallyHidden> : header}
-              </GridColumnHeader>
+              </div>
             ))}
           </GridRow>
         </GridRowGroup>

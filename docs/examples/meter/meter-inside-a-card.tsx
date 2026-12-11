@@ -33,7 +33,7 @@ export default function MeterInsideACard({ locale = 'en-US' }: { locale?: string
                 low={item.limit * 0.75}
                 high={item.limit * 0.9}
                 optimum={0}
-                valueText={summary}
+                aria-valuetext={summary}
                 aria-labelledby={labelId}
                 size='sm'
               >

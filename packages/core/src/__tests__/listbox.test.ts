@@ -1,8 +1,9 @@
 import { describe, expect, it, vi } from 'vitest'
-import { focus, key, mod, timer } from '../input'
+import { focus, key, measure, mod, timer } from '../input'
 import { roving, selection, TYPEAHEAD } from '../fragments'
 import { simulate } from '../test'
 import { defineWidget } from '../widget'
+import { act } from '../step'
 import { fruits, listbox, shape } from './fixtures/listbox'
 
 describe('Critical User Paths', () => {
@@ -128,6 +129,24 @@ describe('Edge Cases', () => {
     simulate(listbox, { items: fruits, mode: 'multiple', defaultValue: ['fig', 'date', 'banana', 'apple'], onChangeValue }).send(key.with(key.a, mod.mod))
 
     expect(onChangeValue).not.toHaveBeenCalled()
+  })
+
+  it('pages by the options that fit in the visible height of a part less one, like a native select with size, and by its page when nothing is measured', () => {
+    const paging = defineWidget({ state: shape, step: [roving({ active: shape.active, strategy: 'activedescendant', page: 3, pageIn: 'root' })] })
+    const widget = simulate(paging, { items: fruits, mode: 'single', defaultActive: 'apple' })
+    const rowAt = (y: number) => ({ rect: { x: 0, y, width: 100, height: 20 } })
+    const fitting = { measured: { name: 'roving.pageForward', parts: { root: { scroll: { top: 0, left: 0, width: 100, height: 200, clientWidth: 100, clientHeight: 70 }, styles: { 'padding-top': '13px', 'padding-bottom': '13px' } } }, items: [['apple', rowAt(0)], ['banana', rowAt(24)]] as const } }
+
+    widget.send(key.pageDown)
+    expect(widget.state.active).toBe('apple')
+    expect(widget.answer).toBe('handled')
+    expect(widget.actions).toEqual([act.measure({ name: 'roving.pageForward', parts: ['root'], items: ['apple', 'banana'], rect: true, scroll: true, styles: ['padding-top', 'padding-bottom'] })])
+
+    widget.send(measure.done, fitting)
+    expect(widget.state.active).toBe('banana')
+
+    widget.send(key.pageUp).send(measure.done, { measured: { name: 'roving.pageBackward', parts: {}, items: [] } })
+    expect(widget.state.active).toBe('apple')
   })
 
   it('leaves the keys it does not know to the browser', () => {

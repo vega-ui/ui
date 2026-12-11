@@ -232,10 +232,11 @@ describe('Grid selection', () => {
       expect(rendered).toEqual([makeKey(0, 0), makeKey(1, 1)]);
     });
     
-    it('changing disabled re-renders only the cells whose state changes', async () => {
-      const r = render(<Harness disabled={[makeKey(0, 0)]} />);
+    it('changing the disabled cells in cells re-renders only the cells whose state changes', async () => {
+      const cellsWith = (disabled: string) => [0, 1, 2].flatMap((row) => [0, 1, 2].map((col) => ({ key: makeKey(row, col), row, col, disabled: makeKey(row, col) === disabled })));
+      const r = render(<Harness cells={cellsWith(makeKey(0, 0))} />);
       
-      const rendered = await measure(() => r.rerender(<Harness disabled={[makeKey(0, 1)]} />));
+      const rendered = await measure(() => r.rerender(<Harness cells={cellsWith(makeKey(0, 1))} />));
       
       expect(rendered).toEqual([makeKey(0, 0), makeKey(0, 1)]);
     });

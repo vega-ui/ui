@@ -15,7 +15,7 @@ Progress bars should usually have visible surrounding text that explains what is
 ## Screen Reader Semantics
 
 - The root uses `role='progressbar'`.
-- Use `valueText` when the plain numeric value is not enough to explain the state.
+- Pass `aria-valuetext` when the plain numeric value is not enough to explain the state.
 - Indeterminate progress still needs descriptive context in surrounding copy.
 
 ## Form Semantics

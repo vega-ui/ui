@@ -39,7 +39,8 @@ function NamedDay() {
 
 - Month and year jumps clamp the day to the length of the target month (February 29 becomes February 28), move to the nearest available day, and stay within `min` / `max`.
 - Navigation only moves focus; the value changes when a day is picked.
-- Excluded or disabled dates are skipped by the arrows and cannot be picked.
+- Disabled dates, from `disabledDates` or the own `disabled` of a day, are skipped by the arrows and cannot be picked.
+- Days of other months (`includeOverflowDays`) are ordinary days: a click selects one and shows its month with the focus on it, while the arrows and the tab stop never land on them; an arrow into another month shows that month.
 
 ## Focus Behavior
 
@@ -74,5 +75,5 @@ When the calendar is used inside field-like wrappers, retest how selection state
 ## Accessibility Risks
 
 - custom date-cell content that hides the date meaning
-- disabled and excluded dates that still appear selectable
+- disabled dates that still appear selectable
 - custom cell templates that weaken keyboard navigation

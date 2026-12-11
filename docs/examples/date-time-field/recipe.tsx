@@ -55,7 +55,7 @@ interface MyDateTimeFieldProps extends DateTimeFieldProps {
 }
 
 export function MyDateTimeField({ id, name, pickerLabel, previousLabel, nextLabel, timeLabel, hoursLabel, minutesLabel, secondsLabel, ...props }: MyDateTimeFieldProps) {
-  const seconds = props.timeFormat === 'HH:mm:ss';
+  const seconds = props.format.includes('ss');
   const timeLabelId = useId();
   const timeButtonId = useId();
 
@@ -139,9 +139,7 @@ export default function Recipe() {
       <MyDateTimeField
         id={id}
         name='startsAt'
-        dateFormat='dd.MM.yyyy'
-        dateSeparator='.'
-        separator=', '
+        format='dd.MM.yyyy, HH:mm'
         defaultValue='2026-07-15T18:30'
         pickerLabel='Choose webinar date and time'
         previousLabel='Previous month'

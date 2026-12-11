@@ -54,13 +54,13 @@ export default function OpacityInPercent() {
         <Label htmlFor='overlay-color'>Image overlay</Label>
         <div style={{ display: 'flex', gap: 'var(--spacing-4)' }}>
           <ColorField alpha value={overlay} onChangeValue={setOverlay} style={{ flex: 1, minWidth: 0 }}>
-            <Popover role='dialog' placement='bottom-start'>
+            <Popover placement='bottom-start'>
               <PopoverTrigger asChild>
                 <ColorFieldTrigger square aria-label='Choose overlay color'>
                   <ColorSwatch size='xs' />
                 </ColorFieldTrigger>
               </PopoverTrigger>
-              <PopoverContent aria-label='Choose overlay color'>
+              <PopoverContent role='dialog' aria-label='Choose overlay color'>
                 <div style={{ display: 'grid', gap: 'var(--spacing-8)', width: 224 }}>
                   <ColorArea style={{ width: '100%' }}>
                     <ColorAreaThumb />

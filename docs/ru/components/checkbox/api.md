@@ -35,7 +35,7 @@
 ### `CheckboxIndicator`
 
 <!-- AUTO-GENERATED:PART_API:CheckboxIndicator:start -->
-Также принимает все атрибуты `<div>`.
+Также принимает все атрибуты `<span>`.
 <!-- AUTO-GENERATED:PART_API:CheckboxIndicator:end -->
 
 ### `CheckboxCheckedIcon`

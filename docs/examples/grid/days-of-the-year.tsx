@@ -4,7 +4,6 @@ import {
   GridCell,
   GridRow,
   GridRowGroup,
-  GridRowHeader,
   Text,
 } from '@vega-ui/react';
 import './examples.css';
@@ -39,9 +38,9 @@ export default function DaysOfTheYear() {
           <GridRowGroup>
             {months.map((month) => (
               <GridRow key={month} row={month}>
-                <GridRowHeader col={0} excluded>
+                <div role='rowheader'>
                   {monthName.format(Date.UTC(year, month, 1))}
-                </GridRowHeader>
+                </div>
                 {Array.from({ length: getDaysInMonth(month) }, (_, index) => (
                   <GridCell key={index} col={index + 1}>{index + 1}</GridCell>
                 ))}

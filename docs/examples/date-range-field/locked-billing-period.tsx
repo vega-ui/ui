@@ -39,7 +39,7 @@ export default function LockedBillingPeriod() {
   return (
     <div style={{ display: 'grid', gap: 'var(--spacing-3)', width: '100%', maxWidth: 320 }}>
       <Label htmlFor='billing-period'>Billing period</Label>
-      <DateRangeField format='dd.MM.yyyy' separator='.' disabled defaultValue={['2026-01-01', '2026-03-31']}>
+      <DateRangeField format='dd.MM.yyyy' disabled defaultValue={['2026-01-01', '2026-03-31']}>
         <DateRangeFieldInput id='billing-period' aria-describedby='billing-period-hint' />
         <Popover placement='bottom-end'>
           <PopoverTrigger asChild>

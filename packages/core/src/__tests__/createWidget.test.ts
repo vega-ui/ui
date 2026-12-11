@@ -55,6 +55,21 @@ describe('Critical User Paths', () => {
     expect(widget.render(listbox.output.option, 'apple')).toMatchObject({ 'data-active': true })
   })
 
+  it('renders a part for a key from the item data the caller passes in place of the registered one', () => {
+    const flagged = defineWidget({
+      state: shape,
+      step: [],
+      output: { option: shape.part((state, key, data?: { disabled: boolean }) => [data ? data.disabled : state.collection.disabled.has(key)] as const, ([disabled]) => ({ 'aria-disabled': disabled || undefined })) },
+    })
+    const widget = createWidget(flagged, { items: fruits, mode: 'single' }, { id: 'widget' })
+    const enabled = widget.render(flagged.output.option, 'cherry', { disabled: false })
+
+    expect(enabled).toEqual({ 'aria-disabled': undefined })
+    expect(widget.render(flagged.output.option, 'cherry', { disabled: false })).toBe(enabled)
+    expect(widget.render(flagged.output.option, 'kiwi', { disabled: true })).toEqual({ 'aria-disabled': true })
+    expect(widget.render(flagged.output.option, 'cherry')).toEqual({ 'aria-disabled': true })
+  })
+
   it('hands a changed followed option to the steps, names the changed options, and keeps other option changes silent', () => {
     const followed = state({ options: { page: 0, label: '' }, owns: { count: controlled(0) }, follows: ['page'], internal: { seen: internal([] as (readonly string[] | undefined)[]) } })
     const pager = defineWidget({

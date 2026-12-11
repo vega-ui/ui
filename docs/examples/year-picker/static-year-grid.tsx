@@ -2,7 +2,7 @@ import { Text, YearPicker, YearPickerCell, YearPickerLayout } from '@vega-ui/rea
 import { useState } from 'react';
 
 export default function StaticYearGrid() {
-  const [year, setYear] = useState<string | null>('2026-01-01');
+  const [year, setYear] = useState('2026-01-01');
 
   return (
     <div style={{ display: 'grid', gap: 'var(--spacing-6)', justifyItems: 'start', width: '100%' }}>

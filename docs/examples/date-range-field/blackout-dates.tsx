@@ -69,7 +69,6 @@ export default function BlackoutDates() {
         <Label htmlFor='rental-dates'>Rental dates</Label>
         <DateRangeField
           format='dd.MM.yyyy'
-          separator='.'
           disabledDates={BLACKOUT_DATES}
          
           value={rental}

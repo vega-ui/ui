@@ -32,7 +32,7 @@ import {
   CalendarYearsScrollerContent,
   CalendarYearsGrid,
 } from '../Calendar';
-import { gregorianCalendar, createCalendarSystem, getDateFormat, getDateSeparator } from '@vega-ui/i18n';
+import { gregorianCalendar, createCalendarSystem, getDateFormat } from '@vega-ui/i18n';
 
 const calendars = {
   gregorian: gregorianCalendar,
@@ -133,7 +133,6 @@ const meta = {
   argTypes: {
     size: { control: 'radio', options: ['xs', 'sm', 'md', 'lg', 'xl'] },
     format: { control: 'text' },
-    separator: { control: 'text' },
     min: { control: 'text' },
     max: { control: 'text' },
     locale: { control: 'text' },
@@ -142,12 +141,11 @@ const meta = {
   },
   args: {
     format: getDateFormat(gregorianCalendar),
-    separator: getDateSeparator(gregorianCalendar),
   },
   render: (args) => (
     <FormItem id='date' label='Date'>
       <DateField {...args}>
-        <DateFieldParts id='date' placeholder={args.format} />
+        <DateFieldParts id='date' placeholder={args.format.toUpperCase()} />
       </DateField>
     </FormItem>
   ),
@@ -163,7 +161,7 @@ export const Matrix: Story = {
     <div style={{ display: 'grid', gridTemplateColumns: `repeat(${states.length}, 260px)`, gap: 12, alignItems: 'center' }}>
       {sizes.map((size) => states.map((state) => (
         <DateField key={`${size}-${state.label}`} {...args} size={size} disabled={state.disabled}>
-          <DateFieldParts aria-label={`${size} / ${state.label}`} aria-invalid={state.invalid} placeholder={args.format} />
+          <DateFieldParts aria-label={`${size} / ${state.label}`} aria-invalid={state.invalid} placeholder={args.format.toUpperCase()} />
         </DateField>
       )))}
     </div>
@@ -175,8 +173,8 @@ export const Locales: Story = {
     <div style={{ display: 'flex', flexWrap: 'wrap', gap: 24 }}>
       {locales.map((locale) => (
         <FormItem key={locale} id={locale} label={locale}>
-          <DateField {...args} locale={locale} format={getDateFormat(gregorianCalendar, locale)} separator={getDateSeparator(gregorianCalendar, locale)}>
-            <DateFieldParts id={locale} placeholder={getDateFormat(gregorianCalendar, locale)} />
+          <DateField {...args} locale={locale} format={getDateFormat(gregorianCalendar, locale)}>
+            <DateFieldParts id={locale} placeholder={getDateFormat(gregorianCalendar, locale).toUpperCase()} />
           </DateField>
         </FormItem>
       ))}
@@ -190,8 +188,8 @@ export const CalendarSystems: Story = {
     <div style={{ display: 'flex', flexWrap: 'wrap', gap: 24 }}>
       {calendarSystems.map(({ name, locale, calendar }) => (
         <FormItem key={name} id={name} label={`${name} (${locale})`}>
-          <DateField {...args} locale={locale} calendar={calendar} format={getDateFormat(calendar, locale)} separator={getDateSeparator(calendar, locale)}>
-            <DateFieldParts id={name} placeholder={getDateFormat(calendar, locale)} />
+          <DateField {...args} locale={locale} calendar={calendar} format={getDateFormat(calendar, locale)}>
+            <DateFieldParts id={name} placeholder={getDateFormat(calendar, locale).toUpperCase()} />
           </DateField>
         </FormItem>
       ))}

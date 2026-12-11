@@ -1,4 +1,5 @@
 .title {
+    display: block;
     max-width: 350px;
     overflow: hidden;
     text-overflow: ellipsis;

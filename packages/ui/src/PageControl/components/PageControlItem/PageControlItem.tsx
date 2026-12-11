@@ -44,7 +44,7 @@ export const PageControlItem: FC<PageControlItemProps> = ({
   const { handle, size: _size } = usePageControlInternalContext()
   const register = useItem(handle, index, { disabled: disabled === true })
   const itemRef = useMergeRefs([register, ref])
-  const attrs = useOutput(handle, tabPart, index)
+  const attrs = useOutput(handle, tabPart, index, { disabled: disabled === true })
   const forced = current === undefined ? undefined : currentTabOf(current)
 
   return (

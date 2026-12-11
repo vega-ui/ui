@@ -303,7 +303,7 @@ describe('Calendar', () => {
         const onChangeValue = vi.fn();
         const Pick = () => {
           const { value, changeValue } = useCalendarContext();
-          return <button onClick={() => changeValue('2026-01-20')}>{`Picked ${value ?? 'nothing'}`}</button>;
+          return <button onClick={() => changeValue('2026-01-20')}>{`Picked ${value || 'nothing'}`}</button>;
         };
         const PickingCalendar = (props: ComponentProps<typeof Calendar>) => (
           <Calendar defaultFocusedDate='2026-01-01' onChangeValue={onChangeValue} {...props}>

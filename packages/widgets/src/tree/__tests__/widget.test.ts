@@ -338,10 +338,36 @@ describe('Accessibility', () => {
     expect(itemOf(widget.state, 'readme')['aria-selected']).toBeUndefined()
   })
 
-  it('leaves level, position and set size to the browser until a node is registered', () => {
+  it('renders a node and its label disabled from the data their caller passes, also before the node registers', () => {
     const widget = simulate(treeWidget, { items: files })
+    const { item, label } = treeWidget.output
 
+    expect(item.render(item.select(widget.state, 'unknown', { disabled: true, ancestors: [] }) as never)['aria-disabled']).toBe(true)
+    expect(label.render(label.select(widget.state, 'unknown', { disabled: true }) as never)['data-disabled']).toBe(true)
+  })
+
+  it('renders the level of a node from the ancestors its caller passes and an open node as expanded before it registers, and leaves position and set size until then', () => {
+    const widget = simulate(treeWidget, { items: [], defaultExpanded: ['src'] })
+    const { item, label } = treeWidget.output
+
+    expect(item.render(item.select(widget.state, 'src', { disabled: false, ancestors: [] }))).toMatchObject({ 'aria-level': 1, 'aria-expanded': true, 'aria-setsize': undefined, 'aria-posinset': undefined })
+    expect(item.render(item.select(widget.state, 'button', { disabled: false, ancestors: ['src', 'components'] }))).toMatchObject({ 'aria-level': 3, 'aria-expanded': undefined })
+    expect(label.render(label.select(widget.state, 'src'))['data-expanded']).toBe(true)
     expect(itemOf(widget.state, 'unknown')).toMatchObject({ 'aria-level': undefined, 'aria-setsize': undefined, 'aria-posinset': undefined })
+  })
+
+  it('gives the tab stop before any node registers only to the node of the first selected value when its groups are open, and to none without a value', () => {
+    const { item } = treeWidget.output
+    const rendered = [['src', []], ['components', ['src']], ['button', ['src', 'components']], ['index', ['src']], ['readme', []]] as const
+    const tabStopsOf = (options: Omit<Parameters<typeof treeWidget.shape.create>[0], 'items'>) => {
+      const { state } = simulate(treeWidget, { items: [], defaultExpanded: ['src'], ...options })
+      return rendered.filter(([value, ancestors]) => item.render(item.select(state, value, { disabled: value === 'index', ancestors })).tabIndex === 0).map(([value]) => value)
+    }
+
+    expect(tabStopsOf({})).toEqual([])
+    expect(tabStopsOf({ selection: 'single', defaultValue: 'index' })).toEqual(['index'])
+    expect(tabStopsOf({ selection: 'multiple', defaultValue: ['readme', 'index'] })).toEqual(['readme'])
+    expect(tabStopsOf({ selection: 'multiple', defaultValue: ['button', 'index'] })).toEqual([])
   })
 
   it('marks only an open branch as expanded, even when a leaf is listed in expanded', () => {

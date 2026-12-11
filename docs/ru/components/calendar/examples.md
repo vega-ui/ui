@@ -603,14 +603,14 @@ export default function CalendarInAPopover() {
   };
 
   return (
-    <Popover open={open} onChangeOpen={setOpen} placement='bottom-start' role='dialog'>
+    <Popover open={open} onChangeOpen={setOpen} placement='bottom-start'>
       <PopoverTrigger asChild>
         <Button variant='secondary' appearance='ghost' aria-label={date ? `Due date, ${dateFormat.format(new Date(date))}` : 'Due date'}>
           <Icon size='sm'><CalendarIcon /></Icon>
           {date ? dateFormat.format(new Date(date)) : 'Pick a due date'}
         </Button>
       </PopoverTrigger>
-      <PopoverContent aria-label='Choose a due date'>
+      <PopoverContent role='dialog' aria-label='Choose a due date'>
         <Calendar locale='en-US' value={date} onChangeValue={pick}>
           <CalendarHeader>
             <CalendarPrevButton square aria-label='Previous month'><Icon><ChevronLeftIcon /></Icon></CalendarPrevButton>
@@ -1042,7 +1042,7 @@ export default function BookingWindowAndBlockedDays() {
 
 ### Пограничный случай: дни соседних месяцев
 
-`includeOverflowDays` заполняет пустые ячейки днями предыдущего и следующего месяцев. Они видны, но их нельзя выбрать; шаблон дня стилизует их через `inMonth`.
+`includeOverflowDays` заполняет пустые ячейки днями предыдущего и следующего месяцев. Это обычные дни, приглушённые через `data-outside-month`: щелчок выбирает их и показывает их месяц, а стрелки движутся по датам и не останавливаются на приглушённом дне.
 
 <!-- example: calendar/overflow-days.tsx -->
 ```tsx
@@ -1072,17 +1072,8 @@ import {
   CalendarYearsScroller,
   CalendarYearsScrollerContent,
   Icon,
-  useCalendarDayContext,
 } from '@vega-ui/react';
 import { ChevronLeftIcon, ChevronRightIcon } from '@vega-ui/icons';
-
-function OverflowDay() {
-  const { inMonth } = useCalendarDayContext();
-
-  if (inMonth) return <CalendarDay />;
-
-  return <CalendarDay style={{ color: 'var(--label-quaternary)' }} />;
-}
 
 export default function OverflowDays() {
   return (
@@ -1103,7 +1094,7 @@ export default function OverflowDays() {
           <CalendarDaysScroller>
             <CalendarDaysScrollerContent>
               <CalendarWeeks includeOverflowDays>
-                <OverflowDay />
+                <CalendarDay />
               </CalendarWeeks>
             </CalendarDaysScrollerContent>
           </CalendarDaysScroller>

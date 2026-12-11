@@ -37,8 +37,7 @@ import {
   CalendarYearsScrollerContent,
   CalendarYearsGrid,
 } from '../Calendar';
-import { getTimeTemplate } from '@vega-ui/utils';
-import { gregorianCalendar, createCalendarSystem, getDateFormat, getDateSeparator } from '@vega-ui/i18n';
+import { gregorianCalendar, createCalendarSystem, getDateFormat } from '@vega-ui/i18n';
 
 const calendars = {
   gregorian: gregorianCalendar,
@@ -55,8 +54,6 @@ const calendarSystems = [
   { name: 'Buddhist', locale: 'th-TH', calendar: calendars.buddhist },
   { name: 'Islamic', locale: 'ar-SA', calendar: calendars['islamic-umalqura'] },
 ];
-
-const getPlaceholder = (dateFormat: string, timeFormat = 'HH:mm', separator = ', ') => `${dateFormat}${separator}${getTimeTemplate(timeFormat)}`;
 
 const locales = ['en-US', 'de-DE', 'ja-JP', 'fr-FR'];
 const sizes: DateTimeFieldProps['size'][] = ['xs', 'sm', 'md', 'lg', 'xl'];
@@ -165,11 +162,8 @@ const meta = {
   tags: ['autodocs'],
   argTypes: {
     size: { control: 'radio', options: ['xs', 'sm', 'md', 'lg', 'xl'] },
-    dateFormat: { control: 'text' },
-    dateSeparator: { control: 'text' },
-    timeFormat: { control: 'radio', options: ['HH:mm', 'HH:mm:ss'] },
-    timeStep: { control: 'number' },
-    separator: { control: 'text' },
+    format: { control: 'text' },
+    step: { control: 'number' },
     min: { control: 'text' },
     max: { control: 'text' },
     locale: { control: 'text' },
@@ -177,13 +171,12 @@ const meta = {
     disabled: { control: 'boolean' },
   },
   args: {
-    dateFormat: getDateFormat(gregorianCalendar),
-    dateSeparator: getDateSeparator(gregorianCalendar),
+    format: `${getDateFormat(gregorianCalendar)}, HH:mm`,
   },
   render: (args) => (
     <FormItem id='date-time' label='Date and time'>
       <DateTimeField {...args}>
-        <DateTimeFieldParts seconds={args.timeFormat === 'HH:mm:ss'} id='date-time' placeholder={getPlaceholder(args.dateFormat, args.timeFormat, args.separator)} />
+        <DateTimeFieldParts seconds={args.format.includes('ss')} id='date-time' placeholder={args.format.toUpperCase()} />
       </DateTimeField>
     </FormItem>
   ),
@@ -199,7 +192,7 @@ export const Matrix: Story = {
     <div style={{ display: 'grid', gridTemplateColumns: `repeat(${states.length}, 280px)`, gap: 12, alignItems: 'center' }}>
       {sizes.map((size) => states.map((state) => (
         <DateTimeField key={`${size}-${state.label}`} {...args} size={size} disabled={state.disabled}>
-          <DateTimeFieldParts seconds={args.timeFormat === 'HH:mm:ss'} aria-label={`${size} / ${state.label}`} aria-invalid={state.invalid} placeholder={getPlaceholder(args.dateFormat, args.timeFormat, args.separator)} />
+          <DateTimeFieldParts seconds={args.format.includes('ss')} aria-label={`${size} / ${state.label}`} aria-invalid={state.invalid} placeholder={args.format.toUpperCase()} />
         </DateTimeField>
       )))}
     </div>
@@ -211,8 +204,8 @@ export const Locales: Story = {
     <div style={{ display: 'flex', flexWrap: 'wrap', gap: 24 }}>
       {locales.map((locale) => (
         <FormItem key={locale} id={locale} label={locale}>
-          <DateTimeField {...args} locale={locale} dateFormat={getDateFormat(gregorianCalendar, locale)} dateSeparator={getDateSeparator(gregorianCalendar, locale)}>
-            <DateTimeFieldParts seconds={args.timeFormat === 'HH:mm:ss'} id={locale} placeholder={getPlaceholder(getDateFormat(gregorianCalendar, locale), args.timeFormat, args.separator)} />
+          <DateTimeField {...args} locale={locale} format={`${getDateFormat(gregorianCalendar, locale)}, HH:mm`}>
+            <DateTimeFieldParts id={locale} placeholder={`${getDateFormat(gregorianCalendar, locale)}, HH:mm`.toUpperCase()} />
           </DateTimeField>
         </FormItem>
       ))}
@@ -226,8 +219,8 @@ export const CalendarSystems: Story = {
     <div style={{ display: 'flex', flexWrap: 'wrap', gap: 24 }}>
       {calendarSystems.map(({ name, locale, calendar }) => (
         <FormItem key={name} id={name} label={`${name} (${locale})`}>
-          <DateTimeField {...args} locale={locale} calendar={calendar} dateFormat={getDateFormat(calendar, locale)} dateSeparator={getDateSeparator(calendar, locale)}>
-            <DateTimeFieldParts seconds={args.timeFormat === 'HH:mm:ss'} id={name} placeholder={getPlaceholder(getDateFormat(calendar, locale), args.timeFormat, args.separator)} />
+          <DateTimeField {...args} locale={locale} calendar={calendar} format={`${getDateFormat(calendar, locale)}, HH:mm`}>
+            <DateTimeFieldParts id={name} placeholder={`${getDateFormat(calendar, locale)}, HH:mm`.toUpperCase()} />
           </DateTimeField>
         </FormItem>
       ))}

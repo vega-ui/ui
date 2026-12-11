@@ -112,4 +112,15 @@ describe('Accessibility', () => {
     expect(itemOf(multiple.state, 'bold')).toMatchObject({ 'aria-pressed': true })
     expect(itemOf(multiple.state, 'bold').role).toBeUndefined()
   })
+
+  it('gives its tab stop before any item registers only to the enabled item of the first checked value, and to none without a value', () => {
+    const { item } = toggleGroupWidget.output
+    const tabIndexesOf = (state: GroupState, disabled: readonly string[] = []) => alignments.map((value) => item.render(item.select(state, value, { disabled: disabled.includes(value) })).tabIndex)
+    const multiple = simulate(toggleGroupWidget, { items: [], multiple: true, defaultValue: ['right', 'left'] }).state
+
+    expect(tabIndexesOf(simulate(toggleGroupWidget, { items: [] }).state)).toEqual([-1, -1, -1])
+    expect(tabIndexesOf(simulate(toggleGroupWidget, { items: [], defaultValue: 'center' }).state)).toEqual([-1, 0, -1])
+    expect(tabIndexesOf(multiple)).toEqual([-1, -1, 0])
+    expect(tabIndexesOf(multiple, ['right'])).toEqual([-1, -1, -1])
+  })
 })

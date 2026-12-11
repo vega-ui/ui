@@ -53,7 +53,7 @@ export default function StayNights() {
     <div style={{ display: 'grid', gap: 'var(--spacing-8)', width: '100%', maxWidth: 320 }}>
       <div style={{ display: 'grid', gap: 'var(--spacing-3)' }}>
         <Label htmlFor='stay-nights'>Stay</Label>
-        <DateRangeField format='dd.MM.yyyy' separator='.' value={stay} onChangeValue={setStay}>
+        <DateRangeField format='dd.MM.yyyy' value={stay} onChangeValue={setStay}>
           <DateRangeFieldInput id='stay-nights' placeholder='dd.mm.yyyy – dd.mm.yyyy' aria-describedby='stay-nights-total' />
           <Popover placement='bottom-end'>
             <PopoverTrigger asChild>

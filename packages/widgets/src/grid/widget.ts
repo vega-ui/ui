@@ -5,8 +5,6 @@ import {
   Collection,
   command,
   controlled,
-  Controlled,
-  ControlledOptions,
   createGridLayout,
   defineWidget,
   Entry,
@@ -34,18 +32,17 @@ import {
   Part,
   pointer,
   selection,
+  Selection,
   state,
   Step,
 } from '@vega-ui/core'
-import { createKeyMatcher } from '@vega-ui/utils'
-import { GridKey, GridKeys, GridLayoutCell, GridRangePosition, GridSelection } from './types'
+import { GridKey, GridLayoutCell, GridRangePosition, GridSelection } from './types'
 
 export type GridValue<Key extends GridKey = GridKey> = Key | null | readonly Key[]
 
 export interface GridCellData {
   readonly row: number
   readonly col: number
-  readonly excluded: boolean
   readonly disabled: boolean
   readonly selectable: boolean
 }
@@ -59,8 +56,6 @@ export interface GridBaseOptions<Key extends GridKey> {
   readonly entries: readonly GridEntry<Key>[]
   readonly cells: readonly GridLayoutCell<Key>[] | undefined
   readonly wrap: GridWrap | undefined
-  readonly exclude: GridKeys<Key> | undefined
-  readonly disabled: GridKeys<Key> | undefined
   readonly readOnly: boolean | undefined
   readonly selection: GridSelection | undefined
   readonly min: Key | undefined
@@ -75,8 +70,6 @@ export const gridOptions = <Key extends GridKey>(): GridBaseOptions<Key> => ({
   entries: [],
   cells: undefined,
   wrap: undefined,
-  exclude: undefined,
-  disabled: undefined,
   readOnly: undefined,
   selection: undefined,
   min: undefined,
@@ -94,7 +87,7 @@ export const gridInternal = <Key extends GridKey>() => ({
 })
 
 export interface GridState<Key extends GridKey = GridKey> extends Browser, Identified {
-  readonly options: GridBaseOptions<Key> & ControlledOptions<{ value: Controlled<GridValue<Key>> }>
+  readonly options: GridBaseOptions<Key>
   readonly collection: Collection<Key>
   readonly timers: ReadonlyMap<string, number>
   readonly value: GridValue<Key>
@@ -111,8 +104,8 @@ export interface GridShape<Key extends GridKey = GridKey> extends AnyShape {
 export interface GridLayoutInputs<Key extends GridKey> {
   readonly entries: readonly GridEntry<Key>[]
   readonly cells: readonly GridLayoutCell<Key>[] | undefined
-  readonly exclude: GridKeys<Key> | undefined
   readonly compare: ((first: Key, second: Key) => number) | undefined
+  readonly isExcluded?: (key: Key, disabled: boolean) => boolean
 }
 
 export interface GridLaid<Key extends GridKey> {
@@ -121,7 +114,8 @@ export interface GridLaid<Key extends GridKey> {
   readonly data: ReadonlyMap<Key, GridCellData>
   readonly shown: readonly Key[]
   readonly placeOf: ReadonlyMap<Key, number>
-  isExcluded(key: Key): boolean
+  isExcluded(key: Key, data?: GridCellData): boolean
+  isCellDisabled(key: Key, data?: GridCellData): boolean
 }
 
 export interface GridLayouts<Key extends GridKey> {
@@ -130,7 +124,7 @@ export interface GridLayouts<Key extends GridKey> {
 }
 
 const sameInputs = <Key extends GridKey>(first: GridLayoutInputs<Key>, second: GridLayoutInputs<Key>) =>
-  first.entries === second.entries && first.cells === second.cells && first.exclude === second.exclude && first.compare === second.compare
+  first.entries === second.entries && first.cells === second.cells && first.isExcluded === second.isExcluded && first.compare === second.compare
 
 export const createGridLayouts = <Key extends GridKey>(): GridLayouts<Key> => {
   const byEntries = new WeakMap<readonly GridEntry<Key>[], GridLaid<Key>>()
@@ -143,11 +137,13 @@ export const createGridLayouts = <Key extends GridKey>(): GridLayouts<Key> => {
 
       const data = new Map(inputs.entries.map((entry) => [entry.key, entry.data]))
       const positions = inputs.cells ?? inputs.entries.map((entry) => ({ key: entry.key, row: entry.data.row, col: entry.data.col }))
-      const isExcluded = createKeyMatcher(inputs.exclude)
+      const declared = new Set(inputs.cells?.filter((cell) => cell.disabled).map((cell) => cell.key))
+      const isCellDisabled = (key: Key, own = data.get(key)) => own?.disabled === true || declared.has(key)
+      const isExcluded = (key: Key, own = data.get(key)) => inputs.isExcluded?.(key, isCellDisabled(key, own)) === true
       const layout = createGridLayout({ positions, flags: data, isExcluded, compare: inputs.compare })
       const shown = [...positions].sort((first, second) => first.row - second.row || first.col - second.col).map((cell) => cell.key)
       const placeOf = new Map(shown.map((key, place) => [key, place]))
-      const laid = { inputs, layout, data, shown, placeOf, isExcluded }
+      const laid = { inputs, layout, data, shown, placeOf, isExcluded, isCellDisabled }
       byEntries.set(inputs.entries, laid)
       byCollection.set(layout.collection, laid)
 
@@ -165,11 +161,13 @@ export interface GridRules<State extends GridState<Key>, Key extends GridKey> {
   readonly extension: Field<State, Extension<Key> | null>
   readonly gesture: Field<State, Gesture<Key>>
   readonly layouts: GridLayouts<Key>
+  isDisabled?(state: State, key: Key): boolean
+  isEmpty?(state: State, key: Key): boolean
   next?(state: State, intent: GridIntent, from: Key, found: Key | undefined): Key | undefined
 }
 
 export interface GridWidget<Key extends GridKey = GridKey> {
-  readonly output: { readonly root: Part<GridState<Key>, Key>; readonly cell: Part<GridState<Key>, Key> }
+  readonly output: { readonly root: Part<GridState<Key>, Key>; readonly cell: Part<GridState<Key>, Key, GridCellData> }
   layoutOf(state: GridState<Key>): GridLayout<Key>
   isExcluded(state: GridState<Key>, key: Key): boolean
   isDisabled(state: GridState<Key>, key: Key): boolean
@@ -180,8 +178,9 @@ export interface GridWidget<Key extends GridKey = GridKey> {
 
 export interface GridLogic<State extends GridState<Key>, Key extends GridKey> {
   readonly steps: readonly Step<State, Key>[]
-  readonly output: { readonly root: Part<State, Key>; readonly cell: Part<State, Key> }
+  readonly output: { readonly root: Part<State, Key>; readonly cell: Part<State, Key, GridCellData> }
   readonly invariants: Readonly<Record<string, Invariant<State>>>
+  readonly selection: Selection<State, Key>
   layoutOf(state: State): GridLayout<Key>
   isExcluded(state: State, key: Key): boolean
   isDisabled(state: State, key: Key): boolean
@@ -238,14 +237,6 @@ export const createGridLogic = <State extends GridState<Key>, Key extends GridKe
   const layoutOf = (state: State) => laidOf(state).layout
   const dataOf = (state: State, target: Key) => laidOf(state).data.get(target)
 
-  let matcherFor: { keys: GridKeys<Key> | undefined; matches: (target: Key) => boolean } | undefined
-
-  const matcherOf = (keys: GridKeys<Key> | undefined) => {
-    if (!matcherFor || matcherFor.keys !== keys) matcherFor = { keys, matches: createKeyMatcher(keys) }
-
-    return matcherFor.matches
-  }
-
   const isOutside = (state: State, target: Key) => {
     const { min, max } = state.options
     const { compare } = layoutOf(state)
@@ -254,23 +245,35 @@ export const createGridLogic = <State extends GridState<Key>, Key extends GridKe
     return max !== undefined && compare(target, max) > 0
   }
 
-  const isExcluded = (state: State, target: Key) => layoutOf(state).cells.get(target)?.excluded ?? laidOf(state).isExcluded(target)
+  const isExcluded = (state: State, target: Key, data?: GridCellData) => {
+    if (data !== undefined) return laidOf(state).isExcluded(target, data)
+
+    return layoutOf(state).cells.get(target)?.excluded ?? laidOf(state).isExcluded(target)
+  }
 
   const unitOf = (state: State, target: Key) => state.options.unitOf?.(target) ?? target
 
-  const isDisabled = (state: State, target: Key) => {
+  const isDisabled = (state: State, target: Key, data = dataOf(state, target)) => {
     const owner = unitOf(state, target)
-    return dataOf(state, target)?.disabled === true || matcherOf(state.options.disabled)(owner) || isOutside(state, owner)
+    return laidOf(state).isCellDisabled(target, data) || rules.isDisabled?.(state, owner) === true || isOutside(state, owner)
   }
 
-  const navigable = (state: State, target: Key | undefined): target is Key => target !== undefined && layoutOf(state).cells.get(target)?.excluded === false
+  const navigable = (state: State, target: Key | undefined, data?: GridCellData): target is Key => {
+    if (target === undefined) return false
+    if (data === undefined) return layoutOf(state).cells.get(target)?.excluded === false
 
-  const accepts = (state: State, target: Key) => layoutOf(state).cells.get(target)?.selectable !== false
+    const laid = laidOf(state)
+    const laidOut = laid.inputs.cells === undefined || laid.layout.cells.has(target)
 
-  const selectable = (state: State, target: Key | undefined): target is Key => state.options.selection !== undefined && navigable(state, target) && accepts(state, target) && !isDisabled(state, target)
+    return laidOut && !isExcluded(state, target, data)
+  }
+
+  const accepts = (state: State, target: Key, data = dataOf(state, target)) => data?.selectable !== false
+
+  const selectable = (state: State, target: Key | undefined, data?: GridCellData): target is Key => state.options.selection !== undefined && navigable(state, target, data) && accepts(state, target, data) && !isDisabled(state, target, data)
 
   const keepsSelected = (state: State, target: Key) => {
-    if (state.options.unitOf) return !matcherOf(state.options.disabled)(target) && !isOutside(state, target)
+    if (state.options.unitOf) return rules.isDisabled?.(state, target) !== true && !isOutside(state, target)
 
     return !layoutOf(state).cells.has(target) || selectable(state, target)
   }
@@ -358,8 +361,8 @@ export const createGridLogic = <State extends GridState<Key>, Key extends GridKe
 
   const hasUnit = (state: State, target: Key) => state.options.unitOf?.(target) !== undefined
 
-  const isSelected = (state: State, target: Key): boolean => {
-    const shown = state.options.unitOf ? hasUnit(state, target) : selectable(state, target)
+  const isSelected = (state: State, target: Key, data?: GridCellData): boolean => {
+    const shown = state.options.unitOf ? hasUnit(state, target) : selectable(state, target, data)
     if (!shown) return false
     if (state.options.selection === 'single') return rules.value.get(state) === unitOf(state, target)
 
@@ -376,8 +379,8 @@ export const createGridLogic = <State extends GridState<Key>, Key extends GridKe
     return state.options.selection === 'range' || unitOf(state, other) === unitOf(state, target)
   }
 
-  const unitRangeOf = (state: State, target: Key): GridRangePosition | undefined => {
-    if (!isSelected(state, target)) return undefined
+  const unitRangeOf = (state: State, target: Key, data?: GridCellData): GridRangePosition | undefined => {
+    if (!isSelected(state, target, data)) return undefined
 
     const { shown, placeOf } = laidOf(state)
     const place = placeOf.get(target) ?? 0
@@ -391,13 +394,42 @@ export const createGridLogic = <State extends GridState<Key>, Key extends GridKe
     return undefined
   }
 
-  const rangeOf = (state: State, target: Key): GridRangePosition | undefined => {
-    if (state.options.unitOf) return unitRangeOf(state, target)
+  const rangeOf = (state: State, target: Key, data?: GridCellData): GridRangePosition | undefined => {
+    if (state.options.unitOf) return unitRangeOf(state, target, data)
 
     const edges = select.edges(state)
-    if (!edges || edges[0] === edges[1] || !isSelected(state, target)) return undefined
+    if (!edges || edges[0] === edges[1] || !isSelected(state, target, data)) return undefined
     if (target === edges[0]) return 'start'
     if (target === edges[1]) return 'end'
+
+    return 'between'
+  }
+
+  const isEmpty = (state: State, target: Key) => rules.isEmpty?.(state, target) === true
+
+  const filledInRow = (state: State, target: Key, step: -1 | 1) => {
+    const { shown, placeOf } = laidOf(state)
+    const { cells } = layoutOf(state)
+    const row = cells.get(target)?.row
+
+    for (let place = (placeOf.get(target) ?? 0) + step; place >= 0 && place < shown.length; place += step) {
+      const other = shown[place]
+      if (cells.get(other)?.row !== row) return undefined
+      if (!isEmpty(state, other)) return other
+    }
+
+    return undefined
+  }
+
+  const emptyRangeOf = (state: State, target: Key): GridRangePosition | undefined => {
+    const before = filledInRow(state, target, -1)
+    const after = filledInRow(state, target, 1)
+    if (before === undefined && after === undefined) return undefined
+
+    const left = before === undefined ? undefined : rangeOf(state, before)
+    const right = after === undefined ? undefined : rangeOf(state, after)
+    if (before !== undefined && left !== 'start' && left !== 'between') return undefined
+    if (after !== undefined && right !== 'between' && right !== 'end') return undefined
 
     return 'between'
   }
@@ -500,17 +532,17 @@ export const createGridLogic = <State extends GridState<Key>, Key extends GridKe
     render: ([mode, readOnly]) => ({ role: 'grid', 'aria-multiselectable': mode === 'multiple' || mode === 'range' || undefined, 'aria-readonly': readOnly || undefined }),
   }
 
-  const cell: Part<State, Key> = {
-    select: (state, target) => {
-      const laid = layoutOf(state).cells.get(target)
-      const selectableCell = laid?.selectable ?? true
+  const cell: Part<State, Key, GridCellData> = {
+    select: (state, target, data) => {
+      const empty = isEmpty(state, target)
+      const selectableCell = !empty && accepts(state, target, data)
       const withSelection = state.options.selection !== undefined && selectableCell
 
       return [
-        cellTabIndex(isExcluded(state, target), tabStop(state) === target),
-        withSelection ? isSelected(state, target) : undefined,
-        selectableCell ? isDisabled(state, target) : undefined,
-        rangeOf(state, target),
+        cellTabIndex(isExcluded(state, target, data), tabStop(state) === target),
+        withSelection ? isSelected(state, target, data) : undefined,
+        selectableCell ? isDisabled(state, target, data) : undefined,
+        empty ? emptyRangeOf(state, target) : rangeOf(state, target, data),
       ]
     },
     render: ([tabIndex, selected, disabled, range]) => ({
@@ -540,6 +572,7 @@ export const createGridLogic = <State extends GridState<Key>, Key extends GridKe
     steps: [commands, content, following, moving, entering, pointing, select],
     output: { root, cell },
     invariants,
+    selection: select,
     layoutOf,
     isExcluded,
     isDisabled,
@@ -562,7 +595,7 @@ export const createGrid = <Key extends GridKey = GridKey>() => {
       value: controlled(null as GridValue<Key>),
     },
     internal: gridInternal<Key>(),
-    collection: ({ entries, cells, exclude, compare }) => layouts.layoutFor({ entries, cells, exclude, compare }).layout.collection,
+    collection: ({ entries, cells, compare }) => layouts.layoutFor({ entries, cells, compare }).layout.collection,
   })
 
   const logic = createGridLogic<typeof shape.__snapshot, Key>({

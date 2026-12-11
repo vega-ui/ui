@@ -305,7 +305,7 @@ export default function ProductPage() {
             </li>
           </ul>
 
-          <Accordion multiple defaultOpened={['description']}>
+          <Accordion multiple defaultExpanded={['description']}>
             {details.map((item, index) => (
               <AccordionItem key={item.value} value={item.value}>
                 {index === 0 && <Separator />}

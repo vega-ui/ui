@@ -43,7 +43,7 @@ export const ToggleGroupToggle: FC<ToggleGroupToggleProps & ButtonShape> = ({
   const register = useItem(handle, value, { disabled })
   const toolbar = useToolbarItem<HTMLButtonElement>(disabled)
   const toggleRef = useMergeRefs([register, toolbar.register, ref])
-  const attrs = useOutput(handle, toggleGroupWidget.output.item, value)
+  const attrs = useOutput(handle, toggleGroupWidget.output.item, value, { disabled })
   const merged = handle.merge({ ...attrs, ...toolbar.attrs }, props)
 
   if (asChild) return (

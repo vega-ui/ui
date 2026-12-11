@@ -6,7 +6,7 @@
 
 ## Кратко
 
-`ColorField` — [составной компонент](../../glossary.md#составной-компонент-compound-component) для одного цвета в форме, аналог нативного `<input type="color">`, в который можно ещё и вводить: текстовое поле с маской для hex-цвета и необязательный поповер с пикером. Его значение — как у нативного поля: `#rrggbb` в нижнем регистре или `#rrggbbaa` с `alpha`. Для цветовых частей внутри он также служит [`ColorPicker`](../color-picker/index.md): `ColorSwatch` в триггере показывает цвет, а `ColorArea`, `ColorSlider` или `ColorSwatchPicker` в поповере выбирают его.
+`ColorField` — [составной компонент](../../glossary.md#составной-компонент-compound-component) для одного цвета в форме, аналог нативного `<input type="color">`, в который можно ещё и вводить: текстовое поле с маской для hex-цвета и необязательный поповер с пикером. Его значение — `#rrggbb` в нижнем регистре, как у нативного поля, или `#rrggbbaa` с `alpha`, где нативное поле даёт `color(srgb r g b / a)`, так что значение всегда совпадает с введённым текстом. Для цветовых частей внутри он также служит [`ColorPicker`](../color-picker/index.md): `ColorSwatch` в триггере показывает цвет, а `ColorArea`, `ColorSlider` или `ColorSwatchPicker` в поповере выбирают его.
 
 ## Импорт
 
@@ -50,13 +50,13 @@ import {
 export default function MinimalComposition() {
   return (
     <ColorField defaultValue='#3b82f6' style={{ width: '100%', maxWidth: 240 }}>
-      <Popover role='dialog' placement='bottom-start'>
+      <Popover placement='bottom-start'>
         <PopoverTrigger asChild>
           <ColorFieldTrigger square aria-label='Choose brand color'>
             <ColorSwatch size='xs' />
           </ColorFieldTrigger>
         </PopoverTrigger>
-        <PopoverContent aria-label='Choose brand color'>
+        <PopoverContent role='dialog' aria-label='Choose brand color'>
           <div style={{ display: 'grid', gap: 'var(--spacing-8)', width: 224 }}>
             <ColorArea style={{ width: '100%' }}>
               <ColorAreaThumb />
@@ -121,13 +121,13 @@ interface MyColorFieldProps extends ColorFieldProps {
 export function MyColorField({ id, name, placeholder, pickerLabel, saturationLabel, brightnessLabel, hueLabel, ...props }: MyColorFieldProps) {
   return (
     <ColorField {...props}>
-      <Popover role='dialog' placement='bottom-start'>
+      <Popover placement='bottom-start'>
         <PopoverTrigger asChild>
           <ColorFieldTrigger square aria-label={pickerLabel}>
             <ColorSwatch size='xs' />
           </ColorFieldTrigger>
         </PopoverTrigger>
-        <PopoverContent aria-label={pickerLabel}>
+        <PopoverContent role='dialog' aria-label={pickerLabel}>
           <div style={{ display: 'grid', gap: 'var(--spacing-8)', width: 224 }}>
             <ColorArea style={{ width: '100%' }}>
               <ColorAreaThumb />
@@ -185,7 +185,7 @@ export default function Recipe() {
 ## Порядок композиции
 
 1. `ColorField`
-2. `Popover role='dialog'` перед input: сначала читается образец, за ним его код
+2. `Popover` с `PopoverContent role='dialog'` перед input: сначала читается образец, за ним его код
 3. `PopoverTrigger asChild` с `ColorFieldTrigger` и `ColorSwatch`
 4. `PopoverContent` с цветовыми частями
 5. `ColorFieldInput`

@@ -58,7 +58,7 @@ import { CalendarIcon, ChevronLeftIcon, ChevronRightIcon } from '@vega-ui/icons'
 
 export default function MinimalComposition() {
   return (
-    <DateField format='dd.MM.yyyy' separator='.'>
+    <DateField format='dd.MM.yyyy'>
       <DateFieldInput aria-label='Due date' />
       <Popover placement='bottom-end'>
         <PopoverTrigger asChild>
@@ -119,7 +119,7 @@ export default function MinimalComposition() {
 
 ### Вероятная причина
 
-`format` или `separator` не совпадает с форматом даты в подписях, подсказках и сообщениях валидации.
+`format` не совпадает с форматом даты в подписях, подсказках и сообщениях валидации.
 
 ### Как проверить
 

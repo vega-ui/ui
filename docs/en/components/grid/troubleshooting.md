@@ -8,12 +8,12 @@ The active cell moves in a way that does not match the visible grid.
 
 ### Likely Cause
 
-Wrap mode or exclusion rules do not match the rendered layout.
+Wrap mode or gaps rendered as `GridCell`s do not match the rendered layout.
 
 ### How To Verify
 
 - inspect `wrap`
-- inspect `exclude`
+- inspect which gaps are `GridCell`s and which are plain elements
 - compare the visible matrix to the keyboard path
 
 ### Fix
@@ -109,16 +109,16 @@ The arrow keys land on disabled cells, or a cell that should be blocked can stil
 
 ### Likely Cause
 
-A disabled cell of `Grid` stays focusable by design, so screen reader users hear that it is unavailable; only its selection is blocked. When a blocked cell can be selected, the disabled keys do not match the real keys.
+A disabled cell of `Grid` stays focusable by design, so screen reader users hear that it is unavailable; only its selection is blocked. When a blocked cell can be selected, it has no `disabled`, or its entry in `cells` has a different key.
 
 ### How To Verify
 
-- inspect the `disabled` input and compare it with the `value` of the cells
+- inspect the `disabled` of the `GridCell`s and, with `cells`, the `disabled` of their entries and their keys
 - decide whether the cells should only be unselectable or unreachable too
 
 ### Fix
 
-Pass the correct disabled keys. When the cells should also be skipped by the keyboard, pass the same keys to `exclude` too. `DayPicker`, `MonthPicker`, and `YearPicker` already skip unavailable dates.
+Pass `disabled` to the blocked `GridCell`s, or `disabled: true` in their entries of `cells` for cells that are not rendered. When the cells should also be skipped by the keyboard, render plain elements with `role="gridcell"` and `aria-disabled="true"` instead of `GridCell`s. `DayPicker`, `MonthPicker`, and `YearPicker` already skip unavailable dates.
 
 ## Selection Looks Broken After Reordering Rows
 

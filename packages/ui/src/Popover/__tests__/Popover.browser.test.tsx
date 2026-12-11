@@ -1,6 +1,6 @@
 import { ComponentProps, FC, useState } from 'react';
 import { afterEach, beforeEach, describe, expect, it, onTestFinished, vi } from 'vitest';
-import { cleanup, render, type RenderResult } from '@testing-library/react';
+import { act, cleanup, render, type RenderResult } from '@testing-library/react';
 import { page, userEvent } from 'vitest/browser';
 
 import { Popover } from '../Popover';
@@ -203,9 +203,9 @@ describe('Popover', () => {
 
     it('closes with PopoverClose and returns focus to the trigger', async () => {
       const view = render(
-        <Popover role='dialog'>
+        <Popover>
           <PopoverTrigger data-testid={TESTID_TRIGGER}>{TRIGGER_TEXT}</PopoverTrigger>
-          <PopoverContent data-testid={TESTID_CONTENT} aria-label='Details'>
+          <PopoverContent data-testid={TESTID_CONTENT} role='dialog' aria-label='Details'>
             <PopoverClose>Done</PopoverClose>
           </PopoverContent>
         </Popover>
@@ -383,14 +383,79 @@ describe('Popover', () => {
     });
 
     describe('roles', () => {
-      it('applies role=dialog to floating content when role prop is dialog', async () => {
-        const view = render(<PopoverTest role='dialog' />);
+      it('mirrors the content role in aria-haspopup of the trigger', async () => {
+        const view = render(
+          <Popover>
+            <PopoverTrigger data-testid={TESTID_TRIGGER}>{TRIGGER_TEXT}</PopoverTrigger>
+            <PopoverContent data-testid={TESTID_CONTENT} role='dialog' aria-label='Details'>{CONTENT_TEXT}</PopoverContent>
+          </Popover>,
+        );
+
+        await expect.element(getTrigger(view)).toHaveAttribute('aria-haspopup', 'dialog');
 
         await openByTrigger(view);
         await waitOpened(view);
 
-        await expect.element(view.getByRole('dialog')).toBeInTheDocument();
+        await expect.element(view.getByRole('dialog', { name: 'Details' })).toBeInTheDocument();
+      });
+
+      it('leaves aria-haspopup off when the content role is not a popup role', async () => {
+        const view = render(
+          <Popover>
+            <PopoverTrigger data-testid={TESTID_TRIGGER}>{TRIGGER_TEXT}</PopoverTrigger>
+            <PopoverContent data-testid={TESTID_CONTENT} role='group' aria-label='Details'>{CONTENT_TEXT}</PopoverContent>
+          </Popover>,
+        );
+
+        await expect.element(getContent(view)).toHaveAttribute('role', 'group');
+        await expect.element(getTrigger(view)).not.toHaveAttribute('aria-haspopup');
+      });
+
+      it('follows a new role of the content in the same commit, and when only the content renders again', async () => {
+        const PopoverWith: FC<{ role: string }> = ({ role }) => (
+          <Popover>
+            <PopoverTrigger data-testid={TESTID_TRIGGER}>{TRIGGER_TEXT}</PopoverTrigger>
+            <PopoverContent data-testid={TESTID_CONTENT} role={role} aria-label='Details'>{CONTENT_TEXT}</PopoverContent>
+          </Popover>
+        );
+        const view = render(<PopoverWith role='dialog' />);
         await expect.element(getTrigger(view)).toHaveAttribute('aria-haspopup', 'dialog');
+
+        view.rerender(<PopoverWith role='menu' />);
+        expect(getTrigger(view).getAttribute('aria-haspopup')).toBe('menu');
+
+        let changeRole: (role: string) => void = () => undefined;
+        const OwnRole: FC = () => {
+          const [role, setRole] = useState('dialog');
+          changeRole = setRole;
+          return <PopoverContent role={role} aria-label='Details'>{CONTENT_TEXT}</PopoverContent>;
+        };
+        cleanup();
+        const own = render(
+          <Popover>
+            <PopoverTrigger data-testid={TESTID_TRIGGER}>{TRIGGER_TEXT}</PopoverTrigger>
+            <OwnRole />
+          </Popover>,
+        );
+        await expect.element(getTrigger(own)).toHaveAttribute('aria-haspopup', 'dialog');
+
+        act(() => changeRole('listbox'));
+        await expect.element(getTrigger(own)).toHaveAttribute('aria-haspopup', 'listbox');
+
+        act(() => changeRole('note'));
+        await expect.element(getTrigger(own)).not.toHaveAttribute('aria-haspopup');
+      });
+
+      it('keeps aria-haspopup passed to the trigger over the content role', async () => {
+        const view = render(
+          <Popover>
+            <PopoverTrigger data-testid={TESTID_TRIGGER} aria-haspopup='menu'>{TRIGGER_TEXT}</PopoverTrigger>
+            <PopoverContent data-testid={TESTID_CONTENT} role='dialog' aria-label='Details'>{CONTENT_TEXT}</PopoverContent>
+          </Popover>,
+        );
+
+        await expect.element(getContent(view)).toHaveAttribute('role', 'dialog');
+        await expect.element(getTrigger(view)).toHaveAttribute('aria-haspopup', 'menu');
       });
     });
 

@@ -59,7 +59,14 @@ const tabStopOf = (state: PageControlSnapshot) => {
   return collection.first(state.collection)
 }
 
-export const tabPart = pageControlShape.part((state, key) => [state.active === key, tabStopOf(state) === key] as const, ([selected, focusable]) => tabOf(selected, focusable))
+const isTabStop = (state: PageControlSnapshot, key: number, data?: PageControlItemData) => {
+  if (state.collection.order.length > 0) return tabStopOf(state) === key
+  if (data === undefined || data.disabled) return false
+
+  return state.active === key
+}
+
+export const tabPart = pageControlShape.part((state, key, data?: PageControlItemData) => [state.active === key, isTabStop(state, key, data)] as const, ([selected, focusable]) => tabOf(selected, focusable))
 
 export const pageControlWidget = defineWidget({
   state: pageControlShape,

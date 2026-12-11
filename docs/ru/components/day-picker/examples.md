@@ -26,7 +26,7 @@ export default function OneMonthOfDays() {
 
 ### Контролируемый/с состоянием: выбранный день
 
-`value` и `onChangeValue` делают выбор контролируемым; в одиночном режиме `null` означает «контролируемый, ничего не выбрано» — на это опирается кнопка очистки.
+`value` и `onChangeValue` делают выбор контролируемым; в одиночном режиме `''` означает «контролируемый, ничего не выбрано», как у пустого нативного поля даты, — на это опирается кнопка очистки.
 
 <!-- example: day-picker/selected-day.tsx -->
 ```tsx
@@ -44,7 +44,7 @@ export const locales = ['en-US', 'ru-RU', 'ar-EG', 'he-IL'];
 export default function SelectedDay({ locale = 'en-US' }: { locale?: string }) {
   const dateFormat = new Intl.DateTimeFormat(locale, { dateStyle: 'full', timeZone: 'UTC' });
 
-  const [due, setDue] = useState<string | null>('2026-11-20');
+  const [due, setDue] = useState('2026-11-20');
 
   return (
     <div style={{ display: 'grid', gap: 'var(--spacing-6)', justifyItems: 'start', width: '100%' }}>
@@ -54,7 +54,7 @@ export default function SelectedDay({ locale = 'en-US' }: { locale?: string }) {
         </DayPickerLayout>
       </DayPicker>
       <Text aria-live='polite' style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>Due: {due ? dateFormat.format(new Date(due)) : 'not set'}</Text>
-      <Button size='sm' variant='secondary' appearance='ghost' disabled={due === null} onClick={() => setDue(null)}>Clear due date</Button>
+      <Button size='sm' variant='secondary' appearance='ghost' disabled={due === ''} onClick={() => setDue('')}>Clear due date</Button>
     </div>
   );
 }
@@ -85,7 +85,7 @@ const monthFormat = new Intl.DateTimeFormat('en-US', { month: 'long', year: 'num
 
 export default function VisibleMonthWithOwnNavigation() {
   const [focused, setFocused] = useState('2026-11-01');
-  const [selected, setSelected] = useState<string | null>(null);
+  const [selected, setSelected] = useState('');
 
   const showMonth = (amount: number) => {
     const month = addCalendarMonths(gregorianCalendar, focused, amount);
@@ -213,7 +213,7 @@ export default function SeveralDaysInAForm() {
 
 ### Раскладка/оверлей: два месяца рядом
 
-Один `DayPicker` может содержать несколько раскладок, поэтому диапазон можно выбрать на двух месяцах. Задайте каждой раскладке свой `month` и отдельный `offset`, чтобы индексы строк оставались уникальными во всей сетке; `aria-label` на каждой раскладке называет её месяц для скринридера. `min` и `max` удерживают навигацию с клавиатуры в двух показанных месяцах.
+Один `DayPicker` может содержать несколько раскладок, поэтому диапазон можно выбрать на двух месяцах. Задайте каждой раскладке свой `month` и отдельный `offset`, чтобы индексы строк оставались уникальными во всей сетке; `aria-label` на каждой раскладке называет её месяц для скринридера. Раскладки с заданным `month` остаются на нём, поэтому клавиатура останавливается на краю двух показанных месяцев, как на краю сетки.
 
 <!-- example: day-picker/two-months-side-by-side.tsx -->
 ```tsx
@@ -230,7 +230,7 @@ const monthFormat = new Intl.DateTimeFormat('en-US', { month: 'long', year: 'num
 const rangeFormat = new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' });
 
 export default function TwoMonthsSideBySide() {
-  const [range, setRange] = useState<string[]>([]);
+  const [range, setRange] = useState<[string, string]>(['', '']);
   const [start, end] = range;
 
   return (
@@ -240,8 +240,6 @@ export default function TwoMonthsSideBySide() {
         locale='en-US'
         selection='range'
         defaultFocusedDate={months[0]}
-        min='2026-11-01'
-        max='2026-12-31'
         value={range}
         onChangeValue={setRange}
         style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: 'var(--spacing-16)', width: '100%' }}
@@ -283,14 +281,14 @@ import { useId, useState } from 'react';
 const DAY = 86_400_000;
 const MAX_NIGHTS = 14;
 
-function countNights(start?: string, end?: string) {
+function countNights(start: string, end: string) {
   if (!start || !end) return 0;
 
   return (Date.parse(end) - Date.parse(start)) / DAY;
 }
 
 export default function RangeTooLong() {
-  const [range, setRange] = useState<string[]>(['2026-11-03', '2026-11-24']);
+  const [range, setRange] = useState<[string, string]>(['2026-11-03', '2026-11-24']);
   const messageId = useId();
 
   const [start, end] = range;
@@ -327,7 +325,7 @@ export default function RangeTooLong() {
 
 ### Отключённый: окно бронирования и закрытые дни
 
-`min` и `max` отключают все дни вне окна, а предикат `disabled` закрывает воскресенья и праздник; если закрыты только отдельные дни, подойдёт и массив ISO-дней. Отключённые дни нельзя выбрать или сфокусировать, поэтому правило написано рядом с сеткой и связано через `aria-describedby`.
+`min` и `max` отключают все дни вне окна, а предикат `disabledDates` закрывает воскресенья и праздник; если закрыты только отдельные дни, подойдёт и массив ISO-дней. Отключённые дни нельзя выбрать или сфокусировать, поэтому правило написано рядом с сеткой и связано через `aria-describedby`.
 
 <!-- example: day-picker/booking-window-and-closed-weekdays.tsx -->
 ```tsx
@@ -390,7 +388,7 @@ const persianCalendar = createCalendarSystem('persian');
 const persianMonth = new Intl.DateTimeFormat('fa-IR-u-ca-persian', { month: 'long', year: 'numeric', timeZone: 'UTC' });
 
 export default function MonthOfAnotherCalendarSystem() {
-  const [day, setDay] = useState<string | null>('2026-03-21');
+  const [day, setDay] = useState('2026-03-21');
   const [focusedDate, setFocusedDate] = useState('2026-04-01');
   const month = persianMonth.format(new Date(focusedDate));
 
@@ -410,7 +408,7 @@ export default function MonthOfAnotherCalendarSystem() {
           <DayPickerCell />
         </DayPickerLayout>
       </DayPicker>
-      <Text dir='ltr' lang='en' style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>Stored value: {day ?? 'none'}</Text>
+      <Text dir='ltr' lang='en' style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>Stored value: {day === '' ? 'none' : day}</Text>
     </div>
   );
 }
@@ -419,30 +417,17 @@ export default function MonthOfAnotherCalendarSystem() {
 
 ### Пограничный случай: дни соседних месяцев
 
-`includeOverflowDays` заполняет пустые ячейки днями соседних месяцев. `DayPickerCell` рендерит их отключёнными и исключёнными из выбора; шаблон приглушает их через `inMonth`.
+`includeOverflowDays` заполняет пустые ячейки днями соседних месяцев. Это обычные дни, приглушённые через `data-outside-month`: щелчок выбирает их и показывает их месяц, а диапазон проходит по ним, как по любым дням. Стрелки движутся по датам, поэтому не останавливаются на приглушённом дне: стрелка в другой месяц показывает этот месяц.
 
 <!-- example: day-picker/overflow-days.tsx -->
 ```tsx
-import {
-  DayPicker,
-  DayPickerCell,
-  DayPickerLayout,
-  useDayPickerCellContext,
-} from '@vega-ui/react';
-
-function OverflowDay() {
-  const { inMonth } = useDayPickerCellContext();
-
-  if (inMonth) return <DayPickerCell />;
-
-  return <DayPickerCell style={{ color: 'var(--label-quaternary)' }} />;
-}
+import { DayPicker, DayPickerCell, DayPickerLayout } from '@vega-ui/react';
 
 export default function OverflowDays() {
   return (
-    <DayPicker aria-label='Days' locale='en-US' defaultFocusedDate='2026-02-01'>
+    <DayPicker aria-label='Days' locale='en-US' selection='range' defaultFocusedDate='2026-02-01' defaultValue={['2026-02-23', '2026-03-04']}>
       <DayPickerLayout includeOverflowDays>
-        <OverflowDay />
+        <DayPickerCell />
       </DayPickerLayout>
     </DayPicker>
   );

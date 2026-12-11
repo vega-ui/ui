@@ -79,7 +79,7 @@ export default function ReschedulingInsideASheet() {
           >
             <div style={{ display: 'grid', gap: 'var(--spacing-3)' }}>
               <Label htmlFor='new-time'>New time</Label>
-              <DateTimeField dateFormat='dd.MM.yyyy' timeStep={15} value={draft} onChangeValue={setDraft}>
+              <DateTimeField format='dd.MM.yyyy, HH:mm' step={900} value={draft} onChangeValue={setDraft}>
                 <DateTimeFieldInput id='new-time' required />
                 <Popover placement='bottom-end'>
                   <PopoverTrigger asChild>

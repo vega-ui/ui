@@ -699,6 +699,41 @@ describe('Select', () => {
         expect(getOptionByName(r, LABEL_NSK).getAttribute('aria-selected')).not.toBe('true');
       });
 
+      it('moves by the options that fit in the open list less one with PageDown and PageUp, like a native select with size', async () => {
+        r.unmount();
+        const names = Array.from({ length: 30 }, (_, index) => `Option ${index}`);
+        r = render(
+          <Select>
+            <SelectCombobox data-testid={TESTID_COMBOBOX}>
+              <SelectValue placeholder={PLACEHOLDER} />
+            </SelectCombobox>
+            <SelectListbox data-testid={TESTID_LISTBOX}>
+              {names.map((name) => <SelectOption key={name} value={name}>{name}</SelectOption>)}
+            </SelectListbox>
+          </Select>
+        );
+
+        getCombobox(r).focus();
+        await userEvent.keyboard('{ArrowDown}');
+        await toBeOpened(r);
+        const listbox = getListbox(r);
+        const { paddingTop, paddingBottom } = getComputedStyle(listbox);
+        const top = listbox.getBoundingClientRect().top + listbox.clientTop + parseFloat(paddingTop);
+        const bottom = top + listbox.clientHeight - parseFloat(paddingTop) - parseFloat(paddingBottom);
+        const fitting = names.filter((name) => {
+          const rect = getOptionByName(r, name).getBoundingClientRect();
+          return rect.top >= top - 1 && rect.bottom <= bottom + 1;
+        }).length;
+
+        await userEvent.keyboard('{Home}');
+        await toBeActive(r, names[0]);
+        await userEvent.keyboard('{PageDown}');
+        await toBeActive(r, names[fitting - 1]);
+        await userEvent.keyboard('{PageDown}{PageUp}');
+        await toBeActive(r, names[fitting - 1]);
+        expect(fitting).toBeGreaterThan(2);
+      });
+
       it('drops aria-activedescendant when closed', async () => {
         getCombobox(r).focus();
         await userEvent.keyboard('{ArrowDown}');

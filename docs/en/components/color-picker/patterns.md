@@ -192,7 +192,7 @@ When to use:
 Composition notes:
 
 - Wrap the whole `Popover` in `ColorPicker`, so a `ColorSwatch` in the trigger shows the color.
-- Set `role='dialog'` on the `Popover` and name `PopoverContent`.
+- Set `role='dialog'` on `PopoverContent` and name it.
 - Keep the content compact: an area, a hue slider and a short row of presets. Add a `ColorSwatchPickerItem value=''` when the object may have no color at all.
 
 Trade-offs:
@@ -233,14 +233,14 @@ const presets = [
 export default function ColorPickerInAPopover() {
   return (
     <ColorPicker defaultValue='#6366f1'>
-      <Popover role='dialog' placement='bottom-start'>
+      <Popover placement='bottom-start'>
         <PopoverTrigger asChild>
           <Button size='xs' variant='secondary' appearance='ghost' style={{ gap: 'var(--spacing-3)' }}>
             <ColorSwatch size='xs' />
             Cover color
           </Button>
         </PopoverTrigger>
-        <PopoverContent aria-label='Cover color'>
+        <PopoverContent role='dialog' aria-label='Cover color'>
           <div style={{ display: 'grid', gap: 'var(--spacing-8)', width: 224 }}>
             <ColorArea style={{ width: '100%' }}>
               <ColorAreaThumb />

@@ -215,7 +215,6 @@ export default function Booking() {
               <Label htmlFor={`${id}-stay`}>Check-in – check-out</Label>
               <DateRangeField
                 format='MM/dd/yyyy'
-                separator='/'
                 disabledDates={BOOKED}
                 value={stay}
                 onChangeValue={changeStay}

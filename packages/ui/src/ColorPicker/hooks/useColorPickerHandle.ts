@@ -1,14 +1,13 @@
 import { useWidget, widgetEnvironment } from '../../internals/widget';
 import { useColorPickerContext } from '../contexts';
-import { ColorSpace } from '@vega-ui/utils';
-import { colorWidget } from '@vega-ui/widgets/color';
+import { ColorInputSpace, colorWidget } from '@vega-ui/widgets/color';
 
 export interface ColorPickerHandleOptions {
   /**
-   * Controlled color, in the format of a native `<input type="color">`:
-   * a lowercase `#rrggbb`, `#rrggbbaa` with `alpha`, or
-   * `color(display-p3 r g b)` with `colorSpace="display-p3"`, `''` for no
-   * color. Ignored inside a `ColorPicker` or `ColorField`, whose color the
+   * Controlled color: a lowercase `#rrggbb`, like a native
+   * `<input type="color">`; `#rrggbbaa` with `alpha`, where a native input
+   * gives `color(srgb r g b / a)`; or `color(display-p3 r g b)` with
+   * `colorSpace="display-p3"`; `''` for no color. Ignored inside a `ColorPicker` or `ColorField`, whose color the
    * part changes.
    */
   value?: string
@@ -37,16 +36,16 @@ export interface ColorPickerHandleOptions {
    * Color space of the value and of the channels, like the `colorspace`
    * attribute of a native color input. Ignored inside a `ColorPicker` or
    * `ColorField`.
-   * @default "srgb"
+   * @default "limited-srgb"
    */
-  colorSpace?: ColorSpace
+  colorSpace?: ColorInputSpace
 }
 
 /**
  * Returns the color of the enclosing `ColorPicker`, or a color of the
  * component's own from the given options outside a `ColorPicker`.
  */
-export const useColorPickerHandle = ({ value, defaultValue = '#000000', onChangeValue, alpha = false, colorSpace = 'srgb' }: ColorPickerHandleOptions) => {
+export const useColorPickerHandle = ({ value, defaultValue = '#000000', onChangeValue, alpha = false, colorSpace = 'limited-srgb' }: ColorPickerHandleOptions) => {
   const picker = useColorPickerContext()
   const own = useWidget(colorWidget, { alpha, colorSpace, value, defaultValue, onChangeValue }, widgetEnvironment)
 

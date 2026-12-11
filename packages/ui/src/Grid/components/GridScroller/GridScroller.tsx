@@ -10,7 +10,7 @@ export type GridScrollerProps = IndexedSnapScrollerProps
  * GridScroller integrates IndexedSnapScroller with Grid focus management.
  *
  * When a page snaps into view and the active cell is not on it, the first
- * available (non-excluded) cell of the page becomes the active cell, so the
+ * available cell of the page becomes the active cell, so the
  * keyboard and focus restoration stay on the visible page.
  */
 export const GridScroller: FC<GridScrollerProps> = ({ onScrollSnapChanging: _onScrollSnapChanging, ...props }) => {

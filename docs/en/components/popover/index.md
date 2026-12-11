@@ -47,11 +47,11 @@ export default function MinimalComposition() {
   const titleId = useId();
 
   return (
-    <Popover role='dialog'>
+    <Popover>
       <PopoverTrigger asChild>
         <Button variant='secondary' appearance='ghost'>Storage · 82% used</Button>
       </PopoverTrigger>
-      <PopoverContent aria-labelledby={titleId}>
+      <PopoverContent role='dialog' aria-labelledby={titleId}>
         <div style={{ display: 'grid', gap: 'var(--spacing-2)', maxWidth: 280 }}>
           <Heading id={titleId} as='h3' size={5} fontWeight={600}>16.4 GB of 20 GB used</Heading>
           <Text size={2} style={{ color: 'var(--label-secondary)' }}>Videos take 11.2 GB. Old exports are removed after 90 days.</Text>
@@ -65,7 +65,7 @@ export default function MinimalComposition() {
 
 ## Your Own Component
 
-The minimal composition above shows the parts in place. In an app, compose them once in a file of your own, with your icon set, and import that component everywhere. `MyPopover` passes its props to a `Popover` with `role='dialog'`, renders `trigger` in `PopoverTrigger`, names the content by `title` in its heading, gives the close button its name from `closeLabel`, and puts its children below the heading. See [Component recipes](../../recipes.md).
+The minimal composition above shows the parts in place. In an app, compose them once in a file of your own, with your icon set, and import that component everywhere. `MyPopover` passes its props to `Popover`, renders `trigger` in `PopoverTrigger`, gives `PopoverContent` `role='dialog'` named by `title` in its heading, gives the close button its name from `closeLabel`, and puts its children below the heading. See [Component recipes](../../recipes.md).
 
 <!-- example: popover/recipe.tsx -->
 ```tsx
@@ -83,7 +83,7 @@ import {
 } from '@vega-ui/react';
 import { XIcon } from '@vega-ui/icons';
 
-interface MyPopoverProps extends Omit<PopoverProps, 'role'> {
+interface MyPopoverProps extends PopoverProps {
   trigger: ReactNode
   title: ReactNode
   closeLabel: string
@@ -93,9 +93,9 @@ export function MyPopover({ trigger, title, closeLabel, children, ...props }: My
   const titleId = useId();
 
   return (
-    <Popover role='dialog' {...props}>
+    <Popover {...props}>
       <PopoverTrigger asChild>{trigger}</PopoverTrigger>
-      <PopoverContent aria-labelledby={titleId}>
+      <PopoverContent role='dialog' aria-labelledby={titleId}>
         <div style={{ display: 'grid', gap: 'var(--spacing-4)', width: 280 }}>
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--spacing-8)' }}>
             <Heading id={titleId} as='h3' size={5} fontWeight={600}>{title}</Heading>

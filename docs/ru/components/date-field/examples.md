@@ -51,7 +51,7 @@ export default function TypedDateWithACalendarPopover({ locale = 'en-US' }: { lo
   return (
     <div style={{ display: 'grid', gap: 'var(--spacing-3)', width: '100%', maxWidth: 280 }}>
       <Label htmlFor='due-date'>Payment due</Label>
-      <DateField locale={locale} format='dd.MM.yyyy' separator='.' defaultValue='2026-03-31'>
+      <DateField locale={locale} format='dd.MM.yyyy' defaultValue='2026-03-31'>
         <DateFieldInput id='due-date' placeholder='dd.mm.yyyy' aria-describedby='due-date-hint' />
         <Popover placement='bottom-end'>
           <PopoverTrigger asChild>
@@ -174,7 +174,7 @@ export default function PresetDates() {
     <div style={{ display: 'grid', gap: 'var(--spacing-8)', width: '100%', maxWidth: 360 }}>
       <div style={{ display: 'grid', gap: 'var(--spacing-3)' }}>
         <Label htmlFor='publish-on'>Publish on</Label>
-        <DateField format='dd.MM.yyyy' separator='.' value={publishOn} onChangeValue={setPublishOn}>
+        <DateField format='dd.MM.yyyy' value={publishOn} onChangeValue={setPublishOn}>
           <DateFieldInput id='publish-on' placeholder='dd.mm.yyyy' />
           <Popover placement='bottom-end'>
             <PopoverTrigger asChild>
@@ -323,7 +323,7 @@ export default function StayDates() {
       <FieldsetLegend>Stay</FieldsetLegend>
       <div style={{ display: 'grid', gap: 'var(--spacing-3)' }}>
         <Label htmlFor='check-in'>Check-in</Label>
-        <DateField format='dd.MM.yyyy' separator='.' value={checkIn} onChangeValue={changeCheckIn}>
+        <DateField format='dd.MM.yyyy' value={checkIn} onChangeValue={changeCheckIn}>
           <DateFieldInput id='check-in' placeholder='dd.mm.yyyy' />
           <Popover placement='bottom-end'>
             <PopoverTrigger asChild>
@@ -376,7 +376,6 @@ export default function StayDates() {
         <Label htmlFor='check-out'>Check-out</Label>
         <DateField
           format='dd.MM.yyyy'
-          separator='.'
           min={checkOutMin}
           value={checkOut}
           onChangeValue={setCheckOut}
@@ -507,7 +506,7 @@ export default function InvoiceForm() {
     <form onSubmit={onSubmit} onReset={onReset} style={{ display: 'grid', gap: 'var(--spacing-12)', width: '100%', maxWidth: 320 }}>
       <div style={{ display: 'grid', gap: 'var(--spacing-3)' }}>
         <Label htmlFor='invoice-date'>Invoice date</Label>
-        <DateField format='dd.MM.yyyy' separator='.' value={invoiceDate} onChangeValue={setInvoiceDate}>
+        <DateField format='dd.MM.yyyy' value={invoiceDate} onChangeValue={setInvoiceDate}>
           <DateFieldInput id='invoice-date' required aria-describedby='invoice-date-hint' />
           <Popover placement='bottom-end'>
             <PopoverTrigger asChild>
@@ -644,7 +643,7 @@ export default function DateFieldInsideADialog() {
         <form method='dialog' style={{ display: 'grid', gap: 'var(--spacing-12)', marginBlockStart: 'var(--spacing-8)' }}>
           <div style={{ display: 'grid', gap: 'var(--spacing-3)' }}>
             <Label htmlFor='review-date'>Review date</Label>
-            <DateField format='dd.MM.yyyy' separator='.' min='2026-01-01'>
+            <DateField format='dd.MM.yyyy' min='2026-01-01'>
               <DateFieldInput name='reviewDate' id='review-date' required placeholder='dd.mm.yyyy' />
               <Popover placement='bottom-end'>
                 <PopoverTrigger asChild>
@@ -753,7 +752,7 @@ export default function KeepCalendarOpenAfterPick() {
   return (
     <div style={{ display: 'grid', gap: 'var(--spacing-3)', width: '100%', maxWidth: 280 }}>
       <Label htmlFor='delivery-date'>Delivery date</Label>
-      <DateField format='dd.MM.yyyy' separator='.'>
+      <DateField format='dd.MM.yyyy'>
         <DateFieldInput id='delivery-date' placeholder='dd.mm.yyyy' />
         <Popover placement='bottom-end' open={open} onChangeOpen={setOpen}>
           <PopoverTrigger asChild>
@@ -873,7 +872,7 @@ export default function RenewalForm() {
     <form onSubmit={(event) => event.preventDefault()} style={{ display: 'grid', gap: 'var(--spacing-12)', width: '100%', maxWidth: 280 }}>
       <div style={{ display: 'grid', gap: 'var(--spacing-3)' }}>
         <Label htmlFor='renewal-date'>Renewal date</Label>
-        <DateField format='dd.MM.yyyy' separator='.'>
+        <DateField format='dd.MM.yyyy'>
           <DateFieldInput
             name='renewalDate'
             id='renewal-date'
@@ -990,7 +989,7 @@ export default function LockedContractDate() {
   return (
     <div style={{ display: 'grid', gap: 'var(--spacing-3)', width: '100%', maxWidth: 280 }}>
       <Label htmlFor='signed-on'>Signed on</Label>
-      <DateField format='dd.MM.yyyy' separator='.' disabled defaultValue='2026-01-15'>
+      <DateField format='dd.MM.yyyy' disabled defaultValue='2026-01-15'>
         <DateFieldInput id='signed-on' aria-describedby='signed-on-hint' />
         <Popover placement='bottom-end'>
           <PopoverTrigger asChild>
@@ -1112,7 +1111,7 @@ export default function DisabledByFieldset() {
         <FieldsetLegend>Scheduled shipping</FieldsetLegend>
         <div style={{ display: 'grid', gap: 'var(--spacing-3)' }}>
           <Label htmlFor='ship-on'>Ship on</Label>
-          <DateField format='dd.MM.yyyy' separator='.'>
+          <DateField format='dd.MM.yyyy'>
             <DateFieldInput name='shipOn' id='ship-on' placeholder='dd.mm.yyyy' />
             <Popover placement='bottom-end'>
               <PopoverTrigger asChild>
@@ -1180,7 +1179,7 @@ export default function ReadOnlyDate() {
   return (
     <div style={{ display: 'grid', gap: 'var(--spacing-3)', width: '100%', maxWidth: 280 }}>
       <Label htmlFor='account-created'>Account created</Label>
-      <DateField format='dd.MM.yyyy' separator='.' readOnly defaultValue='2024-09-02'>
+      <DateField format='dd.MM.yyyy' readOnly defaultValue='2024-09-02'>
         <DateFieldInput name='accountCreated' id='account-created' aria-describedby='account-created-hint' />
       </DateField>
       <HelperText id='account-created-hint'>Set by the system. The value is still submitted with the form.</HelperText>
@@ -1250,7 +1249,6 @@ export default function OverflowingAndOutOfRangeDates() {
         <Label htmlFor='campaign-start'>Campaign start</Label>
         <DateField
           format='dd.MM.yyyy'
-          separator='.'
           min={FIRST_DAY}
           max={LAST_DAY}
          
@@ -1374,7 +1372,6 @@ export default function WeekendsUnavailable() {
         <Label htmlFor='delivery-date'>Delivery date</Label>
         <DateField
           format='dd.MM.yyyy'
-          separator='.'
           disabledDates={isWeekend}
         >
           <DateFieldInput
@@ -1487,7 +1484,7 @@ export default function CalendarPopupInAnotherLocale() {
   return (
     <div lang='de-DE' style={{ display: 'grid', gap: 'var(--spacing-3)', width: '100%', maxWidth: 280 }}>
       <Label htmlFor='liefertermin'>Liefertermin</Label>
-      <DateField format='dd.MM.yyyy' separator='.' locale='de-DE'>
+      <DateField format='dd.MM.yyyy' locale='de-DE'>
         <DateFieldInput id='liefertermin' placeholder='TT.MM.JJJJ' aria-describedby='liefertermin-hint' />
         <Popover placement='bottom-end'>
           <PopoverTrigger asChild>

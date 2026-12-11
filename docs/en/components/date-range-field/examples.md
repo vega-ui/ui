@@ -51,7 +51,7 @@ export default function BookingRangeWithACalendarPopover({ locale = 'en-US' }: {
   return (
     <div style={{ display: 'grid', gap: 'var(--spacing-3)', width: '100%', maxWidth: 320 }}>
       <Label htmlFor='stay'>Stay</Label>
-      <DateRangeField locale={locale} format='dd.MM.yyyy' separator='.' defaultValue={['2026-07-10', '2026-07-14']}>
+      <DateRangeField locale={locale} format='dd.MM.yyyy' defaultValue={['2026-07-10', '2026-07-14']}>
         <DateRangeFieldInput id='stay' placeholder='dd.mm.yyyy – dd.mm.yyyy' aria-describedby='stay-hint' />
         <Popover placement='bottom-end'>
           <PopoverTrigger asChild>
@@ -169,7 +169,7 @@ export default function StayNights() {
     <div style={{ display: 'grid', gap: 'var(--spacing-8)', width: '100%', maxWidth: 320 }}>
       <div style={{ display: 'grid', gap: 'var(--spacing-3)' }}>
         <Label htmlFor='stay-nights'>Stay</Label>
-        <DateRangeField format='dd.MM.yyyy' separator='.' value={stay} onChangeValue={setStay}>
+        <DateRangeField format='dd.MM.yyyy' value={stay} onChangeValue={setStay}>
           <DateRangeFieldInput id='stay-nights' placeholder='dd.mm.yyyy – dd.mm.yyyy' aria-describedby='stay-nights-total' />
           <Popover placement='bottom-end'>
             <PopoverTrigger asChild>
@@ -304,7 +304,7 @@ export default function PresetRanges() {
     <div style={{ display: 'grid', gap: 'var(--spacing-8)', width: '100%', maxWidth: 360 }}>
       <div style={{ display: 'grid', gap: 'var(--spacing-3)' }}>
         <Label htmlFor='report-period'>Report period</Label>
-        <DateRangeField format='dd.MM.yyyy' separator='.' value={period} onChangeValue={setPeriod}>
+        <DateRangeField format='dd.MM.yyyy' value={period} onChangeValue={setPeriod}>
           <DateRangeFieldInput id='report-period' placeholder='dd.mm.yyyy – dd.mm.yyyy' />
           <Popover placement='bottom-end'>
             <PopoverTrigger asChild>
@@ -437,7 +437,6 @@ export default function ReportFilter() {
         <Label htmlFor='period'>Reporting period</Label>
         <DateRangeField
           format='dd.MM.yyyy'
-          separator='.'
           rangeSeparator=' - '
           value={period}
           onChangeValue={setPeriod}
@@ -599,7 +598,7 @@ export default function RangeInAFilterDrawer() {
           >
             <div style={{ display: 'grid', gap: 'var(--spacing-3)' }}>
               <Label htmlFor='created'>Created</Label>
-              <DateRangeField format='dd.MM.yyyy' separator='.' value={created} onChangeValue={setCreated}>
+              <DateRangeField format='dd.MM.yyyy' value={created} onChangeValue={setCreated}>
                 <DateRangeFieldInput id='created' placeholder='dd.mm.yyyy – dd.mm.yyyy' />
                 <Popover placement='bottom-end'>
                   <PopoverTrigger asChild>
@@ -729,7 +728,7 @@ export default function CoverageForm() {
     <form onSubmit={(event) => event.preventDefault()} style={{ display: 'grid', gap: 'var(--spacing-12)', width: '100%', maxWidth: 320 }}>
       <div style={{ display: 'grid', gap: 'var(--spacing-3)' }}>
         <Label htmlFor='coverage'>Coverage period</Label>
-        <DateRangeField format='dd.MM.yyyy' separator='.' rangeSeparator=' - '>
+        <DateRangeField format='dd.MM.yyyy' rangeSeparator=' - '>
           <DateRangeFieldInput
             name='coverage'
             id='coverage'
@@ -846,7 +845,7 @@ export default function LockedBillingPeriod() {
   return (
     <div style={{ display: 'grid', gap: 'var(--spacing-3)', width: '100%', maxWidth: 320 }}>
       <Label htmlFor='billing-period'>Billing period</Label>
-      <DateRangeField format='dd.MM.yyyy' separator='.' disabled defaultValue={['2026-01-01', '2026-03-31']}>
+      <DateRangeField format='dd.MM.yyyy' disabled defaultValue={['2026-01-01', '2026-03-31']}>
         <DateRangeFieldInput id='billing-period' aria-describedby='billing-period-hint' />
         <Popover placement='bottom-end'>
           <PopoverTrigger asChild>
@@ -961,7 +960,6 @@ export default function ReversedAndOutOfRangeDates() {
         <Label htmlFor='campaign-dates'>Campaign dates</Label>
         <DateRangeField
           format='dd.MM.yyyy'
-          separator='.'
           rangeSeparator=' - '
           min={FIRST_DAY}
           max={LAST_DAY}
@@ -1106,7 +1104,6 @@ export default function BlackoutDates() {
         <Label htmlFor='rental-dates'>Rental dates</Label>
         <DateRangeField
           format='dd.MM.yyyy'
-          separator='.'
           disabledDates={BLACKOUT_DATES}
          
           value={rental}

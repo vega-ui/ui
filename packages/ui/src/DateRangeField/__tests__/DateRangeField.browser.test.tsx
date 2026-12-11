@@ -59,7 +59,6 @@ const TESTID_CONTENT = 'daterange-popover-content';
 const TESTID_CALENDAR_ROOT = 'daterange-calendar';
 
 const FORMAT = 'dd.MM.yyyy';
-const SEPARATOR = '.';
 const RANGE_SEPARATOR = ' – ';
 
 interface DateRangeFieldTestProps extends Partial<DateRangeFieldProps> {
@@ -78,7 +77,6 @@ const DateRangeFieldTest: FC<DateRangeFieldTestProps> = ({
 }) => (
   <DateRangeField
     format={FORMAT}
-    separator={SEPARATOR}
     rangeSeparator={RANGE_SEPARATOR}
     {...props}
   >

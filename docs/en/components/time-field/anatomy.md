@@ -22,7 +22,7 @@ Renders a `Button` with `aria-haspopup="dialog"`, disabled with the field. Put i
 
 ### `TimeFieldColumn`
 
-Renders a [WheelPickerColumn](../wheel-picker/) of the part of the time its required `unit` names: `hour`, the hours 00 to 23, or `minute` and `second`, the minutes and the seconds by `step`, also the minute of a typed time off the step. A column shows the time of the field, or `min` of an empty one, disables the options outside `min` and `max`, and writes the time it turns to into the input with `input` and `change`, keeping it within the bounds. `unit='second'` goes with `format='HH:mm:ss'`. The columns loop by default. Place them in a `WheelPicker` and name each with `aria-label`; `autoFocus` on the first one moves the focus into the popover when it opens.
+Renders a [WheelPickerColumn](../wheel-picker/) of the part of the time its required `unit` names: `hour`, `minute` or `second`, each with the values its part of `step` reaches from `min`, like the arrows, also the value of a typed time off the step; with the default step of 60 the seconds column offers only the seconds of `min`, `00` without it. A column shows the time of the field, or `min` of an empty one, disables the options outside `min` and `max`, and writes the time it turns to into the input with `input` and `change`, keeping it within the bounds. `unit='second'` goes with `format='HH:mm:ss'`. The columns loop by default. Place them in a `WheelPicker` and name each with `aria-label`; `autoFocus` on the first one moves the focus into the popover when it opens.
 
 The children of a column are required: the template of an option, rendered once per option, usually `<TimeFieldOption><WheelPickerFace /></TimeFieldOption>`. Read the option with `useTimeFieldOptionContext()`: its `unit`, its two-digit `value` and whether it is `disabled`. The column still announces and matches the two-digit value.
 
@@ -74,7 +74,7 @@ export default function WheelsInAPopover() {
   return (
     <div style={{ display: 'grid', gap: 'var(--spacing-3)', width: '100%', maxWidth: 260 }}>
       <Label htmlFor='pickup-time'>Pickup time</Label>
-      <TimeField defaultValue='12:30' min='09:00' max='21:00' step={15}>
+      <TimeField defaultValue='12:30' min='09:00' max='21:00' step={900}>
         <TimeFieldInput id='pickup-time' name='pickupTime' placeholder='hh:mm' />
         <Popover placement='bottom-end'>
           <PopoverTrigger asChild>

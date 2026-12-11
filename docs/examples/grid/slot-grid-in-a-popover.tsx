@@ -5,7 +5,6 @@ import {
   GridCell,
   GridRow,
   GridRowGroup,
-  GridRowHeader,
   Popover,
   PopoverContent,
   PopoverTrigger,
@@ -41,7 +40,7 @@ export default function SlotGridInAPopover() {
           <GridRowGroup>
             {days.map((day, row) => (
               <GridRow key={day} row={row}>
-                <GridRowHeader col={0} excluded>{day}</GridRowHeader>
+                <div role='rowheader'>{day}</div>
                 {times.map((time, col) => (
                   <GridCell key={time} col={col + 1} value={`${day} ${time}`} aria-label={`${day} ${time}`}>
                     {time}

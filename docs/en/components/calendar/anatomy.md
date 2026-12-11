@@ -53,7 +53,7 @@ Optional swiping between months: the scroller holds a `CalendarDaysScrollerConte
 
 ### `CalendarWeeks`
 
-Day grid of a month, week by week: inside `CalendarDaysScrollerContent` the month of the page, right in `CalendarDays` the month of the focused day. Props: `format`, `includeOverflowDays`.
+Day grid of a month, week by week: inside `CalendarDaysScrollerContent` the month of the page, right in `CalendarDays` the month of the focused day. Props: `format`, `includeOverflowDays`. The days of other months that `includeOverflowDays` adds have `data-outside-month` and are selected like any day; without it the empty cells have `data-empty`.
 
 ### `CalendarMonths` / `CalendarMonthsGrid`
 

@@ -13,7 +13,7 @@ export default function StorageUsage() {
         <Text id={labelId} size={2} fontWeight={500}>Cloud storage</Text>
         <Text size={2} style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>{summary}</Text>
       </div>
-      <Meter value={usedGb} max={limitGb} valueText={summary} aria-labelledby={labelId}>
+      <Meter value={usedGb} max={limitGb} aria-valuetext={summary} aria-labelledby={labelId}>
         <MeterTrack />
       </Meter>
     </div>

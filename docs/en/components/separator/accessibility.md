@@ -14,7 +14,8 @@
 
 ## Screen Reader Semantics
 
-- The component renders with `role='separator'`.
+- The component renders a native `<hr>`, which has the implicit `separator` role and a horizontal orientation. A vertical separator adds `aria-orientation='vertical'`.
+- Pass `aria-hidden` (or `role='none'`) to a purely decorative line, for example between the options of a radio group.
 - It communicates structural separation, but not a named region or heading.
 
 ## Form Semantics

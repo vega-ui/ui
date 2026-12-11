@@ -51,7 +51,7 @@ export default function SubmittingAnIsoMonth() {
     <form onSubmit={onSubmit} onReset={onReset} style={{ display: 'grid', gap: 'var(--spacing-12)', width: '100%', maxWidth: 320 }}>
       <div style={{ display: 'grid', gap: 'var(--spacing-3)' }}>
         <Label htmlFor='subscription-start'>Subscription starts</Label>
-        <MonthField format='MM.yyyy' separator='.' value={start} onChangeValue={setStart}>
+        <MonthField format='MM.yyyy' value={start} onChangeValue={setStart}>
           <MonthFieldInput id='subscription-start' required placeholder='mm.yyyy' aria-describedby='subscription-start-hint' />
           <Popover placement='bottom-end'>
             <PopoverTrigger asChild>

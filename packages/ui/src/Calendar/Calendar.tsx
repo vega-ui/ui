@@ -11,7 +11,7 @@ import { PeriodValue } from '@vega-ui/widgets/dates'
 import { useToday } from '../internals/calendar';
 import { CalendarPartsProvider, CalendarProvider, CalendarStateProvider } from './contexts';
 import { CalendarDatesDisabled, CalendarGranularity, CalendarView, CalendarSelection, CalendarValue, CalendarSize, CalendarVariant } from './types';
-import { CalendarValue as CalendarWidgetValue, CLOSE_VIEW, createCalendar, DAYS, FOCUS_DATE, FOCUS_YEAR, NEXT, PICK, PREVIOUS, TOGGLE_VIEW } from '@vega-ui/widgets/calendar';
+import { CLOSE_VIEW, createCalendar, DAYS, FOCUS_DATE, FOCUS_YEAR, NEXT, PICK, PREVIOUS, TOGGLE_VIEW } from '@vega-ui/widgets/calendar';
 import style from './style.module.css';
 
 export interface CalendarProps<SelectionMode extends CalendarSelection = 'single'> extends Omit<HTMLAttributes<HTMLDivElement>, 'onChange' | 'defaultValue'> {
@@ -245,12 +245,13 @@ export const Calendar = <SelectionMode extends CalendarSelection = 'single'>({
     disabled: disabled ?? false,
     yearsPerPage: 12,
     granularity,
+    selection,
     view: _view,
     defaultView,
     onChangeView,
     value,
     defaultValue,
-    onChangeValue: onChangeValue as ((value: CalendarWidgetValue) => void) | undefined,
+    onChangeValue: onChangeValue as ((value: PeriodValue) => void) | undefined,
     focusedDate: parseISODate(focusedDate) ? focusedDate : undefined,
     defaultFocusedDate: parseISODate(defaultFocusedDate) ? defaultFocusedDate : undefined,
     onChangeFocusedDate: (date: string | undefined) => {
@@ -267,18 +268,8 @@ export const Calendar = <SelectionMode extends CalendarSelection = 'single'>({
   const focusesYears = useSnapshot(handle, (state) => widget.focusesOf(state, 'year'))
   const month = focused === undefined ? undefined : getCalendarMonthStart(calendar, focused)
 
-  const current = useSnapshot(handle, widget.valueOf) as CalendarValue<SelectionMode> | undefined
-  const changeValue = useEventCallback((next: CalendarValue<SelectionMode>) => handle.change('value', next))
-
-  const onSelectDay = useEventCallback((day: PeriodValue) => {
-    if (!Array.isArray(day) || selection !== 'range') {
-      changeValue(day as CalendarValue<SelectionMode>)
-      return
-    }
-
-    const [start = '', end = ''] = day
-    changeValue([start, end] as CalendarValue<SelectionMode>)
-  })
+  const current = useSnapshot(handle, widget.valueOf)
+  const changeValue = useEventCallback((next: CalendarValue<CalendarSelection>) => handle.change('value', next))
 
   const changeFocusedDate = useEventCallback((date: string) => void handle.send(createInput(FOCUS_DATE, { value: date })))
   const pick = useEventCallback((date: string) => void handle.send(createInput(PICK, { value: date })))
@@ -299,8 +290,8 @@ export const Calendar = <SelectionMode extends CalendarSelection = 'single'>({
     locale,
     selection,
     readOnly,
-    value: (sanitizeISODates(current) ?? null) as CalendarValue<CalendarSelection>,
-    onChangeValue: onSelectDay as (value: CalendarValue<CalendarSelection>) => void,
+    value: current,
+    onChangeValue: changeValue,
     min: from,
     max: to,
     disabledDates: isDisabled,
@@ -315,8 +306,8 @@ export const Calendar = <SelectionMode extends CalendarSelection = 'single'>({
     autoFocus: focusesMonths,
     selection,
     readOnly,
-    value: (sanitizeISODates(current) ?? null) as CalendarValue<CalendarSelection>,
-    onChangeValue: onSelectDay as (value: CalendarValue<CalendarSelection>) => void,
+    value: current,
+    onChangeValue: changeValue,
     disabledDates: isDisabled,
   }
 

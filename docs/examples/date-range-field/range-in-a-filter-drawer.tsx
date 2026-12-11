@@ -81,7 +81,7 @@ export default function RangeInAFilterDrawer() {
           >
             <div style={{ display: 'grid', gap: 'var(--spacing-3)' }}>
               <Label htmlFor='created'>Created</Label>
-              <DateRangeField format='dd.MM.yyyy' separator='.' value={created} onChangeValue={setCreated}>
+              <DateRangeField format='dd.MM.yyyy' value={created} onChangeValue={setCreated}>
                 <DateRangeFieldInput id='created' placeholder='dd.mm.yyyy – dd.mm.yyyy' />
                 <Popover placement='bottom-end'>
                   <PopoverTrigger asChild>

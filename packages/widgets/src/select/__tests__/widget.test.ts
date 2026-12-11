@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest'
-import { act, browser, focus, key, lifecycle, mod, pointer, renderPart, timer, TYPEAHEAD } from '@vega-ui/core'
+import { act, browser, focus, key, lifecycle, measure, Metrics, mod, pointer, renderPart, timer, TYPEAHEAD } from '@vega-ui/core'
 import { simulate } from '@vega-ui/core/test'
 import { isSelected, ListboxEntry } from '../../listbox'
 import { COMBOBOX, LISTBOX, selectWidget } from '../widget'
@@ -55,7 +55,7 @@ describe('Critical User Paths', () => {
     expect(onChangeValue).toHaveBeenCalledExactlyOnceWith('a')
   })
 
-  it('moves the active option in the open list, skips disabled options and stops at the ends', () => {
+  it('moves the active option in the open list without picking it, skips disabled options and stops at the ends', () => {
     const select = simulate(selectWidget, { ...base, items: [{ key: 'z', data: { value: 'z', label: 'Zeta', disabled: true } }, ...letters] })
 
     select.send(key.arrowDown)
@@ -75,6 +75,7 @@ describe('Critical User Paths', () => {
 
     select.send(key.end)
     expect(select.state.active).toBe('d')
+    expect(select.state.value).toBeNull()
   })
 
   it('opens a closed list on the first option with ArrowUp, on the first and the last with Home and End, and never picks', () => {
@@ -111,23 +112,29 @@ describe('Critical User Paths', () => {
     expect(select.actions).toEqual([HIDE])
   })
 
-  it('moves the active option by ten with PageDown and PageUp and stops at the ends', () => {
+  it('moves the active option with PageDown and PageUp by the options that fit in the listbox less one, by ten when nothing is measured, and stops at the ends', () => {
     const items = Array.from({ length: 15 }, (_, index): ListboxEntry => ({ key: `item${index}`, data: { value: index, label: `Item ${index}` } }))
     const select = simulate(selectWidget, { ...base, items })
+    const rowAt = (y: number): Metrics => ({ rect: { x: 0, y, width: 100, height: 32 } })
+    const fitting = (name: string) => ({ measured: { name, parts: { [LISTBOX]: { scroll: { top: 0, left: 0, width: 100, height: 540, clientWidth: 100, clientHeight: 250 } } }, items: [['item0', rowAt(0)], ['item1', rowAt(36)]] as const } })
+    const unmeasured = (name: string) => ({ measured: { name, parts: {}, items: [] } })
 
     select.send(key.arrowDown).observe({ shown: true })
     expect(select.state.active).toBe('item0')
 
     select.send(key.pageDown)
-    expect(select.state.active).toBe('item10')
+    expect(select.actions).toEqual([act.measure({ name: 'roving.pageForward', parts: [LISTBOX], items: ['item0', 'item1'], rect: true, scroll: true, styles: ['padding-top', 'padding-bottom'] })])
 
-    select.send(key.pageDown)
+    select.send(measure.done, fitting('roving.pageForward'))
+    expect(select.state.active).toBe('item6')
+
+    select.send(key.pageDown).send(measure.done, unmeasured('roving.pageForward'))
     expect(select.state.active).toBe('item14')
 
-    select.send(key.pageUp)
+    select.send(key.pageUp).send(measure.done, unmeasured('roving.pageBackward'))
     expect(select.state.active).toBe('item4')
 
-    select.send(key.pageUp)
+    select.send(key.pageUp).send(measure.done, fitting('roving.pageBackward'))
     expect(select.state.active).toBe('item0')
   })
 

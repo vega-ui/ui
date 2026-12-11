@@ -5,11 +5,11 @@
 <!-- AUTO-GENERATED:ROOT_API:start -->
 | Prop | Type | Default | Required | Description |
 | --- | --- | --- | --- | --- |
-| `value` | `string` | — | No | Controlled color, in the format of a native `<input type="color">`: a lowercase `#rrggbb`, `#rrggbbaa` with `alpha`, or `color(display-p3 r g b)` with `colorSpace="display-p3"`, `''` for no color. Any hex or `color()` text is read; a text that is not a color is black. |
+| `value` | `string` | — | No | Controlled color: a lowercase `#rrggbb`, like a native `<input type="color">`; `#rrggbbaa` with `alpha`, where a native input gives `color(srgb r g b / a)`, kept as hex so a `ColorField` value equals its text; or `color(display-p3 r g b)` with `colorSpace="display-p3"`; `''` for no color. Any hex or `color()` text is read; a text that is not a color is black. |
 | `defaultValue` | `string` | `'#000000'` | No | Initial color for uncontrolled usage, in any format of `value`. |
 | `onChangeValue` | `(value: string) => void` | — | No | Called with the color in the format of `value` when a part changes it. |
 | `alpha` | `boolean` | `false` | No | Whether the color has an alpha channel, like the `alpha` attribute of a native color input: the value carries it, and `ColorSlider channel="alpha"` changes it. Without it every color is opaque. |
-| `colorSpace` | `ColorSpace` | `'srgb'` | No | Color space of the value and of the channels, like the `colorspace` attribute of a native color input: `'srgb'` gives hex values, `'display-p3'` gives `color(display-p3 …)` values with the wider gamut. |
+| `colorSpace` | `ColorInputSpace` | `'limited-srgb'` | No | Color space of the value and of the channels, like the `colorspace` attribute of a native color input: `'limited-srgb'` gives hex values, `'display-p3'` gives `color(display-p3 …)` values with the wider gamut. |
 <!-- AUTO-GENERATED:ROOT_API:end -->
 
 ## Child Parts
@@ -22,7 +22,7 @@
 
 ## State Model
 
-- The root owns one color, shared by every color part inside it. `value`, `defaultValue` and `onChangeValue` use the format of a native `<input type="color">`: a lowercase `#rrggbb`; `#rrggbbaa` with `alpha`; `color(display-p3 r g b)`, and `color(display-p3 r g b / a)` with `alpha`, with `colorSpace="display-p3"`. The `color()` components are rounded to four decimals.
+- The root owns one color, shared by every color part inside it. `value`, `defaultValue` and `onChangeValue` use a lowercase `#rrggbb`, like a native `<input type="color">`; `#rrggbbaa` with `alpha`, where a native input gives `color(srgb r g b / a)`, kept as hex so a `ColorField` value equals its text; and with `colorSpace="display-p3"` `color(display-p3 r g b)`, plus ` / a` with `alpha` when the color is not opaque, like a native input. The `color()` components are rounded to six decimals, as in WebKit.
 - The root reads any hex text, `#rgb`, `#rgba`, `#rrggbb` or `#rrggbbaa`, with or without `#`, and any `color(srgb …)` or `color(display-p3 …)` text, and reports it in its own format: `value='#F80'` shows `#ff8800`, and the next change reports a lowercase hex. A text that is not a color is black, and `''` is no color.
 - `onChangeValue` fires when a part changes the color: a drag, a key or a picked swatch. Changing `value` from outside does not call it.
 - `''` is no color. A `ColorSwatchPickerItem value=''` sets it and `onChangeValue` reports `''`; a `ColorSwatch` then draws no color, struck through, and the area and the sliders keep showing the last color. The next drag or key sets a color again. `value=''` from outside works the same way.

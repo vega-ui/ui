@@ -116,11 +116,11 @@ export default function MinimalComposition({ locale = 'en-US' }: { locale?: stri
 
 ## Edge Cases
 
-- Overflow-day inclusion changes both visual density and selection behavior.
-- Disabled, selected, excluded, and focused dates must remain distinguishable.
-- Keyboard navigation crosses months, so a static layout also changes month unless `min` and `max` keep the focus inside.
+- Overflow days are selectable days of other months: they change the visual density, and a click on one shows its month.
+- Disabled, selected, outside-month, and focused dates must remain distinguishable.
+- Keyboard navigation crosses months while a layout follows the focused day: a `DayPickerLayout` without `month` or a `DayPickerScroller`. Layouts with a given `month` only show their months, so the keyboard stops at the edge of the shown days and never lands on a day of another month.
 - Without `today`, today is read after hydration, so the server renders no days unless `today`, `defaultFocusedDate`, or a selection is passed.
-- Cell keys (`value`, `min`, `max`, `disabled`, `focusedDate`, `today`) are `YYYY-MM-DD` days in every calendar system; only the grid shape and labels follow `calendar`.
+- Cell keys (`value`, `min`, `max`, `disabledDates`, `focusedDate`, `today`) are `YYYY-MM-DD` days in every calendar system; only the grid shape and labels follow `calendar`.
 
 ## Common Mistakes
 

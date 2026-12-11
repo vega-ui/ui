@@ -34,12 +34,6 @@ export interface ProgressProps extends HTMLAttributes<HTMLDivElement> {
   value?: number
 
   /**
-   * Visually hidden accessible label for screen readers,
-   * describing the current value (e.g., "60% complete").
-   */
-  valueText?: string
-  
-  /**
    * Shows a looping animation instead of the fill, for work whose amount is not known yet.
    * The value is not announced while it is on.
    */
@@ -54,7 +48,6 @@ export const Progress: FC<ProgressProps> = ({
   min = 0,
   max = 100,
   value,
-  valueText,
   indeterminate,
   style,
   ...props
@@ -72,7 +65,6 @@ export const Progress: FC<ProgressProps> = ({
       data-indeterminate={indeterminate || undefined}
       aria-valuemax={max}
       aria-valuemin={min}
-      aria-valuetext={valueText}
       aria-valuenow={indeterminate ? undefined : value}
       className={csx(styles.progress, className)}
       data-variant={variant}

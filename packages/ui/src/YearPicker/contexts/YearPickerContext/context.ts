@@ -1,6 +1,6 @@
 'use client';
 
-import { createPeriodPicker, yearRules, PeriodShape, PeriodValue } from '@vega-ui/widgets/dates';
+import { CalendarValue, createPeriodPicker, yearRules, PeriodShape } from '@vega-ui/widgets/dates';
 import { createContext } from '../../../internals/context';
 import { createHandle, useChange, useTracked, WidgetHandle } from '../../../internals/widget';
 import { CalendarSystem, gregorianCalendar } from '@vega-ui/i18n';
@@ -52,7 +52,7 @@ export const [YearPickerProvider, useYearPickerInternalContext] = createContext<
 })
 
 export interface YearPickerContextState {
-  value: PeriodValue
+  value: CalendarValue<GridSelection>
   focusedDate: string | undefined
   year: string | undefined
   selection: GridSelection
@@ -63,12 +63,12 @@ export interface YearPickerContextState {
   locale: string
   size: GridItemSize
   variant: GridItemVariant
-  changeValue(value: PeriodValue): void
+  changeValue(value: CalendarValue<GridSelection>): void
   changeFocusedDate(date: string): void
 }
 
 const tracked = {
-  value: (state: PeriodShape['__snapshot']) => state.value,
+  value: (state: PeriodShape['__snapshot']) => state.value as CalendarValue<GridSelection>,
   focusedDate: (state: PeriodShape['__snapshot']) => state.focusedDate,
   selection: (state: PeriodShape['__snapshot']) => state.options.selection ?? 'single',
   readOnly: (state: PeriodShape['__snapshot']) => state.options.readOnly ?? false,

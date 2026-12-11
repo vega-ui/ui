@@ -32,7 +32,7 @@ import {
   CalendarYearsScrollerContent,
   CalendarYearsGrid,
 } from '../Calendar';
-import { gregorianCalendar, createCalendarSystem, getDateFormat, getDateSeparator } from '@vega-ui/i18n';
+import { gregorianCalendar, createCalendarSystem, getDateFormat } from '@vega-ui/i18n';
 
 const calendars = {
   gregorian: gregorianCalendar,
@@ -52,7 +52,7 @@ const calendarSystems = [
 
 const defaultRangeSeparator = '\u00A0–\u00A0';
 
-const getPlaceholder = (format: string, rangeSeparator = defaultRangeSeparator) => `${format}${rangeSeparator}${format}`;
+const getPlaceholder = (format: string, rangeSeparator = defaultRangeSeparator) => `${format.toUpperCase()}${rangeSeparator}${format.toUpperCase()}`;
 
 const locales = ['en-US', 'de-DE', 'ja-JP', 'fr-FR'];
 const sizes: DateRangeFieldProps['size'][] = ['xs', 'sm', 'md', 'lg', 'xl'];
@@ -137,7 +137,6 @@ const meta = {
   argTypes: {
     size: { control: 'radio', options: ['xs', 'sm', 'md', 'lg', 'xl'] },
     format: { control: 'text' },
-    separator: { control: 'text' },
     rangeSeparator: { control: 'text' },
     min: { control: 'text' },
     max: { control: 'text' },
@@ -147,7 +146,6 @@ const meta = {
   },
   args: {
     format: getDateFormat(gregorianCalendar),
-    separator: getDateSeparator(gregorianCalendar),
   },
   render: (args) => (
     <FormItem id='dates' label='Dates'>
@@ -180,7 +178,7 @@ export const Locales: Story = {
     <div style={{ display: 'flex', flexWrap: 'wrap', gap: 24 }}>
       {locales.map((locale) => (
         <FormItem key={locale} id={locale} label={locale}>
-          <DateRangeField {...args} locale={locale} format={getDateFormat(gregorianCalendar, locale)} separator={getDateSeparator(gregorianCalendar, locale)}>
+          <DateRangeField {...args} locale={locale} format={getDateFormat(gregorianCalendar, locale)}>
             <DateRangeFieldParts id={locale} placeholder={getPlaceholder(getDateFormat(gregorianCalendar, locale), args.rangeSeparator)} />
           </DateRangeField>
         </FormItem>
@@ -195,7 +193,7 @@ export const CalendarSystems: Story = {
     <div style={{ display: 'flex', flexWrap: 'wrap', gap: 24 }}>
       {calendarSystems.map(({ name, locale, calendar }) => (
         <FormItem key={name} id={name} label={`${name} (${locale})`}>
-          <DateRangeField {...args} locale={locale} calendar={calendar} format={getDateFormat(calendar, locale)} separator={getDateSeparator(calendar, locale)}>
+          <DateRangeField {...args} locale={locale} calendar={calendar} format={getDateFormat(calendar, locale)}>
             <DateRangeFieldParts id={name} placeholder={getPlaceholder(getDateFormat(calendar, locale), args.rangeSeparator)} />
           </DateRangeField>
         </FormItem>

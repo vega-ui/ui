@@ -41,7 +41,7 @@ export default function BookingRangeWithACalendarPopover({ locale = 'en-US' }: {
   return (
     <div style={{ display: 'grid', gap: 'var(--spacing-3)', width: '100%', maxWidth: 320 }}>
       <Label htmlFor='stay'>Stay</Label>
-      <DateRangeField locale={locale} format='dd.MM.yyyy' separator='.' defaultValue={['2026-07-10', '2026-07-14']}>
+      <DateRangeField locale={locale} format='dd.MM.yyyy' defaultValue={['2026-07-10', '2026-07-14']}>
         <DateRangeFieldInput id='stay' placeholder='dd.mm.yyyy – dd.mm.yyyy' aria-describedby='stay-hint' />
         <Popover placement='bottom-end'>
           <PopoverTrigger asChild>

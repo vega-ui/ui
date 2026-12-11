@@ -61,7 +61,7 @@ export default function ProgressInsideADialog() {
           <Progress
             value={exported}
             max={total}
-            valueText={`${exported} of ${total} invoices`}
+            aria-valuetext={`${exported} of ${total} invoices`}
             aria-labelledby={titleId}
           >
             <ProgressTrack />

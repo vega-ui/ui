@@ -56,7 +56,7 @@ export default function CoverageForm() {
     <form onSubmit={(event) => event.preventDefault()} style={{ display: 'grid', gap: 'var(--spacing-12)', width: '100%', maxWidth: 320 }}>
       <div style={{ display: 'grid', gap: 'var(--spacing-3)' }}>
         <Label htmlFor='coverage'>Coverage period</Label>
-        <DateRangeField format='dd.MM.yyyy' separator='.' rangeSeparator=' - '>
+        <DateRangeField format='dd.MM.yyyy' rangeSeparator=' - '>
           <DateRangeFieldInput
             name='coverage'
             id='coverage'

@@ -42,7 +42,8 @@ Most visual tuning happens at the cell level through local styles or custom chil
 
 ## State And Variant Interaction
 
-- wrap and exclusion are behavior contracts, not styling variants
+- wrap and the cells outside the navigation are behavior contracts, not styling variants
+- a plain element with `role="gridcell"`, `role="columnheader"` or `role="rowheader"` gets none of the `GridCell` styles, such as the centering of its content; style it like its neighbours
 - active-cell visibility depends more on content and focus styling than on root tokens
 - with `selection` cells expose `aria-selected`, and disabled cells `aria-disabled`; `GridCell` has no selected look of its own, so style those attributes or put a `GridItem` inside
 - in a range, `GridCell` sets `data-range` to `start`, `between`, or `end`
@@ -101,22 +102,22 @@ import './examples.css';
 const rows = ['A', 'B', 'C'];
 const seats = [1, 2, 3, 4, 5, 6];
 const taken = ['A3', 'A4', 'B1', 'C6'];
+const picked = ['B3', 'B4'];
 
 export default function CustomCellShellOnTopOfSelectableBehavior() {
   return (
     <Grid
       aria-label='Seats'
       selection='multiple'
-      disabled={taken}
-      defaultValue={['B3', 'B4']}
-      defaultActive='B3'
+      defaultValue={picked}
+      defaultActive={picked[0]}
       className='selectableGrid seatMap'
     >
       <GridRowGroup>
         {rows.map((row, rowIndex) => (
           <GridRow key={row} row={rowIndex}>
             {seats.map((seat, col) => (
-              <GridCell key={seat} col={col} value={`${row}${seat}`}>
+              <GridCell key={seat} col={col} value={`${row}${seat}`} disabled={taken.includes(`${row}${seat}`)}>
                 {`${row}${seat}`}
               </GridCell>
             ))}
@@ -176,7 +177,7 @@ export default function BrandColoredPickerMatrix() {
 
 ### Example stylesheet
 
-Shared by the Grid examples: borders, header styling, focus ring, the dimmed look of excluded cells, the sticky header row, and the selected and disabled looks of the selection examples.
+Shared by the Grid examples: borders, header styling, focus ring, the look of plain header and cell elements, the dimmed look of the cells outside the navigation, the sticky header row, and the selected and disabled looks of the selection examples.
 
 <!-- example: grid/examples.css -->
 ```css
@@ -188,6 +189,12 @@ Shared by the Grid examples: borders, header styling, focus ring, the dimmed loo
   font-size: var(--font-size-2);
   font-variant-numeric: tabular-nums;
   color: var(--label-primary);
+}
+
+.gridSheet :where([role='gridcell'], [role='columnheader'], [role='rowheader']):where(:not(td, th)) {
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .gridSheet [role='row'] + [role='row'] {

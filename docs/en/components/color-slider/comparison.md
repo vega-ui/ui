@@ -6,7 +6,7 @@ Use `ColorSlider` when users adjust one channel of a color by eye: the hue of a 
 
 ## `ColorSlider` vs `<input type="color">`
 
-Use `ColorSlider` to change one channel in place, with a track that shows how the color changes and a value in the same format as the native input.
+Use `ColorSlider` to change one channel in place, with a track that shows how the color changes and a value in the same format as the native input, but `#rrggbbaa` for an sRGB color with alpha.
 
 Use `<input type="color">` when any color will do and the browser picker is acceptable: it opens a system dialog that looks different in every browser and cannot be composed or styled.
 

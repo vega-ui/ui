@@ -41,7 +41,7 @@ export default function TypedDateWithACalendarPopover({ locale = 'en-US' }: { lo
   return (
     <div style={{ display: 'grid', gap: 'var(--spacing-3)', width: '100%', maxWidth: 280 }}>
       <Label htmlFor='due-date'>Payment due</Label>
-      <DateField locale={locale} format='dd.MM.yyyy' separator='.' defaultValue='2026-03-31'>
+      <DateField locale={locale} format='dd.MM.yyyy' defaultValue='2026-03-31'>
         <DateFieldInput id='due-date' placeholder='dd.mm.yyyy' aria-describedby='due-date-hint' />
         <Popover placement='bottom-end'>
           <PopoverTrigger asChild>

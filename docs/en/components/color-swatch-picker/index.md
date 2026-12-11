@@ -6,7 +6,7 @@
 
 ## Summary
 
-`ColorSwatchPicker` is a [compound component](../../glossary.md#compound-component) for picking a color from a palette of swatches. It is a group of native radio buttons, or checkboxes with `multiple`, each drawn in its color: the arrows, `name`, `required`, form submission and reset work as they do for native inputs. Values are colors in the format of a native `<input type="color">`, or `''` for a "no color" swatch, and a value matches a swatch of the same color in any format. Inside a `ColorPicker` it shows and sets the color of the picker.
+`ColorSwatchPicker` is a [compound component](../../glossary.md#compound-component) for picking a color from a palette of swatches. It is a group of native radio buttons, or checkboxes with `multiple`, each drawn in its color: the arrows, `name`, `required`, form submission and reset work as they do for native inputs. Values are colors, such as a lowercase `#rrggbb` like a native `<input type="color">`, or `''` for a "no color" swatch, and a value matches a swatch of the same color in any format. Inside a `ColorPicker` it shows and sets the color of the picker.
 
 ## Imports
 

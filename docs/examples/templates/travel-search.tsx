@@ -508,7 +508,6 @@ export default function TravelSearch() {
               <DateRangeField
                 size='xs'
                 format='MM/dd/yyyy'
-                separator='/'
                 min='2026-11-04'
                 value={dates}
                 onChangeValue={changeDates}
@@ -570,12 +569,12 @@ export default function TravelSearch() {
             </div>
             <div style={field}>
               <Label id={`${id}-travellers-label`}>Travellers</Label>
-              <Popover role='dialog' placement='bottom-start' open={travellersOpen} onChangeOpen={setTravellersOpen}>
+              <Popover placement='bottom-start' open={travellersOpen} onChangeOpen={setTravellersOpen}>
                 <PopoverTrigger className='travelPicker' aria-labelledby={`${id}-travellers-label ${id}-travellers-value`}>
                   <Icon size='xs' aria-hidden='true' style={{ flexShrink: 0, color: 'var(--label-secondary)' }}><UsersIcon /></Icon>
                   <span id={`${id}-travellers-value`} style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{formatTravellers(adults, children)}</span>
                 </PopoverTrigger>
-                <PopoverContent aria-labelledby={`${id}-travellers-title`}>
+                <PopoverContent role='dialog' aria-labelledby={`${id}-travellers-title`}>
                   <div style={{ display: 'grid', gap: 'var(--spacing-10)', width: 260 }}>
                     <Heading id={`${id}-travellers-title`} as='h2' size={3} fontWeight={600}>Travellers</Heading>
                     <div className='travelCounter'>

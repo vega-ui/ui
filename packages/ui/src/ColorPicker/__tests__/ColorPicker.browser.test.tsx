@@ -66,12 +66,12 @@ describe('ColorPicker', () => {
   })
 
   describe('Edge Cases', () => {
-    it('carries the alpha with alpha and the display-p3 format with colorSpace', async () => {
+    it('writes the display-p3 format with colorSpace, without the alpha of an opaque color, like a native color input', async () => {
       const onChangeValue = vi.fn()
       render(<PickerTest alpha colorSpace='display-p3' defaultValue='#ff0000' onChangeValue={onChangeValue} />)
 
       await userEvent.click(page.getByRole('radio', { name: 'Blue preset' }))
-      expect(onChangeValue.mock.lastCall?.[0]).toMatch(/^color\(display-p3 [\d. ]+ \/ 1\)$/)
+      expect(onChangeValue.mock.lastCall?.[0]).toMatch(/^color\(display-p3 [\d.]+ [\d.]+ [\d.]+\)$/)
     })
   })
 })

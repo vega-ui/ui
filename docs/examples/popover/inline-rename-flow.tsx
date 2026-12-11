@@ -25,11 +25,11 @@ export default function InlineRenameFlow() {
   };
 
   return (
-    <Popover role='dialog' placement='bottom-start' open={open} onChangeOpen={setOpen}>
+    <Popover placement='bottom-start' open={open} onChangeOpen={setOpen}>
       <PopoverTrigger asChild>
         <Button variant='secondary' appearance='ghost'>{name}</Button>
       </PopoverTrigger>
-      <PopoverContent aria-labelledby={titleId}>
+      <PopoverContent role='dialog' aria-labelledby={titleId}>
         <form onSubmit={onSubmit} style={{ display: 'grid', width: 260 }}>
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--spacing-8)' }}>
             <Heading id={titleId} as='h3' size={5} fontWeight={600}>Rename document</Heading>

@@ -21,7 +21,6 @@ export interface DateRangeFieldContextState {
 export const [DateRangeFieldProvider, useDateRangeFieldContext] = createContext<DateRangeFieldContextState>('DateRangeFieldContext', {
   handle: createHandle(dateRangeFieldWidget, {
     format: 'dd.MM.yyyy',
-    separator: '.',
     rangeSeparator: ' – ',
     calendar: gregorianCalendar,
     today: undefined,

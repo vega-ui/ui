@@ -33,18 +33,6 @@ export interface CollapsibleProps {
    * Can be a single node or a list of React nodes.
    */
   children?: ReactNode | ReactNode[]
-  
-  /**
-   * ID of the collapsible content element.
-   *
-   * Used to:
-   * - link trigger and content via accessibility attributes (`aria-controls`)
-   * - expose the expanded region to assistive technologies
-   * - provide a stable identifier for testing and DOM querying
-   *
-   * If not provided, an ID generated internally.
-   */
-  contentId?: string
 }
 
 /** The Collapsible component toggles visibility of its content, supporting controlled state and optional lifecycle callbacks for open and hidden changes */
@@ -53,10 +41,9 @@ export const Collapsible: FC<CollapsibleProps> = ({
   defaultOpen = false,
   onChangeOpen,
   onChangeHidden,
-  contentId,
   children
 }) => {
-  const handle = useWidget(collapsibleWidget, { open, defaultOpen, onChangeOpen, onChangeHidden, contentId }, widgetEnvironment)
+  const handle = useWidget(collapsibleWidget, { open, defaultOpen, onChangeOpen, onChangeHidden }, widgetEnvironment)
 
   return (
     <CollapsibleProvider handle={handle}>

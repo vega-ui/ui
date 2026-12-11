@@ -8,7 +8,7 @@
 
 ### `Accordion`
 
-Required. Owns size, opened values, and the single-open or multiple-open behavior.
+Required. Owns size, the expanded values, and the single-open or multiple-open behavior.
 
 ### `AccordionItem`
 
@@ -82,7 +82,7 @@ const questions = [
 
 export default function Faq() {
   return (
-    <Accordion defaultOpened={['shipping']} style={{ width: '100%', maxWidth: 560 }}>
+    <Accordion defaultExpanded={['shipping']} style={{ width: '100%', maxWidth: 560 }}>
       {questions.map((item, index) => (
         <AccordionItem key={item.value} value={item.value}>
           <AccordionHeader>

@@ -11,7 +11,7 @@ export type MonthFieldInputProps = Omit<TextFieldInputProps, 'value' | 'defaultV
 /**
  * MonthFieldInput — a masked month text input used inside MonthField.
  *
- * Applies a month mask based on the current format, separator and calendar
+ * Applies a month mask based on the current format and calendar
  * system. The month comes from `MonthField`; `onChange` and `onInput` still
  * report each edit of the text.
  *

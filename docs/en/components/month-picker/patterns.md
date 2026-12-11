@@ -77,14 +77,14 @@ export default function MonthFilterInAPopover() {
   };
 
   return (
-    <Popover open={open} onChangeOpen={setOpen} placement='bottom-start' role='dialog'>
+    <Popover open={open} onChangeOpen={setOpen} placement='bottom-start'>
       <PopoverTrigger asChild>
         <Button variant='secondary' appearance='ghost' aria-label={`Statement month, ${triggerFormat.format(new Date(month))}`}>
           {triggerFormat.format(new Date(month))}
           <Icon size='sm'><ChevronDownIcon /></Icon>
         </Button>
       </PopoverTrigger>
-      <PopoverContent aria-label='Choose a statement month'>
+      <PopoverContent role='dialog' aria-label='Choose a statement month'>
         <MonthPicker
           aria-label='Statement month, 2026'
           locale='en-US'

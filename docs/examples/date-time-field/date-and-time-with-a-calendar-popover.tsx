@@ -43,10 +43,7 @@ export default function DateAndTimeWithACalendarPopover({ locale = 'en-US' }: { 
       <Label htmlFor='starts-at'>Webinar starts at</Label>
       <DateTimeField
         locale={locale}
-        dateFormat='dd.MM.yyyy'
-        dateSeparator='.'
-        separator=', '
-        timeFormat='HH:mm'
+        format='dd.MM.yyyy, HH:mm'
         defaultValue='2026-07-15T18:30'
       >
         <DateTimeFieldInput id='starts-at' placeholder='dd.mm.yyyy, hh:mm' aria-describedby='starts-at-hint' />

@@ -34,7 +34,7 @@
 - `Toolbar` is a `toolbar` with `aria-orientation`, so a screen reader announces which arrow keys move between its items.
 - `ToolbarItem` adds no role: the control keeps its own, a `button`, a `button` with `aria-pressed` for a `Toggle`, a `button` with `aria-haspopup="menu"` and `aria-expanded` for a `MenuTrigger`, or a `textbox` or `searchbox`.
 - A `ToggleGroup` inside the toolbar stays a `radiogroup` of `radio` items with `aria-checked`, or a `group` of buttons with `aria-pressed` with `multiple`.
-- A `Separator` is a `separator` with its `aria-orientation`.
+- A `Separator` is a `separator`; a vertical one has `aria-orientation='vertical'`.
 
 ## Accessibility Risks
 

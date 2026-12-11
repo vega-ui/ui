@@ -22,9 +22,9 @@ export const TreeItemLabel: FC<TreeItemLabelProps> = ({
   ...props
 }) => {
   const { handle } = useTreeContext()
-  const { value } = useTreeItemContext()
+  const { value, disabled } = useTreeItemContext()
   const key = value ?? ''
-  const attrs = useOutput(handle, labelPart, key)
+  const attrs = useOutput(handle, labelPart, key, { disabled })
   const register = usePart(handle, LABEL, labelPart, key)
   const labelRef = useMergeRefs([register, ref])
 

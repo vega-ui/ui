@@ -16,7 +16,7 @@ const monthFormat = new Intl.DateTimeFormat('en-US', { month: 'long', year: 'num
 
 export default function VisibleMonthWithOwnNavigation() {
   const [focused, setFocused] = useState('2026-11-01');
-  const [selected, setSelected] = useState<string | null>(null);
+  const [selected, setSelected] = useState('');
 
   const showMonth = (amount: number) => {
     const month = addCalendarMonths(gregorianCalendar, focused, amount);

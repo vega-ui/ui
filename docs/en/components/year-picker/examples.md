@@ -26,7 +26,7 @@ export default function APageOfYears() {
 
 ### Controlled/Stateful: selected year
 
-`value` and `onChangeValue` make the selection controlled. The scroller pages through years and starts on the page of the selected year, the first focused one; `null` means nothing is selected.
+`value` and `onChangeValue` make the selection controlled. The scroller pages through years and starts on the page of the selected year, the first focused one; `''` means nothing is selected.
 
 <!-- example: year-picker/selected-year.tsx -->
 ```tsx
@@ -41,7 +41,7 @@ import {
 import { useState } from 'react';
 
 export default function SelectedYear() {
-  const [year, setYear] = useState<string | null>('2024-01-01');
+  const [year, setYear] = useState('2024-01-01');
 
   return (
     <div style={{ display: 'grid', gap: 'var(--spacing-6)', justifyItems: 'start', width: '100%' }}>
@@ -86,14 +86,14 @@ function getYearEnd(yearStart: string) {
 }
 
 export default function YearRangeFilter() {
-  const [years, setYears] = useState<string[]>([]);
+  const [years, setYears] = useState<[string, string]>(['', '']);
   const [missing, setMissing] = useState(false);
   const [query, setQuery] = useState('');
   const hintId = useId();
 
   const [from, to] = years;
 
-  const change = (next: string[]) => {
+  const change = (next: [string, string]) => {
     setYears(next);
     setMissing(false);
   };
@@ -111,7 +111,7 @@ export default function YearRangeFilter() {
   };
 
   const reset = () => {
-    setYears([]);
+    setYears(['', '']);
     setMissing(false);
     setQuery('');
   };
@@ -138,7 +138,7 @@ export default function YearRangeFilter() {
           {missing ? 'Pick the first and the last year.' : 'Pick the first and the last year of the search.'}
         </HelperText>
       </Fieldset>
-      <input type='hidden' name='from' value={from ?? ''} />
+      <input type='hidden' name='from' value={from} />
       <input type='hidden' name='to' value={to ? getYearEnd(to) : ''} />
       <div style={{ display: 'flex', gap: 'var(--spacing-4)' }}>
         <Button type='submit'>Search</Button>
@@ -183,7 +183,7 @@ function getYear(key: string) {
 export default function PagedYearsWithOwnButtons() {
   const scrollerRef = useRef<IndexedSnapScrollerApiRef>(null);
   const [page, setPage] = useState(FIRST_YEAR);
-  const [selected, setSelected] = useState<string | null>(null);
+  const [selected, setSelected] = useState('');
 
   const firstYear = getYear(page);
   const lastYear = firstYear + PERIOD - 1;
@@ -243,7 +243,7 @@ const MIN_AGE = 18;
 const CURRENT_YEAR = 2026;
 
 export default function UnderAgeBirthYear() {
-  const [birthYear, setBirthYear] = useState<string | null>('2010-01-01');
+  const [birthYear, setBirthYear] = useState('2010-01-01');
   const messageId = useId();
 
   const age = birthYear ? CURRENT_YEAR - Number(birthYear.slice(0, 4)) : null;

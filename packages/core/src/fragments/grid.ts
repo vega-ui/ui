@@ -11,7 +11,6 @@ export interface GridCellPosition<Key> {
 }
 
 export interface GridCellFlags {
-  readonly excluded?: boolean
   readonly selectable?: boolean
 }
 
@@ -77,7 +76,7 @@ export const createGridLayout = <Key>({ positions, flags, isExcluded, compare }:
 
   for (const { key, row, col } of positions) {
     const cellFlags = flags?.get(key)
-    const excluded = cellFlags?.excluded === true || isExcluded?.(key) === true
+    const excluded = isExcluded?.(key) === true
     cells.set(key, { key, row, col, excluded, selectable: cellFlags?.selectable !== false })
 
     if (excluded) continue

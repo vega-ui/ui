@@ -62,7 +62,7 @@ export default function BookingRangeWithACalendarPopover({ locale = 'en-US' }: {
   return (
     <div style={{ display: 'grid', gap: 'var(--spacing-3)', width: '100%', maxWidth: 320 }}>
       <Label htmlFor='stay'>Stay</Label>
-      <DateRangeField locale={locale} format='dd.MM.yyyy' separator='.' defaultValue={['2026-07-10', '2026-07-14']}>
+      <DateRangeField locale={locale} format='dd.MM.yyyy' defaultValue={['2026-07-10', '2026-07-14']}>
         <DateRangeFieldInput id='stay' placeholder='dd.mm.yyyy – dd.mm.yyyy' aria-describedby='stay-hint' />
         <Popover placement='bottom-end'>
           <PopoverTrigger asChild>
@@ -219,7 +219,7 @@ export default function RangeInAFilterDrawer() {
           >
             <div style={{ display: 'grid', gap: 'var(--spacing-3)' }}>
               <Label htmlFor='created'>Created</Label>
-              <DateRangeField format='dd.MM.yyyy' separator='.' value={created} onChangeValue={setCreated}>
+              <DateRangeField format='dd.MM.yyyy' value={created} onChangeValue={setCreated}>
                 <DateRangeFieldInput id='created' placeholder='dd.mm.yyyy – dd.mm.yyyy' />
                 <Popover placement='bottom-end'>
                   <PopoverTrigger asChild>
@@ -360,7 +360,7 @@ export default function CoverageForm() {
     <form onSubmit={(event) => event.preventDefault()} style={{ display: 'grid', gap: 'var(--spacing-12)', width: '100%', maxWidth: 320 }}>
       <div style={{ display: 'grid', gap: 'var(--spacing-3)' }}>
         <Label htmlFor='coverage'>Coverage period</Label>
-        <DateRangeField format='dd.MM.yyyy' separator='.' rangeSeparator=' - '>
+        <DateRangeField format='dd.MM.yyyy' rangeSeparator=' - '>
           <DateRangeFieldInput
             name='coverage'
             id='coverage'

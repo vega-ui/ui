@@ -14,7 +14,6 @@ const DEFAULT_MIN = 0;
 const DEFAULT_MAX = 100;
 
 const VALUE = 40;
-const VALUE_TEXT = '40% complete';
 
 const ProgressTest: FC<ComponentProps<typeof Progress>> = (props) => {
   return (
@@ -56,7 +55,7 @@ describe('Progress', () => {
       let r: RenderResult;
 
       beforeEach(() => {
-        r = render(<ProgressTest value={VALUE} valueText={VALUE_TEXT} />);
+        r = render(<ProgressTest value={VALUE} />);
       });
 
       it('sets default aria range attributes', async () => {
@@ -64,10 +63,6 @@ describe('Progress', () => {
 
         await expect.element(el).toHaveAttribute('aria-valuemin', String(DEFAULT_MIN));
         await expect.element(el).toHaveAttribute('aria-valuemax', String(DEFAULT_MAX));
-      });
-
-      it('sets aria-valuetext when valueText provided', async () => {
-        await expect.element(getProgress(r)).toHaveAttribute('aria-valuetext', VALUE_TEXT);
       });
     });
 

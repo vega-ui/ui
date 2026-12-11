@@ -48,7 +48,7 @@ export default function MonthsOutsideMinAndMax() {
     <form onSubmit={(event) => event.preventDefault()} style={{ display: 'grid', gap: 'var(--spacing-12)', width: '100%', maxWidth: 280 }}>
       <div style={{ display: 'grid', gap: 'var(--spacing-3)' }}>
         <Label htmlFor='report-month'>Report month</Label>
-        <MonthField format='MM.yyyy' separator='.' min='2025-01-01' max='2026-12-01' defaultValue='2024-11-01'>
+        <MonthField format='MM.yyyy' min='2025-01-01' max='2026-12-01' defaultValue='2024-11-01'>
           <MonthFieldInput
             name='reportMonth'
             id='report-month'

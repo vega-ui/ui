@@ -336,7 +336,7 @@ const holding = listening<MenuSnapshot>([pointer.down, pointer.drag, pointer.rel
 })
 
 export const itemPart = menuShape.part(
-  (state, key) => [dataOf(state, key)?.kind ?? 'item', dataOf(state, key)?.disabled ?? false] as const,
+  (state, key, data: Pick<MenuItemData, 'kind' | 'disabled'> | undefined = dataOf(state, key)) => [data?.kind ?? 'item', data?.disabled ?? false] as const,
   ([kind, disabled]) => ({ role: ROLES[kind], tabIndex: -1, 'aria-disabled': disabled || undefined }),
 )
 

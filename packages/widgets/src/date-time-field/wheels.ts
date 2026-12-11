@@ -1,11 +1,12 @@
 import { getISODatePart, getISOTimePart } from '@vega-ui/utils'
+import { TimeStep } from '../dates'
 import { getTimeWheelOptions, getTimeWheelValue, pickTimeWheel, TimeFieldUnit, TimeWheelOption } from '../time-field'
 
 export interface DateTimeWheelOptions {
   readonly min?: string
   readonly max?: string
   readonly today: string
-  readonly step: number
+  readonly step?: TimeStep
   readonly seconds: boolean
 }
 
@@ -27,7 +28,7 @@ const boundOn = (date: string, bound?: string) => (getISODatePart(bound) === dat
 const wheelOf = (value: string, options: DateTimeWheelOptions) => {
   const date = dateOf(value, options)
   const time = getISOTimePart(value) ?? ''
-  const wheel = { min: boundOn(date, options.min), max: boundOn(date, options.max), step: options.step, seconds: options.seconds }
+  const wheel = { min: boundOn(date, options.min), max: boundOn(date, options.max), step: options.step, base: getISOTimePart(options.min), seconds: options.seconds }
 
   return { date, time, wheel }
 }

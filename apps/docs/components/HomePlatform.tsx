@@ -153,11 +153,11 @@ export const HomePlatform = () => {
               </Dialog>
             )}
             {demo === 'popover' && (
-              <Popover role='dialog'>
+              <Popover>
                 <PopoverTrigger asChild>
                   <Button size='sm' variant='secondary' appearance='ghost'>{t.popover.trigger}</Button>
                 </PopoverTrigger>
-                <PopoverContent ref={popoverRef} aria-labelledby={`${id}-popover`}>
+                <PopoverContent role='dialog' ref={popoverRef} aria-labelledby={`${id}-popover`}>
                   <div className={styles.popover}>
                     <Heading id={`${id}-popover`} as='h3' size={5} fontWeight={600}>{t.popover.title}</Heading>
                     <Text size={2} className={styles.popoverText}>{t.popover.text}</Text>

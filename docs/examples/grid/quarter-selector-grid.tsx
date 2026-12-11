@@ -3,7 +3,6 @@ import {
   GridCell,
   GridRow,
   GridRowGroup,
-  GridRowHeader,
 } from '@vega-ui/react';
 import './examples.css';
 
@@ -22,7 +21,7 @@ export default function QuarterSelectorGrid() {
       <GridRowGroup>
         {years.map((year, row) => (
           <GridRow key={year} row={row}>
-            <GridRowHeader col={0} excluded>FY{year}</GridRowHeader>
+            <div role='rowheader'>FY{year}</div>
             {quarters.map((quarter, col) => (
               <GridCell
                 key={quarter}

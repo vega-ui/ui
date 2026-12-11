@@ -2,7 +2,7 @@
 
 ## Overview
 
-`Separator` is a single-part primitive that renders a thin dividing line with `role='separator'`.
+`Separator` is a single-part primitive that renders a thin dividing line as a native `<hr>`. An `<hr>` cannot have children.
 
 ## Required Parts
 

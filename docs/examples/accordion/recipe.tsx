@@ -30,7 +30,7 @@ export function MyAccordionItem({ summary, children, ...props }: MyAccordionItem
 
 export default function Recipe() {
   return (
-    <Accordion defaultOpened={['shipping']} style={{ width: '100%' }}>
+    <Accordion defaultExpanded={['shipping']} style={{ width: '100%' }}>
       <MyAccordionItem value='shipping' summary='Shipping'>Orders ship in 2–5 business days.</MyAccordionItem>
       <MyAccordionItem value='returns' summary='Returns'>Return any item within 30 days of delivery.</MyAccordionItem>
     </Accordion>

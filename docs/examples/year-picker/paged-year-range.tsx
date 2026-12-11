@@ -9,7 +9,7 @@ import {
 import { useId, useState } from 'react';
 
 export default function PagedYearRange() {
-  const [birthYear, setBirthYear] = useState<string | null>(null);
+  const [birthYear, setBirthYear] = useState('');
   const hintId = useId();
 
   return (

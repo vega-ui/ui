@@ -28,8 +28,9 @@ export interface DateFieldProps extends Omit<TextFieldProps, 'defaultValue'> {
   onChangeValue?(value: string): void
 
   /**
-   * Date format pattern used for input masking and parsing.
-   * Defines the order of date segments.
+   * Format of the typed date, a Unicode date pattern: `dd` is the day, `MM`
+   * the month, `yyyy` or `yy` the year, and every character other than a
+   * Latin letter is shown as is.
    *
    * Examples:
    * - "dd.MM.yyyy"
@@ -37,16 +38,6 @@ export interface DateFieldProps extends Omit<TextFieldProps, 'defaultValue'> {
    * - "yyyy-MM-dd"
    */
   format: string
-  
-  /**
-   * Character used to separate date segments in the input.
-   *
-   * Examples:
-   * - "."
-   * - "/"
-   * - "-"
-   */
-  separator: string
   
   /**
    * Minimum allowed date as a `YYYY-MM-DD` string.
@@ -117,7 +108,6 @@ export interface DateFieldProps extends Omit<TextFieldProps, 'defaultValue'> {
  */
 export const DateField: FC<DateFieldProps> = ({
   format,
-  separator,
   max: _max,
   min: _min,
   disabledDates,
@@ -135,7 +125,7 @@ export const DateField: FC<DateFieldProps> = ({
   const today = useToday(_today)
   const min = parseISODate(_min) ? _min : undefined
   const max = parseISODate(_max) ? _max : undefined
-  const handle = useWidget(dateFieldWidget, { type: 'date', format, separator, calendar, today, min, max, disabledDates, value, defaultValue, onChangeValue }, widgetEnvironment)
+  const handle = useWidget(dateFieldWidget, { type: 'date', format, calendar, today, min, max, disabledDates, value, defaultValue, onChangeValue }, widgetEnvironment)
 
   return (
     <DateFieldProvider

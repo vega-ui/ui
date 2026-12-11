@@ -23,13 +23,13 @@ export default function ColorWithAlpha() {
     <div style={{ display: 'grid', gap: 'var(--spacing-3)', width: '100%', maxWidth: 280 }}>
       <Label htmlFor='backdrop-color'>Backdrop color</Label>
       <ColorField alpha defaultValue='#0f172a99'>
-        <Popover role='dialog' placement='bottom-start'>
+        <Popover placement='bottom-start'>
           <PopoverTrigger asChild>
             <ColorFieldTrigger square aria-label='Choose backdrop color'>
               <ColorSwatch size='xs' />
             </ColorFieldTrigger>
           </PopoverTrigger>
-          <PopoverContent aria-label='Choose backdrop color'>
+          <PopoverContent role='dialog' aria-label='Choose backdrop color'>
             <div style={{ display: 'grid', gap: 'var(--spacing-8)', width: 224 }}>
               <ColorArea style={{ width: '100%' }}>
                 <ColorAreaThumb />

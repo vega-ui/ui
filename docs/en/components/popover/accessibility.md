@@ -24,6 +24,7 @@ The trigger must be a button. Safari does not move focus from the trigger into t
 
 ## Screen Reader Semantics
 
+- `PopoverContent` has no role of its own, like a native `<div popover>`. Give it the role of what it holds, such as `role='dialog'` with `aria-label` or `aria-labelledby` for a panel of controls; the trigger then gets the matching `aria-haspopup`.
 - Content should remain contextual and concise.
 - The trigger should not depend on popover content as its only meaning.
 

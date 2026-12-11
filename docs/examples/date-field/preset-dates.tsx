@@ -58,7 +58,7 @@ export default function PresetDates() {
     <div style={{ display: 'grid', gap: 'var(--spacing-8)', width: '100%', maxWidth: 360 }}>
       <div style={{ display: 'grid', gap: 'var(--spacing-3)' }}>
         <Label htmlFor='publish-on'>Publish on</Label>
-        <DateField format='dd.MM.yyyy' separator='.' value={publishOn} onChangeValue={setPublishOn}>
+        <DateField format='dd.MM.yyyy' value={publishOn} onChangeValue={setPublishOn}>
           <DateFieldInput id='publish-on' placeholder='dd.mm.yyyy' />
           <Popover placement='bottom-end'>
             <PopoverTrigger asChild>

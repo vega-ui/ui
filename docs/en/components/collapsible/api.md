@@ -11,7 +11,6 @@
 | `onChangeOpen` | `(value: boolean) => void` | — | No | Callback fired when the open state changes. Called with the next boolean value when toggled. |
 | `onChangeHidden` | `(value: boolean) => void` | — | No | Optional callback that fires when the hidden (visibility) state changes. This can differ from `open` if animations or delays are used. |
 | `children` | `ReactNode \| ReactNode[]` | — | No | The content to render inside the collapsible container. Can be a single node or a list of React nodes. |
-| `contentId` | `string` | — | No | ID of the collapsible content element. Used to: link trigger and content via accessibility attributes (`aria-controls`); expose the expanded region to assistive technologies; provide a stable identifier for testing and DOM querying. If not provided, an ID generated internally. |
 <!-- AUTO-GENERATED:ROOT_API:end -->
 
 ## Child Parts

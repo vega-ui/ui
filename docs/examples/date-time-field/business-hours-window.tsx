@@ -49,7 +49,7 @@ export default function BusinessHoursWindow() {
       <div style={{ display: 'grid', gap: 'var(--spacing-3)' }}>
         <Label htmlFor='delivery-slot'>Delivery slot</Label>
         <DateTimeField
-          dateFormat='dd.MM.yyyy'
+          format='dd.MM.yyyy, HH:mm'
           min={FIRST_SLOT}
           max={LAST_SLOT}
          

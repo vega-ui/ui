@@ -37,7 +37,7 @@ export const TabsTab: FC<TabsTabProps> = ({
   const { handle, size: _size } = useTabsContext()
   const register = useItem(handle, value, { disabled: disabled === true })
   const tabRef = useMergeRefs([register, ref])
-  const attrs = useOutput(handle, tabPart, value)
+  const attrs = useOutput(handle, tabPart, value, { disabled: disabled === true })
 
   return (
     <button

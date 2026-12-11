@@ -59,7 +59,7 @@ export default function DisabledByFieldset() {
         <FieldsetLegend>Scheduled shipping</FieldsetLegend>
         <div style={{ display: 'grid', gap: 'var(--spacing-3)' }}>
           <Label htmlFor='ship-on'>Ship on</Label>
-          <DateField format='dd.MM.yyyy' separator='.'>
+          <DateField format='dd.MM.yyyy'>
             <DateFieldInput name='shipOn' id='ship-on' placeholder='dd.mm.yyyy' />
             <Popover placement='bottom-end'>
               <PopoverTrigger asChild>

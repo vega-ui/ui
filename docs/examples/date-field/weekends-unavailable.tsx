@@ -49,7 +49,6 @@ export default function WeekendsUnavailable() {
         <Label htmlFor='delivery-date'>Delivery date</Label>
         <DateField
           format='dd.MM.yyyy'
-          separator='.'
           disabledDates={isWeekend}
         >
           <DateFieldInput

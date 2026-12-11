@@ -22,7 +22,7 @@ import {
   TextState,
   text,
 } from '@vega-ui/core'
-import { activeExists, activeIdOf, entries, isSelected, ListboxEntry, ListboxState, ListboxValue, optionPart } from '../listbox'
+import { activeExists, activeIdOf, entries, isSelected, ListboxEntry, ListboxOptionData, ListboxState, ListboxValue, optionDataOf, optionPart } from '../listbox'
 
 export const INPUT = 'input'
 export const LISTBOX = 'listbox'
@@ -227,8 +227,8 @@ const whileShown = listening<ComboboxSnapshot>([key.with(nav.backward, mod.alt),
   return navigable ? pick(state, input.key) : undefined
 })
 
-export const comboboxOptionPart: Part<ListboxState, string> = {
-  select: (state, key) => [idOf(state, 'option', key), state.active === key, state.active === null ? isSelected(state, key) : state.active === key, state.collection.disabled.has(key)],
+export const comboboxOptionPart: Part<ListboxState, string, ListboxOptionData> = {
+  select: (state, key, data = optionDataOf(state, key)) => [idOf(state, 'option', key), state.active === key, state.active === null ? isSelected(state, key, data) : state.active === key, data?.disabled === true],
   render: optionPart.render,
 }
 

@@ -51,7 +51,7 @@ export default function IndeterminateProgress() {
           indeterminate={preparing}
           value={preparing ? undefined : imported}
           max={preparing ? undefined : Math.max(total, 1)}
-          valueText={preparing ? 'Reading file' : `${imported} of ${total} contacts`}
+          aria-valuetext={preparing ? 'Reading file' : `${imported} of ${total} contacts`}
           aria-labelledby={labelId}
           aria-busy={preparing}
         >

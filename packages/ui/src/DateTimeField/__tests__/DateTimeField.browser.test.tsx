@@ -67,8 +67,7 @@ const TESTID_TRIGGER = 'datetimefield-trigger';
 const TESTID_CONTENT = 'datetimefield-popover-content';
 const TESTID_CALENDAR = 'datetimefield-calendar';
 
-const FORMAT = 'dd.MM.yyyy';
-const SEPARATOR = ', ';
+const FORMAT = 'dd.MM.yyyy, HH:mm';
 
 interface DateTimeFieldTestProps extends Partial<DateTimeFieldProps> {
   inputProps?: DateTimeFieldInputProps
@@ -84,7 +83,7 @@ const DateTimeFieldTest: FC<DateTimeFieldTestProps> = ({
   calendarProps,
   ...props
 }) => (
-  <DateTimeField dateFormat={FORMAT} separator={SEPARATOR} {...props}>
+  <DateTimeField format={FORMAT} {...props}>
     <DateTimeFieldInput
       data-testid={TESTID_INPUT}
       onInput={onInput}
@@ -336,7 +335,7 @@ describe('DateTimeField', () => {
 
     describe('typing', () => {
       it('steps the time segment at the caret with arrow keys', async () => {
-        const view = render(<DateTimeFieldTest timeStep={15} />);
+        const view = render(<DateTimeFieldTest step={900} />);
         const input = getInput(view);
       
         await userEvent.type(input, '15.01.2026, 12:30');

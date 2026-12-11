@@ -205,6 +205,7 @@ Composition notes:
 
 - Place a vertical `Separator` between the items; it is a sibling, not part of any item.
 - Give the root `display: flex` so the separators line up with the items.
+- Pass `aria-hidden` to the separators: a radio group holds only its radios, and screen readers should not announce a line between the options.
 
 Trade-offs:
 
@@ -233,12 +234,12 @@ export default function WithSeparators() {
         <SegmentedControlItemInput />
         Newest
       </SegmentedControlItem>
-      <Separator orientation='vertical' style={{ height: '80%' }} />
+      <Separator orientation='vertical' aria-hidden style={{ height: '80%' }} />
       <SegmentedControlItem value='popular'>
         <SegmentedControlItemInput />
         Most popular
       </SegmentedControlItem>
-      <Separator orientation='vertical' style={{ height: '80%' }} />
+      <Separator orientation='vertical' aria-hidden style={{ height: '80%' }} />
       <SegmentedControlItem value='price'>
         <SegmentedControlItemInput />
         Price

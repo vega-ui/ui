@@ -22,7 +22,6 @@ export const [DateFieldProvider, useDateFieldContext] = createContext<DateFieldC
   handle: createHandle(dateFieldWidget, {
     type: 'date',
     format: 'dd.MM.yyyy',
-    separator: '.',
     calendar: gregorianCalendar,
     today: undefined,
     min: undefined,

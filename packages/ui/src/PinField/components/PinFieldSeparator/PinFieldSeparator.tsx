@@ -4,7 +4,7 @@ import style from './style.module.css'
 import { csx } from '@vega-ui/utils';
 import { PinFieldSize } from '../../types';
 
-export interface PinFieldSeparatorProps extends HTMLAttributes<HTMLDivElement> {
+export interface PinFieldSeparatorProps extends HTMLAttributes<HTMLSpanElement> {
   /**
    * Controls the visual size of the separator.
    * Aligns with the size of the surrounding `PinField` elements.
@@ -22,8 +22,8 @@ export const PinFieldSeparator: FC<PinFieldSeparatorProps> = ({
   const { size: _size } = usePinFieldInternalContext()
 
   return (
-    <div
-      role='separator'
+    <span
+      aria-hidden='true'
       data-size={size ?? _size}
       className={csx(style.separator, className)}
       {...props}

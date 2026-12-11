@@ -71,7 +71,7 @@ Also accepts all `<div>` attributes.
 ## State Model
 
 - `Tabs` can be uncontrolled through `defaultValue` or [controlled](../../glossary.md#controlled) through `value` and `onChangeValue`. `onChangeValue` receives the value of the tab the user picks; a controlled parent that keeps `value` keeps the tab shown.
-- Without a value the first enabled tab is shown, and `onChangeValue` is not called for it.
+- Without a value the first enabled tab is shown, and `onChangeValue` is not called for it. The tabs find it when they register on the client, so with server rendering pass `defaultValue`: the server HTML then has a selected tab and its shown panel.
 - `activation='automatic'` shows a tab as soon as the arrow keys move to it. `activation='manual'` only moves the focus; Enter, Space or a click shows the focused tab. Use it when showing a panel is slow, for example when it loads data.
 - Hidden panels stay mounted with `hidden="until-found"`. When find in page or a text fragment link reveals text in one, its tab is selected and `onChangeValue` is called; a controlled parent that keeps `value` hides that panel again.
 - `TabsTab` and `TabsPanel` take their `id`, `role`, `aria-selected`, `aria-controls`, `aria-labelledby` and `tabIndex` from the tabs; `id` is not a prop of either.

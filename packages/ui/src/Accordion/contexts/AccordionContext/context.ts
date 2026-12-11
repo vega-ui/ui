@@ -12,25 +12,25 @@ export interface AccordionInternalContextState {
 }
 
 export interface AccordionContextState {
-  opened: readonly string[]
+  expanded: readonly string[]
   multiple: boolean
   size: AccordionSize
-  changeOpened(opened: readonly string[]): void
+  changeExpanded(expanded: readonly string[]): void
 }
 
 export const [AccordionProvider, useAccordionInternalContext] = createContext<AccordionInternalContextState>('AccordionContext', {
-  handle: createHandle(accordionWidget, { multiple: false }, { id: 'accordion' }),
+  handle: createHandle(accordionWidget, { multiple: false, items: [] }, { id: 'accordion' }),
   size: 'md',
   multiple: false,
 })
 
 const tracked = {
-  opened: (state: typeof accordionShape.__snapshot) => state.opened,
+  expanded: (state: typeof accordionShape.__snapshot) => state.expanded,
 }
 
 export const useAccordionContext = (): AccordionContextState => {
   const { handle, size, multiple } = useAccordionInternalContext()
-  const changeOpened = useChange(handle, 'opened')
+  const changeExpanded = useChange(handle, 'expanded')
 
-  return useTracked(handle, tracked, { multiple, size, changeOpened })
+  return useTracked(handle, tracked, { multiple, size, changeExpanded })
 }

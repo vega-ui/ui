@@ -28,11 +28,11 @@
 
 ### `DateTimeFieldColumn`
 
-Необязательное колесо одной части времени, которую задаёт обязательный `unit`: `hour`, `minute` или `second`, секунды — с `timeFormat="HH:mm:ss"`. Колонки размещаются в `WheelPicker` во вложенном `Popover`, который открывает кнопка времени под `DateTimeFieldCalendar`. Колонка крутит время и сохраняет день; минуты и секунды идут по `timeStep`; пока поле пустое, она берёт дату из `today` в пределах `min` и `max`. Время за пределами `min` и `max` отключено только в дни `min` и `max`. Её дочерние элементы — шаблон опции, обычно `<TimeFieldOption><WheelPickerFace /></TimeFieldOption>`.
+Необязательное колесо одной части времени, которую задаёт обязательный `unit`: `hour`, `minute` или `second`, секунды — с `format`, в котором есть `ss`. Колонки размещаются в `WheelPicker` во вложенном `Popover`, который открывает кнопка времени под `DateTimeFieldCalendar`. Колонка крутит время и сохраняет день; каждая колонка предлагает значения, до которых её часть `step` доходит от времени `min`, как стрелки; пока поле пустое, она берёт дату из `today` в пределах `min` и `max`. Время за пределами `min` и `max` отключено только в дни `min` и `max`. Её дочерние элементы — шаблон опции, обычно `<TimeFieldOption><WheelPickerFace /></TimeFieldOption>`.
 
 ### `DateTimeFieldTime`
 
-Необязательный текст времени поля в его `timeFormat`, а пока у поля нет полной даты и времени — `placeholder`, например `--:--`. Рендерит только текст: поместите его в `Button`, который открывает колёса, и назовите кнопку через `aria-labelledby` из видимой подписи «Время» и самой кнопки, чтобы она читалась как «Время 18:30».
+Необязательный текст времени поля, `HH:mm` или `HH:mm:ss`, если в его `format` есть секунды, а пока у поля нет полной даты и времени — `placeholder`, например `--:--`. Рендерит только текст: поместите его в `Button`, который открывает колёса, и назовите кнопку через `aria-labelledby` из видимой подписи «Время» и самой кнопки, чтобы она читалась как «Время 18:30».
 
 ## Порядок композиции
 
@@ -85,7 +85,7 @@ import { CalendarIcon, ChevronLeftIcon, ChevronRightIcon } from '@vega-ui/icons'
 
 export default function MinimalComposition() {
   return (
-    <DateTimeField dateFormat='dd.MM.yyyy' style={{ width: '100%', maxWidth: 320 }}>
+    <DateTimeField format='dd.MM.yyyy, HH:mm' style={{ width: '100%', maxWidth: 320 }}>
       <DateTimeFieldInput aria-label='Starts at' />
       <Popover placement='bottom-end'>
         <PopoverTrigger asChild>

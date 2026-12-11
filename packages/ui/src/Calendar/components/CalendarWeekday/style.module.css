@@ -1,4 +1,7 @@
 .label {
+    display: flex;
+    justify-content: center;
+    align-items: center;
     text-align: center;
     color: var(--label-tertiary);
     min-height: var(--spacing-18);

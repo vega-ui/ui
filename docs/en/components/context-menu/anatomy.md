@@ -38,7 +38,7 @@ A submenu inside the menu: `MenuSubmenuTrigger` is its item, and the `MenuConten
 
 ### `Separator`
 
-The [Separator](../separator/) component, a `role="separator"` line between groups of items.
+The [Separator](../separator/) component, an `<hr>` line between groups of items.
 
 ## Composition Order
 

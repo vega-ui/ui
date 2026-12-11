@@ -401,4 +401,12 @@ describe('Accessibility', () => {
     expect(render(itemPart, 'ruler')).toMatchObject({ role: 'menuitemcheckbox' })
     expect(render(itemPart, 'fit')).toMatchObject({ role: 'menuitemradio' })
   })
+
+  it('renders an item from the data its caller passes, also before the item registers', () => {
+    const widget = simulate(menuWidget, { items })
+    const { item: itemPart } = menuWidget.output
+
+    expect(itemPart.render(itemPart.select(widget.state, 'new', { kind: 'checkbox', disabled: true }))).toEqual({ role: 'menuitemcheckbox', tabIndex: -1, 'aria-disabled': true })
+    expect(itemPart.render(itemPart.select(widget.state, 'cut', { kind: 'item', disabled: false }))).toEqual({ role: 'menuitem', tabIndex: -1, 'aria-disabled': undefined })
+  })
 })

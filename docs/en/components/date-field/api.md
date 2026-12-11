@@ -9,8 +9,7 @@
 | `value` | `string` | — | No | Controlled date as a `YYYY-MM-DD` string, `''` while the field has no complete date. |
 | `defaultValue` | `string` | `''` | No | Initial date for uncontrolled usage as a `YYYY-MM-DD` string. Defaults to `''`, an empty field. |
 | `onChangeValue` | `(value: string) => void` | — | No | Called with the `YYYY-MM-DD` date when it changes, `''` when the text is emptied or incomplete. |
-| `format` | `string` | — | Yes | Date format pattern used for input masking and parsing. Defines the order of date segments. Examples: "dd.MM.yyyy"; "MM/dd/yyyy"; "yyyy-MM-dd" |
-| `separator` | `string` | — | Yes | Character used to separate date segments in the input. Examples: "."; "/"; "-" |
+| `format` | `string` | — | Yes | Format of the typed date, a Unicode date pattern: `dd` is the day, `MM` the month, `yyyy` or `yy` the year, and every character other than a Latin letter is shown as is. Examples: "dd.MM.yyyy"; "MM/dd/yyyy"; "yyyy-MM-dd" |
 | `min` | `string` | — | No | Minimum allowed date as a `YYYY-MM-DD` string. Dates earlier than this value cannot be selected in the calendar and make a typed value invalid, like a native input. |
 | `max` | `string` | — | No | Maximum allowed date as a `YYYY-MM-DD` string. Dates later than this value cannot be selected in the calendar and make a typed value invalid, like a native input. |
 | `disabledDates` | `CalendarDatesDisabled` | — | No | Rules for disabling specific dates in the calendar. Can be used to block ranges, weekdays, or custom conditions. |
@@ -104,7 +103,7 @@ Also accepts all `<button>` attributes.
 - The root takes `value`, `defaultValue` and `onChangeValue` as a `YYYY-MM-DD` day, like the value of a native `<input type="date">`; `DateFieldInput` shows it in `format` and still fires its own `onChange` and `onInput`. While the text is empty or incomplete the value is `''` and the calendar shows no selection. A form reset restores `defaultValue` unless the field is controlled.
 - The browser does not count a text written by the field as an edit of the user, so the field reports the edit itself: when the user leaves `DateFieldInput` after changing its text, the input fires a native `change` event and gets `data-user-edited`. A day picked in the calendar fires `change` at once and is not reported again on leaving. A value set through `value` does not mark the field, and a form reset removes the attribute.
 - When `min` or `max` change, the text and the value stay as they are and only the validity changes, without `input` or `onChangeValue`.
-- Parsing and formatting are driven by `format` and `separator`.
+- Parsing and formatting are driven by `format`: its letters are the segments and every other character is written into the text as is, so `yyyy-MM-dd` shows `2026-03-15`.
 - `min`, `max`, and `disabledDates` should match product validation, not just visual affordances.
 - `DateFieldInput` submits the shown text under its `name`, like a native text input; to submit the `YYYY-MM-DD` day, keep it from `onChangeValue` and render a hidden input of your own. An incomplete, out-of-range, or unavailable date makes the input invalid through `setCustomValidity`, see [Accessibility](./accessibility.md#form-semantics).
 - `readOnly` and `disabled` on the root are mirrored to the input like the native attributes: a read-only field still opens the calendar to show its value but picking does not change it; a disabled field is not submitted.

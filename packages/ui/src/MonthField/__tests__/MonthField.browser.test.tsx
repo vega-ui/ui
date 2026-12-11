@@ -32,7 +32,7 @@ beforeEach(() => {
 
 const MonthFieldTest: FC<Partial<MonthFieldProps>> = (props) => (
   <form>
-    <MonthField format='MM.yyyy' separator='.' {...props}>
+    <MonthField format='MM.yyyy' {...props}>
       <MonthFieldInput aria-label='Month' name='month' />
       <Popover placement='bottom-end'>
         <PopoverTrigger asChild>

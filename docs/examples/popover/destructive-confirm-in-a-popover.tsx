@@ -65,11 +65,11 @@ function DeleteComment({ onDelete }: { onDelete: () => void }) {
   const textId = useId();
 
   return (
-    <Popover role='dialog' placement='bottom-end'>
+    <Popover placement='bottom-end'>
       <PopoverTrigger asChild>
         <Button size='sm' variant='secondary' appearance='ghost' style={{ flexShrink: 0 }}>Delete</Button>
       </PopoverTrigger>
-      <PopoverContent aria-labelledby={textId}>
+      <PopoverContent role='dialog' aria-labelledby={textId}>
         <div style={{ display: 'grid', gap: 'var(--spacing-8)', maxWidth: 240 }}>
           <Text id={textId} size={3}>Delete this comment? It cannot be restored.</Text>
           <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 'var(--spacing-4)' }}>

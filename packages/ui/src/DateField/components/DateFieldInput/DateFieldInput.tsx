@@ -11,7 +11,7 @@ export type DateFieldInputProps = Omit<TextFieldInputProps, 'value' | 'defaultVa
 /**
  * DateFieldInput — a masked date text input used inside DateField.
  *
- * Applies a date mask based on the current format, separator and calendar
+ * Applies a date mask based on the current format and calendar
  * system. The date comes from `DateField`; `onChange` and `onInput` still
  * report each edit of the text.
  *

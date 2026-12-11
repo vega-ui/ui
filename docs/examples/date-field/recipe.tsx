@@ -106,7 +106,6 @@ export default function Recipe() {
         id={id}
         name='due'
         format='dd.MM.yyyy'
-        separator='.'
         calendarLabel='Choose due date'
         previousLabel='Previous month'
         nextLabel='Next month'

@@ -11,7 +11,7 @@ const monthFormat = new Intl.DateTimeFormat('en-US', { month: 'long', year: 'num
 const rangeFormat = new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' });
 
 export default function TwoMonthsSideBySide() {
-  const [range, setRange] = useState<string[]>([]);
+  const [range, setRange] = useState<[string, string]>(['', '']);
   const [start, end] = range;
 
   return (
@@ -21,8 +21,6 @@ export default function TwoMonthsSideBySide() {
         locale='en-US'
         selection='range'
         defaultFocusedDate={months[0]}
-        min='2026-11-01'
-        max='2026-12-31'
         value={range}
         onChangeValue={setRange}
         style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: 'var(--spacing-16)', width: '100%' }}

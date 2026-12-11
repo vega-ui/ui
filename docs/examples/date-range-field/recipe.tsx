@@ -106,7 +106,6 @@ export default function Recipe() {
         id={id}
         name='stay'
         format='dd.MM.yyyy'
-        separator='.'
         defaultValue={['2026-07-10', '2026-07-14']}
         calendarLabel='Choose stay dates'
         previousLabel='Previous month'

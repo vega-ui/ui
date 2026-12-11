@@ -44,7 +44,7 @@ Give the presets an alpha of their own, `#rrggbbaa`, or keep the opacity in your
 
 ### Likely Cause
 
-The picker reports the color in the format of a native color input: a lowercase six-digit hex, with the alpha only when `alpha` is set.
+The picker reports a lowercase six-digit hex, like a native color input, and an eight-digit `#rrggbbaa` only when `alpha` is set.
 
 ### How To Verify
 

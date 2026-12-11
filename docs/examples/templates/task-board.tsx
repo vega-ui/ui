@@ -312,7 +312,7 @@ export default function TaskBoard() {
               size='sm'
               value={task.subtasks.done}
               max={task.subtasks.total}
-              valueText={`${task.subtasks.done} of ${task.subtasks.total} subtasks done`}
+              aria-valuetext={`${task.subtasks.done} of ${task.subtasks.total} subtasks done`}
               aria-label='Subtasks'
             >
               <ProgressTrack />
@@ -490,7 +490,6 @@ export default function TaskBoard() {
                 <Label htmlFor={`${id}-due`}>Due date (optional)</Label>
                 <DateField
                   format='MM/dd/yyyy'
-                  separator='/'
                   value={draftDue}
                   onChangeValue={(value) => {
                     setDraftDue(value);

@@ -39,7 +39,7 @@ export default function LockedExecutionTime() {
   return (
     <div style={{ display: 'grid', gap: 'var(--spacing-3)', width: '100%', maxWidth: 320 }}>
       <Label htmlFor='executed-at'>Executed at</Label>
-      <DateTimeField dateFormat='dd.MM.yyyy' disabled defaultValue='2026-07-15T09:30'>
+      <DateTimeField format='dd.MM.yyyy, HH:mm' disabled defaultValue='2026-07-15T09:30'>
         <DateTimeFieldInput id='executed-at' aria-describedby='executed-at-hint' />
         <Popover placement='bottom-end'>
           <PopoverTrigger asChild>

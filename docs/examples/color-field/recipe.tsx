@@ -31,13 +31,13 @@ interface MyColorFieldProps extends ColorFieldProps {
 export function MyColorField({ id, name, placeholder, pickerLabel, saturationLabel, brightnessLabel, hueLabel, ...props }: MyColorFieldProps) {
   return (
     <ColorField {...props}>
-      <Popover role='dialog' placement='bottom-start'>
+      <Popover placement='bottom-start'>
         <PopoverTrigger asChild>
           <ColorFieldTrigger square aria-label={pickerLabel}>
             <ColorSwatch size='xs' />
           </ColorFieldTrigger>
         </PopoverTrigger>
-        <PopoverContent aria-label={pickerLabel}>
+        <PopoverContent role='dialog' aria-label={pickerLabel}>
           <div style={{ display: 'grid', gap: 'var(--spacing-8)', width: 224 }}>
             <ColorArea style={{ width: '100%' }}>
               <ColorAreaThumb />

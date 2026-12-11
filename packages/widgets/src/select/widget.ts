@@ -167,7 +167,7 @@ export const selectWidget = defineWidget({
     pressCombobox,
     whileClosed,
     whileOpen,
-    byKeyboard(roving({ active: selectShape.active, strategy: 'activedescendant', hover: true, page: 10 })),
+    byKeyboard(roving({ active: selectShape.active, strategy: 'activedescendant', hover: true, page: 10, pageIn: LISTBOX })),
     byKeyboard(search),
   ],
 

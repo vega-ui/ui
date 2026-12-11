@@ -28,8 +28,9 @@ export interface DateRangeFieldProps extends Omit<TextFieldProps, 'defaultValue'
   onChangeValue?(value: [start: string, end: string]): void
 
   /**
-   * Date format pattern used for input masking and parsing.
-   * Defines the order of date segments.
+   * Format of the typed dates, a Unicode date pattern: `dd` is the day, `MM`
+   * the month, `yyyy` or `yy` the year, and every character other than a
+   * Latin letter is shown as is.
    *
    * Examples:
    * - "dd.MM.yyyy"
@@ -37,16 +38,6 @@ export interface DateRangeFieldProps extends Omit<TextFieldProps, 'defaultValue'
    * - "yyyy-MM-dd"
    */
   format: string
-  
-  /**
-   * Character used to separate date segments in the input.
-   *
-   * Examples:
-   * - "."
-   * - "/"
-   * - "-"
-   */
-  separator: string
   
   /**
    * Separator used between the start and end dates in the range input.
@@ -135,7 +126,6 @@ export interface DateRangeFieldProps extends Omit<TextFieldProps, 'defaultValue'
 export const DateRangeField: FC<DateRangeFieldProps> = ({
   format,
   disabled,
-  separator,
   max: _max,
   min: _min,
   disabledDates,
@@ -155,7 +145,6 @@ export const DateRangeField: FC<DateRangeFieldProps> = ({
   const max = parseISODate(_max) ? _max : undefined
   const handle = useWidget(dateRangeFieldWidget, {
     format,
-    separator,
     rangeSeparator,
     calendar,
     today,

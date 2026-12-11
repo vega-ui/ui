@@ -9,7 +9,6 @@ export type DateRange = [start: string, end: string]
 export const dateRangeFieldShape = state({
   options: {
     format: 'dd.MM.yyyy',
-    separator: '.',
     rangeSeparator: ' – ',
     calendar: gregorianCalendar as CalendarSystem,
     today: undefined as string | undefined,
@@ -18,7 +17,7 @@ export const dateRangeFieldShape = state({
     disabledDates: undefined as CalendarDatesDisabled | undefined,
   },
   owns: { value: controlled<DateRange>(['', '']) },
-  follows: ['format', 'separator', 'rangeSeparator', 'calendar', 'today'],
+  follows: ['format', 'rangeSeparator', 'calendar', 'today'],
   internal: { text: internal(''), pending: internal(undefined as PendingText | undefined), committed: internal(''), touched: internal(false) },
   observes: { readOnly: matching(ROOT, '[readonly]') },
   parts: [ROOT],
@@ -26,7 +25,7 @@ export const dateRangeFieldShape = state({
 
 type DateRangeFieldSnapshot = typeof dateRangeFieldShape.__snapshot
 
-const templateOf = (state: DateRangeFieldSnapshot) => getDateTemplate(state.options.format, state.options.separator)
+const templateOf = (state: DateRangeFieldSnapshot) => getDateTemplate(state.options.format)
 
 const normalizedRange = (state: DateRangeFieldSnapshot, shown: string) => {
   const { calendar, today, rangeSeparator } = state.options

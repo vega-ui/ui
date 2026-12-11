@@ -47,7 +47,7 @@ export default function MinimalComposition() {
 
 ## Свой компонент
 
-Минимальная композиция выше показывает части на месте. В приложении соберите их один раз в своём файле и импортируйте этот компонент везде. `MyProgress` передаёт свои пропсы в `Progress`, рендерит `label` над полосой и называет им progressbar, а `valueText` показывает рядом с подписью. См. [Рецепты компонентов](../../recipes.md).
+Минимальная композиция выше показывает части на месте. В приложении соберите их один раз в своём файле и импортируйте этот компонент везде. `MyProgress` передаёт свои пропсы в `Progress`, рендерит `label` над полосой и называет им progressbar, а `valueText` показывает рядом с подписью и передаёт в `aria-valuetext`. См. [Рецепты компонентов](../../recipes.md).
 
 <!-- example: progress/recipe.tsx -->
 ```tsx
@@ -61,6 +61,7 @@ import { useId, type ReactNode } from 'react';
 
 interface MyProgressProps extends ProgressProps {
   label: ReactNode
+  valueText?: string
 }
 
 export function MyProgress({ label, valueText, ...props }: MyProgressProps) {
@@ -72,7 +73,7 @@ export function MyProgress({ label, valueText, ...props }: MyProgressProps) {
         <Text id={labelId} size={2} fontWeight={500}>{label}</Text>
         <Text size={2} style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>{valueText}</Text>
       </div>
-      <Progress valueText={valueText} aria-labelledby={labelId} {...props}>
+      <Progress aria-valuetext={valueText} aria-labelledby={labelId} {...props}>
         <ProgressTrack />
       </Progress>
     </div>

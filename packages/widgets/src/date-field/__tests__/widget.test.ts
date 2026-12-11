@@ -6,7 +6,7 @@ import { dateFieldWidget, PICK_VALUE, valueOf as dateFieldValueOf } from '../wid
 
 type DateFieldOptions = Parameters<typeof simulate<typeof dateFieldWidget.shape>>[1]
 
-const options = (overrides: Partial<DateFieldOptions> = {}): DateFieldOptions => ({ type: 'date', format: 'dd.MM.yyyy', separator: '.', calendar: gregorianCalendar, today: '2026-01-15', min: undefined, max: undefined, disabledDates: undefined, ...overrides })
+const options = (overrides: Partial<DateFieldOptions> = {}): DateFieldOptions => ({ type: 'date', format: 'dd.MM.yyyy', calendar: gregorianCalendar, today: '2026-01-15', min: undefined, max: undefined, disabledDates: undefined, ...overrides })
 
 const simulateDate = (overrides: Partial<DateFieldOptions> = {}) => simulate(dateFieldWidget, options(overrides), { orientation: 'horizontal' })
 
@@ -61,12 +61,26 @@ describe('Critical User Paths', () => {
     expect(onChangeValue).toHaveBeenLastCalledWith('2026-03-01')
   })
 
-  it('takes the order and the separator of the format', () => {
-    const dateField = simulateDate({ format: 'MM/dd/yyyy', separator: '/' })
+  it('takes the order and the literals of the format', () => {
+    const dateField = simulateDate({ format: 'MM/dd/yyyy' })
 
     paste(dateField, '03152026')
     expect(dateField.state.text).toBe('03/15/2026')
     expect(dateField.state.value).toBe('2026-03-15')
+
+    const isoField = paste(simulateDate({ format: 'yyyy-MM-dd' }), '20260315')
+    expect(isoField.state.text).toBe('2026-03-15')
+    expect(isoField.state.value).toBe('2026-03-15')
+  })
+
+  it('reads a format that starts or ends with its own text', () => {
+    const japanese = paste(simulateDate({ format: 'yyyy年MM月dd日' }), '20260315')
+    expect(japanese.state.text).toBe('2026年03月15日')
+    expect(japanese.state.value).toBe('2026-03-15')
+
+    const bracketed = paste(simulateDate({ format: '[dd.MM.yyyy]' }), '15032026')
+    expect(bracketed.state.text).toBe('[15.03.2026]')
+    expect(bracketed.state.value).toBe('2026-03-15')
   })
 })
 
@@ -185,13 +199,13 @@ describe('Edge Cases', () => {
     expect(paste(simulateDate(), '31022026').state.text).toBe('28.02.2026')
   })
 
-  it('writes the day again when the separator or the calendar changes', () => {
+  it('writes the day again when the format or the calendar changes', () => {
     const dateField = paste(simulateDate(), '15032026')
 
-    dateField.setOptions(options({ separator: '/' }))
+    dateField.setOptions(options({ format: 'dd/MM/yyyy' }))
     expect(dateField.actions).toEqual([act.setText(ROOT, '15/03/2026')])
 
-    dateField.setOptions(options({ separator: '/', calendar: createCalendarSystem('persian') }))
+    dateField.setOptions(options({ format: 'dd/MM/yyyy', calendar: createCalendarSystem('persian') }))
     expect(dateField.state.text).toBe('24/12/1404')
     expect(dateField.state.value).toBe('2026-03-15')
   })

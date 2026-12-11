@@ -28,53 +28,39 @@ export interface DateTimeFieldProps extends Omit<TextFieldProps, 'defaultValue'>
   onChangeValue?(value: string): void
 
   /**
-   * Date format pattern used for input masking and parsing.
-   * Defines the order of date segments.
+   * Format of the typed date and time, a Unicode date pattern: `dd` is the
+   * day, `MM` the month, `yyyy` or `yy` the year, `HH` the hours, `mm` the
+   * minutes and `ss` the seconds, and every character other than a Latin
+   * letter is shown as is. The seconds are typed and turned on the wheels
+   * only when the format has `ss`.
    *
    * Examples:
-   * - "dd.MM.yyyy"
-   * - "MM/dd/yyyy"
-   * - "yyyy-MM-dd"
+   * - "dd.MM.yyyy, HH:mm"
+   * - "MM/dd/yyyy HH:mm:ss"
+   * - "yyyy-MM-dd HH:mm"
    */
-  dateFormat: string
+  format: string
   
   /**
-   * Time format pattern used for time input masking and parsing, in the
-   * notation of `dateFormat` (Unicode date patterns).
-   * Defines which time segments are available in the input.
+   * Step of the date and time in seconds, counted from `min` (from
+   * 1970-01-01T00:00 without it), like the `step` of a native
+   * `datetime-local` input: a value off the step makes the input invalid
+   * (`stepMismatch`). ArrowUp / ArrowDown move the time segment under the
+   * caret to its next value on the step, wrapping around its range: the
+   * minutes by `step / 60` when that divides an hour (900 by 15), the hours
+   * by `step / 3600` when that divides a day (7200 by 2), the seconds by
+   * `step` when it divides a minute (30); a segment the step passes only in
+   * whole larger units stays put (60 keeps the seconds), and any other step
+   * (90) moves by one. The wheels offer the same values. A step past `min`
+   * or `max` stops at the bound. `'any'` takes every second, and a step that
+   * is not positive works as the default. The seconds are typed only with a
+   * `format` that has `ss`; without it they stay `00`, so a step that is not
+   * a whole number of minutes makes some values invalid.
    *
-   * Examples:
-   * - "HH:mm" — hours and minutes.
-   * - "HH:mm:ss" — hours, minutes, and seconds.
+   * Defaults to `60`, or to `1` with a `format` that has `ss`: a native input
+   * shows the seconds when its step is below a minute.
    */
-  timeFormat?: 'HH:mm' | 'HH:mm:ss'
-  
-  /**
-   * Step of ArrowUp / ArrowDown on the minutes or seconds under the caret,
-   * wrapping around the segment's range. Like a native `datetime-local`
-   * input with `step`, the hours always move by one. A step past `min` or
-   * `max` stops at the bound. `0` turns arrow stepping off. Typed values are
-   * not snapped to the step.
-   */
-  timeStep?: number
-  
-  /**
-   * Character used to separate segments (date and time) in the input.
-   *
-   * Examples:
-   * - ","
-   * - "-"
-   */
-  separator?: string
-  
-  /**
-   * Character used to separate date segments in the input.
-   *
-   * Examples:
-   * - ","
-   * - "-"
-   */
-  dateSeparator?: string
+  step?: number | 'any'
   
   /**
    * Minimum allowed date–time as a `YYYY-MM-DDTHH:mm[:ss]` string.
@@ -112,7 +98,7 @@ export interface DateTimeFieldProps extends Omit<TextFieldProps, 'defaultValue'>
 
   /**
    * Today as a `YYYY-MM-DD` string, passed to `DateTimeFieldCalendar` and
-   * used to read a two-digit year (`yy`) of `dateFormat`: within 80 years
+   * used to read a two-digit year (`yy`) of `format`: within 80 years
    * before and 19 years after the year of today. Defaults to the date of the
    * device, read after hydration and followed when the day or the time zone
    * changes.
@@ -128,7 +114,7 @@ export interface DateTimeFieldProps extends Omit<TextFieldProps, 'defaultValue'>
   
   /**
    * BCP 47 locale of the calendar popup (month and day names, first day of
-   * the week), e.g. `de-DE`. The typed format still comes from `dateFormat`.
+   * the week), e.g. `de-DE`. The typed format still comes from `format`.
    * @default "en-US"
    */
   locale?: string
@@ -144,21 +130,18 @@ export interface DateTimeFieldProps extends Omit<TextFieldProps, 'defaultValue'>
  *
  * Features:
  * - Supports configurable date and time formats.
- * - Allows step-based time input for controlled increments.
+ * - Steps the time by `step` seconds like a native `datetime-local` input.
  * - Shares a native input ref between input and calendar components to enable imperative updates and proper DOM event dispatching.
  *
  * This component acts as the orchestration layer, coordinating formatting,
  * parsing, validation, and synchronization between all DateTimeField parts.
  */
 export const DateTimeField: FC<DateTimeFieldProps> = ({
-  dateFormat,
-  timeFormat = 'HH:mm',
-  separator = ', ',
-  timeStep = 1,
+  format,
+  step,
   max: _max,
   min: _min,
   disabledDates,
-  dateSeparator = '.',
   disabled,
   readOnly,
   calendar = gregorianCalendar,
@@ -174,11 +157,8 @@ export const DateTimeField: FC<DateTimeFieldProps> = ({
   const min = parseISODateTime(_min) ? _min : undefined
   const max = parseISODateTime(_max) ? _max : undefined
   const handle = useWidget(dateTimeFieldWidget, {
-    dateFormat,
-    dateSeparator,
-    separator,
-    timeFormat,
-    timeStep,
+    format,
+    step,
     calendar,
     today,
     min,

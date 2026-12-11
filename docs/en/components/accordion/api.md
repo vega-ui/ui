@@ -9,9 +9,9 @@
 | `className` | `string` | — | No | Optional custom CSS class to apply to the accordion wrapper. Useful for styling overrides or scoped custom styling. |
 | `size` | `AccordionSize` | `'md'` | No | Defines the size of the accordion. Affects padding and font size. |
 | `children` | `ReactElement<AccordionItemProps> \| ReactElement<AccordionItemProps>[]` | — | No | Accordion items to render. Should be one or more `<AccordionItem>` components. Accepts a single element or an array of elements. |
-| `opened` | `string[]` | — | No | IDs of currently open items. Enables controlled mode when set. |
-| `onChangeOpened` | `(opened?: string[]) => void` | — | No | Called when open item IDs change. |
-| `defaultOpened` | `string[]` | `[]` | No | An array of item `id`s that should be open by default when the accordion mounts. |
+| `expanded` | `string[]` | — | No | Values of the expanded items (controlled). |
+| `defaultExpanded` | `string[]` | `[]` | No | Values of the items expanded on mount (uncontrolled). |
+| `onChangeExpanded` | `(expanded: string[]) => void` | — | No | Callback fired with the values of the expanded items when an item opens or closes. |
 | `multiple` | `boolean` | `false` | No | Allows multiple accordion items to be open at the same time. If `false`, only one item can be open at once (classic accordion behavior). |
 
 Also accepts all `<ul>` attributes.
@@ -30,11 +30,8 @@ Also accepts all `<ul>` attributes.
 <!-- AUTO-GENERATED:PART_API:AccordionItem:start -->
 | Prop | Type | Default | Required | Description |
 | --- | --- | --- | --- | --- |
-| `open` | `boolean` | — | No | Controls whether the accordion item is open (expanded). If provided, the component becomes controlled. |
-| `onChangeOpen` | `(value: string, state: boolean) => void` | — | No | Callback triggered when the open state changes. |
 | `value` | `string` | — | Yes | Unique identifier for this accordion item. Used for managing open state within the accordion group. |
 | `size` | `AccordionSize` | — | No | Controls the size of the trigger and affects typography and spacing. Falls back to context value if not provided. |
-| `contentId` | `string` | — | No | ID of the collapsible content element. Used to: link trigger and content via accessibility attributes (`aria-controls`); expose the expanded region to assistive technologies; provide a stable identifier for testing and DOM querying. If not provided, an ID generated internally. |
 
 Also accepts all `<li>` attributes.
 <!-- AUTO-GENERATED:PART_API:AccordionItem:end -->
@@ -97,9 +94,9 @@ Also accepts all HTML attributes.
 
 ## State Model
 
-- `Accordion` can be uncontrolled through `defaultOpened` or [controlled](../../glossary.md#controlled) through `opened` and `onChangeOpened`.
-- `multiple={false}` behaves like a classic accordion where opening one item closes the others.
+- `Accordion` can be uncontrolled through `defaultExpanded` or [controlled](../../glossary.md#controlled) through `expanded` and `onChangeExpanded`, which hold the `value`s of the open items. An item has no state of its own: it is open while its `value` is in that list.
+- `multiple={false}` behaves like a classic accordion where opening one item closes the others. Like `<details>` elements sharing a `name`, given two or more values it shows only the first of their items in document order open; `onChangeExpanded` is not called for that, and a controlled `expanded` keeps the values as passed.
 - `multiple={true}` allows the root to behave like a grouped disclosure surface.
-- `aria-expanded` on the trigger and `data-open` on the content follow what is shown; `AccordionIcon` turns while its trigger has `aria-expanded="true"`. Collapsed content has `hidden="until-found"`; when find in page reveals it, the item opens without animation and `onChangeOpened` is called, and the item stays open even if a controlled parent keeps its `opened`, until the parent passes a new one.
+- `aria-expanded` on the trigger and `data-open` on the content follow what is shown; `AccordionIcon` turns while its trigger has `aria-expanded="true"`. Collapsed content has `hidden="until-found"`; when find in page reveals it, the item opens without animation and `onChangeExpanded` is called, and the item stays open even if a controlled parent keeps its `expanded`, until the parent passes a new one.
 - The trigger runs your `onClick` first: `event.preventDefault()` in it keeps the item as it is.
-- `useAccordionContext` returns `{ opened, multiple, size, changeOpened }`, with `opened` the open items, controlled or not, and `useAccordionItemContext` returns `{ value, open, size, changeOpen }` of its item, for advanced wrappers and custom compositions. `changeOpened(opened)` works like the parent changing a controlled `opened`: an uncontrolled accordion opens and closes the items and calls `onChangeOpened`; a controlled one only calls `onChangeOpened`, and the parent decides. `changeOpen(open)` of an item does the same for its item and also calls its `onChangeOpen`. Like a native property setter, they fire no DOM events.
+- `useAccordionContext` returns `{ expanded, multiple, size, changeExpanded }`, with `expanded` the values of the open items, controlled or not, and `useAccordionItemContext` returns `{ value, open, size, changeOpen }` of its item, for advanced wrappers and custom compositions. `changeExpanded(expanded)` works like the parent changing a controlled `expanded`: an uncontrolled accordion opens and closes the items and calls `onChangeExpanded`; a controlled one only calls `onChangeExpanded`, and the parent decides. `changeOpen(open)` of an item does the same for its item. Like a native property setter, they fire no DOM events.

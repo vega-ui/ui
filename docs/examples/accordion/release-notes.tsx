@@ -34,7 +34,7 @@ export default function ReleaseNotes() {
   const hiddenCount = changes.length - visible;
 
   return (
-    <Accordion defaultOpened={['release']} style={{ width: '100%', maxWidth: 420 }}>
+    <Accordion defaultExpanded={['release']} style={{ width: '100%', maxWidth: 420 }}>
       <AccordionItem value='release'>
         <AccordionHeader>
           <AccordionTrigger>

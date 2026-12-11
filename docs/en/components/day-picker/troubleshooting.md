@@ -31,7 +31,7 @@ Custom rendering discarded important visual state.
 
 ### How To Verify
 
-- test focus, selected, disabled, and excluded states in the custom layout
+- test focus, selected, disabled, and outside-month states in the custom layout; mark days of other months with `outsideMonth`, so the keyboard and the tab stop stay on the days of the month
 
 ### Fix
 

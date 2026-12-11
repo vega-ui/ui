@@ -144,6 +144,22 @@ export const States: Story = {
           </DayPickerLayout>
         </DayPicker>
       </div>
+      <div style={cell}>
+        <Text size={2}>range into the next month</Text>
+        <DayPicker aria-label='Days' selection='range' defaultFocusedDate='2026-03-15' defaultValue={['2026-03-25', '2026-04-05']}>
+          <DayPickerLayout>
+            <DayPickerCell />
+          </DayPickerLayout>
+        </DayPicker>
+      </div>
+      <div style={cell}>
+        <Text size={2}>days of other months</Text>
+        <DayPicker aria-label='Days' selection='range' defaultFocusedDate='2026-03-15' defaultValue={['2026-03-25', '2026-04-05']}>
+          <DayPickerLayout includeOverflowDays>
+            <DayPickerCell />
+          </DayPickerLayout>
+        </DayPicker>
+      </div>
     </div>
   ),
 };

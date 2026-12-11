@@ -9,11 +9,11 @@ import {
 
 export default function AnchoredUserMenu() {
   return (
-    <Popover role='dialog' placement='bottom-end'>
+    <Popover placement='bottom-end'>
       <PopoverTrigger asChild>
         <Button variant='secondary' appearance='ghost'>Maria Chen</Button>
       </PopoverTrigger>
-      <PopoverContent aria-label='Account' style={{ padding: 'var(--spacing-2)' }}>
+      <PopoverContent role='dialog' aria-label='Account' style={{ padding: 'var(--spacing-2)' }}>
         <div style={{ display: 'grid', gap: 'var(--spacing-1)', minWidth: 220 }}>
           <div style={{ display: 'grid', paddingInline: 'var(--spacing-6)', paddingBlock: 'var(--spacing-4)' }}>
             <Text size={3} fontWeight={600}>Maria Chen</Text>

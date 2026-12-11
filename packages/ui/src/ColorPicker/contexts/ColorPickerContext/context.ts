@@ -13,4 +13,4 @@ export const [ColorPickerProvider, useColorPickerContext] = createContext<ColorP
 /**
  * The color of a part outside any `ColorPicker`: black, never changed.
  */
-export const IDLE_COLOR_HANDLE = createHandle(colorWidget, { alpha: false, colorSpace: 'srgb', defaultValue: '#000000' }, { id: 'color-picker' })
+export const IDLE_COLOR_HANDLE = createHandle(colorWidget, { alpha: false, colorSpace: 'limited-srgb', defaultValue: '#000000' }, { id: 'color-picker' })

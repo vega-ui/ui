@@ -39,7 +39,7 @@ export default function QuarterHourSteps() {
   return (
     <div style={{ display: 'grid', gap: 'var(--spacing-3)', width: '100%', maxWidth: 320 }}>
       <Label htmlFor='pickup-time'>Pickup</Label>
-      <DateTimeField dateFormat='dd.MM.yyyy' timeStep={15} defaultValue='2026-07-15T12:45'>
+      <DateTimeField format='dd.MM.yyyy, HH:mm' step={900} defaultValue='2026-07-15T12:45'>
         <DateTimeFieldInput id='pickup-time' aria-describedby='pickup-time-hint' />
         <Popover placement='bottom-end'>
           <PopoverTrigger asChild>

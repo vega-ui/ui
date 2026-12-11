@@ -9,6 +9,12 @@ export interface YearPickerItemProps extends Omit<GridCellProps, 'value' | 'asCh
   value?: string
 
   /**
+   * Marks the year as disabled with `aria-disabled`: it cannot be selected, and the keyboard
+   * skips it like a date of `disabledDates`.
+   */
+  disabled?: boolean
+
+  /**
    * Controls the item’s visual size. Defaults to the size of the YearPicker.
    */
   size?: GridItemSize

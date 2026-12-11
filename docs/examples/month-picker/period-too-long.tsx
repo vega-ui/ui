@@ -8,7 +8,7 @@ import { useId, useState } from 'react';
 
 const MAX_MONTHS = 6;
 
-function countMonths(from?: string, to?: string) {
+function countMonths(from: string, to: string) {
   if (!from || !to) return 0;
 
   const years = Number(to.slice(0, 4)) - Number(from.slice(0, 4));
@@ -18,7 +18,7 @@ function countMonths(from?: string, to?: string) {
 }
 
 export default function PeriodTooLong() {
-  const [period, setPeriod] = useState<string[]>(['2026-02-01', '2026-10-01']);
+  const [period, setPeriod] = useState<[string, string]>(['2026-02-01', '2026-10-01']);
   const messageId = useId();
 
   const [from, to] = period;

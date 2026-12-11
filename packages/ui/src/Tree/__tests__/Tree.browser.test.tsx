@@ -1,4 +1,5 @@
-import { ComponentProps, FC } from 'react';
+import { act, ComponentProps, FC } from 'react';
+import { renderToString } from 'react-dom/server';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, render } from '@testing-library/react';
 import { userEvent } from 'vitest/browser';
@@ -213,6 +214,64 @@ describe('Edge Cases', () => {
 });
 
 describe('Accessibility', () => {
+  it('renders the own disabled state of an item and its label in the first commit and on the server', async () => {
+    const element = (
+      <Tree aria-label='Files'>
+        <TreeItem data-testid='readme' value='readme' disabled>
+          <TreeItemLabel data-testid='label'>readme.md</TreeItemLabel>
+        </TreeItem>
+      </Tree>
+    );
+    const server = document.createElement('div');
+    server.innerHTML = renderToString(element);
+    const records: MutationRecord[] = [];
+    const observer = new MutationObserver((changes) => records.push(...changes));
+    observer.observe(document.body, { subtree: true, attributes: true, attributeFilter: ['aria-disabled', 'data-disabled'] });
+    render(element);
+    await act(async () => { await Promise.resolve(); });
+    records.push(...observer.takeRecords());
+    const changed = records.map((record) => `${(record.target as Element).getAttribute('data-testid')} ${record.attributeName}`);
+    observer.disconnect();
+
+    for (const root of [server, document.body]) {
+      const attribute = (id: string, name: string) => root.querySelector(`[data-testid="${id}"]`)?.getAttribute(name);
+      expect(attribute('readme', 'aria-disabled')).toBe('true');
+      expect(attribute('label', 'data-disabled')).toBe('true');
+    }
+    expect(changed).toEqual([]);
+  });
+
+  it('renders the level, an open branch and the tab stop on the selected item on the server and in the first commit, and keeps them once the items register', async () => {
+    const element = (
+      <Tree aria-label='Files' defaultExpanded={['src']} defaultValue='index'>
+        <TreeItem data-testid='src' value='src'>
+          <TreeItemLabel>src</TreeItemLabel>
+          <TreeGroup>
+            <TreeItem data-testid='index' value='index'><TreeItemLabel>index.ts</TreeItemLabel></TreeItem>
+          </TreeGroup>
+        </TreeItem>
+        <TreeItem data-testid='readme' value='readme'><TreeItemLabel>readme.md</TreeItemLabel></TreeItem>
+      </Tree>
+    );
+    const server = document.createElement('div');
+    server.innerHTML = renderToString(element);
+    const records: MutationRecord[] = [];
+    const observer = new MutationObserver((changes) => records.push(...changes));
+    observer.observe(document.body, { subtree: true, attributes: true, attributeFilter: ['tabindex', 'aria-level', 'aria-expanded'] });
+    render(element);
+    await act(async () => { await Promise.resolve(); });
+    records.push(...observer.takeRecords());
+    observer.disconnect();
+
+    for (const root of [server, document.body]) {
+      const attributes = (id: string) => ['tabindex', 'aria-level', 'aria-expanded'].map((name) => root.querySelector(`[data-testid="${id}"]`)?.getAttribute(name));
+      expect(attributes('src')).toEqual(['-1', '1', 'true']);
+      expect(attributes('index')).toEqual(['0', '2', null]);
+      expect(attributes('readme')).toEqual(['-1', '1', null]);
+    }
+    expect(records).toEqual([]);
+  });
+
   it('names each item by its own row, not by its children, and gives it its level and position', async () => {
     const result = render(<FilesTest defaultExpanded={['src']} />);
 

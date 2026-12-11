@@ -11,15 +11,13 @@
 | `ref` | `Ref<HTMLDivElement>` | — | No | Ref to the grid’s root element. |
 | `apiRef` | `Ref<GridApiRef<Key>>` | — | No | Ref to the grid’s imperative API. `focus(key?)` — moves focus to the cell with this key, or to the tab stop without one; a cell that is not rendered yet becomes the active cell and takes focus as soon as it renders |
 | `asChild` | `boolean` | `false` | No | When `true`, renders the child element instead of a `<div>`, merging the props, for example a `<table>`. |
-| `cells` | `readonly GridLayoutCell<Key>[]` | — | No | The cells of the grid as data: the key, row and column of every cell, whether it is rendered or not. With it the grid knows its cells before they render: the server HTML has the right tab stop, the cells mount in one commit, the arrow keys and Shift + arrows move through cells that are not rendered, and `compare`, `getNextKey` and `resolveRange` are not needed for a grid that renders only part of its cells. A rendered cell that is not in `cells` is not seen by the grid. Without it the grid learns its cells from the rendered `GridCell`s. |
+| `cells` | `readonly GridLayoutCell<Key>[]` | — | No | The cells of the grid as data: the key, row and column of every cell, whether it is rendered or not. With it the grid knows its cells before they render: the server HTML has the right tab stop, the cells mount in one commit, the arrow keys and Shift + arrows move through cells that are not rendered, and `compare`, `getNextKey` and `resolveRange` are not needed for a grid that renders only part of its cells. A rendered cell that is not in `cells` is not seen by the grid. `disabled: true` in an entry disables the cell like the `disabled` of its `GridCell`, also while it is not rendered; the cell is disabled when either says so. Without it the grid learns its cells from the rendered `GridCell`s. |
 | `wrap` | `GridWrap` | — | No | Navigation wrap mode. 'horizontal' — wrap across columns within the same row; 'vertical' — wrap across rows within the same column; 'both' — enable both behaviors; undefined — no wrapping |
 | `defaultActive` | `Key` | — | No | Uncontrolled initial active (focused) cell key. Without it, or when it is not focusable, the tab stop is the first selected focusable cell, otherwise the first focusable cell. Pass it to a server-rendered grid: without it only the selected cell of `selection='single'` is a tab stop in the server HTML. |
 | `active` | `Key` | — | No | Controlled active (focused) cell key. |
 | `onChangeActive` | `(active: Key) => void` | — | No | Fires when the active (focused) cell key changes. |
-| `exclude` | `GridKeys<Key>` | — | No | Exclude cells from focus traversal: excluded cells are not focusable at all. Can be: a single key; an array of keys; a predicate `(key) => boolean` |
 | `getNextKey` | `(intent: GridIntent, from: Key, next: Key \| undefined) => Key \| undefined` | — | No | Overrides keyboard navigation. Receives the navigation intent (`forward` and `backward` follow the text direction), the key of the cell it starts from and the key the grid would move to by default, and returns the key to move to, or `undefined` to stay. A key of a cell that is not rendered yet becomes the active cell and takes focus as soon as it renders. |
 | `selection` | `SelectionMode` | — | No | Selection mode. Without it the grid has no selection: cells have no `aria-selected` and clicks do not select. `'single'` — only one cell can be selected at a time; `'multiple'` — independent multi-selection, the recommended model of the WAI-ARIA listbox pattern: a click, Enter or Space toggles a cell, moving the focus keeps the selection, Shift + arrows add the cells from the most recently selected one, Shift + Space selects from the most recently selected cell to the focused one, a pointer drag adds the cells in between, and Ctrl+A or Command+A selects all; `'range'` — range selection between two points (Shift + arrows or pointer drag); it has no select all |
-| `disabled` | `GridKeys<Key>` | — | No | Disabled cells, marked with `aria-disabled`: they stay focusable but cannot be selected, and a range never starts or ends on them. To skip them in keyboard navigation, pass them to `exclude` too. Can be: a function `(key) => boolean`; an array of disabled keys; a single key |
 | `readOnly` | `boolean` | — | No | Makes the selection read-only like a native `readonly` input: the grid gets `aria-readonly="true"`, navigation still works, and selecting a cell neither changes the selection nor calls `onChangeValue`. |
 | `value` | `SelectionMode extends "multiple" \| "range" ? Key[] : SelectionMode extends "single" ? Key \| null : never` | — | No | Controlled selected cells: a key in `'single'` mode, an array of keys otherwise. In `'single'` mode `null` means controlled with nothing selected. |
 | `defaultValue` | `NoInfer<SelectionMode extends "multiple" \| "range" ? Key[] : SelectionMode extends "single" ? Key : never>` | — | No | Uncontrolled initially selected cells. |
@@ -41,6 +39,7 @@ Groups rows for navigation registration.
 <!-- AUTO-GENERATED:PART_API:GridRowGroup:start -->
 | Prop | Type | Default | Required | Description |
 | --- | --- | --- | --- | --- |
+| `ref` | `Ref<HTMLDivElement>` | — | No | Ref to the row group element. |
 | `asChild` | `boolean` | `false` | No | When `true`, renders the child element instead of a `<div>`, merging the props, for example a `<tbody>`. |
 
 Also accepts all `<div>` attributes.
@@ -70,15 +69,14 @@ Cell registration unit.
 | `ref` | `Ref<HTMLDivElement>` | — | No | External ref to the cell root element, merged with the internal registration ref. |
 | `value` | `GridKey` | — | No | Stable key that identifies the cell: what `value` of the Grid holds when the cell is selected. If omitted, a key is derived as `${row}:${col}` from row/col. |
 | `asChild` | `boolean` | `false` | No | When `true`, renders children via `Slot` and forwards props/refs to the child element instead of using a native `<div>`. The child gets `role="gridcell"` too, so a `<button>` child is announced as a cell and still runs on a click, Enter and Space. A link cannot take that role: put it inside the cell with `tabIndex={-1}`, as any control that should be announced for what it is, `<GridCell><a href='…' tabIndex={-1}>…</a></GridCell>`. Enter and F2 move the focus into it and Escape brings it back. |
-| `excluded` | `boolean` | — | No | Excludes the cell from focus traversal: it is not focusable and never becomes active. Adds to the `exclude` of the root Grid. |
-| `disabled` | `boolean` | — | No | Marks the cell as disabled with `aria-disabled`: it cannot be selected. Adds to the `disabled` of the root Grid. A disabled cell stays focusable. |
+| `disabled` | `boolean` | — | No | Marks the cell as disabled with `aria-disabled`, like `disabled` on an `<option>`: it stays focusable, cannot be selected, and a range never starts or ends on it. With `cells` on the Grid the cell is also disabled when its entry there has `disabled: true`. A cell the keyboard should skip is not a `GridCell`: render a plain element with `role="gridcell"` in its place. |
 
 Also accepts all `<div>` attributes.
 <!-- AUTO-GENERATED:PART_API:GridCell:end -->
 
 ## `GridColumnHeader`
 
-Header of a column with `role="columnheader"`, placed in a `GridRow` with a `col` like a cell. The keyboard reaches it like a cell, it is never selected, and `excluded` takes a static header out of the navigation.
+Header of a column with `role="columnheader"`, placed in a `GridRow` with a `col` like a cell. The keyboard reaches it like a cell and it is never selected. A static header is a plain element with `role="columnheader"`, outside the navigation.
 
 <!-- AUTO-GENERATED:PART_API:GridColumnHeader:start -->
 | Prop | Type | Default | Required | Description |
@@ -87,7 +85,6 @@ Header of a column with `role="columnheader"`, placed in a `GridRow` with a `col
 | `ref` | `Ref<HTMLDivElement>` | — | No | External ref to the header element. |
 | `value` | `GridKey` | — | No | Stable key of the header in the grid. If omitted, a key is derived as `${row}:${col}`. |
 | `asChild` | `boolean` | `false` | No | When `true`, renders the child element instead of a `<div>`, merging the props, for example a `<th>`. |
-| `excluded` | `boolean` | — | No | Excludes the header from focus traversal, for a header with nothing to interact with, like the weekday names of a calendar. A header with a button, such as a sort button, stays focusable so the keyboard reaches the button. |
 
 Also accepts all `<div>` attributes.
 <!-- AUTO-GENERATED:PART_API:GridColumnHeader:end -->
@@ -103,7 +100,6 @@ Header of a row with `role="rowheader"`, usually at `col={0}`. Same behavior as 
 | `ref` | `Ref<HTMLDivElement>` | — | No | External ref to the header element. |
 | `value` | `GridKey` | — | No | Stable key of the header in the grid. If omitted, a key is derived as `${row}:${col}`. |
 | `asChild` | `boolean` | `false` | No | When `true`, renders the child element instead of a `<div>`, merging the props, for example a `<th>`. |
-| `excluded` | `boolean` | — | No | Excludes the header from focus traversal, for a header with nothing to interact with, like the weekday names of a calendar. A header with a button, such as a sort button, stays focusable so the keyboard reaches the button. |
 
 Also accepts all `<div>` attributes.
 <!-- AUTO-GENERATED:PART_API:GridRowHeader:end -->
@@ -163,7 +159,7 @@ Advanced hook for row-level custom abstractions.
 | `GridApiRef` | `{ focus(key, options) }` | Moves focus to a cell, also to one rendered later. |
 | `GridIntent` | navigation intent union | `forward`, `backward`, `up`, `down`, `rowStart`, `rowEnd`, `gridStart`, `gridEnd`, `pageUp`, `pageDown`; passed to `getNextKey`. |
 | `GridSelection` | `'single' \| 'multiple' \| 'range'` | Selection mode. |
-| `GridKeys<K>` | `K \| K[] \| GridKeyMatcher<K>` | A key, a list, or a predicate: the form of `exclude` and `disabled`. |
+| `GridKeys<K>` | `K \| K[] \| GridKeyMatcher<K>` | A key, a list, or a predicate: the form of `disabledDates` of the date pickers. |
 | `GridKeyMatcher<K>` | `(key) => boolean` | Predicate form of `GridKeys`. |
 | `GridRangePosition` | `'start' \| 'between' \| 'end'` | Position of a cell in a selected range. |
 | `GridItemSize` | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl'` | Size of `GridItem`. |
@@ -175,9 +171,10 @@ Advanced hook for row-level custom abstractions.
 - Navigation follows the `row` and `col` of `cells`, or of the rendered cells without it; `getNextKey` can override where a key moves.
 - With `selection`, the selected cells can also be controlled or uncontrolled.
 - There is always exactly one tab stop: the active cell when it is focusable, otherwise the first selected focusable cell, otherwise the first focusable cell.
-- Exclusion and wrap mode affect the keyboard model directly.
-- Disabled cells cannot be selected but stay focusable; excluded cells are not focusable at all. A selected cell that becomes disabled leaves an uncontrolled value without `onChangeValue`, like an option removed from a native `select`, and a range from `resolveRange` leaves out the disabled cells.
-- Headers take part in the navigation like cells but are never selected; with `selection='multiple'`, Ctrl+A or Command+A selects every enabled cell that is not excluded.
+- The wrap mode affects the keyboard model directly; a plain element with a cell role in place of a `GridCell` is not part of it.
+- Disabled cells cannot be selected but stay focusable; a cell that should not be focusable at all is a plain element with `role="gridcell"`, not a `GridCell`. A selected cell that becomes disabled leaves an uncontrolled value without `onChangeValue`, like an option removed from a native `select`, and a range from `resolveRange` leaves out the disabled cells.
+- The disabled state lives on the cell, like `disabled` on an `<option>`: the `disabled` of `GridCell`, and `disabled: true` in the entry of `cells` for a cell that is not rendered. The cell is disabled when either says so.
+- Headers take part in the navigation like cells but are never selected; with `selection='multiple'`, Ctrl+A or Command+A selects every enabled cell.
 - Keys pressed inside cell content are left to the content; Escape returns the focus to the cell.
 - Range mode uses expansion logic driven by keyboard and pointer movement.
 - `GridCell` sets `data-range` on the cells of a range; the picker look comes from `GridItem` inside `<GridCell asChild>`.
@@ -186,7 +183,7 @@ Advanced hook for row-level custom abstractions.
 ## Integration Notes
 
 - Prefer `Table` for static data display.
-- Use exclusion rules when the visible matrix is sparse.
+- When the visible matrix is sparse, render only the cells that exist, or plain elements with `role="gridcell"` in the gaps.
 - Use `getNextKey` for the `pageUp` and `pageDown` intents when PageUp/PageDown should move by a fixed amount instead of jumping to edges.
 - Give the inputs and buttons inside `GridCell` `tabIndex={-1}`: Enter or F2 enters them, Escape leaves them, and Tab skips them.
 - Pass `aria-rowcount` and `aria-rowindex` yourself when the grid renders only part of its rows.

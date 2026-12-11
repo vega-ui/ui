@@ -6,7 +6,7 @@
 
 ## Summary
 
-`ColorPicker` is a [compound component](../../glossary.md#compound-component) that holds one color for the color parts inside it, the counterpart of a native `<input type="color">` whose picker you compose yourself. `ColorArea`, `ColorSlider`, `ColorSwatchPicker` and `ColorSwatch` inside it change and show the same color. Its value has the format of the native input: a lowercase `#rrggbb`, `#rrggbbaa` with `alpha`, or `color(display-p3 r g b)` with `colorSpace="display-p3"`, and `''` for no color, set by a "no color" swatch.
+`ColorPicker` is a [compound component](../../glossary.md#compound-component) that holds one color for the color parts inside it, the counterpart of a native `<input type="color">` whose picker you compose yourself. `ColorArea`, `ColorSlider`, `ColorSwatchPicker` and `ColorSwatch` inside it change and show the same color. Its value is a lowercase `#rrggbb` or `color(display-p3 r g b)` with `colorSpace="display-p3"`, like the native input, `#rrggbbaa` with `alpha`, where the native input gives `color(srgb r g b / a)`, and `''` for no color, set by a "no color" swatch.
 
 ## Imports
 

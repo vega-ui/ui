@@ -1,7 +1,12 @@
-import { FC, HTMLAttributes, PropsWithChildren } from 'react';
+import { FC, HTMLAttributes, PropsWithChildren, Ref } from 'react';
 import { Slot } from '../../../Slot';
 
 export interface GridRowGroupProps extends HTMLAttributes<HTMLDivElement> {
+  /**
+   * Ref to the row group element.
+   */
+  ref?: Ref<HTMLDivElement>
+
   /**
    * When `true`, renders the child element instead of a `<div>`, merging the props,
    * for example a `<tbody>`.

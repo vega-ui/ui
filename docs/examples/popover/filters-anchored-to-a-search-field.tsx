@@ -32,7 +32,7 @@ export default function FiltersAnchoredToASearchField() {
 
   return (
     <div style={{ display: 'grid', gap: 'var(--spacing-6)', width: '100%', maxWidth: 420 }}>
-      <Popover role='dialog' placement='bottom-start' onChangeOpen={(open) => open && setDraft(applied)}>
+      <Popover placement='bottom-start' onChangeOpen={(open) => open && setDraft(applied)}>
         <PopoverAnchor>
           <TextField>
             <TextFieldInput type='search' aria-label='Search pull requests' placeholder='Search pull requests' />
@@ -50,7 +50,7 @@ export default function FiltersAnchoredToASearchField() {
             </PopoverTrigger>
           </TextField>
         </PopoverAnchor>
-        <PopoverContent aria-labelledby={titleId}>
+        <PopoverContent role='dialog' aria-labelledby={titleId}>
           <div style={{ display: 'grid', gap: 'var(--spacing-8)', minWidth: 240 }}>
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--spacing-8)' }}>
               <Text id={titleId} size={3} fontWeight={600}>Status</Text>

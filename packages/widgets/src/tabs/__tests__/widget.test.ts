@@ -128,4 +128,15 @@ describe('Accessibility', () => {
     expect(render(tabsWidget.output.panel, state, 'b')).toMatchObject({ hidden: 'until-found', 'aria-hidden': true, tabIndex: undefined })
     expect(render(tabsWidget.output.tab, state, 'b')['aria-selected']).toBe(false)
   })
+
+  it('gives the tab stop before any tab registers only to the enabled tab of the value, and selects no tab without a value', () => {
+    const { tab, panel } = tabsWidget.output
+    const tabOf = (state: Parameters<typeof tab.select>[0], value: string, disabled = false) => tab.render(tab.select(state, value, { disabled }))
+    const withValue = simulate(tabsWidget, { items: [], defaultValue: 'b' }).state
+    const withoutValue = simulate(tabsWidget, { items: [] }).state
+
+    expect([tabOf(withValue, 'a'), tabOf(withValue, 'b'), tabOf(withValue, 'b', true)]).toMatchObject([{ 'aria-selected': false, tabIndex: -1 }, { 'aria-selected': true, tabIndex: 0 }, { 'aria-selected': true, tabIndex: -1 }])
+    expect([tabOf(withoutValue, 'a'), tabOf(withoutValue, 'b')]).toMatchObject([{ 'aria-selected': false, tabIndex: -1 }, { 'aria-selected': false, tabIndex: -1 }])
+    expect([render(panel, withoutValue, 'a').hidden, render(panel, withoutValue, 'b').hidden]).toEqual(['until-found', 'until-found'])
+  })
 })

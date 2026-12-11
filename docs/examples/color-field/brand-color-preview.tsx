@@ -39,13 +39,13 @@ export default function BrandColorPreview() {
       <div style={{ display: 'grid', gap: 'var(--spacing-3)' }}>
         <Label htmlFor='preview-brand'>Brand color</Label>
         <ColorField value={brand} onChangeValue={setBrand}>
-          <Popover role='dialog' placement='bottom-start'>
+          <Popover placement='bottom-start'>
             <PopoverTrigger asChild>
               <ColorFieldTrigger square aria-label='Choose brand color'>
                 <ColorSwatch size='xs' />
               </ColorFieldTrigger>
             </PopoverTrigger>
-            <PopoverContent aria-label='Choose brand color'>
+            <PopoverContent role='dialog' aria-label='Choose brand color'>
               <div style={{ display: 'grid', gap: 'var(--spacing-8)', width: 224 }}>
                 <ColorArea style={{ width: '100%' }}>
                   <ColorAreaThumb />

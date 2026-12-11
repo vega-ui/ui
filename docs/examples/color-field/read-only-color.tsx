@@ -23,13 +23,13 @@ export default function ReadOnlyColor() {
     <div style={{ display: 'grid', gap: 'var(--spacing-3)', width: '100%', maxWidth: 280 }}>
       <Label htmlFor='organization-brand'>Organization brand</Label>
       <ColorField readOnly defaultValue='#e11d48'>
-        <Popover role='dialog' placement='bottom-start'>
+        <Popover placement='bottom-start'>
           <PopoverTrigger asChild>
             <ColorFieldTrigger square aria-label='Show organization brand'>
               <ColorSwatch size='xs' />
             </ColorFieldTrigger>
           </PopoverTrigger>
-          <PopoverContent aria-label='Organization brand'>
+          <PopoverContent role='dialog' aria-label='Organization brand'>
             <div style={{ display: 'grid', gap: 'var(--spacing-8)', width: 224 }}>
               <ColorArea style={{ width: '100%' }}>
                 <ColorAreaThumb />

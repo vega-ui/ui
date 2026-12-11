@@ -46,7 +46,7 @@ Renders the icon passed as its children, such as a check mark, with `aria-hidden
 
 ### `Separator`
 
-The [Separator](../separator/) component, a `role="separator"` line between groups of items. The menu adds space around it.
+The [Separator](../separator/) component, an `<hr>` line between groups of items. The menu adds space around it.
 
 ## Composition Order
 

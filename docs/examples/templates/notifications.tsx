@@ -198,7 +198,7 @@ export default function Notifications() {
     <div className='nt-root' style={{ display: 'grid', gap: 'var(--spacing-16)', width: '100%', maxWidth: 960, marginInline: 'auto' }}>
       <header style={{ display: 'flex', alignItems: 'center', gap: 'var(--spacing-6)', padding: 'var(--spacing-4) var(--spacing-4) var(--spacing-4) var(--spacing-8)', border: '1px solid var(--separator-opaque)', borderRadius: 'var(--radius-5)', background: 'var(--surface-primary)' }}>
         <Text size={3} fontWeight={700} style={{ flex: 1 }}>Northwind</Text>
-        <Popover role='dialog' placement='bottom-end' open={open} onChangeOpen={setOpen}>
+        <Popover placement='bottom-end' open={open} onChangeOpen={setOpen}>
           <span style={{ position: 'relative', display: 'inline-flex' }}>
             <PopoverTrigger asChild>
               <Button square size='xs' type='button' {...ghost} aria-label={unread > 0 ? `Notifications, ${unread} unread` : 'Notifications'}>
@@ -209,7 +209,7 @@ export default function Notifications() {
               <Badge size='xs' variant='error' appearance='fill' aria-hidden='true' className='nt-count'>{unread}</Badge>
             )}
           </span>
-          <PopoverContent aria-labelledby={`${id}-popover-title`} className='nt-popover'>
+          <PopoverContent role='dialog' aria-labelledby={`${id}-popover-title`} className='nt-popover'>
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--spacing-8)', padding: 'var(--spacing-8) var(--spacing-8) 0' }}>
               <Heading ref={popoverTitleRef} tabIndex={-1} id={`${id}-popover-title`} as='h2' size={4} fontWeight={600} style={{ outline: 'none' }}>Notifications</Heading>
               <Button size='xs' type='button' {...quiet} disabled={unread === 0} onClick={markAllRead}>Mark all as read</Button>

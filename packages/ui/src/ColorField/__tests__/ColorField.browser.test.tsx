@@ -13,13 +13,13 @@ afterEach(cleanup);
 const FieldTest = (props: Partial<ColorFieldProps>) => (
   <form aria-label='Brand'>
     <ColorField {...props}>
-      <Popover role='dialog'>
+      <Popover>
         <PopoverTrigger asChild>
           <ColorFieldTrigger square aria-label='Choose brand color'>
             <ColorSwatch data-testid='swatch' size='xs' />
           </ColorFieldTrigger>
         </PopoverTrigger>
-        <PopoverContent aria-label='Brand colors'>
+        <PopoverContent role='dialog' aria-label='Brand colors'>
           <ColorSwatchPicker name='presets' aria-label='Presets'>
             <ColorSwatchPickerItem value='' aria-label='No color' />
             <ColorSwatchPickerItem value='#007aff' aria-label='Blue' />

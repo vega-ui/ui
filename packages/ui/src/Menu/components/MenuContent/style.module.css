@@ -134,7 +134,7 @@
     flex-shrink: 0;
 }
 
-.content :where([role='separator']) {
+.content :where(hr, [role='separator']) {
     margin-block: var(--spacing-2);
 }
 

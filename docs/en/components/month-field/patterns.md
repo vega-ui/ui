@@ -75,7 +75,7 @@ export default function BillingPeriod() {
     <div style={{ display: 'grid', gap: 'var(--spacing-8)', width: '100%', maxWidth: 320 }}>
       <div style={{ display: 'grid', gap: 'var(--spacing-3)' }}>
         <Label htmlFor='statement-month'>Statement month</Label>
-        <MonthField format='MM.yyyy' separator='.' max={monthStart(0)} value={month} onChangeValue={setMonth}>
+        <MonthField format='MM.yyyy' max={monthStart(0)} value={month} onChangeValue={setMonth}>
           <MonthFieldInput id='statement-month' placeholder='mm.yyyy' />
           <Popover placement='bottom-end'>
             <PopoverTrigger asChild>
@@ -198,7 +198,7 @@ export default function MonthsOutsideMinAndMax() {
     <form onSubmit={(event) => event.preventDefault()} style={{ display: 'grid', gap: 'var(--spacing-12)', width: '100%', maxWidth: 280 }}>
       <div style={{ display: 'grid', gap: 'var(--spacing-3)' }}>
         <Label htmlFor='report-month'>Report month</Label>
-        <MonthField format='MM.yyyy' separator='.' min='2025-01-01' max='2026-12-01' defaultValue='2024-11-01'>
+        <MonthField format='MM.yyyy' min='2025-01-01' max='2026-12-01' defaultValue='2024-11-01'>
           <MonthFieldInput
             name='reportMonth'
             id='report-month'
@@ -314,7 +314,6 @@ export default function MonthFieldInANonGregorianCalendar() {
         <Label htmlFor='persian-month'>ماه گزارش</Label>
         <MonthField
           format='yyyy/MM'
-          separator='/'
           calendar={persianCalendar}
           locale='fa-IR'
           value={month}

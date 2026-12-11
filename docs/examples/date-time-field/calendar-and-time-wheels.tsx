@@ -52,8 +52,8 @@ export default function CalendarAndTimeWheels() {
       <div style={{ display: 'grid', gap: 'var(--spacing-3)' }}>
         <Label htmlFor='call-starts-at'>Call starts at</Label>
         <DateTimeField
-          dateFormat='dd.MM.yyyy'
-          timeStep={5}
+          format='dd.MM.yyyy, HH:mm'
+          step={300}
           today='2026-07-15'
           value={startsAt}
           onChangeValue={setStartsAt}

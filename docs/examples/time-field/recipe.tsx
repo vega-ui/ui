@@ -57,7 +57,7 @@ export default function Recipe() {
       <MyTimeField
         id={id}
         name='alarmAt'
-        step={5}
+        step={300}
         defaultValue='07:00'
         pickerLabel='Choose alarm time'
         hoursLabel='Hours'

@@ -4,10 +4,12 @@ const basic = 'listbox/basic-usage.tsx';
 const disabled = 'listbox/disabled-options.tsx';
 const several = 'listbox/several-choices.tsx';
 const filtered = 'listbox/filtered-options.tsx';
+const empty = 'listbox/explain-an-empty-required-choice.tsx';
 const labels = { role: 'listbox', name: 'Labels' };
 const delivery = { role: 'listbox', name: 'Delivery method' };
 const sizes = { role: 'listbox', name: 'Size' };
 const toppings = { role: 'listbox', name: 'Toppings' };
+const plan = { role: 'listbox', name: 'Workspace plan' };
 const option = (name: string | RegExp) => ({ role: 'option', name });
 
 export default [
@@ -21,47 +23,49 @@ export default [
   },
   {
     keys: ['ArrowDown', 'ArrowUp'],
-    en: 'Makes the next or previous enabled option active, skipping disabled ones and stopping at the ends. The focus stays on the list.',
-    ru: 'Делает активным следующий или предыдущий доступный вариант, пропуская отключённые и останавливаясь на краях. Фокус остаётся на списке.',
+    en: 'Selects the next or previous enabled option and makes it active, like a native `select` with `size`, skipping disabled ones and stopping at the ends. With `multiple`, only makes it active. The focus stays on the list.',
+    ru: 'Выбирает следующий или предыдущий доступный вариант и делает его активным, как нативный `select` с `size`, пропуская отключённые и останавливаясь на краях. С `multiple` только делает его активным. Фокус остаётся на списке.',
     checks: [
-      { example: disabled, steps: [{ focus: sizes }], press: 'ArrowDown', before: [{ active: option(/^M/) }], expect: [{ active: option(/^XL/) }, { focused: sizes }] },
-      { example: disabled, steps: [{ focus: sizes }, { press: 'ArrowUp' }], press: 'ArrowUp', before: [{ active: option(/^S\s?\d/) }], expect: [{ active: option(/^S\s?\d/) }] },
-      { example: basic, steps: [{ focus: delivery }], press: 'ArrowUp', before: [{ active: option('Courier to the door') }], expect: [{ active: option('Pickup point') }] },
+      { example: disabled, steps: [{ focus: sizes }], press: 'ArrowDown', before: [{ active: option(/^M/) }], expect: [{ active: option(/^XL/) }, { attr: 'aria-selected', of: option(/^XL/), is: 'true' }, { attr: 'aria-selected', of: option(/^M/), is: 'false' }, { focused: sizes }] },
+      { example: disabled, steps: [{ focus: sizes }, { press: 'ArrowUp' }], press: 'ArrowUp', before: [{ active: option(/^S\s?\d/) }], expect: [{ active: option(/^S\s?\d/) }, { attr: 'aria-selected', of: option(/^S\s?\d/), is: 'true' }] },
+      { example: basic, steps: [{ focus: delivery }], press: 'ArrowUp', before: [{ active: option('Courier to the door') }], expect: [{ active: option('Pickup point') }, { attr: 'aria-selected', of: option('Pickup point'), is: 'true' }] },
+      { example: several, steps: [{ focus: toppings }], press: 'ArrowDown', before: [{ attr: 'aria-selected', of: option('Mushrooms'), is: 'false' }], expect: [{ active: option('Mushrooms') }, { attr: 'aria-selected', of: option('Mushrooms'), is: 'false' }] },
     ],
   },
   {
     keys: ['Home', 'End'],
-    en: 'Makes the first or last enabled option active.',
-    ru: 'Делает активным первый или последний доступный вариант.',
+    en: 'Selects the first or last enabled option and makes it active. With `multiple`, only makes it active.',
+    ru: 'Выбирает первый или последний доступный вариант и делает его активным. С `multiple` только делает его активным.',
     checks: [
-      { example: disabled, steps: [{ focus: sizes }], press: 'Home', before: [{ active: option(/^M/) }], expect: [{ active: option(/^S\s?\d/) }] },
-      { example: disabled, steps: [{ focus: sizes }, { press: 'Home' }], press: 'End', expect: [{ active: option(/^XL/) }] },
+      { example: disabled, steps: [{ focus: sizes }], press: 'Home', before: [{ active: option(/^M/) }], expect: [{ active: option(/^S\s?\d/) }, { attr: 'aria-selected', of: option(/^S\s?\d/), is: 'true' }] },
+      { example: disabled, steps: [{ focus: sizes }, { press: 'Home' }], press: 'End', expect: [{ active: option(/^XL/) }, { attr: 'aria-selected', of: option(/^XL/), is: 'true' }] },
     ],
   },
   {
     keys: ['PageDown', 'PageUp'],
-    en: 'Moves the active option 10 options down or up, stopping at the last or first enabled one.',
-    ru: 'Переносит активный вариант на 10 вариантов вниз или вверх, останавливаясь на последнем или первом доступном.',
+    en: 'Moves the active option down or up by the options that fit in the visible height of the list less one, like a native `select` with `size` (10 when the list has no layout), stopping at the last or first enabled one, and selects it. With `multiple`, only moves it.',
+    ru: 'Переносит активный вариант вниз или вверх на число вариантов, которые помещаются в видимую высоту списка, без одного, как нативный `select` с `size` (на 10, если у списка нет раскладки), останавливаясь на последнем или первом доступном, и выбирает его. С `multiple` только переносит.',
     checks: [
       { example: filtered, steps: [{ focus: labels }], press: 'PageDown', before: [{ active: option('bug') }], expect: [{ active: option('wontfix') }] },
       { example: filtered, steps: [{ focus: labels }, { press: 'End' }], press: 'PageUp', before: [{ active: option('duplicate') }], expect: [{ active: option('feature') }] },
-      { example: basic, steps: [{ focus: delivery }], press: 'PageDown', before: [{ active: option('Courier to the door') }], expect: [{ active: option('Parcel locker') }] },
+      { example: basic, steps: [{ focus: delivery }], press: 'PageDown', before: [{ active: option('Courier to the door') }], expect: [{ active: option('Parcel locker') }, { attr: 'aria-selected', of: option('Parcel locker'), is: 'true' }] },
     ],
   },
   {
     keys: ['p'],
-    en: 'Typeahead: a printable character makes the next option whose label starts with the typed text active; characters typed quickly add up. Turned off with `typeahead={false}`.',
-    ru: 'Поиск при наборе: печатный символ делает активным следующий вариант, чья подпись начинается с набранного текста; быстро набранные символы складываются. Отключается через `typeahead={false}`.',
+    en: 'Typeahead: a printable character selects the next option whose label starts with the typed text and makes it active, or with `multiple` only makes it active; characters typed quickly add up. Turned off with `typeahead={false}`.',
+    ru: 'Поиск при наборе: печатный символ выбирает следующий вариант, чья подпись начинается с набранного текста, и делает его активным, а с `multiple` только делает активным; быстро набранные символы складываются. Отключается через `typeahead={false}`.',
     checks: [
-      { example: basic, steps: [{ focus: delivery }], press: 'p', before: [{ active: option('Courier to the door') }], expect: [{ active: option('Parcel locker') }, { attr: 'aria-selected', of: option('Parcel locker'), is: 'false' }] },
+      { example: basic, steps: [{ focus: delivery }], press: 'p', before: [{ active: option('Courier to the door') }], expect: [{ active: option('Parcel locker') }, { attr: 'aria-selected', of: option('Parcel locker'), is: 'true' }, { attr: 'aria-selected', of: option('Courier to the door'), is: 'false' }] },
+      { example: several, steps: [{ focus: toppings }], press: 'm', before: [{ attr: 'aria-selected', of: option('Mushrooms'), is: 'false' }], expect: [{ active: option('Mushrooms') }, { attr: 'aria-selected', of: option('Mushrooms'), is: 'false' }] },
     ],
   },
   {
     keys: ['Enter', 'Space'],
-    en: 'Selects the active option. With `multiple`, toggles it and keeps the other selected options.',
-    ru: 'Выбирает активный вариант. С `multiple` переключает его, сохраняя остальные выбранные варианты.',
+    en: 'Selects the active option, such as the first one, which becomes active when the focus enters a list with nothing selected. With `multiple`, toggles it and keeps the other selected options.',
+    ru: 'Выбирает активный вариант, например первый, который становится активным, когда фокус входит в список без выбора. С `multiple` переключает его, сохраняя остальные выбранные варианты.',
     checks: [
-      { example: basic, steps: [{ focus: delivery }, { press: 'ArrowDown' }], press: 'Enter', before: [{ attr: 'aria-selected', of: option('Parcel locker'), is: 'false' }], expect: [{ attr: 'aria-selected', of: option('Parcel locker'), is: 'true' }, { attr: 'aria-selected', of: option('Courier to the door'), is: 'false' }] },
+      { example: empty, steps: [{ focus: plan }], press: 'Enter', before: [{ active: option(/^Free/) }, { attr: 'aria-selected', of: option(/^Free/), is: 'false' }], expect: [{ attr: 'aria-selected', of: option(/^Free/), is: 'true' }] },
       { example: several, steps: [{ focus: toppings }, { press: 'ArrowDown' }], press: 'Space', before: [{ active: option('Mushrooms') }, { attr: 'aria-selected', of: option('Mushrooms'), is: 'false' }], expect: [{ attr: 'aria-selected', of: option('Mushrooms'), is: 'true' }, { attr: 'aria-selected', of: option('Extra mozzarella'), is: 'true' }] },
       { example: several, steps: [{ focus: toppings }], press: 'Space', before: [{ active: option('Extra mozzarella') }], expect: [{ attr: 'aria-selected', of: option('Extra mozzarella'), is: 'false' }] },
     ],

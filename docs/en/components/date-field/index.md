@@ -68,7 +68,7 @@ import { CalendarIcon, ChevronLeftIcon, ChevronRightIcon } from '@vega-ui/icons'
 
 export default function MinimalComposition() {
   return (
-    <DateField format='dd.MM.yyyy' separator='.'>
+    <DateField format='dd.MM.yyyy'>
       <DateFieldInput aria-label='Due date' />
       <Popover placement='bottom-end'>
         <PopoverTrigger asChild>
@@ -235,7 +235,6 @@ export default function Recipe() {
         id={id}
         name='due'
         format='dd.MM.yyyy'
-        separator='.'
         calendarLabel='Choose due date'
         previousLabel='Previous month'
         nextLabel='Next month'

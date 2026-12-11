@@ -11,14 +11,13 @@
 | `open` | `boolean` | — | No | Controls the open state of the popover. When set, the component becomes controlled. |
 | `defaultOpen` | `boolean` | `false` | No | Initial open state for uncontrolled usage. |
 | `onChangeOpen` | `(state: boolean) => void` | — | No | Callback fired when the open state changes. |
-| `role` | `'listbox' \| 'dialog'` | — | No | Defines the ARIA role of the popover content for accessibility. 'listbox': Used for dropdown menus or selects; 'dialog': Used for focus-trapped modal-like content |
 <!-- AUTO-GENERATED:ROOT_API:end -->
 
 ## Child Parts
 
 ## `PopoverTrigger`
 
-The button that toggles the popover through the native `popovertarget`. Sets `aria-haspopup` from the root `role`; the browser exposes the expanded state from the native `popovertarget`, so it sets no `aria-expanded` or `aria-controls`. It must be a button: with `asChild`, the child must render a `<button>`.
+The button that toggles the popover through the native `popovertarget`. Sets `aria-haspopup` from the `role` of `PopoverContent` when it is a popup role (`menu`, `listbox`, `tree`, `grid` or `dialog`), and follows a change of that role; an `aria-haspopup` passed to the trigger wins. It is set once the content is mounted, so the server markup has none. The browser exposes the expanded state from the native `popovertarget`, so it sets no `aria-expanded` or `aria-controls`. It must be a button: with `asChild`, the child must render a `<button>`.
 
 <!-- AUTO-GENERATED:PART_API:PopoverTrigger:start -->
 | Prop | Type | Default | Required | Description |
@@ -41,6 +40,7 @@ The native `popover="auto"` panel.
 Also accepts all `<div>` attributes.
 <!-- AUTO-GENERATED:PART_API:PopoverContent:end -->
 
+- Has no role of its own, like a native `<div popover>`: set `role` on it, such as `role='dialog'` with a name for a panel of controls.
 - Always rendered and hidden while closed; its children render only while it is open.
 - The browser closes it on an outside click or `Escape`, stacks nested popovers, and returns focus to the trigger.
 - Opening does not move the focus into the content; put `autoFocus` on the element that should take it. Without it, `Tab` from the trigger enters the content; Safari does not do this.
@@ -88,6 +88,6 @@ Also accepts all `<button>` attributes.
 - A close made by the browser (outside click, `Escape`, a trigger click, another popover opening) is final, as a native popover cannot be kept open: a controlled popover stays hidden until `open` changes, so set `open={false}` in `onChangeOpen`. An open from the trigger is final the same way: a controlled popover stays shown until `open` changes, so set `open={true}` in `onChangeOpen`.
 - `PopoverClose` closes through the browser, so its close is final like a light dismiss.
 - The children of `PopoverContent` render once the browser shows the popover and stay until its closing animations end, so `autoFocus` inside works.
-- `usePopoverContext` is available for advanced wrappers: it returns `{ open, placement, role, changeOpen }`, with `open` the open state, controlled or not. `changeOpen(open)` works like the parent changing a controlled `open`: an uncontrolled popover shows or hides and calls `onChangeOpen`; a controlled one only calls `onChangeOpen`, and the parent decides. Like a native property setter, it fires no DOM events. It no longer exposes the floating-ui context and props.
+- `usePopoverContext` is available for advanced wrappers: it returns `{ open, placement, changeOpen }`, with `open` the open state, controlled or not. `changeOpen(open)` works like the parent changing a controlled `open`: an uncontrolled popover shows or hides and calls `onChangeOpen`; a controlled one only calls `onChangeOpen`, and the parent decides. Like a native property setter, it fires no DOM events. It no longer exposes the floating-ui context and props.
 - `PopoverContent` renders in the top layer via `popover="auto"`; no portal is needed.
 - A popover with a dimmed backdrop is a modal pattern: use `Dialog` or `Sheet` instead.

@@ -31,7 +31,7 @@ export default function TypedMonthWithACalendarPopover() {
   return (
     <div style={{ display: 'grid', gap: 'var(--spacing-3)', width: '100%', maxWidth: 280 }}>
       <Label htmlFor='billing-month'>Billing month</Label>
-      <MonthField format='MM.yyyy' separator='.' defaultValue='2026-03-01'>
+      <MonthField format='MM.yyyy' defaultValue='2026-03-01'>
         <MonthFieldInput id='billing-month' placeholder='mm.yyyy' aria-describedby='billing-month-hint' />
         <Popover placement='bottom-end'>
           <PopoverTrigger asChild>

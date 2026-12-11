@@ -1,4 +1,5 @@
 .separator {
+    display: block;
     height: 1px;
     background-color: var(--separator-opaque);
 }

@@ -27,12 +27,6 @@ const meta = {
       control: 'radio',
       options: [undefined, 'horizontal', 'vertical', 'both'],
     },
-    exclude: {
-      control: 'object',
-    },
-    disabled: {
-      control: 'object',
-    },
     min: {
       control: 'text',
     },
@@ -44,7 +38,6 @@ const meta = {
     'aria-label': 'Grid',
     wrap: 'horizontal',
     defaultActive: '0:0',
-    exclude: [],
     children: (
       <GridRowGroup>
         {rows.map((row) => (

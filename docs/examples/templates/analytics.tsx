@@ -4,10 +4,8 @@ import {
   Card,
   Grid,
   GridCell,
-  GridColumnHeader,
   GridRow,
   GridRowGroup,
-  GridRowHeader,
   Heading,
   Icon,
   MeterStack,
@@ -191,7 +189,7 @@ export default function Analytics() {
             </div>
             <Progress
               value={Math.round(goalShare * 100)}
-              valueText={`${number.format(data.signups[0])} of ${number.format(data.goal)} trials`}
+              aria-valuetext={`${number.format(data.signups[0])} of ${number.format(data.goal)} trials`}
               aria-labelledby={`${id}-goal`}
               size='sm'
             >
@@ -216,18 +214,18 @@ export default function Analytics() {
         <Grid aria-labelledby={`${id}-activity`} defaultActive='1:1' className='analyticsHeatmap'>
           <GridRowGroup>
             <GridRow row={0}>
-              <GridColumnHeader col={0} excluded aria-label='Weekday' />
+              <div role='columnheader' aria-label='Weekday' />
               {hours.map((hour, slot) => (
-                <GridColumnHeader key={hour} col={slot + 1} excluded aria-label={formatHour(hour)}>
+                <div key={hour} role='columnheader' aria-label={formatHour(hour)}>
                   {slot % 2 === 0 ? String(hour).padStart(2, '0') : ''}
-                </GridColumnHeader>
+                </div>
               ))}
             </GridRow>
           </GridRowGroup>
           <GridRowGroup>
             {activity.map((row, day) => (
               <GridRow key={weekdays[day]} row={day + 1}>
-                <GridRowHeader col={0} excluded aria-label={weekdayNames[day]}>{weekdays[day]}</GridRowHeader>
+                <div role='rowheader' aria-label={weekdayNames[day]}>{weekdays[day]}</div>
                 {row.map((value, slot) => (
                   <GridCell
                     key={hours[slot]}

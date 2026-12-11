@@ -1,6 +1,6 @@
 import { FC, ReactNode } from 'react';
 import { createInput } from '@vega-ui/core';
-import { getDateTimeWheelOptions, getDateTimeWheelValue, PICK_VALUE, pickDateTimeWheel } from '@vega-ui/widgets/date-time-field';
+import { getDateTimeWheelOptions, getDateTimeWheelValue, PICK_VALUE, pickDateTimeWheel, secondsOf } from '@vega-ui/widgets/date-time-field';
 import { TimeFieldUnit } from '@vega-ui/widgets/time-field';
 import { useSnapshot } from '../../../internals/widget';
 import { TimeFieldOptionProvider } from '../../../TimeField/contexts';
@@ -9,8 +9,8 @@ import { useDateTimeFieldContext } from '../../contexts';
 
 export interface DateTimeFieldColumnProps extends Omit<WheelPickerColumnProps<string>, 'value' | 'defaultValue' | 'onChangeValue' | 'loop' | 'children'> {
   /**
-   * Part of the time the column turns: the hours 00 to 23, or the minutes or the seconds by `timeStep`.
-   * The seconds go with `timeFormat="HH:mm:ss"`.
+   * Part of the time the column turns: the hours, the minutes or the seconds, offering the values `step` reaches from `min` like the arrows.
+   * The seconds go with a `format` that has `ss`.
    */
   unit: TimeFieldUnit
 
@@ -31,8 +31,9 @@ export interface DateTimeFieldColumnProps extends Omit<WheelPickerColumnProps<st
 export const DateTimeFieldColumn: FC<DateTimeFieldColumnProps> = ({ unit, loop = true, children, ...props }) => {
   const { handle, min, max, today, disabled, readOnly } = useDateTimeFieldContext()
   const value = useSnapshot(handle, (state) => state.value)
-  const { timeFormat, timeStep } = useSnapshot(handle, (state) => state.options)
-  const wheel = { min, max, today: today ?? '', step: timeStep, seconds: timeFormat === 'HH:mm:ss' }
+  const { step } = useSnapshot(handle, (state) => state.options)
+  const seconds = useSnapshot(handle, secondsOf)
+  const wheel = { min, max, today: today ?? '', step, seconds }
 
   const onChangeValue = (picked: string) => handle.send(createInput(PICK_VALUE, { to: pickDateTimeWheel(unit, picked, value, wheel) }))
 

@@ -12,9 +12,9 @@ const closed = ['0:2', '1:2', '2:2', '3:2', '3:4'];
 
 const isClosed = (key: string) => closed.includes(key);
 
-export default function ExcludedCells() {
+export default function CellsOutsideNavigation() {
   return (
-    <Grid aria-label='Clinic opening hours' defaultActive='0:0' exclude={isClosed} className='gridSheet'>
+    <Grid aria-label='Clinic opening hours' defaultActive='0:0' className='gridSheet'>
       <GridRowGroup>
         {hours.map((hour, row) => (
           <GridRow key={hour} row={row}>
@@ -23,9 +23,9 @@ export default function ExcludedCells() {
 
               if (isClosed(key)) {
                 return (
-                  <GridCell key={day} col={col} aria-disabled='true' aria-label={`${day} ${hour}, closed`}>
+                  <div key={day} role='gridcell' aria-disabled='true' aria-label={`${day} ${hour}, closed`}>
                     Closed
-                  </GridCell>
+                  </div>
                 );
               }
 

@@ -88,5 +88,12 @@ describe('CheckboxCard', () => {
       expect(card.tagName).toBe('LABEL');
       expect(card.querySelectorAll('label')).toHaveLength(0);
     });
+
+    it('keeps only phrasing content inside the card label, with no headings', async () => {
+      const r = render(<CheckboxCardTest />);
+      const card = r.getByTestId(TESTID_CARD);
+
+      expect(card.querySelectorAll('h1, h2, h3, h4, h5, h6, p, div')).toHaveLength(0);
+    });
   });
 });

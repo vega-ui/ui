@@ -34,7 +34,7 @@
 - `Toolbar` — `toolbar` с `aria-orientation`, поэтому скринридер объявляет, какими стрелками ходить по элементам.
 - `ToolbarItem` не добавляет роли: у контрола остаётся своя — `button`, `button` с `aria-pressed` для `Toggle`, `button` с `aria-haspopup="menu"` и `aria-expanded` для `MenuTrigger`, `textbox` или `searchbox`.
 - `ToggleGroup` внутри панели остаётся `radiogroup` из элементов `radio` с `aria-checked` или, с `multiple`, `group` из кнопок с `aria-pressed`.
-- `Separator` — `separator` со своим `aria-orientation`.
+- `Separator` — `separator`; у вертикального есть `aria-orientation='vertical'`.
 
 ## Риски доступности
 

@@ -8,6 +8,12 @@
   color: var(--label-primary);
 }
 
+.gridSheet :where([role='gridcell'], [role='columnheader'], [role='rowheader']):where(:not(td, th)) {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
 .gridSheet [role='row'] + [role='row'] {
   border-block-start: 1px solid var(--separator-non-opaque);
 }

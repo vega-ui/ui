@@ -1,11 +1,13 @@
-import { isISOTime } from '@vega-ui/utils'
+import { getTimeSegmentStep, isISOTime } from '@vega-ui/utils'
+import { getTimeStep, TimeStep } from '../dates'
 
 export type TimeFieldUnit = 'hour' | 'minute' | 'second'
 
 export interface TimeWheelOptions {
   readonly min?: string
   readonly max?: string
-  readonly step: number
+  readonly step?: TimeStep
+  readonly base?: string
   readonly seconds: boolean
 }
 
@@ -14,10 +16,10 @@ export interface TimeWheelOption {
   readonly disabled: boolean
 }
 
-const UNITS: Record<TimeFieldUnit, { readonly count: number, readonly length: number }> = {
-  hour: { count: 24, length: 3600 },
-  minute: { count: 60, length: 60 },
-  second: { count: 60, length: 1 },
+const UNITS: Record<TimeFieldUnit, { readonly count: number, readonly length: number, readonly type: 'H' | 'M' | 'S' }> = {
+  hour: { count: 24, length: 3600, type: 'H' },
+  minute: { count: 60, length: 60, type: 'M' },
+  second: { count: 60, length: 1, type: 'S' },
 }
 
 const pad = (value: number) => String(value).padStart(2, '0')
@@ -54,15 +56,15 @@ export const getTimeWheelValue = (unit: TimeFieldUnit, value: string, options: T
 }
 
 export const getTimeWheelOptions = (unit: TimeFieldUnit, value: string, options: TimeWheelOptions): readonly TimeWheelOption[] => {
-  const { count, length } = UNITS[unit]
+  const { count, length, type } = UNITS[unit]
   const shown = shownSeconds(value, options)
   const start = startOf(unit, shown)
   const current = Math.floor(shown / length) % count
-  const step = unit === 'hour' ? 1 : Math.max(1, options.step)
+  const { step, base } = getTimeSegmentStep(type, getTimeStep(options.step, options.seconds), options.base ?? options.min)
   const { earliest, latest } = boundsOf(options)
 
   return Array.from({ length: count }, (_, position) => position)
-    .filter((position) => position % step === 0 || position === current)
+    .filter((position) => (position - base) % step === 0 || position === current)
     .map((position) => {
       const from = start + position * length
 

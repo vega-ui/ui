@@ -19,11 +19,11 @@ export default function NestedPopover() {
   };
 
   return (
-    <Popover role='dialog' placement='bottom-start'>
+    <Popover placement='bottom-start'>
       <PopoverTrigger asChild>
         <Button variant='secondary' appearance='ghost'>Filters · {label}</Button>
       </PopoverTrigger>
-      <PopoverContent aria-label='Filters'>
+      <PopoverContent role='dialog' aria-label='Filters'>
         <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--spacing-6)' }}>
           <Text size={3}>Label</Text>
           <Popover placement='right-start' open={labelOpen} onChangeOpen={setLabelOpen}>

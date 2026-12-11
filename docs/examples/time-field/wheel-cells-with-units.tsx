@@ -29,7 +29,7 @@ export default function WheelCellsWithUnits() {
   return (
     <div style={{ display: 'grid', gap: 'var(--spacing-3)', width: '100%', maxWidth: 260 }}>
       <Label htmlFor='quiet-hours'>Quiet hours start</Label>
-      <TimeField defaultValue='22:30' step={5}>
+      <TimeField defaultValue='22:30' step={300}>
         <TimeFieldInput id='quiet-hours' name='quietHours' placeholder='hh:mm' />
         <Popover placement='bottom-end'>
           <PopoverTrigger asChild>

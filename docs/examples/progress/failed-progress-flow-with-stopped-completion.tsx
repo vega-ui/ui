@@ -47,7 +47,7 @@ export default function FailedProgressFlowWithStoppedCompletion() {
         </div>
         <Progress
           value={percent}
-          valueText={failed ? `Failed at ${percent}%` : `${percent}%`}
+          aria-valuetext={failed ? `Failed at ${percent}%` : `${percent}%`}
           aria-labelledby={labelId}
           aria-describedby={failed ? errorId : undefined}
           style={trackStyle}

@@ -18,7 +18,6 @@ export default function BlockedCellsInsideADensePicker() {
         aria-describedby='shoe-size-hint'
         selection='single'
         wrap='horizontal'
-        disabled={soldOut}
         defaultActive={36}
         style={{ width: '100%' }}
       >
@@ -26,7 +25,7 @@ export default function BlockedCellsInsideADensePicker() {
           {sizes.map((row, rowIndex) => (
             <GridRow key={rowIndex} row={rowIndex}>
               {row.map((size, col) => (
-                <GridCell key={size} col={col} value={size} aria-label={soldOut.includes(size) ? `${size}, sold out` : String(size)} asChild>
+                <GridCell key={size} col={col} value={size} disabled={soldOut.includes(size)} aria-label={soldOut.includes(size) ? `${size}, sold out` : String(size)} asChild>
                   <GridItem size='sm'>{size}</GridItem>
                 </GridCell>
               ))}
@@ -34,7 +33,7 @@ export default function BlockedCellsInsideADensePicker() {
           ))}
         </GridRowGroup>
       </Grid>
-      <HelperText id='shoe-size-hint'>Sold-out sizes are skipped by the arrow keys.</HelperText>
+      <HelperText id='shoe-size-hint'>Sold-out sizes can be focused but not chosen.</HelperText>
     </div>
   );
 }

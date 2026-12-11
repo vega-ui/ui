@@ -36,10 +36,8 @@ import {
   DateFieldTrigger,
   Grid,
   GridCell,
-  GridColumnHeader,
   GridRow,
   GridRowGroup,
-  GridRowHeader,
   Heading,
   HelperText,
   Icon,
@@ -224,25 +222,24 @@ export default function Availability() {
               selection='multiple'
               value={slots}
               onChangeValue={changeSlots}
-              disabled={busy}
               defaultActive='mon-9'
               className='availabilityGrid'
             >
               <GridRowGroup>
                 <GridRow row={0}>
-                  <GridColumnHeader col={0} excluded aria-label='Time' />
-                  {days.map((day, col) => <GridColumnHeader key={day.value} col={col + 1} excluded aria-label={day.name}>{day.short}</GridColumnHeader>)}
+                  <div role='columnheader' aria-label='Time' />
+                  {days.map((day) => <div key={day.value} role='columnheader' aria-label={day.name}>{day.short}</div>)}
                 </GridRow>
               </GridRowGroup>
               <GridRowGroup>
                 {hours.map((hour, row) => (
                   <GridRow key={hour} row={row + 1}>
-                    <GridRowHeader col={0} excluded>{formatHour(hour)}</GridRowHeader>
+                    <div role='rowheader'>{formatHour(hour)}</div>
                     {days.map((day, col) => {
                       const key = `${day.value}-${hour}`;
                       const label = `${day.name}, ${formatHour(hour)} to ${formatHour(hour + 1)}`;
 
-                      return <GridCell key={key} col={col + 1} value={key} aria-label={busy.includes(key) ? `${label}, busy` : label} />;
+                      return <GridCell key={key} col={col + 1} value={key} disabled={busy.includes(key)} aria-label={busy.includes(key) ? `${label}, busy` : label} />;
                     })}
                   </GridRow>
                 ))}
@@ -303,7 +300,6 @@ export default function Availability() {
                         <DateField
                           size='xs'
                           format='MM/dd/yyyy'
-                          separator='/'
                           min='2026-11-01'
                           value={item.date}
                           onChangeValue={(date) => changeException(item.key, { date })}

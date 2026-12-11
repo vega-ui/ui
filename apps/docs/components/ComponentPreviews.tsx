@@ -358,7 +358,7 @@ const ComboboxPreview = () => {
 export const PREVIEWS: Record<string, Preview> = {
   accordion: {
     node: (
-      <Accordion defaultOpened={['shipping']} className={styles.wide}>
+      <Accordion defaultExpanded={['shipping']} className={styles.wide}>
         <AccordionItem value='shipping'>
           <AccordionHeader as='h2'>
             <AccordionTrigger>
@@ -430,7 +430,7 @@ export const PREVIEWS: Record<string, Preview> = {
     node: (
       <CheckboxCard className={styles.wide}>
         <CheckboxCardContent>
-          <CheckboxCardTitle as='h2'>Daily backups</CheckboxCardTitle>
+          <CheckboxCardTitle>Daily backups</CheckboxCardTitle>
           <CheckboxCardDescription>Snapshots are kept for 30 days.</CheckboxCardDescription>
         </CheckboxCardContent>
         <CheckboxCardControl>
@@ -447,7 +447,7 @@ export const PREVIEWS: Record<string, Preview> = {
     node: (
       <div className={styles.field}>
         <Label htmlFor='preview-due-date'>Due date</Label>
-        <DateField format='dd.MM.yyyy' separator='.' defaultValue='2026-11-03'>
+        <DateField format='dd.MM.yyyy' defaultValue='2026-11-03'>
           <DateFieldInput id='preview-due-date' placeholder='dd.mm.yyyy' />
           <Popover placement='bottom-end'>
             <PopoverTrigger asChild>
@@ -557,11 +557,11 @@ export const PREVIEWS: Record<string, Preview> = {
       <div className={styles.field}>
         <Label htmlFor='preview-brand-color'>Brand color</Label>
         <ColorField defaultValue='#3b82f6'>
-          <Popover role='dialog' placement='bottom-start'>
+          <Popover placement='bottom-start'>
             <PopoverTrigger asChild>
               <ColorFieldTrigger square aria-label='Choose brand color'><ColorSwatch size='xs' /></ColorFieldTrigger>
             </PopoverTrigger>
-            <PopoverContent aria-label='Choose brand color'>
+            <PopoverContent role='dialog' aria-label='Choose brand color'>
               <ColorSwatchPicker name='preview-brand-presets' aria-label='Brand presets' size='sm'>
                 {ACCENTS.map(([color, label]) => <ColorSwatchPickerItem key={color} value={color} aria-label={label} />)}
               </ColorSwatchPicker>
@@ -576,7 +576,7 @@ export const PREVIEWS: Record<string, Preview> = {
     node: (
       <div className={styles.field}>
         <Label htmlFor='preview-billing-month'>Billing month</Label>
-        <MonthField format='MM.yyyy' separator='.' defaultValue='2026-11-01'>
+        <MonthField format='MM.yyyy' defaultValue='2026-11-01'>
           <MonthFieldInput id='preview-billing-month' placeholder='mm.yyyy' />
           <Popover placement='bottom-end'>
             <PopoverTrigger asChild>
@@ -618,7 +618,7 @@ export const PREVIEWS: Record<string, Preview> = {
     node: (
       <div className={styles.field}>
         <Label htmlFor='preview-stay'>Stay</Label>
-        <DateRangeField format='dd.MM.yyyy' separator='.' rangeSeparator=' – ' defaultValue={['2026-07-10', '2026-07-14']}>
+        <DateRangeField format='dd.MM.yyyy' rangeSeparator=' – ' defaultValue={['2026-07-10', '2026-07-14']}>
           <DateRangeFieldInput id='preview-stay' placeholder='dd.mm.yyyy – dd.mm.yyyy' />
           <Popover placement='bottom-end'>
             <PopoverTrigger asChild>
@@ -673,7 +673,7 @@ export const PREVIEWS: Record<string, Preview> = {
     node: (
       <div className={styles.field}>
         <Label htmlFor='preview-starts-at'>Starts at</Label>
-        <DateTimeField dateFormat='dd.MM.yyyy' dateSeparator='.' separator=', ' timeFormat='HH:mm' defaultValue='2026-07-15T18:30'>
+        <DateTimeField format='dd.MM.yyyy, HH:mm' defaultValue='2026-07-15T18:30'>
           <DateTimeFieldInput id='preview-starts-at' placeholder='dd.mm.yyyy, hh:mm' />
           <Popover placement='bottom-end'>
             <PopoverTrigger asChild>
@@ -997,9 +997,9 @@ export const PREVIEWS: Record<string, Preview> = {
   },
   popover: {
     node: (
-      <Popover role='dialog'>
+      <Popover>
         <PopoverTrigger asChild><Button variant='secondary' appearance='ghost'>Storage · 82% used</Button></PopoverTrigger>
-        <PopoverContent aria-labelledby='preview-popover-title'>
+        <PopoverContent role='dialog' aria-labelledby='preview-popover-title'>
           <div className={styles.popover}>
             <Heading id='preview-popover-title' as='h2' size={5} fontWeight={600}>16.4 GB of 20 GB used</Heading>
             <Text size={2} className={styles.secondary}>Old exports are removed after 90 days.</Text>
@@ -1319,7 +1319,7 @@ export const PREVIEWS: Record<string, Preview> = {
           <Text id='preview-meter-label' size={2} fontWeight={500}>Cloud storage</Text>
           <Text size={2} className={styles.value}>36 of 50 GB</Text>
         </div>
-        <Meter value={36} max={50} valueText='36 GB of 50 GB used' aria-labelledby='preview-meter-label'>
+        <Meter value={36} max={50} aria-valuetext='36 GB of 50 GB used' aria-labelledby='preview-meter-label'>
           <MeterTrack />
         </Meter>
       </div>

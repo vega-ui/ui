@@ -3,6 +3,8 @@
 import { ButtonHTMLAttributes, FC, Ref } from 'react';
 import { Slot } from '../../../Slot';
 import { usePopoverInternalContext } from '../../contexts';
+import { useOutput } from '../../../internals/widget';
+import { popoverWidget } from '@vega-ui/widgets/popover';
 
 export interface PopoverTriggerProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   /**
@@ -28,13 +30,14 @@ export const PopoverTrigger: FC<PopoverTriggerProps> = ({
 }) => {
   const Element = asChild ? Slot : 'button'
 
-  const { role, contentId, anchorName, anchored } = usePopoverInternalContext()
+  const { handle, contentId, anchorName, anchored } = usePopoverInternalContext()
+  const attrs = useOutput(handle, popoverWidget.output.trigger)
 
   return (
     <Element
       type={Element === 'button' ? 'button' : undefined}
       popoverTarget={contentId}
-      aria-haspopup={role}
+      {...attrs}
       style={anchored ? style : { anchorName, ...style }}
       {...props}
       ref={ref}

@@ -3,10 +3,8 @@ import {
   Button,
   Grid,
   GridCell,
-  GridColumnHeader,
   GridRow,
   GridRowGroup,
-  GridRowHeader,
   Text,
 } from '@vega-ui/react';
 import './examples.css';
@@ -31,14 +29,14 @@ export default function ParentManagedMultiSelect() {
       >
         <GridRowGroup>
           <GridRow row={-1}>
-            <GridColumnHeader col={0} excluded>Time</GridColumnHeader>
-            {days.map((day, col) => <GridColumnHeader key={day} col={col + 1} excluded>{day}</GridColumnHeader>)}
+            <div role='columnheader'>Time</div>
+            {days.map((day) => <div key={day} role='columnheader'>{day}</div>)}
           </GridRow>
         </GridRowGroup>
         <GridRowGroup>
           {parts.map((part, row) => (
             <GridRow key={part} row={row}>
-              <GridRowHeader col={0} excluded>{part}</GridRowHeader>
+              <div role='rowheader'>{part}</div>
               {days.map((day, col) => (
                 <GridCell key={day} col={col + 1} value={`${day} ${part}`} aria-label={`${day} ${part}`} />
               ))}

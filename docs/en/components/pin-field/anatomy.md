@@ -22,7 +22,7 @@ Required. Renders one visible character position for a specific `index`.
 
 ### `PinFieldSeparator`
 
-Optional visual divider between logical groups of slots.
+Optional visual divider between logical groups of slots. It renders an `aria-hidden` `<span>`, so screen readers skip it.
 
 ## Composition Order
 

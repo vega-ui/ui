@@ -24,7 +24,7 @@ import { useState } from 'react';
 const dateFormat = new Intl.DateTimeFormat('en-US', { month: 'long', day: 'numeric', timeZone: 'UTC' });
 
 export default function StaticMonthGrid() {
-  const [day, setDay] = useState<string | null>(null);
+  const [day, setDay] = useState('');
 
   return (
     <div style={{ display: 'grid', gap: 'var(--spacing-6)', justifyItems: 'start', width: '100%' }}>
@@ -88,7 +88,7 @@ const monthFormat = new Intl.DateTimeFormat('en-US', { month: 'long', year: 'num
 
 export default function VisibleMonthWithOwnNavigation() {
   const [focused, setFocused] = useState('2026-11-01');
-  const [selected, setSelected] = useState<string | null>(null);
+  const [selected, setSelected] = useState('');
 
   const showMonth = (amount: number) => {
     const month = addCalendarMonths(gregorianCalendar, focused, amount);
@@ -138,7 +138,7 @@ Composition notes:
 
 - build rows with `createDayPickerGrid` instead of reimplementing date math; pass the same `calendar` as the picker
 - `date` is `undefined` for an empty overflow cell; `day` is the day number in the calendar system
-- set `disabled` and `excluded` on cells outside the month, as the built-in cell does
+- a cell without a date is an empty `DayPickerItem` without `value`: it stays out of the keyboard navigation and the selection; with days of other months, set `outsideMonth` on them, as the built-in cell does
 - here a Monday-to-Friday grid: weekend cells are not rendered, and weeks without a workday of the month are dropped
 
 Trade-offs:
@@ -153,7 +153,6 @@ import {
   DayPickerItem,
   DayPickerRow,
   DayPickerRowGroup,
-  GridColumnHeader,
   Text,
   createDayPickerGrid,
 } from '@vega-ui/react';
@@ -168,19 +167,17 @@ export default function CustomGridRendering() {
   return (
     <DayPicker aria-label='Workdays' locale='en-US' defaultFocusedDate={MONTH} style={{ inlineSize: 'fit-content' }}>
       <DayPickerRow row={-1}>
-        {WORK_DAYS.map((weekday, col) => (
-          <GridColumnHeader key={weekday} col={col} excluded asChild>
-            <Text size={2} style={{ color: 'var(--label-tertiary)', minBlockSize: 'var(--spacing-18)' }}>
-              {weekday}
-            </Text>
-          </GridColumnHeader>
+        {WORK_DAYS.map((weekday) => (
+          <Text key={weekday} role='columnheader' size={2} style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--label-tertiary)', minBlockSize: 'var(--spacing-18)' }}>
+            {weekday}
+          </Text>
         ))}
       </DayPickerRow>
       <DayPickerRowGroup>
         {weeks.map(({ row, data }) => (
           <DayPickerRow key={row} row={row}>
             {data.slice(0, 5).map(({ col, date, day, inCurrentMonth }) => (
-              <DayPickerItem key={col} col={col} value={date} disabled={!inCurrentMonth} excluded={!inCurrentMonth}>
+              <DayPickerItem key={col} col={col} value={date}>
                 {inCurrentMonth ? day : ''}
               </DayPickerItem>
             ))}
@@ -203,7 +200,7 @@ Composition notes:
 
 - children of `DayPickerLayout` and `DayPickerScrollerLayout` are rendered once per day inside a cell context
 - read the day with `useDayPickerCellContext()`: `{ date, fields, label, inMonth, isToday }`; `date` is `undefined` for an empty overflow cell
-- render the content inside `DayPickerCell` so the cell keeps selection, focus, and disabled states
+- render the content inside `DayPickerCell` so the cell keeps selection, focus, disabled states, and the `outsideMonth` mark of the days of other months
 - take day numbers from `label` or `fields`, never from the ISO `date` string; they differ in non-Gregorian calendars
 - look data up by `date`, which is the same in every calendar system
 - extra content that is only visual (dots, colors) needs words in the cell's `aria-label`

@@ -6,7 +6,7 @@
 
 - Назовите input видимым `Label` (`htmlFor`) или через `aria-label` / `aria-labelledby` на `ColorFieldInput`.
 - Назовите `ColorFieldTrigger` только с образцом или иконкой через `aria-label`, например «Выбрать цвет бренда»; триггер с текстом называется своим текстом. `ColorSwatch` внутри него декоративный. Поле не добавляет подписей само.
-- Назовите диалог через `aria-label` или `aria-labelledby` на `PopoverContent`, а `role='dialog'` — на `Popover`.
+- Задайте `role='dialog'` у `PopoverContent` и назовите его через `aria-label` или `aria-labelledby`.
 - Назовите каждый элемент управления в диалоге: `ColorAreaInput`, `SliderThumbInput` каждого `ColorSlider`, `ColorSwatchPicker` и каждый его элемент.
 
 ## Поведение клавиатуры

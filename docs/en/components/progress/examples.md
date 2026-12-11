@@ -4,7 +4,7 @@
 
 ### Basic: file upload row
 
-A determinate progress bar inside an [Attachment](../attachment/) row marked `aria-busy`, labelled by the file name through `aria-labelledby`. `valueText` gives a screen reader the same “percent and megabytes” summary that is shown next to the bar.
+A determinate progress bar inside an [Attachment](../attachment/) row marked `aria-busy`, labelled by the file name through `aria-labelledby`. `aria-valuetext` gives a screen reader the same “percent and megabytes” summary that is shown next to the bar.
 
 <!-- example: progress/upload-status-row.tsx -->
 ```tsx
@@ -28,7 +28,7 @@ export default function UploadStatusRow() {
         </div>
         <Progress
           value={percent}
-          valueText={`${percent}%, ${uploadedMb} of ${totalMb} MB`}
+          aria-valuetext={`${percent}%, ${uploadedMb} of ${totalMb} MB`}
           aria-labelledby={nameId}
           size='sm'
         >
@@ -91,7 +91,7 @@ export default function ParentOwnedUploadProgress() {
           <Text id={labelId} size={2} fontWeight={500}>product-demo.mp4 · 48 MB</Text>
           <Text size={2} style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>{percent}%</Text>
         </div>
-        <Progress value={percent} valueText={`${percent}%`} aria-labelledby={labelId}>
+        <Progress value={percent} aria-valuetext={`${percent}%`} aria-labelledby={labelId}>
           <ProgressTrack />
         </Progress>
         <Text size={2} role='status' style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>{status}</Text>
@@ -199,7 +199,7 @@ export default function FormAttachmentUpload() {
             <AttachmentThumbnail><Icon><FilePlayIcon /></Icon></AttachmentThumbnail>
             <div style={{ display: 'grid', gap: 'var(--spacing-2)', flex: 1, minWidth: 0 }}>
               <Text id={progressLabelId} size={2} title={fileName} style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{fileName}</Text>
-              <Progress value={percent} valueText={`${percent}%`} aria-labelledby={progressLabelId} size='sm'>
+              <Progress value={percent} aria-valuetext={`${percent}%`} aria-labelledby={progressLabelId} size='sm'>
                 <ProgressTrack />
               </Progress>
             </div>
@@ -284,7 +284,7 @@ export default function ProgressInsideADialog() {
           <Progress
             value={exported}
             max={total}
-            valueText={`${exported} of ${total} invoices`}
+            aria-valuetext={`${exported} of ${total} invoices`}
             aria-labelledby={titleId}
           >
             <ProgressTrack />
@@ -362,7 +362,7 @@ export default function FailedProgressFlowWithStoppedCompletion() {
         </div>
         <Progress
           value={percent}
-          valueText={failed ? `Failed at ${percent}%` : `${percent}%`}
+          aria-valuetext={failed ? `Failed at ${percent}%` : `${percent}%`}
           aria-labelledby={labelId}
           aria-describedby={failed ? errorId : undefined}
           style={trackStyle}
@@ -446,7 +446,7 @@ export default function IndeterminateProgress() {
           indeterminate={preparing}
           value={preparing ? undefined : imported}
           max={preparing ? undefined : Math.max(total, 1)}
-          valueText={preparing ? 'Reading file' : `${imported} of ${total} contacts`}
+          aria-valuetext={preparing ? 'Reading file' : `${imported} of ${total} contacts`}
           aria-labelledby={labelId}
           aria-busy={preparing}
         >

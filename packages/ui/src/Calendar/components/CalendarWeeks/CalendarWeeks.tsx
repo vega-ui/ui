@@ -16,7 +16,8 @@ export interface CalendarWeeksProps extends Omit<DayPickerScrollerLayoutProps, '
   format?: Intl.DateTimeFormatOptions['day']
 
   /**
-   * Whether days of the previous and next months fill the empty cells.
+   * Whether days of the previous and next months fill the empty cells, as days that are selected
+   * like any day and marked with `data-outside-month`. Without them the empty cells have `data-empty`.
    * @default false
    */
   includeOverflowDays?: boolean

@@ -45,7 +45,7 @@ const monthFormat = new Intl.DateTimeFormat('en-US', { month: 'long', year: 'num
 
 export default function BillingMonthWithYearNavigation() {
   const [focused, setFocused] = useState('2026-10-01');
-  const [month, setMonth] = useState<string | null>('2026-10-01');
+  const [month, setMonth] = useState('2026-10-01');
 
   const year = Number(focused.slice(0, 4));
 
@@ -112,14 +112,14 @@ function getMonthEnd(monthStart: string) {
 }
 
 export default function ReportPeriod() {
-  const [period, setPeriod] = useState<string[]>([]);
+  const [period, setPeriod] = useState<[string, string]>(['', '']);
   const [missing, setMissing] = useState(false);
   const [query, setQuery] = useState('');
   const hintId = useId();
 
   const [from, to] = period;
 
-  const change = (next: string[]) => {
+  const change = (next: [string, string]) => {
     setPeriod(next);
     setMissing(false);
   };
@@ -137,7 +137,7 @@ export default function ReportPeriod() {
   };
 
   const reset = () => {
-    setPeriod([]);
+    setPeriod(['', '']);
     setMissing(false);
     setQuery('');
   };
@@ -163,7 +163,7 @@ export default function ReportPeriod() {
           {missing ? 'Pick the first and the last month of the period.' : 'Pick the first and the last month.'}
         </HelperText>
       </Fieldset>
-      <input type='hidden' name='from' value={from ?? ''} />
+      <input type='hidden' name='from' value={from} />
       <input type='hidden' name='to' value={to ? getMonthEnd(to) : ''} />
       <div style={{ display: 'flex', gap: 'var(--spacing-4)' }}>
         <Button type='submit'>Build report</Button>
@@ -209,14 +209,14 @@ export default function MonthFilterInAPopover() {
   };
 
   return (
-    <Popover open={open} onChangeOpen={setOpen} placement='bottom-start' role='dialog'>
+    <Popover open={open} onChangeOpen={setOpen} placement='bottom-start'>
       <PopoverTrigger asChild>
         <Button variant='secondary' appearance='ghost' aria-label={`Statement month, ${triggerFormat.format(new Date(month))}`}>
           {triggerFormat.format(new Date(month))}
           <Icon size='sm'><ChevronDownIcon /></Icon>
         </Button>
       </PopoverTrigger>
-      <PopoverContent aria-label='Choose a statement month'>
+      <PopoverContent role='dialog' aria-label='Choose a statement month'>
         <MonthPicker
           aria-label='Statement month, 2026'
           locale='en-US'
@@ -253,7 +253,7 @@ import { useId, useState } from 'react';
 
 const MAX_MONTHS = 6;
 
-function countMonths(from?: string, to?: string) {
+function countMonths(from: string, to: string) {
   if (!from || !to) return 0;
 
   const years = Number(to.slice(0, 4)) - Number(from.slice(0, 4));
@@ -263,7 +263,7 @@ function countMonths(from?: string, to?: string) {
 }
 
 export default function PeriodTooLong() {
-  const [period, setPeriod] = useState<string[]>(['2026-02-01', '2026-10-01']);
+  const [period, setPeriod] = useState<[string, string]>(['2026-02-01', '2026-10-01']);
   const messageId = useId();
 
   const [from, to] = period;
@@ -393,7 +393,7 @@ import { useState } from 'react';
 const hebrewCalendar = createCalendarSystem('hebrew');
 
 export default function ThirteenMonthYear() {
-  const [month, setMonth] = useState<string | null>('2024-02-10');
+  const [month, setMonth] = useState('2024-02-10');
 
   return (
     <div style={{ display: 'grid', gap: 'var(--spacing-6)', justifyItems: 'start', width: '100%' }}>
@@ -409,7 +409,7 @@ export default function ThirteenMonthYear() {
           <MonthPickerCell />
         </MonthPickerLayout>
       </MonthPicker>
-      <Text aria-live='polite' style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>Cell key: {month ?? 'none'}</Text>
+      <Text aria-live='polite' style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>Cell key: {month === '' ? 'none' : month}</Text>
     </div>
   );
 }

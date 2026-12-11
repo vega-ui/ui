@@ -34,7 +34,6 @@ export default function LotteryNumbers() {
         wrap='horizontal'
         value={picked}
         onChangeValue={setPicked}
-        disabled={isLocked}
         defaultActive={1}
         style={{ width: '100%' }}
       >
@@ -45,7 +44,7 @@ export default function LotteryNumbers() {
                 const value = row * cols.length + col + 1;
 
                 return (
-                  <GridCell key={value} col={col} value={value} asChild>
+                  <GridCell key={value} col={col} value={value} disabled={isLocked(value)} asChild>
                     <GridItem size='xs'>{value}</GridItem>
                   </GridCell>
                 );

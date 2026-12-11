@@ -4,10 +4,12 @@ import { createContext } from '../../../internals/context';
 
 export interface TreeItemContextState {
   value: string | null
-  level: number
+  ancestors: readonly string[]
+  disabled: boolean
 }
 
 export const [TreeItemProvider, useTreeItemContext] = createContext<TreeItemContextState>('TreeItemContext', {
   value: null,
-  level: 0,
+  ancestors: [],
+  disabled: false,
 })

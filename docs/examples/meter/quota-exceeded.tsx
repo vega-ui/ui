@@ -26,7 +26,7 @@ export default function QuotaExceeded({ locale = 'en-US' }: { locale?: string })
           low={limit * 0.8}
           high={limit}
           optimum={0}
-          valueText={summary}
+          aria-valuetext={summary}
           aria-labelledby={labelId}
           aria-describedby={exceeded ? errorId : undefined}
         >

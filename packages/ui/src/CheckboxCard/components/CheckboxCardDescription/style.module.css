@@ -1,4 +1,5 @@
 .description {
+    display: block;
     color: var(--label-tertiary);
     max-width: 350px;
 }

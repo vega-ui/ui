@@ -18,7 +18,7 @@
 ## Part-Level Variables
 
 - `Toolbar`: `display: flex`, `align-items: center` and `gap: var(--spacing-2)`; with `aria-orientation="vertical"`, `flex-direction: column` and `align-items: stretch`.
-- A direct child `Separator` with `aria-orientation="vertical"` gets `align-self: stretch`, `height: auto` and a margin of `var(--spacing-2)` on both sides; one with `aria-orientation="horizontal"` gets the same margin above and below.
+- A direct child `Separator` with `data-orientation="vertical"` gets `align-self: stretch`, `height: auto` and a margin of `var(--spacing-2)` on both sides; one with `data-orientation="horizontal"` gets the same margin above and below.
 - `ToolbarItem`: no styles.
 - `ToggleGroup` inside the toolbar: `display: inline-flex` with a gap of `var(--spacing-1)`, a row in both orientations.
 

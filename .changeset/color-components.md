@@ -5,7 +5,7 @@
 '@vega-ui/core': minor
 ---
 
-New color components, valued like a native `<input type="color">`: a lowercase `#rrggbb`, `#rrggbbaa` with `alpha`, or `color(display-p3 r g b)` with `colorSpace="display-p3"`.
+New color components, valued like a native `<input type="color">`: a lowercase `#rrggbb`, or `color(display-p3 r g b)` with six decimals and `colorSpace="display-p3"`. With `alpha` an sRGB color is `#rrggbbaa`, where a native input gives `color(srgb r g b / a)`, so the value of `ColorField` stays the hex it shows. `colorSpace` takes the native keywords `'limited-srgb'` (the default) and `'display-p3'`, typed `ColorInputSpace`.
 
 - `ColorPicker` holds one color for the color parts inside it and renders no element of its own. It keeps the hue and saturation a gray or black loses, so a color moved to black and back returns to the same hue.
 - `ColorSwatch` shows a color in a circle, over a checkerboard for translucent colors; `--color-swatch-br-ratio` below `1` rounds it into a square, also for the swatches of a `ColorSwatchPicker`, which are drawn by it; `asChild` draws it on a link, a button or an input; inside a `ColorPicker` or `ColorField` it shows their color.

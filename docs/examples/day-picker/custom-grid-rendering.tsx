@@ -3,7 +3,6 @@ import {
   DayPickerItem,
   DayPickerRow,
   DayPickerRowGroup,
-  GridColumnHeader,
   Text,
   createDayPickerGrid,
 } from '@vega-ui/react';
@@ -18,19 +17,17 @@ export default function CustomGridRendering() {
   return (
     <DayPicker aria-label='Workdays' locale='en-US' defaultFocusedDate={MONTH} style={{ inlineSize: 'fit-content' }}>
       <DayPickerRow row={-1}>
-        {WORK_DAYS.map((weekday, col) => (
-          <GridColumnHeader key={weekday} col={col} excluded asChild>
-            <Text size={2} style={{ color: 'var(--label-tertiary)', minBlockSize: 'var(--spacing-18)' }}>
-              {weekday}
-            </Text>
-          </GridColumnHeader>
+        {WORK_DAYS.map((weekday) => (
+          <Text key={weekday} role='columnheader' size={2} style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--label-tertiary)', minBlockSize: 'var(--spacing-18)' }}>
+            {weekday}
+          </Text>
         ))}
       </DayPickerRow>
       <DayPickerRowGroup>
         {weeks.map(({ row, data }) => (
           <DayPickerRow key={row} row={row}>
             {data.slice(0, 5).map(({ col, date, day, inCurrentMonth }) => (
-              <DayPickerItem key={col} col={col} value={date} disabled={!inCurrentMonth} excluded={!inCurrentMonth}>
+              <DayPickerItem key={col} col={col} value={date}>
                 {inCurrentMonth ? day : ''}
               </DayPickerItem>
             ))}

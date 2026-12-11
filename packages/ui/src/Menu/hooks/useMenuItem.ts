@@ -16,7 +16,7 @@ export const useMenuItem = <ElementType extends Element>(kind: MenuItemKind, dis
     (element: Element | null) => handle.elements.setItem(key, element, element ? { kind, disabled, label: label ?? element.textContent ?? '', value, keepOpen } : undefined),
     [handle, key, kind, disabled, label, value, keepOpen],
   )
-  const attrs = useOutput(handle, itemPart, key)
+  const attrs = useOutput(handle, itemPart, key, { kind, disabled })
 
   return { handle, size, register, attrs, onClick: disabled ? undefined : onClick }
 }

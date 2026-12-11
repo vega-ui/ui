@@ -24,7 +24,7 @@ import { useState } from 'react';
 const dateFormat = new Intl.DateTimeFormat('en-US', { month: 'long', day: 'numeric', timeZone: 'UTC' });
 
 export default function StaticMonthGrid() {
-  const [day, setDay] = useState<string | null>(null);
+  const [day, setDay] = useState('');
 
   return (
     <div style={{ display: 'grid', gap: 'var(--spacing-6)', justifyItems: 'start', width: '100%' }}>
@@ -88,7 +88,7 @@ const monthFormat = new Intl.DateTimeFormat('en-US', { month: 'long', year: 'num
 
 export default function VisibleMonthWithOwnNavigation() {
   const [focused, setFocused] = useState('2026-11-01');
-  const [selected, setSelected] = useState<string | null>(null);
+  const [selected, setSelected] = useState('');
 
   const showMonth = (amount: number) => {
     const month = addCalendarMonths(gregorianCalendar, focused, amount);
@@ -138,7 +138,7 @@ export default function VisibleMonthWithOwnNavigation() {
 
 - стройте строки через `createDayPickerGrid`, а не пишите математику дат заново; передавайте тот же `calendar`, что и компоненту
 - `date` равен `undefined` для пустой ячейки за пределами месяца; `day` — номер дня в календарной системе
-- задавайте `disabled` и `excluded` ячейкам вне месяца, как это делает встроенная ячейка
+- ячейка без даты — пустой `DayPickerItem` без `value`: она не участвует ни в навигации с клавиатуры, ни в выборе; дням других месяцев задавайте `outsideMonth`, как это делает встроенная ячейка
 - здесь сетка с понедельника по пятницу: ячейки выходных не рендерятся, а недели без рабочих дней месяца отброшены
 
 Компромиссы:
@@ -153,7 +153,6 @@ import {
   DayPickerItem,
   DayPickerRow,
   DayPickerRowGroup,
-  GridColumnHeader,
   Text,
   createDayPickerGrid,
 } from '@vega-ui/react';
@@ -168,19 +167,17 @@ export default function CustomGridRendering() {
   return (
     <DayPicker aria-label='Workdays' locale='en-US' defaultFocusedDate={MONTH} style={{ inlineSize: 'fit-content' }}>
       <DayPickerRow row={-1}>
-        {WORK_DAYS.map((weekday, col) => (
-          <GridColumnHeader key={weekday} col={col} excluded asChild>
-            <Text size={2} style={{ color: 'var(--label-tertiary)', minBlockSize: 'var(--spacing-18)' }}>
-              {weekday}
-            </Text>
-          </GridColumnHeader>
+        {WORK_DAYS.map((weekday) => (
+          <Text key={weekday} role='columnheader' size={2} style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--label-tertiary)', minBlockSize: 'var(--spacing-18)' }}>
+            {weekday}
+          </Text>
         ))}
       </DayPickerRow>
       <DayPickerRowGroup>
         {weeks.map(({ row, data }) => (
           <DayPickerRow key={row} row={row}>
             {data.slice(0, 5).map(({ col, date, day, inCurrentMonth }) => (
-              <DayPickerItem key={col} col={col} value={date} disabled={!inCurrentMonth} excluded={!inCurrentMonth}>
+              <DayPickerItem key={col} col={col} value={date}>
                 {inCurrentMonth ? day : ''}
               </DayPickerItem>
             ))}
@@ -203,7 +200,7 @@ export default function CustomGridRendering() {
 
 - дочерние элементы `DayPickerLayout` и `DayPickerScrollerLayout` рендерятся по разу на каждый день внутри контекста ячейки
 - читайте день через `useDayPickerCellContext()`: `{ date, fields, label, inMonth, isToday }`; `date` равен `undefined` для пустой ячейки за пределами месяца
-- рендерите содержимое внутри `DayPickerCell`, чтобы ячейка сохраняла состояния выбора, фокуса и отключения
+- рендерите содержимое внутри `DayPickerCell`, чтобы ячейка сохраняла состояния выбора, фокуса и отключения и отметку `outsideMonth` у дней других месяцев
 - берите номера дней из `label` или `fields`, а не из ISO-строки `date`; в негригорианских календарях они различаются
 - ищите данные по `date` — он одинаков в любой календарной системе
 - чисто визуальному содержимому (точки, цвет) нужны слова в `aria-label` ячейки

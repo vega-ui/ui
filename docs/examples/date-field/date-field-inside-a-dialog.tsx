@@ -65,7 +65,7 @@ export default function DateFieldInsideADialog() {
         <form method='dialog' style={{ display: 'grid', gap: 'var(--spacing-12)', marginBlockStart: 'var(--spacing-8)' }}>
           <div style={{ display: 'grid', gap: 'var(--spacing-3)' }}>
             <Label htmlFor='review-date'>Review date</Label>
-            <DateField format='dd.MM.yyyy' separator='.' min='2026-01-01'>
+            <DateField format='dd.MM.yyyy' min='2026-01-01'>
               <DateFieldInput name='reviewDate' id='review-date' required placeholder='dd.mm.yyyy' />
               <Popover placement='bottom-end'>
                 <PopoverTrigger asChild>

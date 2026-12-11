@@ -11,11 +11,11 @@
 | `orientation` | `SliderOrientation` | — | Нет | `'horizontal'` (по умолчанию) или `'vertical'`, который растёт снизу. |
 | `ref` | `Ref<HTMLDivElement>` | — | Нет | Ref на корневой элемент. |
 | `name` | `string` | — | Нет | Имя поля формы для бегунков, если бегунок не задаёт собственное. |
-| `value` | `string` | — | Нет | Контролируемый цвет в формате нативного `<input type="color">`: `#rrggbb` в нижнем регистре, `#rrggbbaa` с `alpha` или `color(display-p3 r g b)` с `colorSpace="display-p3"`, `''` — «без цвета». Игнорируется внутри `ColorPicker` или `ColorField`, чей цвет меняет часть. |
+| `value` | `string` | — | Нет | Контролируемый цвет: `#rrggbb` в нижнем регистре, как у нативного `<input type="color">`; `#rrggbbaa` с `alpha`, где нативное поле даёт `color(srgb r g b / a)`; или `color(display-p3 r g b)` с `colorSpace="display-p3"`; `''` — «без цвета». Игнорируется внутри `ColorPicker` или `ColorField`, чей цвет меняет часть. |
 | `defaultValue` | `string` | `"#000000"` | Нет | Начальный цвет для неконтролируемого использования, в любом формате `value`. Игнорируется внутри `ColorPicker` или `ColorField`. |
 | `onChangeValue` | `(value: string) => void` | — | Нет | Вызывается с цветом в формате `value`, когда его меняет часть. Внутри `ColorPicker` или `ColorField` используйте их `onChangeValue`. |
 | `alpha` | `boolean` | `false` | Нет | Есть ли у цвета альфа-канал, как атрибут `alpha` нативного поля цвета. Игнорируется внутри `ColorPicker` или `ColorField`. |
-| `colorSpace` | `ColorSpace` | `"srgb"` | Нет | Цветовое пространство значения и каналов, как атрибут `colorspace` нативного поля цвета. Игнорируется внутри `ColorPicker` или `ColorField`. |
+| `colorSpace` | `ColorInputSpace` | `"limited-srgb"` | Нет | Цветовое пространство значения и каналов, как атрибут `colorspace` нативного поля цвета. Игнорируется внутри `ColorPicker` или `ColorField`. |
 
 Также принимает все атрибуты `<div>`.
 <!-- AUTO-GENERATED:ROOT_API:end -->
@@ -54,7 +54,7 @@
 
 ## Модель состояния
 
-- Значение — строка цвета в формате нативного `<input type="color">`: `#rrggbb` в нижнем регистре, `#rrggbbaa` с `alpha` или `color(display-p3 r g b)` с `colorSpace="display-p3"`. Читается любой hex или текст `color()`; текст, который не является цветом, — чёрный, как у пустого нативного поля цвета.
+- Значение — строка цвета: `#rrggbb` в нижнем регистре или `color(display-p3 r g b)` с `colorSpace="display-p3"`, как у нативного `<input type="color">`, или `#rrggbbaa` с `alpha`, где нативное поле даёт `color(srgb r g b / a)`. Читается любой hex или текст `color()`; текст, который не является цветом, — чёрный, как у пустого нативного поля цвета.
 - Внутри `ColorPicker` слайдер меняет цвет пикера, и все остальные части следуют за ним. Его собственные `value`, `defaultValue`, `onChangeValue`, `alpha` и `colorSpace` там игнорируются.
 - Сам по себе слайдер хранит цвет: `value` с `onChangeValue` для контролируемого цвета, `defaultValue` для неконтролируемого, по умолчанию `#000000`.
 - `channel` задаёт диапазон нативного input: тон от `0` до `360` градусов, насыщенность, яркость и альфа от `0` до `100` процентов, красный, зелёный и синий от `0` до `255`, везде с шагом `1`. Красный, зелёный и синий — компоненты цветового пространства: sRGB или Display P3 с `colorSpace="display-p3"`.

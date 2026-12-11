@@ -409,7 +409,7 @@ export default function Security() {
                     low={2}
                     high={3}
                     optimum={4}
-                    valueText={password.next === '' ? 'No password yet' : strengths[score]}
+                    aria-valuetext={password.next === '' ? 'No password yet' : strengths[score]}
                     aria-labelledby={`${id}-strength`}
                   >
                     <MeterTrack />

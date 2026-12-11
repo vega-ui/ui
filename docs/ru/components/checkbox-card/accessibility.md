@@ -2,8 +2,44 @@
 
 ## Подписи
 
-- Видимые заголовок и описание должны давать понятную подпись чекбокса.
-- Карточка рендерится как подписанная поверхность, поэтому вся карточка должна участвовать в доступном имени и передавать назначение.
+- Корень — это `<label>`, поэтому, как у нативной подписи, весь текст карточки, заголовок вместе с описанием, становится доступным именем чекбокса.
+- Каждая часть внутри карточки рендерит `<span>`: в подписи допустимо только фразовое содержимое. `CheckboxCardTitle` — не заголовок документа, поэтому карточки ничего не добавляют в навигацию по заголовкам. Если группе карточек нужен заголовок, поставьте его над группой.
+- Чтобы имя было коротким, а описание озвучивалось отдельно, направьте `aria-labelledby` у `CheckboxCardControlInput` на заголовок, а `aria-describedby` — на описание:
+
+```tsx
+import { useId } from 'react';
+import {
+  CheckboxCard,
+  CheckboxCardContent,
+  CheckboxCardControl,
+  CheckboxCardControlInput,
+  CheckboxCardDescription,
+  CheckboxCardTitle,
+  CheckboxCheckedIcon,
+  CheckboxIndicator,
+} from '@vega-ui/react';
+import { CheckIcon } from '@vega-ui/icons';
+
+function BackupsCard() {
+  const titleId = useId();
+  const descriptionId = useId();
+
+  return (
+    <CheckboxCard>
+      <CheckboxCardContent>
+        <CheckboxCardTitle id={titleId}>Daily backups</CheckboxCardTitle>
+        <CheckboxCardDescription id={descriptionId}>Snapshots are kept for 30 days.</CheckboxCardDescription>
+      </CheckboxCardContent>
+      <CheckboxCardControl>
+        <CheckboxCardControlInput name='backups' aria-labelledby={titleId} aria-describedby={descriptionId} />
+        <CheckboxIndicator>
+          <CheckboxCheckedIcon><CheckIcon strokeWidth={4} /></CheckboxCheckedIcon>
+        </CheckboxIndicator>
+      </CheckboxCardControl>
+    </CheckboxCard>
+  );
+}
+```
 
 ## Поведение клавиатуры
 

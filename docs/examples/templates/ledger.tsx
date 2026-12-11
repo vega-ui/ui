@@ -3,7 +3,6 @@ import {
   Button,
   Grid,
   GridCell,
-  GridColumnHeader,
   type GridIntent,
   GridRow,
   GridRowGroup,
@@ -143,9 +142,9 @@ export default function Ledger() {
         <GridRowGroup className='lg-head'>
           <GridRow row={-1} aria-rowindex={1} className='lg-row'>
             {columns.map((column, col) => (
-              <GridColumnHeader key={column} col={col} value={-1 - col} excluded className={col === AMOUNT_COL ? 'lg-end' : undefined}>
+              <div key={column} role='columnheader' className={col === AMOUNT_COL ? 'lg-end' : undefined}>
                 {column}
-              </GridColumnHeader>
+              </div>
             ))}
           </GridRow>
         </GridRowGroup>

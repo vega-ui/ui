@@ -3,7 +3,6 @@ import {
   GridCell,
   GridRow,
   GridRowGroup,
-  GridRowHeader,
 } from '@vega-ui/react';
 import './examples.css';
 
@@ -18,20 +17,19 @@ export default function BookedRooms() {
     <Grid
       aria-label='Meeting rooms'
       selection='single'
-      disabled={booked}
       defaultActive='Atlas 09:00'
       className='selectableGrid'
     >
       <GridRowGroup>
         {rooms.map((room, row) => (
           <GridRow key={room} row={row}>
-            <GridRowHeader col={0} excluded>{room}</GridRowHeader>
+            <div role='rowheader'>{room}</div>
             {hours.map((hour, col) => {
               const key = `${room} ${hour}`;
               const label = booked.includes(key) ? `${key}, booked` : key;
 
               return (
-                <GridCell key={hour} col={col + 1} value={key} aria-label={label}>
+                <GridCell key={hour} col={col + 1} value={key} disabled={booked.includes(key)} aria-label={label}>
                   {hour}
                 </GridCell>
               );

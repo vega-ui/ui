@@ -19,10 +19,8 @@
 import {
   Grid,
   GridCell,
-  GridColumnHeader,
   GridRow,
   GridRowGroup,
-  GridRowHeader,
 } from '@vega-ui/react';
 import './examples.css';
 
@@ -40,16 +38,16 @@ export default function TeamSchedule() {
     <Grid aria-label='On-call rota, week 12' defaultActive='1:1' className='gridSheet gridSheetWideFirst'>
       <GridRowGroup>
         <GridRow row={0}>
-          <GridColumnHeader col={0} excluded>Engineer</GridColumnHeader>
-          {days.map((day, index) => (
-            <GridColumnHeader key={day} col={index + 1} excluded>{day}</GridColumnHeader>
+          <div role='columnheader'>Engineer</div>
+          {days.map((day) => (
+            <div key={day} role='columnheader'>{day}</div>
           ))}
         </GridRow>
       </GridRowGroup>
       <GridRowGroup>
         {rota.map((person, rowIndex) => (
           <GridRow key={person.name} row={rowIndex + 1}>
-            <GridRowHeader col={0} excluded>{person.name}</GridRowHeader>
+            <div role='rowheader'>{person.name}</div>
             {person.shifts.map((shift, index) => (
               <GridCell key={days[index]} col={index + 1}>{shift}</GridCell>
             ))}
@@ -70,7 +68,7 @@ export default function TeamSchedule() {
 
 Заметки по композиции:
 
-Отрисовывайте только существующие ячейки: отсутствующие столбцы вертикальное движение пропускает само. `exclude` оставьте для ячеек, которые видны, но не должны получать фокус.
+Отрисовывайте только существующие ячейки: отсутствующие столбцы вертикальное движение пропускает само. Ячейка, которая видна, но не должна получать фокус, — обычный элемент с `role="gridcell"`, а не `GridCell`.
 
 Компромиссы:
 
@@ -84,7 +82,6 @@ import {
   GridCell,
   GridRow,
   GridRowGroup,
-  GridRowHeader,
   Text,
 } from '@vega-ui/react';
 import './examples.css';
@@ -119,9 +116,9 @@ export default function DaysOfTheYear() {
           <GridRowGroup>
             {months.map((month) => (
               <GridRow key={month} row={month}>
-                <GridRowHeader col={0} excluded>
+                <div role='rowheader'>
                   {monthName.format(Date.UTC(year, month, 1))}
-                </GridRowHeader>
+                </div>
                 {Array.from({ length: getDaysInMonth(month) }, (_, index) => (
                   <GridCell key={index} col={index + 1}>{index + 1}</GridCell>
                 ))}
@@ -220,7 +217,7 @@ export default function ControlledActiveCell() {
 Сетка расписания или загрузки с `selection`, в которой визуальное оформление ячеек принадлежит приложению.
 
 Заметки о композиции:
-Держите ключи ячеек стабильными и используйте `disabled` или `exclude` для заблокированных позиций.
+Держите ключи ячеек стабильными; используйте `disabled` у `GridCell` для заблокированных позиций или обычные элементы с `role="gridcell"` для позиций, которые клавиатура пропускает.
 
 Компромиссы:
 Вы получаете тонкий контроль, но сами отвечаете за видимые выбранное и активное состояния в интерфейсе ячеек.
@@ -232,10 +229,8 @@ import {
   Button,
   Grid,
   GridCell,
-  GridColumnHeader,
   GridRow,
   GridRowGroup,
-  GridRowHeader,
   Text,
 } from '@vega-ui/react';
 import './examples.css';
@@ -260,14 +255,14 @@ export default function ParentManagedMultiSelect() {
       >
         <GridRowGroup>
           <GridRow row={-1}>
-            <GridColumnHeader col={0} excluded>Time</GridColumnHeader>
-            {days.map((day, col) => <GridColumnHeader key={day} col={col + 1} excluded>{day}</GridColumnHeader>)}
+            <div role='columnheader'>Time</div>
+            {days.map((day) => <div key={day} role='columnheader'>{day}</div>)}
           </GridRow>
         </GridRowGroup>
         <GridRowGroup>
           {parts.map((part, row) => (
             <GridRow key={part} row={row}>
-              <GridRowHeader col={0} excluded>{part}</GridRowHeader>
+              <div role='rowheader'>{part}</div>
               {days.map((day, col) => (
                 <GridCell key={day} col={col + 1} value={`${day} ${part}`} aria-label={`${day} ${part}`} />
               ))}
@@ -304,10 +299,8 @@ import { useState } from 'react';
 import {
   Grid,
   GridCell,
-  GridColumnHeader,
   GridRow,
   GridRowGroup,
-  GridRowHeader,
   Text,
 } from '@vega-ui/react';
 import './examples.css';
@@ -343,14 +336,14 @@ export default function CustomRangeGrid() {
       >
         <GridRowGroup>
           <GridRow row={0}>
-            <GridColumnHeader col={0} excluded>Time</GridColumnHeader>
-            {days.map((day, col) => <GridColumnHeader key={day} col={col + 1} excluded>{day}</GridColumnHeader>)}
+            <div role='columnheader'>Time</div>
+            {days.map((day) => <div key={day} role='columnheader'>{day}</div>)}
           </GridRow>
         </GridRowGroup>
         <GridRowGroup>
           {hours.map((hour, row) => (
             <GridRow key={hour} row={row + 1}>
-              <GridRowHeader col={0} excluded>{hour}</GridRowHeader>
+              <div role='rowheader'>{hour}</div>
               {days.map((day, col) => (
                 <GridCell key={day} col={col + 1} value={`${day} ${hour}`} aria-label={`${day} ${hour}`} />
               ))}
@@ -655,7 +648,6 @@ import {
   Button,
   Grid,
   GridCell,
-  GridColumnHeader,
   GridRow,
   GridRowGroup,
   GridRowHeader,
@@ -692,8 +684,8 @@ export default function InlineEditing() {
       <Grid aria-label='November budget' defaultActive='0:1' className='gridSheet gridSheetWideFirst gridEditable'>
         <GridRowGroup>
           <GridRow row={-1}>
-            {headers.map((header, col) => (
-              <GridColumnHeader key={header} col={col} excluded>{header}</GridColumnHeader>
+            {headers.map((header) => (
+              <div key={header} role='columnheader'>{header}</div>
             ))}
           </GridRow>
         </GridRowGroup>
