@@ -33,7 +33,7 @@ Groups related options like a native `optgroup`. Name it with `aria-labelledby` 
 
 ### ListboxHiddenSelect
 
-A visually hidden native `<select>` with the selection, for forms. It takes the attributes of a native `select` (`name`, `required`, `form`, `autoComplete`), is `multiple` with the list and disabled with it. A choice of the user, by a click or the keyboard, selects the new options in it and fires `input` and then `change`, after `onChangeValue`; without `multiple` every keyboard move fires them, like in a `select` with `size`. A parent that keeps its `value` still gets the events and the hidden select returns to its value, like a controlled native `select`.
+A visually hidden native `<select>` with the selection, for forms. It takes the attributes of a native `select` (`name`, `required`, `form`, `autoComplete`), is `multiple` with the list and disabled with it. A choice of the user, by a click or the keyboard, selects the new options in it and fires `input` and then `change`, after `onChangeValue`; without `multiple` every keyboard move fires them, like in a `select` with `size`. A parent that keeps its `value` still gets the events and the hidden select returns to its value, like a controlled native `select`. It holds an option with the label and the `disabled` of every `ListboxOption`, so browser autofill can fill it by value or by label; the list takes the filled values of enabled options and calls `onChangeValue`, without firing the events again.
 
 ### `ListboxOption`
 

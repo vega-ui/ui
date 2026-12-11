@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest'
-import { act, browser, createInput, createWidget, focus, key, measure, mod, pointer, renderPart, ROOT, SelectionMode, timer, TYPEAHEAD } from '@vega-ui/core'
+import { act, browser, createInput, createWidget, focus, key, measure, mod, pointer, renderPart, ROOT, SelectionMode, text, timer, TYPEAHEAD } from '@vega-ui/core'
 import { simulate } from '@vega-ui/core/test'
 import { HIDDEN, isSelected, ListboxEntry } from '../items'
 import { listboxWidget } from '../widget'
@@ -95,6 +95,23 @@ describe('Critical User Paths', () => {
 
     listbox.send(key.with(key.a, mod.mod))
     expect(listbox.state.value).toEqual([])
+  })
+
+  it('follows the values the browser fills into the hidden select, keeping only those of enabled options, without telling the hidden select back', () => {
+    const onChangeValue = vi.fn()
+    const listbox = simulate(listboxWidget, { ...multiple, onChangeValue })
+
+    listbox.send(text.change, { part: HIDDEN, values: ['c', 'b', 'x', 'a'] })
+    expect(listbox.state.value).toEqual(['c', 'a'])
+    expect(onChangeValue).toHaveBeenCalledExactlyOnceWith(['c', 'a'])
+    expect(listbox.actions).toEqual([])
+
+    const one = simulate(listboxWidget, { ...single, defaultValue: 'a' })
+    one.send(text.change, { part: HIDDEN, values: ['d'] })
+    expect(one.state.value).toBe('d')
+
+    one.send(text.change, { part: HIDDEN, values: [''] })
+    expect(one.state.value).toBe('d')
   })
 
   it('passes the focus the hidden select gets, as an invalid form reports it, to the list', () => {

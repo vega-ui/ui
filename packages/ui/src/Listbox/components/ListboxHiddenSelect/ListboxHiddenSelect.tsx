@@ -1,7 +1,7 @@
 'use client';
 
 import { FC, SelectHTMLAttributes } from 'react';
-import { HIDDEN, ListboxState, valuesOf } from '@vega-ui/widgets/listbox';
+import { HIDDEN, ListboxItemData, ListboxState, valuesOf } from '@vega-ui/widgets/listbox';
 import { useSnapshot } from '../../../internals/widget';
 import { VisuallyHidden } from '../../../VisuallyHidden';
 import { useListboxInternalContext } from '../../contexts';
@@ -21,9 +21,12 @@ const readItems = (state: ListboxState) => state.options.items
 export const ListboxHiddenSelect: FC<ListboxHiddenSelectProps> = (props) => {
   const { handle, disabled, multiple = false } = useListboxInternalContext()
   const selected = valuesOf(useSnapshot(handle, readValue)).map(String)
-  const registered = useSnapshot(handle, readItems).map(({ data }) => String(data.value))
+  const registered = new Map<string, ListboxItemData>()
+  for (const { data } of useSnapshot(handle, readItems)) {
+    if (!registered.has(String(data.value))) registered.set(String(data.value), data)
+  }
   const placeholder = multiple || selected.length > 0 ? [] : ['']
-  const options = new Set([...placeholder, ...registered, ...selected])
+  const options = new Set([...placeholder, ...registered.keys(), ...selected])
 
   return (
     <VisuallyHidden>
@@ -37,7 +40,9 @@ export const ListboxHiddenSelect: FC<ListboxHiddenSelectProps> = (props) => {
         tabIndex={-1}
         {...props}
       >
-        {Array.from(options, (option) => <option key={option} value={option} />)}
+        {Array.from(options, (option) => (
+          <option key={option} value={option} disabled={registered.get(option)?.disabled}>{registered.get(option)?.label}</option>
+        ))}
       </select>
     </VisuallyHidden>
   )

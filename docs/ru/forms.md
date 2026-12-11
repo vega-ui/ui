@@ -12,6 +12,7 @@
 - `new FormData(form)` читает значения, а отправка без `preventDefault()` передаёт их, как любая HTML-форма
 - у `Button` нет `type` по умолчанию, поэтому внутри формы она отправляет её, как нативная `<button>`; передайте `type='button'` кнопкам, которые не должны этого делать
 - автозаполнение браузера, менеджеры паролей и атрибут `form` работают с полями как обычно
+- в `SelectHiddenSelect` и `ListboxHiddenSelect` есть вариант с подписью каждого варианта, поэтому с `autoComplete` их тоже заполняет автозаполнение, а `Select` или `Listbox` принимает заполненное значение и вызывает `onChangeValue` (проверено в Chromium; Firefox и Safari не проверены); `.mySelect:has(select:autofill)` стилизует заполненный `Select`
 
 <!-- example: text-field/profile-form-submit.tsx -->
 ```tsx

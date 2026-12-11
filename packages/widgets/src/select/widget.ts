@@ -28,7 +28,7 @@ import {
   typeahead,
   TYPEAHEAD,
 } from '@vega-ui/core'
-import { activeIdOf, announcing, entries, HIDDEN, ListboxEntry, ListboxSelected, optionInvariants, optionPart, passingFocus, selectedKeys, valueOf, valuesOf } from '../listbox'
+import { activeIdOf, announcing, entries, filling, HIDDEN, ListboxEntry, ListboxSelected, optionInvariants, optionPart, passingFocus, selectedKeys, valueOf, valuesOf } from '../listbox'
 
 export const COMBOBOX = 'combobox'
 export const LISTBOX = 'listbox'
@@ -182,6 +182,7 @@ export const selectWidget = defineWidget({
     followOpen,
     onToggle,
     whenEnabled,
+    filling(selected),
     pressCombobox,
     whileClosed,
     announcing(whileOpenMultiple),

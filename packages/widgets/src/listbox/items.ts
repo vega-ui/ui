@@ -1,4 +1,4 @@
-import { act, AnyShape, Browser, collection, Collection, Entry, Field, focus, Identified, idOf, Invariant, keep, listening, Part, SelectionMode, source, Step, TYPEAHEAD } from '@vega-ui/core'
+import { act, AnyShape, Browser, collection, Collection, Entry, Field, focus, Identified, idOf, Invariant, keep, listening, Part, SelectionMode, source, Step, text, TYPEAHEAD } from '@vega-ui/core'
 
 export const HIDDEN = 'hidden'
 
@@ -130,6 +130,18 @@ export const announcing = <State extends ListboxState, PartName extends string>(
 
 export const passingFocus = <State extends ListboxState, PartName extends string>(part: PartName): Step<State, string, PartName> => listening([focus.enter, focus.move], (state, input) => {
   if (input.part !== HIDDEN) return undefined
+  if (!input.is(focus.enter) && !input.is(focus.move)) return undefined
 
   return keep(state, [act.focusPart(part)])
+})
+
+const enabledKeyOf = (state: ListboxState, value: string) => state.options.items.find(({ data }) => data.disabled !== true && String(data.value) === value)?.key
+
+export const filling = <State extends ListboxState>(selected: Field<State, readonly string[]>): Step<State, string> => listening([text.change], (state, input) => {
+  if (!input.is(text.change) || input.part !== HIDDEN) return undefined
+
+  const keys = (input.values ?? []).map((value) => enabledKeyOf(state, value)).filter((key): key is string => key !== undefined)
+  if (keys.length === 0) return keep(state)
+
+  return keep(selected.set(state, keys))
 })

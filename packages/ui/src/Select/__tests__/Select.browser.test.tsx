@@ -291,6 +291,21 @@ describe('Select', () => {
         expect(log).toEqual([]);
       });
 
+      it('follows a value the browser fills into the hidden select, as autofill does, matching the labels it mirrors and calling onChangeValue once', async () => {
+        const onChangeValue = vi.fn();
+        const r = render(<SelectTest onChangeValue={onChangeValue} />);
+        const hidden = getHiddenSelect(r);
+        await expect.poll(() => Array.from(hidden.options, (option) => option.text)).toEqual(['', LABEL_MOSCOW, LABEL_SPB, LABEL_NSK]);
+
+        hidden.value = VALUE_NSK;
+        hidden.dispatchEvent(new Event('input', { bubbles: true, composed: true }));
+        hidden.dispatchEvent(new Event('change', { bubbles: true }));
+
+        await expect.element(getValue(r)).toHaveTextContent(LABEL_NSK);
+        expect(onChangeValue).toHaveBeenCalledExactlyOnceWith(VALUE_NSK);
+        expect(hidden.value).toBe(VALUE_NSK);
+      });
+
       it('fires the events for a parent that keeps its value and then returns the hidden select to it, like a controlled native select', async () => {
         const log: string[] = [];
         const r = render(<SelectTest value={VALUE_MOSCOW} onChangeValue={vi.fn()} />);

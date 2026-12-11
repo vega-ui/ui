@@ -15,6 +15,7 @@
 - `SelectHiddenSelect` when the value goes into a native form
 - `typeahead={false}` when the list contains a text input
 - with `multiple`, a summary in `SelectValue` that tells what is selected, since the trigger names no option by itself
+- `autoComplete` on `SelectHiddenSelect` when the browser should fill the field
 - a retest of focus and dismissal when `Select` sits inside an overlay
 
 ## Labeling
@@ -89,6 +90,8 @@ This is especially important for:
 - browser autofill or form tooling expectations
 - integrations that read `FormData`
 - form libraries and React `onChange` on a `<form>`, which hear the `input` and `change` a pick of the user fires on it, like on a native `select`; a change through `value`, the context or a form reset fires nothing
+
+Browser autofill fills `SelectHiddenSelect` when it has an `autoComplete`, such as `country` or `cc-exp-month`: it holds an option with the label and the `disabled` of every `SelectOption`, so the browser can match a value or a label, and the select takes the filled value and calls `onChangeValue`. Checked in Chromium; Firefox and Safari are not verified. The browser marks the filled select with `:autofill`, so `.mySelect:has(select:autofill) [role='combobox']` can show it on the trigger.
 
 If `SelectHiddenSelect` is omitted, the component can still work visually, but form semantics become weaker.
 

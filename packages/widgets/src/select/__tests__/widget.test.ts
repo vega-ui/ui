@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest'
-import { act, browser, focus, key, lifecycle, measure, Metrics, mod, pointer, renderPart, SelectionMode, timer, TYPEAHEAD } from '@vega-ui/core'
+import { act, browser, focus, key, lifecycle, measure, Metrics, mod, pointer, renderPart, SelectionMode, text, timer, TYPEAHEAD } from '@vega-ui/core'
 import { simulate } from '@vega-ui/core/test'
 import { HIDDEN, isSelected, ListboxEntry } from '../../listbox'
 import { COMBOBOX, LISTBOX, selectWidget } from '../widget'
@@ -310,6 +310,29 @@ describe('Critical User Paths', () => {
 
     select.send(focus.enter, { part: COMBOBOX })
     expect(select.actions).toEqual([])
+  })
+
+  it('follows a value the browser fills into the hidden select, matching the options by their value as text and ignoring one it lacks or that is disabled, without telling the hidden select back', () => {
+    const onChangeValue = vi.fn()
+    const numbers: readonly ListboxEntry[] = [{ key: 'one', data: { value: 1, label: 'One' } }, { key: 'two', data: { value: 2, label: 'Two', disabled: true } }]
+    const select = simulate(selectWidget, { ...base, items: numbers, onChangeValue })
+
+    select.send(text.change, { part: HIDDEN, values: ['1'] })
+    expect(select.state.value).toBe(1)
+    expect(onChangeValue).toHaveBeenCalledExactlyOnceWith(1)
+    expect(select.actions).toEqual([])
+
+    select.send(text.change, { part: HIDDEN, values: ['2'] }).send(text.change, { part: HIDDEN, values: ['3'] })
+    expect(select.state.value).toBe(1)
+    expect(onChangeValue).toHaveBeenCalledOnce()
+
+    const several = simulate(selectWidget, { ...multiple, onChangeValue })
+    several.send(text.change, { part: HIDDEN, values: ['d', 'b', 'a', 'x'] })
+    expect(several.state.value).toEqual(['d', 'a'])
+
+    const readOnly = simulate(selectWidget, { ...base, readOnly: true })
+    readOnly.send(text.change, { part: HIDDEN, values: ['a'] })
+    expect(readOnly.state.value).toBeNull()
   })
 
   it('opens a multiple select at its first selected option in list order and toggles with Space, Enter and the pointer, staying open and telling the hidden select each time', () => {

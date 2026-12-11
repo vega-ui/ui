@@ -128,6 +128,8 @@ Also accepts all `<select>` attributes.
 - A parent that keeps its `value` still gets the events, and the hidden select returns to its value, like a controlled native `select`
 - A change through `value`, `useSelectContext().changeValue` or a form reset fires nothing, like a property set by a script
 - It is `multiple` with the root: a form submits every selected value under `name`, `required` makes an empty selection invalid, and a form reset restores `defaultValue`
+- It holds an option with the label and the `disabled` of every `SelectOption`, so browser autofill can fill it by value or by label when it has an `autoComplete` such as `country` or `cc-exp-month`: the select takes the filled value and calls `onChangeValue` once, and ignores a value without an enabled option. Checked in Chromium; Firefox and Safari are not verified
+- The browser marks an autofilled hidden select with `:autofill`, so `.mySelect:has(select:autofill) [role='combobox']` styles the trigger until the user picks another option
 
 ## Hooks
 

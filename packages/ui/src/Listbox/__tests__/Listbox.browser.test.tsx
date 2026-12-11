@@ -90,6 +90,26 @@ describe('Listbox', () => {
         expect(new FormData(getForm(r)).get('letter')).toBe('d');
       });
 
+      it('follows the values the browser fills into the hidden select, as autofill does, skipping a disabled option it mirrors', async () => {
+        const onChangeValue = vi.fn();
+        const r = render(
+          <Listbox data-testid={LISTBOX} aria-label='Letters' multiple onChangeValue={onChangeValue}>
+            <ListboxHiddenSelect data-testid={HIDDEN} name='letters' />
+            {options}
+          </Listbox>
+        );
+        const hidden = getHidden(r);
+        await expect.poll(() => hidden.options.length).toBe(options.length);
+
+        for (const option of hidden.options) option.selected = option.value === 'c' || option.disabled;
+        hidden.dispatchEvent(new Event('input', { bubbles: true, composed: true }));
+        hidden.dispatchEvent(new Event('change', { bubbles: true }));
+
+        await expect.element(getOption(r, 'Gamma')).toHaveAttribute('aria-selected', 'true');
+        expect(onChangeValue).toHaveBeenCalledExactlyOnceWith(['c']);
+        await expect.poll(() => Array.from(hidden.selectedOptions, (option) => option.value)).toEqual(['c']);
+      });
+
       it('submits every selected value of a multiple list, still after a form reset, and fires no events when the context or the reset changes the selection', async () => {
         const log: string[] = [];
         const Pick = () => {

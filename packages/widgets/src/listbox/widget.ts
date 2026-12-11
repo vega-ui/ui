@@ -22,7 +22,7 @@ import {
   typeahead,
   TYPEAHEAD,
 } from '@vega-ui/core'
-import { activeIdOf, announcing, entries, HIDDEN, ListboxEntry, ListboxSelected, optionInvariants, optionPart, passingFocus, selectedKeys, valuesOf } from './items'
+import { activeIdOf, announcing, entries, filling, HIDDEN, ListboxEntry, ListboxSelected, optionInvariants, optionPart, passingFocus, selectedKeys, valuesOf } from './items'
 
 export const listboxShape = state({
   options: { items: [] as readonly ListboxEntry[], mode: 'single' as SelectionMode, disabled: false, typeahead: true },
@@ -83,6 +83,7 @@ export const listboxWidget = defineWidget({
     onReset,
     passingFocus(ROOT),
     whenEnabled,
+    filling(selected),
     startFromSelected,
     announcing(moving),
     announcing(selection({

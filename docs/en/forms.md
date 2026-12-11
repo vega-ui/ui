@@ -12,6 +12,7 @@ That gives forms the browser behavior for free:
 - `new FormData(form)` reads the values, and a submit without `preventDefault()` posts them like any HTML form
 - `Button` has no default `type`, so inside a form it submits like a native `<button>`; pass `type='button'` for buttons that should not
 - the browser autofill, password managers and the `form` attribute work on the inputs as usual
+- `SelectHiddenSelect` and `ListboxHiddenSelect` hold an option with the label of every option, so with an `autoComplete` autofill fills them too, and `Select` or `Listbox` takes the filled value and calls `onChangeValue` (checked in Chromium; Firefox and Safari are not verified); `.mySelect:has(select:autofill)` styles a filled `Select`
 
 <!-- example: text-field/profile-form-submit.tsx -->
 ```tsx

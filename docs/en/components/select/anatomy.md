@@ -66,7 +66,7 @@ Hidden native select for form submission and browser form semantics.
 - Omit only when the component is used outside normal form submission
 - A pick of the user fires `input` and `change` on it, so `onChange` on the form sees the select
 - When an invalid form focuses it, the focus moves to the combobox
-- It is `multiple` with the root
+- It is `multiple` with the root and holds the label of every option, so browser autofill can fill it
 
 ### `SelectIcon`
 
