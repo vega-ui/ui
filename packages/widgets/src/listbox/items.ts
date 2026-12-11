@@ -1,4 +1,4 @@
-import { act, AnyShape, Browser, collection, Collection, Entry, Field, focus, Identified, idOf, Invariant, keep, listening, Part, source, Step, TYPEAHEAD } from '@vega-ui/core'
+import { act, AnyShape, Browser, collection, Collection, Entry, Field, focus, Identified, idOf, Invariant, keep, listening, Part, SelectionMode, source, Step, TYPEAHEAD } from '@vega-ui/core'
 
 export const HIDDEN = 'hidden'
 
@@ -71,6 +71,22 @@ export const optionDataOf = (state: ListboxState, key: string) => {
 }
 
 export const valueOf = (state: ListboxState, key: string) => optionDataOf(state, key)?.value
+
+export const sameSelected = (previous: ListboxSelected, next: ListboxSelected) => {
+  if (previous === next) return true
+  if (previous == null || next == null || typeof previous !== 'object' || typeof next !== 'object') return false
+  return previous.length === next.length && previous.every((value, position) => value === next[position])
+}
+
+export const selectedKeys = <State extends ListboxState & { readonly options: { readonly mode: SelectionMode } }>(value: Field<State, ListboxSelected>): Field<State, readonly string[]> => ({
+  name: 'value',
+  get: (state) => valuesOf(state.value).flatMap((selected) => keysOf(state, selected)),
+  set: (state, keys) => {
+    const values = [...new Set(keys.map((key) => valueOf(state, key)).filter((selected): selected is ListboxValue => selected !== undefined))]
+    const next = state.options.mode === 'single' ? (values[0] ?? null) : values
+    return sameSelected(state.value, next) ? state : value.set(state, next)
+  },
+})
 
 export const isSelected = (state: ListboxState, key: string, data: ListboxOptionData | undefined = optionDataOf(state, key)) => data !== undefined && valuesOf(state.value).includes(data.value)
 

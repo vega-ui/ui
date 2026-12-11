@@ -1,6 +1,7 @@
 import { FC, HTMLAttributes, Ref } from 'react';
 import { csx } from '@vega-ui/utils';
 import style from './style.module.css';
+import { valuesOf } from '@vega-ui/widgets/listbox';
 import { useSelectInternalContext } from '../../contexts';
 
 export interface SelectValueProps extends HTMLAttributes<HTMLSpanElement> {
@@ -35,7 +36,7 @@ export interface SelectValueProps extends HTMLAttributes<HTMLSpanElement> {
 export const SelectValue: FC<SelectValueProps> = ({ className, placeholder, children, ref, ...props }) => {
   const { selected, setValueElement } = useSelectInternalContext()
 
-  const hasSelected = selected !== '' && selected !== null && selected !== undefined
+  const hasSelected = valuesOf(selected).some((value) => value !== '')
   const hasPlaceholder = placeholder !== undefined
   const hasChildren = children !== undefined
 

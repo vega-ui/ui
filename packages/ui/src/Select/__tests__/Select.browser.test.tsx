@@ -1,9 +1,9 @@
-import { ComponentProps, FC, FormEvent, Profiler, PropsWithChildren, StrictMode } from 'react';
+import { ComponentProps, FC, FormEvent, Profiler, PropsWithChildren, ReactNode, StrictMode } from 'react';
 import { afterEach, beforeEach, describe, expect, it, onTestFinished, vi } from 'vitest';
 import { cleanup, fireEvent, render, type RenderResult } from '@testing-library/react';
 import { server, userEvent } from 'vitest/browser';
 
-import { Select } from '../Select';
+import { Select, SelectProps } from '../Select';
 import { ChevronDownIcon } from '@vega-ui/icons';
 import {
   SelectCombobox,
@@ -56,6 +56,20 @@ const SelectTest: FC<ComponentProps<typeof Select>> = (props) => {
     </Select>
   );
 };
+
+const MultipleTest: FC<SelectProps<string, true> & { required?: boolean; summary?: ReactNode }> = ({ required, summary, ...props }) => (
+  <Select data-testid={TESTID_ROOT} multiple {...props}>
+    <SelectHiddenSelect data-testid={TESTID_HIDDEN_SELECT} name={NAME} required={required} />
+    <SelectCombobox data-testid={TESTID_COMBOBOX} aria-label='Cities'>
+      <SelectValue data-testid={TESTID_VALUE} placeholder={PLACEHOLDER}>{summary}</SelectValue>
+    </SelectCombobox>
+    <SelectListbox data-testid={TESTID_LISTBOX}>
+      <SelectOption value={VALUE_MOSCOW}>{LABEL_MOSCOW}</SelectOption>
+      <SelectOption value={VALUE_SPB}>{LABEL_SPB}</SelectOption>
+      <SelectOption value={VALUE_NSK}>{LABEL_NSK}</SelectOption>
+    </SelectListbox>
+  </Select>
+);
 
 const FormTest: FC<PropsWithChildren<{ onSubmit: (data: Record<string, string>) => void }>> = ({ onSubmit, children }) => {
   const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
@@ -288,6 +302,98 @@ describe('Select', () => {
 
         expect(log).toEqual([`input:${VALUE_SPB}:true`, `change:${VALUE_SPB}:true`]);
         expect(getHiddenSelect(r).value).toBe(VALUE_MOSCOW);
+      });
+    });
+
+    describe('multiple', () => {
+      const selectedOf = (r: RenderResult) => Array.from(getHiddenSelect(r).selectedOptions, (option) => option.value);
+
+      it('toggles options with the pointer and Space, staying open, and closes on Escape and Tab without toggling', async () => {
+        const changes: string[][] = [];
+        const r = render(<><MultipleTest onChangeValue={(value) => changes.push(value)} /><button tabIndex={0}>after</button></>);
+
+        await openByClick(r);
+        await expect.element(getListbox(r)).toHaveAttribute('aria-multiselectable', 'true');
+        await userEvent.click(getOptionByName(r, LABEL_MOSCOW));
+        await userEvent.click(getOptionByName(r, LABEL_NSK));
+        await toBeActive(r, LABEL_NSK);
+        await userEvent.keyboard('{ArrowUp} ');
+        await toBeOpened(r);
+
+        expect(changes).toEqual([[VALUE_MOSCOW], [VALUE_MOSCOW, VALUE_NSK], [VALUE_MOSCOW, VALUE_NSK, VALUE_SPB]]);
+        await expect.element(getOptionByName(r, LABEL_SPB)).toHaveAttribute('aria-selected', 'true');
+
+        await userEvent.keyboard('{Escape}');
+        await toBeClosed(r);
+        await userEvent.keyboard('{ArrowDown}');
+        await toBeActive(r, LABEL_MOSCOW);
+        await userEvent.keyboard('{Tab}');
+        await toBeClosed(r);
+        await expect.element(r.getByRole('button', { name: 'after' })).toHaveFocus();
+
+        expect(changes).toHaveLength(3);
+        expect(selectedOf(r)).toEqual([VALUE_MOSCOW, VALUE_SPB, VALUE_NSK]);
+      });
+
+      it('submits every selected value, is invalid while required and empty, and restores the default value on a form reset', async () => {
+        const r = render(
+          <form data-testid={FORM_TESTID}>
+            <MultipleTest required defaultValue={[VALUE_SPB]} />
+          </form>
+        );
+        const form = () => r.getByTestId(FORM_TESTID) as HTMLFormElement;
+
+        await openByClick(r);
+        await userEvent.click(getOptionByName(r, LABEL_NSK));
+        await expect.poll(() => new FormData(form()).getAll(NAME)).toEqual([VALUE_SPB, VALUE_NSK]);
+        expect(getHiddenSelect(r).validity.valueMissing).toBe(false);
+
+        await userEvent.click(getOptionByName(r, LABEL_SPB));
+        await userEvent.click(getOptionByName(r, LABEL_NSK));
+        await expect.poll(() => new FormData(form()).getAll(NAME)).toEqual([]);
+        expect(getHiddenSelect(r).validity.valueMissing).toBe(true);
+
+        form().reset();
+        await expect.element(getOptionByName(r, LABEL_SPB)).toHaveAttribute('aria-selected', 'true');
+        await expect.poll(() => new FormData(form()).getAll(NAME)).toEqual([VALUE_SPB]);
+      });
+
+      it('fires onChangeValue and then one input and change pair per toggle, per Shift step and for Mod+A', async () => {
+        const log: string[] = [];
+        const r = render(
+          <form onChange={() => log.push('form')}>
+            <MultipleTest onChangeValue={(value) => log.push(`value:${value}`)} />
+          </form>
+        );
+        for (const type of ['input', 'change']) getHiddenSelect(r).addEventListener(type, () => log.push(`${type}:${selectedOf(r)}`));
+
+        await openByClick(r);
+        await userEvent.keyboard(' ');
+        await userEvent.keyboard('{Shift>}{ArrowDown}{/Shift}');
+        await userEvent.keyboard('{Control>}a{/Control}');
+
+        const all = [VALUE_MOSCOW, VALUE_SPB, VALUE_NSK].join(',');
+        expect(log).toEqual([
+          `value:${VALUE_MOSCOW}`, `input:${VALUE_MOSCOW}`, `change:${VALUE_MOSCOW}`, 'form',
+          `value:${VALUE_MOSCOW},${VALUE_SPB}`, `input:${VALUE_MOSCOW},${VALUE_SPB}`, `change:${VALUE_MOSCOW},${VALUE_SPB}`, 'form',
+          `value:${all}`, `input:${all}`, `change:${all}`, 'form',
+        ]);
+      });
+
+      it('shows the summary the user passes to SelectValue once something is selected, and the placeholder before', async () => {
+        const Summary = () => {
+          const { value } = useSelectContext();
+          return <>{`${Array.isArray(value) ? value.length : 0} selected`}</>;
+        };
+        const r = render(<MultipleTest summary={<Summary />} />);
+
+        await expect.element(getValue(r)).toHaveTextContent(PLACEHOLDER);
+
+        await openByClick(r);
+        await userEvent.click(getOptionByName(r, LABEL_MOSCOW));
+        await userEvent.click(getOptionByName(r, LABEL_NSK));
+
+        await expect.element(getValue(r)).toHaveTextContent('2 selected');
       });
     });
 

@@ -12,9 +12,10 @@
 | `readOnly` | `boolean` | `false` | No | If true, the select cannot be changed but remains focusable. |
 | `variant` | `SelectVariant` | `'field'` | No | Visual style variant for the select control. |
 | `size` | `SelectSize` | `'md'` | No | Visual size of the select control. |
-| `value` | `Value \| null` | — | No | The currently selected value (controlled). `null` clears the selection, while `undefined` makes the select uncontrolled. |
-| `defaultValue` | `NoInfer<Value>` | — | No | The default selected value (uncontrolled). |
-| `onChangeValue` | `(value: Value \| null) => void` | — | No | Callback fired when an option is selected. |
+| `multiple` | `Multiple` | — | No | Allows selecting several options, like a native `select` with `multiple`. Determines the structure of `value`: an array when true. |
+| `value` | `Multiple extends true ? Value[] : Value \| null` | — | No | The currently selected value (controlled). Without `multiple`, `null` clears the selection, while `undefined` makes the select uncontrolled. |
+| `defaultValue` | `NoInfer<Multiple extends true ? Value[] : Value>` | — | No | The default selected value (uncontrolled). |
+| `onChangeValue` | `(value: ListboxValue<Value, Multiple>) => void` | — | No | Callback fired when the selection changes. |
 | `ref` | `Ref<HTMLDivElement>` | — | No | Ref to the root element. |
 | `open` | `boolean` | — | No | Controls the open state of the Select dropdown. When provided, the Select becomes a controlled component and relies on this value to determine whether the listbox is open or closed. |
 | `onChangeOpen` | `(open: boolean) => void` | — | No | Callback fired when the open state changes. Called with the next open state (`true` or `false`) whenever the Select is opened or closed by user interaction. Useful for synchronizing the Select state with external logic. |
@@ -56,6 +57,7 @@ Also accepts all `<span>` attributes.
 
 - Supports placeholder content
 - May render custom children for richer selected-value UI
+- With `multiple` it copies no option, so pass the summary as children, such as the labels joined with commas or `3 selected`; chips with remove buttons belong outside `SelectCombobox`, which is a `button`
 
 ## `SelectIcon`
 
@@ -125,6 +127,7 @@ Also accepts all `<select>` attributes.
 - The same part as `ListboxHiddenSelect`: a pick of the user selects the new option in it and fires `input` and then `change`, after `onChangeValue`, so React `onChange` on the root or on a `<form>` fires like for a native `select`
 - A parent that keeps its `value` still gets the events, and the hidden select returns to its value, like a controlled native `select`
 - A change through `value`, `useSelectContext().changeValue` or a form reset fires nothing, like a property set by a script
+- It is `multiple` with the root: a form submits every selected value under `name`, `required` makes an empty selection invalid, and a form reset restores `defaultValue`
 
 ## Hooks
 
@@ -132,7 +135,7 @@ Also accepts all `<select>` attributes.
 
 Advanced hook for custom wrappers around the shipped parts.
 
-Returns the state of the root, controlled or not: `value`, `open`, `disabled`, `readOnly`, `size` and `variant`, with `changeValue(value)` and `changeOpen(open)`. They work like the parent changing a controlled `value` or `open`: an uncontrolled select takes the value or shows and hides its list and calls `onChangeValue` or `onChangeOpen`; a controlled one only calls the callback, and the parent decides. Like a native property setter, they fire no DOM events.
+Returns the state of the root, controlled or not: `value` (an array with `multiple`), `multiple`, `open`, `disabled`, `readOnly`, `size` and `variant`, with `changeValue(value)` and `changeOpen(open)`. They work like the parent changing a controlled `value` or `open`: an uncontrolled select takes the value or shows and hides its list and calls `onChangeValue` or `onChangeOpen`; a controlled one only calls the callback, and the parent decides. Like a native property setter, they fire no DOM events.
 
 Use it only when the exported parts are insufficient for the desired composition.
 
@@ -140,7 +143,7 @@ Use it only when the exported parts are insufficient for the desired composition
 
 | Type | Definition | Notes |
 | --- | --- | --- |
-| `SelectProps<V extends string \| number = string>` | Root prop type | Generic value type for selection. |
+| `SelectProps<V extends string \| number = string, M extends boolean = false>` | Root prop type | `V` is the type of the values, `M` is `true` with `multiple`. |
 | `SelectSize` | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl' \| string` | Visual size token. |
 | `SelectVariant` | `'inline' \| 'field' \| string` | Visual trigger variant. |
 
@@ -152,6 +155,8 @@ Use it only when the exported parts are insufficient for the desired composition
 - A `disabled` or `readOnly` select never shows its list, like a native `<select>`: `defaultOpen` and `open` wait until it is enabled, and an open list hides when the select becomes disabled or read-only.
 - Keyboard navigation, the active option, and typeahead are managed by the root.
 - `value={null}` clears a controlled value, while `undefined` makes the select uncontrolled.
+- With `multiple` the value is an array, `[]` when nothing is selected. `Enter`, `Space` and a click toggle an option and leave the list open; `Tab`, `Escape`, `Alt+ArrowUp` and an outside click close it.
+- `multiple` is read once: to switch it on a mounted select, remount it with `key={String(multiple)}` and convert the value yourself.
 - `typeahead={false}` is recommended when an actual text input is rendered inside the listbox.
 
 ## Integration Notes

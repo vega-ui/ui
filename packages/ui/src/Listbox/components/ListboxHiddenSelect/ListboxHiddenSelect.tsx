@@ -6,7 +6,7 @@ import { useSnapshot } from '../../../internals/widget';
 import { VisuallyHidden } from '../../../VisuallyHidden';
 import { useListboxInternalContext } from '../../contexts';
 
-export type ListboxHiddenSelectProps = SelectHTMLAttributes<HTMLSelectElement>
+export type ListboxHiddenSelectProps = Omit<SelectHTMLAttributes<HTMLSelectElement>, 'multiple'>
 
 const readValue = (state: ListboxState) => state.value
 const readItems = (state: ListboxState) => state.options.items
@@ -23,7 +23,7 @@ export const ListboxHiddenSelect: FC<ListboxHiddenSelectProps> = (props) => {
   const selected = valuesOf(useSnapshot(handle, readValue)).map(String)
   const registered = useSnapshot(handle, readItems).map(({ data }) => String(data.value))
   const placeholder = multiple || selected.length > 0 ? [] : ['']
-  const options = new Set([...placeholder, ...selected, ...registered])
+  const options = new Set([...placeholder, ...registered, ...selected])
 
   return (
     <VisuallyHidden>

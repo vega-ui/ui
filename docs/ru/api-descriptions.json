@@ -3084,8 +3084,8 @@
     "ru": "Колбэк, вызываемый при изменении состояния открытия. Вызывается со следующим состоянием открытия (`true` или `false`) каждый раз, когда пользователь открывает или закрывает Select. Полезен для синхронизации состояния Select с внешней логикой."
   },
   "PhoneFieldSelect.onChangeValue": {
-    "en": "Callback fired when an option is selected.",
-    "ru": "Колбэк, вызываемый при выборе варианта."
+    "en": "Callback fired when the selection changes.",
+    "ru": "Колбэк, вызываемый при изменении выбора."
   },
   "PhoneFieldSelect.open": {
     "en": "Controls the open state of the Select dropdown. When provided, the Select becomes a controlled component and relies on this value to determine whether the listbox is open or closed.",
@@ -3319,13 +3319,17 @@
     "en": "Whether the select is disabled. Prevents interaction and applies a disabled style.",
     "ru": "Отключён ли select. Запрещает взаимодействие и применяет стиль отключённого состояния."
   },
+  "Select.multiple": {
+    "en": "Allows selecting several options, like a native `select` with `multiple`. Determines the structure of `value`: an array when true.",
+    "ru": "Позволяет выбирать несколько вариантов, как нативный `select` с `multiple`. Определяет форму `value`: массив, когда true."
+  },
   "Select.onChangeOpen": {
     "en": "Callback fired when the open state changes. Called with the next open state (`true` or `false`) whenever the Select is opened or closed by user interaction. Useful for synchronizing the Select state with external logic.",
     "ru": "Колбэк, вызываемый при изменении состояния открытия. Вызывается со следующим состоянием открытия (`true` или `false`) каждый раз, когда пользователь открывает или закрывает Select. Полезен для синхронизации состояния Select с внешней логикой."
   },
   "Select.onChangeValue": {
-    "en": "Callback fired when an option is selected.",
-    "ru": "Колбэк, вызываемый при выборе варианта."
+    "en": "Callback fired when the selection changes.",
+    "ru": "Колбэк, вызываемый при изменении выбора."
   },
   "Select.open": {
     "en": "Controls the open state of the Select dropdown. When provided, the Select becomes a controlled component and relies on this value to determine whether the listbox is open or closed.",
@@ -3348,8 +3352,8 @@
     "ru": "Включает переход к варианту при наборе начала его подписи."
   },
   "Select.value": {
-    "en": "The currently selected value (controlled). `null` clears the selection, while `undefined` makes the select uncontrolled.",
-    "ru": "Текущее выбранное значение (контролируемо). `null` очищает выбор, а `undefined` делает select неконтролируемым."
+    "en": "The currently selected value (controlled). Without `multiple`, `null` clears the selection, while `undefined` makes the select uncontrolled.",
+    "ru": "Текущее выбранное значение (контролируемо). Без `multiple` значение `null` очищает выбор, а `undefined` делает select неконтролируемым."
   },
   "Select.variant": {
     "en": "Visual style variant for the select control.",

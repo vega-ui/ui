@@ -87,6 +87,16 @@ describe('Critical User Paths', () => {
     expect(listbox.actions).toEqual([act.restoreValues(HIDDEN, ['a', 'c'])])
   })
 
+  it('selects every enabled option with Mod+A and clears the selection with Mod+A when all of them are selected', () => {
+    const listbox = simulate(listboxWidget, { ...multiple, defaultValue: ['a'] })
+
+    listbox.send(key.with(key.a, mod.mod))
+    expect(listbox.state.value).toEqual(['a', 'c', 'd'])
+
+    listbox.send(key.with(key.a, mod.mod))
+    expect(listbox.state.value).toEqual([])
+  })
+
   it('passes the focus the hidden select gets, as an invalid form reports it, to the list', () => {
     const listbox = simulate(listboxWidget, single)
 

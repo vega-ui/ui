@@ -22,7 +22,7 @@ import {
   typeahead,
   TYPEAHEAD,
 } from '@vega-ui/core'
-import { activeIdOf, announcing, entries, HIDDEN, keysOf, ListboxEntry, ListboxSelected, ListboxValue, optionInvariants, optionPart, passingFocus, valueOf, valuesOf } from './items'
+import { activeIdOf, announcing, entries, HIDDEN, ListboxEntry, ListboxSelected, optionInvariants, optionPart, passingFocus, selectedKeys, valuesOf } from './items'
 
 export const listboxShape = state({
   options: { items: [] as readonly ListboxEntry[], mode: 'single' as SelectionMode, disabled: false, typeahead: true },
@@ -33,21 +33,7 @@ export const listboxShape = state({
 
 type ListboxSnapshot = typeof listboxShape.__snapshot
 
-const sameSelected = (previous: ListboxSelected, next: ListboxSelected) => {
-  if (previous === next) return true
-  if (previous == null || next == null || typeof previous !== 'object' || typeof next !== 'object') return false
-  return previous.length === next.length && previous.every((value, position) => value === next[position])
-}
-
-const selectedKeys: Field<ListboxSnapshot, readonly string[]> = {
-  name: 'value',
-  get: (state) => valuesOf(state.value).flatMap((value) => keysOf(state, value)),
-  set: (state, keys) => {
-    const values = [...new Set(keys.map((key) => valueOf(state, key)).filter((value): value is ListboxValue => value !== undefined))]
-    const next = state.options.mode === 'single' ? (values[0] ?? null) : values
-    return sameSelected(state.value, next) ? state : listboxShape.value.set(state, next)
-  },
-}
+const selected = selectedKeys(listboxShape.value)
 
 const whenEnabled: Step<ListboxSnapshot> = (state, input) => {
   if (input.is(timer(TYPEAHEAD))) return undefined
@@ -58,11 +44,11 @@ const whenEnabled: Step<ListboxSnapshot> = (state, input) => {
 const startFromSelected: Step<ListboxSnapshot> = (state, input) => {
   if (!input.is(focus.enter) || state.active != null) return undefined
 
-  const keys = selectedKeys.get(state)
-  const selected = state.collection.order.find((key) => keys.includes(key) && collection.isNavigable(state.collection, key))
-  if (selected === undefined) return undefined
+  const keys = selected.get(state)
+  const start = state.collection.order.find((key) => keys.includes(key) && collection.isNavigable(state.collection, key))
+  if (start === undefined) return undefined
 
-  return handled(listboxShape.active.set(state, selected), [act.reveal(selected)])
+  return handled(listboxShape.active.set(state, start), [act.reveal(start)])
 }
 
 const following: Field<ListboxSnapshot, string | null> = {
@@ -71,7 +57,7 @@ const following: Field<ListboxSnapshot, string | null> = {
     const moved = listboxShape.active.set(state, key)
     if (key === null || state.options.mode !== 'single') return moved
 
-    return selectedKeys.set(moved, [key])
+    return selected.set(moved, [key])
   },
 }
 
@@ -100,12 +86,13 @@ export const listboxWidget = defineWidget({
     startFromSelected,
     announcing(moving),
     announcing(selection({
-      value: selectedKeys,
+      value: selected,
       active: listboxShape.active,
       anchor: listboxShape.anchor,
       mode: listboxShape.options.mode,
       strategy: 'activedescendant',
       keys: [key.space, key.enter],
+      unselectAll: true,
     })),
     announcing(typeahead({ active: following, typed: listboxShape.typed, strategy: 'activedescendant', enabled: listboxShape.options.typeahead })),
   ],

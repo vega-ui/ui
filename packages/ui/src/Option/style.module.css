@@ -64,6 +64,26 @@
     --label-tertiary: color-mix(in oklch, var(--option-color) 64%, transparent);
 }
 
+:where([role='listbox'][aria-multiselectable='true']) .option[aria-selected='true']:has(+ [role='option'][aria-selected='true']) {
+    border-end-start-radius: 0;
+    border-end-end-radius: 0;
+}
+
+:where([role='listbox'][aria-multiselectable='true']) [role='option'][aria-selected='true'] + .option[aria-selected='true'] {
+    position: relative;
+    border-start-start-radius: 0;
+    border-start-end-radius: 0;
+}
+
+:where([role='listbox'][aria-multiselectable='true']) [role='option'][aria-selected='true'] + .option[aria-selected='true']::before {
+    content: '';
+    position: absolute;
+    inset-inline: 0;
+    inset-block-end: 100%;
+    height: var(--spacing-3);
+    background: inherit;
+}
+
 .option:not([aria-disabled='true']):hover,
 .option:not([aria-disabled='true'])[data-active] {
     background-color: var(--option-background-color-hover);

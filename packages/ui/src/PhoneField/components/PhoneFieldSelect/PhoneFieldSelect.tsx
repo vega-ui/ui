@@ -9,7 +9,7 @@ import { PhoneCountry } from '@vega-ui/i18n';
 import { useTextFieldContext } from '../../../TextField/contexts';
 import { SELECT_COUNTRY } from '@vega-ui/widgets/phone-field';
 
-export type PhoneFieldSelectProps = Omit<SelectProps, 'defaultValue' | 'value'>
+export type PhoneFieldSelectProps = Omit<SelectProps, 'defaultValue' | 'value' | 'multiple'>
 
 /**
  * PhoneFieldSelect is a specialized Select component used inside PhoneField

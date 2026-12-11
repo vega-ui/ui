@@ -28,6 +28,7 @@ Current value renderer or placeholder renderer.
 
 - Required: effectively yes in most UI
 - Accepts custom children when the selected value needs richer rendering
+- With `multiple` it shows only its children once something is selected, so pass the summary, such as `3 selected`
 - Should stay inside `SelectCombobox`
 
 ### `SelectIcon`
@@ -65,6 +66,7 @@ Hidden native select for form submission and browser form semantics.
 - Omit only when the component is used outside normal form submission
 - A pick of the user fires `input` and `change` on it, so `onChange` on the form sees the select
 - When an invalid form focuses it, the focus moves to the combobox
+- It is `multiple` with the root
 
 ### `SelectIcon`
 

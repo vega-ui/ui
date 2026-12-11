@@ -2,7 +2,7 @@
 
 import { createContext } from '../../../internals/context';
 import { createHandle, useChange, WidgetHandle } from '../../../internals/widget';
-import { ListboxItemData, ListboxValue } from '@vega-ui/widgets/listbox';
+import { ListboxItemData, ListboxSelected } from '@vega-ui/widgets/listbox';
 import { selectShape, selectWidget } from '@vega-ui/widgets/select';
 import { SelectSize, SelectVariant } from '../../types';
 
@@ -12,7 +12,8 @@ export interface SelectInternalContextState {
   handle: SelectHandle
   size?: SelectSize
   variant?: SelectVariant
-  selected: ListboxValue | null
+  selected: ListboxSelected
+  multiple?: boolean
   open: boolean
   disabled?: boolean
   readOnly?: boolean
@@ -22,27 +23,28 @@ export interface SelectInternalContextState {
 }
 
 export const [SelectProvider, useSelectInternalContext] = createContext<SelectInternalContextState>('SelectContext', {
-  handle: createHandle(selectWidget, { items: [], disabled: false, readOnly: false, typeahead: true }, { id: 'select' }),
+  handle: createHandle(selectWidget, { items: [], mode: 'single', disabled: false, readOnly: false, typeahead: true }, { id: 'select' }),
   selected: null,
   open: false,
   size: 'md',
 })
 
 export interface SelectContextState {
-  value: ListboxValue | null
+  value: ListboxSelected
+  multiple: boolean
   open: boolean
   disabled: boolean
   readOnly: boolean
   size: SelectSize
   variant: SelectVariant
-  changeValue(value: ListboxValue | null): void
+  changeValue(value: ListboxSelected): void
   changeOpen(open: boolean): void
 }
 
 export const useSelectContext = (): SelectContextState => {
-  const { handle, selected, open, disabled = false, readOnly = false, size = 'md', variant = 'field' } = useSelectInternalContext()
+  const { handle, selected, multiple = false, open, disabled = false, readOnly = false, size = 'md', variant = 'field' } = useSelectInternalContext()
   const changeValue = useChange(handle, 'value')
   const changeOpen = useChange(handle, 'open')
 
-  return { value: selected, open, disabled, readOnly, size, variant, changeValue, changeOpen }
+  return { value: selected, multiple, open, disabled, readOnly, size, variant, changeValue, changeOpen }
 }
