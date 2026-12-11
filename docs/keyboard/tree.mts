@@ -79,8 +79,8 @@ export default [
   },
   {
     keys: ['r'],
-    en: 'Typeahead: a printable character moves the focus to the next visible item whose text starts with the typed text; characters typed quickly add up. Items inside closed items are not searched.',
-    ru: 'Поиск при наборе: печатный символ переносит фокус на следующий видимый элемент, чей текст начинается с набранного; быстро набранные символы складываются. Элементы внутри закрытых элементов не участвуют.',
+    en: 'Typeahead: a printable character moves the focus to the next visible item whose text starts with the typed text; characters typed quickly add up. Items inside closed items are not searched. Turned off with `typeahead={false}`.',
+    ru: 'Поиск при наборе: печатный символ переносит фокус на следующий видимый элемент, чей текст начинается с набранного; быстро набранные символы складываются. Элементы внутри закрытых элементов не участвуют. Отключается через `typeahead={false}`.',
     checks: [
       { example, steps: [{ focus: src }], press: 'r', expect: [{ focused: readme }] },
       { example, steps: [{ focus: src }], press: 'd', expect: [{ focused: docs }] },

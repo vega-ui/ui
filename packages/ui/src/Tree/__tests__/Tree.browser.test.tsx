@@ -145,6 +145,15 @@ describe('Edge Cases', () => {
     expect(result.getByRole('tree').contains(document.activeElement)).toBe(false);
   });
 
+  it('keeps the focus in place on a typed letter with typeahead turned off', async () => {
+    const result = render(<FilesTest typeahead={false} />);
+
+    result.getByRole('button', { name: 'before' }).focus();
+    await userEvent.tab();
+    await userEvent.keyboard('r');
+    expect(document.activeElement).toBe(item('src'));
+  });
+
   it('finds an item by the spoken text of its row, also after a rename', async () => {
     const result = render(<FilesTest />);
 

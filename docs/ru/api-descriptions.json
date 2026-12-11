@@ -3855,6 +3855,10 @@
     "en": "Prevents interaction and removes the tree from the tab order.",
     "ru": "Запрещает взаимодействие и убирает дерево из порядка обхода по Tab."
   },
+  "Tree.typeahead": {
+    "en": "Enables moving to an item by typing the start of its label.",
+    "ru": "Включает переход к элементу при наборе начала его подписи."
+  },
   "Tree.ref": {
     "en": "Ref forwarded to the `<ul role=\"tree\">` element.",
     "ru": "Ref, передаваемый элементу `<ul role=\"tree\">`."
