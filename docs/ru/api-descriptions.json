@@ -3628,8 +3628,12 @@
     "ru": "Цветовой вариант спиннера."
   },
   "Switch.ref": {
-    "en": "Ref to the native label element.",
-    "ru": "Ref на нативный элемент label."
+    "en": "Ref to the native label element, or to the child element with `asChild`.",
+    "ru": "Ref на нативный элемент label или, с `asChild`, на дочерний элемент."
+  },
+  "Switch.asChild": {
+    "en": "Renders the switch as its only child instead of a `<label>`, for a switch inside another label.",
+    "ru": "Рендерит переключатель как его единственный дочерний элемент вместо `<label>` — для переключателя внутри другой метки."
   },
   "Switch.size": {
     "en": "Size of the checkbox input and its visual marker.",

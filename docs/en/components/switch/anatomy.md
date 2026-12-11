@@ -31,7 +31,7 @@ Required. The visually hidden native checkbox with `role='switch'`: focus, keybo
 
 ## Valid Composition Patterns
 
-Name the switch with a separate `Label` whose `htmlFor` matches the `SwitchInput` `id`, or, when there is no visible text, with `aria-label` on `SwitchInput`. Do not wrap `Switch` in another `<label>`: it already is one.
+Name the switch with a separate `Label` whose `htmlFor` matches the `SwitchInput` `id`, or, when there is no visible text, with `aria-label` on `SwitchInput`. Do not wrap `Switch` in another `<label>`: it already is one. When a whole row should toggle the switch, make the row the `<label>` and pass `asChild` to `Switch`, so it renders through a `<span>` instead of a second label.
 
 <!-- example: switch/valid-composition-patterns.tsx -->
 ```tsx
