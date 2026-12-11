@@ -82,12 +82,12 @@ Composition notes:
 
 - keep the value in state with `value` and `onChangeValue`
 - put `ListboxHiddenSelect` with the field `name` inside the list
-- restore the initial state in the form `onReset`, because the list keeps its selection on a reset
+- restore the initial state in the form `onReset`, because a controlled list keeps its `value` on a reset
 
 Trade-offs:
 
 - the hidden select holds the same values the list shows, and a choice fires `input` and `change` on it for form libraries
-- the reset needs state; for a compact field that restores its default by itself, use [Select](../select/) with `SelectHiddenSelect`
+- the reset needs state while the list is controlled; an uncontrolled list with `defaultValue` restores it by itself
 
 <!-- example: listbox/listbox-in-form.tsx -->
 ```tsx

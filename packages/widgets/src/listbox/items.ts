@@ -72,6 +72,8 @@ export const optionDataOf = (state: ListboxState, key: string) => {
 
 export const valueOf = (state: ListboxState, key: string) => optionDataOf(state, key)?.value
 
+export const emptyOf = (state: { readonly options: { readonly mode: SelectionMode } }): ListboxSelected => (state.options.mode === 'single' ? null : [])
+
 export const sameSelected = (previous: ListboxSelected, next: ListboxSelected) => {
   if (previous === next) return true
   if (previous == null || next == null || typeof previous !== 'object' || typeof next !== 'object') return false

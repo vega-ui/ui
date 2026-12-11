@@ -295,8 +295,8 @@ A `<button type='reset'>` restores every uncontrolled field to its default:
 
 - native parts return to `defaultValue` or `defaultChecked`
 - `NumberField`, `PhoneField`, `PinField`, `DateField`, `MonthField`, `DateRangeField`, `DateTimeField`, `TimeField`, `ColorField` and `Slider` restore the `defaultValue` of their root, also for a form linked with the `form` attribute
+- `Select` and a `Listbox` with `ListboxHiddenSelect` restore their `defaultValue` like a native `select`
 - a controlled field keeps its `value`, because the parent owns it: reset that state in `onReset` on the form
-- `Listbox` keeps its selection, controlled or not: keep it in state and reset it in `onReset`
 
 `onReset` is also the place to clear submit results and error messages kept in state.
 

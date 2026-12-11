@@ -22,7 +22,7 @@ import {
   typeahead,
   TYPEAHEAD,
 } from '@vega-ui/core'
-import { activeIdOf, announcing, entries, filling, HIDDEN, ListboxEntry, ListboxSelected, optionInvariants, optionPart, passingFocus, selectedKeys, valuesOf } from './items'
+import { activeIdOf, announcing, emptyOf, entries, filling, HIDDEN, ListboxEntry, ListboxSelected, optionInvariants, optionPart, passingFocus, selectedKeys, valuesOf } from './items'
 
 export const listboxShape = state({
   options: { items: [] as readonly ListboxEntry[], mode: 'single' as SelectionMode, disabled: false, typeahead: true },
@@ -64,7 +64,8 @@ const following: Field<ListboxSnapshot, string | null> = {
 const onReset = listening<ListboxSnapshot>([browser.reset], (state, input) => {
   if (!input.is(browser.reset)) return undefined
 
-  return keep(state, [act.restoreValues(HIDDEN, valuesOf(state.value).map(String))])
+  const reset = state.options.value === undefined ? listboxShape.value.set(state, state.options.defaultValue ?? emptyOf(state)) : state
+  return keep(reset, [act.restoreValues(HIDDEN, valuesOf(reset.value).map(String))])
 })
 
 const activating = roving({ active: listboxShape.active, strategy: 'activedescendant', hover: true, page: 10, pageIn: ROOT })
