@@ -61,7 +61,7 @@ export default function BasicUsage() {
 ## Edge Cases
 
 - `value={null}` clears a controlled single list, while `undefined` makes it uncontrolled.
-- A disabled list disables all its options, whatever their own `disabled` is.
+- A disabled list disables all its options, whatever their own `disabled` is, and a disabled `ListboxGroup` all the options inside it.
 - Options are read from the DOM on each key press, so filtering and adding them needs no registration.
 - The height is plain CSS on the list, which scrolls by itself.
 

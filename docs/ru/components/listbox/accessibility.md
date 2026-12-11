@@ -31,7 +31,7 @@
 
 - Список рендерит `role='listbox'` и `aria-activedescendant`, а с `multiple` — ещё и `aria-multiselectable`.
 - Варианты рендерят `role='option'` с `aria-selected`, а недоступные — с `aria-disabled`.
-- Группы рендерят `role='group'`.
+- Группы рендерят `role='group'`, а с `disabled` ещё и `aria-disabled`.
 
 ## Семантика формы
 

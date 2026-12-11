@@ -112,7 +112,7 @@ A suggestion. See [Listbox API](../listbox/api.md) for its props.
 
 ## `ListboxGroup`
 
-Groups options like a native `optgroup`. Name it with `aria-labelledby` pointing to your heading, or with `aria-label`.
+Groups options like a native `optgroup`. Name it with `aria-labelledby` pointing to your heading, or with `aria-label`. `disabled` disables every option of the group like a disabled `optgroup`: the arrow keys and completion skip them and a click does nothing.
 
 ## Hooks
 

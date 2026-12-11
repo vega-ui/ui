@@ -33,6 +33,7 @@ Groups related options like a native `optgroup` and renders `role='group'`.
 - Required: no
 - Place it inside `Listbox` and put `ListboxOption` children in it
 - Name it with `aria-labelledby` pointing to your heading, or with `aria-label`
+- `disabled` disables every option inside it, like a disabled `optgroup`, and renders `aria-disabled` on the group
 
 ### Group heading
 

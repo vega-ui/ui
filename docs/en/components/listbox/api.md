@@ -29,7 +29,7 @@ Also accepts all `<div>` attributes.
 
 ### ListboxGroup
 
-Groups related options like a native `optgroup`. Name it with `aria-labelledby` pointing to your heading, or with `aria-label`.
+Groups related options like a native `optgroup`. Name it with `aria-labelledby` pointing to your heading, or with `aria-label`. `disabled` disables every option of the group like a disabled `optgroup`: the keyboard, typeahead and `Ctrl+A` skip them and a click does nothing. `useListboxContext().disabled` still reports the list.
 
 ### `ListboxOption`
 
@@ -51,6 +51,7 @@ Also accepts all `<div>` attributes.
 <!-- AUTO-GENERATED:PART_API:ListboxGroup:start -->
 | Prop | Type | Default | Required | Description |
 | --- | --- | --- | --- | --- |
+| `disabled` | `boolean` | `false` | No | Disables every option of the group, like the `disabled` of a native `optgroup`. |
 | `ref` | `Ref<HTMLDivElement>` | — | No | Ref forwarded to the group element. |
 
 Also accepts all `<div>` attributes.

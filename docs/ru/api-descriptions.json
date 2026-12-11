@@ -2295,6 +2295,10 @@
     "en": "The currently selected value (controlled). Without `multiple`, `null` clears the selection, while `undefined` makes the list uncontrolled.",
     "ru": "Текущее выбранное значение (контролируемо). Без `multiple` значение `null` очищает выбор, а `undefined` делает список неконтролируемым."
   },
+  "ListboxGroup.disabled": {
+    "en": "Disables every option of the group, like the `disabled` of a native `optgroup`.",
+    "ru": "Отключает все опции группы, как `disabled` у нативного `optgroup`."
+  },
   "ListboxGroup.ref": {
     "en": "Ref forwarded to the group element.",
     "ru": "Ref, передаваемый на элемент группы."

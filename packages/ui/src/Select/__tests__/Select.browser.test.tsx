@@ -14,6 +14,7 @@ import {
   SelectValue,
 } from '../components';
 import { useSelectContext } from '../contexts';
+import { ListboxGroup } from '../../Listbox';
 
 afterEach(cleanup);
 
@@ -245,6 +246,29 @@ describe('Select', () => {
   });
   
   describe('Edge Cases', () => {
+    it('skips and never picks the options of a disabled group', async () => {
+      const onChangeValue = vi.fn();
+      const r = render(
+        <Select onChangeValue={onChangeValue}>
+          <SelectCombobox data-testid={TESTID_COMBOBOX} aria-label='City'><SelectValue /></SelectCombobox>
+          <SelectListbox data-testid={TESTID_LISTBOX}>
+            <SelectOption value={VALUE_MOSCOW}>{LABEL_MOSCOW}</SelectOption>
+            <ListboxGroup aria-label='North' disabled>
+              <SelectOption value={VALUE_SPB}>{LABEL_SPB}</SelectOption>
+            </ListboxGroup>
+            <SelectOption value={VALUE_NSK}>{LABEL_NSK}</SelectOption>
+          </SelectListbox>
+        </Select>
+      );
+
+      await openByClick(r);
+      await userEvent.click(getOptionByName(r, LABEL_SPB), { force: true });
+      expect(onChangeValue).not.toHaveBeenCalled();
+
+      await userEvent.keyboard('{Home}{ArrowDown}');
+      await toBeActive(r, LABEL_NSK);
+    });
+
     it('clears the value from a part of the user through the context and leaves it to a controlling parent', async () => {
       const onChangeValue = vi.fn();
       const Clear = () => {

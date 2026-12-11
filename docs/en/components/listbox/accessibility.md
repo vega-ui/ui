@@ -31,7 +31,7 @@
 
 - The list renders `role='listbox'` and `aria-activedescendant`, and `aria-multiselectable` with `multiple`.
 - Options render `role='option'` with `aria-selected`, and `aria-disabled` when unavailable.
-- Groups render `role='group'`.
+- Groups render `role='group'`, and `aria-disabled` with `disabled`.
 
 ## Form Semantics
 

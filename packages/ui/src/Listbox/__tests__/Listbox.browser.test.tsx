@@ -4,7 +4,8 @@ import { afterEach, describe, expect, it, onTestFinished, vi } from 'vitest';
 import { cleanup, render, type RenderResult } from '@testing-library/react';
 import { userEvent } from 'vitest/browser';
 import { Listbox } from '../Listbox';
-import { ListboxOption } from '../components';
+import { ListboxGroup, ListboxOption } from '../components';
+import { useListboxContext } from '../contexts';
 
 afterEach(cleanup);
 
@@ -245,6 +246,38 @@ describe('Listbox', () => {
       await userEvent.keyboard('{PageDown}{PageUp}');
       await toBeActive(r, names[fitting - 1]);
       expect(fitting).toBeGreaterThan(2);
+    });
+
+    it('disables every option of a disabled group, like an optgroup, for the pointer, the arrows, typeahead and Mod+A, while the list stays enabled', async () => {
+      const onChangeValue = vi.fn();
+      const ListDisabled = () => <span data-testid='list-disabled'>{String(useListboxContext().disabled)}</span>;
+      const r = render(
+        <Listbox data-testid={LISTBOX} aria-label='Fruits' multiple onChangeValue={onChangeValue}>
+          <ListboxOption value='apple'>Apple</ListboxOption>
+          <ListboxGroup data-testid='group' aria-label='Stone fruits' disabled>
+            <ListboxOption value='cherry'>Cherry</ListboxOption>
+            <ListboxOption value='plum'>Plum</ListboxOption>
+            <ListDisabled />
+          </ListboxGroup>
+          <ListboxOption value='pear'>Pear</ListboxOption>
+        </Listbox>
+      );
+
+      await expect.element(r.getByTestId('group')).toHaveAttribute('aria-disabled', 'true');
+      await expect.element(getOption(r, 'Plum')).toHaveAttribute('aria-disabled', 'true');
+      await expect.element(r.getByTestId('list-disabled')).toHaveTextContent('false');
+
+      await userEvent.click(getOption(r, 'Cherry'), { force: true });
+      expect(onChangeValue).not.toHaveBeenCalled();
+
+      getListbox(r).focus();
+      await userEvent.keyboard('{Home}{ArrowDown}');
+      await toBeActive(r, 'Pear');
+      await userEvent.keyboard('p');
+      await toBeActive(r, 'Pear');
+
+      await userEvent.keyboard('{Control>}a{/Control}');
+      expect(onChangeValue).toHaveBeenLastCalledWith(['apple', 'pear']);
     });
 
     it('marks disabled options and leaves the tab order when disabled', async () => {
