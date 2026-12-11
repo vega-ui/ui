@@ -13,6 +13,7 @@
 | `defaultValue` | `NoInfer<TreeValue<Multiple>>` | — | Нет | Выбранное значение по умолчанию (неконтролируемый режим). |
 | `onChangeValue` | `(value: TreeValue<Multiple>) => void` | — | Нет | Колбэк, вызываемый при изменении выбора. |
 | `size` | `TreeSize` | `'md'` | Нет | Визуальный размер элементов. |
+| `disabled` | `boolean` | `false` | Нет | Запрещает взаимодействие и убирает дерево из порядка обхода по Tab. |
 | `ref` | `Ref<HTMLUListElement>` | — | Нет | Ref, передаваемый элементу `<ul role="tree">`. |
 
 Также принимает все атрибуты `<ul>`.
@@ -90,7 +91,7 @@
 - Когда элемент закрывается, пока фокус внутри него, фокус переходит на ближайший видимый элемент над ним, в том числе когда элемент закрывает контролирующий родитель.
 - `TreeItem`, `TreeItemLabel`, `TreeItemTrigger` и `TreeGroup` получают `id`, `role`, `tabIndex`, состояния `aria-*` и `hidden` от дерева, а закрытая `TreeGroup` ещё и `aria-hidden`; `id` не является пропсом `TreeItem` и `TreeItemLabel`.
 - Поиск при наборе ищет по `label` каждого `TreeItem`, а без него — по тексту его `TreeItemLabel` вне элементов с `aria-hidden`. Текст перечитывается при каждом его изменении, в том числе когда его меняет ваш компонент внутри строки, например при переименовании на месте.
-- На элементе его состояние передают `aria-expanded`, `aria-selected` и `aria-disabled`. `data-expanded` отмечает подпись, триггер и группу открытого элемента с детьми, `data-selected` и `data-disabled` — подпись, а `data-size` — `Tree`.
+- На элементе его состояние передают `aria-expanded`, `aria-selected` и `aria-disabled`. `data-expanded` отмечает подпись, триггер и группу открытого элемента с детьми, `data-selected` и `data-disabled` — подпись, а `data-size` — `Tree`, у которого есть `aria-disabled`, когда он отключён.
 
 ## Заметки по интеграции
 

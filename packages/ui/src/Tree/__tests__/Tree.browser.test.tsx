@@ -133,6 +133,18 @@ describe('Critical User Paths', () => {
 });
 
 describe('Edge Cases', () => {
+  it('skips a disabled tree on Tab and opens nothing clicked on its rows', async () => {
+    const result = render(<FilesTest disabled />);
+
+    result.getByRole('button', { name: 'before' }).focus();
+    await userEvent.tab();
+    expect(result.getByRole('tree').contains(document.activeElement)).toBe(false);
+
+    await userEvent.click(document.getElementById(item('src').getAttribute('aria-labelledby')!)!);
+    expect(item('src').getAttribute('aria-expanded')).toBe('false');
+    expect(result.getByRole('tree').contains(document.activeElement)).toBe(false);
+  });
+
   it('finds an item by the spoken text of its row, also after a rename', async () => {
     const result = render(<FilesTest />);
 

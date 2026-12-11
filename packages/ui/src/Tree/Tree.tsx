@@ -55,6 +55,11 @@ export interface TreeProps<Multiple extends boolean = false> extends Omit<HTMLAt
   size?: TreeSize
 
   /**
+   * Prevents interaction and removes the tree from the tab order.
+   */
+  disabled?: boolean
+
+  /**
    * Ref forwarded to the <ul role="tree"> element.
    */
   ref?: Ref<HTMLUListElement>
@@ -70,6 +75,7 @@ export const Tree = <Multiple extends boolean = false>({
   defaultValue,
   onChangeValue,
   size = 'md',
+  disabled = false,
   className,
   children,
   ref,
@@ -83,6 +89,7 @@ export const Tree = <Multiple extends boolean = false>({
   const handle = useWidget(treeWidget, (items: readonly TreeEntry[]) => ({
     items,
     selection,
+    disabled,
     expanded,
     defaultExpanded,
     onChangeExpanded: (next: readonly string[]) => onChangeExpanded?.([...next]),

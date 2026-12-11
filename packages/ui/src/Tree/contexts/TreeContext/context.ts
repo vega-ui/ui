@@ -11,5 +11,5 @@ export interface TreeContextState {
 }
 
 export const [TreeProvider, useTreeContext] = createContext<TreeContextState>('TreeContext', {
-  handle: createHandle(treeWidget, { items: [], selection: undefined }, { id: 'tree' }),
+  handle: createHandle(treeWidget, { items: [], selection: undefined, disabled: false }, { id: 'tree' }),
 })
