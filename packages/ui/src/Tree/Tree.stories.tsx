@@ -57,6 +57,7 @@ const meta = {
       options: ['xs', 'sm', 'md', 'lg', 'xl'] as TreeProps['size'][],
     },
     disabled: { control: 'boolean' },
+    typeahead: { control: 'boolean' },
   },
   args: {
     'aria-label': 'Files',

@@ -65,7 +65,7 @@ const nodes = hierarchy({
 const NO_KEYS: readonly string[] = []
 
 export const treeShape = state({
-  options: { items: [] as readonly TreeEntry[], selection: undefined as TreeSelection | undefined, disabled: false },
+  options: { items: [] as readonly TreeEntry[], selection: undefined as TreeSelection | undefined, disabled: false, typeahead: true },
   owns: { expanded: controlled(NO_KEYS), value: controlled(null as TreeSelected) },
   internal: { active: internal(null as string | null), anchor: internal(null as string | null), typed: internal(''), shown: internal(null as readonly string[] | null), closing: internal(NO_KEYS) },
   collection: (options) => entries.of(options.items),
@@ -232,7 +232,11 @@ const entering = listening<TreeSnapshot>([focus.enter, focus.move], (state, inpu
   return keep(treeShape.active.set(state, input.key))
 })
 
-const searching = typeahead({ active: current, typed: treeShape.typed, strategy: 'focus', collection: visible })
+const typing: Reader<TreeSnapshot, boolean> = {
+  get: (state) => state.options.typeahead !== false,
+}
+
+const searching = typeahead({ active: current, typed: treeShape.typed, strategy: 'focus', enabled: typing, collection: visible })
 
 const leaving = listening<TreeSnapshot>([focus.leave], (state, input) => {
   if (!input.is(focus.leave)) return undefined

@@ -16,7 +16,7 @@
 | <kbd>←</kbd> | On an open item: closes it. On a closed item, an item without children or an open disabled item: moves the focus to its parent. Mirrored in right-to-left, where → does it. |
 | <kbd>Home</kbd> / <kbd>End</kbd> | Moves the focus to the first or last visible item. |
 | <kbd>*</kbd> | Opens every item with children on the level of the focused item, except disabled ones. The focus stays where it is. |
-| <kbd>r</kbd> | Typeahead: a printable character moves the focus to the next visible item whose text starts with the typed text; characters typed quickly add up. Items inside closed items are not searched. |
+| <kbd>r</kbd> | Typeahead: a printable character moves the focus to the next visible item whose text starts with the typed text; characters typed quickly add up. Items inside closed items are not searched. Turned off with `typeahead={false}`. |
 | <kbd>Space</kbd> | In a tree with selection: selects the focused item. With `multiple`, selects or deselects it and keeps the others. Does nothing on a disabled item or in a tree without selection. |
 | <kbd>Enter</kbd> | Clicks the row of the focused item, its `TreeItemLabel`, so the `onClick` of the row runs. In a tree without selection the click also opens or closes an item with children, and in a tree with selection it selects the item, like a click with the pointer; `preventDefault()` in the row's `onClick` keeps the item as it is. Does nothing on a disabled item. |
 | <kbd>Shift</kbd> + <kbd>↓</kbd> / <kbd>Shift</kbd> + <kbd>↑</kbd> | With `multiple`: moves the focus to the next or previous visible item and selects or deselects it. |

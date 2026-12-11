@@ -14,6 +14,7 @@
 | `onChangeValue` | `(value: TreeValue<Multiple>) => void` | — | No | Callback fired when the selection changes. |
 | `size` | `TreeSize` | `'md'` | No | Visual size of the items. |
 | `disabled` | `boolean` | `false` | No | Prevents interaction and removes the tree from the tab order. |
+| `typeahead` | `boolean` | `true` | No | Enables moving to an item by typing the start of its label. |
 | `ref` | `Ref<HTMLUListElement>` | — | No | Ref forwarded to the `<ul role="tree">` element. |
 
 Also accepts all `<ul>` attributes.

@@ -60,6 +60,11 @@ export interface TreeProps<Multiple extends boolean = false> extends Omit<HTMLAt
   disabled?: boolean
 
   /**
+   * Enables moving to an item by typing the start of its label.
+   */
+  typeahead?: boolean
+
+  /**
    * Ref forwarded to the <ul role="tree"> element.
    */
   ref?: Ref<HTMLUListElement>
@@ -76,6 +81,7 @@ export const Tree = <Multiple extends boolean = false>({
   onChangeValue,
   size = 'md',
   disabled = false,
+  typeahead = true,
   className,
   children,
   ref,
@@ -90,6 +96,7 @@ export const Tree = <Multiple extends boolean = false>({
     items,
     selection,
     disabled,
+    typeahead,
     expanded,
     defaultExpanded,
     onChangeExpanded: (next: readonly string[]) => onChangeExpanded?.([...next]),
