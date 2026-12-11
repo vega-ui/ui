@@ -153,6 +153,24 @@ describe('Listbox', () => {
   });
 
   describe('Edge Cases', () => {
+    it('submits a value whose first option is disabled once the user picks an enabled option with the same value', async () => {
+      const r = render(
+        <form data-testid='plans-form'>
+          <Listbox data-testid={LISTBOX} aria-label='Plans'>
+            <ListboxHiddenSelect name='plan' />
+            <ListboxOption value='pro' disabled>Pro (sold out)</ListboxOption>
+            <ListboxOption value='pro'>Pro</ListboxOption>
+            <ListboxOption value='free'>Free</ListboxOption>
+          </Listbox>
+        </form>
+      );
+
+      await userEvent.click(getOption(r, 'Pro'));
+
+      await expect.element(getOption(r, 'Pro')).toHaveAttribute('aria-selected', 'true');
+      expect(new FormData(r.getByTestId('plans-form') as HTMLFormElement).get('plan')).toBe('pro');
+    });
+
     it('keeps working when an id is passed around the types', async () => {
       const r = render(
         <Listbox data-testid={LISTBOX} aria-label='Letters'>

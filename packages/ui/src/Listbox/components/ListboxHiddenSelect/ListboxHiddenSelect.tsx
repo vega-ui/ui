@@ -20,10 +20,13 @@ const readItems = (state: ListboxState) => state.options.items
  */
 export const ListboxHiddenSelect: FC<ListboxHiddenSelectProps> = (props) => {
   const { handle, disabled, multiple = false } = useListboxInternalContext()
-  const selected = valuesOf(useSnapshot(handle, readValue)).map(String)
+  const value = useSnapshot(handle, readValue)
+  const items = useSnapshot(handle, readItems)
+  const selected = valuesOf(value).map(String)
   const registered = new Map<string, ListboxItemData>()
-  for (const { data } of useSnapshot(handle, readItems)) {
-    if (!registered.has(String(data.value))) registered.set(String(data.value), data)
+  for (const { data } of items) {
+    const found = registered.get(String(data.value))
+    if (!found || (found.disabled && !data.disabled)) registered.set(String(data.value), data)
   }
   const placeholder = multiple || selected.length > 0 ? [] : ['']
   const options = new Set([...placeholder, ...registered.keys(), ...selected])
