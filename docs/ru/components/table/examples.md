@@ -13,6 +13,7 @@ import {
   Icon,
   Table,
   TableBody,
+  TableCaption,
   TableData,
   TableHead,
   TableHeading,
@@ -36,9 +37,7 @@ export default function PlanComparisonTable() {
   return (
     <div role='region' aria-label='Compare plans' tabIndex={0} style={{ width: '100%', overflowX: 'auto', border: '1px solid var(--separator-opaque)', borderRadius: 'var(--radius-4)', background: 'var(--surface-primary)' }}>
       <Table dataAlign='center' style={{ width: '100%', borderStyle: 'hidden' }}>
-        <caption style={{ captionSide: 'top', textAlign: 'start', padding: 'var(--spacing-6)', paddingBlockEnd: 0, fontWeight: 600 }}>
-          Compare plans
-        </caption>
+        <TableCaption>Compare plans</TableCaption>
         <TableHead>
           <TableRow>
             <TableHeading scope='col' dataAlign='start'>Feature</TableHeading>

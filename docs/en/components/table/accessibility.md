@@ -2,7 +2,7 @@
 
 ## Labeling
 
-Use clear column labels in `TableHead` whenever the data has meaningful columns. If the table needs a title or summary, provide it in the surrounding UI.
+Use clear column labels in `TableHead` whenever the data has meaningful columns. Name the table with `TableCaption`, a native `<caption>`. When the title already lives in the surrounding UI, point `aria-labelledby` on `Table` at it instead.
 
 ## Keyboard Behavior
 
