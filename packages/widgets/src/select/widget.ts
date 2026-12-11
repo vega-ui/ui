@@ -28,7 +28,7 @@ import {
   typeahead,
   TYPEAHEAD,
 } from '@vega-ui/core'
-import { activeIdOf, announcing, entries, filling, HIDDEN, ListboxEntry, ListboxSelected, optionInvariants, optionPart, passingFocus, selectedKeys, valueOf, valuesOf } from '../listbox'
+import { activeIdOf, announcing, emptyOf, entries, filling, HIDDEN, ListboxEntry, ListboxSelected, optionInvariants, optionPart, passingFocus, selectedKeys, valueOf, valuesOf } from '../listbox'
 
 export const COMBOBOX = 'combobox'
 export const LISTBOX = 'listbox'
@@ -72,8 +72,6 @@ const closed = (state: SelectSnapshot) => selectShape.active.set(selectShape.ope
 const pick = (state: SelectSnapshot, key: string) => selectShape.value.set(state, valueOf(state, key) ?? null)
 
 const search = typeahead({ active: selectShape.active, typed: selectShape.typed, strategy: 'activedescendant', enabled: selectShape.options.typeahead })
-
-const emptyOf = (state: SelectSnapshot) => (state.options.mode === 'multiple' ? [] : null)
 
 const onReset = listening<SelectSnapshot>([browser.reset], (state, input) => {
   if (!input.is(browser.reset)) return undefined

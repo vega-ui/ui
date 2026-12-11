@@ -17,7 +17,7 @@ The list shows the chosen options, but the form data has no field for them.
 
 ### Fix
 
-Put `ListboxHiddenSelect` with a `name` inside the list. The list keeps its selection on a form reset, so keep the value in state and restore it in the form `onReset`.
+Put `ListboxHiddenSelect` with a `name` inside the list. A form reset restores the `defaultValue` of an uncontrolled list; a controlled list keeps its `value`, so restore it in the form `onReset`.
 
 <!-- example: listbox/listbox-in-form.tsx -->
 ```tsx

@@ -129,7 +129,7 @@ export default function SeveralChoices() {
 
 ### Form/Integration: submitting the selection with a form
 
-`ListboxHiddenSelect` with a `name` submits every selected value. The list keeps its selection on a form reset, so the form's `onReset` restores the initial state.
+`ListboxHiddenSelect` with a `name` submits every selected value. The list is controlled here, so the form's `onReset` restores the initial state; an uncontrolled list returns to its `defaultValue` by itself.
 
 <!-- example: listbox/listbox-in-form.tsx -->
 ```tsx

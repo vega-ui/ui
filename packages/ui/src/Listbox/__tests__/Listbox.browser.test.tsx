@@ -110,7 +110,7 @@ describe('Listbox', () => {
         await expect.poll(() => Array.from(hidden.selectedOptions, (option) => option.value)).toEqual(['c']);
       });
 
-      it('submits every selected value of a multiple list, still after a form reset, and fires no events when the context or the reset changes the selection', async () => {
+      it('submits every selected value of a multiple list, restores the default value on a form reset, and fires no events when the context or the reset changes the selection', async () => {
         const log: string[] = [];
         const Pick = () => {
           const { changeValue } = useListboxContext();
@@ -135,8 +135,8 @@ describe('Listbox', () => {
         await expect.poll(() => new FormData(getForm(r)).getAll('letters')).toEqual(['a', 'd']);
 
         getForm(r).reset();
-        await expect.poll(() => new FormData(getForm(r)).getAll('letters')).toEqual(['a', 'd']);
-        await expect.element(getOption(r, 'Delta')).toHaveAttribute('aria-selected', 'true');
+        await expect.poll(() => new FormData(getForm(r)).getAll('letters')).toEqual(['a']);
+        await expect.element(getOption(r, 'Delta')).toHaveAttribute('aria-selected', 'false');
         expect(log).toEqual(['input:a,c', 'change:a,c']);
       });
     });

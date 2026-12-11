@@ -79,12 +79,23 @@ describe('Critical User Paths', () => {
     expect(several.actions).toEqual(selectsValues(['a', 'c']))
   })
 
-  it('puts the values back into the hidden select a form reset cleared, quietly and keeping its own value, as the list does not follow the form', () => {
+  it('restores the default value on a form reset and puts it quietly back into the hidden select the reset cleared, leaving a value the parent controls to the parent', () => {
     const listbox = simulate(listboxWidget, { ...multiple, defaultValue: ['a'] })
 
     listbox.pressAt('c').send(browser.reset)
-    expect(listbox.state.value).toEqual(['a', 'c'])
-    expect(listbox.actions).toEqual([act.restoreValues(HIDDEN, ['a', 'c'])])
+    expect(listbox.state.value).toEqual(['a'])
+    expect(listbox.actions).toEqual([act.restoreValues(HIDDEN, ['a'])])
+
+    const empty = simulate(listboxWidget, single)
+    empty.pressAt('c').send(browser.reset)
+    expect(empty.state.value).toBeNull()
+
+    const onChangeValue = vi.fn()
+    const controlled = simulate(listboxWidget, { ...multiple, value: ['c'], onChangeValue })
+    controlled.send(browser.reset)
+    expect(controlled.state.value).toEqual(['c'])
+    expect(onChangeValue).not.toHaveBeenCalled()
+    expect(controlled.actions).toEqual([act.restoreValues(HIDDEN, ['c'])])
   })
 
   it('selects every enabled option with Mod+A and clears the selection with Mod+A when all of them are selected', () => {
