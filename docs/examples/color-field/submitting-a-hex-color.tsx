@@ -35,13 +35,13 @@ export default function SubmittingAHexColor() {
       <div style={{ display: 'grid', gap: 'var(--spacing-3)' }}>
         <Label htmlFor='workspace-accent'>Workspace accent</Label>
         <ColorField defaultValue='#14b8a6'>
-          <Popover role='dialog' placement='bottom-start'>
+          <Popover placement='bottom-start'>
             <PopoverTrigger asChild>
               <ColorFieldTrigger square aria-label='Choose workspace accent'>
                 <ColorSwatch size='xs' />
               </ColorFieldTrigger>
             </PopoverTrigger>
-            <PopoverContent aria-label='Choose workspace accent'>
+            <PopoverContent role='dialog' aria-label='Choose workspace accent'>
               <div style={{ display: 'grid', gap: 'var(--spacing-8)', width: 224 }}>
                 <ColorArea style={{ width: '100%' }}>
                   <ColorAreaThumb />

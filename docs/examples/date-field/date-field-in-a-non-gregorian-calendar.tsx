@@ -48,7 +48,6 @@ export default function DateFieldInANonGregorianCalendar() {
         <Label htmlFor='persian-date'>تاریخ تحویل</Label>
         <DateField
           format='yyyy/MM/dd'
-          separator='/'
           calendar={persianCalendar}
           locale='fa-IR'
           min='2026-03-21'

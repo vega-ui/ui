@@ -18,7 +18,7 @@ Optional default day-grid renderer.
 
 ### `DayPickerCell`
 
-Cell template. Children of `DayPickerLayout` and `DayPickerScrollerLayout` are required and rendered once per day inside a cell context read by `useDayPickerCellContext()`; usually `<DayPickerCell />`. Put custom content inside `DayPickerCell` to keep selection, focus, and disabled states.
+Cell template. Children of `DayPickerLayout` and `DayPickerScrollerLayout` are required and rendered once per day inside a cell context read by `useDayPickerCellContext()`; usually `<DayPickerCell />`. Put custom content inside `DayPickerCell` to keep selection, focus, and disabled states, and the `data-outside-month` mark of the days of other months.
 
 ### `DayPickerRowGroup`, `DayPickerRow`, `DayPickerItem`
 
@@ -68,7 +68,7 @@ export default function ValidCompositionPatterns() {
 
 ### Custom grid math replacing helper functions casually
 
-Selection and excluded-day logic can drift from the intended calendar behavior.
+Selection and disabled-day logic can drift from the intended calendar behavior.
 
 ### Scroller composition without a consistent period-mapping contract
 

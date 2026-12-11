@@ -3,7 +3,6 @@ import {
   Button,
   Grid,
   GridCell,
-  GridColumnHeader,
   GridRow,
   GridRowGroup,
   GridRowHeader,
@@ -40,8 +39,8 @@ export default function InlineEditing() {
       <Grid aria-label='November budget' defaultActive='0:1' className='gridSheet gridSheetWideFirst gridEditable'>
         <GridRowGroup>
           <GridRow row={-1}>
-            {headers.map((header, col) => (
-              <GridColumnHeader key={header} col={col} excluded>{header}</GridColumnHeader>
+            {headers.map((header) => (
+              <div key={header} role='columnheader'>{header}</div>
             ))}
           </GridRow>
         </GridRowGroup>

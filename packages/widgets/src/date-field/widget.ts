@@ -8,7 +8,6 @@ export const dateFieldShape = state({
   options: {
     type: 'date' as 'date' | 'month',
     format: 'dd.MM.yyyy',
-    separator: '.',
     calendar: gregorianCalendar as CalendarSystem,
     today: undefined as string | undefined,
     min: undefined as string | undefined,
@@ -16,7 +15,7 @@ export const dateFieldShape = state({
     disabledDates: undefined as CalendarDatesDisabled | undefined,
   },
   owns: { value: controlled('') },
-  follows: ['format', 'separator', 'calendar', 'today'],
+  follows: ['format', 'calendar', 'today'],
   internal: { text: internal(''), pending: internal(undefined as PendingText | undefined), committed: internal(''), touched: internal(false) },
   observes: { readOnly: matching(ROOT, '[readonly]') },
   parts: [ROOT],
@@ -43,7 +42,7 @@ const constraintsOf = (options: DateFieldOptions): DateFieldConstraints => {
 
 export const valueOf = (state: DateFieldSnapshot) => periodOf(state.options, state.value)
 
-const templateOf = (state: DateFieldSnapshot) => getDateTemplate(state.options.format, state.options.separator)
+const templateOf = (state: DateFieldSnapshot) => getDateTemplate(state.options.format)
 
 const dateField = maskedField<DateFieldSnapshot, string, string>({
   text: dateFieldShape.text,

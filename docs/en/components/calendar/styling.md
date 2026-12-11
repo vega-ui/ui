@@ -30,6 +30,7 @@ Navigation buttons rely on transition tokens and shared button styling patterns.
 
 ## State And Variant Interaction
 
+- day cells carry `data-outside-month` (a day of another month, dimmed while not selected) and `data-empty` (an empty cell around the month, out of pointer events); a range or a week that goes on into another month paints its band over the empty cells of the row with `data-range="between"`. See [DayPicker Styling](../day-picker/styling.md)
 - the root is as wide as its content, `width: min-content`; stretch it with `width: 100%` on your class
 - size changes the content width and view spacing
 - custom day templates affect perceived density more than root styling does

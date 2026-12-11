@@ -1,16 +1,13 @@
 import { controlled, defineWidget, internal, matching, ROOT, state } from '@vega-ui/core'
 import { CalendarSystem, gregorianCalendar } from '@vega-ui/i18n'
-import { formatTemplateDate, getDateTimeTemplate, getISOTimePart, normalizeTemplateDate, parseTemplateDate, stepTimeSegment } from '@vega-ui/utils'
+import { formatTemplateDate, getDateTemplate, getISOTimePart, normalizeTemplateDate, parseTemplateDate, stepTimeSegment } from '@vega-ui/utils'
 import { getTemplateMask, maskedField, PendingText, templateEditing } from '../mask'
-import { CalendarDatesDisabled, getDateFieldInvalidity } from '../dates'
+import { CalendarDatesDisabled, getDateFieldInvalidity, getTimeStep, TimeStep } from '../dates'
 
 export const dateTimeFieldShape = state({
   options: {
-    dateFormat: 'dd.MM.yyyy',
-    dateSeparator: '.',
-    separator: ', ',
-    timeFormat: 'HH:mm' as 'HH:mm' | 'HH:mm:ss',
-    timeStep: 1,
+    format: 'dd.MM.yyyy, HH:mm',
+    step: undefined as TimeStep | undefined,
     calendar: gregorianCalendar as CalendarSystem,
     today: undefined as string | undefined,
     min: undefined as string | undefined,
@@ -18,7 +15,7 @@ export const dateTimeFieldShape = state({
     disabledDates: undefined as CalendarDatesDisabled | undefined,
   },
   owns: { value: controlled('') },
-  follows: ['dateFormat', 'dateSeparator', 'separator', 'timeFormat', 'calendar', 'today'],
+  follows: ['format', 'calendar', 'today'],
   internal: { text: internal(''), pending: internal(undefined as PendingText | undefined), committed: internal(''), touched: internal(false) },
   observes: { readOnly: matching(ROOT, '[readonly]') },
   parts: [ROOT],
@@ -26,7 +23,9 @@ export const dateTimeFieldShape = state({
 
 type DateTimeFieldSnapshot = typeof dateTimeFieldShape.__snapshot
 
-const templateOf = (state: DateTimeFieldSnapshot) => getDateTimeTemplate(state.options)
+const templateOf = (state: DateTimeFieldSnapshot) => getDateTemplate(state.options.format)
+
+const stepOf = (options: DateTimeFieldSnapshot['options']) => getTimeStep(options.step, getDateTemplate(options.format).includes('S'))
 
 const dateTimeField = maskedField<DateTimeFieldSnapshot, string, string>({
   text: dateTimeFieldShape.text,
@@ -42,13 +41,11 @@ const dateTimeField = maskedField<DateTimeFieldSnapshot, string, string>({
   parse: (state, shown) => parseTemplateDate(state.options.calendar, shown, templateOf(state), state.options.today) ?? '',
   format: (state, dateTime) => (dateTime ? formatTemplateDate(state.options.calendar, dateTime, templateOf(state)) : ''),
   stepped: (state, field, direction) => {
-    if (!state.options.timeStep) return undefined
-
     const [position] = field.selection
-    const value = stepTimeSegment(field.value, templateOf(state), position, direction, state.options.timeStep)
+    const { calendar, today, min, max } = state.options
+    const value = stepTimeSegment(field.value, templateOf(state), position, direction, stepOf(state.options), getISOTimePart(min))
     if (value === undefined) return undefined
 
-    const { calendar, today, min, max } = state.options
     const dateTime = parseTemplateDate(calendar, value, templateOf(state), today)
     if (dateTime && min && dateTime < min) return { value: formatTemplateDate(calendar, min, templateOf(state)), selection: [position, position] }
     if (dateTime && max && dateTime > max) return { value: formatTemplateDate(calendar, max, templateOf(state)), selection: [position, position] }
@@ -68,6 +65,8 @@ export const { defaultTextOf, pick: PICK_VALUE } = dateTimeField
 
 export const timeOf = (state: DateTimeFieldSnapshot) => getISOTimePart(state.value) ?? ''
 
+export const secondsOf = (state: DateTimeFieldSnapshot) => templateOf(state).includes('S')
+
 export const dateTimeFieldWidget = defineWidget({
   state: dateTimeFieldShape,
 
@@ -78,7 +77,7 @@ export const dateTimeFieldWidget = defineWidget({
       ...dateTimeFieldShape.part((state) => [state.touched] as const, ([touched]) => ({ 'data-user-edited': touched || undefined })),
       props: dateTimeFieldShape.part(
         (state) => [state.text, state.value, state.options] as const,
-        ([text, value, options]) => ({ invalidAs: getDateFieldInvalidity(text, [value], { ...options, type: 'datetime-local' }) }),
+        ([text, value, options]) => ({ invalidAs: getDateFieldInvalidity(text, [value], { ...options, step: stepOf(options), type: 'datetime-local' }) }),
       ),
     },
   },

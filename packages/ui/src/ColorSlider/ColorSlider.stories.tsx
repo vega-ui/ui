@@ -14,7 +14,7 @@ const meta: Meta<ColorSliderProps> = {
     size: { control: 'radio', options: ['sm', 'md', 'lg'] },
     orientation: { control: 'radio', options: ['horizontal', 'vertical'] },
     alpha: { control: 'boolean' },
-    colorSpace: { control: 'radio', options: ['srgb', 'display-p3'] },
+    colorSpace: { control: 'radio', options: ['limited-srgb', 'display-p3'] },
     disabled: { control: 'boolean' },
   },
   args: { channel: 'hue', defaultValue: '#3b82f6' },

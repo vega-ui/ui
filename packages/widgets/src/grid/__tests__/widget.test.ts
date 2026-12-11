@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from 'vitest'
 import { act, createInput, createWidget, DRAGGED, focus, key, mod, pointer, renderPart, timer } from '@vega-ui/core'
 import { simulate } from '@vega-ui/core/test'
-import { ACTIVATE_WITHIN, createGrid, FOCUS, GridEntry } from '../widget'
+import { ACTIVATE_WITHIN, createGrid, FOCUS, GridCellData, GridEntry } from '../widget'
 
 const grid = createGrid<string>()
 
@@ -10,7 +10,11 @@ type GridOptions = Parameters<typeof simulate<typeof grid.shape>>[1]
 const KEYS = ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i']
 
 const entriesOf = (keys: readonly string[], disabled: readonly string[] = []): GridEntry<string>[] =>
-  keys.map((cell, index) => ({ key: cell, data: { row: Math.floor(index / 3), col: index % 3, excluded: false, disabled: disabled.includes(cell), selectable: true } }))
+  keys.map((cell, index) => ({ key: cell, data: { row: Math.floor(index / 3), col: index % 3, disabled: disabled.includes(cell), selectable: true } }))
+
+const withoutCells = (...keys: string[]) => entriesOf(KEYS).filter((entry) => !keys.includes(entry.key))
+
+const cellsOf = (disabled: readonly string[] = []) => entriesOf(KEYS).map(({ key: cell, data }) => ({ key: cell, row: data.row, col: data.col, disabled: disabled.includes(cell) }))
 
 const simulateGrid = (options: Partial<GridOptions> = {}) => simulate(grid, { ...grid.emptyOptions, entries: entriesOf(KEYS), ...options } as GridOptions, { orientation: 'grid' })
 
@@ -154,6 +158,19 @@ describe('Error handling', () => {
 })
 
 describe('Edge Cases', () => {
+  it('renders a cell from the data its caller passes in place of the registered one, also before the cell registers', () => {
+    const widget = simulateGrid({ entries: withoutCells('b'), selection: 'single', defaultValue: 'b' })
+    const attrs = (cell: string, data: Partial<GridCellData> = {}) => {
+      const own = entriesOf(KEYS).find((entry) => entry.key === cell)!.data
+      return renderPart(grid.output.cell, widget.state, cell, undefined, { ...own, ...data }).attrs
+    }
+
+    expect(attrs('b')).toMatchObject({ 'aria-selected': true, 'aria-disabled': false })
+    expect(attrs('b', { disabled: true })).toMatchObject({ 'aria-selected': false, 'aria-disabled': true })
+    expect(attrs('b', { selectable: false })).toMatchObject({ 'aria-selected': undefined, 'aria-disabled': undefined })
+    expect(attrs('a', { disabled: true })['aria-disabled']).toBe(true)
+  })
+
   it('wraps along the rows when wrap is horizontal, along the columns when it is vertical and both ways with both', () => {
     const horizontal = simulateGrid({ defaultActive: 'c', wrap: 'horizontal' })
 
@@ -193,8 +210,8 @@ describe('Edge Cases', () => {
     expect(widget.state.active).toBe('f')
   })
 
-  it('moves to the last cell of the row with End and to the ends of the column with PageUp and PageDown, over an excluded cell', () => {
-    const widget = simulateGrid({ defaultActive: 'b', exclude: ['h'] })
+  it('moves to the last cell of the row with End and to the ends of the column with PageUp and PageDown, over a position with no cell', () => {
+    const widget = simulateGrid({ defaultActive: 'b', entries: withoutCells('h') })
 
     widget.send(key.pageDown)
     expect(widget.state.active).toBe('e')
@@ -206,26 +223,25 @@ describe('Edge Cases', () => {
     expect(widget.state.active).toBe('c')
   })
 
-  it('follows the cells excluded after the start and moves the tab stop off an excluded active cell', () => {
-    expect(grid.tabStop(simulateGrid({ defaultActive: 'a', exclude: ['a'] }).state)).toBe('b')
+  it('follows the cells removed after the start and moves the tab stop off a removed active cell', () => {
+    expect(grid.tabStop(simulateGrid({ defaultActive: 'a', entries: withoutCells('a') }).state)).toBe('b')
 
     const widget = simulateGrid({ defaultActive: 'a' })
-    const exclude = (keys: string[]) => widget.setOptions({ ...grid.emptyOptions, entries: widget.state.options.entries, defaultActive: 'a', exclude: keys } as GridOptions)
+    const remove = (...keys: string[]) => widget.setOptions({ ...grid.emptyOptions, entries: withoutCells(...keys), defaultActive: 'a' } as GridOptions)
 
-    exclude(['b']).send(key.arrowRight)
+    remove('b').send(key.arrowRight)
     expect(widget.state.active).toBe('c')
 
-    exclude([]).send(key.arrowLeft)
+    remove().send(key.arrowLeft)
     expect(widget.state.active).toBe('b')
 
-    exclude(['b'])
+    remove('b')
     expect(grid.tabStop(widget.state)).toBe('a')
-    expect(renderPart(grid.output.cell, widget.state, 'b').attrs.tabIndex).toBeUndefined()
   })
 
   it('follows the cells disabled after the start and keeps them focusable', () => {
     const widget = simulateGrid({ selection: 'single', defaultActive: 'a' })
-    const disable = (keys: string[]) => widget.setOptions({ ...grid.emptyOptions, entries: widget.state.options.entries, selection: 'single', defaultActive: 'a', disabled: keys } as GridOptions)
+    const disable = (keys: string[]) => widget.setOptions({ ...grid.emptyOptions, entries: entriesOf(KEYS, keys), selection: 'single', defaultActive: 'a' } as GridOptions)
 
     disable(['b']).send(key.arrowRight)
     expect(widget.state.active).toBe('b')
@@ -239,15 +255,29 @@ describe('Edge Cases', () => {
     const onChangeValue = vi.fn()
     const widget = simulateGrid({ selection: 'multiple', defaultValue: ['b', 'c'], onChangeValue })
 
-    widget.setOptions({ ...grid.emptyOptions, entries: widget.state.options.entries, selection: 'multiple', defaultValue: ['b', 'c'], disabled: ['b'], onChangeValue } as GridOptions)
+    widget.setOptions({ ...grid.emptyOptions, entries: entriesOf(KEYS, ['b']), selection: 'multiple', defaultValue: ['b', 'c'], onChangeValue } as GridOptions)
 
     expect(widget.state.value).toEqual(['c'])
     expect(onChangeValue).not.toHaveBeenCalled()
   })
 
-  it('leaves the disabled cells out of a range resolveRange gives, with Shift + arrows and with Mod+A', () => {
+  it('never selects a default value on a cell disabled by its own data or by its entry in cells, without reporting the drop', () => {
+    const onChangeValue = vi.fn()
+    const own = simulateGrid({ entries: entriesOf(KEYS, ['b']), selection: 'multiple', defaultValue: ['a', 'b'], onChangeValue })
+    const declared = simulateGrid({ entries: withoutCells('b', 'c'), cells: cellsOf(['b', 'c']), selection: 'multiple', defaultValue: ['a', 'b', 'c'], onChangeValue })
+    const rendered = (data: Partial<GridCellData>) => renderPart(grid.output.cell, declared.state, 'c', undefined, { ...entriesOf(KEYS)[2].data, ...data }).attrs
+
+    expect(own.state.value).toEqual(['a'])
+    expect(grid.isSelected(own.state, 'b')).toBe(false)
+    expect(declared.state.value).toEqual(['a'])
+    expect(grid.isDisabled(declared.state, 'b')).toBe(true)
+    expect(rendered({ disabled: false })).toMatchObject({ 'aria-disabled': true, 'aria-selected': false })
+    expect(onChangeValue).not.toHaveBeenCalled()
+  })
+
+  it('leaves the cells disabled in cells out of a range resolveRange gives, with Shift + arrows and with Mod+A', () => {
     const resolveRange = (start: string, end: string) => KEYS.slice(KEYS.indexOf(start), KEYS.indexOf(end) + 1)
-    const widget = simulateGrid({ selection: 'multiple', disabled: ['b'], defaultActive: 'a', resolveRange })
+    const widget = simulateGrid({ entries: withoutCells('b'), cells: cellsOf(['b']), selection: 'multiple', defaultActive: 'a', resolveRange })
 
     widget.send(key.space).send(key.with(key.arrowRight, mod.shift)).send(key.with(key.arrowRight, mod.shift))
     expect(widget.state.value).toEqual(['a', 'c'])
@@ -263,8 +293,8 @@ describe('Edge Cases', () => {
     expect(renderPart(grid.output.cell, widget.state, 'b').attrs['aria-selected']).toBeUndefined()
   })
 
-  it('moves onto a disabled cell but never selects it, whether the cell or the grid disables it, and disables the cells outside min and max', () => {
-    const widget = simulateGrid({ entries: entriesOf(KEYS, ['b']), disabled: ['e'], selection: 'single', min: 'b', max: 'h' })
+  it('moves onto a disabled cell but never selects it, whether the cell or its entry in cells disables it, and disables the cells outside min and max', () => {
+    const widget = simulateGrid({ entries: entriesOf(KEYS, ['b']), cells: cellsOf(['e']), selection: 'single', min: 'b', max: 'h' })
 
     widget.send(key.arrowRight)
     expect(widget.state.active).toBe('b')
@@ -281,7 +311,7 @@ describe('Edge Cases', () => {
 
   it('selects the unit of a cell, marks its cells as one range and disables them by the unit', () => {
     const unitOf = (cell: string) => KEYS[Math.floor(KEYS.indexOf(cell) / 3) * 3]
-    const widget = simulateGrid({ selection: 'single', disabled: ['g'], unitOf })
+    const widget = simulateGrid({ selection: 'single', max: 'f', unitOf })
     const range = (cell: string) => renderPart(grid.output.cell, widget.state, cell).attrs['data-range']
 
     widget.pressAt('e')
@@ -294,9 +324,9 @@ describe('Edge Cases', () => {
     expect(grid.isDisabled(widget.state, 'h')).toBe(true)
   })
 
-  it('keeps a unit whose cells are excluded or disabled by the cells themselves and marks them as part of it', () => {
+  it('keeps a unit whose cells are disabled by the cells themselves and marks them as part of it', () => {
     const unitOf = (cell: string) => KEYS[Math.floor(KEYS.indexOf(cell) / 3) * 3]
-    const widget = simulateGrid({ entries: entriesOf(KEYS, ['d', 'f']), exclude: ['d', 'f'], selection: 'single', unitOf })
+    const widget = simulateGrid({ entries: entriesOf(KEYS, ['d', 'f']), selection: 'single', unitOf })
     const attrs = (cell: string) => renderPart(grid.output.cell, widget.state, cell).attrs
 
     widget.pressAt('e')
@@ -307,7 +337,7 @@ describe('Edge Cases', () => {
 
   it('leaves a unit open toward a cell without a unit in its row, as a unit that goes on past the shown cells', () => {
     const unitOf = (cell: string) => (cell === 'c' || cell === 'g' ? undefined : KEYS[Math.floor(KEYS.indexOf(cell) / 3) * 3])
-    const widget = simulateGrid({ entries: entriesOf(KEYS, ['c', 'g']), exclude: ['c', 'g'], selection: 'single', unitOf })
+    const widget = simulateGrid({ entries: entriesOf(KEYS, ['c', 'g']), selection: 'single', unitOf })
     const attrs = (cell: string) => renderPart(grid.output.cell, widget.state, cell).attrs
 
     widget.pressAt('b')
@@ -352,11 +382,8 @@ describe('Edge Cases', () => {
     expect(widget.state.active).toBe('g')
   })
 
-  it('steps over an excluded cell and never makes it active on a press', () => {
-    const widget = simulateGrid({ defaultActive: 'a', exclude: (cell) => cell === 'b' })
-
-    widget.pressAt('b')
-    expect(widget.state.active).toBe('a')
+  it('steps over a position with no cell', () => {
+    const widget = simulateGrid({ defaultActive: 'a', entries: withoutCells('b') })
 
     widget.send(key.arrowRight)
     expect(widget.state.active).toBe('c')
@@ -387,7 +414,7 @@ describe('Edge Cases', () => {
 
   it('orders the cells by row and column, not by the order of the entries or the keys as text', () => {
     const rows = (numbers: readonly number[]): GridEntry<string>[] =>
-      numbers.map((row) => ({ key: `${row}:0`, data: { row, col: 0, excluded: false, disabled: false, selectable: true } }))
+      numbers.map((row) => ({ key: `${row}:0`, data: { row, col: 0, disabled: false, selectable: true } }))
 
     const range = simulateGrid({ entries: rows(Array.from({ length: 11 }, (_, row) => row)), selection: 'range', defaultValue: ['9:0', '10:0'] })
     expect(grid.isSelected(range.state, '10:0')).toBe(true)
@@ -413,7 +440,7 @@ describe('Edge Cases', () => {
     }
     const entries = ['4:0', '4:1', '5:0', '5:1'].map((cell): GridEntry<string> => {
       const [row, col] = positionOf(cell)
-      return { key: cell, data: { row, col, excluded: false, disabled: false, selectable: true } }
+      return { key: cell, data: { row, col, disabled: false, selectable: true } }
     })
     const onChangeValue = vi.fn()
     const widget = simulateGrid({ entries, selection: 'multiple', defaultActive: '5:0', compare: (first, second) => toIndex(first) - toIndex(second), resolveRange, getNextKey, onChangeValue })

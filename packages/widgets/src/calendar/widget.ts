@@ -9,10 +9,10 @@ import {
   getSameMonthInCalendarYear,
   gregorianCalendar,
 } from '@vega-ui/i18n'
-import { clampDate, DateAvailability, getAvailableDate } from '../dates'
+import { CalendarSelection, clampDate, DateAvailability, getAvailableDate, PeriodValue, periodValueOf } from '../dates'
 import { FOCUS as FOCUS_GRID } from '../grid'
 import { SNAP_NEXT, SNAP_PREVIOUS } from '../snap-scroller'
-import { CalendarGranularity, CalendarValue, CalendarView } from './types'
+import { CalendarGranularity, CalendarView } from './types'
 
 export const PREVIOUS = command('previous')
 export const NEXT = command('next')
@@ -50,11 +50,12 @@ const createCalendarShape = () => state({
     disabled: false,
     yearsPerPage: 12,
     granularity: 'day' as CalendarGranularity,
+    selection: 'single' as CalendarSelection,
   },
   owns: {
     view: controlled('day' as CalendarView),
     focusedDate: controlled(undefined as string | undefined),
-    value: controlled(undefined as CalendarValue),
+    value: controlled('' as PeriodValue, (options: { selection: CalendarSelection, defaultValue?: PeriodValue }) => options.defaultValue ?? periodValueOf(options.selection, [])),
   },
   internal: {
     focusedYear: internal(undefined as string | undefined),

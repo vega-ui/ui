@@ -59,7 +59,7 @@ export default function InvoiceForm() {
     <form onSubmit={onSubmit} onReset={onReset} style={{ display: 'grid', gap: 'var(--spacing-12)', width: '100%', maxWidth: 320 }}>
       <div style={{ display: 'grid', gap: 'var(--spacing-3)' }}>
         <Label htmlFor='invoice-date'>Invoice date</Label>
-        <DateField format='dd.MM.yyyy' separator='.' value={invoiceDate} onChangeValue={setInvoiceDate}>
+        <DateField format='dd.MM.yyyy' value={invoiceDate} onChangeValue={setInvoiceDate}>
           <DateFieldInput id='invoice-date' required aria-describedby='invoice-date-hint' />
           <Popover placement='bottom-end'>
             <PopoverTrigger asChild>

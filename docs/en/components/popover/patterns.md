@@ -108,11 +108,11 @@ export default function InlineRenameFlow() {
   };
 
   return (
-    <Popover role='dialog' placement='bottom-start' open={open} onChangeOpen={setOpen}>
+    <Popover placement='bottom-start' open={open} onChangeOpen={setOpen}>
       <PopoverTrigger asChild>
         <Button variant='secondary' appearance='ghost'>{name}</Button>
       </PopoverTrigger>
-      <PopoverContent aria-labelledby={titleId}>
+      <PopoverContent role='dialog' aria-labelledby={titleId}>
         <form onSubmit={onSubmit} style={{ display: 'grid', width: 260 }}>
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--spacing-8)' }}>
             <Heading id={titleId} as='h3' size={5} fontWeight={600}>Rename document</Heading>
@@ -171,11 +171,11 @@ import {
 
 export default function AnchoredUserMenu() {
   return (
-    <Popover role='dialog' placement='bottom-end'>
+    <Popover placement='bottom-end'>
       <PopoverTrigger asChild>
         <Button variant='secondary' appearance='ghost'>Maria Chen</Button>
       </PopoverTrigger>
-      <PopoverContent aria-label='Account' style={{ padding: 'var(--spacing-2)' }}>
+      <PopoverContent role='dialog' aria-label='Account' style={{ padding: 'var(--spacing-2)' }}>
         <div style={{ display: 'grid', gap: 'var(--spacing-1)', minWidth: 220 }}>
           <div style={{ display: 'grid', paddingInline: 'var(--spacing-6)', paddingBlock: 'var(--spacing-4)' }}>
             <Text size={3} fontWeight={600}>Maria Chen</Text>

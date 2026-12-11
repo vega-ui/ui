@@ -18,7 +18,7 @@ export default function UploadStatusRow() {
         </div>
         <Progress
           value={percent}
-          valueText={`${percent}%, ${uploadedMb} of ${totalMb} MB`}
+          aria-valuetext={`${percent}%, ${uploadedMb} of ${totalMb} MB`}
           aria-labelledby={nameId}
           size='sm'
         >

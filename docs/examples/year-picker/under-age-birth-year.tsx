@@ -12,7 +12,7 @@ const MIN_AGE = 18;
 const CURRENT_YEAR = 2026;
 
 export default function UnderAgeBirthYear() {
-  const [birthYear, setBirthYear] = useState<string | null>('2010-01-01');
+  const [birthYear, setBirthYear] = useState('2010-01-01');
   const messageId = useId();
 
   const age = birthYear ? CURRENT_YEAR - Number(birthYear.slice(0, 4)) : null;

@@ -50,7 +50,6 @@ export default function OverflowingAndOutOfRangeDates() {
         <Label htmlFor='campaign-start'>Campaign start</Label>
         <DateField
           format='dd.MM.yyyy'
-          separator='.'
           min={FIRST_DAY}
           max={LAST_DAY}
          

@@ -410,13 +410,13 @@ export default function SliderInAPopover() {
   }
 
   return (
-    <Popover role='dialog' placement='top'>
+    <Popover placement='top'>
       <PopoverTrigger asChild>
         <Button square aria-label={`Volume, ${volume}%`} variant='secondary' appearance='ghost'>
           <Icon size='sm'><VolumeIcon /></Icon>
         </Button>
       </PopoverTrigger>
-      <PopoverContent aria-label='Volume'>
+      <PopoverContent role='dialog' aria-label='Volume'>
         <div style={{ padding: 'var(--spacing-6)' }}>
           <Slider orientation='vertical' value={volume} onChangeValue={setVolume} style={{ height: 140 }}>
             <SliderTrack>

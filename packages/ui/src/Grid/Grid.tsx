@@ -4,7 +4,6 @@ import { useMergeRefs } from '@vega-ui/hooks';
 import { useOutput, useWidget, widgetEnvironment } from '../internals/widget';
 import { csx } from '@vega-ui/utils';
 import {
-  GridKeys,
   GridKey,
   GridWrap,
   GridApiRef,
@@ -42,7 +41,8 @@ export interface GridProps<Key extends GridKey = GridKey, SelectionMode extends 
    * With it the grid knows its cells before they render: the server HTML has the right tab stop, the cells
    * mount in one commit, the arrow keys and Shift + arrows move through cells that are not rendered, and
    * `compare`, `getNextKey` and `resolveRange` are not needed for a grid that renders only part of its cells.
-   * A rendered cell that is not in `cells` is not seen by the grid.
+   * A rendered cell that is not in `cells` is not seen by the grid. `disabled: true` in an entry disables the cell
+   * like the `disabled` of its `GridCell`, also while it is not rendered; the cell is disabled when either says so.
    * Without it the grid learns its cells from the rendered `GridCell`s.
    */
   cells?: readonly GridLayoutCell<Key>[];
@@ -75,15 +75,6 @@ export interface GridProps<Key extends GridKey = GridKey, SelectionMode extends 
   onChangeActive?: (active: Key) => void;
 
   /**
-   * Exclude cells from focus traversal: excluded cells are not focusable at all.
-   * Can be:
-   * - a single key
-   * - an array of keys
-   * - a predicate `(key) => boolean`
-   */
-  exclude?: GridKeys<Key>;
-
-  /**
    * Overrides keyboard navigation. Receives the navigation intent (`forward` and `backward`
    * follow the text direction), the key of the cell it starts from and the key the grid
    * would move to by default, and returns the key to move to, or `undefined` to stay.
@@ -100,17 +91,6 @@ export interface GridProps<Key extends GridKey = GridKey, SelectionMode extends 
    * - `'range'` — range selection between two points (Shift + arrows or pointer drag); it has no select all
    */
   selection?: SelectionMode;
-
-  /**
-   * Disabled cells, marked with `aria-disabled`: they stay focusable but cannot be selected,
-   * and a range never starts or ends on them.
-   * To skip them in keyboard navigation, pass them to `exclude` too.
-   * Can be:
-   * - a function `(key) => boolean`
-   * - an array of disabled keys
-   * - a single key
-   */
-  disabled?: GridKeys<Key>;
 
   /**
    * Makes the selection read-only like a native `readonly` input: the grid gets
@@ -168,7 +148,7 @@ export interface GridProps<Key extends GridKey = GridKey, SelectionMode extends 
 /**
  * Grid is a focusable grid container that manages keyboard navigation
  * and active-cell focus. It supports Arrow, PageUp/PageDown, Home/End,
- * optional wrapping, exclusion of specific cells from traversal, and an
+ * optional wrapping, and an
  * imperative API (`apiRef`) to move focus to a cell.
  *
  * ArrowLeft / ArrowRight follow the text direction of the grid, so they are
@@ -184,14 +164,12 @@ export interface GridProps<Key extends GridKey = GridKey, SelectionMode extends 
 export const Grid = <Key extends GridKey = GridKey, SelectionMode extends GridSelection | undefined = undefined>({
   cells,
   wrap,
-  exclude,
   active,
   defaultActive,
   apiRef,
   getNextKey,
   onChangeActive,
   selection,
-  disabled,
   readOnly,
   value,
   defaultValue,
@@ -212,8 +190,6 @@ export const Grid = <Key extends GridKey = GridKey, SelectionMode extends GridSe
     entries,
     cells,
     wrap,
-    exclude,
-    disabled,
     readOnly,
     selection,
     min,

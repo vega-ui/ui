@@ -20,29 +20,29 @@ const sections = [
 ];
 
 export default function ExpandAll() {
-  const [opened, setOpened] = useState<string[]>(['install']);
+  const [expanded, setExpanded] = useState<string[]>(['install']);
 
-  const allOpen = opened.length === sections.length;
+  const allOpen = expanded.length === sections.length;
 
   const toggleAll = () => {
     if (allOpen) {
-      setOpened([]);
+      setExpanded([]);
       return;
     }
-    setOpened(sections.map((section) => section.value));
+    setExpanded(sections.map((section) => section.value));
   };
 
   return (
     <div style={{ display: 'grid', gap: 'var(--spacing-4)', width: '100%', maxWidth: 560 }}>
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--spacing-6)' }}>
         <Text size={2} style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>
-          {opened.length} of {sections.length} sections open
+          {expanded.length} of {sections.length} sections open
         </Text>
         <Button size='sm' variant='secondary' appearance='ghost' onClick={toggleAll}>
           {allOpen ? 'Collapse all' : 'Expand all'}
         </Button>
       </div>
-      <Accordion multiple opened={opened} onChangeOpened={(next) => setOpened(next ?? [])}>
+      <Accordion multiple expanded={expanded} onChangeExpanded={setExpanded}>
         {sections.map((section, index) => (
           <AccordionItem key={section.value} value={section.value}>
             <AccordionHeader>

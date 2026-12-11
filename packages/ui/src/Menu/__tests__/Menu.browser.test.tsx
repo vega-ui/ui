@@ -1,4 +1,5 @@
-import { ComponentProps, FC, MouseEvent } from 'react';
+import { act, ComponentProps, FC, MouseEvent } from 'react';
+import { renderToString } from 'react-dom/server';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, render } from '@testing-library/react';
 import { userEvent } from 'vitest/browser';
@@ -356,7 +357,7 @@ describe('Edge Cases', () => {
     render(<MenuTest />);
 
     await openWithKeyboard();
-    await userEvent.click(menu().querySelector('[role="separator"]')!);
+    await userEvent.click(menu().querySelector('hr')!);
     expect(isOpen()).toBe(true);
     expect(menu().contains(document.activeElement)).toBe(true);
 
@@ -384,6 +385,39 @@ describe('Edge Cases', () => {
 });
 
 describe('Accessibility', () => {
+  it('renders the own role and disabled state of an item in the first commit and on the server', async () => {
+    const element = (
+      <Menu defaultOpen>
+        <MenuTrigger>Edit</MenuTrigger>
+        <MenuContent>
+          <MenuItem data-testid='redo' disabled>Redo</MenuItem>
+          <MenuCheckboxItem data-testid='ruler'>Ruler</MenuCheckboxItem>
+          <MenuRadioGroup aria-label='Zoom' defaultValue='fit'>
+            <MenuRadioItem data-testid='fit' value='fit'>Fit</MenuRadioItem>
+          </MenuRadioGroup>
+        </MenuContent>
+      </Menu>
+    );
+    const server = document.createElement('div');
+    server.innerHTML = renderToString(element);
+    const records: MutationRecord[] = [];
+    const observer = new MutationObserver((changes) => records.push(...changes));
+    observer.observe(document.body, { subtree: true, attributes: true, attributeFilter: ['role', 'aria-disabled'] });
+    render(element);
+    await act(async () => { await Promise.resolve(); });
+    records.push(...observer.takeRecords());
+    const changed = records.map((record) => `${(record.target as Element).getAttribute('data-testid')} ${record.attributeName}`);
+    observer.disconnect();
+
+    for (const root of [server, document.body]) {
+      const attribute = (id: string, name: string) => root.querySelector(`[data-testid="${id}"]`)?.getAttribute(name);
+      expect(attribute('redo', 'aria-disabled')).toBe('true');
+      expect(attribute('ruler', 'role')).toBe('menuitemcheckbox');
+      expect(attribute('fit', 'role')).toBe('menuitemradio');
+    }
+    expect(changed).toEqual([]);
+  });
+
   it('wires the menu button to the menu and gives every item its role and no tab stop', () => {
     render(<MenuTest />);
 

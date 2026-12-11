@@ -2,7 +2,7 @@ import { FC, HTMLAttributes } from 'react';
 import style from './style.module.css'
 import { csx } from '@vega-ui/utils';
 
-export type CheckboxIndicatorProps = HTMLAttributes<HTMLDivElement>
+export type CheckboxIndicatorProps = HTMLAttributes<HTMLSpanElement>
 
 /**
  * `CheckboxIndicator` is a structural subcomponent of `Checkbox` that
@@ -16,8 +16,8 @@ export type CheckboxIndicatorProps = HTMLAttributes<HTMLDivElement>
  */
 export const CheckboxIndicator: FC<CheckboxIndicatorProps> = ({ className, children, ...props }) => {
   return (
-    <div className={csx(style.indicator, className)} {...props}>
+    <span className={csx(style.indicator, className)} {...props}>
       {children}
-    </div>
+    </span>
   )
 }

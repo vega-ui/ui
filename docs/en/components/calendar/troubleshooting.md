@@ -27,7 +27,7 @@ Users can still navigate to or interact with dates that should be unavailable.
 
 ### Likely Cause
 
-A custom day template renders its own element instead of `CalendarDay`, so disabled and excluded behavior is lost.
+A custom day template renders its own element instead of `CalendarDay`, so the disabled state and the keyboard skipping of disabled days are lost, and days of other months lose their `data-outside-month` mark and reach the keyboard.
 
 ### How To Verify
 
@@ -36,7 +36,7 @@ A custom day template renders its own element instead of `CalendarDay`, so disab
 
 ### Fix
 
-- render the custom content inside `CalendarDay`, which keeps disabled and excluded state handling
+- render the custom content inside `CalendarDay`, which keeps the disabled state and the keyboard skipping
 
 ## Custom Calendar Content Breaks Navigation
 

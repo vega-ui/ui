@@ -79,6 +79,16 @@ describe('Edge Cases', () => {
     expect(deletedPadded('09:30:15|', 'deleteContentBackward')).toBe('09:30:1|')
   })
 
+  it('adds the fixed characters that end the mask once the last segment is full, with the pad, and takes them away with the digits before them', () => {
+    const literal = getTemplateMask('yyyy年mm月dd日', /[dmy]/)
+
+    expect(shown(applyMaskEdit(field('2026年03月1|'), { type: 'insertText', data: '5' }, literal, '0')!)).toBe('2026年03月15日|')
+    expect(shown(applyMaskEdit(field('|'), { type: 'insertFromPaste', data: '20260315' }, literal, '0')!)).toBe('2026年03月15日|')
+    expect(shown(applyMaskEdit(field('2026年03月15日|'), { type: 'deleteContentBackward', data: '' }, literal, '0')!)).toBe('2026年03月15|日')
+    expect(shown(applyMaskEdit(field('2026年03月15|日'), { type: 'deleteContentBackward', data: '' }, literal, '0')!)).toBe('2026年03月1|')
+    expect(shown(applyMaskEdit(field('2026年03月1|'), { type: 'insertText', data: '5' }, literal)!)).toBe('2026年03月15|')
+  })
+
   it('drops the placeholders a deletion leaves at the end', () => {
     expect(deletedPadded('09:3|0:__', 'deleteContentBackward')).toBe('09:|_0:')
     expect(deletedPadded('09:_0:1|5', 'deleteContentForward')).toBe('09:_0:1|')

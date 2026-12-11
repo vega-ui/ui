@@ -119,7 +119,7 @@ export default function Recipe() {
       <MyTimeField
         id={id}
         name='alarmAt'
-        step={5}
+        step={300}
         defaultValue='07:00'
         pickerLabel='Choose alarm time'
         hoursLabel='Hours'
@@ -139,7 +139,7 @@ export default function Recipe() {
 ## Optional Parts
 
 - `TimeFieldTrigger`: the button that opens a [Popover](../popover/) with the wheels
-- `TimeFieldColumn`: a [WheelPicker](../wheel-picker/) column of the hours, the minutes by `step` or the seconds, by `unit`, which writes the time it turns to into the input
+- `TimeFieldColumn`: a [WheelPicker](../wheel-picker/) column of the hours, the minutes or the seconds, by `unit`, with the values of `step`, which writes the time it turns to into the input
 - `TimeFieldOption`: the required template of the options of a time column, a `WheelPickerOption` for your own class, style or content
 
 ## Composition Order

@@ -7,18 +7,19 @@ import { getCellKey } from '../helpers';
 interface UseGridCellOptions {
   value?: GridKey
   col: number
-  excluded?: boolean
   disabled?: boolean
   selectable: boolean
+  data?: Readonly<Record<string, unknown>>
 }
 
-export const useGridCell = ({ value, col, excluded = false, disabled = false, selectable }: UseGridCellOptions) => {
+export const useGridCell = ({ value, col, disabled = false, selectable, data }: UseGridCellOptions) => {
   const { handle, grid } = useGridContext()
   const { row } = useGridRowContext()
 
   const key = value ?? getCellKey(row, col)
-  const ref = useItem(handle, key, { row, col, excluded, disabled, selectable })
-  const attrs = useOutput(handle, grid.output.cell, key)
+  const cellData = { ...data, row, col, disabled, selectable }
+  const ref = useItem(handle, key, cellData)
+  const attrs = useOutput(handle, grid.output.cell, key, cellData)
 
   return {
     ref,

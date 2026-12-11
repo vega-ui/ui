@@ -64,10 +64,7 @@ export default function DateAndTimeWithACalendarPopover({ locale = 'en-US' }: { 
       <Label htmlFor='starts-at'>Webinar starts at</Label>
       <DateTimeField
         locale={locale}
-        dateFormat='dd.MM.yyyy'
-        dateSeparator='.'
-        separator=', '
-        timeFormat='HH:mm'
+        format='dd.MM.yyyy, HH:mm'
         defaultValue='2026-07-15T18:30'
       >
         <DateTimeFieldInput id='starts-at' placeholder='dd.mm.yyyy, hh:mm' aria-describedby='starts-at-hint' />
@@ -134,7 +131,7 @@ When to use:
 Composition notes:
 
 - Keep helper text explicit about timezone and expected format.
-- Align `min`, `max`, and `timeStep` with scheduling business rules; `min` and `max` make a typed value outside them invalid, `timeStep` only drives arrow-key stepping.
+- Align `min`, `max`, and `step` with scheduling business rules; `min` and `max` make a typed value outside them invalid, `step` makes a value off the step invalid and drives the arrows and the wheels.
 - The input submits the shown text; submit the `YYYY-MM-DDTHH:mm` value through a hidden input of your own, as in [Form/Integration](./examples.md#formintegration).
 
 Trade-offs:
@@ -204,7 +201,7 @@ export default function SchedulePostForm() {
     <form onSubmit={onSubmit} onReset={onReset} style={{ display: 'grid', gap: 'var(--spacing-12)', width: '100%', maxWidth: 320 }}>
       <div style={{ display: 'grid', gap: 'var(--spacing-3)' }}>
         <Label htmlFor='publish-at'>Publish at</Label>
-        <DateTimeField dateFormat='dd.MM.yyyy' timeStep={15} min='2026-07-01T00:00' value={publishAt} onChangeValue={setPublishAt}>
+        <DateTimeField format='dd.MM.yyyy, HH:mm' step={900} min='2026-07-01T00:00' value={publishAt} onChangeValue={setPublishAt}>
           <DateTimeFieldInput
             id='publish-at'
             required
@@ -371,7 +368,7 @@ export default function ReschedulingInsideASheet() {
           >
             <div style={{ display: 'grid', gap: 'var(--spacing-3)' }}>
               <Label htmlFor='new-time'>New time</Label>
-              <DateTimeField dateFormat='dd.MM.yyyy' timeStep={15} value={draft} onChangeValue={setDraft}>
+              <DateTimeField format='dd.MM.yyyy, HH:mm' step={900} value={draft} onChangeValue={setDraft}>
                 <DateTimeFieldInput id='new-time' required />
                 <Popover placement='bottom-end'>
                   <PopoverTrigger asChild>

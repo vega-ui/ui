@@ -2,17 +2,14 @@ import { describe, expect, it, vi } from 'vitest'
 import { act, createInput, key, lifecycle, ROOT, text } from '@vega-ui/core'
 import { simulate } from '@vega-ui/core/test'
 import { createCalendarSystem, gregorianCalendar } from '@vega-ui/i18n'
-import { dateTimeFieldWidget, PICK_VALUE, timeOf } from '../widget'
+import { dateTimeFieldWidget, PICK_VALUE, secondsOf, timeOf } from '../widget'
 import { getDateTimeWheelOptions, getDateTimeWheelValue, pickDateTimeWheel } from '../wheels'
 
 type DateTimeFieldOptions = Parameters<typeof simulate<typeof dateTimeFieldWidget.shape>>[1]
 
 const options = (overrides: Partial<DateTimeFieldOptions> = {}): DateTimeFieldOptions => ({
-  dateFormat: 'dd.MM.yyyy',
-  dateSeparator: '.',
-  separator: ', ',
-  timeFormat: 'HH:mm',
-  timeStep: 1,
+  format: 'dd.MM.yyyy, HH:mm',
+  step: undefined,
   calendar: gregorianCalendar,
   today: '2026-01-15',
   min: undefined,
@@ -103,6 +100,20 @@ describe('Error handling', () => {
     expect(onChangeValue).not.toHaveBeenCalled()
     expect(invalidityOf(dateTimeField.state)).toEqual({ type: 'datetime-local', min: '2026-01-10T09:00', value: '2026-01-05T12:30' })
   })
+
+  it('makes a value off the step counted from min invalid like a native stepMismatch, counting the days too', () => {
+    expect(invalidityOf(simulateDateTime({ value: '2026-01-15T08:07', step: 900 }).state)).toEqual({ type: 'datetime-local', step: '900', value: '2026-01-15T08:07' })
+    expect(invalidityOf(simulateDateTime({ value: '2026-01-15T08:15', step: 900 }).state)).toBeUndefined()
+    expect(invalidityOf(simulateDateTime({ value: '2026-01-16T08:17', step: 900, min: '2026-01-15T08:02' }).state)).toBeUndefined()
+    expect(invalidityOf(simulateDateTime({ value: '2026-01-12T09:00', step: 604800, min: '2026-01-05T09:00' }).state)).toBeUndefined()
+    expect(invalidityOf(simulateDateTime({ value: '2026-01-13T09:00', step: 604800, min: '2026-01-05T09:00' }).state)).toEqual({ type: 'datetime-local', min: '2026-01-05T09:00', step: '604800', value: '2026-01-13T09:00' })
+  })
+
+  it('offers on the wheels the values the step reaches from the time of min', () => {
+    const wheel = { min: '2026-03-10T09:05', today: '2026-03-15', step: 900, seconds: false }
+
+    expect(getDateTimeWheelOptions('minute', '2026-03-15T12:05', wheel).map((option) => option.value)).toEqual(['05', '20', '35', '50'])
+  })
 })
 
 describe('Edge Cases', () => {
@@ -122,8 +133,8 @@ describe('Edge Cases', () => {
     expect(dateTimeField.state.value).toBe('2026-03-15T10:00')
   })
 
-  it('steps the minutes by the time step and the hours by one', () => {
-    const dateTimeField = simulateDateTime({ defaultValue: '2026-03-15T09:00', timeStep: 15 })
+  it('steps the minutes by the step and the hours by one', () => {
+    const dateTimeField = simulateDateTime({ defaultValue: '2026-03-15T09:00', step: 900 })
 
     dateTimeField.send(key.arrowUp, at(dateTimeField.state.text, 16))
     expect(dateTimeField.state.value).toBe('2026-03-15T09:15')
@@ -145,17 +156,23 @@ describe('Edge Cases', () => {
     expect(dateTimeField.state.text).toBe('15.01.2026, 23:30')
   })
 
-  it('leaves the arrows to the browser without a time step', () => {
-    const dateTimeField = simulateDateTime({ defaultValue: '2026-03-15T09:05', timeStep: 0 })
+  it('steps the time onto the step counted from the time of min on every day, and the hours by their part of the step', () => {
+    const dateTimeField = simulateDateTime({ defaultValue: '2026-03-15T12:00', step: 900, min: '2026-03-10T09:05' })
 
-    dateTimeField.send(key.arrowUp, at(dateTimeField.state.text, 13))
-    expect(dateTimeField.answer).toBe('pass')
+    dateTimeField.send(key.arrowUp, at(dateTimeField.state.text, 16))
+    expect(dateTimeField.state.value).toBe('2026-03-15T12:05')
+
+    const everyTwoHours = simulateDateTime({ defaultValue: '2026-03-15T12:30', step: 7200 })
+    everyTwoHours.send(key.arrowUp, at(everyTwoHours.state.text, 13))
+    expect(everyTwoHours.state.value).toBe('2026-03-15T14:30')
   })
 
   it('keeps the seconds of a format with seconds', () => {
-    const dateTimeField = simulateDateTime({ defaultValue: '2026-03-15T09:05:30', timeFormat: 'HH:mm:ss' })
+    const dateTimeField = simulateDateTime({ defaultValue: '2026-03-15T09:05:30', format: 'dd.MM.yyyy, HH:mm:ss' })
 
     expect(dateTimeField.state.text).toBe('15.03.2026, 09:05:30')
+    expect(secondsOf(dateTimeField.state)).toBe(true)
+    expect(secondsOf(simulateDateTime().state)).toBe(false)
 
     dateTimeField.send(key.arrowUp, at(dateTimeField.state.text, 19))
     expect(dateTimeField.state.value).toBe('2026-03-15T09:05:31')
@@ -172,24 +189,24 @@ describe('Edge Cases', () => {
   })
 
   it('keeps the day within its month in the year of a two-digit year', () => {
-    const dateTimeField = simulateDateTime({ dateFormat: 'dd.MM.yy', today: '2085-01-15' })
+    const dateTimeField = simulateDateTime({ format: 'dd.MM.yy, HH:mm', today: '2085-01-15' })
 
     dateTimeField.send(text.edit, { ...at('', 0), edit: { type: 'insertFromPaste', data: '290200' } })
     expect(dateTimeField.state.text).toBe('28.02.00')
   })
 
-  it('writes the text again when a separator changes', () => {
+  it('writes the text again when the format changes', () => {
     const dateTimeField = simulateDateTime({ defaultValue: '2026-03-15T09:05' })
 
-    dateTimeField.setOptions(options({ defaultValue: '2026-03-15T09:05', separator: ' ' }))
+    dateTimeField.setOptions(options({ defaultValue: '2026-03-15T09:05', format: 'dd.MM.yyyy HH:mm' }))
     expect(dateTimeField.actions).toEqual([act.setText(ROOT, '15.03.2026 09:05')])
 
-    dateTimeField.setOptions(options({ defaultValue: '2026-03-15T09:05', separator: ' ', dateSeparator: '/' }))
-    expect(dateTimeField.state.text).toBe('15/03/2026 09:05')
+    dateTimeField.setOptions(options({ defaultValue: '2026-03-15T09:05', format: 'yyyy-MM-dd HH:mm' }))
+    expect(dateTimeField.state.text).toBe('2026-03-15 09:05')
   })
 
   it('turns the time of the date on the wheels, today within min and max for an empty field', () => {
-    const wheel = { min: '2026-03-10T09:30', max: '2026-03-20T18:00', today: '2026-01-15', step: 15, seconds: false }
+    const wheel = { min: '2026-03-10T09:30', max: '2026-03-20T18:00', today: '2026-01-15', step: 900, seconds: false }
 
     expect(getDateTimeWheelValue('hour', '2026-03-15T12:45', wheel)).toBe('12')
     expect(pickDateTimeWheel('hour', '14', '2026-03-15T12:45', wheel)).toBe('2026-03-15T14:45')
@@ -199,7 +216,7 @@ describe('Edge Cases', () => {
   })
 
   it('disables the times outside min and max only on the days of min and max', () => {
-    const wheel = { min: '2026-03-10T09:30', max: '2026-03-20T18:00', today: '2026-03-15', step: 15, seconds: false }
+    const wheel = { min: '2026-03-10T09:30', max: '2026-03-20T18:00', today: '2026-03-15', step: 900, seconds: false }
     const disabledHours = (value: string) => getDateTimeWheelOptions('hour', value, wheel).filter((option) => option.disabled).map((option) => option.value)
 
     expect(disabledHours('2026-03-10T12:00')).toEqual(['00', '01', '02', '03', '04', '05', '06', '07', '08'])

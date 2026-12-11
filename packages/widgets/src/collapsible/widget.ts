@@ -7,7 +7,6 @@ const CHANGE_HIDDEN = 'changeHidden'
 
 export const collapsibleShape = state({
   options: {
-    contentId: undefined as string | undefined,
     onChangeHidden: undefined as ((hidden: boolean) => void) | undefined,
   },
   owns: { open: controlled(false) },
@@ -25,8 +24,6 @@ const openOf = (state: CollapsibleSnapshot) => (state.open ? OPEN : CLOSED)
 const isExpanded = (state: CollapsibleSnapshot) => (state.shown ?? openOf(state)).length > 0
 
 export const isHidden = (state: CollapsibleSnapshot) => !isExpanded(state) && state.closing.length === 0
-
-const contentIdOf = (state: CollapsibleSnapshot) => state.options.contentId ?? idOf(state, CONTENT)
 
 const pressing = listening<CollapsibleSnapshot>([pointer.press], (state, input) => {
   if (!input.is(pointer.press) || input.part !== TRIGGER) return undefined
@@ -66,12 +63,12 @@ export const collapsibleWidget = defineWidget({
 
   output: {
     trigger: collapsibleShape.part(
-      (state) => [isExpanded(state), contentIdOf(state)] as const,
+      (state) => [isExpanded(state), idOf(state, CONTENT)] as const,
       ([expanded, contentId]) => ({ 'aria-expanded': expanded, 'aria-controls': contentId }),
     ),
     content: {
       ...collapsibleShape.part(
-        (state) => [isHidden(state), isExpanded(state), contentIdOf(state)] as const,
+        (state) => [isHidden(state), isExpanded(state), idOf(state, CONTENT)] as const,
         ([hidden, expanded, contentId]) => ({ id: contentId, hidden: hidden ? 'until-found' : undefined, 'data-open': expanded || undefined }),
       ),
       live: collapsibleShape.part(

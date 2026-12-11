@@ -29,13 +29,6 @@ export interface GridRowHeaderProps extends HTMLAttributes<HTMLDivElement> {
    * @default false
    */
   asChild?: boolean;
-
-  /**
-   * Excludes the header from focus traversal, for a header with nothing to interact with,
-   * like the weekday names of a calendar. A header with a button, such as a sort button,
-   * stays focusable so the keyboard reaches the button.
-   */
-  excluded?: boolean;
 }
 
 /**
@@ -48,12 +41,11 @@ export const GridRowHeader: FC<PropsWithChildren<GridRowHeaderProps>> = ({
   ref,
   col,
   className,
-  excluded,
   value,
   ...props
 }) => {
   const Element = asChild ? Slot : 'div'
-  const cell = useGridCell({ value, col, excluded, selectable: false })
+  const cell = useGridCell({ value, col, selectable: false })
   const cellRef = useMergeRefs([ref, cell.ref])
 
   return (

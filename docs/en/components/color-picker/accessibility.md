@@ -7,7 +7,7 @@
 - Name every input of the parts with `aria-label` or a `Label`: the two `ColorAreaInput`s, for example "Saturation" and "Brightness"; the hue `SliderThumbInput`, "Hue"; an alpha slider, "Opacity".
 - Name the `ColorSwatchPicker` group with `aria-label` or `aria-labelledby`, and each `ColorSwatchPickerItem` with the name of its color.
 - Name an icon-only button of your own next to the parts, such as one that picks a color from the screen, with `aria-label`. The picker never adds a label of its own.
-- When the parts sit in a `Popover`, set `role='dialog'` on the `Popover` and name `PopoverContent` with `aria-label` or `aria-labelledby`. A group of parts inline on the page can be wrapped in a `role='group'` element named after the color, for example "Label color".
+- When the parts sit in a `Popover`, set `role='dialog'` on `PopoverContent` and name it with `aria-label` or `aria-labelledby`. A group of parts inline on the page can be wrapped in a `role='group'` element named after the color, for example "Label color".
 
 ## Keyboard Behavior
 

@@ -29,14 +29,14 @@ const presets = [
 export default function ColorPickerInAPopover() {
   return (
     <ColorPicker defaultValue='#6366f1'>
-      <Popover role='dialog' placement='bottom-start'>
+      <Popover placement='bottom-start'>
         <PopoverTrigger asChild>
           <Button size='xs' variant='secondary' appearance='ghost' style={{ gap: 'var(--spacing-3)' }}>
             <ColorSwatch size='xs' />
             Cover color
           </Button>
         </PopoverTrigger>
-        <PopoverContent aria-label='Cover color'>
+        <PopoverContent role='dialog' aria-label='Cover color'>
           <div style={{ display: 'grid', gap: 'var(--spacing-8)', width: 224 }}>
             <ColorArea style={{ width: '100%' }}>
               <ColorAreaThumb />

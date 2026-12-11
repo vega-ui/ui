@@ -55,7 +55,7 @@ const questions = [
 
 export default function Faq() {
   return (
-    <Accordion defaultOpened={['shipping']} style={{ width: '100%', maxWidth: 560 }}>
+    <Accordion defaultExpanded={['shipping']} style={{ width: '100%', maxWidth: 560 }}>
       {questions.map((item, index) => (
         <AccordionItem key={item.value} value={item.value}>
           <AccordionHeader>
@@ -111,7 +111,7 @@ import {
 import { ChevronDownIcon } from '@vega-ui/icons';
 
 export default function SettingsForm() {
-  const [opened, setOpened] = useState<string[]>(['profile']);
+  const [expanded, setExpanded] = useState<string[]>(['profile']);
   const [submitted, setSubmitted] = useState('');
 
   const openSectionOf = (event: FormEvent<HTMLFormElement>) => {
@@ -120,7 +120,7 @@ export default function SettingsForm() {
     if (!item) return;
     const section = item.dataset.section;
     if (!section) return;
-    setOpened((current) => (current.includes(section) ? current : [...current, section]));
+    setExpanded((current) => (current.includes(section) ? current : [...current, section]));
   };
 
   const submit = (event: FormEvent<HTMLFormElement>) => {
@@ -131,7 +131,7 @@ export default function SettingsForm() {
 
   return (
     <form onSubmit={submit} onInvalidCapture={openSectionOf} onReset={() => setSubmitted('')} style={{ display: 'grid', gap: 'var(--spacing-12)', width: '100%', maxWidth: 480 }}>
-      <Accordion multiple opened={opened} onChangeOpened={(next) => setOpened(next ?? [])}>
+      <Accordion multiple expanded={expanded} onChangeExpanded={setExpanded}>
         <AccordionItem value='profile' data-section='profile'>
           <AccordionHeader>
             <AccordionTrigger>

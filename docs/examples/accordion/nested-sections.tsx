@@ -21,7 +21,7 @@ export default function NestedSections() {
   return (
     <section aria-labelledby='api-reference-title' style={{ width: '100%', maxWidth: 560 }}>
       <Heading id='api-reference-title' as='h2' size={5} fontWeight={600}>API reference</Heading>
-      <Accordion defaultOpened={['invoices']}>
+      <Accordion defaultExpanded={['invoices']}>
         <AccordionItem value='invoices'>
           <AccordionHeader as='h3'>
             <AccordionTrigger>

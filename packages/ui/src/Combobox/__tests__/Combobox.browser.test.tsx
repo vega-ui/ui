@@ -1,4 +1,5 @@
-import { FC, FormEvent, useState } from 'react';
+import { act, FC, FormEvent, useState } from 'react';
+import { renderToString } from 'react-dom/server';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, render, type RenderResult } from '@testing-library/react';
 import { server, userEvent } from 'vitest/browser';
@@ -247,6 +248,35 @@ describe('Combobox', () => {
   });
 
   describe('Accessibility', () => {
+    it('renders the own disabled and selected state of an option in the first commit and on the server', async () => {
+      const element = (
+        <Combobox defaultValue='banana'>
+          <ComboboxInput aria-label='Fruit' />
+          <ComboboxListbox aria-label='Fruits'>
+            <ListboxOption data-testid='apple' value='apple' disabled>Apple</ListboxOption>
+            <ListboxOption data-testid='banana' value='banana'>Banana</ListboxOption>
+          </ComboboxListbox>
+        </Combobox>
+      );
+      const server = document.createElement('div');
+      server.innerHTML = renderToString(element);
+      const records: MutationRecord[] = [];
+      const observer = new MutationObserver((changes) => records.push(...changes));
+      observer.observe(document.body, { subtree: true, attributes: true, attributeFilter: ['aria-disabled', 'aria-selected'] });
+      render(element);
+      await act(async () => { await Promise.resolve(); });
+      records.push(...observer.takeRecords());
+      const changed = records.map((record) => `${(record.target as Element).getAttribute('data-testid')} ${record.attributeName}`);
+      observer.disconnect();
+
+      for (const root of [server, document.body]) {
+        const attribute = (id: string, name: string) => root.querySelector(`[data-testid="${id}"]`)?.getAttribute(name);
+        expect(attribute('apple', 'aria-disabled')).toBe('true');
+        expect(attribute('banana', 'aria-selected')).toBe('true');
+      }
+      expect(changed).toEqual([]);
+    });
+
     it('connects the input to the list', async () => {
       const r = render(<ComboboxTest />);
 

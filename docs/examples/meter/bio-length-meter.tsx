@@ -43,7 +43,7 @@ export default function BioLengthMeter() {
           low={120}
           high={150}
           optimum={0}
-          valueText={`${bio.length} of ${limit} characters`}
+          aria-valuetext={`${bio.length} of ${limit} characters`}
           aria-label='Bio length'
           size='sm'
         >

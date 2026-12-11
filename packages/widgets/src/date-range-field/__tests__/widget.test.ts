@@ -8,7 +8,6 @@ type DateRangeFieldOptions = Parameters<typeof simulate<typeof dateRangeFieldWid
 
 const options = (overrides: Partial<DateRangeFieldOptions> = {}): DateRangeFieldOptions => ({
   format: 'dd.MM.yyyy',
-  separator: '.',
   rangeSeparator: ' – ',
   calendar: gregorianCalendar,
   today: '2026-01-15',

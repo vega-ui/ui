@@ -40,8 +40,8 @@ export default [
   },
   {
     keys: ['PageDown', 'PageUp'],
-    en: 'Moves the active option 10 options down or up, stopping at the last or first one.',
-    ru: 'Переносит активный вариант на 10 вариантов вниз или вверх, останавливаясь на последнем или первом.',
+    en: 'Moves the active option down or up by the options that fit in the visible height of the open list less one (10 when the list has no layout), stopping at the last or first one.',
+    ru: 'Переносит активный вариант вниз или вверх на число вариантов, которые помещаются в видимую высоту открытого списка, без одного (на 10, если у списка нет раскладки), останавливаясь на последнем или первом.',
     checks: [
       { example, steps: open, press: 'PageDown', before: [{ active: option('Billing') }], expect: [{ active: option('Customer success') }] },
       { example, steps: [...open, { press: 'End' }], press: 'PageUp', before: [{ active: option('Customer success') }], expect: [{ active: option('Billing') }] },

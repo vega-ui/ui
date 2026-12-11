@@ -22,6 +22,22 @@ Visual layout comes from composed grid and scroller parts rather than a dedicate
 
 Day-cell appearance comes from `GridItem` and calendar shared parts.
 
+## Day Attributes
+
+Besides the `aria-selected`, `aria-disabled`, and `data-range` of `Grid`, the day cells carry two attributes of their own:
+
+- `data-outside-month` — a day of another month shown by `includeOverflowDays`. The built-in look dims it with `opacity: var(--disabled-opacity)` while it is not selected; it keeps the hover and the pointer of any day.
+- `data-empty` — an empty cell around the month without `includeOverflowDays`. The built-in look takes it out of pointer events, so it has no hover.
+
+When a range or a week goes on into another month, the empty cells of the row where it crosses get `data-range="between"`, so the band runs to the end of the row (and from its start in the next month) instead of stopping at the last day. With `includeOverflowDays` the days of other months inside the range are selected days with their own `data-range`.
+
+```css
+.my-day-picker [data-outside-month]:not([aria-selected='true']) {
+  color: var(--label-tertiary);
+  opacity: 1;
+}
+```
+
 ## State And Variant Interaction
 
 - Selection, disabled, and active appearance primarily come from the underlying picker primitives.

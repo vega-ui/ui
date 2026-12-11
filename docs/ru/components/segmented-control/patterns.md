@@ -205,6 +205,7 @@ export default function ExclusiveSelectorInsideOverlays() {
 
 - Поставьте вертикальный `Separator` между элементами; он соседний элемент, а не часть сегмента.
 - Задайте корню `display: flex`, чтобы разделители выровнялись с элементами.
+- Передайте разделителям `aria-hidden`: в группе радиокнопок лежат только радиокнопки, и скринридер не должен озвучивать линию между вариантами.
 
 Компромиссы:
 
@@ -233,12 +234,12 @@ export default function WithSeparators() {
         <SegmentedControlItemInput />
         Newest
       </SegmentedControlItem>
-      <Separator orientation='vertical' style={{ height: '80%' }} />
+      <Separator orientation='vertical' aria-hidden style={{ height: '80%' }} />
       <SegmentedControlItem value='popular'>
         <SegmentedControlItemInput />
         Most popular
       </SegmentedControlItem>
-      <Separator orientation='vertical' style={{ height: '80%' }} />
+      <Separator orientation='vertical' aria-hidden style={{ height: '80%' }} />
       <SegmentedControlItem value='price'>
         <SegmentedControlItemInput />
         Price

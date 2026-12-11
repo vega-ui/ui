@@ -29,7 +29,7 @@ export interface CalendarInternalContextState {
 const defaultWidget = createCalendar()
 
 export const [CalendarProvider, useCalendarInternalContext] = createContext<CalendarInternalContextState>('CalendarContext', {
-  handle: createHandle(defaultWidget, { calendar: gregorianCalendar, today: undefined, min: undefined, max: undefined, isDisabled: () => false, selected: [], autoFocus: undefined, disabled: false, yearsPerPage: 12, granularity: 'day' }, { id: 'calendar' }),
+  handle: createHandle(defaultWidget, { calendar: gregorianCalendar, today: undefined, min: undefined, max: undefined, isDisabled: () => false, selected: [], autoFocus: undefined, disabled: false, yearsPerPage: 12, granularity: 'day', selection: 'single' }, { id: 'calendar' }),
   widget: defaultWidget,
   calendar: gregorianCalendar,
   locale: 'en-US',
@@ -45,7 +45,7 @@ export const [CalendarProvider, useCalendarInternalContext] = createContext<Cale
 })
 
 export interface CalendarContextState {
-  value: CalendarValue<CalendarSelection> | undefined
+  value: CalendarValue<CalendarSelection>
   focusedDate: string | undefined
   view: CalendarView
   selection: CalendarSelection
@@ -68,7 +68,7 @@ export interface CalendarContextState {
 type CalendarState = CalendarShape['__snapshot']
 
 const tracked = {
-  value: (state: CalendarState) => state.value as CalendarValue<CalendarSelection> | undefined,
+  value: (state: CalendarState) => state.value,
   focusedDate: (state: CalendarState) => state.focusedDate,
   min: (state: CalendarState) => state.options.min,
   max: (state: CalendarState) => state.options.max,

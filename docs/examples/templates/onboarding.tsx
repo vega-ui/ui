@@ -163,7 +163,7 @@ export default function Onboarding() {
             <Text size={2} style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>{`Step ${step + 1} of ${steps.length}`}</Text>
             <Text size={2} style={{ color: 'var(--label-secondary)' }}>{steps.join(' · ')}</Text>
           </div>
-          <Progress value={step + 1} max={steps.length} valueText={`Step ${step + 1} of ${steps.length}: ${steps[step]}`} aria-label='Setup progress'>
+          <Progress value={step + 1} max={steps.length} aria-valuetext={`Step ${step + 1} of ${steps.length}: ${steps[step]}`} aria-label='Setup progress'>
             <ProgressTrack />
           </Progress>
         </div>

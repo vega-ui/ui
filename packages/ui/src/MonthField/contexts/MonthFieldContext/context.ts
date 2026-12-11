@@ -20,7 +20,6 @@ export const [MonthFieldProvider, useMonthFieldContext] = createContext<MonthFie
   handle: createHandle(dateFieldWidget, {
     type: 'month',
     format: 'MM.yyyy',
-    separator: '.',
     calendar: gregorianCalendar,
     today: undefined,
     min: undefined,

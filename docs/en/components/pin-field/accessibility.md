@@ -26,6 +26,7 @@
 
 - `PinFieldInput` keeps the field accessible to assistive technology and browser autofill.
 - Visible slots are presentation for the segmented view of the same value.
+- `PinFieldSeparator` is `aria-hidden`: the dash between groups is not announced.
 
 ## Form Semantics
 

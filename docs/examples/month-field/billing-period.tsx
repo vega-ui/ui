@@ -53,7 +53,7 @@ export default function BillingPeriod() {
     <div style={{ display: 'grid', gap: 'var(--spacing-8)', width: '100%', maxWidth: 320 }}>
       <div style={{ display: 'grid', gap: 'var(--spacing-3)' }}>
         <Label htmlFor='statement-month'>Statement month</Label>
-        <MonthField format='MM.yyyy' separator='.' max={monthStart(0)} value={month} onChangeValue={setMonth}>
+        <MonthField format='MM.yyyy' max={monthStart(0)} value={month} onChangeValue={setMonth}>
           <MonthFieldInput id='statement-month' placeholder='mm.yyyy' />
           <Popover placement='bottom-end'>
             <PopoverTrigger asChild>

@@ -102,7 +102,7 @@ export function MyAccordionItem({ summary, children, ...props }: MyAccordionItem
 
 export default function Recipe() {
   return (
-    <Accordion defaultOpened={['shipping']} style={{ width: '100%' }}>
+    <Accordion defaultExpanded={['shipping']} style={{ width: '100%' }}>
       <MyAccordionItem value='shipping' summary='Shipping'>Orders ship in 2–5 business days.</MyAccordionItem>
       <MyAccordionItem value='returns' summary='Returns'>Return any item within 30 days of delivery.</MyAccordionItem>
     </Accordion>
@@ -155,7 +155,7 @@ export default function Recipe() {
 - `multiple={false}` означает, что новый открытый элемент заменяет текущий открытый.
 - Даже при богатом содержимом триггера вся его ширина должна оставаться кликабельной.
 - Собственные обёртки вокруг триггеров или содержимого должны сохранять контракт композиции корня.
-- Свёрнутое содержимое остаётся смонтированным с `hidden="until-found"`: поиск по странице находит его текст и открывает пункт без анимации высоты. Раскрытие окончательное: `onChangeOpened` сообщает о нём, и контролирующий родитель, который оставил прежний `opened`, пункт не закрывает; пункт закрывается, только когда родитель передаёт новый `opened`.
+- Свёрнутое содержимое остаётся смонтированным с `hidden="until-found"`: поиск по странице находит его текст и открывает пункт без анимации высоты. Раскрытие окончательное: `onChangeExpanded` сообщает о нём, и контролирующий родитель, который оставил прежний `expanded`, пункт не закрывает; пункт закрывается, только когда родитель передаёт новый `expanded`.
 
 ## Частые ошибки
 

@@ -42,13 +42,13 @@ export default function IncompleteHexColor() {
       <div style={{ display: 'grid', gap: 'var(--spacing-3)' }}>
         <Label htmlFor='tag-color'>Tag color</Label>
         <ColorField>
-          <Popover role='dialog' placement='bottom-start'>
+          <Popover placement='bottom-start'>
             <PopoverTrigger asChild>
               <ColorFieldTrigger square aria-label='Choose tag color'>
                 <ColorSwatch size='xs' />
               </ColorFieldTrigger>
             </PopoverTrigger>
-            <PopoverContent aria-label='Choose tag color'>
+            <PopoverContent role='dialog' aria-label='Choose tag color'>
               <ColorSwatchPicker name='tag-color-preset' aria-label='Tag colors' size='sm'>
                 {presets.map(({ name, value }) => <ColorSwatchPickerItem key={value} value={value} aria-label={name} />)}
               </ColorSwatchPicker>

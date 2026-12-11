@@ -34,7 +34,7 @@ A [TextField](../text-field/) whose `TextFieldInput` is inside a `ToolbarItem`. 
 
 ### `Separator`
 
-The [Separator](../separator/) component, a `role="separator"` line between groups of items. A vertical separator that is a direct child of the toolbar stretches to its height.
+The [Separator](../separator/) component, an `<hr>` line between groups of items. A vertical separator that is a direct child of the toolbar stretches to its height.
 
 ## Composition Order
 

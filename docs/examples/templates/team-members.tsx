@@ -272,7 +272,7 @@ export default function TeamMembers() {
           <Text id={`${id}-seats`} size={3} fontWeight={500}>Seats</Text>
           <Text size={2} style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>{`${used} of ${SEATS} seats used`}</Text>
         </div>
-        <Meter value={used} max={SEATS} high={SEATS - 1} valueText={`${used} of ${SEATS} seats used`} aria-labelledby={`${id}-seats`}>
+        <Meter value={used} max={SEATS} high={SEATS - 1} aria-valuetext={`${used} of ${SEATS} seats used`} aria-labelledby={`${id}-seats`}>
           <MeterTrack />
         </Meter>
         <Text size={2} style={{ color: 'var(--label-secondary)' }}>

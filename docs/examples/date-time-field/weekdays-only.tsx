@@ -48,7 +48,7 @@ export default function WeekdaysOnly() {
       <div style={{ display: 'grid', gap: 'var(--spacing-3)' }}>
         <Label htmlFor='office-meeting'>Office meeting</Label>
         <DateTimeField
-          dateFormat='dd.MM.yyyy'
+          format='dd.MM.yyyy, HH:mm'
           disabledDates={isWeekend}
         >
           <DateTimeFieldInput

@@ -2,8 +2,44 @@
 
 ## Labeling
 
-- The visible title and description should provide a clear checkbox label.
-- Because the card renders as a labeled surface, the whole card should contribute to the accessible name and intent.
+- The root is a `<label>`, so like a native label the whole card text, title and description together, is the accessible name of the checkbox.
+- Every part inside the card renders a `<span>`: a label holds phrasing content only. `CheckboxCardTitle` is not a heading, so the cards add nothing to heading navigation. Put a heading above the group of cards when the group needs one.
+- For a short name with the description announced separately, point `aria-labelledby` of `CheckboxCardControlInput` at the title and `aria-describedby` at the description:
+
+```tsx
+import { useId } from 'react';
+import {
+  CheckboxCard,
+  CheckboxCardContent,
+  CheckboxCardControl,
+  CheckboxCardControlInput,
+  CheckboxCardDescription,
+  CheckboxCardTitle,
+  CheckboxCheckedIcon,
+  CheckboxIndicator,
+} from '@vega-ui/react';
+import { CheckIcon } from '@vega-ui/icons';
+
+function BackupsCard() {
+  const titleId = useId();
+  const descriptionId = useId();
+
+  return (
+    <CheckboxCard>
+      <CheckboxCardContent>
+        <CheckboxCardTitle id={titleId}>Daily backups</CheckboxCardTitle>
+        <CheckboxCardDescription id={descriptionId}>Snapshots are kept for 30 days.</CheckboxCardDescription>
+      </CheckboxCardContent>
+      <CheckboxCardControl>
+        <CheckboxCardControlInput name='backups' aria-labelledby={titleId} aria-describedby={descriptionId} />
+        <CheckboxIndicator>
+          <CheckboxCheckedIcon><CheckIcon strokeWidth={4} /></CheckboxCheckedIcon>
+        </CheckboxIndicator>
+      </CheckboxCardControl>
+    </CheckboxCard>
+  );
+}
+```
 
 ## Keyboard Behavior
 

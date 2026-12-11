@@ -18,11 +18,11 @@ Use `ColorPicker` when the picker must look the same in every browser, sit inlin
 
 Use a native `<input type="color">` when the browser's own dialog is enough.
 
-Main trade-off: the native input brings the platform dialog for free, but its look differs in every browser; `ColorPicker` uses the same value format and the same `alpha` and `colorspace` options, with parts you compose.
+Main trade-off: the native input brings the platform dialog for free, but its look differs in every browser; `ColorPicker` uses the same `alpha` and `colorspace` options and the same value format, except a color with alpha in sRGB, which stays `#rrggbbaa` where the native input gives `color(srgb r g b / a)`, with parts you compose.
 
 | Native `<input type="color">` | `ColorPicker` |
 | --- | --- |
-| `value`, `defaultValue` | `value`, `defaultValue`, in the same format |
+| `value`, `defaultValue` | `value`, `defaultValue`, in the same format, but `#rrggbbaa` for an sRGB color with alpha |
 | `input` and `change` events | `onChangeValue` |
 | `alpha` attribute | `alpha` prop |
 | `colorspace` attribute | `colorSpace` prop |

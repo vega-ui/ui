@@ -4,7 +4,7 @@ import { colorOf, colorValueOf, colorWidget, isSameColorValue, SET_COLOR_CHANNEL
 
 type ColorOptions = Parameters<typeof simulate<typeof colorWidget.shape>>[1]
 
-const simulateColor = (options: Partial<ColorOptions> = {}) => simulate(colorWidget, { alpha: false, colorSpace: 'srgb', ...options } as ColorOptions)
+const simulateColor = (options: Partial<ColorOptions> = {}) => simulate(colorWidget, { alpha: false, colorSpace: 'limited-srgb', ...options } as ColorOptions)
 
 describe('Critical User Paths', () => {
   it('sets a color as HSB and reports it as a lowercase hex, like a native color input', () => {
@@ -46,7 +46,7 @@ describe('Edge Cases', () => {
     expect(onChangeValue).toHaveBeenLastCalledWith('')
     expect(Math.round(colorOf(widget.state).hue)).toBe(217)
 
-    const format = { alpha: false, colorSpace: 'srgb' } as const
+    const format = { alpha: false, colorSpace: 'limited-srgb' } as const
     expect(isSameColorValue('', '', format)).toBe(true)
     expect(isSameColorValue('', '#000000', format)).toBe(false)
   })
@@ -64,7 +64,7 @@ describe('Edge Cases', () => {
   it('shows black for a value the parent sets that is not a color, also after a change', () => {
     const widget = simulateColor({ value: '#ff0000' })
 
-    widget.send(SET_COLOR_CHANNELS, { to: { hue: 217 } }).setOptions({ alpha: false, colorSpace: 'srgb', value: 'nope' })
+    widget.send(SET_COLOR_CHANNELS, { to: { hue: 217 } }).setOptions({ alpha: false, colorSpace: 'limited-srgb', value: 'nope' })
     expect(colorValueOf(widget.state)).toBe('#000000')
   })
 
@@ -100,7 +100,7 @@ describe('Edge Cases', () => {
   it('follows a value the parent sets instead of the color last set', () => {
     const widget = simulateColor({ value: '#ff0000' })
 
-    widget.send(SET_COLOR_CHANNELS, { to: { hue: 120 } }).setOptions({ alpha: false, colorSpace: 'srgb', value: '#ff0000' })
+    widget.send(SET_COLOR_CHANNELS, { to: { hue: 120 } }).setOptions({ alpha: false, colorSpace: 'limited-srgb', value: '#ff0000' })
     expect(colorOf(widget.state).hue).toBe(0)
   })
 
@@ -108,6 +108,6 @@ describe('Edge Cases', () => {
     const widget = simulateColor({ colorSpace: 'display-p3', defaultValue: '' })
 
     widget.send(SET_COLOR_VALUE, { to: '#ff0000' })
-    expect(widget.state.value).toBe('color(display-p3 0.9175 0.2003 0.1386)')
+    expect(widget.state.value).toBe('color(display-p3 0.917488 0.200287 0.138561)')
   })
 })

@@ -107,14 +107,18 @@ export const tagListWidget = defineWidget({
   output: {
     root: tagListShape.part(() => [] as const, () => ({ role: 'toolbar' })),
     tag: tagListShape.part(
-      (state, key) => [tabStopOf(state) === key, state.collection.disabled.has(key)] as const,
+      (state, key, data?: TagData) => [tabStopOf(state) === key, data?.disabled ?? state.collection.disabled.has(key)] as const,
       ([focusable, disabled]) => ({ tabIndex: focusable ? 0 : -1, 'aria-disabled': disabled || undefined }),
     ),
   },
 })
 ```
 
-A part is a selector and a renderer. The selector lists what the part reads as a tuple, and the renderer builds the attributes from that tuple only. A tag renders again only when its tuple changes, so an arrow press renders two tags, not all of them. `tabStopOf` is derived, not stored: the tab stop is the active tag when it can take the focus, otherwise the first one, so the server HTML has a tab stop before anything is focused.
+A part is a selector and a renderer. The selector lists what the part reads as a tuple, and the renderer builds the attributes from that tuple only. A tag renders again only when its tuple changes, so an arrow press renders two tags, not all of them. `tabStopOf` is derived, not stored: the tab stop is the active tag when it can take the focus, otherwise the first one, so a tag holds it before anything is focused.
+
+An item registers once its element is in the DOM, after the first commit. So the selector also gets the data of the item that renders the part, the same data the item registers: a tag reads its own `disabled` from it, and the first commit and the server HTML already carry `aria-disabled`. Without that data, like when the adapter writes a channel, the selector reads the registered one.
+
+Before any item registers, a roving widget gives the tab stop from that data only to the item of its value: the selected tab, the active page, the checked toggle or the selected tree item whose groups are open, and with several values to the item of the first one. The toggle group, the tabs, the page control and the tree do this, so with a value the server HTML and the first commit have the same tab stop as the registered items. Without a value no item holds the tab stop until the items register: the order of the items is known only from the DOM, which the registry sorts by, not from the order a framework renders them in. The React adapter subscribes in a layout effect, so the output a registration changes is rendered before the browser paints.
 
 ### 5. Invariants
 
@@ -195,8 +199,9 @@ export const TagList = ({ onRemove, children, ...props }: TagListProps) => {
 
 export const Tag = ({ value, disabled = false, children, ...props }: TagProps) => {
   const handle = useContext(TagListContext)!
-  const ref = useItem(handle, value, { label: children, disabled })
-  const attrs = useOutput(handle, tagListWidget.output.tag, value)
+  const data = { label: children, disabled }
+  const ref = useItem(handle, value, data)
+  const attrs = useOutput(handle, tagListWidget.output.tag, value, data)
 
   return <span ref={ref} {...handle.merge(attrs, props)}>{children}</span>
 }
@@ -204,7 +209,7 @@ export const Tag = ({ value, disabled = false, children, ...props }: TagProps) =
 
 - `useWidget(widget, options, widgetEnvironment)` creates the widget once and passes it the options on every render. The options are a function of the registered items here: the tags come from the DOM in document order, as `{ key, data }` entries.
 - `useItem(handle, key, data)` registers an item element with its data.
-- `useOutput(handle, part, key)` renders a part and subscribes to it, so a tag re-renders only when its attributes change.
+- `useOutput(handle, part, key, data)` renders a part and subscribes to it, so a tag re-renders only when its attributes change. The item passes the data it registers, so its own state is right from the first commit.
 - `handle.listen(attrs, props)` merges the output, the user's props and the listeners of the root. `handle.merge(attrs, props)` merges without listeners, for a part inside the root.
 - The user's handlers run first: `event.preventDefault()` in an `onKeyDown` of the user stops the widget.
 
@@ -224,6 +229,7 @@ The full list of every function and payload is in the [README of `@vega-ui/core`
 | `owns: { x: controlled(fallback, initial) }` | The parent when it passes `x`, the widget otherwise; changes call `onChangeX` | `value`, `active`, `open` |
 | `internal: { x: internal(fallback) }` | The widget only | the typeahead buffer, the anchor of a selection |
 | `observes: { x: matching(part, selector) }` | The browser, read before every dispatch | `shown: matching('listbox', ':popover-open')` |
+| `observes: { x: attributeOf(part, name) }` | The browser, read before every dispatch and again when the attribute changes on a root or inside it | `role: attributeOf('content', 'role')` |
 | `observes: { x: reading(read, fallback) }` | Something outside the page, read the same way | whether a group of tooltips is warm |
 | `follows` | Names of options whose change arrives as `lifecycle.options` | the page a scroller follows |
 | `parts` | Names of the elements actions reach besides the items | `['combobox', 'listbox']` |
@@ -368,7 +374,7 @@ The React adapter in `packages/ui/src/internals/widget` wraps it: `useWidget` cr
 A fragment is a step any widget composes, generic over the key and the fields it needs. It never knows about other fragments.
 
 - `roving`, `selection` and `typeahead` take a `collection` reader for when they walk other items than `state.collection`, like the visible items of a tree.
-- `roving({ active, strategy, hover, page, wrap })` moves the active key with `nav`, Home, End, PageUp and PageDown, with `pointer.down` and, with `hover`, under the pointer. `strategy: 'focus'` moves the DOM focus, `'activedescendant'` keeps the focus on the root and reveals the active item.
+- `roving({ active, strategy, hover, page, pageIn, wrap })` moves the active key with `nav`, Home, End, PageUp and PageDown, with `pointer.down` and, with `hover`, under the pointer. `strategy: 'focus'` moves the DOM focus, `'activedescendant'` keeps the focus on the root and reveals the active item. `page` is the number of items PageUp and PageDown move by; with `pageIn`, the name of the scrolling part, they first `measure` it and move by the items that fit in its visible height less one, like a native `select` with `size`, and by `page` when nothing could be measured.
 - `selection({ value, active, anchor, mode, strategy, keys })` follows the APG selection model in `single`, `multiple` and `range` modes, in one or two dimensions. The returned step carries verbs for the widget's own steps: `isSelected`, `toggle`, `extend`, `selectAll`.
 - `typeahead({ active, typed, strategy, enabled, delay })` finds an item by its typed letters.
 - `createGridLayout(...)`, `gridNeighbor(...)` and `gridBetween(...)` lay out and walk a grid of cells.

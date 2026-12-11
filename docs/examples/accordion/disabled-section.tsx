@@ -13,7 +13,7 @@ import { ChevronDownIcon } from '@vega-ui/icons';
 export default function DisabledSection() {
   return (
     <div style={{ width: '100%', maxWidth: 560 }}>
-      <Accordion defaultOpened={['password']}>
+      <Accordion defaultExpanded={['password']}>
         <AccordionItem value='password'>
           <AccordionHeader>
             <AccordionTrigger>

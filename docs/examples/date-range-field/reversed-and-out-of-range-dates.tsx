@@ -50,7 +50,6 @@ export default function ReversedAndOutOfRangeDates() {
         <Label htmlFor='campaign-dates'>Campaign dates</Label>
         <DateRangeField
           format='dd.MM.yyyy'
-          separator='.'
           rangeSeparator=' - '
           min={FIRST_DAY}
           max={LAST_DAY}

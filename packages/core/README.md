@@ -115,7 +115,7 @@ export const listbox = defineWidget({
 })
 ```
 
-The steps run in order and the first answer wins. A part declares what it reads with a selector; the widget renders it again only when one of those values changes.
+The steps run in order and the first answer wins. A part declares what it reads with a selector; the widget renders it again only when one of those values changes. The selector of an item part gets the data of the item as a third argument, `select(state, key, data)`, when the caller of `render(part, key, data)` passes it: an item registers its element after the framework committed it, so the item passes the data it is about to register, and its own state, like `aria-disabled`, is right in the first render and on the server. Without it the selector reads the registered data.
 
 A part may carry two more channels, each with a selector of its own, that the DOM adapter writes itself, without a render of the framework:
 

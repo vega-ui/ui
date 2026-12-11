@@ -60,6 +60,7 @@ const ELEMENT_TAGS: Record<string, string> = {
   FieldSet: '<fieldset>',
   Form: '<form>',
   Heading: '<h1>–<h6>',
+  HR: '<hr>',
   Image: '<img>',
   Input: '<input>',
   Label: '<label>',

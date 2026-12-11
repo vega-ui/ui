@@ -72,7 +72,7 @@ import { CalendarIcon, ChevronLeftIcon, ChevronRightIcon } from '@vega-ui/icons'
 
 export default function MinimalComposition() {
   return (
-    <DateTimeField dateFormat='dd.MM.yyyy' style={{ width: '100%', maxWidth: 320 }}>
+    <DateTimeField format='dd.MM.yyyy, HH:mm' style={{ width: '100%', maxWidth: 320 }}>
       <DateTimeFieldInput aria-label='Starts at' />
       <Popover placement='bottom-end'>
         <PopoverTrigger asChild>
@@ -188,7 +188,7 @@ interface MyDateTimeFieldProps extends DateTimeFieldProps {
 }
 
 export function MyDateTimeField({ id, name, pickerLabel, previousLabel, nextLabel, timeLabel, hoursLabel, minutesLabel, secondsLabel, ...props }: MyDateTimeFieldProps) {
-  const seconds = props.timeFormat === 'HH:mm:ss';
+  const seconds = props.format.includes('ss');
   const timeLabelId = useId();
   const timeButtonId = useId();
 
@@ -272,9 +272,7 @@ export default function Recipe() {
       <MyDateTimeField
         id={id}
         name='startsAt'
-        dateFormat='dd.MM.yyyy'
-        dateSeparator='.'
-        separator=', '
+        format='dd.MM.yyyy, HH:mm'
         defaultValue='2026-07-15T18:30'
         pickerLabel='Choose webinar date and time'
         previousLabel='Previous month'
@@ -314,7 +312,7 @@ export default function Recipe() {
 
 - Input-only versus input-plus-calendar composition
 - Minute-only versus second-level time formatting
-- Constraint-driven scheduling through `min`, `max`, `disabledDates`, and `timeStep`
+- Constraint-driven scheduling through `min`, `max`, `disabledDates`, and `step`
 
 ## Related Docs
 

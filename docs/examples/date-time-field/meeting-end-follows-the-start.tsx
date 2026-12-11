@@ -77,7 +77,7 @@ export default function MeetingTimes() {
       <FieldsetLegend>Meeting</FieldsetLegend>
       <div style={{ display: 'grid', gap: 'var(--spacing-3)' }}>
         <Label htmlFor='meeting-start'>Starts</Label>
-        <DateTimeField dateFormat='dd.MM.yyyy' timeStep={15} value={start} onChangeValue={changeStart}>
+        <DateTimeField format='dd.MM.yyyy, HH:mm' step={900} value={start} onChangeValue={changeStart}>
           <DateTimeFieldInput id='meeting-start' placeholder='dd.mm.yyyy, hh:mm' />
           <Popover placement='bottom-end'>
             <PopoverTrigger asChild>
@@ -129,8 +129,8 @@ export default function MeetingTimes() {
       <div style={{ display: 'grid', gap: 'var(--spacing-3)' }}>
         <Label htmlFor='meeting-end'>Ends</Label>
         <DateTimeField
-          dateFormat='dd.MM.yyyy'
-          timeStep={15}
+          format='dd.MM.yyyy, HH:mm'
+          step={900}
           min={start}
           value={end}
           onChangeValue={setEnd}

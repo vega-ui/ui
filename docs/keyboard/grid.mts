@@ -25,8 +25,8 @@ const rentPlannedInput = { role: 'textbox', name: 'Rent planned' };
 export default [
   {
     keys: ['ArrowRight', 'ArrowLeft'],
-    en: 'Moves the focus to the next or previous cell in the row. Follows the text direction: in right-to-left, → moves to the previous cell. Stops at the row edge unless `wrap` is set. Disabled cells stay reachable; excluded cells are skipped.',
-    ru: 'Переносит фокус на следующую или предыдущую ячейку строки. Следует направлению текста: в right-to-left → ведёт к предыдущей ячейке. Останавливается на краю строки, если не задан `wrap`. Отключённые ячейки остаются достижимыми, исключённые пропускаются.',
+    en: 'Moves the focus to the next or previous cell in the row. Follows the text direction: in right-to-left, → moves to the previous cell. Stops at the row edge unless `wrap` is set. Disabled cells stay reachable; a plain element in place of a cell is skipped.',
+    ru: 'Переносит фокус на следующую или предыдущую ячейку строки. Следует направлению текста: в right-to-left → ведёт к предыдущей ячейке. Останавливается на краю строки, если не задан `wrap`. Отключённые ячейки остаются достижимыми, обычный элемент на месте ячейки пропускается.',
     checks: [
       { example, steps: [{ focus: design }], press: 'ArrowRight', expect: [{ focused: build }] },
       { example, steps: [{ focus: build }], press: 'ArrowLeft', expect: [{ focused: design }] },
@@ -130,8 +130,8 @@ export default [
   },
   {
     keys: ['Control+A'],
-    en: 'With `selection=\'multiple\'`, selects every enabled cell that is not excluded. Command+A on macOS. A `range` selection has two ends picked by the user, so it does not select all.',
-    ru: 'При `selection=\'multiple\'` выбирает все включённые и не исключённые ячейки. На macOS — Command+A. У выбора `range` два конца, которые выбирает пользователь, поэтому «выбрать всё» в нём нет.',
+    en: 'With `selection=\'multiple\'`, selects every enabled cell. Command+A on macOS. A `range` selection has two ends picked by the user, so it does not select all.',
+    ru: 'При `selection=\'multiple\'` выбирает все включённые ячейки. На macOS — Command+A. У выбора `range` два конца, которые выбирает пользователь, поэтому «выбрать всё» в нём нет.',
     checks: [
       { example: multiple, steps: [{ focus: cell('Mon Morning') }], press: 'Control+A', before: [{ attr: 'aria-selected', of: cell('Fri Evening'), is: 'false' }], expect: [{ attr: 'aria-selected', of: cell('Mon Morning'), is: 'true' }, { attr: 'aria-selected', of: cell('Fri Evening'), is: 'true' }] },
     ],

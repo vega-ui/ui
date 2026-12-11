@@ -6,7 +6,7 @@
 
 ## Summary
 
-`Listbox` is an always visible list to choose one or several options from, like a native `select` with `size`. The focus stays on the list, which points to the active option with `aria-activedescendant`.
+`Listbox` is an always visible list to choose one or several options from, like a native `select` with `size`. The focus stays on the list, which points to the active option with `aria-activedescendant`. As in the native one, without `multiple` the arrow keys, `Home`, `End`, `Page Up`, `Page Down` and typeahead select the option they move to.
 
 ## Imports
 

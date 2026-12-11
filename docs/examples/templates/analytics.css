@@ -11,6 +11,13 @@
   grid-auto-columns: minmax(0, 1fr);
 }
 
+.analyticsHeatmap [role='columnheader'],
+.analyticsHeatmap [role='rowheader'] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
 .analyticsHeatmap [role='rowheader'] {
   justify-content: flex-start;
 }

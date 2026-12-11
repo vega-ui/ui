@@ -18,14 +18,14 @@ function getMonthEnd(monthStart: string) {
 }
 
 export default function ReportPeriod() {
-  const [period, setPeriod] = useState<string[]>([]);
+  const [period, setPeriod] = useState<[string, string]>(['', '']);
   const [missing, setMissing] = useState(false);
   const [query, setQuery] = useState('');
   const hintId = useId();
 
   const [from, to] = period;
 
-  const change = (next: string[]) => {
+  const change = (next: [string, string]) => {
     setPeriod(next);
     setMissing(false);
   };
@@ -43,7 +43,7 @@ export default function ReportPeriod() {
   };
 
   const reset = () => {
-    setPeriod([]);
+    setPeriod(['', '']);
     setMissing(false);
     setQuery('');
   };
@@ -69,7 +69,7 @@ export default function ReportPeriod() {
           {missing ? 'Pick the first and the last month of the period.' : 'Pick the first and the last month.'}
         </HelperText>
       </Fieldset>
-      <input type='hidden' name='from' value={from ?? ''} />
+      <input type='hidden' name='from' value={from} />
       <input type='hidden' name='to' value={to ? getMonthEnd(to) : ''} />
       <div style={{ display: 'flex', gap: 'var(--spacing-4)' }}>
         <Button type='submit'>Build report</Button>

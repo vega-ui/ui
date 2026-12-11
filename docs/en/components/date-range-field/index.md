@@ -68,7 +68,7 @@ import { CalendarIcon, ChevronLeftIcon, ChevronRightIcon } from '@vega-ui/icons'
 
 export default function MinimalComposition() {
   return (
-    <DateRangeField format='dd.MM.yyyy' separator='.' style={{ width: '100%', maxWidth: 320 }}>
+    <DateRangeField format='dd.MM.yyyy' style={{ width: '100%', maxWidth: 320 }}>
       <DateRangeFieldInput aria-label='Trip dates' />
       <Popover placement='bottom-end'>
         <PopoverTrigger asChild>
@@ -235,7 +235,6 @@ export default function Recipe() {
         id={id}
         name='stay'
         format='dd.MM.yyyy'
-        separator='.'
         defaultValue={['2026-07-10', '2026-07-14']}
         calendarLabel='Choose stay dates'
         previousLabel='Previous month'

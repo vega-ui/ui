@@ -9,11 +9,11 @@ import { eraseKey, GridProvider } from '../Grid/contexts'
 import { FOCUS, GridEntry } from '@vega-ui/widgets/grid';
 import style from './style.module.css';
 import { Slot } from '../Slot';
-import { createPeriodPicker, monthRules, PeriodValue } from '@vega-ui/widgets/dates'
+import { CalendarValue, createPeriodPicker, monthRules, PeriodValue } from '@vega-ui/widgets/dates'
 import { useToday } from '../internals/calendar';
 import { MonthPickerProvider } from './contexts';
 
-export interface MonthPickerProps<SelectionMode extends GridSelection = 'single'> extends Omit<GridProps<string, SelectionMode>, 'active' | 'defaultActive' | 'onChangeActive' | 'apiRef' | 'disabled'> {
+export interface MonthPickerProps<SelectionMode extends GridSelection = 'single'> extends Omit<GridProps<string, SelectionMode>, 'active' | 'defaultActive' | 'onChangeActive' | 'apiRef' | 'value' | 'defaultValue' | 'onChangeValue'> {
   /**
    * Ref to the grid’s imperative API, with `YYYY-MM-DD` keys.
    * - `focus(date?)` — moves focus to the month of this date, or to the tab stop without one; a month that is not rendered yet takes focus as soon as it renders
@@ -81,9 +81,30 @@ export interface MonthPickerProps<SelectionMode extends GridSelection = 'single'
   /**
    * Disabled dates, marked with `aria-disabled`: they cannot be selected, and
    * keyboard navigation skips them like the dates outside `min` and `max`.
+   * A cell with its own `disabled` is skipped the same way.
    * Can be a function `(date) => boolean`, an array of `YYYY-MM-DD` dates, or a single date.
    */
   disabledDates?: GridKeys<string>
+
+  /**
+   * Controlled selection value, shaped by the `selection` mode; all dates are `YYYY-MM-DD` strings:
+   * - 'single'   — a string, `''` when nothing is selected
+   * - 'multiple' — an array of strings
+   * - 'range'    — a `[start, end]` tuple with `start` not after `end`, `''` marks an unset bound
+   *
+   * Malformed or non-existent dates are treated as unselected.
+   */
+  value?: CalendarValue<SelectionMode>
+
+  /**
+   * Uncontrolled initial selection value, shaped by the `selection` mode.
+   */
+  defaultValue?: CalendarValue<SelectionMode>
+
+  /**
+   * Fires when the user changes the selection, with the value shaped by the `selection` mode.
+   */
+  onChangeValue?(value: CalendarValue<SelectionMode>): void
 }
 
 /**
@@ -110,7 +131,6 @@ export const MonthPicker = <SelectionMode extends GridSelection = 'single'>({
   apiRef,
   cells,
   wrap = 'horizontal',
-  exclude,
   getNextKey,
   disabledDates,
   readOnly,
@@ -137,10 +157,9 @@ export const MonthPicker = <SelectionMode extends GridSelection = 'single'>({
     entries,
     cells,
     wrap,
-    exclude,
     getNextKey,
     selection,
-    disabled: disabledDates,
+    disabledDates,
     readOnly,
     value,
     defaultValue,

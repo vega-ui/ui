@@ -77,7 +77,7 @@ export default function StayDates() {
       <FieldsetLegend>Stay</FieldsetLegend>
       <div style={{ display: 'grid', gap: 'var(--spacing-3)' }}>
         <Label htmlFor='check-in'>Check-in</Label>
-        <DateField format='dd.MM.yyyy' separator='.' value={checkIn} onChangeValue={changeCheckIn}>
+        <DateField format='dd.MM.yyyy' value={checkIn} onChangeValue={changeCheckIn}>
           <DateFieldInput id='check-in' placeholder='dd.mm.yyyy' />
           <Popover placement='bottom-end'>
             <PopoverTrigger asChild>
@@ -130,7 +130,6 @@ export default function StayDates() {
         <Label htmlFor='check-out'>Check-out</Label>
         <DateField
           format='dd.MM.yyyy'
-          separator='.'
           min={checkOutMin}
           value={checkOut}
           onChangeValue={setCheckOut}

@@ -47,6 +47,13 @@ const tabStopOf = (state: TabsSnapshot) => {
   return collection.first(state.collection)
 }
 
+const isTabStop = (state: TabsSnapshot, key: string, data?: TabsItemData) => {
+  if (state.collection.order.length > 0) return tabStopOf(state) === key
+  if (data === undefined || data.disabled) return false
+
+  return selectedOf(state) === key
+}
+
 const pressing = listening<TabsSnapshot>([pointer.press], (state, input) => {
   if (!input.is(pointer.press) || input.key === undefined || !collection.isNavigable(state.collection, input.key)) return undefined
 
@@ -72,7 +79,7 @@ const revealing = listening<TabsSnapshot>([browser.reveal], (state, input) => {
 })
 
 export const tabPart = tabsShape.part(
-  (state, key) => [idOf(state, 'tab', key), idOf(state, 'panel', key), selectedOf(state) === key, tabStopOf(state) === key] as const,
+  (state, key, data?: TabsItemData) => [idOf(state, 'tab', key), idOf(state, 'panel', key), selectedOf(state) === key, isTabStop(state, key, data)] as const,
   ([id, panelId, selected, stop]) => ({ id, role: 'tab', 'aria-selected': selected, 'aria-controls': panelId, tabIndex: stop ? 0 : -1 }),
 )
 

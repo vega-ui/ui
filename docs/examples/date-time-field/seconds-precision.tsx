@@ -44,8 +44,7 @@ export default function SecondsPrecision() {
       <div style={{ display: 'grid', gap: 'var(--spacing-3)' }}>
         <Label htmlFor='logged-at'>Log entry time</Label>
         <DateTimeField
-          dateFormat='dd.MM.yyyy'
-          timeFormat='HH:mm:ss'
+          format='dd.MM.yyyy, HH:mm:ss'
           min='2026-07-01T00:00:00'
           value={loggedAt}
           onChangeValue={setLoggedAt}

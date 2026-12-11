@@ -6,7 +6,7 @@ import { PICK_VALUE, timeFieldWidget } from '../widget'
 
 type TimeFieldOptions = Parameters<typeof simulate<typeof timeFieldWidget.shape>>[1]
 
-const options = (overrides: Partial<TimeFieldOptions> = {}): TimeFieldOptions => ({ format: 'HH:mm', min: undefined, max: undefined, step: 1, ...overrides })
+const options = (overrides: Partial<TimeFieldOptions> = {}): TimeFieldOptions => ({ format: 'HH:mm', min: undefined, max: undefined, step: undefined, ...overrides })
 
 const simulateTime = (overrides: Partial<TimeFieldOptions> = {}) => simulate(timeFieldWidget, options(overrides), { orientation: 'horizontal' })
 
@@ -118,13 +118,25 @@ describe('Edge Cases', () => {
   })
 
   it('offers the minutes of the wheel by the step, also the off-step minute of the time, and disables the times outside min and max', () => {
-    const bounds = { min: '09:20', max: '17:00', step: 15, seconds: false }
+    const bounds = { min: '09:15', max: '17:00', step: 900, seconds: false }
     const disabledOf = (unit: 'hour' | 'minute', time: string) => getTimeWheelOptions(unit, time, bounds).filter((option) => option.disabled).map((option) => option.value)
 
     expect(getTimeWheelOptions('minute', '10:07', bounds).map((option) => option.value)).toEqual(['00', '07', '15', '30', '45'])
     expect(disabledOf('hour', '10:00')).toEqual(['00', '01', '02', '03', '04', '05', '06', '07', '08', '18', '19', '20', '21', '22', '23'])
-    expect(disabledOf('minute', '09:30')).toEqual(['00', '15'])
+    expect(disabledOf('minute', '09:30')).toEqual(['00'])
     expect(disabledOf('minute', '17:00')).toEqual(['15', '30', '45'])
+  })
+
+  it('offers on each wheel the values its part of the step in seconds reaches from min', () => {
+    const valuesOf = (unit: 'hour' | 'minute' | 'second', time: string, wheel: { step?: number | 'any', min?: string }) => getTimeWheelOptions(unit, time, { ...wheel, seconds: true }).map((option) => option.value)
+
+    expect(valuesOf('hour', '10:00:00', { step: 7200 })).toEqual(['00', '02', '04', '06', '08', '10', '12', '14', '16', '18', '20', '22'])
+    expect(valuesOf('minute', '10:00:00', { step: 7200 })).toEqual(['00'])
+    expect(valuesOf('minute', '10:02:00', { step: 900, min: '00:02' })).toEqual(['02', '17', '32', '47'])
+    expect(valuesOf('second', '10:00:00', { step: 60 })).toEqual(['00'])
+    expect(valuesOf('second', '10:00:00', { step: 15 })).toEqual(['00', '15', '30', '45'])
+    expect(valuesOf('second', '10:00:00', { step: 'any' })).toHaveLength(60)
+    expect(valuesOf('second', '10:00:00', {})).toHaveLength(60)
   })
 
   it('shows min on the wheels of an empty field and keeps a picked time within min and max', () => {
@@ -170,7 +182,7 @@ describe('Edge Cases', () => {
   })
 
   it('steps the minutes under the caret by the step and the hours by one', () => {
-    const timeField = simulateTime({ defaultValue: '09:00', step: 15 }).send(lifecycle.connect)
+    const timeField = simulateTime({ defaultValue: '09:00', step: 900 }).send(lifecycle.connect)
 
     timeField.send(key.arrowUp, at('09:00'))
     expect(timeField.state.value).toBe('09:15')
@@ -223,6 +235,34 @@ describe('Edge Cases', () => {
     expect(invalidityOf(typeInto(simulateTime({ format: 'HH:mm:ss', max: '18:00' }), '180001').state)).toEqual({ type: 'time', max: '18:00', value: '18:00:01' })
   })
 
+  it('steps each segment by its part of the step in seconds, onto the step counted from min', () => {
+    const stepOf = (overrides: Partial<TimeFieldOptions>, time: string, caret: number, direction: 'arrowUp' | 'arrowDown' = 'arrowUp') =>
+      simulateTime({ format: 'HH:mm:ss', ...overrides }).send(key[direction], at(time, caret)).state.text
+
+    expect(stepOf({ step: 7200 }, '10:07:13', 1)).toBe('12:07:13')
+    expect(stepOf({ step: 7200 }, '10:07:13', 4)).toBe('10:00:13')
+    expect(stepOf({ step: 30 }, '10:07:13', 4)).toBe('10:08:13')
+    expect(stepOf({ step: 30 }, '10:07:13', 7)).toBe('10:07:30')
+    expect(stepOf({ step: 30 }, '10:07:13', 7, 'arrowDown')).toBe('10:07:00')
+    expect(stepOf({ step: 60 }, '10:07:13', 7)).toBe('10:07:00')
+    expect(stepOf({}, '10:07:13', 7)).toBe('10:07:14')
+    expect(simulateTime().send(key.arrowUp, at('10:07', 4)).state.text).toBe('10:08')
+    expect(stepOf({ step: 'any' }, '10:07:13', 7)).toBe('10:07:14')
+    expect(stepOf({ step: 0 }, '10:07:13', 4)).toBe('10:08:13')
+    expect(stepOf({ step: 900, min: '00:02:03' }, '10:07:13', 4)).toBe('10:17:13')
+    expect(stepOf({ step: 900, min: '00:02:03' }, '10:07:13', 4, 'arrowDown')).toBe('10:02:13')
+  })
+
+  it('makes a time off the step counted from min invalid like a native stepMismatch', () => {
+    expect(invalidityOf(typeInto(simulateTime({ step: 900 }), '0907').state)).toEqual({ type: 'time', step: '900', value: '09:07' })
+    expect(invalidityOf(typeInto(simulateTime({ step: 900 }), '0915').state)).toBeUndefined()
+    expect(invalidityOf(typeInto(simulateTime({ step: 900, min: '09:02' }), '0917').state)).toBeUndefined()
+    expect(invalidityOf(typeInto(simulateTime({ step: 900, min: '09:02' }), '0915').state)).toEqual({ type: 'time', min: '09:02', step: '900', value: '09:15' })
+    expect(invalidityOf(typeInto(simulateTime({ format: 'HH:mm:ss', step: 60 }), '093015').state)).toEqual({ type: 'time', step: '60', value: '09:30:15' })
+    expect(invalidityOf(typeInto(simulateTime({ format: 'HH:mm:ss' }), '093015').state)).toBeUndefined()
+    expect(invalidityOf(typeInto(simulateTime({ format: 'HH:mm:ss', step: 'any' }), '093015').state)).toBeUndefined()
+  })
+
   it('ignores a min that is not a time', () => {
     expect(invalidityOf(typeInto(simulateTime({ min: '9 am' }), '0800').state)).toBeUndefined()
   })
@@ -245,7 +285,7 @@ describe('Edge Cases', () => {
     expect(timeField.state.text).toBe('12:3')
   })
 
-  it('stops the arrows at min and max, and leaves them to the browser without a step or in a read-only field', () => {
+  it('stops the arrows at min and max, and leaves them to the browser in a read-only field', () => {
     const timeField = simulateTime({ defaultValue: '09:00', min: '09:00', max: '17:00' }).send(lifecycle.connect)
 
     timeField.send(key.arrowDown, at('09:00', 1))
@@ -253,9 +293,6 @@ describe('Edge Cases', () => {
 
     timeField.send(key.arrowUp, at('16:30', 1))
     expect(timeField.state.value).toBe('17:00')
-
-    const still = simulateTime({ defaultValue: '09:00', step: 0 }).send(key.arrowUp, at('09:00', 1))
-    expect(still.answer).toBe('pass')
 
     const readOnly = simulateTime({ defaultValue: '09:00' }).observe({ readOnly: true }).send(key.arrowUp, at('09:00', 1))
     expect(readOnly.answer).toBe('pass')

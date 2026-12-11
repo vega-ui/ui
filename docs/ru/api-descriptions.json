@@ -7,21 +7,21 @@
     "en": "Optional custom CSS class to apply to the accordion wrapper. Useful for styling overrides or scoped custom styling.",
     "ru": "Необязательный собственный CSS-класс для обёртки аккордеона. Полезен для переопределения стилей или локальной стилизации."
   },
-  "Accordion.defaultOpened": {
-    "en": "An array of item `id`s that should be open by default when the accordion mounts.",
-    "ru": "Массив `id` элементов, которые должны быть открыты по умолчанию при монтировании аккордеона."
+  "Accordion.defaultExpanded": {
+    "en": "Values of the items expanded on mount (uncontrolled).",
+    "ru": "Значения элементов, открытых при монтировании (неконтролируемый режим)."
+  },
+  "Accordion.expanded": {
+    "en": "Values of the expanded items (controlled).",
+    "ru": "Значения открытых элементов (контролируемый режим)."
   },
   "Accordion.multiple": {
     "en": "Allows multiple accordion items to be open at the same time. If `false`, only one item can be open at once (classic accordion behavior).",
     "ru": "Позволяет одновременно открывать несколько элементов аккордеона. Если `false`, открытым может быть только один элемент (классическое поведение аккордеона)."
   },
-  "Accordion.onChangeOpened": {
-    "en": "Called when open item IDs change.",
-    "ru": "Вызывается при изменении ID открытых элементов."
-  },
-  "Accordion.opened": {
-    "en": "IDs of currently open items. Enables controlled mode when set.",
-    "ru": "ID открытых сейчас элементов. Если задан, включает контролируемый режим."
+  "Accordion.onChangeExpanded": {
+    "en": "Callback fired with the values of the expanded items when an item opens or closes.",
+    "ru": "Колбэк со значениями открытых элементов, вызываемый, когда элемент открывается или закрывается."
   },
   "Accordion.size": {
     "en": "Defines the size of the accordion. Affects padding and font size.",
@@ -62,18 +62,6 @@
   "AccordionIcon.strokeWidth": {
     "en": "Stroke thickness for SVG lines and shapes (in px or pt).",
     "ru": "Толщина обводки линий и фигур SVG (в px или pt)."
-  },
-  "AccordionItem.contentId": {
-    "en": "ID of the collapsible content element. Used to: link trigger and content via accessibility attributes (`aria-controls`); expose the expanded region to assistive technologies; provide a stable identifier for testing and DOM querying. If not provided, an ID generated internally.",
-    "ru": "ID элемента сворачиваемого содержимого. Используется, чтобы: связать триггер и содержимое атрибутами доступности (`aria-controls`); открыть развёрнутую область вспомогательным технологиям; дать стабильный идентификатор для тестов и запросов к DOM. Если не задан, ID генерируется внутри."
-  },
-  "AccordionItem.onChangeOpen": {
-    "en": "Callback triggered when the open state changes.",
-    "ru": "Колбэк, вызываемый при изменении состояния открытия."
-  },
-  "AccordionItem.open": {
-    "en": "Controls whether the accordion item is open (expanded). If provided, the component becomes controlled.",
-    "ru": "Управляет тем, открыт (развёрнут) ли элемент аккордеона. Если задан, компонент становится контролируемым."
   },
   "AccordionItem.size": {
     "en": "Controls the size of the trigger and affects typography and spacing. Falls back to context value if not provided.",
@@ -420,12 +408,8 @@
     "ru": "Контролируемый видимый вид: 'day' — базовый вид: дни видимого месяца (`CalendarDays`) или месяцы видимого года при `granularity=\"month\"`; 'month' — месяцы видимого года (`CalendarMonths`); 'year' — страницы годов (`CalendarYears`)"
   },
   "CalendarDay.disabled": {
-    "en": "Marks the cell as disabled with `aria-disabled`: it cannot be selected. Adds to the `disabled` of the root Grid. A disabled cell stays focusable.",
-    "ru": "Помечает ячейку отключённой через `aria-disabled`: её нельзя выбрать. Дополняет `disabled` корневого Grid. Отключённая ячейка остаётся фокусируемой."
-  },
-  "CalendarDay.excluded": {
-    "en": "Excludes the cell from focus traversal: it is not focusable and never becomes active. Adds to the `exclude` of the root Grid.",
-    "ru": "Исключает ячейку из обхода фокусом: она не получает фокус и никогда не становится активной. Дополняет `exclude` корневого Grid."
+    "en": "Marks the day as disabled with `aria-disabled`: it cannot be selected, and the keyboard skips it like a date of `disabledDates`.",
+    "ru": "Помечает день как отключённый атрибутом `aria-disabled`: его нельзя выбрать, и клавиатура пропускает его, как дату из `disabledDates`."
   },
   "CalendarDay.ref": {
     "en": "External ref to the cell root element, merged with the internal registration ref.",
@@ -496,12 +480,8 @@
     "ru": "Тег заголовка, чтобы календарь вписывался в структуру заголовков страницы, как `as` у `Heading`."
   },
   "CalendarMonth.disabled": {
-    "en": "Marks the cell as disabled with `aria-disabled`: it cannot be selected. Adds to the `disabled` of the root Grid. A disabled cell stays focusable.",
-    "ru": "Помечает ячейку отключённой через `aria-disabled`: её нельзя выбрать. Дополняет `disabled` корневого Grid. Отключённая ячейка остаётся фокусируемой."
-  },
-  "CalendarMonth.excluded": {
-    "en": "Excludes the cell from focus traversal: it is not focusable and never becomes active. Adds to the `exclude` of the root Grid.",
-    "ru": "Исключает ячейку из обхода фокусом: она не получает фокус и никогда не становится активной. Дополняет `exclude` корневого Grid."
+    "en": "Marks the month as disabled with `aria-disabled`: it cannot be selected, and the keyboard skips it like a date of `disabledDates`.",
+    "ru": "Помечает месяц как отключённый атрибутом `aria-disabled`: его нельзя выбрать, и клавиатура пропускает его, как дату из `disabledDates`."
   },
   "CalendarMonth.ref": {
     "en": "External ref to the cell root element, merged with the internal registration ref.",
@@ -688,16 +668,12 @@
     "ru": "Формат номеров дней (`Intl.DateTimeFormat` `day`)."
   },
   "CalendarWeeks.includeOverflowDays": {
-    "en": "Whether days of the previous and next months fill the empty cells.",
-    "ru": "Заполняют ли дни предыдущего и следующего месяцев пустые ячейки."
+    "en": "Whether days of the previous and next months fill the empty cells, as days that are selected like any day and marked with `data-outside-month`. Without them the empty cells have `data-empty`.",
+    "ru": "Заполняют ли дни предыдущего и следующего месяцев пустые ячейки — как дни, которые выбираются, как любые дни, и помечены `data-outside-month`. Без них у пустых ячеек `data-empty`."
   },
   "CalendarYear.disabled": {
-    "en": "Marks the cell as disabled with `aria-disabled`: it cannot be selected. Adds to the `disabled` of the root Grid. A disabled cell stays focusable.",
-    "ru": "Помечает ячейку отключённой через `aria-disabled`: её нельзя выбрать. Дополняет `disabled` корневого Grid. Отключённая ячейка остаётся фокусируемой."
-  },
-  "CalendarYear.excluded": {
-    "en": "Excludes the cell from focus traversal: it is not focusable and never becomes active. Adds to the `exclude` of the root Grid.",
-    "ru": "Исключает ячейку из обхода фокусом: она не получает фокус и никогда не становится активной. Дополняет `exclude` корневого Grid."
+    "en": "Marks the year as disabled with `aria-disabled`: it cannot be selected, and the keyboard skips it like a date of `disabledDates`.",
+    "ru": "Помечает год как отключённый атрибутом `aria-disabled`: его нельзя выбрать, и клавиатура пропускает его, как дату из `disabledDates`."
   },
   "CalendarYear.ref": {
     "en": "External ref to the cell root element, merged with the internal registration ref.",
@@ -875,21 +851,21 @@
     "en": "Visual size of the text, typically mapped to the design system’s type scale.",
     "ru": "Визуальный размер текста, обычно соответствует типографической шкале дизайн-системы."
   },
-  "CheckboxCardTitle.as": {
-    "en": "The HTML heading tag to render (e.g., 'h1', 'h2'). Defines semantic structure and accessibility level.",
-    "ru": "HTML-тег заголовка для рендера (например, 'h1', 'h2'). Определяет семантическую структуру и уровень для доступности."
+  "CheckboxCardTitle.asChild": {
+    "en": "If true, renders the text as a child component using `Slot`. Useful for compatibility with native elements or other components.",
+    "ru": "Если true, рендерит текст как дочерний компонент через `Slot`. Полезно для совместимости с нативными элементами или другими компонентами."
   },
   "CheckboxCardTitle.fontWeight": {
-    "en": "Font weight of the heading text. 400: Regular; 500: Medium; 600: Semi-bold; 700: Bold; 900: Extra bold",
-    "ru": "Насыщенность шрифта текста заголовка. 400: обычный; 500: средний; 600: полужирный; 700: жирный; 900: сверхжирный"
+    "en": "Font weight applied to the text. Common values: 400: Regular; 500: Medium; 600: Semi-bold; 700: Bold; 900: Extra bold",
+    "ru": "Насыщенность шрифта текста. Распространённые значения: 400: обычный; 500: средний; 600: полужирный; 700: жирный; 900: сверхжирный"
   },
   "CheckboxCardTitle.ref": {
-    "en": "Ref to the native HTML heading element. Useful for DOM access or focus management.",
-    "ru": "Ref на нативный HTML-элемент заголовка. Полезен для доступа к DOM или управления фокусом."
+    "en": "Ref to the underlying `<span>` or slotted element. Useful for measuring, focusing, or DOM manipulation.",
+    "ru": "Ref на нижележащий `<span>` или элемент в слоте. Полезен для измерений, фокуса или работы с DOM."
   },
   "CheckboxCardTitle.size": {
-    "en": "Visual size of the heading, independent of the `as` tag. Typically mapped to a design system's type scale. Accepts values from 1 (smallest) to 11 (largest).",
-    "ru": "Визуальный размер заголовка, независимый от тега `as`. Обычно соответствует типографической шкале дизайн-системы. Принимает значения от 1 (наименьший) до 11 (наибольший)."
+    "en": "Visual size of the text, typically mapped to the design system’s type scale.",
+    "ru": "Визуальный размер текста, обычно соответствует типографической шкале дизайн-системы."
   },
   "CheckboxCheckedIcon.children": {
     "en": "Icon content. Accepts: icons from `@vega-ui/icons`; custom inline SVG; third-party icon components (e.g. Lucide, Tabler)",
@@ -950,10 +926,6 @@
   "Collapsible.children": {
     "en": "The content to render inside the collapsible container. Can be a single node or a list of React nodes.",
     "ru": "Содержимое для рендера внутри сворачиваемого контейнера. Может быть одним узлом или списком React-узлов."
-  },
-  "Collapsible.contentId": {
-    "en": "ID of the collapsible content element. Used to: link trigger and content via accessibility attributes (`aria-controls`); expose the expanded region to assistive technologies; provide a stable identifier for testing and DOM querying. If not provided, an ID generated internally.",
-    "ru": "ID элемента сворачиваемого содержимого. Используется, чтобы: связать триггер и содержимое атрибутами доступности (`aria-controls`); открыть развёрнутую область вспомогательным технологиям; дать стабильный идентификатор для тестов и запросов к DOM. Если не задан, ID генерируется внутри."
   },
   "Collapsible.defaultOpen": {
     "en": "Controls whether the collapsible content default is expanded.",
@@ -1124,8 +1096,8 @@
     "ru": "Правила отключения отдельных дат в календаре. Можно использовать, чтобы блокировать диапазоны, дни недели или собственные условия."
   },
   "DateField.format": {
-    "en": "Date format pattern used for input masking and parsing. Defines the order of date segments. Examples: \"dd.MM.yyyy\"; \"MM/dd/yyyy\"; \"yyyy-MM-dd\"",
-    "ru": "Шаблон формата даты для маски ввода и разбора. Определяет порядок сегментов даты. Примеры: \"dd.MM.yyyy\"; \"MM/dd/yyyy\"; \"yyyy-MM-dd\""
+    "en": "Format of the typed date, a Unicode date pattern: `dd` is the day, `MM` the month, `yyyy` or `yy` the year, and every character other than a Latin letter is shown as is. Examples: \"dd.MM.yyyy\"; \"MM/dd/yyyy\"; \"yyyy-MM-dd\"",
+    "ru": "Формат вводимой даты — шаблон дат Unicode: `dd` — день, `MM` — месяц, `yyyy` или `yy` — год; любой символ, кроме латинской буквы, показывается как есть. Примеры: \"dd.MM.yyyy\"; \"MM/dd/yyyy\"; \"yyyy-MM-dd\""
   },
   "DateField.locale": {
     "en": "BCP 47 locale of the calendar popup (month and day names, first day of the week), e.g. `de-DE`. The typed format still comes from `format`.",
@@ -1150,10 +1122,6 @@
   "DateField.ref": {
     "en": "Ref forwarded to wrapper element Useful for programmatic control, focus, or integration.",
     "ru": "Ref, передаваемый на элемент-обёртку. Полезен для программного управления, фокуса или интеграции."
-  },
-  "DateField.separator": {
-    "en": "Character used to separate date segments in the input. Examples: \".\"; \"/\"; \"-\"",
-    "ru": "Символ-разделитель сегментов даты в поле. Примеры: \".\"; \"/\"; \"-\""
   },
   "DateField.size": {
     "en": "Visual size of the text field. Affects padding, font size, and overall height. 'sm': Compact input; 'md': Default; 'lg': Spacious layout",
@@ -1272,8 +1240,8 @@
     "ru": "Правила отключения отдельных дат в календаре. Можно использовать, чтобы блокировать диапазоны, дни недели или собственные условия."
   },
   "DateRangeField.format": {
-    "en": "Date format pattern used for input masking and parsing. Defines the order of date segments. Examples: \"dd.MM.yyyy\"; \"MM/dd/yyyy\"; \"yyyy-MM-dd\"",
-    "ru": "Шаблон формата даты для маски ввода и разбора. Определяет порядок сегментов даты. Примеры: \"dd.MM.yyyy\"; \"MM/dd/yyyy\"; \"yyyy-MM-dd\""
+    "en": "Format of the typed dates, a Unicode date pattern: `dd` is the day, `MM` the month, `yyyy` or `yy` the year, and every character other than a Latin letter is shown as is. Examples: \"dd.MM.yyyy\"; \"MM/dd/yyyy\"; \"yyyy-MM-dd\"",
+    "ru": "Формат вводимых дат — шаблон дат Unicode: `dd` — день, `MM` — месяц, `yyyy` или `yy` — год; любой символ, кроме латинской буквы, показывается как есть. Примеры: \"dd.MM.yyyy\"; \"MM/dd/yyyy\"; \"yyyy-MM-dd\""
   },
   "DateRangeField.locale": {
     "en": "BCP 47 locale of the calendar popup (month and day names, first day of the week), e.g. `de-DE`. The typed format still comes from `format`.",
@@ -1302,10 +1270,6 @@
   "DateRangeField.ref": {
     "en": "Ref forwarded to wrapper element Useful for programmatic control, focus, or integration.",
     "ru": "Ref, передаваемый на элемент-обёртку. Полезен для программного управления, фокуса или интеграции."
-  },
-  "DateRangeField.separator": {
-    "en": "Character used to separate date segments in the input. Examples: \".\"; \"/\"; \"-\"",
-    "ru": "Символ-разделитель сегментов даты в поле. Примеры: \".\"; \"/\"; \"-\""
   },
   "DateRangeField.size": {
     "en": "Visual size of the text field. Affects padding, font size, and overall height. 'sm': Compact input; 'md': Default; 'lg': Spacious layout",
@@ -1411,14 +1375,6 @@
     "en": "Calendar system the date is typed and picked in. The value stays a `YYYY-MM-DDTHH:mm[:ss]` string. Defaults to the Gregorian calendar.",
     "ru": "Календарная система, в которой дата вводится и выбирается. Значение остаётся строкой `YYYY-MM-DDTHH:mm[:ss]`. По умолчанию — григорианский календарь."
   },
-  "DateTimeField.dateFormat": {
-    "en": "Date format pattern used for input masking and parsing. Defines the order of date segments. Examples: \"dd.MM.yyyy\"; \"MM/dd/yyyy\"; \"yyyy-MM-dd\"",
-    "ru": "Шаблон формата даты для маски ввода и разбора. Определяет порядок сегментов даты. Примеры: \"dd.MM.yyyy\"; \"MM/dd/yyyy\"; \"yyyy-MM-dd\""
-  },
-  "DateTimeField.dateSeparator": {
-    "en": "Character used to separate date segments in the input. Examples: \",\"; \"-\"",
-    "ru": "Символ-разделитель сегментов даты в поле. Примеры: \",\"; \"-\""
-  },
   "DateTimeField.defaultValue": {
     "en": "Initial date and time for uncontrolled usage, like `value`. Defaults to `''`, an empty field.",
     "ru": "Начальные дата и время для неконтролируемого использования, как у `value`. По умолчанию `''` — пустое поле."
@@ -1431,9 +1387,13 @@
     "en": "Rules for disabling specific dates in the calendar. Can be used to block ranges, weekdays, or custom conditions.",
     "ru": "Правила отключения отдельных дат в календаре. Можно использовать, чтобы блокировать диапазоны, дни недели или собственные условия."
   },
+  "DateTimeField.format": {
+    "en": "Format of the typed date and time, a Unicode date pattern: `dd` is the day, `MM` the month, `yyyy` or `yy` the year, `HH` the hours, `mm` the minutes and `ss` the seconds, and every character other than a Latin letter is shown as is. The seconds are typed and turned on the wheels only when the format has `ss`. Examples: \"dd.MM.yyyy, HH:mm\"; \"MM/dd/yyyy HH:mm:ss\"; \"yyyy-MM-dd HH:mm\"",
+    "ru": "Формат вводимых даты и времени — шаблон дат Unicode: `dd` — день, `MM` — месяц, `yyyy` или `yy` — год, `HH` — часы, `mm` — минуты, `ss` — секунды; любой символ, кроме латинской буквы, показывается как есть. Секунды вводятся и крутятся на колёсах, только если в формате есть `ss`. Примеры: \"dd.MM.yyyy, HH:mm\"; \"MM/dd/yyyy HH:mm:ss\"; \"yyyy-MM-dd HH:mm\""
+  },
   "DateTimeField.locale": {
-    "en": "BCP 47 locale of the calendar popup (month and day names, first day of the week), e.g. `de-DE`. The typed format still comes from `dateFormat`.",
-    "ru": "Локаль BCP 47 всплывающего календаря (названия месяцев и дней, первый день недели), например `de-DE`. Формат ввода по-прежнему задаётся `dateFormat`."
+    "en": "BCP 47 locale of the calendar popup (month and day names, first day of the week), e.g. `de-DE`. The typed format still comes from `format`.",
+    "ru": "Локаль BCP 47 всплывающего календаря (названия месяцев и дней, первый день недели), например `de-DE`. Формат ввода по-прежнему задаётся `format`."
   },
   "DateTimeField.max": {
     "en": "Maximum allowed date–time as a `YYYY-MM-DDTHH:mm[:ss]` string. Dates later than this value cannot be selected in the calendar and make a typed value invalid, like a native input.",
@@ -1455,25 +1415,17 @@
     "en": "Ref forwarded to wrapper element Useful for programmatic control, focus, or integration.",
     "ru": "Ref, передаваемый на элемент-обёртку. Полезен для программного управления, фокуса или интеграции."
   },
-  "DateTimeField.separator": {
-    "en": "Character used to separate segments (date and time) in the input. Examples: \",\"; \"-\"",
-    "ru": "Символ-разделитель сегментов (даты и времени) в поле. Примеры: \",\"; \"-\""
-  },
   "DateTimeField.size": {
     "en": "Visual size of the text field. Affects padding, font size, and overall height. 'sm': Compact input; 'md': Default; 'lg': Spacious layout",
     "ru": "Визуальный размер текстового поля. Влияет на отступы, размер шрифта и общую высоту. 'sm': компактное поле; 'md': по умолчанию; 'lg': просторная раскладка"
   },
-  "DateTimeField.timeFormat": {
-    "en": "Time format pattern used for time input masking and parsing, in the notation of `dateFormat` (Unicode date patterns). Defines which time segments are available in the input. Examples: \"HH:mm\" — hours and minutes. \"HH:mm:ss\" — hours, minutes, and seconds.",
-    "ru": "Шаблон формата времени для маски ввода и разбора в нотации `dateFormat` (шаблоны дат Unicode). Определяет, какие сегменты времени доступны в поле. Примеры: \"HH:mm\" — часы и минуты. \"HH:mm:ss\" — часы, минуты и секунды."
-  },
-  "DateTimeField.timeStep": {
-    "en": "Step of ArrowUp / ArrowDown on the minutes or seconds under the caret, wrapping around the segment's range. Like a native `datetime-local` input with `step`, the hours always move by one. A step past `min` or `max` stops at the bound. `0` turns arrow stepping off. Typed values are not snapped to the step.",
-    "ru": "Шаг ArrowUp / ArrowDown для минут или секунд под кареткой, с переходом по кругу в пределах диапазона сегмента. Как у нативного поля `datetime-local` со `step`, часы всегда меняются на один. Шаг за `min` или `max` останавливается на границе. `0` отключает шаг стрелками. Введённые значения к шагу не привязываются."
+  "DateTimeField.step": {
+    "en": "Step of the date and time in seconds, counted from `min` (from 1970-01-01T00:00 without it), like the `step` of a native `datetime-local` input: a value off the step makes the input invalid (`stepMismatch`). ArrowUp / ArrowDown move the time segment under the caret to its next value on the step, wrapping around its range: the minutes by `step / 60` when that divides an hour (900 by 15), the hours by `step / 3600` when that divides a day (7200 by 2), the seconds by `step` when it divides a minute (30); a segment the step passes only in whole larger units stays put (60 keeps the seconds), and any other step (90) moves by one. The wheels offer the same values. A step past `min` or `max` stops at the bound. `'any'` takes every second, and a step that is not positive works as the default. The seconds are typed only with a `format` that has `ss`; without it they stay `00`, so a step that is not a whole number of minutes makes some values invalid. Defaults to `60`, or to `1` with a `format` that has `ss`: a native input shows the seconds when its step is below a minute.",
+    "ru": "Шаг даты и времени в секундах с отсчётом от `min` (без него — от 1970-01-01T00:00), как `step` нативного поля `datetime-local`: значение вне шага делает input невалидным (`stepMismatch`). ArrowUp / ArrowDown переводят сегмент времени под кареткой на следующее значение по шагу с переходом по кругу в пределах его диапазона: минуты — на `step / 60`, если это делит час (900 — на 15), часы — на `step / 3600`, если это делит сутки (7200 — на 2), секунды — на `step`, если он делит минуту (30); сегмент, который шаг проходит только целыми бо́льшими единицами, не меняется (60 оставляет секунды), а при любом другом шаге (90) значение меняется на один. Колёса предлагают те же значения. Шаг за `min` или `max` останавливается на границе. `'any'` принимает любую секунду, а неположительный шаг работает как шаг по умолчанию. Секунды вводятся только с `format`, в котором есть `ss`; без него они всегда `00`, поэтому шаг, не кратный минуте, делает часть значений невалидными. По умолчанию `60`, а с `format`, в котором есть `ss`, — `1`: нативное поле показывает секунды, когда его шаг меньше минуты."
   },
   "DateTimeField.today": {
-    "en": "Today as a `YYYY-MM-DD` string, passed to `DateTimeFieldCalendar` and used to read a two-digit year (`yy`) of `dateFormat`: within 80 years before and 19 years after the year of today. Defaults to the date of the device, read after hydration and followed when the day or the time zone changes.",
-    "ru": "Сегодняшний день в виде строки `YYYY-MM-DD`; передаётся в `DateTimeFieldCalendar` и используется для чтения двузначного года (`yy`) из `dateFormat`: в пределах 80 лет до и 19 лет после текущего года. По умолчанию — дата устройства, прочитанная после гидрации и обновляемая при смене дня или часового пояса."
+    "en": "Today as a `YYYY-MM-DD` string, passed to `DateTimeFieldCalendar` and used to read a two-digit year (`yy`) of `format`: within 80 years before and 19 years after the year of today. Defaults to the date of the device, read after hydration and followed when the day or the time zone changes.",
+    "ru": "Сегодняшний день в виде строки `YYYY-MM-DD`; передаётся в `DateTimeFieldCalendar` и используется для чтения двузначного года (`yy`) из `format`: в пределах 80 лет до и 19 лет после текущего года. По умолчанию — дата устройства, прочитанная после гидрации и обновляемая при смене дня или часового пояса."
   },
   "DateTimeField.value": {
     "en": "Controlled date and time as a `YYYY-MM-DDTHH:mm` string (with `:ss` when the format has seconds), `''` while the field has no complete value.",
@@ -1584,8 +1536,8 @@
     "ru": "Календарная система, в которой строится сетка месяца. По умолчанию — григорианский календарь."
   },
   "DayPicker.cells": {
-    "en": "The cells of the grid as data: the key, row and column of every cell, whether it is rendered or not. With it the grid knows its cells before they render: the server HTML has the right tab stop, the cells mount in one commit, the arrow keys and Shift + arrows move through cells that are not rendered, and `compare`, `getNextKey` and `resolveRange` are not needed for a grid that renders only part of its cells. A rendered cell that is not in `cells` is not seen by the grid. Without it the grid learns its cells from the rendered `GridCell`s.",
-    "ru": "Ячейки сетки как данные: ключ, строка и столбец каждой ячейки, отрисована она или нет. С ним сетка знает свои ячейки до отрисовки: в серверном HTML правильная позиция табуляции, ячейки монтируются за один коммит, стрелки и Shift + стрелки проходят по неотрисованным ячейкам, а `compare`, `getNextKey` и `resolveRange` не нужны сетке, которая отрисовывает только часть ячеек. Отрисованную ячейку, которой нет в `cells`, сетка не видит. Без него сетка узнаёт ячейки из отрисованных `GridCell`."
+    "en": "The cells of the grid as data: the key, row and column of every cell, whether it is rendered or not. With it the grid knows its cells before they render: the server HTML has the right tab stop, the cells mount in one commit, the arrow keys and Shift + arrows move through cells that are not rendered, and `compare`, `getNextKey` and `resolveRange` are not needed for a grid that renders only part of its cells. A rendered cell that is not in `cells` is not seen by the grid. `disabled: true` in an entry disables the cell like the `disabled` of its `GridCell`, also while it is not rendered; the cell is disabled when either says so. Without it the grid learns its cells from the rendered `GridCell`s.",
+    "ru": "Ячейки сетки как данные: ключ, строка и столбец каждой ячейки, отрисована она или нет. С ним сетка знает свои ячейки до отрисовки: в серверном HTML правильная позиция табуляции, ячейки монтируются за один коммит, стрелки и Shift + стрелки проходят по неотрисованным ячейкам, а `compare`, `getNextKey` и `resolveRange` не нужны сетке, которая отрисовывает только часть ячеек. Отрисованную ячейку, которой нет в `cells`, сетка не видит. `disabled: true` в записи отключает ячейку так же, как `disabled` её `GridCell`, и пока она не отрисована; ячейка отключена, если так говорит хотя бы одно из них. Без него сетка узнаёт ячейки из отрисованных `GridCell`."
   },
   "DayPicker.compare": {
     "en": "Orders two cell keys for ranges, `min` and `max`, like the compare function of `Array.prototype.sort`: a negative number when `a` comes first, a positive number when `b` comes first, and `0` for the same place. Without it the cells are ordered by their position, the row and then the column, and a key of a cell that is not rendered is not ordered: pass it for keys with an order of their own, like dates, and for grids that render only part of their cells.",
@@ -1596,16 +1548,12 @@
     "ru": "Начальный день в фокусе для неконтролируемого режима. По умолчанию — первый выбранный день, иначе `today`."
   },
   "DayPicker.defaultValue": {
-    "en": "Uncontrolled initially selected cells.",
-    "ru": "Неконтролируемые изначально выбранные ячейки."
+    "en": "Uncontrolled initial selection value, shaped by the `selection` mode.",
+    "ru": "Неконтролируемое начальное значение выбора, форма которого зависит от режима `selection`."
   },
   "DayPicker.disabledDates": {
-    "en": "Disabled dates, marked with `aria-disabled`: they cannot be selected, and keyboard navigation skips them like the dates outside `min` and `max`. Can be a function `(date) => boolean`, an array of `YYYY-MM-DD` dates, or a single date.",
-    "ru": "Отключённые даты, помеченные `aria-disabled`: их нельзя выбрать, и навигация с клавиатуры пропускает их, как даты вне `min` и `max`. Может быть функцией `(date) => boolean`, массивом дат `YYYY-MM-DD` или одной датой."
-  },
-  "DayPicker.exclude": {
-    "en": "Exclude cells from focus traversal: excluded cells are not focusable at all. Can be: a single key; an array of keys; a predicate `(key) => boolean`",
-    "ru": "Исключает ячейки из обхода фокусом: исключённые ячейки вообще не получают фокус. Может быть: одним ключом; массивом ключей; предикатом `(key) => boolean`"
+    "en": "Disabled dates, marked with `aria-disabled`: they cannot be selected, and keyboard navigation skips them like the dates outside `min` and `max`. A cell with its own `disabled` is skipped the same way. Can be a function `(date) => boolean`, an array of `YYYY-MM-DD` dates, or a single date.",
+    "ru": "Отключённые даты, помеченные `aria-disabled`: их нельзя выбрать, и навигация с клавиатуры пропускает их, как даты вне `min` и `max`. Ячейка с собственным `disabled` пропускается так же. Может быть функцией `(date) => boolean`, массивом дат `YYYY-MM-DD` или одной датой."
   },
   "DayPicker.focusedDate": {
     "en": "Controlled focused day as a `YYYY-MM-DD` string. The picker shows its month, and the day is the tab stop of the grid when it can be focused.",
@@ -1632,8 +1580,8 @@
     "ru": "Вызывается с новым днём в фокусе, когда фокус перемещается, в том числе в другой месяц."
   },
   "DayPicker.onChangeValue": {
-    "en": "Fires when the user changes the selection, with the new value: a key in `'single'` mode, an array of keys otherwise.",
-    "ru": "Вызывается, когда пользователь меняет выбор, с новым значением: ключом в режиме `'single'`, массивом ключей в остальных режимах."
+    "en": "Fires when the user changes the selection, with the value shaped by the `selection` mode.",
+    "ru": "Вызывается, когда пользователь меняет выбор, со значением, форма которого зависит от режима `selection`."
   },
   "DayPicker.readOnly": {
     "en": "Makes the selection read-only like a native `readonly` input: the grid gets `aria-readonly=\"true\"`, navigation still works, and selecting a cell neither changes the selection nor calls `onChangeValue`.",
@@ -1660,8 +1608,8 @@
     "ru": "Сегодняшний день — строка `YYYY-MM-DD`: день с `aria-current=\"date\"`. По умолчанию — дата устройства, прочитанная после гидрации, чтобы сервер и клиент отрисовали одинаковую разметку, и следует за устройством при смене дня или часового пояса."
   },
   "DayPicker.value": {
-    "en": "Controlled selected cells: a key in `'single'` mode, an array of keys otherwise. In `'single'` mode `null` means controlled with nothing selected.",
-    "ru": "Контролируемые выбранные ячейки: ключ в режиме `'single'`, массив ключей в остальных режимах. В режиме `'single'` значение `null` означает контролируемое состояние без выбора."
+    "en": "Controlled selection value, shaped by the `selection` mode; all dates are `YYYY-MM-DD` strings: 'single' — a string, `''` when nothing is selected; 'multiple' — an array of strings; 'range' — a `[start, end]` tuple with `start` not after `end`, `''` marks an unset bound. Malformed or non-existent dates are treated as unselected.",
+    "ru": "Контролируемое значение выбора, форма которого зависит от режима `selection`; все даты — строки `YYYY-MM-DD`: 'single' — строка, `''`, когда ничего не выбрано; 'multiple' — массив строк; 'range' — кортеж `[start, end]`, где `start` не позже `end`, а `''` обозначает незаданную границу. Некорректные или несуществующие даты считаются невыбранными."
   },
   "DayPicker.variant": {
     "en": "Color of the selected cells.",
@@ -1672,12 +1620,8 @@
     "ru": "Режим зацикливания навигации. 'horizontal' — переход по столбцам в пределах строки; 'vertical' — переход по строкам в пределах столбца; 'both' — оба поведения; undefined — без зацикливания"
   },
   "DayPickerCell.disabled": {
-    "en": "Marks the cell as disabled with `aria-disabled`: it cannot be selected. Adds to the `disabled` of the root Grid. A disabled cell stays focusable.",
-    "ru": "Помечает ячейку отключённой через `aria-disabled`: её нельзя выбрать. Дополняет `disabled` корневого Grid. Отключённая ячейка остаётся фокусируемой."
-  },
-  "DayPickerCell.excluded": {
-    "en": "Excludes the cell from focus traversal: it is not focusable and never becomes active. Adds to the `exclude` of the root Grid.",
-    "ru": "Исключает ячейку из обхода фокусом: она не получает фокус и никогда не становится активной. Дополняет `exclude` корневого Grid."
+    "en": "Marks the day as disabled with `aria-disabled`: it cannot be selected, and the keyboard skips it like a date of `disabledDates`.",
+    "ru": "Помечает день как отключённый атрибутом `aria-disabled`: его нельзя выбрать, и клавиатура пропускает его, как дату из `disabledDates`."
   },
   "DayPickerCell.ref": {
     "en": "External ref to the cell root element, merged with the internal registration ref.",
@@ -1696,12 +1640,8 @@
     "ru": "Индекс столбца ячейки (с 0). Вместе с `row` её `GridRow` задаёт место ячейки для навигации с клавиатуры и упорядочивает ячейки, когда у сетки нет `compare`."
   },
   "DayPickerItem.disabled": {
-    "en": "Marks the cell as disabled with `aria-disabled`: it cannot be selected. Adds to the `disabled` of the root Grid. A disabled cell stays focusable.",
-    "ru": "Помечает ячейку отключённой через `aria-disabled`: её нельзя выбрать. Дополняет `disabled` корневого Grid. Отключённая ячейка остаётся фокусируемой."
-  },
-  "DayPickerItem.excluded": {
-    "en": "Excludes the cell from focus traversal: it is not focusable and never becomes active. Adds to the `exclude` of the root Grid.",
-    "ru": "Исключает ячейку из обхода фокусом: она не получает фокус и никогда не становится активной. Дополняет `exclude` корневого Grid."
+    "en": "Marks the day as disabled with `aria-disabled`: it cannot be selected, and the keyboard skips it like a date of `disabledDates`.",
+    "ru": "Помечает день как отключённый атрибутом `aria-disabled`: его нельзя выбрать, и клавиатура пропускает его, как дату из `disabledDates`."
   },
   "DayPickerItem.ref": {
     "en": "External ref to the cell root element, merged with the internal registration ref.",
@@ -1732,16 +1672,16 @@
     "ru": "Формат отображения дня (Intl.DateTimeFormat). Пример: \"numeric\", \"2-digit\"."
   },
   "DayPickerLayout.includeOverflowDays": {
-    "en": "Whether to render days from previous and next months to fill the full grid. If false, overflow cells are empty/disabled.",
-    "ru": "Рендерить ли дни предыдущего и следующего месяцев, чтобы заполнить всю сетку. Если false, лишние ячейки пустые или отключены."
+    "en": "Whether to render days from previous and next months to fill the full grid, as `outsideMonth` days that are selected like any day. If false, the overflow cells are empty, with `data-empty`.",
+    "ru": "Рендерить ли дни предыдущего и следующего месяцев, чтобы заполнить всю сетку, как дни `outsideMonth`, которые выбираются, как любые дни. Если false, лишние ячейки пустые, с `data-empty`."
   },
   "DayPickerLayout.locale": {
     "en": "Locale used for formatting the day label. Defaults to the locale of the picker.",
     "ru": "Локаль для форматирования подписи дня. По умолчанию — локаль пикера."
   },
   "DayPickerLayout.month": {
-    "en": "Month to render, given as a `YYYY-MM-DD` string of any day in it. Defaults to the month of the focused day of the parent DayPicker.",
-    "ru": "Месяц для рендера — строка `YYYY-MM-DD` любого дня в нём. По умолчанию — месяц дня в фокусе родительского DayPicker."
+    "en": "Month to render, given as a `YYYY-MM-DD` string of any day in it. Defaults to the month of the focused day of the parent DayPicker, which the layout then follows. A layout with a given month shows only that month, and the keyboard stops at the edge of the days the layouts show.",
+    "ru": "Месяц для рендера — строка `YYYY-MM-DD` любого дня в нём. По умолчанию — месяц дня в фокусе родительского DayPicker, за которым раскладка тогда следует. Раскладка с заданным месяцем показывает только этот месяц, и клавиатура останавливается на краю дней, которые показывают раскладки."
   },
   "DayPickerLayout.offset": {
     "en": "Page index used to keep row indexes unique when several months are rendered side by side (e.g., by a scroller).",
@@ -1836,8 +1776,8 @@
     "ru": "Формат отображения дня (Intl.DateTimeFormat). Пример: \"numeric\", \"2-digit\"."
   },
   "DayPickerScrollerLayout.includeOverflowDays": {
-    "en": "Whether to render days from previous and next months to fill the full grid. If false, overflow cells are empty/disabled.",
-    "ru": "Рендерить ли дни предыдущего и следующего месяцев, чтобы заполнить всю сетку. Если false, лишние ячейки пустые или отключены."
+    "en": "Whether to render days from previous and next months to fill the full grid, as `outsideMonth` days that are selected like any day. If false, the overflow cells are empty, with `data-empty`.",
+    "ru": "Рендерить ли дни предыдущего и следующего месяцев, чтобы заполнить всю сетку, как дни `outsideMonth`, которые выбираются, как любые дни. Если false, лишние ячейки пустые, с `data-empty`."
   },
   "DayPickerScrollerLayout.locale": {
     "en": "Locale used for formatting the day label. Defaults to the locale of the picker.",
@@ -1980,8 +1920,8 @@
     "ru": "Если `true`, отрисовывает дочерний элемент вместо `<div>` и объединяет с ним пропсы, например `<table>`."
   },
   "Grid.cells": {
-    "en": "The cells of the grid as data: the key, row and column of every cell, whether it is rendered or not. With it the grid knows its cells before they render: the server HTML has the right tab stop, the cells mount in one commit, the arrow keys and Shift + arrows move through cells that are not rendered, and `compare`, `getNextKey` and `resolveRange` are not needed for a grid that renders only part of its cells. A rendered cell that is not in `cells` is not seen by the grid. Without it the grid learns its cells from the rendered `GridCell`s.",
-    "ru": "Ячейки сетки как данные: ключ, строка и столбец каждой ячейки, отрисована она или нет. С ним сетка знает свои ячейки до отрисовки: в серверном HTML правильная позиция табуляции, ячейки монтируются за один коммит, стрелки и Shift + стрелки проходят по неотрисованным ячейкам, а `compare`, `getNextKey` и `resolveRange` не нужны сетке, которая отрисовывает только часть ячеек. Отрисованную ячейку, которой нет в `cells`, сетка не видит. Без него сетка узнаёт ячейки из отрисованных `GridCell`."
+    "en": "The cells of the grid as data: the key, row and column of every cell, whether it is rendered or not. With it the grid knows its cells before they render: the server HTML has the right tab stop, the cells mount in one commit, the arrow keys and Shift + arrows move through cells that are not rendered, and `compare`, `getNextKey` and `resolveRange` are not needed for a grid that renders only part of its cells. A rendered cell that is not in `cells` is not seen by the grid. `disabled: true` in an entry disables the cell like the `disabled` of its `GridCell`, also while it is not rendered; the cell is disabled when either says so. Without it the grid learns its cells from the rendered `GridCell`s.",
+    "ru": "Ячейки сетки как данные: ключ, строка и столбец каждой ячейки, отрисована она или нет. С ним сетка знает свои ячейки до отрисовки: в серверном HTML правильная позиция табуляции, ячейки монтируются за один коммит, стрелки и Shift + стрелки проходят по неотрисованным ячейкам, а `compare`, `getNextKey` и `resolveRange` не нужны сетке, которая отрисовывает только часть ячеек. Отрисованную ячейку, которой нет в `cells`, сетка не видит. `disabled: true` в записи отключает ячейку так же, как `disabled` её `GridCell`, и пока она не отрисована; ячейка отключена, если так говорит хотя бы одно из них. Без него сетка узнаёт ячейки из отрисованных `GridCell`."
   },
   "Grid.compare": {
     "en": "Orders two cell keys for ranges, `min` and `max`, like the compare function of `Array.prototype.sort`: a negative number when `a` comes first, a positive number when `b` comes first, and `0` for the same place. Without it the cells are ordered by their position, the row and then the column, and a key of a cell that is not rendered is not ordered: pass it for keys with an order of their own, like dates, and for grids that render only part of their cells.",
@@ -1994,14 +1934,6 @@
   "Grid.defaultValue": {
     "en": "Uncontrolled initially selected cells.",
     "ru": "Неконтролируемые изначально выбранные ячейки."
-  },
-  "Grid.disabled": {
-    "en": "Disabled cells, marked with `aria-disabled`: they stay focusable but cannot be selected, and a range never starts or ends on them. To skip them in keyboard navigation, pass them to `exclude` too. Can be: a function `(key) => boolean`; an array of disabled keys; a single key",
-    "ru": "Отключённые ячейки, помеченные `aria-disabled`: они остаются фокусируемыми, но их нельзя выбрать, и диапазон никогда не начинается и не заканчивается на них. Чтобы пропускать их при навигации с клавиатуры, передайте их также в `exclude`. Может быть: функцией `(key) => boolean`; массивом отключённых ключей; одним ключом"
-  },
-  "Grid.exclude": {
-    "en": "Exclude cells from focus traversal: excluded cells are not focusable at all. Can be: a single key; an array of keys; a predicate `(key) => boolean`",
-    "ru": "Исключает ячейки из обхода фокусом: исключённые ячейки вообще не получают фокус. Может быть: одним ключом; массивом ключей; предикатом `(key) => boolean`"
   },
   "Grid.getNextKey": {
     "en": "Overrides keyboard navigation. Receives the navigation intent (`forward` and `backward` follow the text direction), the key of the cell it starts from and the key the grid would move to by default, and returns the key to move to, or `undefined` to stay. A key of a cell that is not rendered yet becomes the active cell and takes focus as soon as it renders.",
@@ -2056,12 +1988,8 @@
     "ru": "Индекс столбца ячейки (с 0). Вместе с `row` её `GridRow` задаёт место ячейки для навигации с клавиатуры и упорядочивает ячейки, когда у сетки нет `compare`."
   },
   "GridCell.disabled": {
-    "en": "Marks the cell as disabled with `aria-disabled`: it cannot be selected. Adds to the `disabled` of the root Grid. A disabled cell stays focusable.",
-    "ru": "Помечает ячейку отключённой через `aria-disabled`: её нельзя выбрать. Дополняет `disabled` корневого Grid. Отключённая ячейка остаётся фокусируемой."
-  },
-  "GridCell.excluded": {
-    "en": "Excludes the cell from focus traversal: it is not focusable and never becomes active. Adds to the `exclude` of the root Grid.",
-    "ru": "Исключает ячейку из обхода фокусом: она не получает фокус и никогда не становится активной. Дополняет `exclude` корневого Grid."
+    "en": "Marks the cell as disabled with `aria-disabled`, like `disabled` on an `<option>`: it stays focusable, cannot be selected, and a range never starts or ends on it. With `cells` on the Grid the cell is also disabled when its entry there has `disabled: true`. A cell the keyboard should skip is not a `GridCell`: render a plain element with `role=\"gridcell\"` in its place.",
+    "ru": "Помечает ячейку отключённой через `aria-disabled`, как `disabled` у `<option>`: она остаётся фокусируемой, её нельзя выбрать, и диапазон никогда не начинается и не заканчивается на ней. При `cells` у Grid ячейка отключена и тогда, когда у её записи там `disabled: true`. Ячейка, которую клавиатура должна пропускать, — не `GridCell`: отрисуйте на её месте обычный элемент с `role=\"gridcell\"`."
   },
   "GridCell.ref": {
     "en": "External ref to the cell root element, merged with the internal registration ref.",
@@ -2078,10 +2006,6 @@
   "GridColumnHeader.col": {
     "en": "Column index of the header (0-based), placed like a cell in its row.",
     "ru": "Индекс столбца заголовка (с 0); заголовок ставится в строку, как ячейка."
-  },
-  "GridColumnHeader.excluded": {
-    "en": "Excludes the header from focus traversal, for a header with nothing to interact with, like the weekday names of a calendar. A header with a button, such as a sort button, stays focusable so the keyboard reaches the button.",
-    "ru": "Исключает заголовок из обхода фокусом — для заголовка, с которым нечего делать, например названий дней недели в календаре. Заголовок с кнопкой, например кнопкой сортировки, остаётся фокусируемым, чтобы клавиатура дошла до кнопки."
   },
   "GridColumnHeader.ref": {
     "en": "External ref to the header element.",
@@ -2122,10 +2046,6 @@
   "GridRowHeader.col": {
     "en": "Column index of the header (0-based), placed like a cell in its row.",
     "ru": "Индекс столбца заголовка (с 0); заголовок ставится в строку, как ячейка."
-  },
-  "GridRowHeader.excluded": {
-    "en": "Excludes the header from focus traversal, for a header with nothing to interact with, like the weekday names of a calendar. A header with a button, such as a sort button, stays focusable so the keyboard reaches the button.",
-    "ru": "Исключает заголовок из обхода фокусом — для заголовка, с которым нечего делать, например названий дней недели в календаре. Заголовок с кнопкой, например кнопкой сортировки, остаётся фокусируемым, чтобы клавиатура дошла до кнопки."
   },
   "GridRowHeader.ref": {
     "en": "External ref to the header element.",
@@ -2595,10 +2515,6 @@
     "en": "The current numeric value displayed by the meter. Required. Clamped between `min` and `max`.",
     "ru": "Текущее числовое значение индикатора. Обязательно. Ограничивается диапазоном от `min` до `max`."
   },
-  "Meter.valueText": {
-    "en": "Visually hidden accessible label for screen readers, describing the current value (e.g., \"60% fuel\").",
-    "ru": "Визуально скрытая доступная метка для скринридеров, описывающая текущее значение (например, \"60% fuel\")."
-  },
   "Meter.variant": {
     "en": "Visual variant of the meter (e.g., for styling themes).",
     "ru": "Визуальный вариант индикатора (например, для тем оформления)."
@@ -2640,8 +2556,8 @@
     "ru": "Календарная система, к которой относятся месяцы, — она определяет, сколько месяцев в году. По умолчанию — григорианский календарь."
   },
   "MonthPicker.cells": {
-    "en": "The cells of the grid as data: the key, row and column of every cell, whether it is rendered or not. With it the grid knows its cells before they render: the server HTML has the right tab stop, the cells mount in one commit, the arrow keys and Shift + arrows move through cells that are not rendered, and `compare`, `getNextKey` and `resolveRange` are not needed for a grid that renders only part of its cells. A rendered cell that is not in `cells` is not seen by the grid. Without it the grid learns its cells from the rendered `GridCell`s.",
-    "ru": "Ячейки сетки как данные: ключ, строка и столбец каждой ячейки, отрисована она или нет. С ним сетка знает свои ячейки до отрисовки: в серверном HTML правильная позиция табуляции, ячейки монтируются за один коммит, стрелки и Shift + стрелки проходят по неотрисованным ячейкам, а `compare`, `getNextKey` и `resolveRange` не нужны сетке, которая отрисовывает только часть ячеек. Отрисованную ячейку, которой нет в `cells`, сетка не видит. Без него сетка узнаёт ячейки из отрисованных `GridCell`."
+    "en": "The cells of the grid as data: the key, row and column of every cell, whether it is rendered or not. With it the grid knows its cells before they render: the server HTML has the right tab stop, the cells mount in one commit, the arrow keys and Shift + arrows move through cells that are not rendered, and `compare`, `getNextKey` and `resolveRange` are not needed for a grid that renders only part of its cells. A rendered cell that is not in `cells` is not seen by the grid. `disabled: true` in an entry disables the cell like the `disabled` of its `GridCell`, also while it is not rendered; the cell is disabled when either says so. Without it the grid learns its cells from the rendered `GridCell`s.",
+    "ru": "Ячейки сетки как данные: ключ, строка и столбец каждой ячейки, отрисована она или нет. С ним сетка знает свои ячейки до отрисовки: в серверном HTML правильная позиция табуляции, ячейки монтируются за один коммит, стрелки и Shift + стрелки проходят по неотрисованным ячейкам, а `compare`, `getNextKey` и `resolveRange` не нужны сетке, которая отрисовывает только часть ячеек. Отрисованную ячейку, которой нет в `cells`, сетка не видит. `disabled: true` в записи отключает ячейку так же, как `disabled` её `GridCell`, и пока она не отрисована; ячейка отключена, если так говорит хотя бы одно из них. Без него сетка узнаёт ячейки из отрисованных `GridCell`."
   },
   "MonthPicker.compare": {
     "en": "Orders two cell keys for ranges, `min` and `max`, like the compare function of `Array.prototype.sort`: a negative number when `a` comes first, a positive number when `b` comes first, and `0` for the same place. Without it the cells are ordered by their position, the row and then the column, and a key of a cell that is not rendered is not ordered: pass it for keys with an order of their own, like dates, and for grids that render only part of their cells.",
@@ -2652,16 +2568,12 @@
     "ru": "Начальный месяц в фокусе для неконтролируемого режима — строка `YYYY-MM-DD` любого дня в нём. По умолчанию — первый выбранный месяц, иначе месяц `today`."
   },
   "MonthPicker.defaultValue": {
-    "en": "Uncontrolled initially selected cells.",
-    "ru": "Неконтролируемые изначально выбранные ячейки."
+    "en": "Uncontrolled initial selection value, shaped by the `selection` mode.",
+    "ru": "Неконтролируемое начальное значение выбора, форма которого зависит от режима `selection`."
   },
   "MonthPicker.disabledDates": {
-    "en": "Disabled dates, marked with `aria-disabled`: they cannot be selected, and keyboard navigation skips them like the dates outside `min` and `max`. Can be a function `(date) => boolean`, an array of `YYYY-MM-DD` dates, or a single date.",
-    "ru": "Отключённые даты, помеченные `aria-disabled`: их нельзя выбрать, и навигация с клавиатуры пропускает их, как даты вне `min` и `max`. Может быть функцией `(date) => boolean`, массивом дат `YYYY-MM-DD` или одной датой."
-  },
-  "MonthPicker.exclude": {
-    "en": "Exclude cells from focus traversal: excluded cells are not focusable at all. Can be: a single key; an array of keys; a predicate `(key) => boolean`",
-    "ru": "Исключает ячейки из обхода фокусом: исключённые ячейки вообще не получают фокус. Может быть: одним ключом; массивом ключей; предикатом `(key) => boolean`"
+    "en": "Disabled dates, marked with `aria-disabled`: they cannot be selected, and keyboard navigation skips them like the dates outside `min` and `max`. A cell with its own `disabled` is skipped the same way. Can be a function `(date) => boolean`, an array of `YYYY-MM-DD` dates, or a single date.",
+    "ru": "Отключённые даты, помеченные `aria-disabled`: их нельзя выбрать, и навигация с клавиатуры пропускает их, как даты вне `min` и `max`. Ячейка с собственным `disabled` пропускается так же. Может быть функцией `(date) => boolean`, массивом дат `YYYY-MM-DD` или одной датой."
   },
   "MonthPicker.focusedDate": {
     "en": "Controlled focused month, given as a `YYYY-MM-DD` string of any day in it. The picker shows the year of this month, and the month is the tab stop of the grid when it can be focused.",
@@ -2688,8 +2600,8 @@
     "ru": "Вызывается с первым днём нового месяца в фокусе, когда фокус перемещается."
   },
   "MonthPicker.onChangeValue": {
-    "en": "Fires when the user changes the selection, with the new value: a key in `'single'` mode, an array of keys otherwise.",
-    "ru": "Вызывается, когда пользователь меняет выбор, с новым значением: ключом в режиме `'single'`, массивом ключей в остальных режимах."
+    "en": "Fires when the user changes the selection, with the value shaped by the `selection` mode.",
+    "ru": "Вызывается, когда пользователь меняет выбор, со значением, форма которого зависит от режима `selection`."
   },
   "MonthPicker.readOnly": {
     "en": "Makes the selection read-only like a native `readonly` input: the grid gets `aria-readonly=\"true\"`, navigation still works, and selecting a cell neither changes the selection nor calls `onChangeValue`.",
@@ -2716,8 +2628,8 @@
     "ru": "Сегодняшний день — строка `YYYY-MM-DD`. По умолчанию — дата устройства, прочитанная после гидрации, чтобы сервер и клиент отрисовали одинаковую разметку, и следует за устройством при смене дня или часового пояса."
   },
   "MonthPicker.value": {
-    "en": "Controlled selected cells: a key in `'single'` mode, an array of keys otherwise. In `'single'` mode `null` means controlled with nothing selected.",
-    "ru": "Контролируемые выбранные ячейки: ключ в режиме `'single'`, массив ключей в остальных режимах. В режиме `'single'` значение `null` означает контролируемое состояние без выбора."
+    "en": "Controlled selection value, shaped by the `selection` mode; all dates are `YYYY-MM-DD` strings: 'single' — a string, `''` when nothing is selected; 'multiple' — an array of strings; 'range' — a `[start, end]` tuple with `start` not after `end`, `''` marks an unset bound. Malformed or non-existent dates are treated as unselected.",
+    "ru": "Контролируемое значение выбора, форма которого зависит от режима `selection`; все даты — строки `YYYY-MM-DD`: 'single' — строка, `''`, когда ничего не выбрано; 'multiple' — массив строк; 'range' — кортеж `[start, end]`, где `start` не позже `end`, а `''` обозначает незаданную границу. Некорректные или несуществующие даты считаются невыбранными."
   },
   "MonthPicker.variant": {
     "en": "Color of the selected cells.",
@@ -2728,12 +2640,8 @@
     "ru": "Режим зацикливания навигации. 'horizontal' — переход по столбцам в пределах строки; 'vertical' — переход по строкам в пределах столбца; 'both' — оба поведения; undefined — без зацикливания"
   },
   "MonthPickerCell.disabled": {
-    "en": "Marks the cell as disabled with `aria-disabled`: it cannot be selected. Adds to the `disabled` of the root Grid. A disabled cell stays focusable.",
-    "ru": "Помечает ячейку отключённой через `aria-disabled`: её нельзя выбрать. Дополняет `disabled` корневого Grid. Отключённая ячейка остаётся фокусируемой."
-  },
-  "MonthPickerCell.excluded": {
-    "en": "Excludes the cell from focus traversal: it is not focusable and never becomes active. Adds to the `exclude` of the root Grid.",
-    "ru": "Исключает ячейку из обхода фокусом: она не получает фокус и никогда не становится активной. Дополняет `exclude` корневого Grid."
+    "en": "Marks the month as disabled with `aria-disabled`: it cannot be selected, and the keyboard skips it like a date of `disabledDates`.",
+    "ru": "Помечает месяц как отключённый атрибутом `aria-disabled`: его нельзя выбрать, и клавиатура пропускает его, как дату из `disabledDates`."
   },
   "MonthPickerCell.ref": {
     "en": "External ref to the cell root element, merged with the internal registration ref.",
@@ -2752,12 +2660,8 @@
     "ru": "Индекс столбца ячейки (с 0). Вместе с `row` её `GridRow` задаёт место ячейки для навигации с клавиатуры и упорядочивает ячейки, когда у сетки нет `compare`."
   },
   "MonthPickerItem.disabled": {
-    "en": "Marks the cell as disabled with `aria-disabled`: it cannot be selected. Adds to the `disabled` of the root Grid. A disabled cell stays focusable.",
-    "ru": "Помечает ячейку отключённой через `aria-disabled`: её нельзя выбрать. Дополняет `disabled` корневого Grid. Отключённая ячейка остаётся фокусируемой."
-  },
-  "MonthPickerItem.excluded": {
-    "en": "Excludes the cell from focus traversal: it is not focusable and never becomes active. Adds to the `exclude` of the root Grid.",
-    "ru": "Исключает ячейку из обхода фокусом: она не получает фокус и никогда не становится активной. Дополняет `exclude` корневого Grid."
+    "en": "Marks the month as disabled with `aria-disabled`: it cannot be selected, and the keyboard skips it like a date of `disabledDates`.",
+    "ru": "Помечает месяц как отключённый атрибутом `aria-disabled`: его нельзя выбрать, и клавиатура пропускает его, как дату из `disabledDates`."
   },
   "MonthPickerItem.ref": {
     "en": "External ref to the cell root element, merged with the internal registration ref.",
@@ -3271,10 +3175,6 @@
     "en": "Preferred placement of the popover relative to its trigger (e.g., 'top', 'bottom-start'). The popover moves to the opposite side when there is no room.",
     "ru": "Предпочтительное размещение поповера относительно триггера (например, 'top', 'bottom-start'). Если места не хватает, поповер переходит на противоположную сторону."
   },
-  "Popover.role": {
-    "en": "Defines the ARIA role of the popover content for accessibility. 'listbox': Used for dropdown menus or selects; 'dialog': Used for focus-trapped modal-like content",
-    "ru": "Определяет ARIA-роль содержимого поповера для доступности. 'listbox': для выпадающих меню и списков выбора; 'dialog': для модального содержимого с удержанием фокуса"
-  },
   "PopoverAnchor.asChild": {
     "en": "If true, renders the anchor as its child element using `Slot`.",
     "ru": "Если true, рендерит якорь как дочерний элемент через `Slot`."
@@ -3322,10 +3222,6 @@
   "Progress.value": {
     "en": "Current value representing the progress completion.",
     "ru": "Текущее значение, отражающее степень выполнения."
-  },
-  "Progress.valueText": {
-    "en": "Visually hidden accessible label for screen readers, describing the current value (e.g., \"60% complete\").",
-    "ru": "Визуально скрытая доступная метка для скринридеров, описывающая текущее значение (например, \"60% complete\")."
   },
   "Progress.variant": {
     "en": "Visual style of the progress bar. Typically mapped to theme color variants.",
@@ -3514,6 +3410,10 @@
   "Separator.orientation": {
     "en": "Defines the orientation of the separator. 'horizontal': Divider between blocks (default); 'vertical': Divider between inline elements or columns",
     "ru": "Определяет ориентацию разделителя. 'horizontal': разделитель между блоками (по умолчанию); 'vertical': разделитель между строчными элементами или столбцами"
+  },
+  "Separator.ref": {
+    "en": "Ref forwarded to the native `<hr>` element.",
+    "ru": "Ref, передаваемый нативному элементу `<hr>`."
   },
   "Sheet.activeSnapPoint": {
     "en": "The currently active snap point (controlled), as an index into `snapPoints`.",
@@ -3800,8 +3700,8 @@
     "ru": "Начальное время для неконтролируемого использования, как у `value`. По умолчанию `''` — пустое поле."
   },
   "TimeField.format": {
-    "en": "Time format used for input masking and parsing, in the notation of Unicode date patterns like `DateTimeField.timeFormat`. Examples: \"HH:mm\" — hours and minutes. \"HH:mm:ss\" — hours, minutes, and seconds.",
-    "ru": "Формат времени для маски ввода и разбора в нотации шаблонов дат Unicode, как у `DateTimeField.timeFormat`. Примеры: \"HH:mm\" — часы и минуты. \"HH:mm:ss\" — часы, минуты и секунды."
+    "en": "Time format used for input masking and parsing, in the notation of Unicode date patterns like `DateTimeField.format`. Examples: \"HH:mm\" — hours and minutes. \"HH:mm:ss\" — hours, minutes, and seconds.",
+    "ru": "Формат времени для маски ввода и разбора в нотации шаблонов дат Unicode, как у `DateTimeField.format`. Примеры: \"HH:mm\" — часы и минуты. \"HH:mm:ss\" — часы, минуты и секунды."
   },
   "TimeField.max": {
     "en": "Latest allowed time as a `HH:mm` or `HH:mm:ss` string. Like a native `<input type=\"time\">`, a later time makes the input invalid.",
@@ -3824,8 +3724,8 @@
     "ru": "Визуальный размер текстового поля. Влияет на отступы, размер шрифта и общую высоту. 'sm': компактное поле; 'md': по умолчанию; 'lg': просторная раскладка"
   },
   "TimeField.step": {
-    "en": "Step of ArrowUp / ArrowDown on the minutes or seconds under the caret, wrapping around the segment's range. Like a native `<input type=\"time\">` with `step`, the hours always move by one. A step past `min` or `max` stops at the bound. `0` turns arrow stepping off. Defaults to `1`.",
-    "ru": "Шаг ArrowUp / ArrowDown для минут или секунд под кареткой, с переходом по кругу в пределах диапазона сегмента. Как у нативного `<input type=\"time\">` со `step`, часы всегда меняются на один. Шаг за `min` или `max` останавливается на границе. `0` отключает шаг стрелками. По умолчанию `1`."
+    "en": "Step of the time in seconds, counted from `min` (from midnight without it), like the `step` of a native `<input type=\"time\">`: a time off the step makes the input invalid (`stepMismatch`). ArrowUp / ArrowDown move the segment under the caret to its next value on the step, wrapping around its range: the minutes by `step / 60` when that divides an hour (900 by 15), the hours by `step / 3600` when that divides a day (7200 by 2), the seconds by `step` when it divides a minute (30); a segment the step passes only in whole larger units stays put (60 keeps the seconds), and any other step (90) moves by one. The wheels offer the same values. A step past `min` or `max` stops at the bound. `'any'` takes every second, and a step that is not positive works as the default. The seconds are typed only with `format=\"HH:mm:ss\"`; with `HH:mm` they stay `00`, so a step that is not a whole number of minutes makes some times invalid. Defaults to `60`, or to `1` with `format=\"HH:mm:ss\"`: a native input shows the seconds when its step is below a minute.",
+    "ru": "Шаг времени в секундах с отсчётом от `min` (без него — от полуночи), как `step` нативного `<input type=\"time\">`: время вне шага делает input невалидным (`stepMismatch`). ArrowUp / ArrowDown переводят сегмент под кареткой на следующее значение по шагу с переходом по кругу в пределах его диапазона: минуты — на `step / 60`, если это делит час (900 — на 15), часы — на `step / 3600`, если это делит сутки (7200 — на 2), секунды — на `step`, если он делит минуту (30); сегмент, который шаг проходит только целыми бо́льшими единицами, не меняется (60 оставляет секунды), а при любом другом шаге (90) значение меняется на один. Колёса предлагают те же значения. Шаг за `min` или `max` останавливается на границе. `'any'` принимает любую секунду, а неположительный шаг работает как шаг по умолчанию. Секунды вводятся только с `format=\"HH:mm:ss\"`; с `HH:mm` они всегда `00`, поэтому шаг, не кратный минуте, делает часть времени невалидным. По умолчанию `60`, а с `format=\"HH:mm:ss\"` — `1`: нативное поле показывает секунды, когда его шаг меньше минуты."
   },
   "TimeField.value": {
     "en": "Controlled time as a `HH:mm` string (`HH:mm:ss` when the format has seconds), `''` while the field has no complete value.",
@@ -4012,8 +3912,8 @@
     "ru": "Календарная система, к которой относятся годы, включая эры. По умолчанию — григорианский календарь."
   },
   "YearPicker.cells": {
-    "en": "The cells of the grid as data: the key, row and column of every cell, whether it is rendered or not. With it the grid knows its cells before they render: the server HTML has the right tab stop, the cells mount in one commit, the arrow keys and Shift + arrows move through cells that are not rendered, and `compare`, `getNextKey` and `resolveRange` are not needed for a grid that renders only part of its cells. A rendered cell that is not in `cells` is not seen by the grid. Without it the grid learns its cells from the rendered `GridCell`s.",
-    "ru": "Ячейки сетки как данные: ключ, строка и столбец каждой ячейки, отрисована она или нет. С ним сетка знает свои ячейки до отрисовки: в серверном HTML правильная позиция табуляции, ячейки монтируются за один коммит, стрелки и Shift + стрелки проходят по неотрисованным ячейкам, а `compare`, `getNextKey` и `resolveRange` не нужны сетке, которая отрисовывает только часть ячеек. Отрисованную ячейку, которой нет в `cells`, сетка не видит. Без него сетка узнаёт ячейки из отрисованных `GridCell`."
+    "en": "The cells of the grid as data: the key, row and column of every cell, whether it is rendered or not. With it the grid knows its cells before they render: the server HTML has the right tab stop, the cells mount in one commit, the arrow keys and Shift + arrows move through cells that are not rendered, and `compare`, `getNextKey` and `resolveRange` are not needed for a grid that renders only part of its cells. A rendered cell that is not in `cells` is not seen by the grid. `disabled: true` in an entry disables the cell like the `disabled` of its `GridCell`, also while it is not rendered; the cell is disabled when either says so. Without it the grid learns its cells from the rendered `GridCell`s.",
+    "ru": "Ячейки сетки как данные: ключ, строка и столбец каждой ячейки, отрисована она или нет. С ним сетка знает свои ячейки до отрисовки: в серверном HTML правильная позиция табуляции, ячейки монтируются за один коммит, стрелки и Shift + стрелки проходят по неотрисованным ячейкам, а `compare`, `getNextKey` и `resolveRange` не нужны сетке, которая отрисовывает только часть ячеек. Отрисованную ячейку, которой нет в `cells`, сетка не видит. `disabled: true` в записи отключает ячейку так же, как `disabled` её `GridCell`, и пока она не отрисована; ячейка отключена, если так говорит хотя бы одно из них. Без него сетка узнаёт ячейки из отрисованных `GridCell`."
   },
   "YearPicker.compare": {
     "en": "Orders two cell keys for ranges, `min` and `max`, like the compare function of `Array.prototype.sort`: a negative number when `a` comes first, a positive number when `b` comes first, and `0` for the same place. Without it the cells are ordered by their position, the row and then the column, and a key of a cell that is not rendered is not ordered: pass it for keys with an order of their own, like dates, and for grids that render only part of their cells.",
@@ -4024,16 +3924,12 @@
     "ru": "Начальный год в фокусе для неконтролируемого режима — строка `YYYY-MM-DD` любого дня в нём. По умолчанию — первый выбранный год, иначе год `today`. Страницы годов выравниваются по нему."
   },
   "YearPicker.defaultValue": {
-    "en": "Uncontrolled initially selected cells.",
-    "ru": "Неконтролируемые изначально выбранные ячейки."
+    "en": "Uncontrolled initial selection value, shaped by the `selection` mode.",
+    "ru": "Неконтролируемое начальное значение выбора, форма которого зависит от режима `selection`."
   },
   "YearPicker.disabledDates": {
-    "en": "Disabled dates, marked with `aria-disabled`: they cannot be selected, and keyboard navigation skips them like the dates outside `min` and `max`. Can be a function `(date) => boolean`, an array of `YYYY-MM-DD` dates, or a single date.",
-    "ru": "Отключённые даты, помеченные `aria-disabled`: их нельзя выбрать, и навигация с клавиатуры пропускает их, как даты вне `min` и `max`. Может быть функцией `(date) => boolean`, массивом дат `YYYY-MM-DD` или одной датой."
-  },
-  "YearPicker.exclude": {
-    "en": "Exclude cells from focus traversal: excluded cells are not focusable at all. Can be: a single key; an array of keys; a predicate `(key) => boolean`",
-    "ru": "Исключает ячейки из обхода фокусом: исключённые ячейки вообще не получают фокус. Может быть: одним ключом; массивом ключей; предикатом `(key) => boolean`"
+    "en": "Disabled dates, marked with `aria-disabled`: they cannot be selected, and keyboard navigation skips them like the dates outside `min` and `max`. A cell with its own `disabled` is skipped the same way. Can be a function `(date) => boolean`, an array of `YYYY-MM-DD` dates, or a single date.",
+    "ru": "Отключённые даты, помеченные `aria-disabled`: их нельзя выбрать, и навигация с клавиатуры пропускает их, как даты вне `min` и `max`. Ячейка с собственным `disabled` пропускается так же. Может быть функцией `(date) => boolean`, массивом дат `YYYY-MM-DD` или одной датой."
   },
   "YearPicker.focusedDate": {
     "en": "Controlled focused year, given as a `YYYY-MM-DD` string of any day in it. The picker shows the page of this year, and the year is the tab stop of the grid when it can be focused.",
@@ -4060,8 +3956,8 @@
     "ru": "Вызывается с первым днём нового года в фокусе, когда фокус перемещается."
   },
   "YearPicker.onChangeValue": {
-    "en": "Fires when the user changes the selection, with the new value: a key in `'single'` mode, an array of keys otherwise.",
-    "ru": "Вызывается, когда пользователь меняет выбор, с новым значением: ключом в режиме `'single'`, массивом ключей в остальных режимах."
+    "en": "Fires when the user changes the selection, with the value shaped by the `selection` mode.",
+    "ru": "Вызывается, когда пользователь меняет выбор, со значением, форма которого зависит от режима `selection`."
   },
   "YearPicker.period": {
     "en": "Number of years on a page of `YearPickerScroller`; must match the page size of the layout. Inside the scroller PageUp and PageDown move the focus by this many years.",
@@ -4092,8 +3988,8 @@
     "ru": "Сегодняшний день — строка `YYYY-MM-DD`. По умолчанию — дата устройства, прочитанная после гидрации, чтобы сервер и клиент отрисовали одинаковую разметку, и следует за устройством при смене дня или часового пояса."
   },
   "YearPicker.value": {
-    "en": "Controlled selected cells: a key in `'single'` mode, an array of keys otherwise. In `'single'` mode `null` means controlled with nothing selected.",
-    "ru": "Контролируемые выбранные ячейки: ключ в режиме `'single'`, массив ключей в остальных режимах. В режиме `'single'` значение `null` означает контролируемое состояние без выбора."
+    "en": "Controlled selection value, shaped by the `selection` mode; all dates are `YYYY-MM-DD` strings: 'single' — a string, `''` when nothing is selected; 'multiple' — an array of strings; 'range' — a `[start, end]` tuple with `start` not after `end`, `''` marks an unset bound. Malformed or non-existent dates are treated as unselected.",
+    "ru": "Контролируемое значение выбора, форма которого зависит от режима `selection`; все даты — строки `YYYY-MM-DD`: 'single' — строка, `''`, когда ничего не выбрано; 'multiple' — массив строк; 'range' — кортеж `[start, end]`, где `start` не позже `end`, а `''` обозначает незаданную границу. Некорректные или несуществующие даты считаются невыбранными."
   },
   "YearPicker.variant": {
     "en": "Color of the selected cells.",
@@ -4104,12 +4000,8 @@
     "ru": "Режим зацикливания навигации. 'horizontal' — переход по столбцам в пределах строки; 'vertical' — переход по строкам в пределах столбца; 'both' — оба поведения; undefined — без зацикливания"
   },
   "YearPickerCell.disabled": {
-    "en": "Marks the cell as disabled with `aria-disabled`: it cannot be selected. Adds to the `disabled` of the root Grid. A disabled cell stays focusable.",
-    "ru": "Помечает ячейку отключённой через `aria-disabled`: её нельзя выбрать. Дополняет `disabled` корневого Grid. Отключённая ячейка остаётся фокусируемой."
-  },
-  "YearPickerCell.excluded": {
-    "en": "Excludes the cell from focus traversal: it is not focusable and never becomes active. Adds to the `exclude` of the root Grid.",
-    "ru": "Исключает ячейку из обхода фокусом: она не получает фокус и никогда не становится активной. Дополняет `exclude` корневого Grid."
+    "en": "Marks the year as disabled with `aria-disabled`: it cannot be selected, and the keyboard skips it like a date of `disabledDates`.",
+    "ru": "Помечает год как отключённый атрибутом `aria-disabled`: его нельзя выбрать, и клавиатура пропускает его, как дату из `disabledDates`."
   },
   "YearPickerCell.ref": {
     "en": "External ref to the cell root element, merged with the internal registration ref.",
@@ -4128,12 +4020,8 @@
     "ru": "Индекс столбца ячейки (с 0). Вместе с `row` её `GridRow` задаёт место ячейки для навигации с клавиатуры и упорядочивает ячейки, когда у сетки нет `compare`."
   },
   "YearPickerItem.disabled": {
-    "en": "Marks the cell as disabled with `aria-disabled`: it cannot be selected. Adds to the `disabled` of the root Grid. A disabled cell stays focusable.",
-    "ru": "Помечает ячейку отключённой через `aria-disabled`: её нельзя выбрать. Дополняет `disabled` корневого Grid. Отключённая ячейка остаётся фокусируемой."
-  },
-  "YearPickerItem.excluded": {
-    "en": "Excludes the cell from focus traversal: it is not focusable and never becomes active. Adds to the `exclude` of the root Grid.",
-    "ru": "Исключает ячейку из обхода фокусом: она не получает фокус и никогда не становится активной. Дополняет `exclude` корневого Grid."
+    "en": "Marks the year as disabled with `aria-disabled`: it cannot be selected, and the keyboard skips it like a date of `disabledDates`.",
+    "ru": "Помечает год как отключённый атрибутом `aria-disabled`: его нельзя выбрать, и клавиатура пропускает его, как дату из `disabledDates`."
   },
   "YearPickerItem.ref": {
     "en": "External ref to the cell root element, merged with the internal registration ref.",
@@ -4740,8 +4628,8 @@
     "ru": "Шаблон опции, рендерится один раз на каждую опцию колонки. Опцию читайте через `useTimeFieldOptionContext()`; обычно это `<TimeFieldOption><WheelPickerFace /></TimeFieldOption>`."
   },
   "TimeFieldColumn.unit": {
-    "en": "Part of the time the column turns: the hours 00 to 23, or the minutes or the seconds by `step`. The seconds go with `format=\"HH:mm:ss\"`.",
-    "ru": "Часть времени, которую крутит колонка: часы от 00 до 23 или минуты и секунды по `step`. Секунды используются с `format=\"HH:mm:ss\"`."
+    "en": "Part of the time the column turns: the hours, the minutes or the seconds, offering the values `step` reaches from `min` like the arrows. The seconds go with `format=\"HH:mm:ss\"`.",
+    "ru": "Часть времени, которую крутит колонка: часы, минуты или секунды, со значениями, до которых `step` доходит от `min`, как стрелки. Секунды используются с `format=\"HH:mm:ss\"`."
   },
   "DateTimeFieldColumn.autoFocus": {
     "en": "If true, the column takes the focus once it mounts, like a native control with `autofocus`, for example as the first column in a popover.",
@@ -4768,8 +4656,8 @@
     "ru": "Ref, передаваемый элементу spinbutton."
   },
   "DateTimeFieldColumn.unit": {
-    "en": "Part of the time the column turns: the hours 00 to 23, or the minutes or the seconds by `timeStep`. The seconds go with `timeFormat=\"HH:mm:ss\"`.",
-    "ru": "Часть времени, которую крутит колонка: часы от 00 до 23 или минуты и секунды по `timeStep`. Секунды используются с `timeFormat=\"HH:mm:ss\"`."
+    "en": "Part of the time the column turns: the hours, the minutes or the seconds, offering the values `step` reaches from `min` like the arrows. The seconds go with a `format` that has `ss`.",
+    "ru": "Часть времени, которую крутит колонка: часы, минуты или секунды, со значениями, до которых `step` доходит от `min`, как стрелки. Секунды используются с `format`, в котором есть `ss`."
   },
   "DateTimeFieldTime.placeholder": {
     "en": "Text shown while the field has no complete date and time, for example `--:--`.",
@@ -4932,8 +4820,8 @@
     "ru": "Отключает поле как нативный атрибут `disabled`: input и триггер отключены, а месяц не отправляется."
   },
   "MonthField.format": {
-    "en": "Month format pattern used for input masking and parsing. Defines the order of the month and year segments. Examples: \"MM.yyyy\"; \"MM/yy\"; \"yyyy-MM\"",
-    "ru": "Шаблон формата месяца для маски ввода и разбора. Задаёт порядок сегментов месяца и года. Примеры: \"MM.yyyy\"; \"MM/yy\"; \"yyyy-MM\""
+    "en": "Format of the typed month, a Unicode date pattern: `MM` is the month, `yyyy` or `yy` the year, and every character other than a Latin letter is shown as is. Examples: \"MM.yyyy\"; \"MM/yy\"; \"yyyy-MM\"",
+    "ru": "Формат вводимого месяца — шаблон дат Unicode: `MM` — месяц, `yyyy` или `yy` — год; любой символ, кроме латинской буквы, показывается как есть. Примеры: \"MM.yyyy\"; \"MM/yy\"; \"yyyy-MM\""
   },
   "MonthField.locale": {
     "en": "BCP 47 locale of the calendar popup (month names), e.g. `de-DE`. The typed format still comes from `format`.",
@@ -4954,10 +4842,6 @@
   "MonthField.readOnly": {
     "en": "Makes the field read-only like a native `readonly` input: the input is `readonly`, the calendar still opens to show the month, and picking a month does not change it. The month is still submitted.",
     "ru": "Делает поле доступным только для чтения как нативный атрибут `readonly`: input получает `readonly`, календарь по-прежнему открывается, чтобы показать месяц, а выбор месяца его не меняет. Месяц по-прежнему отправляется."
-  },
-  "MonthField.separator": {
-    "en": "Character used to separate the segments in the input. Examples: \".\"; \"/\"; \"-\"",
-    "ru": "Символ-разделитель сегментов в поле. Примеры: \".\"; \"/\"; \"-\""
   },
   "MonthField.today": {
     "en": "Today as a `YYYY-MM-DD` string, passed to `MonthFieldCalendar` and used to read a two-digit year (`yy`) of `format`: within 80 years before and 19 years after the year of today. Defaults to the date of the device, read after hydration and followed when the day or the time zone changes.",
@@ -5056,8 +4940,8 @@
     "ru": "Визуальный размер слайдера."
   },
   "ColorSlider.value": {
-    "en": "Controlled color, in the format of a native `<input type=\"color\">`: a lowercase `#rrggbb`, `#rrggbbaa` with `alpha`, or `color(display-p3 r g b)` with `colorSpace=\"display-p3\"`, `''` for no color. Ignored inside a `ColorPicker` or `ColorField`, whose color the part changes.",
-    "ru": "Контролируемый цвет в формате нативного `<input type=\"color\">`: `#rrggbb` в нижнем регистре, `#rrggbbaa` с `alpha` или `color(display-p3 r g b)` с `colorSpace=\"display-p3\"`, `''` — «без цвета». Игнорируется внутри `ColorPicker` или `ColorField`, чей цвет меняет часть."
+    "en": "Controlled color: a lowercase `#rrggbb`, like a native `<input type=\"color\">`; `#rrggbbaa` with `alpha`, where a native input gives `color(srgb r g b / a)`; or `color(display-p3 r g b)` with `colorSpace=\"display-p3\"`; `''` for no color. Ignored inside a `ColorPicker` or `ColorField`, whose color the part changes.",
+    "ru": "Контролируемый цвет: `#rrggbb` в нижнем регистре, как у нативного `<input type=\"color\">`; `#rrggbbaa` с `alpha`, где нативное поле даёт `color(srgb r g b / a)`; или `color(display-p3 r g b)` с `colorSpace=\"display-p3\"`; `''` — «без цвета». Игнорируется внутри `ColorPicker` или `ColorField`, чей цвет меняет часть."
   },
   "ColorSliderThumb.ref": {
     "en": "Ref to the indicator element.",
@@ -5068,8 +4952,8 @@
     "ru": "Ref на элемент дорожки."
   },
   "ColorPicker.value": {
-    "en": "Controlled color, in the format of a native `<input type=\"color\">`: a lowercase `#rrggbb`, `#rrggbbaa` with `alpha`, or `color(display-p3 r g b)` with `colorSpace=\"display-p3\"`, `''` for no color. Any hex or `color()` text is read; a text that is not a color is black.",
-    "ru": "Контролируемый цвет в формате нативного `<input type=\"color\">`: `#rrggbb` в нижнем регистре, `#rrggbbaa` с `alpha` или `color(display-p3 r g b)` с `colorSpace=\"display-p3\"`, `''` — без цвета. Читается любой hex-текст или текст `color()`; текст, который не является цветом, — чёрный."
+    "en": "Controlled color: a lowercase `#rrggbb`, like a native `<input type=\"color\">`; `#rrggbbaa` with `alpha`, where a native input gives `color(srgb r g b / a)`, kept as hex so a `ColorField` value equals its text; or `color(display-p3 r g b)` with `colorSpace=\"display-p3\"`; `''` for no color. Any hex or `color()` text is read; a text that is not a color is black.",
+    "ru": "Контролируемый цвет: `#rrggbb` в нижнем регистре, как у нативного `<input type=\"color\">`; `#rrggbbaa` с `alpha`, где нативное поле даёт `color(srgb r g b / a)`, — hex сохранён, чтобы значение `ColorField` совпадало с его текстом; или `color(display-p3 r g b)` с `colorSpace=\"display-p3\"`; `''` — без цвета. Читается любой hex-текст или текст `color()`; текст, который не является цветом, — чёрный."
   },
   "ColorPicker.defaultValue": {
     "en": "Initial color for uncontrolled usage, in any format of `value`.",
@@ -5084,8 +4968,8 @@
     "ru": "Есть ли у цвета альфа-канал, как атрибут `alpha` нативного поля цвета: значение несёт его, а `ColorSlider channel=\"alpha\"` его меняет. Без него каждый цвет непрозрачен."
   },
   "ColorPicker.colorSpace": {
-    "en": "Color space of the value and of the channels, like the `colorspace` attribute of a native color input: `'srgb'` gives hex values, `'display-p3'` gives `color(display-p3 …)` values with the wider gamut.",
-    "ru": "Цветовое пространство значения и каналов, как атрибут `colorspace` нативного поля цвета: `'srgb'` даёт hex-значения, `'display-p3'` — значения `color(display-p3 …)` с более широкой гаммой."
+    "en": "Color space of the value and of the channels, like the `colorspace` attribute of a native color input: `'limited-srgb'` gives hex values, `'display-p3'` gives `color(display-p3 …)` values with the wider gamut.",
+    "ru": "Цветовое пространство значения и каналов, как атрибут `colorspace` нативного поля цвета: `'limited-srgb'` даёт hex-значения, `'display-p3'` — значения `color(display-p3 …)` с более широкой гаммой."
   },
   "ColorSwatch.color": {
     "en": "The color to show, any CSS color, or `''` for no color, drawn struck through. Defaults to the color of the enclosing `ColorPicker` or `ColorField`, no color while their value is `''`, otherwise black.",
@@ -5148,8 +5032,8 @@
     "ru": "Визуальный размер текстового поля. Влияет на отступы, размер шрифта и общую высоту. 'sm': компактное поле; 'md': по умолчанию; 'lg': просторная раскладка"
   },
   "ColorField.value": {
-    "en": "Controlled color as a lowercase hex, `#rrggbb`, or `#rrggbbaa` with `alpha`, like the value of a native `<input type=\"color\">`. It is `''` while the typed text is not a whole color. Any hex or `color()` text is read; a text that is not a color is taken as `''`, like a native input sanitizes its value, without calling `onChangeValue`.",
-    "ru": "Контролируемый цвет как hex в нижнем регистре: `#rrggbb` или `#rrggbbaa` с `alpha`, как значение нативного `<input type=\"color\">`. Равен `''`, пока введённый текст не является полным цветом. Читается любой текст hex или `color()`; текст, который не является цветом, считается `''`, как нативное поле очищает своё значение, и `onChangeValue` при этом не вызывается."
+    "en": "Controlled color as a lowercase hex: `#rrggbb`, like the value of a native `<input type=\"color\">`, or `#rrggbbaa` with `alpha`, where a native input gives `color(srgb r g b / a)`, so the value equals the typed text and what the form submits. It is `''` while the typed text is not a whole color. Any hex or `color()` text is read; a text that is not a color is taken as `''`, like a native input sanitizes its value, without calling `onChangeValue`.",
+    "ru": "Контролируемый цвет как hex в нижнем регистре: `#rrggbb`, как значение нативного `<input type=\"color\">`, или `#rrggbbaa` с `alpha`, где нативное поле даёт `color(srgb r g b / a)`, — так значение совпадает с введённым текстом и с тем, что отправляет форма. Равен `''`, пока введённый текст не является полным цветом. Читается любой текст hex или `color()`; текст, который не является цветом, считается `''`, как нативное поле очищает своё значение, и `onChangeValue` при этом не вызывается."
   },
   "ColorFieldInput.ref": {
     "en": "Ref forwarded to the underlying native `<input>` element.",
@@ -5192,8 +5076,8 @@
     "ru": "Определяет визуальный стиль кнопки: цветовую схему и акцент."
   },
   "ColorArea.value": {
-    "en": "Controlled color, in the format of a native `<input type=\"color\">`: a lowercase `#rrggbb`, `#rrggbbaa` with `alpha`, or `color(display-p3 r g b)` with `colorSpace=\"display-p3\"`, `''` for no color. Ignored inside a `ColorPicker` or `ColorField`, whose color the part changes.",
-    "ru": "Контролируемый цвет в формате нативного `<input type=\"color\">`: `#rrggbb` в нижнем регистре, `#rrggbbaa` с `alpha` или `color(display-p3 r g b)` с `colorSpace=\"display-p3\"`, `''` — «без цвета». Игнорируется внутри `ColorPicker` или `ColorField`, чей цвет меняет часть."
+    "en": "Controlled color: a lowercase `#rrggbb`, like a native `<input type=\"color\">`; `#rrggbbaa` with `alpha`, where a native input gives `color(srgb r g b / a)`; or `color(display-p3 r g b)` with `colorSpace=\"display-p3\"`; `''` for no color. Ignored inside a `ColorPicker` or `ColorField`, whose color the part changes.",
+    "ru": "Контролируемый цвет: `#rrggbb` в нижнем регистре, как у нативного `<input type=\"color\">`; `#rrggbbaa` с `alpha`, где нативное поле даёт `color(srgb r g b / a)`; или `color(display-p3 r g b)` с `colorSpace=\"display-p3\"`; `''` — «без цвета». Игнорируется внутри `ColorPicker` или `ColorField`, чей цвет меняет часть."
   },
   "ColorArea.defaultValue": {
     "en": "Initial color for uncontrolled usage, in any format of `value`. Ignored inside a `ColorPicker` or `ColorField`.",
@@ -5378,5 +5262,57 @@
   "DayPicker.granularity": {
     "en": "What a pick selects: 'day' — the picked day; 'week' — the week of the picked day, as the `YYYY-MM-DD` of its first. day, which follows `locale`; all its days are selected, `disabledDates` is checked against the first day of each week, and the weeks of `min` and `max` can be picked whole",
     "ru": "Что выбирает выбор: 'day' — выбранный день; 'week' — неделя выбранного дня как `YYYY-MM-DD` её первого дня, который зависит от `locale`; выбираются все её дни, `disabledDates` проверяется по первому дню каждой недели, а недели `min` и `max` можно выбрать целиком"
+  },
+  "DayPickerItem.outsideMonth": {
+    "en": "Marks the day as a day of another month, shown to fill the rows of the month, with `data-outside-month`. A click selects it like any day and moves the focus to it in its own month; the keyboard and the tab stop never land on it, so a day shown in two months is reached in the month it belongs to.",
+    "ru": "Помечает день как день другого месяца, показанный, чтобы заполнить строки месяца, атрибутом `data-outside-month`. Щелчок выбирает его, как любой день, и переносит на него фокус в его собственном месяце; клавиатура и точка табуляции на него никогда не попадают, поэтому день, показанный в двух месяцах, достижим в том месяце, которому принадлежит."
+  },
+  "CalendarMonthsGrid.ref": {
+    "en": "Ref to the row group element.",
+    "ru": "Ref на элемент группы строк."
+  },
+  "CalendarWeeks.ref": {
+    "en": "Ref to the row group element.",
+    "ru": "Ref на элемент группы строк."
+  },
+  "CalendarYearsGrid.ref": {
+    "en": "Ref to the row group element.",
+    "ru": "Ref на элемент группы строк."
+  },
+  "DayPickerLayout.ref": {
+    "en": "Ref to the row group element.",
+    "ru": "Ref на элемент группы строк."
+  },
+  "DayPickerRowGroup.ref": {
+    "en": "Ref to the row group element.",
+    "ru": "Ref на элемент группы строк."
+  },
+  "DayPickerScrollerLayout.ref": {
+    "en": "Ref to the row group element.",
+    "ru": "Ref на элемент группы строк."
+  },
+  "GridRowGroup.ref": {
+    "en": "Ref to the row group element.",
+    "ru": "Ref на элемент группы строк."
+  },
+  "MonthPickerLayout.ref": {
+    "en": "Ref to the row group element.",
+    "ru": "Ref на элемент группы строк."
+  },
+  "MonthPickerRowGroup.ref": {
+    "en": "Ref to the row group element.",
+    "ru": "Ref на элемент группы строк."
+  },
+  "YearPickerLayout.ref": {
+    "en": "Ref to the row group element.",
+    "ru": "Ref на элемент группы строк."
+  },
+  "YearPickerRowGroup.ref": {
+    "en": "Ref to the row group element.",
+    "ru": "Ref на элемент группы строк."
+  },
+  "YearPickerScrollerLayout.ref": {
+    "en": "Ref to the row group element.",
+    "ru": "Ref на элемент группы строк."
   }
 }

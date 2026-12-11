@@ -62,7 +62,7 @@ export default function TypedDateWithACalendarPopover({ locale = 'en-US' }: { lo
   return (
     <div style={{ display: 'grid', gap: 'var(--spacing-3)', width: '100%', maxWidth: 280 }}>
       <Label htmlFor='due-date'>Payment due</Label>
-      <DateField locale={locale} format='dd.MM.yyyy' separator='.' defaultValue='2026-03-31'>
+      <DateField locale={locale} format='dd.MM.yyyy' defaultValue='2026-03-31'>
         <DateFieldInput id='due-date' placeholder='dd.mm.yyyy' aria-describedby='due-date-hint' />
         <Popover placement='bottom-end'>
           <PopoverTrigger asChild>
@@ -195,7 +195,7 @@ export default function RenewalForm() {
     <form onSubmit={(event) => event.preventDefault()} style={{ display: 'grid', gap: 'var(--spacing-12)', width: '100%', maxWidth: 280 }}>
       <div style={{ display: 'grid', gap: 'var(--spacing-3)' }}>
         <Label htmlFor='renewal-date'>Renewal date</Label>
-        <DateField format='dd.MM.yyyy' separator='.'>
+        <DateField format='dd.MM.yyyy'>
           <DateFieldInput
             name='renewalDate'
             id='renewal-date'
@@ -349,7 +349,7 @@ export default function DateFieldInsideADialog() {
         <form method='dialog' style={{ display: 'grid', gap: 'var(--spacing-12)', marginBlockStart: 'var(--spacing-8)' }}>
           <div style={{ display: 'grid', gap: 'var(--spacing-3)' }}>
             <Label htmlFor='review-date'>Review date</Label>
-            <DateField format='dd.MM.yyyy' separator='.' min='2026-01-01'>
+            <DateField format='dd.MM.yyyy' min='2026-01-01'>
               <DateFieldInput name='reviewDate' id='review-date' required placeholder='dd.mm.yyyy' />
               <Popover placement='bottom-end'>
                 <PopoverTrigger asChild>
@@ -477,7 +477,6 @@ export default function DateFieldInANonGregorianCalendar() {
         <Label htmlFor='persian-date'>تاریخ تحویل</Label>
         <DateField
           format='yyyy/MM/dd'
-          separator='/'
           calendar={persianCalendar}
           locale='fa-IR'
           min='2026-03-21'

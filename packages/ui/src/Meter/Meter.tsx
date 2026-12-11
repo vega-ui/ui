@@ -36,12 +36,6 @@ export interface MeterProps extends HTMLAttributes<HTMLDivElement> {
   value: number
 
   /**
-   * Visually hidden accessible label for screen readers,
-   * describing the current value (e.g., "60% fuel").
-   */
-  valueText?: string
-
-  /**
    * The "optimal" value for the meter.
    * Used to determine which region (low, high, optimum) is preferred.
    */
@@ -68,7 +62,6 @@ export const Meter: FC<MeterProps> = ({
   min = 0,
   max = 1,
   value,
-  valueText,
   optimum,
   low,
   high,
@@ -82,7 +75,6 @@ export const Meter: FC<MeterProps> = ({
     <div
       role='meter'
       data-state={state}
-      aria-valuetext={valueText}
       aria-valuenow={value}
       aria-valuemax={max}
       aria-valuemin={min}

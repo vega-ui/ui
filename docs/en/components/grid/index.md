@@ -156,7 +156,7 @@ export default function ItemMinimalComposition() {
 - custom cell content inside `GridCell`
 - controlled active-cell logic in the parent layer
 - `apiRef` for advanced focus coordination and measurement
-- `selection` with `disabled`, `min`, `max`, comparators, and a range resolver
+- `selection` with disabled cells, `min`, `max`, comparators, and a range resolver
 - `GridColumnHeader` and `GridRowHeader` for header cells (`columnheader`, `rowheader`)
 - `asChild` on every part to build the grid on `table`, `tbody`, `tr`, `th`, and `td`
 - interactive content inside cells: inputs, buttons, menus
@@ -179,7 +179,7 @@ Typical composition:
 - Wrap modes from `GridWrap`
 - Uncontrolled default active cell versus controlled active cell
 - Selection: none (default), `single`, `multiple`, `range`
-- Constraints: `exclude`, `disabled`, `min`, `max`, custom comparators
+- Constraints: disabled cells, `min`, `max`, custom comparators
 - `GridItem` size: `xs`, `sm`, `md`, `lg`, `xl`; variant: `primary`, `secondary`
 - Layout: static grid or scroller-based paging
 
@@ -196,21 +196,21 @@ Typical composition:
 
 ## Edge Cases
 
-- Sparse grids need exclusion rules that still match the visible layout.
+- In a sparse grid, a gap is a plain element with `role="gridcell"` or nothing at all; the keyboard steps over it.
 - Interactive content inside a cell has `tabIndex={-1}`, is reached with Enter or F2 and left with Escape; Tab leaves the grid instead of stopping on every button. A cell that is a single widget is `<GridCell asChild><button /></GridCell>`.
-- A header with nothing to interact with, like a weekday name, needs `excluded`; a header with a sort button stays focusable.
+- A header with nothing to interact with, like a weekday name, is a plain element with `role="columnheader"` or `role="rowheader"`; a header with a sort button is a `GridColumnHeader` and stays focusable.
 - A grid that renders only part of its rows needs `aria-rowcount` on `Grid` and `aria-rowindex` on each `GridRow`; they pass through as they are.
 - Large datasets may need virtualization outside the component.
 - Range expansion uses pointer and keyboard logic that should be tested in the real grid shape.
-- Disabled cells stay focusable and only block selection; pass them to `exclude` too to skip them. `DayPicker`, `MonthPicker`, and `YearPicker` skip unavailable dates themselves.
+- Disabled cells stay focusable and only block selection; a cell the keyboard should skip is a plain element with `role="gridcell"`, not a `GridCell`. `DayPicker`, `MonthPicker`, and `YearPicker` skip unavailable dates themselves.
 - `min` and `max` constrain the selectable space, not just the visible layout.
 
 ## Common Mistakes
 
 - Using `Grid` for static tables that should stay `Table`.
-- Ignoring exclusion logic when the visual layout is sparse.
+- Filling the gaps of a sparse layout with empty `GridCell`s.
 - Giving every button inside the cells its own tab stop instead of relying on Enter, F2, and Escape.
-- Leaving a static header focusable without `excluded`.
+- Leaving a static header focusable as a `GridColumnHeader` or `GridRowHeader`.
 - Using selection without a stable key model.
 - Forgetting that range logic depends on `compare` and `resolveRange`.
 - Rebuilding the selected, range, and disabled look by hand when `GridItem` already has it.

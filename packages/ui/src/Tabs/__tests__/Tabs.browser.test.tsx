@@ -1,4 +1,5 @@
-import { ComponentProps, FC } from 'react';
+import { act, ComponentProps, FC } from 'react';
+import { renderToString } from 'react-dom/server';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, render } from '@testing-library/react';
 import { userEvent } from 'vitest/browser';
@@ -116,5 +117,28 @@ describe('Accessibility', () => {
     expect(panelOf('Account').getAttribute('role')).toBe('tabpanel');
     expect(panelOf('Account').getAttribute('aria-labelledby')).toBe(tab('Account').id);
     expect([...document.querySelectorAll('[role="tab"]')].map((element) => element.getAttribute('tabindex'))).toEqual(['0', '-1', '-1']);
+  });
+
+  it('selects the tab of the value and gives it the tab stop and its panel on the server and in the first commit, and selects none on the server without a value', async () => {
+    const server = document.createElement('div');
+    server.innerHTML = renderToString(<TabsTest defaultValue='billing' />);
+    const unselected = document.createElement('div');
+    unselected.innerHTML = renderToString(<TabsTest defaultValue={undefined} />);
+    const records: MutationRecord[] = [];
+    const observer = new MutationObserver((changes) => records.push(...changes));
+    observer.observe(document.body, { subtree: true, attributes: true, attributeFilter: ['tabindex', 'aria-selected'] });
+    render(<TabsTest defaultValue='billing' />);
+    await act(async () => { await Promise.resolve(); });
+    records.push(...observer.takeRecords());
+    observer.disconnect();
+
+    const names = (root: ParentNode, selector: string) => [...root.querySelectorAll(selector)].map((element) => element.textContent);
+    for (const root of [server, document.body]) {
+      expect(names(root, '[role="tab"][tabindex="0"]')).toEqual(['Billing']);
+      expect(names(root, '[role="tab"][aria-selected="true"]')).toEqual(['Billing']);
+      expect(names(root, '[role="tabpanel"]:not([hidden])')).toEqual(['Invoices and the card']);
+    }
+    expect(records).toEqual([]);
+    expect(names(unselected, '[role="tab"][tabindex="0"], [role="tab"][aria-selected="true"], [role="tabpanel"]:not([hidden])')).toEqual([]);
   });
 });

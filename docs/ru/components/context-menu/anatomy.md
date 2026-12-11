@@ -38,7 +38,7 @@
 
 ### `Separator`
 
-Компонент [Separator](../separator/) — линия с `role="separator"` между группами пунктов.
+Компонент [Separator](../separator/) — линия `<hr>` между группами пунктов.
 
 ## Порядок композиции
 

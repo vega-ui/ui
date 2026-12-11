@@ -16,7 +16,7 @@
 
 ### `PopoverContent`
 
-Обязательна. Рендерит плавающую поверхность содержимого как нативный элемент `popover="auto"` в верхнем слое (top layer), поэтому отдельная часть-портал не нужна. Она рендерится всегда и скрыта, пока поповер закрыт; её дочерние элементы рендерятся, только пока он открыт.
+Обязательна. Рендерит плавающую поверхность содержимого как нативный элемент `popover="auto"` в верхнем слое (top layer), поэтому отдельная часть-портал не нужна. Она рендерится всегда и скрыта, пока поповер закрыт; её дочерние элементы рендерятся, только пока он открыт. Как и у нативного `<div popover>`, своей роли у неё нет: задайте ей `role`, например `role='dialog'`.
 
 ## Необязательные части
 
@@ -56,11 +56,11 @@ export default function MinimalComposition() {
   const titleId = useId();
 
   return (
-    <Popover role='dialog'>
+    <Popover>
       <PopoverTrigger asChild>
         <Button variant='secondary' appearance='ghost'>Storage · 82% used</Button>
       </PopoverTrigger>
-      <PopoverContent aria-labelledby={titleId}>
+      <PopoverContent role='dialog' aria-labelledby={titleId}>
         <div style={{ display: 'grid', gap: 'var(--spacing-2)', maxWidth: 280 }}>
           <Heading id={titleId} as='h3' size={5} fontWeight={600}>16.4 GB of 20 GB used</Heading>
           <Text size={2} style={{ color: 'var(--label-secondary)' }}>Videos take 11.2 GB. Old exports are removed after 90 days.</Text>

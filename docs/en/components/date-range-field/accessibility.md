@@ -6,7 +6,7 @@ The field follows the WAI-ARIA [Date Picker Dialog](https://www.w3.org/WAI/ARIA/
 
 - Name the input with a visible `Label` (`htmlFor`), or with `aria-label` / `aria-labelledby` on `DateRangeFieldInput`.
 - Name an icon-only `DateRangeFieldTrigger` with `aria-label`, for example "Choose date"; a trigger with text is named by its text. The field never adds a label of its own.
-- Name the dialog with `aria-label` or `aria-labelledby` on `DateRangeFieldCalendar`. It is `role="dialog"` by default; do not also set `role` on the `Popover`.
+- Name the dialog with `aria-label` or `aria-labelledby` on `DateRangeFieldCalendar`. It is `role="dialog"` by default; do not also set `role` on `PopoverContent`.
 
 ## Keyboard Behavior
 

@@ -98,7 +98,7 @@ import {
 
 export default function CustomTriggerIcon() {
   return (
-    <DateRangeField format='dd.MM.yyyy' separator='.' style={{ width: '100%', maxWidth: 320 }}>
+    <DateRangeField format='dd.MM.yyyy' style={{ width: '100%', maxWidth: 320 }}>
       <DateRangeFieldInput aria-label='Trip dates' />
       <Popover placement='bottom-end'>
         <PopoverTrigger asChild>

@@ -6,7 +6,7 @@ import { formatTemplateTime } from './formatTemplateTime'
 
 /**
  * Reads a time typed by a template of `HH`, `MM` and `SS` segments
- * (see `getTimeTemplate`) as `HH:mm` or `HH:mm:ss`. Returns `undefined` for an
+ * (see `getDateTemplate`) as `HH:mm` or `HH:mm:ss`. Returns `undefined` for an
  * incomplete or invalid time. Digits of other numbering systems are accepted.
  */
 export const parseTemplateTime = (text: string, template: string) => {

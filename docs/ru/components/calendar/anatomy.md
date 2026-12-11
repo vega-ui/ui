@@ -53,7 +53,7 @@
 
 ### `CalendarWeeks`
 
-Сетка дней месяца по неделям: внутри `CalendarDaysScrollerContent` — месяц страницы, прямо в `CalendarDays` — месяц дня в фокусе. Пропсы: `format`, `includeOverflowDays`.
+Сетка дней месяца по неделям: внутри `CalendarDaysScrollerContent` — месяц страницы, прямо в `CalendarDays` — месяц дня в фокусе. Пропсы: `format`, `includeOverflowDays`. Дни других месяцев, которые добавляет `includeOverflowDays`, получают `data-outside-month` и выбираются, как любые дни; без него у пустых ячеек `data-empty`.
 
 ### `CalendarMonths` / `CalendarMonthsGrid`
 

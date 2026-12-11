@@ -6,6 +6,16 @@ export const SET_COLOR_VALUE = command<{ readonly to: string }>()('setColorValue
 
 export const SET_COLOR_CHANNELS = command<{ readonly to: Partial<Record<ColorChannel, number>> }>()('setColorChannels')
 
+/**
+ * Color space of a color input, like the `colorspace` attribute of a native
+ * `<input type="color">`: `'limited-srgb'` for sRGB colors, written as hex,
+ * or `'display-p3'` for the wider gamut of modern displays, written as
+ * `color(display-p3 r g b)`.
+ */
+export type ColorInputSpace = 'limited-srgb' | 'display-p3'
+
+const spaceOf = (colorSpace: ColorInputSpace): ColorSpace => (colorSpace === 'limited-srgb' ? 'srgb' : colorSpace)
+
 const BLACK: HSBColor = { hue: 0, saturation: 0, brightness: 0, alpha: 1 }
 
 const CHANNELS = emptyCollection<ColorChannel>()
@@ -13,7 +23,7 @@ const CHANNELS = emptyCollection<ColorChannel>()
 export const colorShape = state({
   options: {
     alpha: false,
-    colorSpace: 'srgb' as ColorSpace,
+    colorSpace: 'limited-srgb' as ColorInputSpace,
   },
   owns: { value: controlled('') },
   internal: { hsb: internal(undefined as HSBColor | undefined) },
@@ -24,14 +34,16 @@ type ColorSnapshot = typeof colorShape.__snapshot
 
 export interface ColorFormat {
   readonly alpha: boolean
-  readonly colorSpace: ColorSpace
+  readonly colorSpace: ColorInputSpace
 }
 
 /**
- * Formats a color as the value of a native `<input type="color">` with the
- * `alpha` and `colorSpace` of the widget.
+ * Formats a color as the value of the widget with its `alpha` and
+ * `colorSpace`: `#rrggbb` like a native `<input type="color">`, `#rrggbbaa`
+ * with `alpha` where a native input gives `color(srgb r g b / a)`, and
+ * `color(display-p3 r g b)` in Display P3.
  */
-const formatColorValue = (color: HSBColor, { alpha, colorSpace }: ColorFormat) => formatColor(hsbToRgb(color, colorSpace), { alpha })
+const formatColorValue = (color: HSBColor, { alpha, colorSpace }: ColorFormat) => formatColor(hsbToRgb(color, spaceOf(colorSpace)), { alpha })
 
 /**
  * Returns the color of a value as HSB in the color space of the widget,
@@ -47,7 +59,7 @@ const parseColorValue = (value: string, format: ColorFormat, previous?: HSBColor
     return BLACK
   }
 
-  const color = keepHue(hsbIn(parsed, format.colorSpace), previous)
+  const color = keepHue(hsbIn(parsed, spaceOf(format.colorSpace)), previous)
 
   return format.alpha ? color : { ...color, alpha: 1 }
 }
@@ -73,19 +85,19 @@ export const colorValueOf = (state: ColorSnapshot) => formatColorValue(colorOf(s
  * Returns a channel of the color in the units of `COLOR_CHANNEL_RANGES`,
  * rounded to the step of the channel.
  */
-export const colorChannelValueOf = (state: ColorSnapshot, channel: ColorChannel) => Math.round(getColorChannel(colorOf(state), channel, state.options.colorSpace))
+export const colorChannelValueOf = (state: ColorSnapshot, channel: ColorChannel) => Math.round(getColorChannel(colorOf(state), channel, spaceOf(state.options.colorSpace)))
 
 const PURE_HUE = { saturation: 100, brightness: 100, alpha: 1 }
 
 const settingChannels: Step<ColorSnapshot> = (state, input) => {
   if (!input.is(SET_COLOR_CHANNELS)) return undefined
 
-  const { colorSpace } = state.options
+  const space = spaceOf(state.options.colorSpace)
   let color = colorOf(state)
   for (const [channel, value] of Object.entries(input.to) as [ColorChannel, number][]) {
     if (value === colorChannelValueOf(state, channel)) continue
 
-    color = setColorChannel(color, channel, value, colorSpace)
+    color = setColorChannel(color, channel, value, space)
   }
 
   if (!state.options.alpha) color = { ...color, alpha: 1 }
@@ -120,13 +132,13 @@ export const colorWidget = defineWidget({
       ([hue, color]) => ({ style: { '--color-area-hue': hue, '--color-area-color': color } }),
     ),
     slider: colorShape.part(
-      (state, channel) => [getColorChannelStops(colorOf(state), channel, state.options.colorSpace), colorValueOf(state)] as const,
+      (state, channel) => [getColorChannelStops(colorOf(state), channel, spaceOf(state.options.colorSpace)), colorValueOf(state)] as const,
       ([stops, color]) => ({ style: { '--color-slider-stops': stops, '--color-slider-color': color } }),
     ),
   },
 })
 
-const normalized = (color: RGBColor, { alpha, colorSpace }: ColorFormat) => formatColor(convertColor(color, colorSpace), { alpha })
+const normalized = (color: RGBColor, { alpha, colorSpace }: ColorFormat) => formatColor(convertColor(color, spaceOf(colorSpace)), { alpha })
 
 /**
  * Whether two texts are the same color in the format of the widget, like

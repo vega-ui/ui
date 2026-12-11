@@ -37,7 +37,7 @@ import { Meter, MeterTrack } from '@vega-ui/react';
 
 export default function MinimalComposition() {
   return (
-    <Meter value={0.72} valueText='72%' aria-label='Disk usage'>
+    <Meter value={0.72} aria-valuetext='72%' aria-label='Disk usage'>
       <MeterTrack />
     </Meter>
   );
@@ -47,7 +47,7 @@ export default function MinimalComposition() {
 
 ## Свой компонент
 
-Минимальная композиция выше показывает части на месте. В приложении соберите их один раз в своём файле и импортируйте этот компонент везде. `MyMeter` передаёт свои пропсы в `Meter`, рендерит `label` над полосой и называет им meter, а `valueText` показывает рядом с подписью. См. [Рецепты компонентов](../../recipes.md).
+Минимальная композиция выше показывает части на месте. В приложении соберите их один раз в своём файле и импортируйте этот компонент везде. `MyMeter` передаёт свои пропсы в `Meter`, рендерит `label` над полосой и называет им meter, а `valueText` показывает рядом с подписью и передаёт в `aria-valuetext`. См. [Рецепты компонентов](../../recipes.md).
 
 <!-- example: meter/recipe.tsx -->
 ```tsx
@@ -63,6 +63,7 @@ import { useId, type ReactNode } from 'react';
 
 interface MyMeterProps extends MeterProps {
   label: ReactNode
+  valueText?: string
 }
 
 export function MyMeter({ label, valueText, ...props }: MyMeterProps) {
@@ -74,7 +75,7 @@ export function MyMeter({ label, valueText, ...props }: MyMeterProps) {
         <Text id={labelId} size={2}>{label}</Text>
         <Text size={2} style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>{valueText}</Text>
       </div>
-      <Meter valueText={valueText} aria-labelledby={labelId} {...props}>
+      <Meter aria-valuetext={valueText} aria-labelledby={labelId} {...props}>
         <MeterTrack />
       </Meter>
     </div>

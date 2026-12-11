@@ -5,7 +5,7 @@ import { useState } from 'react';
 const hebrewCalendar = createCalendarSystem('hebrew');
 
 export default function ThirteenMonthYear() {
-  const [month, setMonth] = useState<string | null>('2024-02-10');
+  const [month, setMonth] = useState('2024-02-10');
 
   return (
     <div style={{ display: 'grid', gap: 'var(--spacing-6)', justifyItems: 'start', width: '100%' }}>
@@ -21,7 +21,7 @@ export default function ThirteenMonthYear() {
           <MonthPickerCell />
         </MonthPickerLayout>
       </MonthPicker>
-      <Text aria-live='polite' style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>Cell key: {month ?? 'none'}</Text>
+      <Text aria-live='polite' style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>Cell key: {month === '' ? 'none' : month}</Text>
     </div>
   );
 }

@@ -10,6 +10,7 @@ import { useId, type ReactNode } from 'react';
 
 interface MyMeterProps extends MeterProps {
   label: ReactNode
+  valueText?: string
 }
 
 export function MyMeter({ label, valueText, ...props }: MyMeterProps) {
@@ -21,7 +22,7 @@ export function MyMeter({ label, valueText, ...props }: MyMeterProps) {
         <Text id={labelId} size={2}>{label}</Text>
         <Text size={2} style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>{valueText}</Text>
       </div>
-      <Meter valueText={valueText} aria-labelledby={labelId} {...props}>
+      <Meter aria-valuetext={valueText} aria-labelledby={labelId} {...props}>
         <MeterTrack />
       </Meter>
     </div>

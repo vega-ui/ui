@@ -7,7 +7,7 @@ import { browser, clipboard, command, createInput, fileDrag, focus, key, layout,
 import { fruits, listbox, shape } from '../../__tests__/fixtures/listbox'
 import { Part } from '../../output'
 import { emptyCollection } from '../../collection'
-import { internal, reading, state } from '../../state'
+import { attributeOf, internal, reading, state } from '../../state'
 
 type Options = Parameters<typeof shape.create>[0]
 
@@ -1614,6 +1614,29 @@ describe('Edge Cases', () => {
     keydown(root, { key: 'Escape' })
 
     expect(reported).toEqual([false, true])
+  })
+
+  it('reads an attribute of a part, and reads it again when it changes after connecting or the part registers later', async () => {
+    const root = document.createElement('div')
+    const content = document.createElement('div')
+    document.body.append(root, content)
+    const elements = createElements<never>()
+    elements.setRoot(root)
+
+    const roleShape = state({ options: {}, owns: {}, observes: { role: attributeOf('content', 'role') } })
+    const instance = createWidget(defineWidget({ state: roleShape, step: [] }), {}, { id: 'widget', strict: true })
+    connect(instance, elements)
+    expect(instance.state.role).toBeUndefined()
+
+    content.setAttribute('role', 'menu')
+    elements.setRoot(content, 'content')
+    expect(instance.state.role).toBe('menu')
+
+    content.setAttribute('role', 'listbox')
+    await vi.waitFor(() => expect(instance.state.role).toBe('listbox'))
+
+    content.removeAttribute('role')
+    await vi.waitFor(() => expect(instance.state.role).toBeUndefined())
   })
 
   it('clears its timers and document listeners on disconnect and ignores what is sent after it', () => {

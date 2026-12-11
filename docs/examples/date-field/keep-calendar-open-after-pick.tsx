@@ -41,7 +41,7 @@ export default function KeepCalendarOpenAfterPick() {
   return (
     <div style={{ display: 'grid', gap: 'var(--spacing-3)', width: '100%', maxWidth: 280 }}>
       <Label htmlFor='delivery-date'>Delivery date</Label>
-      <DateField format='dd.MM.yyyy' separator='.'>
+      <DateField format='dd.MM.yyyy'>
         <DateFieldInput id='delivery-date' placeholder='dd.mm.yyyy' />
         <Popover placement='bottom-end' open={open} onChangeOpen={setOpen}>
           <PopoverTrigger asChild>

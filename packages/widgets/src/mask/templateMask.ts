@@ -60,7 +60,10 @@ export const calibrateMask = (value: string, mask: readonly MaskEntry[], pad?: s
     else filled = fixed === '' ? filled + 1 : 1
   }
 
-  return result
+  const rest = mask.slice(index)
+  if (pad === undefined || result === '' || !rest.every(isFixed)) return result
+
+  return result + rest.join('')
 }
 
 const wordStart = (value: string, from: number) => {
@@ -111,10 +114,12 @@ const insert = (field: TextState, typed: string, mask: readonly MaskEntry[], pad
   return { value: next, selection: collapsed(caret) }
 }
 
-const withoutTrailingPlaceholders = (field: TextState): TextState => {
+const withoutTrailingPlaceholders = (field: TextState, mask: readonly MaskEntry[]): TextState => {
   let end = field.value.length
+  while (end > 0 && isFixed(mask[end - 1])) end--
+  if (field.value[end - 1] !== PLACEHOLDER) return field
+
   while (end > 0 && field.value[end - 1] === PLACEHOLDER) end--
-  if (end === field.value.length) return field
 
   return { value: field.value.slice(0, end), selection: collapsed(Math.min(field.selection[0], end)) }
 }
@@ -136,9 +141,9 @@ const removeShifting = (field: TextState, type: string, mask: readonly MaskEntry
 const removeWithPad = (field: TextState, type: string, mask: readonly MaskEntry[], pad: string): TextState => {
   const [from, to] = deletedRange(field, type)
   const touched = mask.slice(from, to).some((entry) => !isFixed(entry))
-  if (to < field.value.length && touched) return withoutTrailingPlaceholders({ value: cleared(field.value, from, to, mask), selection: collapsed(from) })
+  if (to < field.value.length && touched) return withoutTrailingPlaceholders({ value: cleared(field.value, from, to, mask), selection: collapsed(from) }, mask)
 
-  return withoutTrailingPlaceholders(removeShifting(field, type, mask, pad))
+  return withoutTrailingPlaceholders(removeShifting(field, type, mask, pad), mask)
 }
 
 const remove = (field: TextState, type: string, mask: readonly MaskEntry[], pad?: string): TextState => {
@@ -173,7 +178,8 @@ export const applyEdit = (field: TextState, edit: TextEdit): TextState | undefin
  * it, and deleting a fixed character only moves the caret. With a `pad`, a
  * deletion that ends before the end of the text puts `_` in place of the
  * digits it takes, so no other digit moves and the text stays incomplete
- * until a digit is typed into the place.
+ * until a digit is typed into the place, and the fixed characters that end
+ * the mask are added once the last segment is full.
  * Returns `undefined` for an edit it does not apply, like an undo.
  */
 export const applyMaskEdit = (field: TextState, edit: TextEdit, mask: readonly MaskEntry[], pad?: string): TextState | undefined => {

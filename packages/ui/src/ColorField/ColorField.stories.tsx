@@ -31,13 +31,13 @@ const sizes: ColorFieldProps['size'][] = ['sm', 'md', 'lg'];
 export const Playground: Story = {
   render: (args) => (
     <ColorField {...args}>
-      <Popover role='dialog' placement='bottom-start'>
+      <Popover placement='bottom-start'>
         <PopoverTrigger asChild>
           <ColorFieldTrigger square aria-label='Choose color'>
             <ColorSwatch size='xs' />
           </ColorFieldTrigger>
         </PopoverTrigger>
-        <PopoverContent aria-label='Choose color'>
+        <PopoverContent role='dialog' aria-label='Choose color'>
           <div style={{ display: 'grid', gap: 'var(--spacing-8)', width: 224 }}>
             <ColorArea style={{ width: '100%' }}>
               <ColorAreaThumb />

@@ -449,13 +449,13 @@ export default function FileManager() {
 
   const itemActions = (item: Item) => (
     <span style={{ display: 'inline-flex', gap: 'var(--spacing-1)' }}>
-      <Popover role='dialog' placement='bottom-end' onChangeOpen={(open) => open && setCopied('')}>
+      <Popover placement='bottom-end' onChangeOpen={(open) => open && setCopied('')}>
         <PopoverTrigger asChild>
           <Button square size='xs' type='button' {...quiet} aria-label={`Share ${item.name}`}>
             <Icon size='sm'><Share2Icon /></Icon>
           </Button>
         </PopoverTrigger>
-        <PopoverContent aria-labelledby={`${id}-${item.id}-share`} style={{ width: 'min(340px, calc(100vw - 32px))', padding: 'var(--spacing-8)', boxSizing: 'border-box', textAlign: 'start' }}>
+        <PopoverContent role='dialog' aria-labelledby={`${id}-${item.id}-share`} style={{ width: 'min(340px, calc(100vw - 32px))', padding: 'var(--spacing-8)', boxSizing: 'border-box', textAlign: 'start' }}>
           <div style={{ display: 'grid', gap: 'var(--spacing-8)' }}>
             <Heading id={`${id}-${item.id}-share`} as='h2' size={3} fontWeight={600} style={{ overflowWrap: 'anywhere' }}>{`Share “${item.name}”`}</Heading>
             <ul aria-label='People with access' style={{ display: 'grid', gap: 'var(--spacing-6)', margin: 0, padding: 0, listStyle: 'none' }}>
@@ -726,7 +726,7 @@ export default function FileManager() {
           <Card style={{ gap: 'var(--spacing-8)' }}>
             <div style={{ display: 'grid', gap: 'var(--spacing-4)' }}>
               <Heading id={`${id}-storage`} as='h2' size={3} fontWeight={600}>Storage</Heading>
-              <Meter value={used} max={QUOTA} high={QUOTA * 0.9} valueText={`${formatSize(used)} of ${formatSize(QUOTA)} used`} aria-labelledby={`${id}-storage`}>
+              <Meter value={used} max={QUOTA} high={QUOTA * 0.9} aria-valuetext={`${formatSize(used)} of ${formatSize(QUOTA)} used`} aria-labelledby={`${id}-storage`}>
                 <MeterTrack />
               </Meter>
               <Text size={2} style={{ ...tabular, color: 'var(--label-secondary)' }}>{`${formatSize(used)} of ${formatSize(QUOTA)} used`}</Text>

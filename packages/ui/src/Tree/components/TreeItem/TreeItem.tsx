@@ -1,6 +1,6 @@
 'use client';
 
-import { CSSProperties, FC, HTMLAttributes, Ref, useCallback, useLayoutEffect, useRef } from 'react';
+import { CSSProperties, FC, HTMLAttributes, Ref, useCallback, useLayoutEffect, useMemo, useRef } from 'react';
 import { useMergeRefs } from '@vega-ui/hooks';
 import { csx } from '@vega-ui/utils';
 import { itemPart, LABEL } from '@vega-ui/widgets/tree';
@@ -43,9 +43,10 @@ export const TreeItem: FC<TreeItemProps> = ({
   ...props
 }) => {
   const { handle } = useTreeContext()
-  const { value: parent, level: parentLevel } = useTreeItemContext()
+  const { value: parent, ancestors: parentAncestors } = useTreeItemContext()
   const spoken = useRef('')
-  const level = parentLevel + 1
+  const ancestors = useMemo(() => (parent === null ? parentAncestors : [...parentAncestors, parent]), [parent, parentAncestors])
+  const level = ancestors.length + 1
   const register = useCallback(
     (element: HTMLLIElement | null) => {
       spoken.current = getSpokenText(handle.elements.part(LABEL, value))
@@ -89,10 +90,10 @@ export const TreeItem: FC<TreeItemProps> = ({
     }
   }, [handle, value, parent, disabled, label])
   const itemRef = useMergeRefs([register, ref])
-  const attrs = useOutput(handle, itemPart, value)
+  const attrs = useOutput(handle, itemPart, value, { disabled, ancestors })
 
   return (
-    <TreeItemProvider value={value} level={level}>
+    <TreeItemProvider value={value} ancestors={ancestors} disabled={disabled}>
       <li
         ref={itemRef}
         className={csx(style.treeItem, className)}

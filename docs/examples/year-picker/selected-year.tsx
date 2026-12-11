@@ -9,7 +9,7 @@ import {
 import { useState } from 'react';
 
 export default function SelectedYear() {
-  const [year, setYear] = useState<string | null>('2024-01-01');
+  const [year, setYear] = useState('2024-01-01');
 
   return (
     <div style={{ display: 'grid', gap: 'var(--spacing-6)', justifyItems: 'start', width: '100%' }}>

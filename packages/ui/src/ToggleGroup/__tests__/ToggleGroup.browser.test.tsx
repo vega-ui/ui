@@ -1,3 +1,5 @@
+import { act } from 'react';
+import { renderToString } from 'react-dom/server';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, render } from '@testing-library/react';
 import { server, userEvent } from 'vitest/browser';
@@ -113,5 +115,30 @@ describe('Accessibility', () => {
 
     const group = result.getByRole('radiogroup', { name: 'Alignment' });
     expect([...group.querySelectorAll('[tabindex="0"]')]).toEqual([result.getByRole('radio', { name: 'Center' })]);
+  });
+
+  it('has its tab stop on the checked toggle on the server and in the first commit, and none on the server without a value', async () => {
+    const markup = document.createElement('div');
+    markup.innerHTML = renderToString(<Alignment />);
+    const unchecked = document.createElement('div');
+    unchecked.innerHTML = renderToString(
+      <ToggleGroup aria-label='Alignment'>
+        <ToggleGroupToggle value='left'>Left</ToggleGroupToggle>
+        <ToggleGroupToggle value='center'>Center</ToggleGroupToggle>
+      </ToggleGroup>,
+    );
+    const records: MutationRecord[] = [];
+    const observer = new MutationObserver((changes) => records.push(...changes));
+    observer.observe(document.body, { subtree: true, attributes: true, attributeFilter: ['tabindex'] });
+    render(<Alignment />);
+    await act(async () => { await Promise.resolve(); });
+    records.push(...observer.takeRecords());
+    observer.disconnect();
+
+    for (const root of [markup, document.body]) {
+      expect([...root.querySelectorAll('[role="radio"][tabindex="0"]')].map((element) => element.textContent)).toEqual(['Center']);
+    }
+    expect(records).toEqual([]);
+    expect(unchecked.querySelectorAll('[tabindex="0"]')).toHaveLength(0);
   });
 });

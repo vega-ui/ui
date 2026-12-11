@@ -87,7 +87,7 @@ When to use:
 
 Composition notes:
 
-- Put the picker in a [Popover](../popover/) with `role='dialog'`, opened by a button whose text is the value.
+- Put the picker in a [Popover](../popover/) whose `PopoverContent` has `role='dialog'`, opened by a button whose text is the value.
 - Apply the value while the wheels turn, so the popover closes with Escape or a click outside and needs no "Done" button.
 - Name the popover and the picker; the button describes itself with the label next to it.
 
@@ -121,13 +121,13 @@ export default function DeliverySlot() {
   return (
     <div style={{ display: 'grid', justifyItems: 'center', gap: 'var(--spacing-3)', width: '100%' }}>
       <Text id='delivery-label' size={2} style={{ color: 'var(--label-secondary)' }}>Delivery</Text>
-      <Popover role='dialog' placement='bottom'>
+      <Popover placement='bottom'>
         <PopoverTrigger asChild>
           <Button variant='secondary' appearance='ghost' aria-describedby='delivery-label'>
             {`${dayName(day)}, ${pad(hour)}:${pad(minute)}`}
           </Button>
         </PopoverTrigger>
-        <PopoverContent aria-label='Delivery time' style={{ padding: 'var(--spacing-6)' }}>
+        <PopoverContent role='dialog' aria-label='Delivery time' style={{ padding: 'var(--spacing-6)' }}>
           <WheelPicker aria-label='Delivery time'>
             <WheelPickerColumn aria-label='Day' value={day} onChangeValue={setDay} style={{ minInlineSize: '8em' }}>
               {days.map((offset) => <WheelPickerOption key={offset} value={offset}><WheelPickerFace>{dayName(offset)}</WheelPickerFace></WheelPickerOption>)}

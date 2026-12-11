@@ -10,7 +10,6 @@ export interface PopoverInternalContextState {
   close: () => void
   contentId?: string
   placement?: Placement
-  role?: 'listbox' | 'dialog'
   anchorName?: string
   anchored?: boolean
   setAnchor?: (element: Element | null) => void
@@ -18,7 +17,7 @@ export interface PopoverInternalContextState {
 }
 
 export const [PopoverProvider, usePopoverInternalContext] = createContext<PopoverInternalContextState>('PopoverContext', {
-  handle: createHandle(popoverWidget, { role: undefined }, { id: 'popover' }),
+  handle: createHandle(popoverWidget, {}, { id: 'popover' }),
   close: () => undefined,
   placement: 'bottom',
 })
@@ -26,7 +25,6 @@ export const [PopoverProvider, usePopoverInternalContext] = createContext<Popove
 export interface PopoverContextState {
   open: boolean
   placement: Placement
-  role: 'listbox' | 'dialog' | undefined
   changeOpen(open: boolean): void
 }
 
@@ -35,8 +33,8 @@ const tracked = {
 }
 
 export const usePopoverContext = (): PopoverContextState => {
-  const { handle, placement = 'bottom', role } = usePopoverInternalContext()
+  const { handle, placement = 'bottom' } = usePopoverInternalContext()
   const changeOpen = useChange(handle, 'open')
 
-  return useTracked(handle, tracked, { placement, role, changeOpen })
+  return useTracked(handle, tracked, { placement, changeOpen })
 }

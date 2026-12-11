@@ -11,11 +11,11 @@
 | `orientation` | `SliderOrientation` | — | No | `'horizontal'` (default) or `'vertical'`, which grows from the bottom. |
 | `ref` | `Ref<HTMLDivElement>` | — | No | Ref to the root element. |
 | `name` | `string` | — | No | Form field name of the thumbs, unless a thumb sets its own. |
-| `value` | `string` | — | No | Controlled color, in the format of a native `<input type="color">`: a lowercase `#rrggbb`, `#rrggbbaa` with `alpha`, or `color(display-p3 r g b)` with `colorSpace="display-p3"`, `''` for no color. Ignored inside a `ColorPicker` or `ColorField`, whose color the part changes. |
+| `value` | `string` | — | No | Controlled color: a lowercase `#rrggbb`, like a native `<input type="color">`; `#rrggbbaa` with `alpha`, where a native input gives `color(srgb r g b / a)`; or `color(display-p3 r g b)` with `colorSpace="display-p3"`; `''` for no color. Ignored inside a `ColorPicker` or `ColorField`, whose color the part changes. |
 | `defaultValue` | `string` | `"#000000"` | No | Initial color for uncontrolled usage, in any format of `value`. Ignored inside a `ColorPicker` or `ColorField`. |
 | `onChangeValue` | `(value: string) => void` | — | No | Called with the color in the format of `value` when the part changes it. Inside a `ColorPicker` or `ColorField` use their `onChangeValue`. |
 | `alpha` | `boolean` | `false` | No | Whether the color has an alpha channel, like the `alpha` attribute of a native color input. Ignored inside a `ColorPicker` or `ColorField`. |
-| `colorSpace` | `ColorSpace` | `"srgb"` | No | Color space of the value and of the channels, like the `colorspace` attribute of a native color input. Ignored inside a `ColorPicker` or `ColorField`. |
+| `colorSpace` | `ColorInputSpace` | `"limited-srgb"` | No | Color space of the value and of the channels, like the `colorspace` attribute of a native color input. Ignored inside a `ColorPicker` or `ColorField`. |
 
 Also accepts all `<div>` attributes.
 <!-- AUTO-GENERATED:ROOT_API:end -->
@@ -54,7 +54,7 @@ Also accepts all `<div>` attributes.
 
 ## State Model
 
-- The value is a color string in the format of a native `<input type="color">`: a lowercase `#rrggbb`, `#rrggbbaa` with `alpha`, or `color(display-p3 r g b)` with `colorSpace="display-p3"`. Any hex or `color()` text is read; a text that is not a color is black, like an empty native color input.
+- The value is a color string: a lowercase `#rrggbb` or `color(display-p3 r g b)` with `colorSpace="display-p3"`, like a native `<input type="color">`, or `#rrggbbaa` with `alpha`, where a native input gives `color(srgb r g b / a)`. Any hex or `color()` text is read; a text that is not a color is black, like an empty native color input.
 - Inside a `ColorPicker` the slider changes the color of the picker, and every other part follows it. Its own `value`, `defaultValue`, `onChangeValue`, `alpha` and `colorSpace` are ignored there.
 - On its own the slider holds a color: `value` with `onChangeValue` for a controlled color, `defaultValue` for an uncontrolled one, `#000000` by default.
 - `channel` sets the range of the native input: the hue from `0` to `360` degrees, the saturation, brightness and alpha from `0` to `100` percent, the red, green and blue from `0` to `255`, all with a step of `1`. Red, green and blue are the components of the color space: sRGB, or Display P3 with `colorSpace="display-p3"`.

@@ -27,8 +27,9 @@ export interface MonthFieldProps extends Omit<TextFieldProps, 'defaultValue'> {
   onChangeValue?(value: string): void
 
   /**
-   * Month format pattern used for input masking and parsing.
-   * Defines the order of the month and year segments.
+   * Format of the typed month, a Unicode date pattern: `MM` is the month,
+   * `yyyy` or `yy` the year, and every character other than a Latin letter
+   * is shown as is.
    *
    * Examples:
    * - "MM.yyyy"
@@ -36,16 +37,6 @@ export interface MonthFieldProps extends Omit<TextFieldProps, 'defaultValue'> {
    * - "yyyy-MM"
    */
   format: string
-
-  /**
-   * Character used to separate the segments in the input.
-   *
-   * Examples:
-   * - "."
-   * - "/"
-   * - "-"
-   */
-  separator: string
 
   /**
    * Earliest allowed month as a `YYYY-MM-DD` string of any of its days.
@@ -107,7 +98,6 @@ export interface MonthFieldProps extends Omit<TextFieldProps, 'defaultValue'> {
  */
 export const MonthField: FC<MonthFieldProps> = ({
   format,
-  separator,
   max: _max,
   min: _min,
   disabled,
@@ -124,7 +114,7 @@ export const MonthField: FC<MonthFieldProps> = ({
   const today = useToday(_today)
   const min = parseISODate(_min) ? _min : undefined
   const max = parseISODate(_max) ? _max : undefined
-  const handle = useWidget(dateFieldWidget, { type: 'month', format, separator, calendar, today, min, max, disabledDates: undefined, value, defaultValue, onChangeValue }, widgetEnvironment)
+  const handle = useWidget(dateFieldWidget, { type: 'month', format, calendar, today, min, max, disabledDates: undefined, value, defaultValue, onChangeValue }, widgetEnvironment)
 
   return (
     <MonthFieldProvider

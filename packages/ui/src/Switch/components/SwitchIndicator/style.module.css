@@ -1,4 +1,5 @@
 .indicator {
+    display: block;
     background-color: var(--switch-indicator-color, var(--color-white));
     border-radius: inherit;
     width: var(--switch-indicator-width, var(--switch-indicator-size));

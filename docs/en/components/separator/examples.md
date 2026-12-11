@@ -411,7 +411,7 @@ export default function ConstrainedVerticalDivider() {
 
 ### Edge: decorative divider
 
-Inside a list every `role='separator'` is announced between the items. When the line is purely decorative, pass `aria-hidden` so screen readers hear only the list items.
+Inside a list every separator is announced between the items. When the line is purely decorative, pass `aria-hidden` so screen readers hear only the list items.
 
 <!-- example: separator/decorative-divider.tsx -->
 ```tsx

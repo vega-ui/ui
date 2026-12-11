@@ -16,7 +16,7 @@ The color has no alpha channel: without `alpha`, like a native color input, ever
 
 ### Fix
 
-Set `alpha` on the `ColorPicker` that holds the color, or on the standalone slider. The value then carries the alpha: `#rrggbbaa`, or `/ a` in `color(display-p3 …)`.
+Set `alpha` on the `ColorPicker` that holds the color, or on the standalone slider. The value then carries the alpha: `#rrggbbaa`, or `/ a` in `color(display-p3 …)` when the color is not opaque.
 
 ## Value Props On The Slider Are Ignored
 

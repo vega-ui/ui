@@ -19,13 +19,13 @@ export const AppearanceMenu = () => {
   const radius = useRootAttribute('data-radius') ?? 'default';
 
   return (
-    <Popover role='dialog' placement='bottom-end' open={open} onChangeOpen={setOpen}>
+    <Popover placement='bottom-end' open={open} onChangeOpen={setOpen}>
       <PopoverTrigger asChild>
         <Button square size='xs' variant='secondary' appearance='transparent' aria-label={t.settings.open}>
           <Icon size='xs'><Palette /></Icon>
         </Button>
       </PopoverTrigger>
-      <PopoverContent aria-label={t.settings.open}>
+      <PopoverContent role='dialog' aria-label={t.settings.open}>
         <div className={styles.panel}>
           <div className={styles.section}>
             <Text size={2} fontWeight={500}>{t.settings.theme}</Text>

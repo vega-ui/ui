@@ -11,6 +11,8 @@ export interface ListboxItemData {
 
 export type ListboxEntry = Entry<string, ListboxItemData>
 
+export type ListboxOptionData = Pick<ListboxItemData, 'value' | 'disabled'>
+
 export interface ListboxState extends Browser, Identified {
   readonly options: { readonly items: readonly ListboxEntry[]; readonly value?: ListboxSelected }
   readonly collection: Collection<string>
@@ -61,20 +63,19 @@ export const valuesOf = (selected: ListboxSelected): readonly ListboxValue[] => 
   return typeof selected === 'object' ? selected : [selected]
 }
 
-export const valueOf = (state: ListboxState, key: string) => {
+export const optionDataOf = (state: ListboxState, key: string) => {
   const position = state.collection.index.get(key)
-  return position === undefined ? undefined : state.options.items[position].data.value
+  return position === undefined ? undefined : state.options.items[position].data
 }
 
-export const isSelected = (state: ListboxState, key: string) => {
-  const value = valueOf(state, key)
-  return value !== undefined && valuesOf(state.value).includes(value)
-}
+export const valueOf = (state: ListboxState, key: string) => optionDataOf(state, key)?.value
+
+export const isSelected = (state: ListboxState, key: string, data: ListboxOptionData | undefined = optionDataOf(state, key)) => data !== undefined && valuesOf(state.value).includes(data.value)
 
 export const activeIdOf = (state: ListboxState) => (state.active !== null && collection.has(state.collection, state.active) ? idOf(state, 'option', state.active) : null)
 
-export const optionPart: Part<ListboxState, string> = {
-  select: (state, key) => [idOf(state, 'option', key), state.active === key, isSelected(state, key), state.collection.disabled.has(key)],
+export const optionPart: Part<ListboxState, string, ListboxOptionData> = {
+  select: (state, key, data = optionDataOf(state, key)) => [idOf(state, 'option', key), state.active === key, isSelected(state, key, data), data?.disabled === true],
   render: ([id, active, selected, disabled]) => ({
     role: 'option',
     id,

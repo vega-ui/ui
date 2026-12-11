@@ -58,7 +58,6 @@ const TESTID_CONTENT = 'datefield-popover-content';
 const TESTID_CALENDAR_ROOT = 'datefield-calendar';
 
 const FORMAT = 'dd.MM.yyyy';
-const SEPARATOR = '.';
 
 interface DateFieldTestProps extends Partial<DateFieldProps> {
   inputProps?: DateFieldInputProps
@@ -77,7 +76,7 @@ const DateFieldTest: FC<DateFieldTestProps> = ({
   ...props
 }) => {
   return (
-    <DateField format={FORMAT} separator={SEPARATOR} {...props}>
+    <DateField format={FORMAT} {...props}>
       <DateFieldInput data-testid={TESTID_INPUT} onInput={onInput} onChange={onChange} {...inputProps} />
       <Popover placement='bottom-end' {...popoverProps}>
         <PopoverTrigger asChild>
@@ -414,8 +413,18 @@ describe('DateField', () => {
     });
 
     describe('typing', () => {
+      it('writes the literals of the format between the typed segments', async () => {
+        const onChangeValue = vi.fn();
+        const r = render(<DateFieldTest format='yyyy-MM-dd' onChangeValue={onChangeValue} />);
+
+        await userEvent.type(getInput(r), '20260315');
+
+        await expect.element(getInput(r)).toHaveValue('2026-03-15');
+        expect(onChangeValue).toHaveBeenLastCalledWith('2026-03-15');
+      });
+
       it('shows and picks a date with a two-digit year', async () => {
-        const r = render(<DateFieldTest format='MM/dd/yy' separator='/' defaultValue='1999-03-04' />);
+        const r = render(<DateFieldTest format='MM/dd/yy' defaultValue='1999-03-04' />);
 
         await expect.element(getInput(r)).toHaveValue('03/04/99');
         await userEvent.click(getTrigger(r));

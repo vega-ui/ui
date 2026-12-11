@@ -27,7 +27,7 @@ import { CalendarIcon, ChevronLeftIcon, ChevronRightIcon } from '@vega-ui/icons'
 
 export default function MinimalComposition() {
   return (
-    <MonthField format='MM.yyyy' separator='.'>
+    <MonthField format='MM.yyyy'>
       <MonthFieldInput aria-label='Billing month' />
       <Popover placement='bottom-end'>
         <PopoverTrigger asChild>

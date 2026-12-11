@@ -51,7 +51,7 @@ const meta = {
     multiple: {
       control: 'boolean',
     },
-    defaultOpened: {
+    defaultExpanded: {
       control: 'object',
     },
   },
@@ -69,7 +69,7 @@ export const Matrix: Story = {
   render: () => (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 32 }}>
       {sizes.map((size) => (
-        <Accordion key={size} size={size} defaultOpened={['1']}>
+        <Accordion key={size} size={size} defaultExpanded={['1']}>
           {items}
         </Accordion>
       ))}

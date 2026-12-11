@@ -44,14 +44,14 @@ export default function CalendarInAPopover() {
   };
 
   return (
-    <Popover open={open} onChangeOpen={setOpen} placement='bottom-start' role='dialog'>
+    <Popover open={open} onChangeOpen={setOpen} placement='bottom-start'>
       <PopoverTrigger asChild>
         <Button variant='secondary' appearance='ghost' aria-label={date ? `Due date, ${dateFormat.format(new Date(date))}` : 'Due date'}>
           <Icon size='sm'><CalendarIcon /></Icon>
           {date ? dateFormat.format(new Date(date)) : 'Pick a due date'}
         </Button>
       </PopoverTrigger>
-      <PopoverContent aria-label='Choose a due date'>
+      <PopoverContent role='dialog' aria-label='Choose a due date'>
         <Calendar locale='en-US' value={date} onChangeValue={pick}>
           <CalendarHeader>
             <CalendarPrevButton square aria-label='Previous month'><Icon><ChevronLeftIcon /></Icon></CalendarPrevButton>

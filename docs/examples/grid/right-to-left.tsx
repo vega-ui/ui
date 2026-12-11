@@ -1,7 +1,6 @@
 import {
   Grid,
   GridCell,
-  GridColumnHeader,
   GridRow,
   GridRowGroup,
 } from '@vega-ui/react';
@@ -19,8 +18,8 @@ export default function RightToLeft() {
       <Grid aria-label='סידור משמרות' defaultActive='1:0' className='gridSheet'>
         <GridRowGroup>
           <GridRow row={0}>
-            {days.map((day, col) => (
-              <GridColumnHeader key={day} col={col} excluded>{day}</GridColumnHeader>
+            {days.map((day) => (
+              <div key={day} role='columnheader'>{day}</div>
             ))}
           </GridRow>
         </GridRowGroup>

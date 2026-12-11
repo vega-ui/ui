@@ -38,7 +38,7 @@ If the visible UI does not provide a clear label, add one at the integration lev
 | <kbd>↓</kbd> / <kbd>↑</kbd> / <kbd>Enter</kbd> / <kbd>Space</kbd> | On the closed combobox: opens the list and makes the selected option, or the first one, active. The focus stays on the combobox. |
 | <kbd>↓</kbd> / <kbd>↑</kbd> | In the open list: moves the active option to the next or previous enabled one and stops at the ends. |
 | <kbd>Home</kbd> / <kbd>End</kbd> | Makes the first or last enabled option active, opening the list if it is closed. |
-| <kbd>Page Down</kbd> / <kbd>Page Up</kbd> | Moves the active option 10 options down or up, stopping at the last or first one. |
+| <kbd>Page Down</kbd> / <kbd>Page Up</kbd> | Moves the active option down or up by the options that fit in the visible height of the open list less one (10 when the list has no layout), stopping at the last or first one. |
 | <kbd>s</kbd> | Typeahead: a printable character makes the next option whose label starts with the typed text active; characters typed quickly add up. On the closed combobox it also opens the list without selecting. |
 | <kbd>Enter</kbd> / <kbd>Space</kbd> | In the open list: selects the active option and closes the list. The focus stays on the combobox. |
 | <kbd>Escape</kbd> | Closes the list without changing the value. The focus stays on the combobox. |

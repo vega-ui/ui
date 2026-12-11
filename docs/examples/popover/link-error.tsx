@@ -64,13 +64,13 @@ export default function LinkError() {
         borderRadius: 'var(--radius-5)',
       }}
     >
-      <Popover role='dialog' placement='bottom-start' open={open} onChangeOpen={changeOpen}>
+      <Popover placement='bottom-start' open={open} onChangeOpen={changeOpen}>
         <PopoverTrigger asChild>
           <Button square aria-label='Insert link' variant='secondary' appearance='ghost' style={{ flexShrink: 0 }}>
             <Icon><LinkIcon /></Icon>
           </Button>
         </PopoverTrigger>
-        <PopoverContent aria-label='Insert link'>
+        <PopoverContent role='dialog' aria-label='Insert link'>
           <form noValidate onSubmit={onSubmit} style={{ display: 'grid', gap: 'var(--spacing-3)', width: 280 }}>
             <Label htmlFor={fieldId}>Link address</Label>
             <TextField size='sm'>

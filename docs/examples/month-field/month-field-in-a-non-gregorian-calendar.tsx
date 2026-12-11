@@ -40,7 +40,6 @@ export default function MonthFieldInANonGregorianCalendar() {
         <Label htmlFor='persian-month'>ماه گزارش</Label>
         <MonthField
           format='yyyy/MM'
-          separator='/'
           calendar={persianCalendar}
           locale='fa-IR'
           value={month}

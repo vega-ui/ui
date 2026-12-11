@@ -1,4 +1,5 @@
-import { ComponentProps, FC } from 'react';
+import { act, ComponentProps, FC } from 'react';
+import { renderToString } from 'react-dom/server';
 import { afterEach, beforeEach, describe, expect, it, onTestFinished, vi } from 'vitest';
 import { cleanup, fireEvent, render, type RenderResult } from '@testing-library/react';
 import { commands, userEvent } from 'vitest/browser';
@@ -202,6 +203,23 @@ describe('PageControl', () => {
 
       await expect.element(getTab(r, 2)).toHaveAttribute('aria-selected', 'true');
       expect(getTab(r, 2).matches(':focus-visible')).toBe(false);
+    });
+
+    it('has its tab stop on the active page on the server and in the first commit, and keeps it once the pages register', async () => {
+      const server = document.createElement('div');
+      server.innerHTML = renderToString(<PageControlTest defaultActive={1} />);
+      const records: MutationRecord[] = [];
+      const observer = new MutationObserver((changes) => records.push(...changes));
+      observer.observe(document.body, { subtree: true, attributes: true, attributeFilter: ['tabindex'] });
+      render(<PageControlTest defaultActive={1} />);
+      await act(async () => { await Promise.resolve(); });
+      records.push(...observer.takeRecords());
+      observer.disconnect();
+
+      for (const root of [server, document.body]) {
+        expect([...root.querySelectorAll('[role="tab"][tabindex="0"]')].map((element) => element.getAttribute('data-testid'))).toEqual([TESTID_TAB(1)]);
+      }
+      expect(records).toEqual([]);
     });
 
     describe('keyboard', () => {

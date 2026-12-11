@@ -45,13 +45,13 @@ export default function BrandColorWithAPicker() {
     <div style={{ display: 'grid', gap: 'var(--spacing-3)', width: '100%', maxWidth: 280 }}>
       <Label htmlFor='brand-color'>Brand color</Label>
       <ColorField defaultValue='#3b82f6'>
-        <Popover role='dialog' placement='bottom-start'>
+        <Popover placement='bottom-start'>
           <PopoverTrigger asChild>
             <ColorFieldTrigger square aria-label='Choose brand color'>
               <ColorSwatch size='xs' />
             </ColorFieldTrigger>
           </PopoverTrigger>
-          <PopoverContent aria-label='Choose brand color'>
+          <PopoverContent role='dialog' aria-label='Choose brand color'>
             <div style={{ display: 'grid', gap: 'var(--spacing-8)', width: 232 }}>
               <ColorArea style={{ width: '100%' }}>
                 <ColorAreaThumb />
@@ -129,13 +129,13 @@ export default function BrandColorPreview() {
       <div style={{ display: 'grid', gap: 'var(--spacing-3)' }}>
         <Label htmlFor='preview-brand'>Brand color</Label>
         <ColorField value={brand} onChangeValue={setBrand}>
-          <Popover role='dialog' placement='bottom-start'>
+          <Popover placement='bottom-start'>
             <PopoverTrigger asChild>
               <ColorFieldTrigger square aria-label='Choose brand color'>
                 <ColorSwatch size='xs' />
               </ColorFieldTrigger>
             </PopoverTrigger>
-            <PopoverContent aria-label='Choose brand color'>
+            <PopoverContent role='dialog' aria-label='Choose brand color'>
               <div style={{ display: 'grid', gap: 'var(--spacing-8)', width: 224 }}>
                 <ColorArea style={{ width: '100%' }}>
                   <ColorAreaThumb />
@@ -226,13 +226,13 @@ export default function SubmittingAHexColor() {
       <div style={{ display: 'grid', gap: 'var(--spacing-3)' }}>
         <Label htmlFor='workspace-accent'>Workspace accent</Label>
         <ColorField defaultValue='#14b8a6'>
-          <Popover role='dialog' placement='bottom-start'>
+          <Popover placement='bottom-start'>
             <PopoverTrigger asChild>
               <ColorFieldTrigger square aria-label='Choose workspace accent'>
                 <ColorSwatch size='xs' />
               </ColorFieldTrigger>
             </PopoverTrigger>
-            <PopoverContent aria-label='Choose workspace accent'>
+            <PopoverContent role='dialog' aria-label='Choose workspace accent'>
               <div style={{ display: 'grid', gap: 'var(--spacing-8)', width: 224 }}>
                 <ColorArea style={{ width: '100%' }}>
                   <ColorAreaThumb />
@@ -316,13 +316,13 @@ export default function IncompleteHexColor() {
       <div style={{ display: 'grid', gap: 'var(--spacing-3)' }}>
         <Label htmlFor='tag-color'>Tag color</Label>
         <ColorField>
-          <Popover role='dialog' placement='bottom-start'>
+          <Popover placement='bottom-start'>
             <PopoverTrigger asChild>
               <ColorFieldTrigger square aria-label='Choose tag color'>
                 <ColorSwatch size='xs' />
               </ColorFieldTrigger>
             </PopoverTrigger>
-            <PopoverContent aria-label='Choose tag color'>
+            <PopoverContent role='dialog' aria-label='Choose tag color'>
               <ColorSwatchPicker name='tag-color-preset' aria-label='Tag colors' size='sm'>
                 {presets.map(({ name, value }) => <ColorSwatchPickerItem key={value} value={value} aria-label={name} />)}
               </ColorSwatchPicker>
@@ -383,13 +383,13 @@ export default function ReadOnlyColor() {
     <div style={{ display: 'grid', gap: 'var(--spacing-3)', width: '100%', maxWidth: 280 }}>
       <Label htmlFor='organization-brand'>Organization brand</Label>
       <ColorField readOnly defaultValue='#e11d48'>
-        <Popover role='dialog' placement='bottom-start'>
+        <Popover placement='bottom-start'>
           <PopoverTrigger asChild>
             <ColorFieldTrigger square aria-label='Show organization brand'>
               <ColorSwatch size='xs' />
             </ColorFieldTrigger>
           </PopoverTrigger>
-          <PopoverContent aria-label='Organization brand'>
+          <PopoverContent role='dialog' aria-label='Organization brand'>
             <div style={{ display: 'grid', gap: 'var(--spacing-8)', width: 224 }}>
               <ColorArea style={{ width: '100%' }}>
                 <ColorAreaThumb />
@@ -448,13 +448,13 @@ export default function ColorWithAlpha() {
     <div style={{ display: 'grid', gap: 'var(--spacing-3)', width: '100%', maxWidth: 280 }}>
       <Label htmlFor='backdrop-color'>Backdrop color</Label>
       <ColorField alpha defaultValue='#0f172a99'>
-        <Popover role='dialog' placement='bottom-start'>
+        <Popover placement='bottom-start'>
           <PopoverTrigger asChild>
             <ColorFieldTrigger square aria-label='Choose backdrop color'>
               <ColorSwatch size='xs' />
             </ColorFieldTrigger>
           </PopoverTrigger>
-          <PopoverContent aria-label='Choose backdrop color'>
+          <PopoverContent role='dialog' aria-label='Choose backdrop color'>
             <div style={{ display: 'grid', gap: 'var(--spacing-8)', width: 224 }}>
               <ColorArea style={{ width: '100%' }}>
                 <ColorAreaThumb />

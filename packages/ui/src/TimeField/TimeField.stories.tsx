@@ -6,7 +6,6 @@ import { TimeFieldColumn, TimeFieldInput, TimeFieldOption, TimeFieldTrigger } fr
 import { Icon } from '../Icon';
 import { Popover, PopoverContent, PopoverTrigger } from '../Popover';
 import { WheelPicker, WheelPickerFace } from '../WheelPicker';
-import { getTimeTemplate } from '@vega-ui/utils';
 
 const sizes: TimeFieldProps['size'][] = ['xs', 'sm', 'md', 'lg', 'xl'];
 const states = [
@@ -40,7 +39,7 @@ const meta = {
   },
   render: (args) => (
     <TimeField {...args}>
-      <TimeFieldInput aria-label='Time' placeholder={getTimeTemplate(args.format ?? 'HH:mm')} />
+      <TimeFieldInput aria-label='Time' placeholder={(args.format ?? 'HH:mm').toUpperCase()} />
       <Popover placement='bottom-end'>
         <PopoverTrigger asChild>
           <TimeFieldTrigger square aria-label='Pick a time'><Icon><ClockIcon /></Icon></TimeFieldTrigger>
@@ -69,7 +68,7 @@ export const Matrix: Story = {
     <div style={{ display: 'grid', gridTemplateColumns: `repeat(${states.length}, 160px)`, gap: 12, alignItems: 'center' }}>
       {sizes.map((size) => states.map((state) => (
         <TimeField key={`${size}-${state.label}`} {...args} size={size}>
-          <TimeFieldInput aria-label={`${size} / ${state.label}`} aria-invalid={state.invalid} placeholder={getTimeTemplate(args.format ?? 'HH:mm')} disabled={state.disabled} />
+          <TimeFieldInput aria-label={`${size} / ${state.label}`} aria-invalid={state.invalid} placeholder={(args.format ?? 'HH:mm').toUpperCase()} disabled={state.disabled} />
         </TimeField>
       )))}
     </div>

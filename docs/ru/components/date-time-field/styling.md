@@ -98,7 +98,7 @@ import {
 
 export default function CustomTriggerIcon() {
   return (
-    <DateTimeField dateFormat='dd.MM.yyyy' dateSeparator='.' style={{ width: '100%', maxWidth: 320 }}>
+    <DateTimeField format='dd.MM.yyyy, HH:mm' style={{ width: '100%', maxWidth: 320 }}>
       <DateTimeFieldInput aria-label='Pickup' />
       <Popover placement='bottom-end'>
         <PopoverTrigger asChild>

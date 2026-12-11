@@ -14,7 +14,7 @@
 
 ### Root
 
-The root starts as a full-width horizontal line and switches dimensions based on `aria-orientation`.
+The root starts as a full-width horizontal line and switches dimensions based on `data-orientation`, which is `horizontal` or `vertical`. The library CSS also resets the browser's own `<hr>` border and margins.
 
 ## State And Variant Interaction
 

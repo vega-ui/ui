@@ -98,7 +98,7 @@ import {
 
 export default function CustomTriggerIcon() {
   return (
-    <DateField format='dd.MM.yyyy' separator='.'>
+    <DateField format='dd.MM.yyyy'>
       <DateFieldInput aria-label='Invoice date' />
       <Popover placement='bottom-end'>
         <PopoverTrigger asChild>

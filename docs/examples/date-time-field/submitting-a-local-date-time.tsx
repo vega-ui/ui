@@ -58,7 +58,7 @@ export default function SchedulePostForm() {
     <form onSubmit={onSubmit} onReset={onReset} style={{ display: 'grid', gap: 'var(--spacing-12)', width: '100%', maxWidth: 320 }}>
       <div style={{ display: 'grid', gap: 'var(--spacing-3)' }}>
         <Label htmlFor='publish-at'>Publish at</Label>
-        <DateTimeField dateFormat='dd.MM.yyyy' timeStep={15} min='2026-07-01T00:00' value={publishAt} onChangeValue={setPublishAt}>
+        <DateTimeField format='dd.MM.yyyy, HH:mm' step={900} min='2026-07-01T00:00' value={publishAt} onChangeValue={setPublishAt}>
           <DateTimeFieldInput
             id='publish-at'
             required

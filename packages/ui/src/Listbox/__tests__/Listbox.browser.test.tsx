@@ -1,4 +1,5 @@
 import { act, Profiler } from 'react';
+import { renderToString } from 'react-dom/server';
 import { afterEach, describe, expect, it, onTestFinished, vi } from 'vitest';
 import { cleanup, render, type RenderResult } from '@testing-library/react';
 import { userEvent } from 'vitest/browser';
@@ -222,11 +223,61 @@ describe('Listbox', () => {
       await toBeActive(r, 'Alpha');
     });
 
+    it('moves by the options that fit in its visible height less one with PageDown and PageUp, like a native select with size', async () => {
+      const names = Array.from({ length: 30 }, (_, index) => `Option ${index}`);
+      const r = render(
+        <Listbox data-testid={LISTBOX} aria-label='Numbers' style={{ height: 200 }}>
+          {names.map((name) => <ListboxOption key={name} value={name}>{name}</ListboxOption>)}
+        </Listbox>
+      );
+      const listbox = getListbox(r);
+      const { paddingTop, paddingBottom } = getComputedStyle(listbox);
+      const top = listbox.getBoundingClientRect().top + listbox.clientTop + parseFloat(paddingTop);
+      const bottom = top + listbox.clientHeight - parseFloat(paddingTop) - parseFloat(paddingBottom);
+      const fitting = names.filter((name) => {
+        const rect = getOption(r, name).getBoundingClientRect();
+        return rect.top >= top - 1 && rect.bottom <= bottom + 1;
+      }).length;
+
+      listbox.focus();
+      await userEvent.keyboard('{Home}{PageDown}');
+      await toBeActive(r, names[fitting - 1]);
+      await userEvent.keyboard('{PageDown}{PageUp}');
+      await toBeActive(r, names[fitting - 1]);
+      expect(fitting).toBeGreaterThan(2);
+    });
+
     it('marks disabled options and leaves the tab order when disabled', async () => {
       const r = render(<Listbox data-testid={LISTBOX} aria-label='Letters' disabled>{options}</Listbox>);
 
       await expect.element(getOption(r, 'Alpha')).toHaveAttribute('aria-disabled', 'true');
       expect(getListbox(r).hasAttribute('tabindex')).toBe(false);
+    });
+
+    it('renders the own disabled and selected state of an option in the first commit and on the server', async () => {
+      const element = (
+        <Listbox aria-label='Letters' defaultValue='c'>
+          <ListboxOption data-testid='b' value='b' disabled>Beta</ListboxOption>
+          <ListboxOption data-testid='c' value='c'>Gamma</ListboxOption>
+        </Listbox>
+      );
+      const server = document.createElement('div');
+      server.innerHTML = renderToString(element);
+      const records: MutationRecord[] = [];
+      const observer = new MutationObserver((changes) => records.push(...changes));
+      observer.observe(document.body, { subtree: true, attributes: true, attributeFilter: ['aria-disabled', 'aria-selected'] });
+      render(element);
+      await act(async () => { await Promise.resolve(); });
+      records.push(...observer.takeRecords());
+      const changed = records.map((record) => `${(record.target as Element).getAttribute('data-testid')} ${record.attributeName}`);
+      observer.disconnect();
+
+      for (const root of [server, document.body]) {
+        const attribute = (id: string, name: string) => root.querySelector(`[data-testid="${id}"]`)?.getAttribute(name);
+        expect(attribute('b', 'aria-disabled')).toBe('true');
+        expect(attribute('c', 'aria-selected')).toBe('true');
+      }
+      expect(changed).toEqual([]);
     });
 
     describe('multiple', () => {

@@ -110,13 +110,7 @@ describe('Collapsible', () => {
       });
     });
     
-    describe('contentId', () => {
-      it('uses provided contentId for aria-controls and content id', async () => {
-        const r = render(<CollapsibleTest contentId='my-content' />);
-        await expect.element(getContent(r)).toHaveAttribute('id', 'my-content');
-        await expect.element(getTrigger(r)).toHaveAttribute('aria-controls', 'my-content');
-      });
-      
+    describe('content id', () => {
       it('generates stable id when not provided', async () => {
         const r = render(<CollapsibleTest />);
         const id = getContent(r).getAttribute('id');

@@ -73,7 +73,7 @@ describe('Critical User Paths', () => {
     expect(combobox.actions).toEqual([act.setText(INPUT, 'Date', [4, 4]), HIDE])
   })
 
-  it('moves the active option in the open list, skips disabled options and stops at the ends', () => {
+  it('moves the active option in the open list without picking it, skips disabled options and stops at the ends', () => {
     const combobox = simulate(comboboxWidget, base).send(key.arrowDown).observe({ shown: true })
 
     combobox.send(key.arrowDown)
@@ -84,6 +84,7 @@ describe('Critical User Paths', () => {
 
     combobox.send(key.arrowUp).send(key.arrowUp).send(key.arrowUp)
     expect(combobox.state.active).toBe('a')
+    expect(combobox.state.value).toBeNull()
   })
 
   it('closes on Escape, then clears the text and the value on a second Escape', () => {
@@ -328,6 +329,12 @@ describe('Accessibility', () => {
 
     combobox.send(key.arrowDown).observe({ shown: true })
     expect(selected()).toEqual(['a'])
+  })
+
+  it('renders an option from the data its caller passes, also before the option registers', () => {
+    const combobox = simulate(comboboxWidget, { ...base, defaultValue: 'date' })
+
+    expect(renderPart(comboboxWidget.output.option, combobox.state, 'new', undefined, { value: 'date', disabled: true }).attrs).toMatchObject({ 'aria-selected': true, 'aria-disabled': true })
   })
 
   it('keeps the list and the trigger out of the tab order and tells the mode of completion', () => {

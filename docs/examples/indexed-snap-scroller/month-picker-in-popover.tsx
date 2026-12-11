@@ -69,13 +69,13 @@ export default function MonthPickerInPopover() {
   };
 
   return (
-    <Popover open={open} onChangeOpen={setOpen} placement='bottom-start' role='dialog'>
+    <Popover open={open} onChangeOpen={setOpen} placement='bottom-start'>
       <PopoverTrigger asChild>
         <Button variant='secondary' appearance='ghost'>
           Billing month: {monthNames[selected.month]} {selected.year}
         </Button>
       </PopoverTrigger>
-      <PopoverContent aria-label='Choose billing month' style={{ width: 260, padding: 'var(--spacing-6)', boxSizing: 'border-box' }}>
+      <PopoverContent role='dialog' aria-label='Choose billing month' style={{ width: 260, padding: 'var(--spacing-6)', boxSizing: 'border-box' }}>
         <IndexedSnapScroller
           defaultIndex={selected.year - currentYear}
           tabIndex={0}

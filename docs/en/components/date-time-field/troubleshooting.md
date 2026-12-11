@@ -46,7 +46,7 @@ Users can enter times that do not match the intended schedule granularity.
 
 ### Likely Cause
 
-`timeStep` does not reflect the real business constraint for the feature.
+`step` does not reflect the real business constraint for the feature.
 
 ### How To Verify
 
@@ -55,7 +55,7 @@ Users can enter times that do not match the intended schedule granularity.
 
 ### Fix
 
-Configure `timeStep` to match the real scheduling rule and validate it consistently on submit.
+Set `step` in seconds to the real scheduling rule, `900` for quarter hours; a value off it makes the input invalid like a native `stepMismatch`, so the form does not submit it.
 
 ## Popup Stays Open After A Pick
 

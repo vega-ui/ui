@@ -4,7 +4,7 @@ import { useState } from 'react';
 const dateFormat = new Intl.DateTimeFormat('en-US', { month: 'long', day: 'numeric', timeZone: 'UTC' });
 
 export default function StaticMonthGrid() {
-  const [day, setDay] = useState<string | null>(null);
+  const [day, setDay] = useState('');
 
   return (
     <div style={{ display: 'grid', gap: 'var(--spacing-6)', justifyItems: 'start', width: '100%' }}>

@@ -20,11 +20,8 @@ export interface DateTimeFieldContextState {
 
 export const [DateTimeFieldProvider, useDateTimeFieldContext] = createContext<DateTimeFieldContextState>('DateTimeFieldContext', {
   handle: createHandle(dateTimeFieldWidget, {
-    dateFormat: 'dd.MM.yyyy',
-    dateSeparator: '.',
-    separator: ', ',
-    timeFormat: 'HH:mm',
-    timeStep: 1,
+    format: 'dd.MM.yyyy, HH:mm',
+    step: undefined,
     calendar: gregorianCalendar,
     today: undefined,
     min: undefined,

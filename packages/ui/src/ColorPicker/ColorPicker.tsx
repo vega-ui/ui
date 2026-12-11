@@ -3,16 +3,16 @@
 import { FC, PropsWithChildren } from 'react';
 import { ColorPickerProvider } from './contexts';
 import { useWidget, widgetEnvironment } from '../internals/widget';
-import { ColorSpace } from '@vega-ui/utils';
-import { colorWidget } from '@vega-ui/widgets/color';
+import { ColorInputSpace, colorWidget } from '@vega-ui/widgets/color';
 
 export interface ColorPickerProps {
   /**
-   * Controlled color, in the format of a native `<input type="color">`:
-   * a lowercase `#rrggbb`, `#rrggbbaa` with `alpha`, or
-   * `color(display-p3 r g b)` with `colorSpace="display-p3"`, `''` for no
-   * color. Any hex or `color()` text is read; a text that is not a color
-   * is black.
+   * Controlled color: a lowercase `#rrggbb`, like a native
+   * `<input type="color">`; `#rrggbbaa` with `alpha`, where a native input
+   * gives `color(srgb r g b / a)`, kept as hex so a `ColorField` value equals
+   * its text; or `color(display-p3 r g b)` with `colorSpace="display-p3"`;
+   * `''` for no color. Any hex or `color()` text is read; a text that is not
+   * a color is black.
    */
   value?: string
 
@@ -37,11 +37,11 @@ export interface ColorPickerProps {
 
   /**
    * Color space of the value and of the channels, like the `colorspace`
-   * attribute of a native color input: `'srgb'` gives hex values,
+   * attribute of a native color input: `'limited-srgb'` gives hex values,
    * `'display-p3'` gives `color(display-p3 …)` values with the wider gamut.
-   * @default "srgb"
+   * @default "limited-srgb"
    */
-  colorSpace?: ColorSpace
+  colorSpace?: ColorInputSpace
 }
 
 /**
@@ -59,7 +59,7 @@ export const ColorPicker: FC<PropsWithChildren<ColorPickerProps>> = ({
   defaultValue = '#000000',
   onChangeValue,
   alpha = false,
-  colorSpace = 'srgb',
+  colorSpace = 'limited-srgb',
   children,
 }) => {
   const handle = useWidget(colorWidget, { alpha, colorSpace, value, defaultValue, onChangeValue }, widgetEnvironment)

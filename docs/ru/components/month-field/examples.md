@@ -41,7 +41,7 @@ export default function TypedMonthWithACalendarPopover() {
   return (
     <div style={{ display: 'grid', gap: 'var(--spacing-3)', width: '100%', maxWidth: 280 }}>
       <Label htmlFor='billing-month'>Billing month</Label>
-      <MonthField format='MM.yyyy' separator='.' defaultValue='2026-03-01'>
+      <MonthField format='MM.yyyy' defaultValue='2026-03-01'>
         <MonthFieldInput id='billing-month' placeholder='mm.yyyy' aria-describedby='billing-month-hint' />
         <Popover placement='bottom-end'>
           <PopoverTrigger asChild>
@@ -146,7 +146,7 @@ export default function BillingPeriod() {
     <div style={{ display: 'grid', gap: 'var(--spacing-8)', width: '100%', maxWidth: 320 }}>
       <div style={{ display: 'grid', gap: 'var(--spacing-3)' }}>
         <Label htmlFor='statement-month'>Statement month</Label>
-        <MonthField format='MM.yyyy' separator='.' max={monthStart(0)} value={month} onChangeValue={setMonth}>
+        <MonthField format='MM.yyyy' max={monthStart(0)} value={month} onChangeValue={setMonth}>
           <MonthFieldInput id='statement-month' placeholder='mm.yyyy' />
           <Popover placement='bottom-end'>
             <PopoverTrigger asChild>
@@ -260,7 +260,7 @@ export default function SubmittingAnIsoMonth() {
     <form onSubmit={onSubmit} onReset={onReset} style={{ display: 'grid', gap: 'var(--spacing-12)', width: '100%', maxWidth: 320 }}>
       <div style={{ display: 'grid', gap: 'var(--spacing-3)' }}>
         <Label htmlFor='subscription-start'>Subscription starts</Label>
-        <MonthField format='MM.yyyy' separator='.' value={start} onChangeValue={setStart}>
+        <MonthField format='MM.yyyy' value={start} onChangeValue={setStart}>
           <MonthFieldInput id='subscription-start' required placeholder='mm.yyyy' aria-describedby='subscription-start-hint' />
           <Popover placement='bottom-end'>
             <PopoverTrigger asChild>
@@ -367,7 +367,7 @@ export default function MonthsOutsideMinAndMax() {
     <form onSubmit={(event) => event.preventDefault()} style={{ display: 'grid', gap: 'var(--spacing-12)', width: '100%', maxWidth: 280 }}>
       <div style={{ display: 'grid', gap: 'var(--spacing-3)' }}>
         <Label htmlFor='report-month'>Report month</Label>
-        <MonthField format='MM.yyyy' separator='.' min='2025-01-01' max='2026-12-01' defaultValue='2024-11-01'>
+        <MonthField format='MM.yyyy' min='2025-01-01' max='2026-12-01' defaultValue='2024-11-01'>
           <MonthFieldInput
             name='reportMonth'
             id='report-month'
@@ -463,7 +463,7 @@ export default function ReadOnlyMonth() {
   return (
     <div style={{ display: 'grid', gap: 'var(--spacing-3)', width: '100%', maxWidth: 280 }}>
       <Label htmlFor='contract-start'>Contract start</Label>
-      <MonthField format='MM.yyyy' separator='.' readOnly defaultValue='2025-09-01'>
+      <MonthField format='MM.yyyy' readOnly defaultValue='2025-09-01'>
         <MonthFieldInput name='contractStart' id='contract-start' aria-describedby='contract-start-hint' />
         <Popover placement='bottom-end'>
           <PopoverTrigger asChild>
@@ -525,7 +525,7 @@ export default function CardExpiry() {
   return (
     <div style={{ display: 'grid', gap: 'var(--spacing-3)', width: '100%', maxWidth: 160 }}>
       <Label htmlFor='card-expiry'>Expiry date</Label>
-      <MonthField format='MM/yy' separator='/' min={thisMonth()}>
+      <MonthField format='MM/yy' min={thisMonth()}>
         <MonthFieldInput id='card-expiry' name='expiry' autoComplete='cc-exp' placeholder='mm/yy' aria-describedby='card-expiry-hint' />
       </MonthField>
       <HelperText id='card-expiry-hint'>As printed on the card.</HelperText>
@@ -583,7 +583,6 @@ export default function MonthFieldInANonGregorianCalendar() {
         <Label htmlFor='persian-month'>ماه گزارش</Label>
         <MonthField
           format='yyyy/MM'
-          separator='/'
           calendar={persianCalendar}
           locale='fa-IR'
           value={month}

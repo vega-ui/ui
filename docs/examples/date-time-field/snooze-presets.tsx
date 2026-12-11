@@ -66,7 +66,7 @@ export default function SnoozePresets() {
     <div style={{ display: 'grid', gap: 'var(--spacing-8)', width: '100%', maxWidth: 320 }}>
       <div style={{ display: 'grid', gap: 'var(--spacing-3)' }}>
         <Label htmlFor='remind-at'>Remind me at</Label>
-        <DateTimeField dateFormat='dd.MM.yyyy' value={remindAt} onChangeValue={setRemindAt}>
+        <DateTimeField format='dd.MM.yyyy, HH:mm' value={remindAt} onChangeValue={setRemindAt}>
           <DateTimeFieldInput id='remind-at' placeholder='dd.mm.yyyy, hh:mm' />
           <Popover placement='bottom-end'>
             <PopoverTrigger asChild>

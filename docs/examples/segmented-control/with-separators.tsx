@@ -18,12 +18,12 @@ export default function WithSeparators() {
         <SegmentedControlItemInput />
         Newest
       </SegmentedControlItem>
-      <Separator orientation='vertical' style={{ height: '80%' }} />
+      <Separator orientation='vertical' aria-hidden style={{ height: '80%' }} />
       <SegmentedControlItem value='popular'>
         <SegmentedControlItemInput />
         Most popular
       </SegmentedControlItem>
-      <Separator orientation='vertical' style={{ height: '80%' }} />
+      <Separator orientation='vertical' aria-hidden style={{ height: '80%' }} />
       <SegmentedControlItem value='price'>
         <SegmentedControlItemInput />
         Price

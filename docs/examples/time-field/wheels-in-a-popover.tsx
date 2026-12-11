@@ -18,7 +18,7 @@ export default function WheelsInAPopover() {
   return (
     <div style={{ display: 'grid', gap: 'var(--spacing-3)', width: '100%', maxWidth: 260 }}>
       <Label htmlFor='pickup-time'>Pickup time</Label>
-      <TimeField defaultValue='12:30' min='09:00' max='21:00' step={15}>
+      <TimeField defaultValue='12:30' min='09:00' max='21:00' step={900}>
         <TimeFieldInput id='pickup-time' name='pickupTime' placeholder='hh:mm' />
         <Popover placement='bottom-end'>
           <PopoverTrigger asChild>

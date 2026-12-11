@@ -78,11 +78,45 @@ describe('DayPicker', () => {
         await expect.element(cell).toHaveAttribute('aria-selected', 'true');
       });
       
-      it('overflow days are non-interactive', async () => {
-        const disabled = queryFirstDisabledCell(r);
-        expect(disabled).toBeDefined();
+      it('marks the days of other months with data-outside-month and the empty cells with data-empty, neither as disabled', async () => {
+        await expect.element(getDay(r, '2024-02-01')).toHaveAttribute('data-outside-month');
+        await expect.element(getDay(r, '2024-01-31')).not.toHaveAttribute('data-outside-month');
+        expect(queryFirstDisabledCell(r)).toBeUndefined();
+
+        r.rerender(
+          <DayPicker>
+            <DayPickerLayout month={MONTH}>
+              <DayPickerCell />
+            </DayPickerLayout>
+          </DayPicker>
+        );
+        const empty = getCells(r).find((cell) => cell.hasAttribute('data-empty'));
+
+        expect(empty?.textContent).toBe('');
+        expect(empty?.hasAttribute('aria-disabled')).toBe(false);
       });
-      
+    });
+
+    describe('days of other months', () => {
+      it('selects a day of the next month by a click, then shows its month with the focus on it', async () => {
+        const onChangeValue = vi.fn();
+        const r = render(
+          <DayPicker defaultFocusedDate='2024-01-15' onChangeValue={onChangeValue}>
+            <PeriodContext />
+            <DayPickerLayout includeOverflowDays>
+              <LabeledCell />
+            </DayPickerLayout>
+          </DayPicker>
+        );
+
+        await userEvent.click(getDay(r, '2024-02-01'));
+
+        expect(onChangeValue).toHaveBeenLastCalledWith('2024-02-01');
+        await expect.element(getCtxMonth(r)).toHaveTextContent('2024-02-01');
+        await expect.element(getDay(r, '2024-02-01')).toHaveFocus();
+        await expect.element(getDay(r, '2024-02-01')).not.toHaveAttribute('data-outside-month');
+        await expect.element(getDay(r, '2024-02-01')).toHaveAttribute('tabindex', '0');
+      });
     });
     
     describe('focusedDate prop', () => {
@@ -273,6 +307,55 @@ describe('DayPicker', () => {
       });
     });
 
+    describe('two months side by side', () => {
+      const TwoMonths = (props?: Partial<ComponentProps<typeof DayPicker>>) => (
+        <DayPicker defaultFocusedDate='2024-01-31' {...props}>
+          <DayPickerLayout month='2024-01-01' offset={0} includeOverflowDays data-testid='january'>
+            <LabeledCell />
+          </DayPickerLayout>
+          <DayPickerLayout month='2024-02-01' offset={1} includeOverflowDays data-testid='february'>
+            <LabeledCell />
+          </DayPickerLayout>
+        </DayPicker>
+      );
+
+      const dayIn = (r: RenderResult, month: string, day: string) =>
+        page.elementLocator(r.getByTestId(month)).getByRole('gridcell', { name: formatCalendarDate(gregorianCalendar, day, 'en-US', { dateStyle: 'full' }), exact: true });
+
+      it('moves the focus by the keyboard to the day in its own month, never to the same day shown in the other month', async () => {
+        const r = render(<TwoMonths />);
+
+        dayIn(r, 'january', '2024-01-31').element().focus();
+        await userEvent.keyboard('{ArrowRight}');
+        await expect.element(dayIn(r, 'february', '2024-02-01')).toHaveFocus();
+
+        await userEvent.keyboard('{ArrowLeft}');
+        await expect.element(dayIn(r, 'january', '2024-01-31')).toHaveFocus();
+        expect(getCells(r).filter((cell) => cell.getAttribute('tabindex') === '0')).toEqual([dayIn(r, 'january', '2024-01-31').element()]);
+      });
+
+      it('keeps the focus on the last shown day when the keyboard leads past the two months, also over a day of the next month shown in the row', async () => {
+        const r = render(<TwoMonths defaultFocusedDate='2024-02-29' />);
+
+        dayIn(r, 'february', '2024-02-29').element().focus();
+        await userEvent.keyboard('{ArrowRight}{ArrowDown}{PageDown}');
+
+        await expect.element(dayIn(r, 'february', '2024-02-29')).toHaveFocus();
+        await expect.element(dayIn(r, 'february', '2024-02-29')).toHaveAttribute('tabindex', '0');
+      });
+
+      it('selects a day by a click on it in the other month and moves the focus to the day in its own month', async () => {
+        const onChangeValue = vi.fn();
+        const r = render(<TwoMonths onChangeValue={onChangeValue} />);
+
+        await userEvent.click(dayIn(r, 'january', '2024-02-02'));
+
+        expect(onChangeValue).toHaveBeenLastCalledWith('2024-02-02');
+        await expect.element(dayIn(r, 'february', '2024-02-02')).toHaveFocus();
+        await expect.element(dayIn(r, 'january', '2024-02-02')).toHaveAttribute('aria-selected', 'true');
+      });
+    });
+
     describe('APG', () => {
       const MonthTest = (props?: Partial<ComponentProps<typeof DayPicker>>) => (
         <DayPicker defaultFocusedDate='2024-03-01' locale='en-US' {...props}>
@@ -293,6 +376,32 @@ describe('DayPicker', () => {
 
           await expect.element(getDay(r, '2024-03-20')).toHaveAttribute('aria-current', 'date');
           expect(r.container.querySelectorAll('[aria-current]')).toHaveLength(1);
+        });
+
+        it('arrows past the end of the month into the next one when the layout follows the focused day', async () => {
+          const r = render(<MonthTest />);
+
+          await press(r, '2024-03-30', '{ArrowRight}{ArrowRight}');
+
+          await expect.element(getDay(r, '2024-04-01')).toHaveFocus();
+        });
+
+        it('moves a year with Shift+PageDown in a scroller, whose month is rendered only once the focus moves', async () => {
+          const r = render(
+            <DayPicker defaultFocusedDate='2024-03-01'>
+              <DayPickerScroller>
+                <DayPickerScrollerContent>
+                  <DayPickerScrollerLayout>
+                    <LabeledCell />
+                  </DayPickerScrollerLayout>
+                </DayPickerScrollerContent>
+              </DayPickerScroller>
+            </DayPicker>
+          );
+
+          await press(r, '2024-03-01', '{Shift>}{PageDown}{/Shift}');
+
+          await expect.element(getDay(r, '2025-03-01')).toHaveFocus();
         });
 
         it('Enter selects the focused day', async () => {

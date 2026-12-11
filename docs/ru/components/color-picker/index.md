@@ -6,7 +6,7 @@
 
 ## Кратко
 
-`ColorPicker` — [составной компонент](../../glossary.md#составной-компонент-compound-component), который хранит один цвет для цветовых частей внутри себя, аналог нативного `<input type="color">`, чей выбор цвета вы собираете сами. `ColorArea`, `ColorSlider`, `ColorSwatchPicker` и `ColorSwatch` внутри него меняют и показывают один и тот же цвет. Значение имеет формат нативного поля: `#rrggbb` в нижнем регистре, `#rrggbbaa` с `alpha` или `color(display-p3 r g b)` с `colorSpace="display-p3"`, а `''` означает «без цвета» и задаётся образцом «без цвета».
+`ColorPicker` — [составной компонент](../../glossary.md#составной-компонент-compound-component), который хранит один цвет для цветовых частей внутри себя, аналог нативного `<input type="color">`, чей выбор цвета вы собираете сами. `ColorArea`, `ColorSlider`, `ColorSwatchPicker` и `ColorSwatch` внутри него меняют и показывают один и тот же цвет. Значение — `#rrggbb` в нижнем регистре или `color(display-p3 r g b)` с `colorSpace="display-p3"`, как у нативного поля, `#rrggbbaa` с `alpha`, где нативное поле даёт `color(srgb r g b / a)`, а `''` означает «без цвета» и задаётся образцом «без цвета».
 
 ## Импорт
 

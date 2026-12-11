@@ -39,7 +39,7 @@ export default function CalendarPopupInAnotherLocale() {
   return (
     <div lang='de-DE' style={{ display: 'grid', gap: 'var(--spacing-3)', width: '100%', maxWidth: 280 }}>
       <Label htmlFor='liefertermin'>Liefertermin</Label>
-      <DateField format='dd.MM.yyyy' separator='.' locale='de-DE'>
+      <DateField format='dd.MM.yyyy' locale='de-DE'>
         <DateFieldInput id='liefertermin' placeholder='TT.MM.JJJJ' aria-describedby='liefertermin-hint' />
         <Popover placement='bottom-end'>
           <PopoverTrigger asChild>

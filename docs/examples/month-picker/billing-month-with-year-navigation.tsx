@@ -13,7 +13,7 @@ const monthFormat = new Intl.DateTimeFormat('en-US', { month: 'long', year: 'num
 
 export default function BillingMonthWithYearNavigation() {
   const [focused, setFocused] = useState('2026-10-01');
-  const [month, setMonth] = useState<string | null>('2026-10-01');
+  const [month, setMonth] = useState('2026-10-01');
 
   const year = Number(focused.slice(0, 4));
 

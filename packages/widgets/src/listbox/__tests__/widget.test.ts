@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest'
-import { createInput, createWidget, focus, key, mod, renderPart, SelectionMode, timer, TYPEAHEAD } from '@vega-ui/core'
+import { createInput, createWidget, focus, key, measure, mod, pointer, renderPart, SelectionMode, timer, TYPEAHEAD } from '@vega-ui/core'
 import { simulate } from '@vega-ui/core/test'
 import { isSelected, ListboxEntry } from '../items'
 import { listboxWidget } from '../widget'
@@ -70,21 +70,48 @@ describe('Critical User Paths', () => {
     expect(isSelected(listbox.state, 'a')).toBe(false)
   })
 
-  it('moves the active option without selecting it, skips disabled options and stops at the ends', () => {
+  it('selects the option the keyboard moves to, like a native select with size, skipping disabled options and stopping at the ends', () => {
     const onChangeValue = vi.fn()
     const listbox = simulate(listboxWidget, { ...single, items: [{ key: 'z', data: { value: 'z', label: 'Zeta', disabled: true } }, ...letters], onChangeValue })
 
     listbox.send(focus.enter)
     expect(listbox.state.active).toBe('a')
+    expect(listbox.state.value).toBeNull()
 
     listbox.send(key.arrowDown)
-    expect(listbox.state.active).toBe('c')
+    expect(listbox.state).toMatchObject({ active: 'c', value: 'c' })
 
     listbox.send(key.arrowDown).send(key.arrowDown)
-    expect(listbox.state.active).toBe('d')
+    expect(listbox.state).toMatchObject({ active: 'd', value: 'd' })
 
     listbox.send(key.arrowUp).send(key.arrowUp).send(key.arrowUp)
-    expect(listbox.state.active).toBe('a')
+    expect(listbox.state).toMatchObject({ active: 'a', value: 'a' })
+
+    listbox.send(key.end)
+    expect(listbox.state).toMatchObject({ active: 'd', value: 'd' })
+
+    listbox.send(key.home)
+    expect(listbox.state).toMatchObject({ active: 'a', value: 'a' })
+
+    listbox.send(key.pageDown).send(measure.done, { measured: { name: 'roving.pageForward', parts: {}, items: [] } })
+    expect(listbox.state).toMatchObject({ active: 'd', value: 'd' })
+
+    expect(onChangeValue.mock.calls).toEqual([['c'], ['d'], ['c'], ['a'], ['d'], ['a'], ['d']])
+  })
+
+  it('selects the first option with Home while the focus rests on it unselected', () => {
+    const listbox = simulate(listboxWidget, single).send(focus.enter).send(key.home)
+
+    expect(listbox.state).toMatchObject({ active: 'a', value: 'a' })
+  })
+
+  it('moves the active option without selecting it on hover, like a native select with size', () => {
+    const onChangeValue = vi.fn()
+    const listbox = simulate(listboxWidget, { ...single, onChangeValue })
+
+    listbox.send(pointer.hover, { key: 'c' })
+
+    expect(listbox.state.active).toBe('c')
     expect(onChangeValue).not.toHaveBeenCalled()
   })
 
@@ -121,24 +148,42 @@ describe('Critical User Paths', () => {
     expect(extended([key.a, mod.mod]).value).toEqual(['a', 'c', 'd'])
   })
 
-  it('finds an option by typed letters, cycles on a repeated letter, skips disabled options and starts a new search once the timer fires', () => {
+  it('selects an option found by typed letters, cycles on a repeated letter, skips disabled options and starts a new search once the timer fires', () => {
     const listbox = simulate(listboxWidget, { ...single, items: fruits }).send(focus.enter)
 
     listbox.type('a')
-    expect(listbox.state.active).toBe('avocado')
+    expect(listbox.state).toMatchObject({ active: 'avocado', value: 'avocado' })
 
     listbox.type('a')
-    expect(listbox.state.active).toBe('alpha')
+    expect(listbox.state).toMatchObject({ active: 'alpha', value: 'alpha' })
 
     listbox.type('b')
-    expect(listbox.state.active).toBe('alpha')
+    expect(listbox.state).toMatchObject({ active: 'alpha', value: 'alpha' })
 
     listbox.send(timer(TYPEAHEAD)).type('b')
-    expect(listbox.state.active).toBe('banana')
+    expect(listbox.state).toMatchObject({ active: 'banana', value: 'banana' })
+  })
+
+  it('moves the active option with the keyboard and typing without selecting it in multiple mode', () => {
+    const onChangeValue = vi.fn()
+    const listbox = simulate(listboxWidget, { ...multiple, onChangeValue }).send(focus.enter)
+
+    listbox.send(key.arrowDown).send(key.end).send(key.home).type('g')
+
+    expect(listbox.state.active).toBe('c')
+    expect(onChangeValue).not.toHaveBeenCalled()
   })
 })
 
 describe('Edge Cases', () => {
+  it('renders an option from the data its caller passes in place of the registered one, also before the option registers', () => {
+    const listbox = simulate(listboxWidget, { ...single, defaultValue: 'c' })
+    const option = (key: string, data: { value: string, disabled?: boolean }) => renderPart(listboxWidget.output.option, listbox.state, key, undefined, data).attrs
+
+    expect(option('new', { value: 'c', disabled: true })).toMatchObject({ 'aria-selected': true, 'aria-disabled': true })
+    expect(option('c', { value: 'a' })).toMatchObject({ 'aria-selected': false, 'aria-disabled': undefined })
+  })
+
   it('points the active descendant only at an option that exists, while the parent controls an active key the list lacks', () => {
     const listbox = simulate(listboxWidget, { ...single, active: 'gone' })
     expect(renderPart(listboxWidget.output.root, listbox.state, undefined as never).attrs['aria-activedescendant']).toBeUndefined()

@@ -5,7 +5,7 @@ import { csx } from '@vega-ui/utils';
 import style from './style.module.css'
 import { useWidget, widgetEnvironment } from '../internals/widget';
 import { AccordionProvider } from './contexts';
-import { accordionWidget } from '@vega-ui/widgets/accordion';
+import { AccordionEntry, accordionWidget } from '@vega-ui/widgets/accordion';
 import { AccordionSize } from './types';
 
 export interface AccordionProps extends HTMLAttributes<HTMLUListElement> {
@@ -27,19 +27,19 @@ export interface AccordionProps extends HTMLAttributes<HTMLUListElement> {
   children?: ReactElement<AccordionItemProps> | ReactElement<AccordionItemProps>[]
   
   /**
-   * IDs of currently open items. Enables controlled mode when set.
+   * Values of the expanded items (controlled).
    */
-  opened?: string[]
-  
-  /**
-   * Called when open item IDs change.
-   */
-  onChangeOpened?: (opened?: string[]) => void
+  expanded?: string[]
 
   /**
-   * An array of item `id`s that should be open by default when the accordion mounts.
+   * Values of the items expanded on mount (uncontrolled).
    */
-  defaultOpened?: string[]
+  defaultExpanded?: string[]
+
+  /**
+   * Callback fired with the values of the expanded items when an item opens or closes.
+   */
+  onChangeExpanded?(expanded: string[]): void
 
   /**
    * Allows multiple accordion items to be open at the same time.
@@ -53,20 +53,21 @@ export interface AccordionProps extends HTMLAttributes<HTMLUListElement> {
 */
 export const Accordion: FC<AccordionProps> = ({
   size = 'md',
-  defaultOpened = [],
-  opened,
-  onChangeOpened,
+  defaultExpanded = [],
+  expanded,
+  onChangeExpanded,
   multiple = false,
   children,
   className,
   ...props
 }) => {
-  const handle = useWidget(accordionWidget, {
+  const handle = useWidget(accordionWidget, (items: readonly AccordionEntry[]) => ({
+    items,
     multiple,
-    opened,
-    defaultOpened,
-    onChangeOpened: (value: readonly string[]) => onChangeOpened?.([...value]),
-  }, widgetEnvironment)
+    expanded,
+    defaultExpanded,
+    onChangeExpanded: (next: readonly string[]) => onChangeExpanded?.([...next]),
+  }), widgetEnvironment)
 
   return (
     <AccordionProvider handle={handle} size={size} multiple={multiple}>

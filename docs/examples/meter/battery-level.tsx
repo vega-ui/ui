@@ -29,7 +29,7 @@ export default function BatteryLevel() {
           low={20}
           high={80}
           optimum={100}
-          valueText={`${level}%`}
+          aria-valuetext={`${level}%`}
           aria-labelledby={labelId}
           aria-describedby={statusId}
         >

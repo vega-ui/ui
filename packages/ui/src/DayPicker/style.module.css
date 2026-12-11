@@ -6,3 +6,22 @@
     display: grid;
     grid-auto-flow: row;
 }
+
+.item {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.item:where([aria-selected]) {
+    -webkit-user-select: none;
+    user-select: none;
+}
+
+.item:where([data-outside-month]):not([aria-selected='true']) {
+    opacity: var(--disabled-opacity);
+}
+
+.item:where([data-empty]) {
+    pointer-events: none;
+}

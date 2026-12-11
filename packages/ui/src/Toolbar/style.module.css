@@ -9,12 +9,12 @@
     align-items: stretch;
 }
 
-.toolbar > [role='separator'][aria-orientation='vertical'] {
+.toolbar > hr[data-orientation='vertical'] {
     align-self: stretch;
     height: auto;
     margin-inline: var(--spacing-2);
 }
 
-.toolbar > [role='separator'][aria-orientation='horizontal'] {
+.toolbar > hr[data-orientation='horizontal'] {
     margin-block: var(--spacing-2);
 }

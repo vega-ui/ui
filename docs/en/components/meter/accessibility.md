@@ -15,7 +15,7 @@ Meters should usually have nearby text that explains what is being measured.
 ## Screen Reader Semantics
 
 - The root uses `role='meter'`.
-- Use `valueText` when the raw numeric value is not enough to explain the measurement.
+- Pass `aria-valuetext` when the raw numeric value is not enough to explain the measurement.
 - Threshold-based color changes should still be explained by text or context.
 
 ## Form Semantics

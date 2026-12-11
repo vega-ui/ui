@@ -106,7 +106,7 @@ describe('TimeField', () => {
 
     it('opens the wheels from the trigger on the hour column and writes the time a wheel turns to', async () => {
       const onChangeValue = vi.fn();
-      const view = render(<WheelsTimeFieldTest defaultValue='09:30' step={15} onChangeValue={onChangeValue} />);
+      const view = render(<WheelsTimeFieldTest defaultValue='09:30' step={900} onChangeValue={onChangeValue} />);
 
       await userEvent.click(view.getByRole('button', { name: 'Pick a time' }));
       await expect.element(view.getByRole('spinbutton', { name: 'Hours' })).toHaveFocus();
@@ -150,8 +150,23 @@ describe('TimeField', () => {
   });
 
   describe('Edge Cases', () => {
+    it('makes a time off the step invalid with the step message of the browser', async () => {
+      const view = render(<TimeFieldTest step={900} min='09:00' />);
+      const native = Object.assign(document.createElement('input'), { type: 'time', min: '09:00', step: '900', value: '09:07' });
+
+      await userEvent.type(getInput(view), '09:07');
+
+      expect(native.validity.stepMismatch).toBe(true);
+      expect(getInput(view).validationMessage).toBe(native.validationMessage);
+
+      await userEvent.keyboard('{ArrowUp}');
+
+      await expect.element(getInput(view)).toHaveValue('09:15');
+      expect(getInput(view).validity.valid).toBe(true);
+    });
+
     it('skips the times outside min and max on the wheels', async () => {
-      const view = render(<WheelsTimeFieldTest defaultValue='10:15' min='09:00' max='10:30' step={15} />);
+      const view = render(<WheelsTimeFieldTest defaultValue='10:15' min='09:00' max='10:30' step={900} />);
 
       await userEvent.click(view.getByRole('button', { name: 'Pick a time' }));
       await expect.element(view.getByRole('spinbutton', { name: 'Hours' })).toHaveFocus();

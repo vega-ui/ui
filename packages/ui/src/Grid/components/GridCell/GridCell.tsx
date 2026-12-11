@@ -38,14 +38,10 @@ export interface GridCellProps extends HTMLAttributes<HTMLDivElement> {
   asChild?: boolean;
 
   /**
-   * Excludes the cell from focus traversal: it is not focusable and never becomes active.
-   * Adds to the `exclude` of the root Grid.
-   */
-  excluded?: boolean;
-
-  /**
-   * Marks the cell as disabled with `aria-disabled`: it cannot be selected.
-   * Adds to the `disabled` of the root Grid. A disabled cell stays focusable.
+   * Marks the cell as disabled with `aria-disabled`, like `disabled` on an `<option>`: it stays focusable,
+   * cannot be selected, and a range never starts or ends on it. With `cells` on the Grid the cell is also disabled
+   * when its entry there has `disabled: true`. A cell the keyboard should skip is not a `GridCell`:
+   * render a plain element with `role="gridcell"` in its place.
    */
   disabled?: boolean;
 }
@@ -62,13 +58,12 @@ export const GridCell: FC<PropsWithChildren<GridCellProps>> = ({
   ref,
   col,
   className,
-  excluded,
   disabled,
   value,
   ...props
 }) => {
   const Element = asChild ? Slot : 'div'
-  const cell = useGridCell({ value, col, excluded, disabled, selectable: true })
+  const cell = useGridCell({ value, col, disabled, selectable: true })
   const cellRef = useMergeRefs([ref, cell.ref])
 
   return (

@@ -42,7 +42,8 @@
 
 ## Взаимодействие состояний и вариантов
 
-- перенос и исключения — контракты поведения, а не варианты стилизации
+- перенос и ячейки вне навигации — контракты поведения, а не варианты стилизации
+- обычный элемент с `role="gridcell"`, `role="columnheader"` или `role="rowheader"` не получает стилей `GridCell`, например центрирования содержимого; оформите его как соседей
 - видимость активной ячейки больше зависит от содержимого и стилей фокуса, чем от токенов корня
 - при `selection` ячейки отдают `aria-selected`, а отключённые — `aria-disabled`; своего вида выбранной ячейки у `GridCell` нет, поэтому стилизуйте эти атрибуты или поместите внутрь `GridItem`
 - в диапазоне `GridCell` ставит `data-range`: `start`, `between` или `end`
@@ -101,22 +102,22 @@ import './examples.css';
 const rows = ['A', 'B', 'C'];
 const seats = [1, 2, 3, 4, 5, 6];
 const taken = ['A3', 'A4', 'B1', 'C6'];
+const picked = ['B3', 'B4'];
 
 export default function CustomCellShellOnTopOfSelectableBehavior() {
   return (
     <Grid
       aria-label='Seats'
       selection='multiple'
-      disabled={taken}
-      defaultValue={['B3', 'B4']}
-      defaultActive='B3'
+      defaultValue={picked}
+      defaultActive={picked[0]}
       className='selectableGrid seatMap'
     >
       <GridRowGroup>
         {rows.map((row, rowIndex) => (
           <GridRow key={row} row={rowIndex}>
             {seats.map((seat, col) => (
-              <GridCell key={seat} col={col} value={`${row}${seat}`}>
+              <GridCell key={seat} col={col} value={`${row}${seat}`} disabled={taken.includes(`${row}${seat}`)}>
                 {`${row}${seat}`}
               </GridCell>
             ))}
@@ -176,7 +177,7 @@ export default function BrandColoredPickerMatrix() {
 
 ### Таблица стилей примеров
 
-Общая для примеров Grid: рамки, оформление заголовков, кольцо фокуса, приглушённый вид исключённых ячеек, липкая строка заголовков и вид выбранных и отключённых ячеек в примерах выбора.
+Общая для примеров Grid: рамки, оформление заголовков, кольцо фокуса, вид обычных элементов заголовков и ячеек, приглушённый вид ячеек вне навигации, липкая строка заголовков и вид выбранных и отключённых ячеек в примерах выбора.
 
 <!-- example: grid/examples.css -->
 ```css
@@ -188,6 +189,12 @@ export default function BrandColoredPickerMatrix() {
   font-size: var(--font-size-2);
   font-variant-numeric: tabular-nums;
   color: var(--label-primary);
+}
+
+.gridSheet :where([role='gridcell'], [role='columnheader'], [role='rowheader']):where(:not(td, th)) {
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .gridSheet [role='row'] + [role='row'] {

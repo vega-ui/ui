@@ -4,17 +4,15 @@
 
 ### Basic: on-call rota
 
-A weekly rota with real column and row headers. `GridColumnHeader` and `GridRowHeader` with `excluded` name the cells, so screen readers announce the engineer and the day while the arrow keys move between the shifts only. The grid has its own accessible name, and `defaultActive` decides which cell takes the single tab stop.
+A weekly rota with real column and row headers. Plain elements with `role="columnheader"` and `role="rowheader"` name the cells, so screen readers announce the engineer and the day while the arrow keys move between the shifts only. The grid has its own accessible name, and `defaultActive` decides which cell takes the single tab stop.
 
 <!-- example: grid/team-schedule.tsx -->
 ```tsx
 import {
   Grid,
   GridCell,
-  GridColumnHeader,
   GridRow,
   GridRowGroup,
-  GridRowHeader,
 } from '@vega-ui/react';
 import './examples.css';
 
@@ -32,16 +30,16 @@ export default function TeamSchedule() {
     <Grid aria-label='On-call rota, week 12' defaultActive='1:1' className='gridSheet gridSheetWideFirst'>
       <GridRowGroup>
         <GridRow row={0}>
-          <GridColumnHeader col={0} excluded>Engineer</GridColumnHeader>
-          {days.map((day, index) => (
-            <GridColumnHeader key={day} col={index + 1} excluded>{day}</GridColumnHeader>
+          <div role='columnheader'>Engineer</div>
+          {days.map((day) => (
+            <div key={day} role='columnheader'>{day}</div>
           ))}
         </GridRow>
       </GridRowGroup>
       <GridRowGroup>
         {rota.map((person, rowIndex) => (
           <GridRow key={person.name} row={rowIndex + 1}>
-            <GridRowHeader col={0} excluded>{person.name}</GridRowHeader>
+            <div role='rowheader'>{person.name}</div>
             {person.shifts.map((shift, index) => (
               <GridCell key={days[index]} col={index + 1}>{shift}</GridCell>
             ))}
@@ -65,7 +63,6 @@ import {
   GridCell,
   GridRow,
   GridRowGroup,
-  GridRowHeader,
 } from '@vega-ui/react';
 import './examples.css';
 
@@ -84,7 +81,7 @@ export default function QuarterSelectorGrid() {
       <GridRowGroup>
         {years.map((year, row) => (
           <GridRow key={year} row={row}>
-            <GridRowHeader col={0} excluded>FY{year}</GridRowHeader>
+            <div role='rowheader'>FY{year}</div>
             {quarters.map((quarter, col) => (
               <GridCell
                 key={quarter}
@@ -401,7 +398,7 @@ export default function ControlledActiveCell() {
 
 ### Controlled/Stateful: interview availability
 
-`selection='multiple'` with the selected keys owned by the parent: the summary and the "Clear" button read and reset the same array. Ctrl+A (Command+A on macOS) selects every slot. The day and time headers are `GridColumnHeader` and `GridRowHeader` with `excluded`, so the keyboard moves only between the slots. The grid sets `aria-multiselectable` itself in `multiple` and `range` selection, and empty cells get their accessible name from `aria-label`.
+`selection='multiple'` with the selected keys owned by the parent: the summary and the "Clear" button read and reset the same array. Ctrl+A (Command+A on macOS) selects every slot. The day and time headers are plain elements with `role="columnheader"` and `role="rowheader"`, so the keyboard moves only between the slots. The grid sets `aria-multiselectable` itself in `multiple` and `range` selection, and empty cells get their accessible name from `aria-label`.
 
 <!-- example: grid/parent-managed-multi-select.tsx -->
 ```tsx
@@ -410,10 +407,8 @@ import {
   Button,
   Grid,
   GridCell,
-  GridColumnHeader,
   GridRow,
   GridRowGroup,
-  GridRowHeader,
   Text,
 } from '@vega-ui/react';
 import './examples.css';
@@ -438,14 +433,14 @@ export default function ParentManagedMultiSelect() {
       >
         <GridRowGroup>
           <GridRow row={-1}>
-            <GridColumnHeader col={0} excluded>Time</GridColumnHeader>
-            {days.map((day, col) => <GridColumnHeader key={day} col={col + 1} excluded>{day}</GridColumnHeader>)}
+            <div role='columnheader'>Time</div>
+            {days.map((day) => <div key={day} role='columnheader'>{day}</div>)}
           </GridRow>
         </GridRowGroup>
         <GridRowGroup>
           {parts.map((part, row) => (
             <GridRow key={part} row={row}>
-              <GridRowHeader col={0} excluded>{part}</GridRowHeader>
+              <div role='rowheader'>{part}</div>
               {days.map((day, col) => (
                 <GridCell key={day} col={col + 1} value={`${day} ${part}`} aria-label={`${day} ${part}`} />
               ))}
@@ -676,7 +671,7 @@ export default function EditACellInADialog() {
 
 ### Form/Integration: delivery window in a form
 
-The grid is not a form control, so the selected key travels in a hidden input and is read with `FormData` on submit. Submitting without a choice shows an error linked to the grid with `aria-describedby`; picking a slot clears it, and the reset button clears the state through `onReset`. Full windows come from `disabled`.
+The grid is not a form control, so the selected key travels in a hidden input and is read with `FormData` on submit. Submitting without a choice shows an error linked to the grid with `aria-describedby`; picking a slot clears it, and the reset button clears the state through `onReset`. Full windows are cells with `disabled`.
 
 <!-- example: grid/delivery-slot-form.tsx -->
 ```tsx
@@ -687,7 +682,6 @@ import {
   GridCell,
   GridRow,
   GridRowGroup,
-  GridRowHeader,
   HelperText,
   Text,
 } from '@vega-ui/react';
@@ -739,16 +733,15 @@ export default function DeliverySlotForm() {
           aria-describedby={missing ? 'delivery-slot-error' : undefined}
           value={slot}
           onChangeValue={onChangeValue}
-          disabled={full}
           defaultActive='2026-03-10T12:00'
           className='selectableGrid'
         >
           <GridRowGroup>
             {days.map((day, row) => (
               <GridRow key={day.date} row={row}>
-                <GridRowHeader col={0} excluded>{day.label}</GridRowHeader>
+                <div role='rowheader'>{day.label}</div>
                 {windows.map((time, col) => (
-                  <GridCell key={time} col={col + 1} value={`${day.date}T${time}`}>
+                  <GridCell key={time} col={col + 1} value={`${day.date}T${time}`} disabled={full.includes(`${day.date}T${time}`)}>
                     {time}
                   </GridCell>
                 ))}
@@ -818,14 +811,13 @@ export default function QuarterSelectorInABillingFlow() {
           wrap='horizontal'
           value={quarter}
           onChangeValue={setQuarter}
-          disabled='2026-Q4'
           defaultActive={initialQuarter}
           style={{ width: '100%' }}
         >
           <GridRowGroup>
             <GridRow row={0}>
               {quarters.map((value, col) => (
-                <GridCell key={value} col={col} value={value} asChild>
+                <GridCell key={value} col={col} value={value} disabled={value === '2026-Q4'} asChild>
                   <GridItem>{value.slice(5)}</GridItem>
                 </GridCell>
               ))}
@@ -1042,7 +1034,7 @@ export default function Calculator() {
 
 ### Form/Integration: inline budget editing
 
-The planned and spent amounts are inputs with `tabIndex={-1}` inside the cells. Enter or F2 on a cell moves into its input, Escape returns to the cell, and the arrows move between cells again. Tab leaves the grid for the "Reset" button instead of stopping on every input. The static headers are `excluded`.
+The planned and spent amounts are inputs with `tabIndex={-1}` inside the cells. Enter or F2 on a cell moves into its input, Escape returns to the cell, and the arrows move between cells again. Tab leaves the grid for the "Reset" button instead of stopping on every input. The static headers are plain elements with `role="columnheader"`, outside the navigation.
 
 <!-- example: grid/inline-editing.tsx -->
 ```tsx
@@ -1051,7 +1043,6 @@ import {
   Button,
   Grid,
   GridCell,
-  GridColumnHeader,
   GridRow,
   GridRowGroup,
   GridRowHeader,
@@ -1088,8 +1079,8 @@ export default function InlineEditing() {
       <Grid aria-label='November budget' defaultActive='0:1' className='gridSheet gridSheetWideFirst gridEditable'>
         <GridRowGroup>
           <GridRow row={-1}>
-            {headers.map((header, col) => (
-              <GridColumnHeader key={header} col={col} excluded>{header}</GridColumnHeader>
+            {headers.map((header) => (
+              <div key={header} role='columnheader'>{header}</div>
             ))}
           </GridRow>
         </GridRowGroup>
@@ -1150,7 +1141,6 @@ import {
   CheckboxInput,
   Grid,
   GridCell,
-  GridColumnHeader,
   GridRow,
   GridRowGroup,
   GridRowHeader,
@@ -1231,9 +1221,9 @@ export default function TeamAccess() {
         <GridRowGroup>
           <GridRow row={-1}>
             {headers.map((header, col) => (
-              <GridColumnHeader key={header} col={col} excluded>
+              <div key={header} role='columnheader'>
                 {col === 0 ? <VisuallyHidden>{header}</VisuallyHidden> : header}
-              </GridColumnHeader>
+              </div>
             ))}
           </GridRow>
         </GridRowGroup>
@@ -1337,11 +1327,9 @@ export default function TeamAccess() {
 import {
   Grid,
   GridCell,
-  GridColumnHeader,
   GridIntent,
   GridRow,
   GridRowGroup,
-  GridRowHeader,
 } from '@vega-ui/react';
 import './examples.css';
 
@@ -1380,16 +1368,16 @@ export default function ScrollableGridWithStickyHeader() {
     >
       <GridRowGroup className='gridStickyRow'>
         <GridRow row={0}>
-          <GridColumnHeader col={0} excluded>Hour</GridColumnHeader>
-          {days.map((day, index) => (
-            <GridColumnHeader key={day} col={index + 1} excluded>{day}</GridColumnHeader>
+          <div role='columnheader'>Hour</div>
+          {days.map((day) => (
+            <div key={day} role='columnheader'>{day}</div>
           ))}
         </GridRow>
       </GridRowGroup>
       <GridRowGroup>
         {hours.map((hour, hourIndex) => (
           <GridRow key={hour} row={hourIndex + 1}>
-            <GridRowHeader col={0} excluded>{hour}</GridRowHeader>
+            <div role='rowheader'>{hour}</div>
             {days.map((day, dayIndex) => (
               <GridCell key={day} col={dayIndex + 1}>{getAgents(hourIndex, dayIndex)}</GridCell>
             ))}
@@ -1415,7 +1403,6 @@ import {
   GridCell,
   GridRow,
   GridRowGroup,
-  GridRowHeader,
   Popover,
   PopoverContent,
   PopoverTrigger,
@@ -1451,7 +1438,7 @@ export default function SlotGridInAPopover() {
           <GridRowGroup>
             {days.map((day, row) => (
               <GridRow key={day} row={row}>
-                <GridRowHeader col={0} excluded>{day}</GridRowHeader>
+                <div role='rowheader'>{day}</div>
                 {times.map((time, col) => (
                   <GridCell key={time} col={col + 1} value={`${day} ${time}`} aria-label={`${day} ${time}`}>
                     {time}
@@ -1637,9 +1624,9 @@ export default function AtLeastThreeDays() {
 
 ### Disabled: cells skipped by the keyboard
 
-`exclude` takes a predicate, so closed slots stay visible but the arrow keys and `Home`/`End` jump over them. The grid does not mark them for assistive technology: pass `aria-disabled` and a descriptive label yourself.
+A closed slot is not a `GridCell` but a plain element with `role="gridcell"`, so it stays visible while the arrow keys and `Home`/`End` jump over it. The grid does not know about it: pass `aria-disabled` and a descriptive label yourself.
 
-<!-- example: grid/excluded-cells.tsx -->
+<!-- example: grid/cells-outside-navigation.tsx -->
 ```tsx
 import {
   Grid,
@@ -1655,9 +1642,9 @@ const closed = ['0:2', '1:2', '2:2', '3:2', '3:4'];
 
 const isClosed = (key: string) => closed.includes(key);
 
-export default function ExcludedCells() {
+export default function CellsOutsideNavigation() {
   return (
-    <Grid aria-label='Clinic opening hours' defaultActive='0:0' exclude={isClosed} className='gridSheet'>
+    <Grid aria-label='Clinic opening hours' defaultActive='0:0' className='gridSheet'>
       <GridRowGroup>
         {hours.map((hour, row) => (
           <GridRow key={hour} row={row}>
@@ -1666,9 +1653,9 @@ export default function ExcludedCells() {
 
               if (isClosed(key)) {
                 return (
-                  <GridCell key={day} col={col} aria-disabled='true' aria-label={`${day} ${hour}, closed`}>
+                  <div key={day} role='gridcell' aria-disabled='true' aria-label={`${day} ${hour}, closed`}>
                     Closed
-                  </GridCell>
+                  </div>
                 );
               }
 
@@ -1689,7 +1676,7 @@ export default function ExcludedCells() {
 
 ### Disabled: booked rooms
 
-Keys listed in `disabled` cannot be selected and get `aria-disabled`, but stay reachable with the arrow keys, so users land on them and hear why they are unavailable. To skip them, pass the same keys to `exclude` too. The label adds "booked" for screen readers.
+Cells with `disabled` cannot be selected and get `aria-disabled`, but stay reachable with the arrow keys, so users land on them and hear why they are unavailable. To skip them, render plain elements with `role="gridcell"` instead, as in the previous example. The label adds "booked" for screen readers.
 
 <!-- example: grid/booked-rooms.tsx -->
 ```tsx
@@ -1698,7 +1685,6 @@ import {
   GridCell,
   GridRow,
   GridRowGroup,
-  GridRowHeader,
 } from '@vega-ui/react';
 import './examples.css';
 
@@ -1713,20 +1699,19 @@ export default function BookedRooms() {
     <Grid
       aria-label='Meeting rooms'
       selection='single'
-      disabled={booked}
       defaultActive='Atlas 09:00'
       className='selectableGrid'
     >
       <GridRowGroup>
         {rooms.map((room, row) => (
           <GridRow key={room} row={row}>
-            <GridRowHeader col={0} excluded>{room}</GridRowHeader>
+            <div role='rowheader'>{room}</div>
             {hours.map((hour, col) => {
               const key = `${room} ${hour}`;
               const label = booked.includes(key) ? `${key}, booked` : key;
 
               return (
-                <GridCell key={hour} col={col + 1} value={key} aria-label={label}>
+                <GridCell key={hour} col={col + 1} value={key} disabled={booked.includes(key)} aria-label={label}>
                   {hour}
                 </GridCell>
               );
@@ -1742,7 +1727,7 @@ export default function BookedRooms() {
 
 ### Disabled: sold-out sizes
 
-`disabled` takes the sold-out values. The grid excludes disabled cells from keyboard movement by default, and their labels say "sold out" for screen readers.
+`disabled` marks the sold-out sizes. Disabled cells stay reachable with the arrow keys, and their labels say "sold out" for screen readers.
 
 <!-- example: grid/blocked-cells-inside-a-dense-picker.tsx -->
 ```tsx
@@ -1766,7 +1751,6 @@ export default function BlockedCellsInsideADensePicker() {
         aria-describedby='shoe-size-hint'
         selection='single'
         wrap='horizontal'
-        disabled={soldOut}
         defaultActive={36}
         style={{ width: '100%' }}
       >
@@ -1774,7 +1758,7 @@ export default function BlockedCellsInsideADensePicker() {
           {sizes.map((row, rowIndex) => (
             <GridRow key={rowIndex} row={rowIndex}>
               {row.map((size, col) => (
-                <GridCell key={size} col={col} value={size} aria-label={soldOut.includes(size) ? `${size}, sold out` : String(size)} asChild>
+                <GridCell key={size} col={col} value={size} disabled={soldOut.includes(size)} aria-label={soldOut.includes(size) ? `${size}, sold out` : String(size)} asChild>
                   <GridItem size='sm'>{size}</GridItem>
                 </GridCell>
               ))}
@@ -1782,7 +1766,7 @@ export default function BlockedCellsInsideADensePicker() {
           ))}
         </GridRowGroup>
       </Grid>
-      <HelperText id='shoe-size-hint'>Sold-out sizes are skipped by the arrow keys.</HelperText>
+      <HelperText id='shoe-size-hint'>Sold-out sizes can be focused but not chosen.</HelperText>
     </div>
   );
 }
@@ -1803,7 +1787,6 @@ import {
   GridCell,
   GridRow,
   GridRowGroup,
-  GridRowHeader,
   Text,
 } from '@vega-ui/react';
 import './examples.css';
@@ -1838,9 +1821,9 @@ export default function DaysOfTheYear() {
           <GridRowGroup>
             {months.map((month) => (
               <GridRow key={month} row={month}>
-                <GridRowHeader col={0} excluded>
+                <div role='rowheader'>
                   {monthName.format(Date.UTC(year, month, 1))}
-                </GridRowHeader>
+                </div>
                 {Array.from({ length: getDaysInMonth(month) }, (_, index) => (
                   <GridCell key={index} col={index + 1}>{index + 1}</GridCell>
                 ))}
@@ -1936,7 +1919,6 @@ In a right-to-left context `ArrowLeft` and `ArrowRight` follow the text directio
 import {
   Grid,
   GridCell,
-  GridColumnHeader,
   GridRow,
   GridRowGroup,
 } from '@vega-ui/react';
@@ -1954,8 +1936,8 @@ export default function RightToLeft() {
       <Grid aria-label='סידור משמרות' defaultActive='1:0' className='gridSheet'>
         <GridRowGroup>
           <GridRow row={0}>
-            {days.map((day, col) => (
-              <GridColumnHeader key={day} col={col} excluded>{day}</GridColumnHeader>
+            {days.map((day) => (
+              <div key={day} role='columnheader'>{day}</div>
             ))}
           </GridRow>
         </GridRowGroup>
@@ -1985,7 +1967,6 @@ import { useState } from 'react';
 import {
   Grid,
   GridCell,
-  GridColumnHeader,
   GridRow,
   GridRowGroup,
   Text,
@@ -2031,7 +2012,7 @@ export default function BookingWindowWithMinAndMax() {
       >
         <GridRowGroup>
           <GridRow row={0}>
-            {weekdays.map((day, col) => <GridColumnHeader key={day} col={col} excluded>{day}</GridColumnHeader>)}
+            {weekdays.map((day) => <div key={day} role='columnheader'>{day}</div>)}
           </GridRow>
         </GridRowGroup>
         <GridRowGroup>
@@ -2067,7 +2048,6 @@ import { useState } from 'react';
 import {
   Grid,
   GridCell,
-  GridColumnHeader,
   GridRow,
   GridRowGroup,
   Text,
@@ -2107,7 +2087,7 @@ export default function CustomRangeResolution() {
       >
         <GridRowGroup>
           <GridRow row={0}>
-            {weekdays.map((day, col) => <GridColumnHeader key={day} col={col} excluded>{day}</GridColumnHeader>)}
+            {weekdays.map((day) => <div key={day} role='columnheader'>{day}</div>)}
           </GridRow>
         </GridRowGroup>
         <GridRowGroup>
@@ -2135,7 +2115,7 @@ export default function CustomRangeResolution() {
 
 ### Edge: pick six of 49
 
-A selection limit built from a `disabled` predicate: once six numbers are picked, every other number is disabled. Disabled cells stay reachable with the arrow keys, so the keyboard does not get stuck between the six picked numbers.
+A selection limit built from the `disabled` of the cells: once six numbers are picked, every other number is disabled. Disabled cells stay reachable with the arrow keys, so the keyboard does not get stuck between the six picked numbers.
 
 <!-- example: grid/lottery-numbers.tsx -->
 ```tsx
@@ -2175,7 +2155,6 @@ export default function LotteryNumbers() {
         wrap='horizontal'
         value={picked}
         onChangeValue={setPicked}
-        disabled={isLocked}
         defaultActive={1}
         style={{ width: '100%' }}
       >
@@ -2186,7 +2165,7 @@ export default function LotteryNumbers() {
                 const value = row * cols.length + col + 1;
 
                 return (
-                  <GridCell key={value} col={col} value={value} asChild>
+                  <GridCell key={value} col={col} value={value} disabled={isLocked(value)} asChild>
                     <GridItem size='xs'>{value}</GridItem>
                   </GridCell>
                 );

@@ -1,10 +1,8 @@
 import {
   Grid,
   GridCell,
-  GridColumnHeader,
   GridRow,
   GridRowGroup,
-  GridRowHeader,
 } from '@vega-ui/react';
 import './examples.css';
 
@@ -22,16 +20,16 @@ export default function TeamSchedule() {
     <Grid aria-label='On-call rota, week 12' defaultActive='1:1' className='gridSheet gridSheetWideFirst'>
       <GridRowGroup>
         <GridRow row={0}>
-          <GridColumnHeader col={0} excluded>Engineer</GridColumnHeader>
-          {days.map((day, index) => (
-            <GridColumnHeader key={day} col={index + 1} excluded>{day}</GridColumnHeader>
+          <div role='columnheader'>Engineer</div>
+          {days.map((day) => (
+            <div key={day} role='columnheader'>{day}</div>
           ))}
         </GridRow>
       </GridRowGroup>
       <GridRowGroup>
         {rota.map((person, rowIndex) => (
           <GridRow key={person.name} row={rowIndex + 1}>
-            <GridRowHeader col={0} excluded>{person.name}</GridRowHeader>
+            <div role='rowheader'>{person.name}</div>
             {person.shifts.map((shift, index) => (
               <GridCell key={days[index]} col={index + 1}>{shift}</GridCell>
             ))}

@@ -408,7 +408,7 @@ export const ThemeEditor = () => {
               <Text id={`${id}-usage`} size={2} fontWeight={500}>{e.usage.label}</Text>
               <Text size={2} className={styles.muted}>{e.usage.value}</Text>
             </div>
-            <Meter value={64} max={100} valueText={e.usage.value} aria-labelledby={`${id}-usage`}>
+            <Meter value={64} max={100} aria-valuetext={e.usage.value} aria-labelledby={`${id}-usage`}>
               <MeterTrack />
             </Meter>
           </div>

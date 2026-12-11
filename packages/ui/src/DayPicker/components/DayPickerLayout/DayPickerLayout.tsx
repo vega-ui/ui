@@ -4,6 +4,8 @@ import { DayPickerRowGroup, type DayPickerRowGroupProps } from '../DayPickerRowG
 import { DayPickerRow } from '../DayPickerRow';
 
 import { createCalendarDayFormatter, getFirstDayOfWeek } from '@vega-ui/i18n';
+import { FOLLOWING } from '@vega-ui/widgets/dates';
+import { useMergeRefs } from '@vega-ui/hooks';
 import { DayPickerCellProvider, useDayPickerInternalContext } from '../../contexts';
 
 export interface DayPickerLayoutProps extends DayPickerRowGroupProps {
@@ -21,7 +23,9 @@ export interface DayPickerLayoutProps extends DayPickerRowGroupProps {
   
   /**
    * Month to render, given as a `YYYY-MM-DD` string of any day in it.
-   * Defaults to the month of the focused day of the parent DayPicker.
+   * Defaults to the month of the focused day of the parent DayPicker, which
+   * the layout then follows. A layout with a given month shows only that month,
+   * and the keyboard stops at the edge of the days the layouts show.
    */
   month?: string;
   
@@ -34,7 +38,8 @@ export interface DayPickerLayoutProps extends DayPickerRowGroupProps {
   
   /**
    * Whether to render days from previous and next months
-   * to fill the full grid. If false, overflow cells are empty/disabled.
+   * to fill the full grid, as `outsideMonth` days that are selected like any day. If false, the
+   * overflow cells are empty, with `data-empty`.
    * @default false
    */
   includeOverflowDays?: boolean;
@@ -80,10 +85,12 @@ export const DayPickerLayout: FC<DayPickerLayoutProps> = ({
   offset = 0,
   includeOverflowDays = false,
   weekStartsOn: _weekStartsOn,
+  ref,
   children,
   ...props
 }) => {
-  const { month: contextMonth, calendar, locale: contextLocale, today } = useDayPickerInternalContext()
+  const { handle, month: contextMonth, calendar, locale: contextLocale, today } = useDayPickerInternalContext()
+  const rowGroupRef = useMergeRefs([_month === undefined ? handle.part(FOLLOWING) : undefined, ref])
   const locale = _locale ?? contextLocale
   const month = _month ?? contextMonth
   const weekStartsOn = _weekStartsOn ?? getFirstDayOfWeek(locale)
@@ -108,7 +115,7 @@ export const DayPickerLayout: FC<DayPickerLayoutProps> = ({
   }, [month, calendar, locale, format, rows, offset, includeOverflowDays, weekStartsOn, today])
 
   return (
-    <DayPickerRowGroup {...props}>
+    <DayPickerRowGroup ref={rowGroupRef} {...props}>
       {grid.map(({ row, data }) => (
         <DayPickerRow row={row} key={row}>
           {data.map(({ col, ...cell }) => (

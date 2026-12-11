@@ -45,7 +45,7 @@ const questions = [
 
 export default function Faq() {
   return (
-    <Accordion defaultOpened={['shipping']} style={{ width: '100%', maxWidth: 560 }}>
+    <Accordion defaultExpanded={['shipping']} style={{ width: '100%', maxWidth: 560 }}>
       {questions.map((item, index) => (
         <AccordionItem key={item.value} value={item.value}>
           <AccordionHeader>
@@ -70,7 +70,7 @@ export default function Faq() {
 
 ### Контролируемый/с состоянием: раскрыть и свернуть всё
 
-Родитель владеет `opened`, поэтому кнопка над списком открывает или закрывает все секции сразу, а рядом видно, сколько секций открыто. `onChangeOpened` синхронизирует состояние, когда пользователь переключает отдельную секцию.
+Родитель владеет `expanded`, поэтому кнопка над списком открывает или закрывает все секции сразу, а рядом видно, сколько секций открыто. `onChangeExpanded` синхронизирует состояние, когда пользователь переключает отдельную секцию.
 
 <!-- example: accordion/expand-all.tsx -->
 ```tsx
@@ -96,29 +96,29 @@ const sections = [
 ];
 
 export default function ExpandAll() {
-  const [opened, setOpened] = useState<string[]>(['install']);
+  const [expanded, setExpanded] = useState<string[]>(['install']);
 
-  const allOpen = opened.length === sections.length;
+  const allOpen = expanded.length === sections.length;
 
   const toggleAll = () => {
     if (allOpen) {
-      setOpened([]);
+      setExpanded([]);
       return;
     }
-    setOpened(sections.map((section) => section.value));
+    setExpanded(sections.map((section) => section.value));
   };
 
   return (
     <div style={{ display: 'grid', gap: 'var(--spacing-4)', width: '100%', maxWidth: 560 }}>
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--spacing-6)' }}>
         <Text size={2} style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>
-          {opened.length} of {sections.length} sections open
+          {expanded.length} of {sections.length} sections open
         </Text>
         <Button size='sm' variant='secondary' appearance='ghost' onClick={toggleAll}>
           {allOpen ? 'Collapse all' : 'Expand all'}
         </Button>
       </div>
-      <Accordion multiple opened={opened} onChangeOpened={(next) => setOpened(next ?? [])}>
+      <Accordion multiple expanded={expanded} onChangeExpanded={setExpanded}>
         {sections.map((section, index) => (
           <AccordionItem key={section.value} value={section.value}>
             <AccordionHeader>
@@ -165,7 +165,7 @@ import {
 import { ChevronDownIcon } from '@vega-ui/icons';
 
 export default function SettingsForm() {
-  const [opened, setOpened] = useState<string[]>(['profile']);
+  const [expanded, setExpanded] = useState<string[]>(['profile']);
   const [submitted, setSubmitted] = useState('');
 
   const openSectionOf = (event: FormEvent<HTMLFormElement>) => {
@@ -174,7 +174,7 @@ export default function SettingsForm() {
     if (!item) return;
     const section = item.dataset.section;
     if (!section) return;
-    setOpened((current) => (current.includes(section) ? current : [...current, section]));
+    setExpanded((current) => (current.includes(section) ? current : [...current, section]));
   };
 
   const submit = (event: FormEvent<HTMLFormElement>) => {
@@ -185,7 +185,7 @@ export default function SettingsForm() {
 
   return (
     <form onSubmit={submit} onInvalidCapture={openSectionOf} onReset={() => setSubmitted('')} style={{ display: 'grid', gap: 'var(--spacing-12)', width: '100%', maxWidth: 480 }}>
-      <Accordion multiple opened={opened} onChangeOpened={(next) => setOpened(next ?? [])}>
+      <Accordion multiple expanded={expanded} onChangeExpanded={setExpanded}>
         <AccordionItem value='profile' data-section='profile'>
           <AccordionHeader>
             <AccordionTrigger>
@@ -441,7 +441,7 @@ import { ChevronDownIcon } from '@vega-ui/icons';
 export default function DisabledSection() {
   return (
     <div style={{ width: '100%', maxWidth: 560 }}>
-      <Accordion defaultOpened={['password']}>
+      <Accordion defaultExpanded={['password']}>
         <AccordionItem value='password'>
           <AccordionHeader>
             <AccordionTrigger>
@@ -519,7 +519,7 @@ export default function ReleaseNotes() {
   const hiddenCount = changes.length - visible;
 
   return (
-    <Accordion defaultOpened={['release']} style={{ width: '100%', maxWidth: 420 }}>
+    <Accordion defaultExpanded={['release']} style={{ width: '100%', maxWidth: 420 }}>
       <AccordionItem value='release'>
         <AccordionHeader>
           <AccordionTrigger>
@@ -579,7 +579,7 @@ export default function NestedSections() {
   return (
     <section aria-labelledby='api-reference-title' style={{ width: '100%', maxWidth: 560 }}>
       <Heading id='api-reference-title' as='h2' size={5} fontWeight={600}>API reference</Heading>
-      <Accordion defaultOpened={['invoices']}>
+      <Accordion defaultExpanded={['invoices']}>
         <AccordionItem value='invoices'>
           <AccordionHeader as='h3'>
             <AccordionTrigger>

@@ -98,4 +98,13 @@ describe('Accessibility', () => {
     expect(currentTabOf(true)).toEqual({ ...active, 'aria-current': 'page' })
     expect(currentTabOf(false)).toEqual({ role: 'tab', tabIndex: -1, 'aria-selected': false, 'aria-current': undefined })
   })
+
+  it('gives the tab stop to the active page before any page registers, unless the page is disabled', () => {
+    const { tab } = pageControlWidget.output
+    const state = simulate(pageControlWidget, { items: [], defaultActive: 1 }).state
+    const tabIndexOf = (index: number, disabled = false) => tab.render(tab.select(state, index, { disabled })).tabIndex
+
+    expect([tabIndexOf(0), tabIndexOf(1), tabIndexOf(2)]).toEqual([-1, 0, -1])
+    expect(tabIndexOf(1, true)).toBe(-1)
+  })
 })

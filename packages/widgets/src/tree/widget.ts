@@ -47,6 +47,11 @@ export const GROUP = 'group'
 
 export type TreeEntry = Entry<string, TreeItemData>
 
+export interface TreeItemRenderData {
+  readonly disabled: boolean
+  readonly ancestors: readonly string[]
+}
+
 const entries = source({
   key: (entry: TreeEntry) => entry.key,
   label: (entry) => entry.data.label,
@@ -90,13 +95,20 @@ const setOf = (keys: readonly string[]): ReadonlySet<string> => {
 
 const isBranch = (state: TreeSnapshot, node: string) => entryOf(state, node)?.parts?.includes(GROUP) ?? false
 
-const isDisabled = (state: TreeSnapshot, node: string) => entryOf(state, node)?.data.disabled ?? false
+const isDisabled = (state: TreeSnapshot, node: string, data: Pick<TreeItemData, 'disabled'> | undefined = entryOf(state, node)?.data) => data?.disabled ?? false
 
 const openOf = (state: TreeSnapshot) => state.shown ?? state.expanded
 
 const isOpen = (state: TreeSnapshot, node: string) => setOf(openOf(state)).has(node)
 
 const isExpanded = (state: TreeSnapshot, node: string) => isBranch(state, node) && isOpen(state, node)
+
+const expandedOf = (state: TreeSnapshot, node: string) => {
+  if (isBranch(state, node)) return isOpen(state, node)
+  if (collection.has(state.collection, node) || !isOpen(state, node)) return undefined
+
+  return true
+}
 
 const isHidden = (state: TreeSnapshot, node: string) => !isOpen(state, node) && !state.closing.includes(node)
 
@@ -137,6 +149,19 @@ const current: Field<TreeSnapshot, string | null> = {
   name: 'active',
   get: (state) => state.active ?? tabStopOf(state),
   set: (state, node) => treeShape.active.set(state, node),
+}
+
+const isTabStop = (state: TreeSnapshot, node: string, data?: TreeItemRenderData) => {
+  if (state.collection.order.length > 0) return current.get(state) === node
+  if (data === undefined || selectedKeys.get(state)[0] !== node) return false
+
+  return data.ancestors.every((ancestor) => isOpen(state, ancestor))
+}
+
+const levelOf = (state: TreeSnapshot, node: string, data?: TreeItemRenderData) => {
+  if (collection.has(state.collection, node) || data === undefined) return tree.levelOf(hierarchyOf(state), node)
+
+  return data.ancestors.length + 1
 }
 
 const setExpanded = (state: TreeSnapshot, node: string, open: boolean) => {
@@ -229,7 +254,7 @@ const typedExpires: Invariant<TreeSnapshot> = {
 }
 
 export const itemPart = treeShape.part(
-  (state, node) => {
+  (state, node, data?: TreeItemRenderData) => {
     const nodeTree = hierarchyOf(state)
     const registered = collection.has(state.collection, node)
     const mode = state.options.selection
@@ -237,13 +262,13 @@ export const itemPart = treeShape.part(
     return [
       idOf(state, 'item', node),
       idOf(state, LABEL, node),
-      current.get(state) === node,
-      isBranch(state, node) ? isExpanded(state, node) : undefined,
-      tree.levelOf(nodeTree, node),
+      isTabStop(state, node, data),
+      expandedOf(state, node),
+      levelOf(state, node, data),
       registered ? tree.siblingsOf(nodeTree, node).length : undefined,
       tree.positionOf(nodeTree, node),
       mode === undefined ? undefined : isSelected(state, node),
-      isDisabled(state, node),
+      isDisabled(state, node, data),
     ] as const
   },
   ([id, labelId, stop, expanded, level, size, position, selected, disabled]) => ({
@@ -261,7 +286,7 @@ export const itemPart = treeShape.part(
 )
 
 export const labelPart = treeShape.part(
-  (state, node) => [idOf(state, LABEL, node), isExpanded(state, node), isSelected(state, node), isDisabled(state, node)] as const,
+  (state, node, data?: Pick<TreeItemData, 'disabled'>) => [idOf(state, LABEL, node), expandedOf(state, node) === true, isSelected(state, node), isDisabled(state, node, data)] as const,
   ([id, expanded, selected, disabled]) => ({ id, 'data-expanded': expanded || undefined, 'data-selected': selected || undefined, 'data-disabled': disabled || undefined }),
 )
 

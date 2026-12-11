@@ -6,7 +6,7 @@ The field follows the shape of the WAI-ARIA [Date Picker Dialog](https://www.w3.
 
 - Name the input with a visible `Label` (`htmlFor`), or with `aria-label` / `aria-labelledby` on `ColorFieldInput`.
 - Name an icon-only `ColorFieldTrigger` with `aria-label`, for example "Choose brand color"; a trigger with text is named by its text. The `ColorSwatch` inside it is decorative. The field never adds a label of its own.
-- Name the dialog with `aria-label` or `aria-labelledby` on `PopoverContent`, with `role='dialog'` on the `Popover`.
+- Set `role='dialog'` on `PopoverContent` and name it with `aria-label` or `aria-labelledby`.
 - Name every control in the dialog: the `ColorAreaInput`s, the `SliderThumbInput` of each `ColorSlider`, the `ColorSwatchPicker` and each of its items.
 
 ## Keyboard Behavior

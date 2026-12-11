@@ -62,7 +62,6 @@ export default function ReportFilter() {
         <Label htmlFor='period'>Reporting period</Label>
         <DateRangeField
           format='dd.MM.yyyy'
-          separator='.'
           rangeSeparator=' - '
           value={period}
           onChangeValue={setPeriod}

@@ -46,6 +46,8 @@
 }
 
 .lg-grid [role='columnheader'] {
+  display: flex;
+  align-items: center;
   justify-content: flex-start;
   padding-inline: var(--spacing-6);
   color: var(--label-secondary);

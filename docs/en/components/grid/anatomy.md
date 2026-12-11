@@ -2,7 +2,7 @@
 
 ## Overview
 
-`Grid` owns the active-cell model, wrap behavior, exclusion logic, and keyboard navigation across rows and cells.
+`Grid` owns the active-cell model, wrap behavior, and keyboard navigation across rows and cells.
 
 ## Required Parts
 
@@ -30,7 +30,26 @@ The parent can own the active cell for richer product flows.
 
 ### `GridColumnHeader` and `GridRowHeader`
 
-Header cells with `role="columnheader"` and `role="rowheader"`, placed in a `GridRow` with a `col` like cells. They take part in the keyboard navigation, so a sort button in a header is reachable, and are never selected. Pass `excluded` to a header with nothing to interact with, like a weekday name.
+Header cells with `role="columnheader"` and `role="rowheader"`, placed in a `GridRow` with a `col` like cells. They take part in the keyboard navigation, so a sort button in a header is reachable, and are never selected.
+
+### Cells and headers outside the navigation
+
+A cell the keyboard should not reach is not a `GridCell`, like text in a native `<select>` that is not an `<option>`. Render a plain element with the role in its place: `<div role="gridcell">`, `<div role="columnheader">`, `<div role="rowheader">`, or a `<td>` or `<th>` in a table. The grid does not know about it, so the arrows, `Home`/`End`, ranges and Ctrl+A step over it, and it never takes focus. A static header, like a weekday name, is such an element.
+
+```tsx
+<>
+  <GridRow row={-1}>
+    <div role='columnheader'>Mon</div>
+    <div role='columnheader'>Tue</div>
+  </GridRow>
+  <GridRow row={0}>
+    <GridCell col={0}>09:00</GridCell>
+    <div role='gridcell' aria-disabled='true'>Closed</div>
+  </GridRow>
+</>
+```
+
+A plain element gets none of the `GridCell` styles: give it the look of its neighbours yourself.
 
 ### Interactive cell content
 
@@ -46,7 +65,7 @@ Optional imperative bridge: `focus(key)` moves focus to a cell, also to one that
 
 ### Selection
 
-`selection` turns on single, multiple, or range selection: cells get `aria-selected`, and a click, Enter, or Space selects them. `disabled`, `min`, and `max` constrain it; `compare` and `resolveRange` adapt it to the key model.
+`selection` turns on single, multiple, or range selection: cells get `aria-selected`, and a click, Enter, or Space selects them. The `disabled` of the cells, `min`, and `max` constrain it; `compare` and `resolveRange` adapt it to the key model.
 
 ### `GridItem`
 
@@ -108,9 +127,9 @@ export default function MinimalComposition() {
 
 This breaks navigation assumptions and active-cell math.
 
-### Sparse layouts without exclusion logic
+### A gap filled with an empty `GridCell`
 
-The keyboard model may still try to navigate through visual gaps.
+An empty `GridCell` takes focus like any cell. Fill the gap with a plain element with `role="gridcell"`, or leave it out.
 
 ### Treating `Grid` as a visual table only
 
@@ -120,9 +139,9 @@ The keyboard model may still try to navigate through visual gaps.
 
 Headers and cells of the same `row` merge into one row for the keyboard. Number the header row apart, for example `row={-1}`.
 
-### A static header without `excluded`
+### A static header rendered as `GridColumnHeader`
 
-The keyboard stops on a header with nothing to do. Pass `excluded`.
+The keyboard stops on a header with nothing to do. Render a plain element with `role="columnheader"` or `role="rowheader"` instead.
 
 ### Unstable cell keys with selection
 

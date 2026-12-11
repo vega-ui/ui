@@ -4,7 +4,7 @@
 
 ### Basic: storage usage with a visible summary
 
-A meter on a real scale: `max` is the plan limit, so `value` is passed in gigabytes, not as a fraction. The visible heading names the meter through `aria-labelledby`, and `valueText` repeats the human-readable summary for screen readers instead of a bare number.
+A meter on a real scale: `max` is the plan limit, so `value` is passed in gigabytes, not as a fraction. The visible heading names the meter through `aria-labelledby`, and `aria-valuetext` repeats the human-readable summary for screen readers instead of a bare number.
 
 <!-- example: meter/storage-usage.tsx -->
 ```tsx
@@ -23,7 +23,7 @@ export default function StorageUsage() {
         <Text id={labelId} size={2} fontWeight={500}>Cloud storage</Text>
         <Text size={2} style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>{summary}</Text>
       </div>
-      <Meter value={usedGb} max={limitGb} valueText={summary} aria-labelledby={labelId}>
+      <Meter value={usedGb} max={limitGb} aria-valuetext={summary} aria-labelledby={labelId}>
         <MeterTrack />
       </Meter>
     </div>
@@ -71,7 +71,7 @@ export default function BatteryLevel() {
           low={20}
           high={80}
           optimum={100}
-          valueText={`${level}%`}
+          aria-valuetext={`${level}%`}
           aria-labelledby={labelId}
           aria-describedby={statusId}
         >
@@ -146,7 +146,7 @@ export default function BioLengthMeter() {
           low={120}
           high={150}
           optimum={0}
-          valueText={`${bio.length} of ${limit} characters`}
+          aria-valuetext={`${bio.length} of ${limit} characters`}
           aria-label='Bio length'
           size='sm'
         >
@@ -208,7 +208,7 @@ export default function MeterInsideACard({ locale = 'en-US' }: { locale?: string
                 low={item.limit * 0.75}
                 high={item.limit * 0.9}
                 optimum={0}
-                valueText={summary}
+                aria-valuetext={summary}
                 aria-labelledby={labelId}
                 size='sm'
               >
@@ -260,7 +260,7 @@ export default function QuotaExceeded({ locale = 'en-US' }: { locale?: string })
           low={limit * 0.8}
           high={limit}
           optimum={0}
-          valueText={summary}
+          aria-valuetext={summary}
           aria-labelledby={labelId}
           aria-describedby={exceeded ? errorId : undefined}
         >
@@ -330,7 +330,7 @@ export default function RoomTemperature() {
               low={19}
               high={24}
               optimum={21.5}
-              valueText={`${room.celsius} °C, ${verdict.toLowerCase()}`}
+              aria-valuetext={`${room.celsius} °C, ${verdict.toLowerCase()}`}
               aria-labelledby={labelId}
             >
               <MeterTrack />

@@ -458,6 +458,11 @@ export const connect = <WidgetShape extends AnyShape>(instance: WidgetInstance<W
       }
 
       const element = elements.part(declared.part)
+      if ('attribute' in declared) {
+        values[name] = element?.getAttribute(declared.attribute) ?? declared.fallback
+        continue
+      }
+
       values[name] = element ? element.matches(declared.selector) : declared.fallback
     }
 
@@ -1232,9 +1237,23 @@ export const connect = <WidgetShape extends AnyShape>(instance: WidgetInstance<W
     resizes?.disconnect()
     unwatchRoots()
     unwatchLoads()
+    attributeChanges?.disconnect()
+    unwatchAttributes()
   }
 
   const observe = () => instance.observe(observed())
+
+  const watchedAttributes = Object.values(instance.observed).flatMap((declared) => ('attribute' in declared ? [declared.attribute] : []))
+  const attributeChanges = watchedAttributes.length === 0 || typeof MutationObserver === 'undefined' ? null : new MutationObserver(observe)
+  const watchAttributes = () => {
+    if (!attributeChanges) return
+
+    attributeChanges.disconnect()
+    for (const root of elements.roots()) attributeChanges.observe(root, { attributes: true, subtree: true, attributeFilter: watchedAttributes })
+    observe()
+  }
+  watchAttributes()
+  const unwatchAttributes = elements.watchRoots(watchAttributes)
 
   const receive = (input: Input) => void send(input as Input<Key>)
   receivers.set(elements, receive)

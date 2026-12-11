@@ -66,7 +66,7 @@ export default function PresetRanges() {
     <div style={{ display: 'grid', gap: 'var(--spacing-8)', width: '100%', maxWidth: 360 }}>
       <div style={{ display: 'grid', gap: 'var(--spacing-3)' }}>
         <Label htmlFor='report-period'>Report period</Label>
-        <DateRangeField format='dd.MM.yyyy' separator='.' value={period} onChangeValue={setPeriod}>
+        <DateRangeField format='dd.MM.yyyy' value={period} onChangeValue={setPeriod}>
           <DateRangeFieldInput id='report-period' placeholder='dd.mm.yyyy – dd.mm.yyyy' />
           <Popover placement='bottom-end'>
             <PopoverTrigger asChild>

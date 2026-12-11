@@ -49,7 +49,7 @@ export const Playground: Story = {
   parameters: {
     docs: {
       description: {
-        story: 'An always visible choice of one option, like a native `select` with `size`. Tab into the list, move with the arrows or by typing, and select with `Enter` or `Space`. An unavailable option is skipped. With `multiple` the value is an array and `Space` or `Enter` toggles the active option.',
+        story: 'An always visible choice of one option, like a native `select` with `size`. Tab into the list, then the arrows, `Home`, `End` or typing select the option they move to, and `Enter` or `Space` selects the active one. An unavailable option is skipped. With `multiple` the value is an array, the keys only move the active option, and `Space` or `Enter` toggles it.',
       },
     },
   },

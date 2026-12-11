@@ -24,7 +24,7 @@ Main trade-off: a compact palette for several colors, with the same limits as a 
 
 A native `<input type="color">` opens the system color dialog: any color, the browser's own look, no palette of your own and, in most browsers, no alpha.
 
-A `ColorSwatchPicker` offers only your colors, in place, with your look, and takes and reports values in the format of the native input: lowercase `#rrggbb`, `#rrggbbaa` with alpha.
+A `ColorSwatchPicker` offers only your colors, in place, with your look, and takes and reports lowercase `#rrggbb` values, like the native input, and `#rrggbbaa` with alpha, where the native input, when it has alpha at all, gives `color(srgb r g b / a)`.
 
 Main trade-off: a palette keeps colors consistent across a product; the native input or a `ColorPicker` lets users pick anything.
 

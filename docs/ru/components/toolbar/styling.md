@@ -18,7 +18,7 @@
 ## Переменные на уровне частей
 
 - `Toolbar`: `display: flex`, `align-items: center` и `gap: var(--spacing-2)`; с `aria-orientation="vertical"` — `flex-direction: column` и `align-items: stretch`.
-- Прямой дочерний `Separator` с `aria-orientation="vertical"` получает `align-self: stretch`, `height: auto` и отступ `var(--spacing-2)` с обеих сторон; с `aria-orientation="horizontal"` — такой же отступ сверху и снизу.
+- Прямой дочерний `Separator` с `data-orientation="vertical"` получает `align-self: stretch`, `height: auto` и отступ `var(--spacing-2)` с обеих сторон; с `data-orientation="horizontal"` — такой же отступ сверху и снизу.
 - `ToolbarItem`: стилей нет.
 - `ToggleGroup` внутри панели: `display: inline-flex` с промежутком `var(--spacing-1)`, строкой в обеих ориентациях.
 

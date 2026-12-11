@@ -2,10 +2,8 @@ import { useState } from 'react';
 import {
   Grid,
   GridCell,
-  GridColumnHeader,
   GridRow,
   GridRowGroup,
-  GridRowHeader,
   Text,
 } from '@vega-ui/react';
 import './examples.css';
@@ -41,14 +39,14 @@ export default function CustomRangeGrid() {
       >
         <GridRowGroup>
           <GridRow row={0}>
-            <GridColumnHeader col={0} excluded>Time</GridColumnHeader>
-            {days.map((day, col) => <GridColumnHeader key={day} col={col + 1} excluded>{day}</GridColumnHeader>)}
+            <div role='columnheader'>Time</div>
+            {days.map((day) => <div key={day} role='columnheader'>{day}</div>)}
           </GridRow>
         </GridRowGroup>
         <GridRowGroup>
           {hours.map((hour, row) => (
             <GridRow key={hour} row={row + 1}>
-              <GridRowHeader col={0} excluded>{hour}</GridRowHeader>
+              <div role='rowheader'>{hour}</div>
               {days.map((day, col) => (
                 <GridCell key={day} col={col + 1} value={`${day} ${hour}`} aria-label={`${day} ${hour}`} />
               ))}

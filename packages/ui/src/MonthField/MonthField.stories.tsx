@@ -109,7 +109,6 @@ const meta = {
   argTypes: {
     size: { control: 'radio', options: ['xs', 'sm', 'md', 'lg', 'xl'] },
     format: { control: 'text' },
-    separator: { control: 'text' },
     min: { control: 'text' },
     max: { control: 'text' },
     locale: { control: 'text' },
@@ -119,7 +118,6 @@ const meta = {
   },
   args: {
     format: 'MM.yyyy',
-    separator: '.',
   },
   render: (args) => (
     <FormItem id='month' label='Month'>

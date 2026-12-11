@@ -68,3 +68,4 @@ Also accepts all `<div>` attributes.
 - The list owns the selection, the active option, and typeahead.
 - When the active option is removed or disabled, the next enabled option becomes active, or the previous one when it was the last; like a native `select` that loses its selected option, this calls no `onChangeActive`.
 - Without `multiple` the value is one option, and with `multiple` it is an array.
+- Without `multiple` the selection follows the keyboard like in a native `select` with `size`: every move with the arrow keys, `Home`, `End`, `Page Up`, `Page Down` or typeahead selects the option it lands on and calls `onChangeValue`. Hover and the focus entering the list only change the active option. With `multiple` the keyboard moves only the active option, and `Space`, `Enter` or a click select.

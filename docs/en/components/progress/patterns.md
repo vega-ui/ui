@@ -60,7 +60,7 @@ export default function ParentOwnedUploadProgress() {
           <Text id={labelId} size={2} fontWeight={500}>product-demo.mp4 · 48 MB</Text>
           <Text size={2} style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>{percent}%</Text>
         </div>
-        <Progress value={percent} valueText={`${percent}%`} aria-labelledby={labelId}>
+        <Progress value={percent} aria-valuetext={`${percent}%`} aria-labelledby={labelId}>
           <ProgressTrack />
         </Progress>
         <Text size={2} role='status' style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>{status}</Text>
@@ -150,7 +150,7 @@ export default function IndeterminateProgress() {
           indeterminate={preparing}
           value={preparing ? undefined : imported}
           max={preparing ? undefined : Math.max(total, 1)}
-          valueText={preparing ? 'Reading file' : `${imported} of ${total} contacts`}
+          aria-valuetext={preparing ? 'Reading file' : `${imported} of ${total} contacts`}
           aria-labelledby={labelId}
           aria-busy={preparing}
         >
@@ -252,7 +252,7 @@ export default function ProgressInsideADialog() {
           <Progress
             value={exported}
             max={total}
-            valueText={`${exported} of ${total} invoices`}
+            aria-valuetext={`${exported} of ${total} invoices`}
             aria-labelledby={titleId}
           >
             <ProgressTrack />

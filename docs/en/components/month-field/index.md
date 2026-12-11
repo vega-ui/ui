@@ -60,7 +60,7 @@ import { CalendarIcon, ChevronLeftIcon, ChevronRightIcon } from '@vega-ui/icons'
 
 export default function MinimalComposition() {
   return (
-    <MonthField format='MM.yyyy' separator='.'>
+    <MonthField format='MM.yyyy'>
       <MonthFieldInput aria-label='Billing month' />
       <Popover placement='bottom-end'>
         <PopoverTrigger asChild>
@@ -196,7 +196,6 @@ export default function Recipe() {
         id={id}
         name='start'
         format='MM.yyyy'
-        separator='.'
         placeholder='mm.yyyy'
         calendarLabel='Choose start month'
         previousLabel='Previous year'
@@ -229,7 +228,7 @@ export default function Recipe() {
 ## Variants
 
 - Input only, for example a card expiry date, or input plus a calendar of months
-- Four-digit (`yyyy`) or two-digit (`yy`) year in `format`, in any order and with any `separator`
+- Four-digit (`yyyy`) or two-digit (`yy`) year in `format`, in any order and with any text between them
 - Constrained months through `min` and `max`
 
 ## Related Docs

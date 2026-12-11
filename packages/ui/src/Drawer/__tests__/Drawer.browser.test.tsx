@@ -128,6 +128,7 @@ describe('Drawer', () => {
           </Drawer>
         );
         await expect.poll(() => (r.getByTestId('close-content') as HTMLDialogElement).matches(':modal')).toBe(true);
+        await expect.poll(() => r.getByTestId('close-content').getAnimations({ subtree: true }).length).toBe(0);
 
         await userEvent.click(r.getByRole('button', { name: 'Done' }));
 

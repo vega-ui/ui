@@ -102,7 +102,7 @@ export function MyAccordionItem({ summary, children, ...props }: MyAccordionItem
 
 export default function Recipe() {
   return (
-    <Accordion defaultOpened={['shipping']} style={{ width: '100%' }}>
+    <Accordion defaultExpanded={['shipping']} style={{ width: '100%' }}>
       <MyAccordionItem value='shipping' summary='Shipping'>Orders ship in 2–5 business days.</MyAccordionItem>
       <MyAccordionItem value='returns' summary='Returns'>Return any item within 30 days of delivery.</MyAccordionItem>
     </Accordion>
@@ -135,7 +135,7 @@ export default function Recipe() {
 ## Variants
 
 - Single-open versus multiple-open groups through `multiple`
-- Uncontrolled versus [controlled](../../glossary.md#controlled) opened state
+- Uncontrolled versus [controlled](../../glossary.md#controlled) expanded state
 - Size variants through `size`
 - With or without `AccordionIcon`, holding an icon from any set
 
@@ -155,7 +155,7 @@ export default function Recipe() {
 - `multiple={false}` means one newly opened item replaces the currently open item.
 - Rich trigger content should still preserve a full-width clickable trigger surface.
 - Custom wrappers around triggers or content should preserve the root composition contract.
-- Collapsed content stays mounted with `hidden="until-found"`: find in page finds its text and opens the item without the height animation. The reveal is final: `onChangeOpened` reports it, and a controlled parent that keeps its `opened` does not close the item; it closes only when the parent passes a new `opened`.
+- Collapsed content stays mounted with `hidden="until-found"`: find in page finds its text and opens the item without the height animation. The reveal is final: `onChangeExpanded` reports it, and a controlled parent that keeps its `expanded` does not close the item; it closes only when the parent passes a new `expanded`.
 
 ## Common Mistakes
 

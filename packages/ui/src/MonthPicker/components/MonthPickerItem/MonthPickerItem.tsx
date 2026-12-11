@@ -9,6 +9,12 @@ export interface MonthPickerItemProps extends Omit<GridCellProps, 'value' | 'asC
   value?: string
 
   /**
+   * Marks the month as disabled with `aria-disabled`: it cannot be selected, and the keyboard
+   * skips it like a date of `disabledDates`.
+   */
+  disabled?: boolean
+
+  /**
    * Controls the item’s visual size. Defaults to the size of the MonthPicker.
    */
   size?: GridItemSize

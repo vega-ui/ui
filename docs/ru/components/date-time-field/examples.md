@@ -4,7 +4,7 @@
 
 ### Базовый: дата и время с календарём в поповере
 
-Одно поле для даты и времени. Календарь выбирает день и сохраняет введённое время, а пока полного времени нет — подставляет `00:00`. `dateSeparator`, `separator` и `timeFormat` здесь равны значениям по умолчанию и указаны явно; `defaultValue` — строка `YYYY-MM-DDTHH:mm`.
+Одно поле для даты и времени. Календарь выбирает день и сохраняет введённое время, а пока полного времени нет — подставляет `00:00`. `format` содержит дату, текст между датой и временем и время; `defaultValue` — строка `YYYY-MM-DDTHH:mm`.
 
 <!-- example: date-time-field/date-and-time-with-a-calendar-popover.tsx -->
 ```tsx
@@ -53,10 +53,7 @@ export default function DateAndTimeWithACalendarPopover({ locale = 'en-US' }: { 
       <Label htmlFor='starts-at'>Webinar starts at</Label>
       <DateTimeField
         locale={locale}
-        dateFormat='dd.MM.yyyy'
-        dateSeparator='.'
-        separator=', '
-        timeFormat='HH:mm'
+        format='dd.MM.yyyy, HH:mm'
         defaultValue='2026-07-15T18:30'
       >
         <DateTimeFieldInput id='starts-at' placeholder='dd.mm.yyyy, hh:mm' aria-describedby='starts-at-hint' />
@@ -115,7 +112,7 @@ export default function DateAndTimeWithACalendarPopover({ locale = 'en-US' }: { 
 
 ### Базовый: календарь с кнопкой времени
 
-День и время в одном поповере, как в iOS: выбор дня оставляет поповер открытым, а кнопка времени под календарём показывает `DateTimeFieldTime` и открывает колёса во вложенном поповере. `DateTimeFieldColumn` с `unit='hour'` и `unit='minute'` крутит время и сохраняет день, минуты идут по `timeStep`; пока поле пустое, колёса берут дату из `today`. `Escape` закрывает только колёса и возвращает фокус на кнопку времени. Кнопка называется подписью «Time» и своим текстом, поэтому читается как «Time 18:30». Строки используют шаблон `<TimeFieldOption><WheelPickerFace /></TimeFieldOption>`, как в `TimeField`.
+День и время в одном поповере, как в iOS: выбор дня оставляет поповер открытым, а кнопка времени под календарём показывает `DateTimeFieldTime` и открывает колёса во вложенном поповере. `DateTimeFieldColumn` с `unit='hour'` и `unit='minute'` крутит время и сохраняет день, минуты идут по `step` в 300 секунд; пока поле пустое, колёса берут дату из `today`. `Escape` закрывает только колёса и возвращает фокус на кнопку времени. Кнопка называется подписью «Time» и своим текстом, поэтому читается как «Time 18:30». Строки используют шаблон `<TimeFieldOption><WheelPickerFace /></TimeFieldOption>`, как в `TimeField`.
 
 <!-- example: date-time-field/calendar-and-time-wheels.tsx -->
 ```tsx
@@ -173,8 +170,8 @@ export default function CalendarAndTimeWheels() {
       <div style={{ display: 'grid', gap: 'var(--spacing-3)' }}>
         <Label htmlFor='call-starts-at'>Call starts at</Label>
         <DateTimeField
-          dateFormat='dd.MM.yyyy'
-          timeStep={5}
+          format='dd.MM.yyyy, HH:mm'
+          step={300}
           today='2026-07-15'
           value={startsAt}
           onChangeValue={setStartsAt}
@@ -340,7 +337,7 @@ export default function MeetingTimes() {
       <FieldsetLegend>Meeting</FieldsetLegend>
       <div style={{ display: 'grid', gap: 'var(--spacing-3)' }}>
         <Label htmlFor='meeting-start'>Starts</Label>
-        <DateTimeField dateFormat='dd.MM.yyyy' timeStep={15} value={start} onChangeValue={changeStart}>
+        <DateTimeField format='dd.MM.yyyy, HH:mm' step={900} value={start} onChangeValue={changeStart}>
           <DateTimeFieldInput id='meeting-start' placeholder='dd.mm.yyyy, hh:mm' />
           <Popover placement='bottom-end'>
             <PopoverTrigger asChild>
@@ -392,8 +389,8 @@ export default function MeetingTimes() {
       <div style={{ display: 'grid', gap: 'var(--spacing-3)' }}>
         <Label htmlFor='meeting-end'>Ends</Label>
         <DateTimeField
-          dateFormat='dd.MM.yyyy'
-          timeStep={15}
+          format='dd.MM.yyyy, HH:mm'
+          step={900}
           min={start}
           value={end}
           onChangeValue={setEnd}
@@ -529,7 +526,7 @@ export default function SnoozePresets() {
     <div style={{ display: 'grid', gap: 'var(--spacing-8)', width: '100%', maxWidth: 320 }}>
       <div style={{ display: 'grid', gap: 'var(--spacing-3)' }}>
         <Label htmlFor='remind-at'>Remind me at</Label>
-        <DateTimeField dateFormat='dd.MM.yyyy' value={remindAt} onChangeValue={setRemindAt}>
+        <DateTimeField format='dd.MM.yyyy, HH:mm' value={remindAt} onChangeValue={setRemindAt}>
           <DateTimeFieldInput id='remind-at' placeholder='dd.mm.yyyy, hh:mm' />
           <Popover placement='bottom-end'>
             <PopoverTrigger asChild>
@@ -660,7 +657,7 @@ export default function SchedulePostForm() {
     <form onSubmit={onSubmit} onReset={onReset} style={{ display: 'grid', gap: 'var(--spacing-12)', width: '100%', maxWidth: 320 }}>
       <div style={{ display: 'grid', gap: 'var(--spacing-3)' }}>
         <Label htmlFor='publish-at'>Publish at</Label>
-        <DateTimeField dateFormat='dd.MM.yyyy' timeStep={15} min='2026-07-01T00:00' value={publishAt} onChangeValue={setPublishAt}>
+        <DateTimeField format='dd.MM.yyyy, HH:mm' step={900} min='2026-07-01T00:00' value={publishAt} onChangeValue={setPublishAt}>
           <DateTimeFieldInput
             id='publish-at'
             required
@@ -816,7 +813,7 @@ export default function ReschedulingInsideASheet() {
           >
             <div style={{ display: 'grid', gap: 'var(--spacing-3)' }}>
               <Label htmlFor='new-time'>New time</Label>
-              <DateTimeField dateFormat='dd.MM.yyyy' timeStep={15} value={draft} onChangeValue={setDraft}>
+              <DateTimeField format='dd.MM.yyyy, HH:mm' step={900} value={draft} onChangeValue={setDraft}>
                 <DateTimeFieldInput id='new-time' required />
                 <Popover placement='bottom-end'>
                   <PopoverTrigger asChild>
@@ -943,7 +940,7 @@ export default function MaintenanceWindowForm() {
     <form onSubmit={(event) => event.preventDefault()} style={{ display: 'grid', gap: 'var(--spacing-12)', width: '100%', maxWidth: 320 }}>
       <div style={{ display: 'grid', gap: 'var(--spacing-3)' }}>
         <Label htmlFor='maintenance-start'>Maintenance starts</Label>
-        <DateTimeField dateFormat='dd.MM.yyyy'>
+        <DateTimeField format='dd.MM.yyyy, HH:mm'>
           <DateTimeFieldInput
             name='maintenanceStart'
             id='maintenance-start'
@@ -1060,7 +1057,7 @@ export default function LockedExecutionTime() {
   return (
     <div style={{ display: 'grid', gap: 'var(--spacing-3)', width: '100%', maxWidth: 320 }}>
       <Label htmlFor='executed-at'>Executed at</Label>
-      <DateTimeField dateFormat='dd.MM.yyyy' disabled defaultValue='2026-07-15T09:30'>
+      <DateTimeField format='dd.MM.yyyy, HH:mm' disabled defaultValue='2026-07-15T09:30'>
         <DateTimeFieldInput id='executed-at' aria-describedby='executed-at-hint' />
         <Popover placement='bottom-end'>
           <PopoverTrigger asChild>
@@ -1174,7 +1171,7 @@ export default function BusinessHoursWindow() {
       <div style={{ display: 'grid', gap: 'var(--spacing-3)' }}>
         <Label htmlFor='delivery-slot'>Delivery slot</Label>
         <DateTimeField
-          dateFormat='dd.MM.yyyy'
+          format='dd.MM.yyyy, HH:mm'
           min={FIRST_SLOT}
           max={LAST_SLOT}
          
@@ -1243,7 +1240,7 @@ export default function BusinessHoursWindow() {
 
 ### Пограничный случай: шаг в четверть часа
 
-`timeStep` задаёт, на сколько `ArrowUp` и `ArrowDown` сдвигают минуты под кареткой, переходя от `45` к `00` без смены часа. На часах стрелки по-прежнему двигают на единицу, как нативный `datetime-local` со `step`. Введённые минуты остаются как есть.
+`step` задаётся в секундах, как у нативного `datetime-local`: `900` заставляет `ArrowUp` и `ArrowDown` сдвигать минуты под кареткой на 15, переходя от `45` к `00` без смены часа. Часы по-прежнему двигаются на единицу, потому что 900 секунд — не целое число часов. Введённое время вне четверти часа остаётся как есть и делает поле невалидным, как нативный `stepMismatch`.
 
 <!-- example: date-time-field/quarter-hour-steps.tsx -->
 ```tsx
@@ -1288,7 +1285,7 @@ export default function QuarterHourSteps() {
   return (
     <div style={{ display: 'grid', gap: 'var(--spacing-3)', width: '100%', maxWidth: 320 }}>
       <Label htmlFor='pickup-time'>Pickup</Label>
-      <DateTimeField dateFormat='dd.MM.yyyy' timeStep={15} defaultValue='2026-07-15T12:45'>
+      <DateTimeField format='dd.MM.yyyy, HH:mm' step={900} defaultValue='2026-07-15T12:45'>
         <DateTimeFieldInput id='pickup-time' aria-describedby='pickup-time-hint' />
         <Popover placement='bottom-end'>
           <PopoverTrigger asChild>
@@ -1345,7 +1342,7 @@ export default function QuarterHourSteps() {
 
 ### Пограничный случай: точность до секунд
 
-`timeFormat='HH:mm:ss'` добавляет сегмент секунд; значение тогда тоже содержит секунды, и `min` и `max` могут их включать.
+`ss` в `format` добавляет сегмент секунд; значение тогда тоже содержит секунды, и `min` и `max` могут их включать. С `ss` `step` по умолчанию равен `1`, и принимается любая секунда, как у нативного `datetime-local` с шагом меньше минуты.
 
 <!-- example: date-time-field/seconds-precision.tsx -->
 ```tsx
@@ -1395,8 +1392,7 @@ export default function SecondsPrecision() {
       <div style={{ display: 'grid', gap: 'var(--spacing-3)' }}>
         <Label htmlFor='logged-at'>Log entry time</Label>
         <DateTimeField
-          dateFormat='dd.MM.yyyy'
-          timeFormat='HH:mm:ss'
+          format='dd.MM.yyyy, HH:mm:ss'
           min='2026-07-01T00:00:00'
           value={loggedAt}
           onChangeValue={setLoggedAt}
@@ -1514,7 +1510,7 @@ export default function WeekdaysOnly() {
       <div style={{ display: 'grid', gap: 'var(--spacing-3)' }}>
         <Label htmlFor='office-meeting'>Office meeting</Label>
         <DateTimeField
-          dateFormat='dd.MM.yyyy'
+          format='dd.MM.yyyy, HH:mm'
           disabledDates={isWeekend}
         >
           <DateTimeFieldInput

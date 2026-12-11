@@ -2,7 +2,7 @@
 
 ## Overview
 
-`CheckboxCard` is a compound selection card. The root renders a labeled card surface, while exported child parts split content, title, description, and control UI.
+`CheckboxCard` is a compound selection card. The root renders a labeled card surface, while exported child parts split content, title, description, and control UI. Since the root is a `<label>`, every part renders a `<span>`, and the title is not a heading.
 
 ## Required Parts
 

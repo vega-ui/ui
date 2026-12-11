@@ -38,10 +38,17 @@ const tabStopOf = (state: ToggleGroupSnapshot) => {
   return pressed ?? collection.first(state.collection)
 }
 
-const tabIndexOf = (state: ToggleGroupSnapshot, key: string) => {
+const isTabStop = (state: ToggleGroupSnapshot, key: string, data?: ToggleGroupItemData) => {
+  if (state.collection.order.length > 0) return tabStopOf(state) === key
+  if (data === undefined || data.disabled) return false
+
+  return pressedValues(state)[0] === key
+}
+
+const tabIndexOf = (state: ToggleGroupSnapshot, key: string, data?: ToggleGroupItemData) => {
   if (state.options.rovingFocus === false) return undefined
 
-  return tabStopOf(state) === key ? 0 : -1
+  return isTabStop(state, key, data) ? 0 : -1
 }
 
 const current: Field<ToggleGroupSnapshot, string | null> = {
@@ -106,7 +113,7 @@ export const toggleGroupWidget = defineWidget({
   output: {
     root: toggleGroupShape.part((state) => [state.options.multiple] as const, ([multiple]) => ({ role: multiple ? 'group' : 'radiogroup' })),
     item: toggleGroupShape.part(
-      (state, key) => [state.options.multiple, isPressed(state, key), tabIndexOf(state, key)] as const,
+      (state, key, data?: ToggleGroupItemData) => [state.options.multiple, isPressed(state, key), tabIndexOf(state, key, data)] as const,
       ([multiple, pressed, tabIndex]) => {
         if (multiple) return { 'aria-pressed': pressed, 'data-pressed': pressed || undefined, tabIndex }
 

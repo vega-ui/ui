@@ -6,7 +6,6 @@ import { userEvent } from 'vitest/browser';
 
 import { Grid } from '../Grid';
 import { GridCell, GridColumnHeader, GridRow, GridRowGroup, GridScroller } from '../components';
-import { GridKey } from '../types';
 import { IndexedSnapScrollerContent, useIndexedSnapScrollerContext, type IndexedSnapScrollerApiRef } from '../../IndexedSnapScroller';
 
 afterEach(cleanup);
@@ -245,23 +244,23 @@ describe('Grid', () => {
       });
     });
 
-    describe('exclusion changed after mount', () => {
-      it('follows the excluded prop of a cell', async () => {
-        const Test = ({ excluded }: { excluded: boolean }) => (
+    describe('cell replaced after mount', () => {
+      it('steps over a cell replaced by a plain element', async () => {
+        const Test = ({ filler }: { filler: boolean }) => (
           <Grid defaultActive={makeKey(0, 0)}>
             <GridRowGroup>
               <GridRow row={0}>
                 <GridCell data-testid={makeKey(0, 0)} col={0} />
-                <GridCell data-testid={makeKey(0, 1)} col={1} excluded={excluded} />
+                {filler ? <div role='gridcell' data-testid={makeKey(0, 1)} /> : <GridCell data-testid={makeKey(0, 1)} col={1} />}
                 <GridCell data-testid={makeKey(0, 2)} col={2} />
               </GridRow>
             </GridRowGroup>
           </Grid>
         );
 
-        const r = render(<Test excluded={false} />);
+        const r = render(<Test filler={false} />);
 
-        r.rerender(<Test excluded />);
+        r.rerender(<Test filler />);
         getCell(r, 0, 0).focus();
         await userEvent.keyboard('{ArrowRight}');
 
@@ -298,6 +297,77 @@ describe('Grid', () => {
         expect(getTabStops(html)).toEqual([makeKey(0, 0)]);
       });
 
+      it('renders the own disabled and selected state of a cell in the first commit and on the server', async () => {
+        const element = (
+          <Grid selection='single' defaultValue='b'>
+            <GridRowGroup>
+              <GridRow row={0}>
+                <GridCell data-testid='a' col={0} value='a' disabled />
+                <GridCell data-testid='b' col={1} value='b' />
+              </GridRow>
+            </GridRowGroup>
+          </Grid>
+        );
+        const server = document.createElement('div');
+        server.innerHTML = renderToString(element);
+        const records: MutationRecord[] = [];
+        const observer = new MutationObserver((changes) => records.push(...changes));
+        observer.observe(document.body, { subtree: true, attributes: true, attributeFilter: ['aria-disabled', 'aria-selected'] });
+        render(element);
+        await act(async () => { await Promise.resolve(); });
+        records.push(...observer.takeRecords());
+        const changed = records.map((record) => `${(record.target as Element).getAttribute('data-testid')} ${record.attributeName}`);
+        observer.disconnect();
+
+        for (const root of [server, document.body]) {
+          const attribute = (id: string, name: string) => root.querySelector(`[data-testid="${id}"]`)?.getAttribute(name);
+          expect(attribute('a', 'aria-disabled')).toBe('true');
+          expect(attribute('b', 'aria-selected')).toBe('true');
+        }
+        expect(changed).toEqual([]);
+      });
+
+      it('never shows a default value on a cell disabled by its own prop or by cells, on the server, in the first commit and after', async () => {
+        const onChangeValue = vi.fn();
+        const cells = ['a', 'b', 'c'].map((key, col) => ({ key, row: 0, col, disabled: key === 'c' }));
+        const element = (withCells: boolean) => (
+          <Grid selection='multiple' defaultValue={['a', 'b', 'c']} onChangeValue={onChangeValue} cells={withCells ? cells : undefined}>
+            <GridRowGroup>
+              <GridRow row={0}>
+                <GridCell data-testid='a' col={0} value='a'>a</GridCell>
+                <GridCell data-testid='b' col={1} value='b' disabled>b</GridCell>
+                <GridCell data-testid='c' col={2} value='c' disabled={!withCells}>c</GridCell>
+              </GridRow>
+            </GridRowGroup>
+          </Grid>
+        );
+
+        for (const withCells of [false, true]) {
+          const server = document.createElement('div');
+          server.innerHTML = renderToString(element(withCells));
+          const records: MutationRecord[] = [];
+          const observer = new MutationObserver((changes) => records.push(...changes));
+          observer.observe(document.body, { subtree: true, attributes: true, attributeFilter: ['aria-disabled', 'aria-selected'] });
+          const r = render(element(withCells));
+          await act(async () => { await Promise.resolve(); });
+          records.push(...observer.takeRecords());
+          observer.disconnect();
+
+          for (const root of [server, document.body]) {
+            const attribute = (id: string, name: string) => root.querySelector(`[data-testid="${id}"]`)?.getAttribute(name);
+            expect([attribute('a', 'aria-selected'), attribute('b', 'aria-selected'), attribute('c', 'aria-selected')]).toEqual(['true', 'false', 'false']);
+            expect([attribute('b', 'aria-disabled'), attribute('c', 'aria-disabled')]).toEqual(['true', 'true']);
+          }
+          expect(records).toEqual([]);
+          expect(onChangeValue).not.toHaveBeenCalled();
+
+          await userEvent.click(r.getByTestId('a'));
+          expect(onChangeValue).toHaveBeenLastCalledWith([]);
+          onChangeValue.mockClear();
+          r.unmount();
+        }
+      });
+
       it('mounts the cells from data in one commit', async () => {
         const cells = [0, 1].flatMap((row) => [0, 1, 2].map((col) => ({ key: makeKey(row, col), row, col })));
         const commits: string[] = [];
@@ -321,7 +391,7 @@ describe('Grid', () => {
             <GridColumnHeader col={0} data-testid='name'>
               <button type='button'>Name</button>
             </GridColumnHeader>
-            <GridColumnHeader col={1} excluded data-testid='note'>Note</GridColumnHeader>
+            <div role='columnheader' data-testid='note'>Note</div>
           </GridRow>
           <GridRowGroup>
             {[0, 1].map((row) => (
@@ -347,7 +417,7 @@ describe('Grid', () => {
         await expect.element(r.getByRole('button', { name: 'Name' })).toHaveFocus();
       });
 
-      it('skips an excluded header', async () => {
+      it('skips a header rendered as a plain element', async () => {
         const r = render(<HeaderTest />);
 
         getCell(r, 0, 1).focus();
@@ -564,8 +634,9 @@ describe('Grid', () => {
     });
 
     describe('without selection', () => {
-      it('marks the cells of disabled as aria-disabled and keeps them focusable', async () => {
-        const r = render(<GridTest disabled={makeKey(0, 1)} />);
+      it('marks a cell disabled in cells as aria-disabled and keeps it focusable', async () => {
+        const cells = [0, 1].flatMap((row) => [0, 1, 2].map((col) => ({ key: makeKey(row, col), row, col, disabled: row === 0 && col === 1 })));
+        const r = render(<GridTest cells={cells} />);
 
         await expect.element(getCell(r, 0, 1)).toHaveAttribute('aria-disabled', 'true');
 
@@ -667,32 +738,10 @@ describe('Grid', () => {
       expect(rendered).toEqual({ [makeKey(1, 1)]: 1, [makeKey(1, 2)]: 1 });
     });
 
-    it('ArrowRight does not evaluate exclude again', async () => {
-      const exclude = vi.fn<(key: GridKey) => boolean>(() => false);
-      const r = render(<Harness exclude={exclude} />);
-      getCell(r, 1, 1).focus();
-
-      await settle();
-      exclude.mockClear();
-      await userEvent.keyboard('{ArrowRight}');
-      await settle();
-
-      await expect.element(getCell(r, 1, 2)).toHaveFocus();
-      expect(exclude).not.toHaveBeenCalled();
-    });
-
-    it('changing exclude re-renders only the cells whose exclusion changes', async () => {
-      const r = render(<Harness exclude={[makeKey(0, 0)]} />);
-
-      const rendered = await measure(() => r.rerender(<Harness exclude={[makeKey(0, 1)]} />));
-
-      expect(rendered).toEqual({ [makeKey(0, 0)]: 1, [makeKey(0, 1)]: 1 });
-    });
-
     it('a parent re-render with the same props re-renders no cell', async () => {
-      const r = render(<Harness exclude={[makeKey(0, 0)]} />);
+      const r = render(<Harness />);
 
-      const rendered = await measure(() => r.rerender(<Harness exclude={[makeKey(0, 0)]} />));
+      const rendered = await measure(() => r.rerender(<Harness />));
 
       expect(rendered).toEqual({});
     });

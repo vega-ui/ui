@@ -6,7 +6,7 @@
 
 ## Summary
 
-`ColorSlider` is a [compound component](../../glossary.md#compound-component) that changes one channel of a color, the hue, saturation, brightness, alpha, red, green or blue, along a track painted with the gradient of that channel. It is a [`Slider`](../slider/index.md): its thumb is a `SliderThumb` with a native `<input type="range">` that reports the channel, while its value is a color string like the value of a native `<input type="color">`. Inside a [`ColorPicker`](../color-picker/index.md) it changes the color of the picker; on its own it holds a color.
+`ColorSlider` is a [compound component](../../glossary.md#compound-component) that changes one channel of a color, the hue, saturation, brightness, alpha, red, green or blue, along a track painted with the gradient of that channel. It is a [`Slider`](../slider/index.md): its thumb is a `SliderThumb` with a native `<input type="range">` that reports the channel, while its value is a color string, a lowercase `#rrggbb` like the value of a native `<input type="color">`. Inside a [`ColorPicker`](../color-picker/index.md) it changes the color of the picker; on its own it holds a color.
 
 ## Imports
 

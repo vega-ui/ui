@@ -28,7 +28,7 @@ export default function WheelsInAPopover() {
   return (
     <div style={{ display: 'grid', gap: 'var(--spacing-3)', width: '100%', maxWidth: 260 }}>
       <Label htmlFor='pickup-time'>Pickup time</Label>
-      <TimeField defaultValue='12:30' min='09:00' max='21:00' step={15}>
+      <TimeField defaultValue='12:30' min='09:00' max='21:00' step={900}>
         <TimeFieldInput id='pickup-time' name='pickupTime' placeholder='hh:mm' />
         <Popover placement='bottom-end'>
           <PopoverTrigger asChild>
@@ -211,7 +211,7 @@ export default function WheelCellsWithUnits() {
   return (
     <div style={{ display: 'grid', gap: 'var(--spacing-3)', width: '100%', maxWidth: 260 }}>
       <Label htmlFor='quiet-hours'>Quiet hours start</Label>
-      <TimeField defaultValue='22:30' step={5}>
+      <TimeField defaultValue='22:30' step={300}>
         <TimeFieldInput id='quiet-hours' name='quietHours' placeholder='hh:mm' />
         <Popover placement='bottom-end'>
           <PopoverTrigger asChild>
@@ -463,7 +463,7 @@ export default function BoundTimeWindow() {
 
 ### Edge: quarter-hour step
 
-`step` sets how far `ArrowUp` and `ArrowDown` move the minutes under the caret, wrapping from `45` to `00` without changing the hour. The hours always move by one, and typed minutes are kept as typed.
+`step` is in seconds, like a native `<input type="time">`: `900` makes `ArrowUp` and `ArrowDown` move the minutes under the caret by 15, wrapping from `45` to `00` without changing the hour. The hours still move by one, as 900 seconds is not a whole number of hours. A typed time off the quarter hour is kept as typed and makes the input invalid, like a native `stepMismatch`.
 
 <!-- example: time-field/quarter-hour-step.tsx -->
 ```tsx
@@ -473,7 +473,7 @@ export default function QuarterHourStep() {
   return (
     <div style={{ display: 'grid', gap: 'var(--spacing-3)', width: '100%', maxWidth: 260 }}>
       <Label htmlFor='class-start'>Class starts</Label>
-      <TimeField step={15} defaultValue='18:45'>
+      <TimeField step={900} defaultValue='18:45'>
         <TimeFieldInput id='class-start' aria-describedby='class-start-hint' />
       </TimeField>
       <HelperText id='class-start-hint'>Put the caret in the minutes and press ↑ or ↓.</HelperText>
@@ -485,7 +485,7 @@ export default function QuarterHourStep() {
 
 ### Edge: seconds precision
 
-`format='HH:mm:ss'` adds a seconds segment; the value then has seconds, and `min` and `max` are written with seconds too. The wheels get a third column, `TimeFieldColumn` with `unit='second'`, and the seconds before 00:00:30 are disabled by `min`.
+`format='HH:mm:ss'` adds a seconds segment; the value then has seconds, and `min` and `max` are written with seconds too. With seconds in the format the default `step` is `1`, so every second is taken, as on a native time input whose step is below a minute. The wheels get a third column, `TimeFieldColumn` with `unit='second'`, and the seconds before 00:00:30 are disabled by `min`.
 
 <!-- example: time-field/seconds-precision-rule.tsx -->
 ```tsx

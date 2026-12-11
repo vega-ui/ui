@@ -42,13 +42,13 @@ export default function ControlledOpenState() {
         borderRadius: 'var(--radius-5)',
       }}
     >
-      <Popover role='dialog' placement='bottom-start' open={open} onChangeOpen={changeOpen}>
+      <Popover placement='bottom-start' open={open} onChangeOpen={changeOpen}>
         <PopoverTrigger asChild>
           <Button square aria-label={unread > 0 ? `Notifications, ${unread} unread` : 'Notifications'} variant='secondary' appearance='ghost'>
             <Icon><BellIcon /></Icon>
           </Button>
         </PopoverTrigger>
-        <PopoverContent aria-labelledby={titleId}>
+        <PopoverContent role='dialog' aria-labelledby={titleId}>
           <div style={{ display: 'grid', gap: 'var(--spacing-8)', width: 280 }}>
             <Heading id={titleId} as='h3' size={5} fontWeight={600}>Notifications</Heading>
             {notifications.map((item) => (

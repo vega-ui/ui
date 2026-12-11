@@ -35,7 +35,7 @@ export const ListboxOption = <Value extends string | number>({
     (element: HTMLElement | null) => handle.elements.setItem(key, element, element ? { value, disabled: optionDisabled, label: label ?? element.textContent ?? '' } : undefined),
     [handle, key, value, optionDisabled, label],
   )
-  const attrs = useOutput(handle, option, key)
+  const attrs = useOutput(handle, option, key, { value, disabled: optionDisabled })
   const optionRef = useMergeRefs([register, ref])
 
   return <Option size={size ?? listSize} disabled={optionDisabled} ref={optionRef} {...handle.merge(attrs, props)} />

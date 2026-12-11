@@ -36,8 +36,8 @@
 
 ## Screen Reader Semantics
 
-- `Tree` is a `tree`, with `aria-multiselectable` when `multiple` is set. Each `TreeItem` is a `treeitem` with `aria-level`, `aria-posinset` and `aria-setsize`, and each `TreeGroup` is a `group`. Until an item registers with the tree, these three are left out, and the browser computes them from the nesting of the lists.
-- Only items with a `TreeGroup` get `aria-expanded`, so screen readers announce "collapsed" or "expanded" only where there is something to open.
+- `Tree` is a `tree`, with `aria-multiselectable` when `multiple` is set. Each `TreeItem` is a `treeitem` with `aria-level`, `aria-posinset` and `aria-setsize`, and each `TreeGroup` is a `group`. `aria-level` comes from the nesting, already in the server HTML. Until an item registers with the tree, `aria-posinset` and `aria-setsize` are left out, and the browser computes them from the nesting of the lists.
+- Only items with a `TreeGroup` get `aria-expanded`, so screen readers announce "collapsed" or "expanded" only where there is something to open. An item learns that it has a `TreeGroup` when the group registers, so in the server HTML only the open items have `aria-expanded`.
 - Items get `aria-selected` only in a tree with selection; in a tree without selection nothing is announced as selected or not selected.
 - Disabled items have `aria-disabled="true"` and are announced as unavailable.
 - In forced colors, the selected row uses the system `SelectedItem` and `SelectedItemText` colors, and the focus outline uses `Highlight`.

@@ -8,8 +8,7 @@
 | `value` | `string` | — | No | Controlled month as the `YYYY-MM-DD` string of its first day, `''` while the field has no complete month. Any other day stands for its month. |
 | `defaultValue` | `string` | `''` | No | Initial month for uncontrolled usage as the `YYYY-MM-DD` string of any of its days. Defaults to `''`, an empty field. |
 | `onChangeValue` | `(value: string) => void` | — | No | Called with the `YYYY-MM-DD` first day of the month when it changes, `''` when the text is emptied or incomplete. |
-| `format` | `string` | — | Yes | Month format pattern used for input masking and parsing. Defines the order of the month and year segments. Examples: "MM.yyyy"; "MM/yy"; "yyyy-MM" |
-| `separator` | `string` | — | Yes | Character used to separate the segments in the input. Examples: "."; "/"; "-" |
+| `format` | `string` | — | Yes | Format of the typed month, a Unicode date pattern: `MM` is the month, `yyyy` or `yy` the year, and every character other than a Latin letter is shown as is. Examples: "MM.yyyy"; "MM/yy"; "yyyy-MM" |
 | `min` | `string` | — | No | Earliest allowed month as a `YYYY-MM-DD` string of any of its days. Earlier months cannot be picked in the calendar and make a typed value invalid, like a native input. |
 | `max` | `string` | — | No | Latest allowed month as a `YYYY-MM-DD` string of any of its days. Later months cannot be picked in the calendar and make a typed value invalid, like a native input. |
 | `disabled` | `boolean` | — | No | Disables the field like a native `disabled` input: the input and the trigger are disabled, and the month is not submitted. |
@@ -97,7 +96,7 @@ Also accepts all `<button>` attributes.
 ## State Model
 
 - The root owns the month shared by the input and the calendar. `value`, `defaultValue` and `onChangeValue` use the ISO `YYYY-MM-DD` first day of the month; any other day passed in stands for its month, so `value='2026-11-20'` shows `11.2026`. A native `<input type="month">` uses `YYYY-MM` instead; the first day keeps the value a plain date in every calendar system.
-- `format` holds a month segment (`MM`) and a year segment (`yyyy` or `yy`) in any order, joined by `separator`. `MonthFieldInput` shows the month in it and still fires its own `onChange` and `onInput`. While the text is empty or incomplete the value is `''` and the calendar shows no selection.
+- `format` holds a month segment (`MM`) and a year segment (`yyyy` or `yy`) in any order, with any text between them, like `MM.yyyy` or `yyyy-MM`. `MonthFieldInput` shows the month in it and still fires its own `onChange` and `onInput`. While the text is empty or incomplete the value is `''` and the calendar shows no selection.
 - Picking a month in `MonthFieldCalendar` writes it into the input with `input` and `change` events, closes the popover and returns the focus to the trigger. Stepping years and opening the years view only move the focus.
 - `min` and `max` disable the months outside them in the calendar and make a typed month outside them invalid; the text stays as typed.
 - `readOnly` and `disabled` on the root are mirrored to the input like the native attributes: a read-only field still opens the calendar to show its month, but a pick does not change it; a disabled field is not submitted.

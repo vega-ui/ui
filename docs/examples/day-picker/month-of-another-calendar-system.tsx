@@ -6,7 +6,7 @@ const persianCalendar = createCalendarSystem('persian');
 const persianMonth = new Intl.DateTimeFormat('fa-IR-u-ca-persian', { month: 'long', year: 'numeric', timeZone: 'UTC' });
 
 export default function MonthOfAnotherCalendarSystem() {
-  const [day, setDay] = useState<string | null>('2026-03-21');
+  const [day, setDay] = useState('2026-03-21');
   const [focusedDate, setFocusedDate] = useState('2026-04-01');
   const month = persianMonth.format(new Date(focusedDate));
 
@@ -26,7 +26,7 @@ export default function MonthOfAnotherCalendarSystem() {
           <DayPickerCell />
         </DayPickerLayout>
       </DayPicker>
-      <Text dir='ltr' lang='en' style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>Stored value: {day ?? 'none'}</Text>
+      <Text dir='ltr' lang='en' style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>Stored value: {day === '' ? 'none' : day}</Text>
     </div>
   );
 }

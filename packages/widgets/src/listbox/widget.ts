@@ -9,6 +9,9 @@ import {
   internal,
   keep,
   key,
+  listening,
+  measure,
+  ROOT,
   roving,
   selection,
   SelectionMode,
@@ -61,13 +64,32 @@ const startFromSelected: Step<ListboxSnapshot> = (state, input) => {
   return handled(listboxShape.active.set(state, selected), [act.reveal(selected)])
 }
 
+const following: Field<ListboxSnapshot, string | null> = {
+  ...listboxShape.active,
+  set: (state, key) => {
+    const moved = listboxShape.active.set(state, key)
+    if (key === null || state.options.mode !== 'single') return moved
+
+    return selectedKeys.set(moved, [key])
+  },
+}
+
+const activating = roving({ active: listboxShape.active, strategy: 'activedescendant', hover: true, page: 10, pageIn: ROOT })
+const selecting = roving({ active: following, strategy: 'activedescendant', page: 10, pageIn: ROOT })
+
+const moving = listening<ListboxSnapshot>(activating.listens ?? [], (state, input) => {
+  if (input.type === 'nav' || input.is(measure.done)) return selecting(state, input)
+
+  return activating(state, input)
+})
+
 export const listboxWidget = defineWidget({
   state: listboxShape,
 
   step: [
     whenEnabled,
     startFromSelected,
-    roving({ active: listboxShape.active, strategy: 'activedescendant', hover: true, page: 10 }),
+    moving,
     selection({
       value: selectedKeys,
       active: listboxShape.active,
@@ -76,7 +98,7 @@ export const listboxWidget = defineWidget({
       strategy: 'activedescendant',
       keys: [key.space, key.enter],
     }),
-    typeahead({ active: listboxShape.active, typed: listboxShape.typed, strategy: 'activedescendant', enabled: listboxShape.options.typeahead }),
+    typeahead({ active: following, typed: listboxShape.typed, strategy: 'activedescendant', enabled: listboxShape.options.typeahead }),
   ],
 
   output: {

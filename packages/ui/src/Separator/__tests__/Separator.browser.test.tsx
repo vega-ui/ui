@@ -21,4 +21,13 @@ describe('Separator', () => {
       await expect.element(getSeparator(r)).toHaveAttribute('aria-orientation', 'vertical');
     });
   });
+
+  describe('Accessibility', () => {
+    it('renders a native hr with an implicit horizontal orientation', async () => {
+      const r = render(<SeparatorTest />);
+      expect(getSeparator(r).tagName).toBe('HR');
+      expect(r.getByRole('separator')).toBe(getSeparator(r));
+      await expect.element(getSeparator(r)).not.toHaveAttribute('aria-orientation');
+    });
+  });
 });

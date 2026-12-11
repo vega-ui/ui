@@ -46,7 +46,7 @@ export interface ShapeMethods<OptionValues, Owned, Internals, Key, Observes, Par
   readonly owned: readonly string[]
   readonly followed: readonly string[]
   readonly observed: Readonly<Record<string, Observed<unknown>>>
-  part<const Selected extends readonly unknown[], Rendered extends Attrs>(select: (state: Snapshot<OptionValues, Owned, Internals, Key, Observes, PartName>, key: Key) => Selected, render: (selected: Selected) => Rendered): Channel<Snapshot<OptionValues, Owned, Internals, Key, Observes, PartName>, Key, Rendered>
+  part<const Selected extends readonly unknown[], Rendered extends Attrs, Data = unknown>(select: (state: Snapshot<OptionValues, Owned, Internals, Key, Observes, PartName>, key: Key, data?: Data) => Selected, render: (selected: Selected) => Rendered): Channel<Snapshot<OptionValues, Owned, Internals, Key, Observes, PartName>, Key, Rendered, Data>
   create(options: Options<OptionValues, Owned>, id: string): Snapshot<OptionValues, Owned, Internals, Key, Observes, PartName>
   sync(state: Snapshot<OptionValues, Owned, Internals, Key, Observes, PartName>, options: Options<OptionValues, Owned>): Snapshot<OptionValues, Owned, Internals, Key, Observes, PartName>
   observe(state: Snapshot<OptionValues, Owned, Internals, Key, Observes, PartName>, values: ObservedValues): Snapshot<OptionValues, Owned, Internals, Key, Observes, PartName>

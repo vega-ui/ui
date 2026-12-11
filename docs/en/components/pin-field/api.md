@@ -42,7 +42,7 @@ Also accepts all `<div>` attributes.
 | --- | --- | --- | --- | --- |
 | `size` | `PinFieldSize` | — | No | Controls the visual size of the separator. Aligns with the size of the surrounding `PinField` elements. |
 
-Also accepts all `<div>` attributes.
+Also accepts all `<span>` attributes.
 <!-- AUTO-GENERATED:PART_API:PinFieldSeparator:end -->
 
 ### `PinFieldInput`

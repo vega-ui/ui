@@ -15,14 +15,14 @@ function getYearEnd(yearStart: string) {
 }
 
 export default function YearRangeFilter() {
-  const [years, setYears] = useState<string[]>([]);
+  const [years, setYears] = useState<[string, string]>(['', '']);
   const [missing, setMissing] = useState(false);
   const [query, setQuery] = useState('');
   const hintId = useId();
 
   const [from, to] = years;
 
-  const change = (next: string[]) => {
+  const change = (next: [string, string]) => {
     setYears(next);
     setMissing(false);
   };
@@ -40,7 +40,7 @@ export default function YearRangeFilter() {
   };
 
   const reset = () => {
-    setYears([]);
+    setYears(['', '']);
     setMissing(false);
     setQuery('');
   };
@@ -67,7 +67,7 @@ export default function YearRangeFilter() {
           {missing ? 'Pick the first and the last year.' : 'Pick the first and the last year of the search.'}
         </HelperText>
       </Fieldset>
-      <input type='hidden' name='from' value={from ?? ''} />
+      <input type='hidden' name='from' value={from} />
       <input type='hidden' name='to' value={to ? getYearEnd(to) : ''} />
       <div style={{ display: 'flex', gap: 'var(--spacing-4)' }}>
         <Button type='submit'>Search</Button>

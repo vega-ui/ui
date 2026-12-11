@@ -47,7 +47,7 @@ export default function MinimalComposition() {
 
 ## Your Own Component
 
-The minimal composition above shows the parts in place. In an app, compose them once in a file of your own and import that component everywhere. `MyProgress` passes its props to `Progress`, renders `label` above the bar and names the progressbar with it, and shows `valueText` next to the label. See [Component recipes](../../recipes.md).
+The minimal composition above shows the parts in place. In an app, compose them once in a file of your own and import that component everywhere. `MyProgress` passes its props to `Progress`, renders `label` above the bar and names the progressbar with it, and shows `valueText` next to the label and passes it to `aria-valuetext`. See [Component recipes](../../recipes.md).
 
 <!-- example: progress/recipe.tsx -->
 ```tsx
@@ -61,6 +61,7 @@ import { useId, type ReactNode } from 'react';
 
 interface MyProgressProps extends ProgressProps {
   label: ReactNode
+  valueText?: string
 }
 
 export function MyProgress({ label, valueText, ...props }: MyProgressProps) {
@@ -72,7 +73,7 @@ export function MyProgress({ label, valueText, ...props }: MyProgressProps) {
         <Text id={labelId} size={2} fontWeight={500}>{label}</Text>
         <Text size={2} style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>{valueText}</Text>
       </div>
-      <Progress valueText={valueText} aria-labelledby={labelId} {...props}>
+      <Progress aria-valuetext={valueText} aria-labelledby={labelId} {...props}>
         <ProgressTrack />
       </Progress>
     </div>

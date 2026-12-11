@@ -22,7 +22,7 @@ import { Text, YearPicker, YearPickerCell, YearPickerLayout } from '@vega-ui/rea
 import { useState } from 'react';
 
 export default function StaticYearGrid() {
-  const [year, setYear] = useState<string | null>('2026-01-01');
+  const [year, setYear] = useState('2026-01-01');
 
   return (
     <div style={{ display: 'grid', gap: 'var(--spacing-6)', justifyItems: 'start', width: '100%' }}>
@@ -77,7 +77,7 @@ import {
 import { useId, useState } from 'react';
 
 export default function PagedYearRange() {
-  const [birthYear, setBirthYear] = useState<string | null>(null);
+  const [birthYear, setBirthYear] = useState('');
   const hintId = useId();
 
   return (

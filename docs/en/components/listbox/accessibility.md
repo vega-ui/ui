@@ -11,11 +11,11 @@
 | Key | Action |
 | --- | --- |
 | <kbd>Tab</kbd> | Moves the focus to the list, which makes the selected option, or the first enabled one, active. The list is one tab stop. |
-| <kbd>↓</kbd> / <kbd>↑</kbd> | Makes the next or previous enabled option active, skipping disabled ones and stopping at the ends. The focus stays on the list. |
-| <kbd>Home</kbd> / <kbd>End</kbd> | Makes the first or last enabled option active. |
-| <kbd>Page Down</kbd> / <kbd>Page Up</kbd> | Moves the active option 10 options down or up, stopping at the last or first enabled one. |
-| <kbd>p</kbd> | Typeahead: a printable character makes the next option whose label starts with the typed text active; characters typed quickly add up. Turned off with `typeahead={false}`. |
-| <kbd>Enter</kbd> / <kbd>Space</kbd> | Selects the active option. With `multiple`, toggles it and keeps the other selected options. |
+| <kbd>↓</kbd> / <kbd>↑</kbd> | Selects the next or previous enabled option and makes it active, like a native `select` with `size`, skipping disabled ones and stopping at the ends. With `multiple`, only makes it active. The focus stays on the list. |
+| <kbd>Home</kbd> / <kbd>End</kbd> | Selects the first or last enabled option and makes it active. With `multiple`, only makes it active. |
+| <kbd>Page Down</kbd> / <kbd>Page Up</kbd> | Moves the active option down or up by the options that fit in the visible height of the list less one, like a native `select` with `size` (10 when the list has no layout), stopping at the last or first enabled one, and selects it. With `multiple`, only moves it. |
+| <kbd>p</kbd> | Typeahead: a printable character selects the next option whose label starts with the typed text and makes it active, or with `multiple` only makes it active; characters typed quickly add up. Turned off with `typeahead={false}`. |
+| <kbd>Enter</kbd> / <kbd>Space</kbd> | Selects the active option, such as the first one, which becomes active when the focus enters a list with nothing selected. With `multiple`, toggles it and keeps the other selected options. |
 | <kbd>Shift</kbd> + <kbd>↓</kbd> / <kbd>Shift</kbd> + <kbd>↑</kbd> | With `multiple`: moves the active option and toggles it. |
 | <kbd>Shift</kbd> + <kbd>Space</kbd> | With `multiple`: selects every option from the anchor, the last option selected with Space or a click if it is still selected, or else the active one, to the active one. |
 | <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>Home</kbd> / <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>End</kbd> | With `multiple`: selects every option from the anchor, the last option selected with Space or a click if it is still selected, or else the active one, to the first or last one and makes it active. |
@@ -24,7 +24,7 @@
 
 ## Focus Behavior
 
-- The list is one tab stop. On focus the selected option becomes active, or the first available one.
+- The list is one tab stop. On focus the selected option becomes active, or the first available one; the focus alone selects nothing.
 - The focus stays on the list, and options do not take it.
 
 ## Screen Reader Semantics

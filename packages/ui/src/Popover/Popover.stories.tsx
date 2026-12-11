@@ -34,10 +34,6 @@ const meta = {
       control: 'select',
       options: PLACEMENTS,
     },
-    role: {
-      control: 'radio',
-      options: ['dialog', 'listbox'],
-    },
   },
   args: {
     placement: 'bottom',

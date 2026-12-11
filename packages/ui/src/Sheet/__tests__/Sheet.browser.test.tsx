@@ -124,6 +124,7 @@ describe('Sheet', () => {
           </Sheet>
         );
         await expect.poll(() => (r.getByTestId('close-content') as HTMLDialogElement).matches(':modal')).toBe(true);
+        await expect.poll(() => r.getByTestId('close-content').getAnimations({ subtree: true }).length).toBe(0);
 
         await userEvent.click(r.getByRole('button', { name: 'Done' }));
 
@@ -341,10 +342,10 @@ describe('Sheet', () => {
 
         await drag(getMain(r), -150);
         await wait(50);
-        const top = getContent(r).getBoundingClientRect().top;
         expect(getContent(r).getAnimations().length).toBeGreaterThan(0);
 
         fireEvent.pointerDown(getMain(r), { ...pointer, clientY: 300 });
+        const top = getContent(r).getBoundingClientRect().top;
         fireEvent.pointerMove(getMain(r), { ...pointer, clientY: 290 });
 
         expect(getContent(r).getBoundingClientRect().top).toBeCloseTo(top - 10, 0);

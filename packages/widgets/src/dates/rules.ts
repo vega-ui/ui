@@ -6,11 +6,16 @@ import { getDayTabStop } from './getDayTabStop'
 import { getMonthTabStop } from './getMonthTabStop'
 import { getYearTabStop } from './getYearTabStop'
 import { isDateAvailable } from './isDateAvailable'
-import { PeriodRules } from './widget'
+import { PeriodContext, PeriodRules } from './widget'
+
+const withDisabledCells = (context: PeriodContext): PeriodContext => ({
+  ...context,
+  isDisabled: (date) => context.isDisabled(date) || context.isCellDisabled(date),
+})
 
 export const dayRules: PeriodRules = {
   tabStop: (focused, candidates, context) => getDayTabStop(context.calendar, focused, [...candidates], context),
-  navigate: getDayNavigationTarget,
+  navigate: (intent, from, context) => getDayNavigationTarget(intent, from, withDisabledCells(context)),
   show: (date, active, context) => {
     if (active === undefined) return undefined
     if (isSameCalendarMonth(context.calendar, active, date)) return active
@@ -23,9 +28,9 @@ export const monthRules: PeriodRules = {
   tabStop: (focused, candidates, context) => getMonthTabStop(context.calendar, focused, [...candidates], context),
 }
 
-const resolveYear = (date: string, context: Parameters<PeriodRules['tabStop']>[2]) => {
+const resolveYear = (date: string, context: PeriodContext) => {
   const target = getCalendarYearStart(context.calendar, clampDate(date, context.from, context.to))
-  return isDateAvailable(target, context) ? target : undefined
+  return isDateAvailable(target, context) && !context.isCellDisabled(target) ? target : undefined
 }
 
 export const yearRules: PeriodRules = {

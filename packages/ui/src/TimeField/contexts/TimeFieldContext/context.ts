@@ -11,5 +11,5 @@ export interface TimeFieldContextState {
 }
 
 export const [TimeFieldProvider, useTimeFieldContext] = createContext<TimeFieldContextState>('TimeFieldContext', {
-  handle: createHandle(timeFieldWidget, { format: 'HH:mm', min: undefined, max: undefined, step: 1 }, { id: 'time-field' }),
+  handle: createHandle(timeFieldWidget, { format: 'HH:mm', min: undefined, max: undefined, step: undefined }, { id: 'time-field' }),
 })

@@ -56,7 +56,7 @@ export default function MaintenanceWindowForm() {
     <form onSubmit={(event) => event.preventDefault()} style={{ display: 'grid', gap: 'var(--spacing-12)', width: '100%', maxWidth: 320 }}>
       <div style={{ display: 'grid', gap: 'var(--spacing-3)' }}>
         <Label htmlFor='maintenance-start'>Maintenance starts</Label>
-        <DateTimeField dateFormat='dd.MM.yyyy'>
+        <DateTimeField format='dd.MM.yyyy, HH:mm'>
           <DateTimeFieldInput
             name='maintenanceStart'
             id='maintenance-start'

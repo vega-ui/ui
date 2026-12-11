@@ -12,7 +12,7 @@ import {
 } from '@vega-ui/react';
 import { XIcon } from '@vega-ui/icons';
 
-interface MyPopoverProps extends Omit<PopoverProps, 'role'> {
+interface MyPopoverProps extends PopoverProps {
   trigger: ReactNode
   title: ReactNode
   closeLabel: string
@@ -22,9 +22,9 @@ export function MyPopover({ trigger, title, closeLabel, children, ...props }: My
   const titleId = useId();
 
   return (
-    <Popover role='dialog' {...props}>
+    <Popover {...props}>
       <PopoverTrigger asChild>{trigger}</PopoverTrigger>
-      <PopoverContent aria-labelledby={titleId}>
+      <PopoverContent role='dialog' aria-labelledby={titleId}>
         <div style={{ display: 'grid', gap: 'var(--spacing-4)', width: 280 }}>
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--spacing-8)' }}>
             <Heading id={titleId} as='h3' size={5} fontWeight={600}>{title}</Heading>

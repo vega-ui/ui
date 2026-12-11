@@ -22,7 +22,7 @@ Optional button that opens the picker popover. It renders a transparent `Button`
 
 ### Popover with color parts
 
-The popover is a `Popover role='dialog'` with a `PopoverContent` named with `aria-label`; `placement='bottom-start'` opens it under the swatch. Inside it, any color part picks the color of the field: a `ColorArea` with a hue `ColorSlider`, an opacity `ColorSlider` with `alpha`, or a `ColorSwatchPicker` of presets, with a `value=''` swatch that clears the field. Compose the layout with your own markup.
+The popover is a `Popover` with a `PopoverContent role='dialog'` named with `aria-label`; `placement='bottom-start'` opens it under the swatch. Inside it, any color part picks the color of the field: a `ColorArea` with a hue `ColorSlider`, an opacity `ColorSlider` with `alpha`, or a `ColorSwatchPicker` of presets, with a `value=''` swatch that clears the field. Compose the layout with your own markup.
 
 ### `ColorSwatch`
 
@@ -31,7 +31,7 @@ Optional. Anywhere inside the field it shows the color: in the trigger, or befor
 ## Composition Order
 
 1. `ColorField`
-2. `Popover role='dialog'`, before the input
+2. `Popover` with a `PopoverContent role='dialog'`, before the input
 3. `PopoverTrigger asChild` with `ColorFieldTrigger` and a `ColorSwatch`
 4. `PopoverContent`
 5. Color parts: `ColorArea`, `ColorSlider`, `ColorSwatchPicker`
@@ -62,13 +62,13 @@ import {
 export default function MinimalComposition() {
   return (
     <ColorField defaultValue='#3b82f6' style={{ width: '100%', maxWidth: 240 }}>
-      <Popover role='dialog' placement='bottom-start'>
+      <Popover placement='bottom-start'>
         <PopoverTrigger asChild>
           <ColorFieldTrigger square aria-label='Choose brand color'>
             <ColorSwatch size='xs' />
           </ColorFieldTrigger>
         </PopoverTrigger>
-        <PopoverContent aria-label='Choose brand color'>
+        <PopoverContent role='dialog' aria-label='Choose brand color'>
           <div style={{ display: 'grid', gap: 'var(--spacing-8)', width: 224 }}>
             <ColorArea style={{ width: '100%' }}>
               <ColorAreaThumb />

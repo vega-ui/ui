@@ -16,6 +16,7 @@ const options = (overrides: Partial<CalendarOptions> = {}): CalendarOptions => (
   autoFocus: undefined,
   disabled: false,
   yearsPerPage: 12,
+  selection: 'single',
   ...overrides,
 })
 
@@ -169,6 +170,15 @@ describe('Critical User Paths', () => {
 })
 
 describe('Edge Cases', () => {
+  it('starts with the empty value of its selection mode, or with the default value', () => {
+    const calendar = createCalendar()
+
+    expect(calendar.valueOf(simulate(calendar, options()).state)).toBe('')
+    expect(calendar.valueOf(simulate(calendar, options({ selection: 'range' })).state)).toEqual(['', ''])
+    expect(calendar.valueOf(simulate(calendar, options({ selection: 'multiple' })).state)).toEqual([])
+    expect(calendar.valueOf(simulate(calendar, options({ selection: 'range', defaultValue: ['2026-03-01', ''] })).state)).toEqual(['2026-03-01', ''])
+  })
+
   it('waits again for a leaving view the connection lost', () => {
     const calendar = createCalendar()
     const widget = simulate(calendar, options()).send(lifecycle.connect)

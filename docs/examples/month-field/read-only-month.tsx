@@ -31,7 +31,7 @@ export default function ReadOnlyMonth() {
   return (
     <div style={{ display: 'grid', gap: 'var(--spacing-3)', width: '100%', maxWidth: 280 }}>
       <Label htmlFor='contract-start'>Contract start</Label>
-      <MonthField format='MM.yyyy' separator='.' readOnly defaultValue='2025-09-01'>
+      <MonthField format='MM.yyyy' readOnly defaultValue='2025-09-01'>
         <MonthFieldInput name='contractStart' id='contract-start' aria-describedby='contract-start-hint' />
         <Popover placement='bottom-end'>
           <PopoverTrigger asChild>

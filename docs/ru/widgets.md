@@ -107,14 +107,18 @@ export const tagListWidget = defineWidget({
   output: {
     root: tagListShape.part(() => [] as const, () => ({ role: 'toolbar' })),
     tag: tagListShape.part(
-      (state, key) => [tabStopOf(state) === key, state.collection.disabled.has(key)] as const,
+      (state, key, data?: TagData) => [tabStopOf(state) === key, data?.disabled ?? state.collection.disabled.has(key)] as const,
       ([focusable, disabled]) => ({ tabIndex: focusable ? 0 : -1, 'aria-disabled': disabled || undefined }),
     ),
   },
 })
 ```
 
-Часть — это селектор и рендерер. Селектор перечисляет кортежем, что читает часть, а рендерер строит атрибуты только из этого кортежа. Тег рендерится заново, только когда меняется его кортеж, поэтому нажатие стрелки перерисовывает два тега, а не все. `tabStopOf` вычисляется, а не хранится: точка табуляции — активный тег, если он может принять фокус, иначе первый, поэтому в серверном HTML точка табуляции есть ещё до любого фокуса.
+Часть — это селектор и рендерер. Селектор перечисляет кортежем, что читает часть, а рендерер строит атрибуты только из этого кортежа. Тег рендерится заново, только когда меняется его кортеж, поэтому нажатие стрелки перерисовывает два тега, а не все. `tabStopOf` вычисляется, а не хранится: точка табуляции — активный тег, если он может принять фокус, иначе первый, поэтому она есть у тега ещё до любого фокуса.
+
+Элемент регистрируется, когда он уже в DOM, то есть после первого коммита. Поэтому селектор получает и данные элемента, который рендерит часть, те же, что элемент регистрирует: тег читает из них свой `disabled`, и уже первый коммит и серверный HTML содержат `aria-disabled`. Без этих данных, например когда адаптер пишет канал, селектор читает зарегистрированные.
+
+Пока ни один элемент не зарегистрирован, виджет с roving tabindex отдаёт точку табуляции по этим данным только элементу своего значения: выбранной вкладке, активной странице, нажатому переключателю или выбранному элементу дерева, чьи группы открыты, а при нескольких значениях — элементу первого из них. Так делают группа переключателей, вкладки, индикатор страниц и дерево, поэтому со значением в серверном HTML и в первом коммите та же точка табуляции, что и у зарегистрированных элементов. Без значения точки табуляции нет, пока элементы не зарегистрируются: порядок элементов известен только из DOM, по которому их сортирует реестр, а не из порядка, в котором их рендерит фреймворк. React-адаптер подписывается в layout-эффекте, поэтому вывод, который меняет регистрация, рендерится до того, как браузер нарисует страницу.
 
 ### 5. Инварианты
 
@@ -195,8 +199,9 @@ export const TagList = ({ onRemove, children, ...props }: TagListProps) => {
 
 export const Tag = ({ value, disabled = false, children, ...props }: TagProps) => {
   const handle = useContext(TagListContext)!
-  const ref = useItem(handle, value, { label: children, disabled })
-  const attrs = useOutput(handle, tagListWidget.output.tag, value)
+  const data = { label: children, disabled }
+  const ref = useItem(handle, value, data)
+  const attrs = useOutput(handle, tagListWidget.output.tag, value, data)
 
   return <span ref={ref} {...handle.merge(attrs, props)}>{children}</span>
 }
@@ -204,7 +209,7 @@ export const Tag = ({ value, disabled = false, children, ...props }: TagProps) =
 
 - `useWidget(widget, options, widgetEnvironment)` создаёт виджет один раз и передаёт ему опции на каждом рендере. Здесь опции — функция от зарегистрированных элементов: теги приходят из DOM в порядке документа, записями `{ key, data }`.
 - `useItem(handle, key, data)` регистрирует элемент вместе с его данными.
-- `useOutput(handle, part, key)` рендерит часть и подписывается на неё, поэтому тег перерисовывается, только когда меняются его атрибуты.
+- `useOutput(handle, part, key, data)` рендерит часть и подписывается на неё, поэтому тег перерисовывается, только когда меняются его атрибуты. Элемент передаёт данные, которые регистрирует, поэтому его собственное состояние верно с первого коммита.
 - `handle.listen(attrs, props)` сливает вывод, пропсы пользователя и слушатели корня. `handle.merge(attrs, props)` сливает без слушателей — для части внутри корня.
 - Обработчики пользователя срабатывают первыми: `event.preventDefault()` в пользовательском `onKeyDown` останавливает виджет.
 
@@ -224,6 +229,7 @@ export const Tag = ({ value, disabled = false, children, ...props }: TagProps) =
 | `owns: { x: controlled(fallback, initial) }` | Родитель, если передаёт `x`, иначе виджет; изменения вызывают `onChangeX` | `value`, `active`, `open` |
 | `internal: { x: internal(fallback) }` | Только виджет | буфер typeahead, якорь выделения |
 | `observes: { x: matching(part, selector) }` | Браузер, читается перед каждым dispatch | `shown: matching('listbox', ':popover-open')` |
+| `observes: { x: attributeOf(part, name) }` | Браузер, читается перед каждым dispatch и снова, когда атрибут меняется на корне или внутри него | `role: attributeOf('content', 'role')` |
 | `observes: { x: reading(read, fallback) }` | Что-то вне страницы, читается так же | «прогрета» ли группа подсказок |
 | `follows` | Имена опций, изменение которых приходит как `lifecycle.options` | страница, за которой следит скроллер |
 | `parts` | Имена элементов помимо элементов коллекции, до которых доходят действия | `['combobox', 'listbox']` |
@@ -368,7 +374,7 @@ React-адаптер в `packages/ui/src/internals/widget` оборачивае�
 Фрагмент — шаг, который может включить любой виджет, обобщённый по ключу и нужным ему полям. Про другие фрагменты он ничего не знает.
 
 - `roving`, `selection` и `typeahead` принимают читатель `collection`, когда обходят не `state.collection`, а другие элементы, например видимые элементы дерева.
-- `roving({ active, strategy, hover, page, wrap })` двигает активный ключ по `nav`, Home, End, PageUp и PageDown, по `pointer.down` и, с `hover`, под указателем. `strategy: 'focus'` двигает фокус DOM, `'activedescendant'` оставляет фокус на корне и показывает активный элемент.
+- `roving({ active, strategy, hover, page, pageIn, wrap })` двигает активный ключ по `nav`, Home, End, PageUp и PageDown, по `pointer.down` и, с `hover`, под указателем. `strategy: 'focus'` двигает фокус DOM, `'activedescendant'` оставляет фокус на корне и показывает активный элемент. `page` — число элементов, на которое переносят PageUp и PageDown; с `pageIn`, именем прокручиваемой части, они сначала измеряют её через `measure` и переносят на число элементов, которые помещаются в её видимую высоту, без одного, как нативный `select` с `size`, а если измерить ничего не удалось — на `page`.
 - `selection({ value, active, anchor, mode, strategy, keys })` следует модели выбора APG в режимах `single`, `multiple` и `range`, в одном или двух измерениях. Возвращённый шаг несёт глаголы для собственных шагов виджета: `isSelected`, `toggle`, `extend`, `selectAll`.
 - `typeahead({ active, typed, strategy, enabled, delay })` находит элемент по набранным буквам.
 - `createGridLayout(...)`, `gridNeighbor(...)` и `gridBetween(...)` раскладывают сетку ячеек и ходят по ней.

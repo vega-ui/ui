@@ -1,11 +1,9 @@
 import {
   Grid,
   GridCell,
-  GridColumnHeader,
   GridIntent,
   GridRow,
   GridRowGroup,
-  GridRowHeader,
 } from '@vega-ui/react';
 import './examples.css';
 
@@ -44,16 +42,16 @@ export default function ScrollableGridWithStickyHeader() {
     >
       <GridRowGroup className='gridStickyRow'>
         <GridRow row={0}>
-          <GridColumnHeader col={0} excluded>Hour</GridColumnHeader>
-          {days.map((day, index) => (
-            <GridColumnHeader key={day} col={index + 1} excluded>{day}</GridColumnHeader>
+          <div role='columnheader'>Hour</div>
+          {days.map((day) => (
+            <div key={day} role='columnheader'>{day}</div>
           ))}
         </GridRow>
       </GridRowGroup>
       <GridRowGroup>
         {hours.map((hour, hourIndex) => (
           <GridRow key={hour} row={hourIndex + 1}>
-            <GridRowHeader col={0} excluded>{hour}</GridRowHeader>
+            <div role='rowheader'>{hour}</div>
             {days.map((day, dayIndex) => (
               <GridCell key={day} col={dayIndex + 1}>{getAgents(hourIndex, dayIndex)}</GridCell>
             ))}

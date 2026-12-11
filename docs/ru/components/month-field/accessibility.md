@@ -6,7 +6,7 @@
 
 - Назовите input видимым `Label` (`htmlFor`) или через `aria-label` / `aria-labelledby` на `MonthFieldInput`.
 - Назовите `MonthFieldTrigger` только с иконкой через `aria-label`, например «Выбрать месяц»; триггер с текстом называется своим текстом. Поле не добавляет подписей само.
-- Назовите диалог через `aria-label` или `aria-labelledby` на `MonthFieldCalendar`. По умолчанию это `role="dialog"`; не задавайте `role` ещё и у `Popover`.
+- Назовите диалог через `aria-label` или `aria-labelledby` на `MonthFieldCalendar`. По умолчанию это `role="dialog"`; не задавайте `role` ещё и у `PopoverContent`.
 - Называйте кнопки «назад» и «вперёд» только с иконкой по тому, что они здесь делают, например «Предыдущий год» и «Следующий год».
 
 ## Поведение клавиатуры

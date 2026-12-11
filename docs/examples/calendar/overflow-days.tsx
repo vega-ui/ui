@@ -24,17 +24,8 @@ import {
   CalendarYearsScroller,
   CalendarYearsScrollerContent,
   Icon,
-  useCalendarDayContext,
 } from '@vega-ui/react';
 import { ChevronLeftIcon, ChevronRightIcon } from '@vega-ui/icons';
-
-function OverflowDay() {
-  const { inMonth } = useCalendarDayContext();
-
-  if (inMonth) return <CalendarDay />;
-
-  return <CalendarDay style={{ color: 'var(--label-quaternary)' }} />;
-}
 
 export default function OverflowDays() {
   return (
@@ -55,7 +46,7 @@ export default function OverflowDays() {
           <CalendarDaysScroller>
             <CalendarDaysScrollerContent>
               <CalendarWeeks includeOverflowDays>
-                <OverflowDay />
+                <CalendarDay />
               </CalendarWeeks>
             </CalendarDaysScrollerContent>
           </CalendarDaysScroller>

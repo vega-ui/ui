@@ -28,11 +28,11 @@ Its children are the `Calendar` parts: `CalendarHeader` with `CalendarPrevButton
 
 ### `DateTimeFieldColumn`
 
-Optional wheel of one part of the time, chosen by the required `unit`: `hour`, `minute` or `second`, the seconds with `timeFormat="HH:mm:ss"`. Place the columns in a `WheelPicker` inside a nested `Popover`, opened by a time button under `DateTimeFieldCalendar`. A column turns the time and keeps the day; the minutes and the seconds go by `timeStep`; while the field is empty it takes `today`, within `min` and `max`, for the date. The times outside `min` and `max` are disabled only on the days of `min` and `max`. Its children are the template of an option, usually `<TimeFieldOption><WheelPickerFace /></TimeFieldOption>`.
+Optional wheel of one part of the time, chosen by the required `unit`: `hour`, `minute` or `second`, the seconds with a `format` that has `ss`. Place the columns in a `WheelPicker` inside a nested `Popover`, opened by a time button under `DateTimeFieldCalendar`. A column turns the time and keeps the day; each column offers the values its part of `step` reaches from the time of `min`, like the arrows; while the field is empty it takes `today`, within `min` and `max`, for the date. The times outside `min` and `max` are disabled only on the days of `min` and `max`. Its children are the template of an option, usually `<TimeFieldOption><WheelPickerFace /></TimeFieldOption>`.
 
 ### `DateTimeFieldTime`
 
-Optional text of the time of the field in its `timeFormat`, and `placeholder`, for example `--:--`, while the field has no complete date and time. It renders text only: place it in the `Button` that opens the time wheels, and name that button with `aria-labelledby` from a visible "Time" label and the button itself, so it reads as "Time 18:30".
+Optional text of the time of the field, `HH:mm`, or `HH:mm:ss` when its `format` has seconds, and `placeholder`, for example `--:--`, while the field has no complete date and time. It renders text only: place it in the `Button` that opens the time wheels, and name that button with `aria-labelledby` from a visible "Time" label and the button itself, so it reads as "Time 18:30".
 
 ## Composition Order
 
@@ -85,7 +85,7 @@ import { CalendarIcon, ChevronLeftIcon, ChevronRightIcon } from '@vega-ui/icons'
 
 export default function MinimalComposition() {
   return (
-    <DateTimeField dateFormat='dd.MM.yyyy' style={{ width: '100%', maxWidth: 320 }}>
+    <DateTimeField format='dd.MM.yyyy, HH:mm' style={{ width: '100%', maxWidth: 320 }}>
       <DateTimeFieldInput aria-label='Starts at' />
       <Popover placement='bottom-end'>
         <PopoverTrigger asChild>

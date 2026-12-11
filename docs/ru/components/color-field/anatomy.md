@@ -22,7 +22,7 @@
 
 ### Поповер с цветовыми частями
 
-Поповер — это `Popover role='dialog'` с `PopoverContent`, названным через `aria-label`; `placement='bottom-start'` открывает его под образцом. Любая цветовая часть внутри выбирает цвет поля: `ColorArea` со `ColorSlider` тона, `ColorSlider` непрозрачности с `alpha` или `ColorSwatchPicker` с пресетами, в том числе с образцом `value=''`, который очищает поле. Раскладку собирайте своей разметкой.
+Поповер — это `Popover` с `PopoverContent role='dialog'`, названным через `aria-label`; `placement='bottom-start'` открывает его под образцом. Любая цветовая часть внутри выбирает цвет поля: `ColorArea` со `ColorSlider` тона, `ColorSlider` непрозрачности с `alpha` или `ColorSwatchPicker` с пресетами, в том числе с образцом `value=''`, который очищает поле. Раскладку собирайте своей разметкой.
 
 ### `ColorSwatch`
 
@@ -31,7 +31,7 @@
 ## Порядок композиции
 
 1. `ColorField`
-2. `Popover role='dialog'` перед input
+2. `Popover` с `PopoverContent role='dialog'` перед input
 3. `PopoverTrigger asChild` с `ColorFieldTrigger` и `ColorSwatch`
 4. `PopoverContent`
 5. Цветовые части: `ColorArea`, `ColorSlider`, `ColorSwatchPicker`
@@ -62,13 +62,13 @@ import {
 export default function MinimalComposition() {
   return (
     <ColorField defaultValue='#3b82f6' style={{ width: '100%', maxWidth: 240 }}>
-      <Popover role='dialog' placement='bottom-start'>
+      <Popover placement='bottom-start'>
         <PopoverTrigger asChild>
           <ColorFieldTrigger square aria-label='Choose brand color'>
             <ColorSwatch size='xs' />
           </ColorFieldTrigger>
         </PopoverTrigger>
-        <PopoverContent aria-label='Choose brand color'>
+        <PopoverContent role='dialog' aria-label='Choose brand color'>
           <div style={{ display: 'grid', gap: 'var(--spacing-8)', width: 224 }}>
             <ColorArea style={{ width: '100%' }}>
               <ColorAreaThumb />

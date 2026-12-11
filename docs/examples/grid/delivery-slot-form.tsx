@@ -5,7 +5,6 @@ import {
   GridCell,
   GridRow,
   GridRowGroup,
-  GridRowHeader,
   HelperText,
   Text,
 } from '@vega-ui/react';
@@ -57,16 +56,15 @@ export default function DeliverySlotForm() {
           aria-describedby={missing ? 'delivery-slot-error' : undefined}
           value={slot}
           onChangeValue={onChangeValue}
-          disabled={full}
           defaultActive='2026-03-10T12:00'
           className='selectableGrid'
         >
           <GridRowGroup>
             {days.map((day, row) => (
               <GridRow key={day.date} row={row}>
-                <GridRowHeader col={0} excluded>{day.label}</GridRowHeader>
+                <div role='rowheader'>{day.label}</div>
                 {windows.map((time, col) => (
-                  <GridCell key={time} col={col + 1} value={`${day.date}T${time}`}>
+                  <GridCell key={time} col={col + 1} value={`${day.date}T${time}`} disabled={full.includes(`${day.date}T${time}`)}>
                     {time}
                   </GridCell>
                 ))}

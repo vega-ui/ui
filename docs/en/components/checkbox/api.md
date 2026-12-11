@@ -35,7 +35,7 @@ Also accepts all `<input>` attributes.
 ### `CheckboxIndicator`
 
 <!-- AUTO-GENERATED:PART_API:CheckboxIndicator:start -->
-Also accepts all `<div>` attributes.
+Also accepts all `<span>` attributes.
 <!-- AUTO-GENERATED:PART_API:CheckboxIndicator:end -->
 
 ### `CheckboxCheckedIcon`

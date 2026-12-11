@@ -38,7 +38,7 @@ export interface WidgetInstance<WidgetShape extends AnyShape> {
   observe(values: ObservedValues): void
   setOptions(options: OptionsOf<WidgetShape>): Dispatched<KeyOf<WidgetShape>>
   change<Name extends keyof OptionsOf<WidgetShape> & string>(name: Name, value: OptionsOf<WidgetShape>[Name]): Dispatched<KeyOf<WidgetShape>>
-  render(part: Part<SnapshotOf<WidgetShape>, KeyOf<WidgetShape>>, key?: KeyOf<WidgetShape>): Attrs
+  render<Data>(part: Part<SnapshotOf<WidgetShape>, KeyOf<WidgetShape>, Data>, key?: KeyOf<WidgetShape>, data?: Data): Attrs
   subscribe(listener: () => void): () => void
 }
 
@@ -58,7 +58,7 @@ export const createWidget = <WidgetShape extends AnyShape>(widget: Widget<Widget
   const { id } = environment
   const shape = widget.shape
   const listeners = new Set<() => void>()
-  const rendered = new Map<Part<State, Key>, Map<Key | undefined, Rendered>>()
+  const rendered = new Map<Part<State, Key, never>, Map<Key | undefined, Rendered>>()
 
   const fail = (error: unknown, input?: Input) => {
     if (environment.strict) throw error
@@ -220,12 +220,12 @@ export const createWidget = <WidgetShape extends AnyShape>(widget: Widget<Widget
       return dispatch(createInput(lifecycle.options, { changed: [name] }), undefined, false)
     },
 
-    render(part, key) {
+    render(part, key, data) {
       let byKey = rendered.get(part)
       if (!byKey) rendered.set(part, (byKey = new Map()))
 
       try {
-        const next = renderPart(part, current, key as Key, byKey.get(key))
+        const next = renderPart(part, current, key as Key, byKey.get(key), data)
         byKey.set(key, next)
         return next.attrs
       } catch (error) {

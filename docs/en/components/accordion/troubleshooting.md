@@ -32,13 +32,33 @@ The root is being treated like an uncontrolled accordion while the parent expect
 
 ### How To Verify
 
-- Check whether `opened` and `onChangeOpened` are wired together.
+- Check whether `expanded` and `onChangeExpanded` are wired together.
 - Compare the visible state with parent data after several toggles.
 
 ### Fix
 
-- Use `opened` and `onChangeOpened` together for parent-owned state.
-- Keep `defaultOpened` for uncontrolled flows only.
+- Use `expanded` and `onChangeExpanded` together for parent-owned state.
+- Keep `defaultExpanded` for uncontrolled flows only.
+
+## Only One Of Several Expanded Items Opens
+
+### Symptom
+
+`expanded` or `defaultExpanded` has two or more values, but only one item opens.
+
+### Likely Cause
+
+Without `multiple`, the accordion shows one open item, like `<details>` elements sharing a `name`: the first of the given items in document order.
+
+### How To Verify
+
+- Check whether `multiple` is set on `Accordion`.
+- Check which of the given items comes first in the markup.
+
+### Fix
+
+- Pass `multiple` when several items may be open at once.
+- Otherwise pass one value; `onChangeExpanded` is not called for the items the accordion keeps closed.
 
 ## Form Errors Disappear Inside Collapsed Sections
 

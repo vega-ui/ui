@@ -40,13 +40,13 @@ export default function ScrollContainer() {
       {members.map((member) => (
         <li key={member.id} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--spacing-6)', paddingInline: 'var(--spacing-8)', paddingBlock: 'var(--spacing-3)' }}>
           <Text size={3}>{member.name}</Text>
-          <Popover role='dialog' placement='bottom-end'>
+          <Popover placement='bottom-end'>
             <PopoverTrigger asChild>
               <Button square aria-label={`Details for ${member.name}`} size='sm' variant='secondary' appearance='ghost'>
                 <Icon size='xs'><InfoIcon /></Icon>
               </Button>
             </PopoverTrigger>
-            <PopoverContent aria-label={`${member.name} details`}>
+            <PopoverContent role='dialog' aria-label={`${member.name} details`}>
               <div style={{ display: 'grid', gap: 'var(--spacing-1)', minWidth: 180 }}>
                 <Text size={3} fontWeight={600}>{member.name}</Text>
                 <Text size={2} style={{ color: 'var(--label-secondary)' }}>{member.role} · last seen {member.lastSeen}</Text>

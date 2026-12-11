@@ -1,9 +1,10 @@
-import { createContext, FC, PointerEvent, ReactNode, StrictMode, useContext, useRef } from 'react'
+import { createContext, FC, PointerEvent, ReactNode, StrictMode, useContext, useLayoutEffect, useRef } from 'react'
 import { createPortal } from 'react-dom'
-import { afterEach, describe, expect, it, vi } from 'vitest'
+import { createRoot } from 'react-dom/client'
+import { afterEach, describe, expect, it, onTestFinished, vi } from 'vitest'
 import { render } from 'vitest-browser-react'
 import { userEvent } from 'vitest/browser'
-import { collection, controlled, defineWidget, idOf, internal, keep, key, listening, matching, pointer, ROOT, roving, scroll, selection, source, state } from '@vega-ui/core'
+import { collection, controlled, defineWidget, Entry, idOf, internal, keep, key, listening, matching, pointer, ROOT, roving, scroll, selection, source, state } from '@vega-ui/core'
 import { useItem, useOutput, useSnapshot, useWidget, WidgetHandle } from '..'
 
 interface Item {
@@ -188,6 +189,43 @@ describe('Edge Cases', () => {
     await userEvent.click(screen.getByText('Gamma'))
 
     await expect.element(screen.getByText('Gamma')).toHaveAttribute('aria-selected', 'true')
+  })
+
+  it('renders an output that the registration of its items changes before the browser paints', async () => {
+    const entries = source({ key: (entry: Entry<string, undefined>) => entry.key })
+    const stopShape = state({ options: { items: [] as readonly Entry<string, undefined>[] }, owns: {}, collection: (options) => entries.of(options.items) })
+    const stops = defineWidget({
+      state: stopShape,
+      step: [],
+      output: { item: stopShape.part((current, key) => [collection.first(current.collection) === key] as const, ([first]) => ({ tabIndex: first ? 0 : -1 })) },
+    })
+    const StopsContext = createContext<WidgetHandle<typeof stopShape> | null>(null)
+    const Stop: FC<{ id: string }> = ({ id }) => {
+      const handle = useContext(StopsContext)!
+      const ref = useItem(handle, id)
+      const attrs = useOutput(handle, stops.output.item, id)
+      return <button ref={ref} {...handle.merge(attrs)}>{id}</button>
+    }
+    const Stops: FC = () => {
+      const handle = useWidget(stops, (items: readonly Entry<string, undefined>[]) => ({ items }))
+      return <StopsContext value={handle}><div ref={handle.root}><Stop id='a' /><Stop id='b' /></div></StopsContext>
+    }
+    const container = document.body.appendChild(document.createElement('div'))
+    const root = createRoot(container)
+    onTestFinished(() => {
+      root.unmount()
+      container.remove()
+    })
+
+    const painted = await new Promise<(string | null)[]>((resolve) => {
+      const Paint: FC = () => {
+        useLayoutEffect(() => queueMicrotask(() => resolve([...container.querySelectorAll('button')].map((button) => button.getAttribute('tabindex')))), [])
+        return null
+      }
+      root.render(<><Stops /><Paint /></>)
+    })
+
+    expect(painted).toEqual(['0', '-1'])
   })
 
   it('takes a key in a portal registered as a second root once, although React bubbles it to the first root too', async () => {

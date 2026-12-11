@@ -218,7 +218,8 @@ Also accepts all `<div>` attributes.
 | --- | --- | --- | --- | --- |
 | `children` | `ReactNode` | — | Yes | Template of a day cell, rendered once for every day of the month. Read the day with `useCalendarDayContext()`; usually `<CalendarDay />`. |
 | `format` | `Intl.DateTimeFormatOptions['day']` | `"numeric"` | No | Format of the day numbers (`Intl.DateTimeFormat` `day`). |
-| `includeOverflowDays` | `boolean` | `false` | No | Whether days of the previous and next months fill the empty cells. |
+| `includeOverflowDays` | `boolean` | `false` | No | Whether days of the previous and next months fill the empty cells, as days that are selected like any day and marked with `data-outside-month`. Without them the empty cells have `data-empty`. |
+| `ref` | `Ref<HTMLDivElement>` | — | No | Ref to the row group element. |
 | `asChild` | `boolean` | `false` | No | When `true`, renders the child element instead of a `<div>`, merging the props, for example a `<tbody>`. |
 
 Also accepts all `<div>` attributes.
@@ -230,10 +231,9 @@ Also accepts all `<div>` attributes.
 | Prop | Type | Default | Required | Description |
 | --- | --- | --- | --- | --- |
 | `size` | `GridItemSize` | — | No | Controls the item’s visual size. Defaults to the size of the DayPicker. |
-| `disabled` | `boolean` | — | No | Marks the cell as disabled with `aria-disabled`: it cannot be selected. Adds to the `disabled` of the root Grid. A disabled cell stays focusable. |
+| `disabled` | `boolean` | — | No | Marks the day as disabled with `aria-disabled`: it cannot be selected, and the keyboard skips it like a date of `disabledDates`. |
 | `variant` | `GridItemVariant` | — | No | Color of the selected item. Defaults to the variant of the DayPicker. |
 | `ref` | `Ref<HTMLDivElement>` | — | No | External ref to the cell root element, merged with the internal registration ref. |
-| `excluded` | `boolean` | — | No | Excludes the cell from focus traversal: it is not focusable and never becomes active. Adds to the `exclude` of the root Grid. |
 
 Also accepts all `<div>` attributes.
 <!-- AUTO-GENERATED:PART_API:CalendarDay:end -->
@@ -255,6 +255,7 @@ Also accepts all `<div>` attributes.
 | Prop | Type | Default | Required | Description |
 | --- | --- | --- | --- | --- |
 | `children` | `ReactNode` | — | Yes | Template of a month cell, rendered once for every month of the year. Read the month with `useMonthPickerCellContext()`; usually `<MonthPickerCell />`. |
+| `ref` | `Ref<HTMLDivElement>` | — | No | Ref to the row group element. |
 | `asChild` | `boolean` | `false` | No | When `true`, renders the child element instead of a `<div>`, merging the props, for example a `<tbody>`. |
 | `format` | `Intl.DateTimeFormatOptions['month']` | `"long"` | No | Month display format (from `Intl.DateTimeFormatOptions`). |
 | `cols` | `number` | `3` | No | Number of columns; rows are added as needed for all months of the year. |
@@ -268,10 +269,9 @@ Also accepts all `<div>` attributes.
 | Prop | Type | Default | Required | Description |
 | --- | --- | --- | --- | --- |
 | `size` | `GridItemSize` | — | No | Controls the item’s visual size. Defaults to the size of the MonthPicker. |
-| `disabled` | `boolean` | — | No | Marks the cell as disabled with `aria-disabled`: it cannot be selected. Adds to the `disabled` of the root Grid. A disabled cell stays focusable. |
+| `disabled` | `boolean` | — | No | Marks the month as disabled with `aria-disabled`: it cannot be selected, and the keyboard skips it like a date of `disabledDates`. |
 | `variant` | `GridItemVariant` | — | No | Color of the selected item. Defaults to the variant of the MonthPicker. |
 | `ref` | `Ref<HTMLDivElement>` | — | No | External ref to the cell root element, merged with the internal registration ref. |
-| `excluded` | `boolean` | — | No | Excludes the cell from focus traversal: it is not focusable and never becomes active. Adds to the `exclude` of the root Grid. |
 
 Also accepts all `<div>` attributes.
 <!-- AUTO-GENERATED:PART_API:CalendarMonth:end -->
@@ -324,6 +324,7 @@ Also accepts all `<div>` attributes.
 | Prop | Type | Default | Required | Description |
 | --- | --- | --- | --- | --- |
 | `children` | `ReactNode` | — | Yes | Template of a year cell, rendered once for every year of the page. Read the year with `useYearPickerCellContext()`; usually `<YearPickerCell />`. |
+| `ref` | `Ref<HTMLDivElement>` | — | No | Ref to the row group element. |
 | `asChild` | `boolean` | `false` | No | When `true`, renders the child element instead of a `<div>`, merging the props, for example a `<tbody>`. |
 | `format` | `Intl.DateTimeFormatOptions['year']` | `"numeric"` | No | Year display format (from `Intl.DateTimeFormatOptions`). |
 
@@ -336,10 +337,9 @@ Also accepts all `<div>` attributes.
 | Prop | Type | Default | Required | Description |
 | --- | --- | --- | --- | --- |
 | `size` | `GridItemSize` | — | No | Controls the item’s visual size. Defaults to the size of the YearPicker. |
-| `disabled` | `boolean` | — | No | Marks the cell as disabled with `aria-disabled`: it cannot be selected. Adds to the `disabled` of the root Grid. A disabled cell stays focusable. |
+| `disabled` | `boolean` | — | No | Marks the year as disabled with `aria-disabled`: it cannot be selected, and the keyboard skips it like a date of `disabledDates`. |
 | `variant` | `GridItemVariant` | — | No | Color of the selected item. Defaults to the variant of the YearPicker. |
 | `ref` | `Ref<HTMLDivElement>` | — | No | External ref to the cell root element, merged with the internal registration ref. |
-| `excluded` | `boolean` | — | No | Excludes the cell from focus traversal: it is not focusable and never becomes active. Adds to the `exclude` of the root Grid. |
 
 Also accepts all `<div>` attributes.
 <!-- AUTO-GENERATED:PART_API:CalendarYear:end -->
@@ -426,6 +426,7 @@ Take the day, month, or year number from `label` or `fields`, never from the ISO
 - `onChangeFocusedDate` reports the focused day, not the month start: **Next** from `2026-01-15` reports `2026-02-15`.
 - `granularity` sets what a pick selects. With `'day'`, the default, a pick selects a day and the month and year views only navigate. With `'month'`, a pick in `CalendarMonths` selects the month as the `YYYY-MM-DD` of its first day: the months are the base view instead of the days, always mounted and in the flow, the previous and next buttons step years, `CalendarViewButton view='year'` opens the years, picking a year or <kbd>Escape</kbd> goes back to the months, and `CalendarViewButton view='month'` is disabled. `view='day'` always means the base view: the days, or the months in month granularity. So `defaultView` stays `'day'` in both modes, `onChangeView` reports `'day'` when the calendar goes back to its base view, and changing `granularity` at runtime shows the new base without changing the view. `MonthField` is built on it; see [MonthField](../month-field/).
 - With `granularity='week'`, the days stay the base view and a pick selects the row of the picked day: `value` holds the `YYYY-MM-DD` first day of the week, which follows `locale`, every day of the week is selected and marked with `data-range`, and `disabledDates` is checked against the first day of each week. The arrows still move by days, and `selection='multiple'` or `'range'` works on whole weeks. The weeks that hold `min` and `max` can be picked whole, so a week of `min` may start before it.
+- With `includeOverflowDays` on `CalendarWeeks`, the days of other months are selectable days with `data-outside-month`: a click shows their month, while the keyboard and the tab stop stay on the days of the month. Without it the empty cells have `data-empty` and no `aria-selected` or `aria-disabled`, and a range or a week that goes on into another month runs its `data-range="between"` band over the empty cells of the row; a range that ends on the last day of a month still ends there.
 - With `granularity='month'`, `disabledDates` is checked against the month key, the `YYYY-MM-DD` first day of the month, as in `MonthPicker`: disabling `'2026-03-01'` disables the whole of March. To disable months, pass their first days or a predicate over first days.
 - Only the open view is mounted: `CalendarMonths` and `CalendarYears` render while their view is open and, inert, until their exit transition ends, and opening a view focuses its tab stop. Picking a month or a year, or Escape, returns to the days and focuses the day tab stop.
 - `locale` and `calendar` are root props read by every part; the defaults are `"en-US"` and the Gregorian calendar. `lang` is set on the root only when `locale` is passed.

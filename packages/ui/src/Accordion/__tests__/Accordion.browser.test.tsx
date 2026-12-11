@@ -20,7 +20,7 @@ const AccordionTest = (props: ComponentProps<typeof Accordion>) => {
     <Accordion {...rest}>
       {children ??
         ITEMS.map((val) => (
-          <AccordionItem key={val} value={val} contentId={`content-${val.toLowerCase()}`}>
+          <AccordionItem key={val} value={val}>
             <AccordionHeader>
               <AccordionTrigger>Trigger {val}</AccordionTrigger>
             </AccordionHeader>
@@ -68,7 +68,7 @@ describe('Accordion', () => {
             delete document.documentElement.dataset.motion;
           });
           await userEvent.click(getTrigger(r, 'One'));
-          await expect.poll(() => document.getElementById('content-one')!.getAnimations().length).toBe(0);
+          await expect.poll(() => getContent(r, 'One').getAnimations().length).toBe(0);
 
           await userEvent.click(getTrigger(r, 'Two'));
 
@@ -81,7 +81,7 @@ describe('Accordion', () => {
           onTestFinished(() => {
             delete document.documentElement.dataset.motion;
           });
-          const content = document.getElementById('content-one')!;
+          const content = getContent(r, 'One');
 
           await userEvent.click(getTrigger(r, 'One'));
 
@@ -96,7 +96,7 @@ describe('Accordion', () => {
           onTestFinished(() => {
             delete document.documentElement.dataset.motion;
           });
-          const content = document.getElementById('content-one')!;
+          const content = getContent(r, 'One');
 
           await userEvent.click(getTrigger(r, 'One'));
 
@@ -115,11 +115,11 @@ describe('Accordion', () => {
         });
       });
       
-      describe('with defaultOpened', () => {
+      describe('with defaultExpanded', () => {
         let r: RenderResult;
         
         beforeEach(() => {
-          r = render(<AccordionTest defaultOpened={['One']} />);
+          r = render(<AccordionTest defaultExpanded={['One']} />);
         });
         
         it('opens default item and keeps others closed', async () => {
@@ -131,25 +131,25 @@ describe('Accordion', () => {
       
       describe('controlled', () => {
         let r: RenderResult;
-        let onChangeOpened: Mock;
+        let onChangeExpanded: Mock;
         
         beforeEach(() => {
-          onChangeOpened = vi.fn();
-          r = render(<AccordionTest opened={['Two']} onChangeOpened={onChangeOpened} />);
+          onChangeExpanded = vi.fn();
+          r = render(<AccordionTest expanded={['Two']} onChangeExpanded={onChangeExpanded} />);
         });
         
         it('opens the item the parent opens', async () => {
-          r.rerender(<AccordionTest opened={['One']} onChangeOpened={onChangeOpened} />);
+          r.rerender(<AccordionTest expanded={['One']} onChangeExpanded={onChangeExpanded} />);
 
           await expect.element(getContent(r, 'One')).toBeVisible();
           await expect.element(getContent(r, 'Two')).not.toBeVisible();
         });
 
-        it('clicking another trigger calls onChangeOpened (UI stays controlled)', async () => {
+        it('clicking another trigger calls onChangeExpanded (UI stays controlled)', async () => {
           await userEvent.click(getTrigger(r, 'One'));
           
           await waitFor(() => {
-            expect(onChangeOpened).toHaveBeenLastCalledWith(['One']);
+            expect(onChangeExpanded).toHaveBeenLastCalledWith(['One']);
           })
           await expect.element(getContent(r, 'Two')).toBeVisible();
           await expect.element(getContent(r, 'One')).not.toBeVisible();
@@ -181,14 +181,14 @@ describe('Accordion', () => {
     it('duplicate value: both items follow the one value', async () => {
       const r = render(
         <AccordionTest>
-          <AccordionItem value='dup' contentId='content-a'>
+          <AccordionItem value='dup'>
             <AccordionHeader>
               <AccordionTrigger>Trigger A</AccordionTrigger>
             </AccordionHeader>
             <AccordionContent>Content A</AccordionContent>
           </AccordionItem>
           
-          <AccordionItem value='dup' contentId='content-b'>
+          <AccordionItem value='dup'>
             <AccordionHeader>
               <AccordionTrigger>Trigger B</AccordionTrigger>
             </AccordionHeader>
@@ -203,11 +203,11 @@ describe('Accordion', () => {
       await expect.element(r.getByText('Trigger B')).toHaveAttribute('aria-expanded', 'true');
     });
     
-    describe('controlled without onChangeOpened', () => {
+    describe('controlled without onChangeExpanded', () => {
       let r: RenderResult;
       
       beforeEach(() => {
-        r = render(<AccordionTest opened={['One']} />);
+        r = render(<AccordionTest expanded={['One']} />);
       });
       
       it('does not throw and keeps current open item', async () => {
@@ -247,16 +247,16 @@ describe('Accordion', () => {
 
     it('starts closing a controlled item from its full height, padding included', async () => {
       const Controlled = () => {
-        const [opened, setOpened] = useState<string[]>(['One']);
+        const [expanded, setExpanded] = useState<string[]>(['One']);
 
-        return <AccordionTest opened={opened} onChangeOpened={(next) => setOpened(next ?? [])} />;
+        return <AccordionTest expanded={expanded} onChangeExpanded={setExpanded} />;
       };
       const r = render(<Controlled />);
       document.documentElement.dataset.motion = '';
       onTestFinished(() => {
         delete document.documentElement.dataset.motion;
       });
-      const content = document.getElementById('content-one')!;
+      const content = getContent(r, 'One');
       const height = content.getBoundingClientRect().height;
 
       await userEvent.click(getTrigger(r, 'One'));
@@ -267,11 +267,24 @@ describe('Accordion', () => {
       expect(content.getBoundingClientRect().height).toBeCloseTo(height, 0);
     });
 
-    describe('defaultOpened contains missing value', () => {
+    it('shows only the first given item in document order open without multiple, like details with a name, and reports no change for it', async () => {
+      const onChangeExpanded = vi.fn();
+      const r = render(<AccordionTest expanded={['Three', 'Two']} onChangeExpanded={onChangeExpanded} />);
+
+      await expect.element(getContent(r, 'Two')).toBeVisible();
+      await expect.element(getContent(r, 'Three')).not.toBeVisible();
+      await expect.element(getTrigger(r, 'Three')).toHaveAttribute('aria-expanded', 'false');
+      expect(onChangeExpanded).not.toHaveBeenCalled();
+
+      await userEvent.click(getTrigger(r, 'Two'));
+      expect(onChangeExpanded).toHaveBeenCalledExactlyOnceWith([]);
+    });
+
+    describe('defaultExpanded contains missing value', () => {
       let r: RenderResult;
       
       beforeEach(() => {
-        r = render(<AccordionTest defaultOpened={['Missing']} />);
+        r = render(<AccordionTest defaultExpanded={['Missing']} />);
       });
       
       it('does not crash and nothing opens', async () => {
@@ -281,30 +294,6 @@ describe('Accordion', () => {
       });
     });
     
-    describe('item open override (open=false)', () => {
-      let r: RenderResult;
-      
-      beforeEach(() => {
-        r = render(
-          <AccordionTest defaultOpened={['One']}>
-            <AccordionItem value='One' contentId='content-one' open={false}>
-              <AccordionHeader>
-                <AccordionTrigger>Trigger One</AccordionTrigger>
-              </AccordionHeader>
-              <AccordionContent>Content One</AccordionContent>
-            </AccordionItem>
-          </AccordionTest>,
-        );
-      });
-      
-      it('keeps item closed (even after click)', async () => {
-        await expect.element(r.getByText('Content One')).not.toBeVisible();
-        
-        await userEvent.click(r.getByText('Trigger One'));
-        await expect.element(r.getByText('Content One')).not.toBeVisible();
-      });
-    });
-
   });
   
   describe('Accessibility', () => {
@@ -316,7 +305,7 @@ describe('Accordion', () => {
       });
       
       it('trigger has aria-controls', async () => {
-        await expect.element(getTrigger(r, 'One')).toHaveAttribute('aria-controls', 'content-one');
+        await expect.element(getTrigger(r, 'One')).toHaveAttribute('aria-controls', getContent(r, 'One').id);
       });
     });
   });

@@ -64,10 +64,7 @@ export default function DateAndTimeWithACalendarPopover({ locale = 'en-US' }: { 
       <Label htmlFor='starts-at'>Webinar starts at</Label>
       <DateTimeField
         locale={locale}
-        dateFormat='dd.MM.yyyy'
-        dateSeparator='.'
-        separator=', '
-        timeFormat='HH:mm'
+        format='dd.MM.yyyy, HH:mm'
         defaultValue='2026-07-15T18:30'
       >
         <DateTimeFieldInput id='starts-at' placeholder='dd.mm.yyyy, hh:mm' aria-describedby='starts-at-hint' />
@@ -134,7 +131,7 @@ export default function DateAndTimeWithACalendarPopover({ locale = 'en-US' }: { 
 Заметки о композиции:
 
 - Текст подсказки должен явно указывать часовой пояс и ожидаемый формат.
-- Согласуйте `min`, `max` и `timeStep` с бизнес-правилами планирования; `min` и `max` делают невалидным введённое значение вне их, а `timeStep` управляет только шагом клавиш-стрелок.
+- Согласуйте `min`, `max` и `step` с бизнес-правилами планирования; `min` и `max` делают невалидным введённое значение вне их, а `step` — значение вне шага и задаёт шаг стрелок и колёс.
 - Поле ввода отправляет показанный текст; значение `YYYY-MM-DDTHH:mm` отправляйте через свой скрытый input, как в разделе [Форма/интеграция](./examples.md#формаинтеграция).
 
 Компромиссы:
@@ -204,7 +201,7 @@ export default function SchedulePostForm() {
     <form onSubmit={onSubmit} onReset={onReset} style={{ display: 'grid', gap: 'var(--spacing-12)', width: '100%', maxWidth: 320 }}>
       <div style={{ display: 'grid', gap: 'var(--spacing-3)' }}>
         <Label htmlFor='publish-at'>Publish at</Label>
-        <DateTimeField dateFormat='dd.MM.yyyy' timeStep={15} min='2026-07-01T00:00' value={publishAt} onChangeValue={setPublishAt}>
+        <DateTimeField format='dd.MM.yyyy, HH:mm' step={900} min='2026-07-01T00:00' value={publishAt} onChangeValue={setPublishAt}>
           <DateTimeFieldInput
             id='publish-at'
             required
@@ -371,7 +368,7 @@ export default function ReschedulingInsideASheet() {
           >
             <div style={{ display: 'grid', gap: 'var(--spacing-3)' }}>
               <Label htmlFor='new-time'>New time</Label>
-              <DateTimeField dateFormat='dd.MM.yyyy' timeStep={15} value={draft} onChangeValue={setDraft}>
+              <DateTimeField format='dd.MM.yyyy, HH:mm' step={900} value={draft} onChangeValue={setDraft}>
                 <DateTimeFieldInput id='new-time' required />
                 <Popover placement='bottom-end'>
                   <PopoverTrigger asChild>

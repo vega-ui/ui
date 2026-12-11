@@ -1,2 +1,2 @@
 export { ColorPicker, type ColorPickerProps } from './ColorPicker'
-export type { ColorSpace } from '@vega-ui/utils'
+export type { ColorInputSpace } from '@vega-ui/widgets/color'

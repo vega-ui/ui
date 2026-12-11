@@ -10,7 +10,7 @@ const meta: Meta<ColorAreaProps> = {
   tags: ['autodocs'],
   argTypes: {
     alpha: { control: 'boolean' },
-    colorSpace: { control: 'radio', options: ['srgb', 'display-p3'] },
+    colorSpace: { control: 'radio', options: ['limited-srgb', 'display-p3'] },
     disabled: { control: 'boolean' },
   },
   args: { defaultValue: '#3b82f6' },

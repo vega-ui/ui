@@ -86,7 +86,6 @@ export default function Recipe() {
         id={id}
         name='start'
         format='MM.yyyy'
-        separator='.'
         placeholder='mm.yyyy'
         calendarLabel='Choose start month'
         previousLabel='Previous year'

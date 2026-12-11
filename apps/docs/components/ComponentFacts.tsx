@@ -106,14 +106,14 @@ export const ComponentFacts = ({ facts }: { facts: ComponentFactsData }) => {
         <div className={styles.item}>
           <dt className={styles.term}>{t.facts.size}</dt>
           <dd className={styles.value}>
-            <Popover role='dialog' placement='bottom-start'>
+            <Popover placement='bottom-start'>
               <PopoverTrigger asChild>
                 <Button size='sm' variant='secondary' appearance='transparent' className={styles.size}>
                   {size}
                   <Icon size='xs'><Info /></Icon>
                 </Button>
               </PopoverTrigger>
-              <PopoverContent aria-label={t.facts.size} className={styles.popover}>
+              <PopoverContent role='dialog' aria-label={t.facts.size} className={styles.popover}>
                 <Text size={2}>
                   {fill(t.facts.sizeHint, {
                     entry: facts.entry,

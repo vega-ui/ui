@@ -4,7 +4,7 @@
 
 ### Базовый: меню аккаунта
 
-`role='dialog'` на корне даёт содержимому `role="dialog"`, а триггеру `aria-haspopup="dialog"`; `aria-label` задаёт содержимому имя. Стили раскладки ставятся на внутренний элемент: `display` на самом `PopoverContent` перебил бы скрытие закрытого поповера браузером.
+`role='dialog'` на `PopoverContent` даёт триггеру `aria-haspopup="dialog"`; `aria-label` задаёт содержимому имя. Стили раскладки ставятся на внутренний элемент: `display` на самом `PopoverContent` перебил бы скрытие закрытого поповера браузером.
 
 <!-- example: popover/anchored-user-menu.tsx -->
 ```tsx
@@ -19,11 +19,11 @@ import {
 
 export default function AnchoredUserMenu() {
   return (
-    <Popover role='dialog' placement='bottom-end'>
+    <Popover placement='bottom-end'>
       <PopoverTrigger asChild>
         <Button variant='secondary' appearance='ghost'>Maria Chen</Button>
       </PopoverTrigger>
-      <PopoverContent aria-label='Account' style={{ padding: 'var(--spacing-2)' }}>
+      <PopoverContent role='dialog' aria-label='Account' style={{ padding: 'var(--spacing-2)' }}>
         <div style={{ display: 'grid', gap: 'var(--spacing-1)', minWidth: 220 }}>
           <div style={{ display: 'grid', paddingInline: 'var(--spacing-6)', paddingBlock: 'var(--spacing-4)' }}>
             <Text size={3} fontWeight={600}>Maria Chen</Text>
@@ -98,13 +98,13 @@ export default function ControlledOpenState() {
         borderRadius: 'var(--radius-5)',
       }}
     >
-      <Popover role='dialog' placement='bottom-start' open={open} onChangeOpen={changeOpen}>
+      <Popover placement='bottom-start' open={open} onChangeOpen={changeOpen}>
         <PopoverTrigger asChild>
           <Button square aria-label={unread > 0 ? `Notifications, ${unread} unread` : 'Notifications'} variant='secondary' appearance='ghost'>
             <Icon><BellIcon /></Icon>
           </Button>
         </PopoverTrigger>
-        <PopoverContent aria-labelledby={titleId}>
+        <PopoverContent role='dialog' aria-labelledby={titleId}>
           <div style={{ display: 'grid', gap: 'var(--spacing-8)', width: 280 }}>
             <Heading id={titleId} as='h3' size={5} fontWeight={600}>Notifications</Heading>
             {notifications.map((item) => (
@@ -248,11 +248,11 @@ function DeleteComment({ onDelete }: { onDelete: () => void }) {
   const textId = useId();
 
   return (
-    <Popover role='dialog' placement='bottom-end'>
+    <Popover placement='bottom-end'>
       <PopoverTrigger asChild>
         <Button size='sm' variant='secondary' appearance='ghost' style={{ flexShrink: 0 }}>Delete</Button>
       </PopoverTrigger>
-      <PopoverContent aria-labelledby={textId}>
+      <PopoverContent role='dialog' aria-labelledby={textId}>
         <div style={{ display: 'grid', gap: 'var(--spacing-8)', maxWidth: 240 }}>
           <Text id={textId} size={3}>Delete this comment? It cannot be restored.</Text>
           <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 'var(--spacing-4)' }}>
@@ -304,11 +304,11 @@ export default function InlineRenameFlow() {
   };
 
   return (
-    <Popover role='dialog' placement='bottom-start' open={open} onChangeOpen={setOpen}>
+    <Popover placement='bottom-start' open={open} onChangeOpen={setOpen}>
       <PopoverTrigger asChild>
         <Button variant='secondary' appearance='ghost'>{name}</Button>
       </PopoverTrigger>
-      <PopoverContent aria-labelledby={titleId}>
+      <PopoverContent role='dialog' aria-labelledby={titleId}>
         <form onSubmit={onSubmit} style={{ display: 'grid', width: 260 }}>
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--spacing-8)' }}>
             <Heading id={titleId} as='h3' size={5} fontWeight={600}>Rename document</Heading>
@@ -388,13 +388,13 @@ export default function ScrollContainer() {
       {members.map((member) => (
         <li key={member.id} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--spacing-6)', paddingInline: 'var(--spacing-8)', paddingBlock: 'var(--spacing-3)' }}>
           <Text size={3}>{member.name}</Text>
-          <Popover role='dialog' placement='bottom-end'>
+          <Popover placement='bottom-end'>
             <PopoverTrigger asChild>
               <Button square aria-label={`Details for ${member.name}`} size='sm' variant='secondary' appearance='ghost'>
                 <Icon size='xs'><InfoIcon /></Icon>
               </Button>
             </PopoverTrigger>
-            <PopoverContent aria-label={`${member.name} details`}>
+            <PopoverContent role='dialog' aria-label={`${member.name} details`}>
               <div style={{ display: 'grid', gap: 'var(--spacing-1)', minWidth: 180 }}>
                 <Text size={3} fontWeight={600}>{member.name}</Text>
                 <Text size={2} style={{ color: 'var(--label-secondary)' }}>{member.role} · last seen {member.lastSeen}</Text>
@@ -449,7 +449,7 @@ export default function FiltersAnchoredToASearchField() {
 
   return (
     <div style={{ display: 'grid', gap: 'var(--spacing-6)', width: '100%', maxWidth: 420 }}>
-      <Popover role='dialog' placement='bottom-start' onChangeOpen={(open) => open && setDraft(applied)}>
+      <Popover placement='bottom-start' onChangeOpen={(open) => open && setDraft(applied)}>
         <PopoverAnchor>
           <TextField>
             <TextFieldInput type='search' aria-label='Search pull requests' placeholder='Search pull requests' />
@@ -467,7 +467,7 @@ export default function FiltersAnchoredToASearchField() {
             </PopoverTrigger>
           </TextField>
         </PopoverAnchor>
-        <PopoverContent aria-labelledby={titleId}>
+        <PopoverContent role='dialog' aria-labelledby={titleId}>
           <div style={{ display: 'grid', gap: 'var(--spacing-8)', minWidth: 240 }}>
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--spacing-8)' }}>
               <Text id={titleId} size={3} fontWeight={600}>Status</Text>
@@ -582,13 +582,13 @@ export default function LinkError() {
         borderRadius: 'var(--radius-5)',
       }}
     >
-      <Popover role='dialog' placement='bottom-start' open={open} onChangeOpen={changeOpen}>
+      <Popover placement='bottom-start' open={open} onChangeOpen={changeOpen}>
         <PopoverTrigger asChild>
           <Button square aria-label='Insert link' variant='secondary' appearance='ghost' style={{ flexShrink: 0 }}>
             <Icon><LinkIcon /></Icon>
           </Button>
         </PopoverTrigger>
-        <PopoverContent aria-label='Insert link'>
+        <PopoverContent role='dialog' aria-label='Insert link'>
           <form noValidate onSubmit={onSubmit} style={{ display: 'grid', gap: 'var(--spacing-3)', width: 280 }}>
             <Label htmlFor={fieldId}>Link address</Label>
             <TextField size='sm'>
@@ -742,11 +742,11 @@ export default function NestedPopover() {
   };
 
   return (
-    <Popover role='dialog' placement='bottom-start'>
+    <Popover placement='bottom-start'>
       <PopoverTrigger asChild>
         <Button variant='secondary' appearance='ghost'>Filters · {label}</Button>
       </PopoverTrigger>
-      <PopoverContent aria-label='Filters'>
+      <PopoverContent role='dialog' aria-label='Filters'>
         <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--spacing-6)' }}>
           <Text size={3}>Label</Text>
           <Popover placement='right-start' open={labelOpen} onChangeOpen={setLabelOpen}>
@@ -797,11 +797,11 @@ const webhook = 'https://hooks.northwind.dev/integrations/v2/workspaces/8f3a9c1e
 
 export default function LongContent() {
   return (
-    <Popover role='dialog'>
+    <Popover>
       <PopoverTrigger asChild>
         <Button variant='secondary' appearance='ghost'>Webhook URL</Button>
       </PopoverTrigger>
-      <PopoverContent aria-label='Webhook URL'>
+      <PopoverContent role='dialog' aria-label='Webhook URL'>
         <div style={{ display: 'grid', gap: 'var(--spacing-2)', maxWidth: 'min(320px, calc(100vw - 48px))' }}>
           <Text size={2} style={{ color: 'var(--label-secondary)' }}>Events are sent to</Text>
           <Text size={3} style={{ overflowWrap: 'anywhere', fontFamily: 'monospace' }}>{webhook}</Text>

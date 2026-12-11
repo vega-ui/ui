@@ -8,6 +8,7 @@ import { useId, type ReactNode } from 'react';
 
 interface MyProgressProps extends ProgressProps {
   label: ReactNode
+  valueText?: string
 }
 
 export function MyProgress({ label, valueText, ...props }: MyProgressProps) {
@@ -19,7 +20,7 @@ export function MyProgress({ label, valueText, ...props }: MyProgressProps) {
         <Text id={labelId} size={2} fontWeight={500}>{label}</Text>
         <Text size={2} style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>{valueText}</Text>
       </div>
-      <Progress valueText={valueText} aria-labelledby={labelId} {...props}>
+      <Progress aria-valuetext={valueText} aria-labelledby={labelId} {...props}>
         <ProgressTrack />
       </Progress>
     </div>

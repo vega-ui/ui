@@ -25,7 +25,7 @@ export interface TimeFieldProps extends Omit<TextFieldProps, 'defaultValue'> {
 
   /**
    * Time format used for input masking and parsing, in the notation of
-   * Unicode date patterns like `DateTimeField.timeFormat`.
+   * Unicode date patterns like `DateTimeField.format`.
    *
    * Examples:
    * - "HH:mm" — hours and minutes.
@@ -46,14 +46,25 @@ export interface TimeFieldProps extends Omit<TextFieldProps, 'defaultValue'> {
   max?: string
 
   /**
-   * Step of ArrowUp / ArrowDown on the minutes or seconds under the caret,
-   * wrapping around the segment's range. Like a native `<input type="time">`
-   * with `step`, the hours always move by one. A step past `min` or `max`
-   * stops at the bound. `0` turns arrow stepping off.
+   * Step of the time in seconds, counted from `min` (from midnight without
+   * it), like the `step` of a native `<input type="time">`: a time off the
+   * step makes the input invalid (`stepMismatch`). ArrowUp / ArrowDown move
+   * the segment under the caret to its next value on the step, wrapping
+   * around its range: the minutes by `step / 60` when that divides an hour
+   * (900 by 15), the hours by `step / 3600` when that divides a day (7200 by
+   * 2), the seconds by `step` when it divides a minute (30); a segment the
+   * step passes only in whole larger units stays put (60 keeps the seconds),
+   * and any other step (90) moves by one. The wheels offer the same values.
+   * A step past `min` or `max` stops at the bound. `'any'` takes every
+   * second, and a step that is not positive works as the default. The
+   * seconds are typed only with `format="HH:mm:ss"`; with `HH:mm` they stay
+   * `00`, so a step that is not a whole number of minutes makes some times
+   * invalid.
    *
-   * Defaults to `1`.
+   * Defaults to `60`, or to `1` with `format="HH:mm:ss"`: a native input
+   * shows the seconds when its step is below a minute.
    */
-  step?: number
+  step?: number | 'any'
 
   /**
    * Disables the field like a native `disabled` input: the input, the trigger
@@ -80,7 +91,7 @@ export const TimeField: FC<TimeFieldProps> = ({
   format = 'HH:mm',
   min,
   max,
-  step = 1,
+  step,
   disabled,
   readOnly,
   value,
