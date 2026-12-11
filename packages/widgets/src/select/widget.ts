@@ -3,7 +3,6 @@ import {
   Action,
   browser,
   collection,
-  command,
   controlled,
   defineWidget,
   focus,
@@ -21,27 +20,27 @@ import {
   pointer,
   Result,
   roving,
+  selection,
+  SelectionMode,
   state,
   Step,
   timer,
   typeahead,
   TYPEAHEAD,
 } from '@vega-ui/core'
-import { activeIdOf, entries, keysOf, ListboxEntry, ListboxValue, optionInvariants, optionPart, valueOf } from '../listbox'
+import { activeIdOf, announcing, entries, filling, HIDDEN, ListboxEntry, ListboxSelected, optionInvariants, optionPart, passingFocus, selectedKeys, valueOf, valuesOf } from '../listbox'
 
 export const COMBOBOX = 'combobox'
 export const LISTBOX = 'listbox'
 
-export const FOCUS_COMBOBOX = command('focusCombobox')
-
 export const selectShape = state({
-  options: { items: [] as readonly ListboxEntry[], disabled: false, readOnly: false, typeahead: true },
-  owns: { value: controlled(null as ListboxValue | null), active: controlled(null as string | null), open: controlled(false) },
+  options: { items: [] as readonly ListboxEntry[], mode: 'single' as SelectionMode, disabled: false, readOnly: false, typeahead: true },
+  owns: { value: controlled(null as ListboxSelected), active: controlled(null as string | null), open: controlled(false) },
   follows: ['disabled', 'readOnly'],
-  internal: { typed: internal(''), moved: internal(false) },
+  internal: { anchor: internal(null as string | null), typed: internal(''), moved: internal(false) },
   observes: { shown: matching(LISTBOX, ':popover-open') },
   collection: (options) => entries.of(options.items),
-  parts: [COMBOBOX, LISTBOX],
+  parts: [COMBOBOX, LISTBOX, HIDDEN],
 })
 
 type SelectSnapshot = typeof selectShape.__snapshot
@@ -54,15 +53,15 @@ const FOCUS = [act.focusPart(COMBOBOX)]
 
 export const isShown = (state: SelectSnapshot) => state.shown
 
-const selectedKey = (state: SelectSnapshot) => (state.value === null ? null : (keysOf(state, state.value)[0] ?? null))
+const selected = selectedKeys(selectShape.value)
 
 const navigable = (state: SelectSnapshot, key: string | null | undefined): key is string => collection.has(state.collection, key) && collection.isNavigable(state.collection, key)
 
 const activate = (state: SelectSnapshot, at: string | null) => selectShape.moved.set(selectShape.active.set(state, at), false)
 
 const startAt = (state: SelectSnapshot) => {
-  const selected = selectedKey(state)
-  return selected !== null && navigable(state, selected) ? selected : collection.first(state.collection)
+  const keys = selected.get(state)
+  return state.collection.order.find((key) => keys.includes(key) && navigable(state, key)) ?? collection.first(state.collection)
 }
 
 const opened = (state: SelectSnapshot, at = startAt(state), before: readonly Action<string, typeof COMBOBOX | typeof LISTBOX>[] = []) =>
@@ -74,14 +73,14 @@ const pick = (state: SelectSnapshot, key: string) => selectShape.value.set(state
 
 const search = typeahead({ active: selectShape.active, typed: selectShape.typed, strategy: 'activedescendant', enabled: selectShape.options.typeahead })
 
+const emptyOf = (state: SelectSnapshot) => (state.options.mode === 'multiple' ? [] : null)
+
 const onReset = listening<SelectSnapshot>([browser.reset], (state, input) => {
   if (!input.is(browser.reset)) return undefined
-  if (state.options.value !== undefined) return keep(state)
 
-  return keep(selectShape.value.set(state, state.options.defaultValue ?? null))
+  const reset = state.options.value === undefined ? selectShape.value.set(state, state.options.defaultValue ?? emptyOf(state)) : state
+  return keep(reset, [act.restoreValues(HIDDEN, valuesOf(reset.value).map(String))])
 })
-
-const onCommand: Step<SelectSnapshot> = (state, input) => (input.is(FOCUS_COMBOBOX) ? keep(state, FOCUS) : undefined)
 
 const whenEnabled: Step<SelectSnapshot> = (state, input) => {
   if (input.is(timer(TYPEAHEAD))) return undefined
@@ -148,6 +147,25 @@ const whileOpen = listening<SelectSnapshot>([key.with(nav.backward, mod.alt), ke
   return undefined
 })
 
+const choosing = selection({
+  value: selected,
+  active: selectShape.active,
+  anchor: selectShape.anchor,
+  mode: selectShape.options.mode,
+  strategy: 'activedescendant',
+  keys: [key.space, key.enter],
+  unselectAll: true,
+})
+
+const whileOpenMultiple = listening<SelectSnapshot>([key.with(nav.backward, mod.alt), key.tab, key.with(key.tab, mod.shift), ...choosing.listens], (state, input) => {
+  if (state.options.mode !== 'multiple' || !state.shown) return undefined
+  if (input.is(key.with(nav.backward, mod.alt))) return handled(closed(state), HIDE)
+  if (input.is(key.tab) || input.is(key.with(key.tab, mod.shift))) return keep(closed(state), HIDE)
+  if (input.is(pointer.press)) return choosing(state, input) ?? keep(state)
+
+  return choosing(state, input)
+})
+
 const byKeyboard = (step: Step<SelectSnapshot>) => listening<SelectSnapshot>(step.listens ?? [], (state, input) => {
   const result: Result<SelectSnapshot> | undefined = step(state, input)
   if (!result || input.type === 'pointer' || result.state.active === state.active) return result
@@ -160,13 +178,15 @@ export const selectWidget = defineWidget({
 
   step: [
     onReset,
-    onCommand,
+    passingFocus(COMBOBOX),
     followOpen,
     onToggle,
     whenEnabled,
+    filling(selected),
     pressCombobox,
     whileClosed,
-    whileOpen,
+    announcing(whileOpenMultiple),
+    announcing(whileOpen),
     byKeyboard(roving({ active: selectShape.active, strategy: 'activedescendant', hover: true, page: 10, pageIn: LISTBOX })),
     byKeyboard(search),
   ],
@@ -186,8 +206,8 @@ export const selectWidget = defineWidget({
       }),
     ),
     listbox: selectShape.part(
-      (state) => [idOf(state, LISTBOX)] as const,
-      ([id]) => ({ id, role: 'listbox' }),
+      (state) => [idOf(state, LISTBOX), state.options.mode] as const,
+      ([id, mode]) => ({ id, role: 'listbox', 'aria-multiselectable': mode === 'multiple' || undefined }),
     ),
     option: optionPart,
   },

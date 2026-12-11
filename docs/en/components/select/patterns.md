@@ -324,7 +324,7 @@ export default function RichOptionContent() {
 When to use:
 
 - the selected value should be submitted through normal form mechanisms
-- the integration relies on `FormData`
+- the integration relies on `FormData` or listens to `change` on the form
 
 Composition notes:
 

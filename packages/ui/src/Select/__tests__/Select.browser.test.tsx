@@ -1,9 +1,9 @@
-import { ComponentProps, FC, FormEvent, Profiler, PropsWithChildren, StrictMode } from 'react';
+import { ComponentProps, FC, FormEvent, Profiler, PropsWithChildren, ReactNode, StrictMode } from 'react';
 import { afterEach, beforeEach, describe, expect, it, onTestFinished, vi } from 'vitest';
 import { cleanup, fireEvent, render, type RenderResult } from '@testing-library/react';
 import { server, userEvent } from 'vitest/browser';
 
-import { Select } from '../Select';
+import { Select, SelectProps } from '../Select';
 import { ChevronDownIcon } from '@vega-ui/icons';
 import {
   SelectCombobox,
@@ -14,6 +14,7 @@ import {
   SelectValue,
 } from '../components';
 import { useSelectContext } from '../contexts';
+import { ListboxGroup } from '../../Listbox';
 
 afterEach(cleanup);
 
@@ -55,6 +56,20 @@ const SelectTest: FC<ComponentProps<typeof Select>> = (props) => {
     </Select>
   );
 };
+
+const MultipleTest: FC<SelectProps<string, true> & { required?: boolean; summary?: ReactNode }> = ({ required, summary, ...props }) => (
+  <Select data-testid={TESTID_ROOT} multiple {...props}>
+    <SelectHiddenSelect data-testid={TESTID_HIDDEN_SELECT} name={NAME} required={required} />
+    <SelectCombobox data-testid={TESTID_COMBOBOX} aria-label='Cities'>
+      <SelectValue data-testid={TESTID_VALUE} placeholder={PLACEHOLDER}>{summary}</SelectValue>
+    </SelectCombobox>
+    <SelectListbox data-testid={TESTID_LISTBOX}>
+      <SelectOption value={VALUE_MOSCOW}>{LABEL_MOSCOW}</SelectOption>
+      <SelectOption value={VALUE_SPB}>{LABEL_SPB}</SelectOption>
+      <SelectOption value={VALUE_NSK}>{LABEL_NSK}</SelectOption>
+    </SelectListbox>
+  </Select>
+);
 
 const FormTest: FC<PropsWithChildren<{ onSubmit: (data: Record<string, string>) => void }>> = ({ onSubmit, children }) => {
   const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
@@ -212,6 +227,191 @@ describe('Select', () => {
       })
     })
     
+    describe('native events', () => {
+      const listen = (select: HTMLSelectElement, log: string[]) => {
+        for (const type of ['input', 'change']) select.addEventListener(type, (event) => log.push(`${type}:${select.value}:${event.bubbles}`));
+      };
+
+      it('fires input and then change on the hidden select once after onChangeValue when the user picks, with the new value, reaching onChange of the root and the form', async () => {
+        const log: string[] = [];
+        const r = render(
+          <form data-testid={FORM_TESTID} onChange={(event) => log.push(`form:${(event.target as HTMLSelectElement).value}`)}>
+            <SelectTest
+              defaultValue={VALUE_MOSCOW}
+              onChangeValue={(value) => log.push(`value:${value}`)}
+              onChange={(event) => log.push(`root:${(event.target as HTMLSelectElement).value}`)}
+            />
+          </form>
+        );
+        listen(getHiddenSelect(r), log);
+
+        await openByClick(r);
+        await userEvent.click(getOptionByName(r, LABEL_SPB));
+        await toBeClosed(r);
+
+        expect(log).toEqual([`value:${VALUE_SPB}`, `input:${VALUE_SPB}:true`, `change:${VALUE_SPB}:true`, `root:${VALUE_SPB}`, `form:${VALUE_SPB}`]);
+        expect(new FormData(r.getByTestId(FORM_TESTID) as HTMLFormElement).get(NAME)).toBe(VALUE_SPB);
+      });
+
+      it('fires no events when the parent, a form reset or the context changes the value, like a script', async () => {
+        const log: string[] = [];
+        const Pick = () => {
+          const { changeValue } = useSelectContext();
+          return <button type='button' onClick={() => changeValue(VALUE_NSK)}>Pick</button>;
+        };
+        const EventsTest: FC<ComponentProps<typeof Select>> = (props) => (
+          <form data-testid={FORM_TESTID}>
+            <Select {...props}>
+              <SelectHiddenSelect data-testid={TESTID_HIDDEN_SELECT} name={NAME} />
+              <SelectCombobox data-testid={TESTID_COMBOBOX} aria-label='City'><SelectValue /></SelectCombobox>
+              <Pick />
+              <SelectListbox data-testid={TESTID_LISTBOX}>
+                <SelectOption value={VALUE_MOSCOW}>{LABEL_MOSCOW}</SelectOption>
+                <SelectOption value={VALUE_SPB}>{LABEL_SPB}</SelectOption>
+                <SelectOption value={VALUE_NSK}>{LABEL_NSK}</SelectOption>
+              </SelectListbox>
+            </Select>
+          </form>
+        );
+        const r = render(<EventsTest defaultValue={VALUE_MOSCOW} />);
+        listen(getHiddenSelect(r), log);
+
+        await userEvent.click(r.getByRole('button', { name: 'Pick' }));
+        await expect.poll(() => getHiddenSelect(r).value).toBe(VALUE_NSK);
+
+        (r.getByTestId(FORM_TESTID) as HTMLFormElement).reset();
+        await expect.poll(() => getHiddenSelect(r).value).toBe(VALUE_MOSCOW);
+
+        cleanup();
+        const controlled = render(<EventsTest value={VALUE_MOSCOW} />);
+        listen(getHiddenSelect(controlled), log);
+        controlled.rerender(<EventsTest value={VALUE_SPB} />);
+        await expect.poll(() => getHiddenSelect(controlled).value).toBe(VALUE_SPB);
+
+        expect(log).toEqual([]);
+      });
+
+      it('follows a value the browser fills into the hidden select, as autofill does, matching the labels it mirrors and calling onChangeValue once', async () => {
+        const onChangeValue = vi.fn();
+        const r = render(<SelectTest onChangeValue={onChangeValue} />);
+        const hidden = getHiddenSelect(r);
+        await expect.poll(() => Array.from(hidden.options, (option) => option.text)).toEqual(['', LABEL_MOSCOW, LABEL_SPB, LABEL_NSK]);
+
+        hidden.value = VALUE_NSK;
+        hidden.dispatchEvent(new Event('input', { bubbles: true, composed: true }));
+        hidden.dispatchEvent(new Event('change', { bubbles: true }));
+
+        await expect.element(getValue(r)).toHaveTextContent(LABEL_NSK);
+        expect(onChangeValue).toHaveBeenCalledExactlyOnceWith(VALUE_NSK);
+        expect(hidden.value).toBe(VALUE_NSK);
+      });
+
+      it('fires the events for a parent that keeps its value and then returns the hidden select to it, like a controlled native select', async () => {
+        const log: string[] = [];
+        const r = render(<SelectTest value={VALUE_MOSCOW} onChangeValue={vi.fn()} />);
+        listen(getHiddenSelect(r), log);
+
+        await openByClick(r);
+        await userEvent.click(getOptionByName(r, LABEL_SPB));
+        await toBeClosed(r);
+
+        expect(log).toEqual([`input:${VALUE_SPB}:true`, `change:${VALUE_SPB}:true`]);
+        expect(getHiddenSelect(r).value).toBe(VALUE_MOSCOW);
+      });
+    });
+
+    describe('multiple', () => {
+      const selectedOf = (r: RenderResult) => Array.from(getHiddenSelect(r).selectedOptions, (option) => option.value);
+
+      it('toggles options with the pointer and Space, staying open, and closes on Escape and Tab without toggling', async () => {
+        const changes: string[][] = [];
+        const r = render(<><MultipleTest onChangeValue={(value) => changes.push(value)} /><button tabIndex={0}>after</button></>);
+
+        await openByClick(r);
+        await expect.element(getListbox(r)).toHaveAttribute('aria-multiselectable', 'true');
+        await userEvent.click(getOptionByName(r, LABEL_MOSCOW));
+        await userEvent.click(getOptionByName(r, LABEL_NSK));
+        await toBeActive(r, LABEL_NSK);
+        await userEvent.keyboard('{ArrowUp} ');
+        await toBeOpened(r);
+
+        expect(changes).toEqual([[VALUE_MOSCOW], [VALUE_MOSCOW, VALUE_NSK], [VALUE_MOSCOW, VALUE_NSK, VALUE_SPB]]);
+        await expect.element(getOptionByName(r, LABEL_SPB)).toHaveAttribute('aria-selected', 'true');
+
+        await userEvent.keyboard('{Escape}');
+        await toBeClosed(r);
+        await userEvent.keyboard('{ArrowDown}');
+        await toBeActive(r, LABEL_MOSCOW);
+        await userEvent.keyboard('{Tab}');
+        await toBeClosed(r);
+        await expect.element(r.getByRole('button', { name: 'after' })).toHaveFocus();
+
+        expect(changes).toHaveLength(3);
+        expect(selectedOf(r)).toEqual([VALUE_MOSCOW, VALUE_SPB, VALUE_NSK]);
+      });
+
+      it('submits every selected value, is invalid while required and empty, and restores the default value on a form reset', async () => {
+        const r = render(
+          <form data-testid={FORM_TESTID}>
+            <MultipleTest required defaultValue={[VALUE_SPB]} />
+          </form>
+        );
+        const form = () => r.getByTestId(FORM_TESTID) as HTMLFormElement;
+
+        await openByClick(r);
+        await userEvent.click(getOptionByName(r, LABEL_NSK));
+        await expect.poll(() => new FormData(form()).getAll(NAME)).toEqual([VALUE_SPB, VALUE_NSK]);
+        expect(getHiddenSelect(r).validity.valueMissing).toBe(false);
+
+        await userEvent.click(getOptionByName(r, LABEL_SPB));
+        await userEvent.click(getOptionByName(r, LABEL_NSK));
+        await expect.poll(() => new FormData(form()).getAll(NAME)).toEqual([]);
+        expect(getHiddenSelect(r).validity.valueMissing).toBe(true);
+
+        form().reset();
+        await expect.element(getOptionByName(r, LABEL_SPB)).toHaveAttribute('aria-selected', 'true');
+        await expect.poll(() => new FormData(form()).getAll(NAME)).toEqual([VALUE_SPB]);
+      });
+
+      it('fires onChangeValue and then one input and change pair per toggle, per Shift step and for Mod+A', async () => {
+        const log: string[] = [];
+        const r = render(
+          <form onChange={() => log.push('form')}>
+            <MultipleTest onChangeValue={(value) => log.push(`value:${value}`)} />
+          </form>
+        );
+        for (const type of ['input', 'change']) getHiddenSelect(r).addEventListener(type, () => log.push(`${type}:${selectedOf(r)}`));
+
+        await openByClick(r);
+        await userEvent.keyboard(' ');
+        await userEvent.keyboard('{Shift>}{ArrowDown}{/Shift}');
+        await userEvent.keyboard('{Control>}a{/Control}');
+
+        const all = [VALUE_MOSCOW, VALUE_SPB, VALUE_NSK].join(',');
+        expect(log).toEqual([
+          `value:${VALUE_MOSCOW}`, `input:${VALUE_MOSCOW}`, `change:${VALUE_MOSCOW}`, 'form',
+          `value:${VALUE_MOSCOW},${VALUE_SPB}`, `input:${VALUE_MOSCOW},${VALUE_SPB}`, `change:${VALUE_MOSCOW},${VALUE_SPB}`, 'form',
+          `value:${all}`, `input:${all}`, `change:${all}`, 'form',
+        ]);
+      });
+
+      it('shows the summary the user passes to SelectValue once something is selected, and the placeholder before', async () => {
+        const Summary = () => {
+          const { value } = useSelectContext();
+          return <>{`${Array.isArray(value) ? value.length : 0} selected`}</>;
+        };
+        const r = render(<MultipleTest summary={<Summary />} />);
+
+        await expect.element(getValue(r)).toHaveTextContent(PLACEHOLDER);
+
+        await openByClick(r);
+        await userEvent.click(getOptionByName(r, LABEL_MOSCOW));
+        await userEvent.click(getOptionByName(r, LABEL_NSK));
+
+        await expect.element(getValue(r)).toHaveTextContent('2 selected');
+      });
+    });
+
     describe('disabled', () => {
       let r: RenderResult;
       
@@ -245,6 +445,29 @@ describe('Select', () => {
   });
   
   describe('Edge Cases', () => {
+    it('skips and never picks the options of a disabled group', async () => {
+      const onChangeValue = vi.fn();
+      const r = render(
+        <Select onChangeValue={onChangeValue}>
+          <SelectCombobox data-testid={TESTID_COMBOBOX} aria-label='City'><SelectValue /></SelectCombobox>
+          <SelectListbox data-testid={TESTID_LISTBOX}>
+            <SelectOption value={VALUE_MOSCOW}>{LABEL_MOSCOW}</SelectOption>
+            <ListboxGroup aria-label='North' disabled>
+              <SelectOption value={VALUE_SPB}>{LABEL_SPB}</SelectOption>
+            </ListboxGroup>
+            <SelectOption value={VALUE_NSK}>{LABEL_NSK}</SelectOption>
+          </SelectListbox>
+        </Select>
+      );
+
+      await openByClick(r);
+      await userEvent.click(getOptionByName(r, LABEL_SPB), { force: true });
+      expect(onChangeValue).not.toHaveBeenCalled();
+
+      await userEvent.keyboard('{Home}{ArrowDown}');
+      await toBeActive(r, LABEL_NSK);
+    });
+
     it('clears the value from a part of the user through the context and leaves it to a controlling parent', async () => {
       const onChangeValue = vi.fn();
       const Clear = () => {

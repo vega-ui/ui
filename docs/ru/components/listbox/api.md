@@ -29,7 +29,11 @@
 
 ### ListboxGroup
 
-Группирует связанные варианты, как нативный `optgroup`. Назовите группу через `aria-labelledby`, указывающий на ваш заголовок, или через `aria-label`.
+Группирует связанные варианты, как нативный `optgroup`. Назовите группу через `aria-labelledby`, указывающий на ваш заголовок, или через `aria-label`. `disabled` отключает все варианты группы, как отключённый `optgroup`: клавиатура, typeahead и `Ctrl+A` их пропускают, а клик ничего не делает. `useListboxContext().disabled` по-прежнему сообщает состояние списка.
+
+### ListboxHiddenSelect
+
+Визуально скрытый нативный `<select>` с выбором для форм. Принимает атрибуты нативного `select` (`name`, `required`, `form`, `autoComplete`), становится `multiple` вместе со списком и отключается вместе с ним. Выбор пользователя, кликом или с клавиатуры, выбирает в нём новые варианты и вызывает `input`, а затем `change`, после `onChangeValue`; без `multiple` их вызывает каждое движение клавиатуры, как в `select` с `size`. Родитель, который сохраняет свой `value`, всё равно получает события, а скрытый select возвращается к его значению, как контролируемый нативный `select`. В нём есть вариант с подписью и `disabled` каждого `ListboxOption`, поэтому автозаполнение браузера может заполнить его по значению или по подписи; список принимает заполненные значения доступных вариантов и вызывает `onChangeValue`, не вызывая события повторно.
 
 ### `ListboxOption`
 
@@ -51,16 +55,24 @@
 <!-- AUTO-GENERATED:PART_API:ListboxGroup:start -->
 | Проп | Тип | По умолчанию | Обязательный | Описание |
 | --- | --- | --- | --- | --- |
+| `disabled` | `boolean` | `false` | Нет | Отключает все опции группы, как `disabled` у нативного `optgroup`. |
 | `ref` | `Ref<HTMLDivElement>` | — | Нет | Ref, передаваемый на элемент группы. |
 
 Также принимает все атрибуты `<div>`.
 <!-- AUTO-GENERATED:PART_API:ListboxGroup:end -->
+
+### `ListboxHiddenSelect`
+
+<!-- AUTO-GENERATED:PART_API:ListboxHiddenSelect:start -->
+Также принимает все атрибуты `<select>`.
+<!-- AUTO-GENERATED:PART_API:ListboxHiddenSelect:end -->
 
 ## Типы
 
 - `ListboxProps<V, M>`: `V` — тип значений, `M` равен `true` при `multiple`
 - `ListboxOptionProps<V>`
 - `ListboxGroupProps`
+- `ListboxHiddenSelectProps`
 - `ListboxValue<V, M>`
 
 ## Модель состояния

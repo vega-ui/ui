@@ -81,17 +81,17 @@ When to use:
 Composition notes:
 
 - keep the value in state with `value` and `onChangeValue`
-- render one `<input type='hidden'>` per selected value with the field `name`
-- restore the initial state in the form `onReset`, because the list does not listen to the form
+- put `ListboxHiddenSelect` with the field `name` inside the list
+- restore the initial state in the form `onReset`, because the list keeps its selection on a reset
 
 Trade-offs:
 
-- the form reads the same state the list shows, so the two cannot drift apart
-- every list in a form needs this wiring; for a compact field that submits by itself, use [Select](../select/) with `SelectHiddenSelect`
+- the hidden select holds the same values the list shows, and a choice fires `input` and `change` on it for form libraries
+- the reset needs state; for a compact field that restores its default by itself, use [Select](../select/) with `SelectHiddenSelect`
 
 <!-- example: listbox/listbox-in-form.tsx -->
 ```tsx
-import { Button, Listbox, ListboxOption, Text } from '@vega-ui/react';
+import { Button, Listbox, ListboxHiddenSelect, ListboxOption, Text } from '@vega-ui/react';
 import { FormEvent, useId, useState } from 'react';
 
 const initialChannels = ['email'];
@@ -120,14 +120,12 @@ export default function ListboxInForm() {
     >
       <Text id={labelId} size={3} fontWeight={500}>Notify me about new orders by</Text>
       <Listbox aria-labelledby={labelId} multiple value={channels} onChangeValue={setChannels} style={{ border: '1px solid var(--separator-opaque)' }}>
+        <ListboxHiddenSelect name='channel' />
         <ListboxOption value='email'>Email</ListboxOption>
         <ListboxOption value='sms'>SMS</ListboxOption>
         <ListboxOption value='push'>Push notification</ListboxOption>
         <ListboxOption value='slack'>Slack</ListboxOption>
       </Listbox>
-      {channels.map((channel) => (
-        <input key={channel} type='hidden' name='channel' value={channel} />
-      ))}
       <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 'var(--spacing-4)', marginBlockStart: 'var(--spacing-9)' }}>
         <Button type='reset' variant='secondary' appearance='ghost'>Reset</Button>
         <Button type='submit'>Save</Button>

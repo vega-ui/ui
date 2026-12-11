@@ -1,4 +1,6 @@
-import { AnyShape, Browser, collection, Collection, Entry, Field, Identified, idOf, Invariant, Part, source, TYPEAHEAD } from '@vega-ui/core'
+import { act, AnyShape, Browser, collection, Collection, Entry, Field, focus, Identified, idOf, Invariant, keep, listening, Part, SelectionMode, source, Step, text, TYPEAHEAD } from '@vega-ui/core'
+
+export const HIDDEN = 'hidden'
 
 export type ListboxValue = string | number
 export type ListboxSelected = ListboxValue | null | readonly ListboxValue[]
@@ -70,6 +72,22 @@ export const optionDataOf = (state: ListboxState, key: string) => {
 
 export const valueOf = (state: ListboxState, key: string) => optionDataOf(state, key)?.value
 
+export const sameSelected = (previous: ListboxSelected, next: ListboxSelected) => {
+  if (previous === next) return true
+  if (previous == null || next == null || typeof previous !== 'object' || typeof next !== 'object') return false
+  return previous.length === next.length && previous.every((value, position) => value === next[position])
+}
+
+export const selectedKeys = <State extends ListboxState & { readonly options: { readonly mode: SelectionMode } }>(value: Field<State, ListboxSelected>): Field<State, readonly string[]> => ({
+  name: 'value',
+  get: (state) => valuesOf(state.value).flatMap((selected) => keysOf(state, selected)),
+  set: (state, keys) => {
+    const values = [...new Set(keys.map((key) => valueOf(state, key)).filter((selected): selected is ListboxValue => selected !== undefined))]
+    const next = state.options.mode === 'single' ? (values[0] ?? null) : values
+    return sameSelected(state.value, next) ? state : value.set(state, next)
+  },
+})
+
 export const isSelected = (state: ListboxState, key: string, data: ListboxOptionData | undefined = optionDataOf(state, key)) => data !== undefined && valuesOf(state.value).includes(data.value)
 
 export const activeIdOf = (state: ListboxState) => (state.active !== null && collection.has(state.collection, state.active) ? idOf(state, 'option', state.active) : null)
@@ -101,4 +119,29 @@ export const optionInvariants = <State extends ListboxState & { readonly typed: 
     check: (state) => state.typed === '' || state.timers.has(TYPEAHEAD),
     repair: (state) => fields.typed.set(state, ''),
   },
+})
+
+export const announcing = <State extends ListboxState, PartName extends string>(step: Step<State, string, PartName>): Step<State, string, PartName | typeof HIDDEN> => listening<State, string, PartName | typeof HIDDEN>(step.listens ?? [], (state, input) => {
+  const result = step(state, input)
+  if (!result || result.state.value === state.value) return result
+
+  return { ...result, actions: [...result.actions, act.selectValues(HIDDEN, valuesOf(result.state.value).map(String))] }
+})
+
+export const passingFocus = <State extends ListboxState, PartName extends string>(part: PartName): Step<State, string, PartName> => listening([focus.enter, focus.move], (state, input) => {
+  if (input.part !== HIDDEN) return undefined
+  if (!input.is(focus.enter) && !input.is(focus.move)) return undefined
+
+  return keep(state, [act.focusPart(part)])
+})
+
+const enabledKeyOf = (state: ListboxState, value: string) => state.options.items.find(({ data }) => data.disabled !== true && String(data.value) === value)?.key
+
+export const filling = <State extends ListboxState>(selected: Field<State, readonly string[]>): Step<State, string> => listening([text.change], (state, input) => {
+  if (!input.is(text.change) || input.part !== HIDDEN) return undefined
+
+  const keys = (input.values ?? []).map((value) => enabledKeyOf(state, value)).filter((key): key is string => key !== undefined)
+  if (keys.length === 0) return keep(state)
+
+  return keep(selected.set(state, keys))
 })

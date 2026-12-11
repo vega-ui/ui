@@ -11,7 +11,7 @@
 ## Импорт
 
 ```tsx
-import { Listbox, ListboxGroup, ListboxOption, type ListboxGroupProps, type ListboxOptionProps, type ListboxProps, type ListboxValue } from '@vega-ui/react';
+import { Listbox, ListboxGroup, ListboxHiddenSelect, ListboxOption, type ListboxGroupProps, type ListboxHiddenSelectProps, type ListboxOptionProps, type ListboxProps, type ListboxValue } from '@vega-ui/react';
 ```
 
 ## Экспортируемые типы
@@ -19,6 +19,7 @@ import { Listbox, ListboxGroup, ListboxOption, type ListboxGroupProps, type List
 - `ListboxProps`
 - `ListboxOptionProps`
 - `ListboxGroupProps`
+- `ListboxHiddenSelectProps`
 - `ListboxValue`
 
 ## Базовое использование
@@ -61,7 +62,7 @@ export default function BasicUsage() {
 ## Пограничные случаи
 
 - `value={null}` очищает контролируемый список с одиночным выбором, а `undefined` делает его неконтролируемым.
-- Отключённый список отключает все свои варианты, каким бы ни был их собственный `disabled`.
+- Отключённый список отключает все свои варианты, каким бы ни был их собственный `disabled`, а отключённая `ListboxGroup` — все варианты внутри неё.
 - Варианты читаются из DOM при каждом нажатии клавиши, поэтому фильтрация и добавление не требуют регистрации.
 - Высота задаётся обычным CSS на списке, и он прокручивается сам.
 

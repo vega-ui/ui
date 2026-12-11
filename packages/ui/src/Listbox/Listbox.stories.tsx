@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Listbox } from './Listbox';
-import { ListboxGroup, ListboxOption } from './components';
+import { ListboxGroup, ListboxHiddenSelect, ListboxOption } from './components';
 import { OptionSize } from '../Option';
 import { Text } from '../Text';
 
@@ -14,7 +14,7 @@ const REGIONS = [
 const meta = {
   title: 'Form/Selectors/Listbox',
   component: Listbox,
-  subcomponents: { ListboxOption, ListboxGroup },
+  subcomponents: { ListboxOption, ListboxGroup, ListboxHiddenSelect },
   parameters: { layout: 'centered' },
   tags: ['autodocs'],
   argTypes: {

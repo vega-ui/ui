@@ -31,11 +31,14 @@
 
 - The list renders `role='listbox'` and `aria-activedescendant`, and `aria-multiselectable` with `multiple`.
 - Options render `role='option'` with `aria-selected`, and `aria-disabled` when unavailable.
-- Groups render `role='group'`.
+- Groups render `role='group'`, and `aria-disabled` with `disabled`.
 
 ## Form Semantics
 
-- `Listbox` does not submit a value in a form. Keep the value in state and send it yourself, or use [Select](../select/) with `SelectHiddenSelect`.
+- `ListboxHiddenSelect` submits the selection under `name` and takes `required`. It is hidden from screen readers and out of the tab order; when an invalid form focuses it, the focus moves to the list.
+- A choice of the user fires `input` and `change` on the hidden select, like on a native `select`, so React `onChange` on the form fires. A change through `value`, `useListboxContext().changeValue` or a form reset fires nothing, like a property set by a script.
+- The list keeps its selection on a form reset: restore your state in `onReset` on the form.
+- With an `autoComplete`, browser autofill can fill the hidden select: it holds an option with the label and the `disabled` of every option, the list takes the filled values of enabled options and calls `onChangeValue`. Checked in Chromium; Firefox and Safari are not verified.
 
 ## Accessibility Risks
 

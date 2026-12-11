@@ -77,6 +77,7 @@ Groups related options like a native `optgroup` and renders `role="group"`.
 - Place it inside `ComboboxListbox` and put `ListboxOption` children in it
 - Name it with `aria-labelledby` pointing to your heading, or with `aria-label`
 - Leave out a group when filtering removes all its options
+- `disabled` disables every option inside it and renders `aria-disabled` on the group
 
 ### Field content outside the root
 

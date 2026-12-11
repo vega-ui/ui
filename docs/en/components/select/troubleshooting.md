@@ -315,3 +315,21 @@ Too much behavior was pushed into custom wrappers instead of the shipped parts.
 - return to the standard composition first
 - reintroduce custom wrappers only where the built-in parts are insufficient
 - use `useSelectContext` only for advanced cases
+
+## Switching `multiple` Breaks The Select
+
+### Symptom
+
+After `multiple` changes on a mounted select, the trigger or the submitted value looks wrong, or `onChangeValue` gets a value of the other shape.
+
+### Likely Cause
+
+The value keeps the shape of the old mode: a single value where the select now expects an array, or the other way round.
+
+### How To Verify
+
+- log the value right after `multiple` changes and check whether it is an array
+
+### Fix
+
+Remount the select when the mode changes with `key={String(multiple)}`, and convert the value yourself: wrap a single value in an array, or take one item of the array.

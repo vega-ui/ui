@@ -4,7 +4,7 @@
 
 Choose `Select` if all of the following are true:
 
-- the interaction is single-choice
+- the interaction is a choice of one value, or of several with `multiple`
 - the value is `string` or `number`
 - the option set is better hidden than always visible
 - native form participation or field semantics matter
@@ -72,13 +72,14 @@ Use `Select` when:
 
 - users must choose exactly one option
 - the value should behave like a scalar field in a form
+- with `multiple`, users pick a few of many options and a summary in the trigger is enough
 
 Use `Checkbox` when:
 
 - the interaction is binary
 - each control represents an independent yes or no choice
 
-Do not replace multi-checkbox groups with a single `Select` unless the product model is truly single-choice.
+Keep a short group of checkboxes visible: `Select` with `multiple` hides the choices behind a summary and fits a long list.
 
 ## `Select` vs `Switch`
 
@@ -111,7 +112,7 @@ Use `Popover` when:
 
 ## Choose This Component When
 
-- the interaction is single-choice
+- the interaction is a choice of one value, or of several with `multiple`
 - the value should behave like one compact field
 - the option set is long enough that always-visible controls would add noise
 - form participation or dense layout matters

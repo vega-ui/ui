@@ -7,7 +7,7 @@ import { server, userEvent } from 'vitest/browser';
 import { Combobox, ComboboxProps } from '../Combobox';
 import { ChevronDownIcon } from '@vega-ui/icons';
 import { ComboboxIcon, ComboboxInput, ComboboxListbox, ComboboxTrigger } from '../components';
-import { ListboxOption } from '../../Listbox';
+import { ListboxGroup, ListboxOption } from '../../Listbox';
 import { TextField } from '../../TextField';
 
 afterEach(cleanup);
@@ -168,6 +168,27 @@ describe('Combobox', () => {
   });
 
   describe('Edge Cases', () => {
+    it('completes past the options of a disabled group and never moves to them', async () => {
+      const r = render(
+        <Combobox autocomplete='both'>
+          <TextField><ComboboxInput aria-label='Fruit' /></TextField>
+          <ComboboxListbox aria-label='Fruits'>
+            <ListboxGroup aria-label='Apples' disabled>
+              <ListboxOption value='apple'>Apple</ListboxOption>
+            </ListboxGroup>
+            <ListboxOption value='apricot'>Apricot</ListboxOption>
+            <ListboxOption value='avocado'>Avocado</ListboxOption>
+          </ComboboxListbox>
+        </Combobox>
+      );
+
+      await typeInto(r, 'a');
+      await expect.element(getInput(r)).toHaveValue('Apricot');
+
+      await userEvent.keyboard('{ArrowUp}');
+      await expect.element(getInput(r)).toHaveAttribute('aria-activedescendant', getOption(r, 'Apricot').id);
+    });
+
     it('removes the completed rest on Backspace without completing again', async () => {
       const r = render(<ComboboxTest autocomplete='both' />);
 

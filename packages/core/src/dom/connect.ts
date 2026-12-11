@@ -190,6 +190,12 @@ const filesOf = (target: EventTarget | null) => {
   return Array.from(target.files)
 }
 
+const selectedValuesOf = (target: EventTarget | null) => {
+  if (!(target instanceof HTMLSelectElement)) return undefined
+
+  return Array.from(target.selectedOptions, (option) => option.value)
+}
+
 const carriesFiles = (event: DragEvent) => event.dataTransfer?.types.includes('Files') ?? false
 
 const dropDetached = (entered: Set<EventTarget>) => {
@@ -619,6 +625,19 @@ export const connect = <WidgetShape extends AnyShape>(instance: WidgetInstance<W
         for (const file of action.files) transfer.items.add(file)
         element.files = transfer.files
         const changed = new Event('input', { bubbles: true })
+        const committed = new Event('change', { bubbles: true })
+        seen.add(changed)
+        seen.add(committed)
+        element.dispatchEvent(changed)
+        element.dispatchEvent(committed)
+        return false
+      }
+      case 'selectValues': {
+        const element = elements.part(action.part)
+        if (!(element instanceof HTMLSelectElement)) return false
+        for (const option of element.options) option.selected = action.values.includes(option.value)
+        if (action.quiet) return false
+        const changed = new Event('input', { bubbles: true, composed: true })
         const committed = new Event('change', { bubbles: true })
         seen.add(changed)
         seen.add(committed)
@@ -1111,7 +1130,7 @@ export const connect = <WidgetShape extends AnyShape>(instance: WidgetInstance<W
     input(event) {
       if (!accepts(event)) return false
       const field = fieldOf(event.target)
-      return dispatch(event, createInput(text.change, { value: field?.value, part: partAt(event.target), field, files: filesOf(event.target) }))
+      return dispatch(event, createInput(text.change, { value: field?.value, part: partAt(event.target), field, files: filesOf(event.target), values: selectedValuesOf(event.target) }))
     },
 
     toggle(event) {

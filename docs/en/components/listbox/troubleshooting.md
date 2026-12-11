@@ -8,7 +8,7 @@ The list shows the chosen options, but the form data has no field for them.
 
 ### Likely Cause
 
-`Listbox` is not a form control. It renders a `div` with `role='listbox'`, which has no `name` and does not take part in form submission.
+`Listbox` renders a `div` with `role='listbox'`, which has no `name`. Only `ListboxHiddenSelect` inside the list takes part in form submission.
 
 ### How To Verify
 
@@ -17,11 +17,11 @@ The list shows the chosen options, but the form data has no field for them.
 
 ### Fix
 
-Keep the value in state and render one `<input type='hidden'>` per selected value. Restore the initial state in the form `onReset`.
+Put `ListboxHiddenSelect` with a `name` inside the list. The list keeps its selection on a form reset, so keep the value in state and restore it in the form `onReset`.
 
 <!-- example: listbox/listbox-in-form.tsx -->
 ```tsx
-import { Button, Listbox, ListboxOption, Text } from '@vega-ui/react';
+import { Button, Listbox, ListboxHiddenSelect, ListboxOption, Text } from '@vega-ui/react';
 import { FormEvent, useId, useState } from 'react';
 
 const initialChannels = ['email'];
@@ -50,14 +50,12 @@ export default function ListboxInForm() {
     >
       <Text id={labelId} size={3} fontWeight={500}>Notify me about new orders by</Text>
       <Listbox aria-labelledby={labelId} multiple value={channels} onChangeValue={setChannels} style={{ border: '1px solid var(--separator-opaque)' }}>
+        <ListboxHiddenSelect name='channel' />
         <ListboxOption value='email'>Email</ListboxOption>
         <ListboxOption value='sms'>SMS</ListboxOption>
         <ListboxOption value='push'>Push notification</ListboxOption>
         <ListboxOption value='slack'>Slack</ListboxOption>
       </Listbox>
-      {channels.map((channel) => (
-        <input key={channel} type='hidden' name='channel' value={channel} />
-      ))}
       <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 'var(--spacing-4)', marginBlockStart: 'var(--spacing-9)' }}>
         <Button type='reset' variant='secondary' appearance='ghost'>Reset</Button>
         <Button type='submit'>Save</Button>

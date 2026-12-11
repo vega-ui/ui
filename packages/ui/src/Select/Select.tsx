@@ -1,19 +1,19 @@
 'use client';
 
 import { HTMLAttributes, Ref, useId, useState } from 'react';
-import { createInput } from '@vega-ui/core';
 import { csx } from '@vega-ui/utils';
 import styles from './style.module.css';
 import { useMergeRefs } from '@vega-ui/hooks';
 import { useSnapshot, useWidget, widgetEnvironment } from '../internals/widget';
 import { anchorNameOf } from '../internals/anchor';
-import { ListboxEntry, ListboxValue } from '@vega-ui/widgets/listbox'
+import { ListboxEntry, ListboxSelected } from '@vega-ui/widgets/listbox'
 import { ListboxProvider } from '../Listbox/contexts';
-import { FOCUS_COMBOBOX, isShown, selectWidget } from '@vega-ui/widgets/select';
+import { ListboxValue } from '../Listbox';
+import { isShown, selectWidget } from '@vega-ui/widgets/select';
 import { SelectProvider } from './contexts';
 import { SelectSize, SelectVariant } from './types';
 
-export interface SelectProps<Value extends string | number = string> extends HTMLAttributes<HTMLDivElement> {
+export interface SelectProps<Value extends string | number = string, Multiple extends boolean = false> extends Omit<HTMLAttributes<HTMLDivElement>, 'defaultValue'> {
   /**
    * Whether the select is disabled.
    * Prevents interaction and applies a disabled style.
@@ -36,22 +36,28 @@ export interface SelectProps<Value extends string | number = string> extends HTM
   size?: SelectSize
 
   /**
-   * The currently selected value (controlled).
-   * `null` clears the selection, while `undefined` makes the select uncontrolled.
+   * Allows selecting several options, like a native `select` with `multiple`.
+   * Determines the structure of `value`: an array when true.
    */
-  value?: Value | null | undefined
+  multiple?: Multiple
+
+  /**
+   * The currently selected value (controlled).
+   * Without `multiple`, `null` clears the selection, while `undefined` makes the select uncontrolled.
+   */
+  value?: Multiple extends true ? Value[] : Value | null
 
   /**
    * The default selected value (uncontrolled).
    */
-  defaultValue?: NoInfer<Value> | undefined
+  defaultValue?: NoInfer<Multiple extends true ? Value[] : Value>
 
   /**
-   * Callback fired when an option is selected.
+   * Callback fired when the selection changes.
    *
-   * @param value - The selected option value
+   * @param value - The selected value, shaped by `multiple`
    */
-  onChangeValue?(value: Value | null): void
+  onChangeValue?(value: ListboxValue<Value, Multiple>): void
 
   /**
    * Ref to the root element.
@@ -95,9 +101,10 @@ export interface SelectProps<Value extends string | number = string> extends HTM
 
 const readValue = (state: typeof selectWidget.shape.__snapshot) => state.value
 
-/** A Select is a UI component that provides a dropdown menu of options from which users can choose one. It is commonly used for forms and filtering, offering a list of predefined values in a compact, accessible manner */
-export const Select = <Value extends string | number>({
+/** A Select is a UI component that provides a dropdown menu of options from which users can choose one, or several with `multiple`. It is commonly used for forms and filtering, offering a list of predefined values in a compact, accessible manner */
+export const Select = <Value extends string | number, Multiple extends boolean = false>({
   className,
+  multiple,
   disabled = false,
   readOnly = false,
   children,
@@ -112,16 +119,17 @@ export const Select = <Value extends string | number>({
   onChangeOpen,
   ref,
   ...props
-}: SelectProps<Value>) => {
+}: SelectProps<Value, Multiple>) => {
   const [valueElement, setValueElement] = useState<HTMLSpanElement | null>(null)
   const handle = useWidget(selectWidget, (items: readonly ListboxEntry[]) => ({
     items,
+    mode: multiple ? ('multiple' as const) : ('single' as const),
     disabled,
     readOnly,
     typeahead,
     value,
     defaultValue,
-    onChangeValue: onChangeValue as ((value: ListboxValue | null) => void) | undefined,
+    onChangeValue: onChangeValue as ((value: ListboxSelected) => void) | undefined,
     open: openProp,
     defaultOpen,
     onChangeOpen,
@@ -131,8 +139,6 @@ export const Select = <Value extends string | number>({
   const mergedRef = useMergeRefs([handle.root, ref])
 
   const anchorName = anchorNameOf(useId())
-
-  const focusCombobox = () => void handle.send(createInput(FOCUS_COMBOBOX))
 
   return (
     <SelectProvider
@@ -145,10 +151,10 @@ export const Select = <Value extends string | number>({
       valueElement={valueElement}
       setValueElement={setValueElement}
       selected={selected}
+      multiple={multiple ?? false}
       anchorName={anchorName}
-      focusCombobox={focusCombobox}
     >
-      <ListboxProvider handle={handle} size={size} disabled={disabled}>
+      <ListboxProvider handle={handle} size={size} disabled={disabled} multiple={multiple ?? false}>
         <div
           data-size={size}
           className={csx(styles.select, className)}

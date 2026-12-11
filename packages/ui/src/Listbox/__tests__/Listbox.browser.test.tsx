@@ -4,7 +4,8 @@ import { afterEach, describe, expect, it, onTestFinished, vi } from 'vitest';
 import { cleanup, render, type RenderResult } from '@testing-library/react';
 import { userEvent } from 'vitest/browser';
 import { Listbox } from '../Listbox';
-import { ListboxOption } from '../components';
+import { ListboxGroup, ListboxHiddenSelect, ListboxOption } from '../components';
+import { useListboxContext } from '../contexts';
 
 afterEach(cleanup);
 
@@ -56,6 +57,88 @@ describe('Listbox', () => {
         await expect.element(getOption(r, 'Gamma')).toHaveAttribute('aria-selected', 'true');
       });
 
+    });
+
+    describe('form', () => {
+      const FORM = 'form';
+      const HIDDEN = 'hidden';
+      const getHidden = (r: RenderResult) => r.getByTestId(HIDDEN) as HTMLSelectElement;
+      const getForm = (r: RenderResult) => r.getByTestId(FORM) as HTMLFormElement;
+      const listen = (select: HTMLSelectElement, log: string[]) => {
+        for (const type of ['input', 'change']) select.addEventListener(type, () => log.push(`${type}:${Array.from(select.selectedOptions, (option) => option.value)}`));
+      };
+
+      it('fires input and change on the hidden select for each option the keyboard selects, like a select with size, and submits the value', async () => {
+        const log: string[] = [];
+        const r = render(
+          <form data-testid={FORM} onChange={(event) => log.push(`form:${(event.target as HTMLSelectElement).value}`)}>
+            <Listbox data-testid={LISTBOX} aria-label='Letters' defaultValue='a'>
+              <ListboxHiddenSelect data-testid={HIDDEN} name='letter' />
+              {options}
+            </Listbox>
+          </form>
+        );
+        listen(getHidden(r), log);
+
+        getListbox(r).focus();
+        await userEvent.keyboard('{ArrowDown}');
+        await toBeActive(r, 'Gamma');
+        await userEvent.keyboard('{ArrowDown}');
+        await toBeActive(r, 'Delta');
+
+        expect(log).toEqual(['input:c', 'change:c', 'form:c', 'input:d', 'change:d', 'form:d']);
+        expect(new FormData(getForm(r)).get('letter')).toBe('d');
+      });
+
+      it('follows the values the browser fills into the hidden select, as autofill does, skipping a disabled option it mirrors', async () => {
+        const onChangeValue = vi.fn();
+        const r = render(
+          <Listbox data-testid={LISTBOX} aria-label='Letters' multiple onChangeValue={onChangeValue}>
+            <ListboxHiddenSelect data-testid={HIDDEN} name='letters' />
+            {options}
+          </Listbox>
+        );
+        const hidden = getHidden(r);
+        await expect.poll(() => hidden.options.length).toBe(options.length);
+
+        for (const option of hidden.options) option.selected = option.value === 'c' || option.disabled;
+        hidden.dispatchEvent(new Event('input', { bubbles: true, composed: true }));
+        hidden.dispatchEvent(new Event('change', { bubbles: true }));
+
+        await expect.element(getOption(r, 'Gamma')).toHaveAttribute('aria-selected', 'true');
+        expect(onChangeValue).toHaveBeenCalledExactlyOnceWith(['c']);
+        await expect.poll(() => Array.from(hidden.selectedOptions, (option) => option.value)).toEqual(['c']);
+      });
+
+      it('submits every selected value of a multiple list, still after a form reset, and fires no events when the context or the reset changes the selection', async () => {
+        const log: string[] = [];
+        const Pick = () => {
+          const { changeValue } = useListboxContext();
+          return <button type='button' onClick={() => changeValue(['a', 'd'])}>Pick</button>;
+        };
+        const r = render(
+          <form data-testid={FORM}>
+            <Listbox data-testid={LISTBOX} aria-label='Letters' multiple defaultValue={['a']}>
+              <ListboxHiddenSelect data-testid={HIDDEN} name='letters' />
+              {options}
+              <Pick />
+            </Listbox>
+          </form>
+        );
+        listen(getHidden(r), log);
+
+        await userEvent.click(getOption(r, 'Gamma'));
+        expect(log).toEqual(['input:a,c', 'change:a,c']);
+        expect(new FormData(getForm(r)).getAll('letters')).toEqual(['a', 'c']);
+
+        await userEvent.click(r.getByRole('button', { name: 'Pick' }));
+        await expect.poll(() => new FormData(getForm(r)).getAll('letters')).toEqual(['a', 'd']);
+
+        getForm(r).reset();
+        await expect.poll(() => new FormData(getForm(r)).getAll('letters')).toEqual(['a', 'd']);
+        await expect.element(getOption(r, 'Delta')).toHaveAttribute('aria-selected', 'true');
+        expect(log).toEqual(['input:a,c', 'change:a,c']);
+      });
     });
 
     it('follows the DOM order when options are reordered', async () => {
@@ -245,6 +328,38 @@ describe('Listbox', () => {
       await userEvent.keyboard('{PageDown}{PageUp}');
       await toBeActive(r, names[fitting - 1]);
       expect(fitting).toBeGreaterThan(2);
+    });
+
+    it('disables every option of a disabled group, like an optgroup, for the pointer, the arrows, typeahead and Mod+A, while the list stays enabled', async () => {
+      const onChangeValue = vi.fn();
+      const ListDisabled = () => <span data-testid='list-disabled'>{String(useListboxContext().disabled)}</span>;
+      const r = render(
+        <Listbox data-testid={LISTBOX} aria-label='Fruits' multiple onChangeValue={onChangeValue}>
+          <ListboxOption value='apple'>Apple</ListboxOption>
+          <ListboxGroup data-testid='group' aria-label='Stone fruits' disabled>
+            <ListboxOption value='cherry'>Cherry</ListboxOption>
+            <ListboxOption value='plum'>Plum</ListboxOption>
+            <ListDisabled />
+          </ListboxGroup>
+          <ListboxOption value='pear'>Pear</ListboxOption>
+        </Listbox>
+      );
+
+      await expect.element(r.getByTestId('group')).toHaveAttribute('aria-disabled', 'true');
+      await expect.element(getOption(r, 'Plum')).toHaveAttribute('aria-disabled', 'true');
+      await expect.element(r.getByTestId('list-disabled')).toHaveTextContent('false');
+
+      await userEvent.click(getOption(r, 'Cherry'), { force: true });
+      expect(onChangeValue).not.toHaveBeenCalled();
+
+      getListbox(r).focus();
+      await userEvent.keyboard('{Home}{ArrowDown}');
+      await toBeActive(r, 'Pear');
+      await userEvent.keyboard('p');
+      await toBeActive(r, 'Pear');
+
+      await userEvent.keyboard('{Control>}a{/Control}');
+      expect(onChangeValue).toHaveBeenLastCalledWith(['apple', 'pear']);
     });
 
     it('marks disabled options and leaves the tab order when disabled', async () => {

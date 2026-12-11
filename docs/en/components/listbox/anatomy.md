@@ -33,20 +33,27 @@ Groups related options like a native `optgroup` and renders `role='group'`.
 - Required: no
 - Place it inside `Listbox` and put `ListboxOption` children in it
 - Name it with `aria-labelledby` pointing to your heading, or with `aria-label`
+- `disabled` disables every option inside it, like a disabled `optgroup`, and renders `aria-disabled` on the group
 
 ### Group heading
 
 Any element of yours with an `id`, rendered inside the group and referenced by its `aria-labelledby`. The component does not export a heading part.
 
-### Hidden inputs
+### `ListboxHiddenSelect`
 
-`Listbox` does not submit a value. To send the selection with a form, render `<input type='hidden'>` elements from the same state next to the list.
+A visually hidden native `<select>` that holds the selection, so a form submits it under `name`.
+
+- Required: no; add it when the selection goes into a form
+- Place it inside `Listbox`
+- Takes the attributes of a native `select`: `name`, `required`, `form`, `autoComplete`
+- A choice of the user fires `input` and `change` on it, so `onChange` on the form sees the list
 
 ## Composition Order
 
 1. `Listbox`
-2. optional `ListboxGroup` with its heading
-3. `ListboxOption`
+2. optional `ListboxHiddenSelect`
+3. optional `ListboxGroup` with its heading
+4. `ListboxOption`
 
 ## Valid Composition Patterns
 

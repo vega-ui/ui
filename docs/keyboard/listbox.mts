@@ -46,8 +46,8 @@ export default [
     en: 'Moves the active option down or up by the options that fit in the visible height of the list less one, like a native `select` with `size` (10 when the list has no layout), stopping at the last or first enabled one, and selects it. With `multiple`, only moves it.',
     ru: 'Переносит активный вариант вниз или вверх на число вариантов, которые помещаются в видимую высоту списка, без одного, как нативный `select` с `size` (на 10, если у списка нет раскладки), останавливаясь на последнем или первом доступном, и выбирает его. С `multiple` только переносит.',
     checks: [
-      { example: filtered, steps: [{ focus: labels }], press: 'PageDown', before: [{ active: option('bug') }], expect: [{ active: option('wontfix') }] },
-      { example: filtered, steps: [{ focus: labels }, { press: 'End' }], press: 'PageUp', before: [{ active: option('duplicate') }], expect: [{ active: option('feature') }] },
+      { example: filtered, steps: [{ focus: labels }], press: 'PageDown', before: [{ active: option('bug') }], expect: [{ active: option('design') }] },
+      { example: filtered, steps: [{ focus: labels }, { press: 'End' }], press: 'PageUp', before: [{ active: option('duplicate') }], expect: [{ active: option('help wanted') }] },
       { example: basic, steps: [{ focus: delivery }], press: 'PageDown', before: [{ active: option('Courier to the door') }], expect: [{ active: option('Parcel locker') }, { attr: 'aria-selected', of: option('Parcel locker'), is: 'true' }] },
     ],
   },
@@ -102,6 +102,7 @@ export default [
     ru: 'С `multiple`: выбирает все доступные варианты или снимает выбор, если выбраны все. На macOS `Meta+A`.',
     checks: [
       { example: several, steps: [{ focus: toppings }], press: 'Control+a', expect: [{ attr: 'aria-selected', of: option('Mushrooms'), is: 'true' }, { attr: 'aria-selected', of: option('Jalapeños'), is: 'true' }] },
+      { example: several, steps: [{ focus: toppings }, { press: 'Control+a' }], press: 'Control+a', expect: [{ attr: 'aria-selected', of: option('Mushrooms'), is: 'false' }, { attr: 'aria-selected', of: option('Jalapeños'), is: 'false' }] },
     ],
   },
 ] satisfies KeyboardSpec;

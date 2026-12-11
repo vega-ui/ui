@@ -39,6 +39,7 @@ export interface SelectionOptions<State, Key> {
   readonly compare?: (state: State, first: Key, second: Key) => number
   readonly resolveRange?: (state: State, start: Key, end: Key) => readonly Key[] | undefined
   readonly all?: (state: State) => readonly Key[] | undefined
+  readonly unselectAll?: boolean
   readonly unit?: (state: State, key: Key) => Key
   readonly collection?: Reader<State, Collection<Key>>
 }
@@ -194,8 +195,10 @@ export const selection = <State extends { collection: Collection<Key> }, Key>(op
   const selectAll = (state: State): State => {
     if (mode.get(state) !== 'multiple') return state
 
-    const every = options.all?.(state) ?? collectionOf(state).order.filter((target) => selectable(state, target))
-    return value.set(clearExtension(state), unitsOf(state, every))
+    const every = unitsOf(state, options.all?.(state) ?? collectionOf(state).order.filter((target) => selectable(state, target)))
+    if (options.unselectAll && every.every((target) => setOf(value.get(state)).has(target))) return value.set(clearExtension(state), [])
+
+    return value.set(clearExtension(state), every)
   }
 
   const press = (state: State, target: Key): State => {

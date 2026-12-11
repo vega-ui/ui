@@ -904,6 +904,56 @@ describe('Critical User Paths', () => {
     input.remove()
   })
 
+  it('selects the values a step asks for in a select part and dispatches input and change that the widget does not hear back, or restores them quietly, dropping it without the part', () => {
+    const root = document.createElement('div')
+    const select = Object.assign(document.createElement('select'), { multiple: true })
+    select.append(new Option('Apple', 'apple', false, true), new Option('Banana', 'banana'), new Option('Cherry', 'cherry'))
+    root.appendChild(select)
+    document.body.appendChild(root)
+    const elements = createElements<string>()
+    elements.setRoot(root)
+    elements.setPart('hidden', select)
+
+    const heard: (readonly string[] | undefined)[] = []
+    const choosing = defineWidget({
+      state: shape,
+      step: [listening([text.change], (state, input) => {
+        if (input.is(command('pick'))) return handled(state, [act.selectValues('hidden', ['banana', 'cherry'])])
+        if (input.is(command('restore'))) return handled(state, [act.restoreValues('hidden', ['cherry'])])
+        if (input.is(text.change)) heard.push(input.values)
+        return keep(state)
+      })],
+    })
+    const connection = connect(createWidget(choosing, { items: fruits, mode: 'single' } as Options, { id: 'widget', strict: true }), elements)
+    connection.listen(root)
+    const events: string[] = []
+    const record = (event: Event) => events.push(`${event.type}:${Array.from(select.selectedOptions, (option) => option.value)}:${event.composed}`)
+    root.addEventListener('input', record)
+    root.addEventListener('change', record)
+
+    connection.send(createInput(command('pick')))
+
+    expect(events).toEqual(['input:banana,cherry:true', 'change:banana,cherry:false'])
+    expect(heard).toEqual([])
+
+    select.options[0].selected = true
+    select.dispatchEvent(new Event('input', { bubbles: true }))
+    expect(heard).toEqual([['apple', 'banana', 'cherry']])
+
+    events.length = 0
+    connection.send(createInput(command('restore')))
+    expect(Array.from(select.selectedOptions, (option) => option.value)).toEqual(['cherry'])
+    expect(events).toEqual([])
+
+    elements.setPart('hidden', null)
+    events.length = 0
+    connection.send(createInput(command('pick')))
+    elements.setPart('hidden', select)
+    connection.flush()
+    expect(events).toEqual([])
+    connection.disconnect()
+  })
+
   it('reports a drag of files once on entering and leaving a part across its children, and the dropped files, ignoring drags of anything else', () => {
     const root = document.createElement('div')
     const zone = document.createElement('div')

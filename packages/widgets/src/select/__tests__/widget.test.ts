@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from 'vitest'
-import { act, browser, focus, key, lifecycle, measure, Metrics, mod, pointer, renderPart, timer, TYPEAHEAD } from '@vega-ui/core'
+import { act, browser, focus, key, lifecycle, measure, Metrics, mod, pointer, renderPart, SelectionMode, text, timer, TYPEAHEAD } from '@vega-ui/core'
 import { simulate } from '@vega-ui/core/test'
-import { isSelected, ListboxEntry } from '../../listbox'
+import { HIDDEN, isSelected, ListboxEntry } from '../../listbox'
 import { COMBOBOX, LISTBOX, selectWidget } from '../widget'
 
 const letters: readonly ListboxEntry[] = [
@@ -11,7 +11,8 @@ const letters: readonly ListboxEntry[] = [
   { key: 'd', data: { value: 'd', label: 'Delta' } },
 ]
 
-const base = { items: letters, disabled: false, readOnly: false, typeahead: true }
+const base = { items: letters, mode: 'single' as SelectionMode, disabled: false, readOnly: false, typeahead: true }
+const multiple = { ...base, mode: 'multiple' as SelectionMode }
 
 const cities: readonly ListboxEntry[] = [
   { key: 'moscow', data: { value: 'moscow', label: 'Moscow' } },
@@ -36,7 +37,7 @@ describe('Critical User Paths', () => {
     expect(select.state.value).toBe('d')
     expect(select.state.open).toBe(false)
     expect(select.state.active).toBeNull()
-    expect(select.actions).toEqual([HIDE])
+    expect(select.actions).toEqual([HIDE, act.selectValues(HIDDEN, ['d'])])
     expect(onChangeValue).toHaveBeenCalledExactlyOnceWith('d')
   })
 
@@ -51,7 +52,7 @@ describe('Critical User Paths', () => {
     select.pressAt('a')
     expect(select.state.value).toBe('a')
     expect(select.state.open).toBe(false)
-    expect(select.actions).toEqual([HIDE])
+    expect(select.actions).toEqual([HIDE, act.selectValues(HIDDEN, ['a'])])
     expect(onChangeValue).toHaveBeenCalledExactlyOnceWith('a')
   })
 
@@ -109,7 +110,7 @@ describe('Critical User Paths', () => {
     select.observe({ shown: true }).send(key.arrowDown).send(key.with(key.arrowUp, mod.alt))
     expect(select.state.value).toBe('c')
     expect(select.state.open).toBe(false)
-    expect(select.actions).toEqual([HIDE])
+    expect(select.actions).toEqual([HIDE, act.selectValues(HIDDEN, ['c'])])
   })
 
   it('moves the active option with PageDown and PageUp by the options that fit in the listbox less one, by ten when nothing is measured, and stops at the ends', () => {
@@ -207,7 +208,7 @@ describe('Critical User Paths', () => {
     expect(select.state.value).toBe('d')
     expect(select.state.open).toBe(false)
     expect(select.answer).toBe('keep')
-    expect(select.actions).toEqual([HIDE])
+    expect(select.actions).toEqual([HIDE, act.selectValues(HIDDEN, ['d'])])
   })
 
   it('keeps the value on Tab when the keyboard did not move the active option', () => {
@@ -278,6 +279,126 @@ describe('Critical User Paths', () => {
     select.type('z').observe({ shown: true }).send(key.enter)
 
     expect(onChangeValue).toHaveBeenCalledExactlyOnceWith(0)
+  })
+
+  it('tells the hidden select only about a value the user picks, never about one a reset or the parent sets, and for a parent that keeps its value too', () => {
+    const numbers: readonly ListboxEntry[] = [{ key: 'one', data: { value: 1, label: 'One' } }, { key: 'two', data: { value: 2, label: 'Two' } }]
+    const select = simulate(selectWidget, { ...base, items: numbers, defaultValue: 1 })
+
+    select.send(key.arrowDown).observe({ shown: true }).send(key.arrowDown).send(key.enter)
+    expect(select.actions).toEqual([HIDE, act.selectValues(HIDDEN, ['2'])])
+
+    select.send(browser.reset)
+    expect(select.state.value).toBe(1)
+    expect(select.actions).toEqual([act.restoreValues(HIDDEN, ['1'])])
+
+    const onChangeValue = vi.fn()
+    const controlled = simulate(selectWidget, { ...base, value: 'c', onChangeValue })
+    controlled.setOptions({ ...base, value: 'a', onChangeValue })
+    expect(controlled.actions).not.toContainEqual(expect.objectContaining({ type: 'selectValues' }))
+
+    controlled.send(key.arrowDown).observe({ shown: true }).send(key.arrowDown).send(key.enter)
+    expect(onChangeValue).toHaveBeenCalledExactlyOnceWith('c')
+    expect(controlled.actions).toEqual([HIDE, act.selectValues(HIDDEN, ['c'])])
+  })
+
+  it('passes the focus the hidden select gets, as an invalid form reports it, to the combobox', () => {
+    const select = simulate(selectWidget, { ...base, readOnly: true })
+
+    select.send(focus.enter, { part: HIDDEN })
+    expect(select.actions).toEqual([act.focusPart(COMBOBOX)])
+
+    select.send(focus.enter, { part: COMBOBOX })
+    expect(select.actions).toEqual([])
+  })
+
+  it('follows a value the browser fills into the hidden select, matching the options by their value as text and ignoring one it lacks or that is disabled, without telling the hidden select back', () => {
+    const onChangeValue = vi.fn()
+    const numbers: readonly ListboxEntry[] = [{ key: 'one', data: { value: 1, label: 'One' } }, { key: 'two', data: { value: 2, label: 'Two', disabled: true } }]
+    const select = simulate(selectWidget, { ...base, items: numbers, onChangeValue })
+
+    select.send(text.change, { part: HIDDEN, values: ['1'] })
+    expect(select.state.value).toBe(1)
+    expect(onChangeValue).toHaveBeenCalledExactlyOnceWith(1)
+    expect(select.actions).toEqual([])
+
+    select.send(text.change, { part: HIDDEN, values: ['2'] }).send(text.change, { part: HIDDEN, values: ['3'] })
+    expect(select.state.value).toBe(1)
+    expect(onChangeValue).toHaveBeenCalledOnce()
+
+    const several = simulate(selectWidget, { ...multiple, onChangeValue })
+    several.send(text.change, { part: HIDDEN, values: ['d', 'b', 'a', 'x'] })
+    expect(several.state.value).toEqual(['d', 'a'])
+
+    const readOnly = simulate(selectWidget, { ...base, readOnly: true })
+    readOnly.send(text.change, { part: HIDDEN, values: ['a'] })
+    expect(readOnly.state.value).toBeNull()
+  })
+
+  it('opens a multiple select at its first selected option in list order and toggles with Space, Enter and the pointer, staying open and telling the hidden select each time', () => {
+    const onChangeValue = vi.fn()
+    const select = simulate(selectWidget, { ...multiple, defaultValue: ['d', 'c'], onChangeValue })
+
+    expect(renderPart(selectWidget.output.listbox, select.state, undefined as never).attrs['aria-multiselectable']).toBe(true)
+
+    select.send(key.arrowDown)
+    expect(select.state.active).toBe('c')
+
+    select.observe({ shown: true }).send(key.space)
+    expect(select.state.value).toEqual(['d'])
+    expect(select.actions).toEqual([act.selectValues(HIDDEN, ['d'])])
+
+    select.send(key.home).send(key.enter)
+    expect(select.state.value).toEqual(['d', 'a'])
+
+    select.pressAt('c')
+    expect(select.state.value).toEqual(['d', 'a', 'c'])
+    expect(select.answer).toBe('handled')
+
+    select.pressAt('b')
+    expect(select.state.value).toEqual(['d', 'a', 'c'])
+    expect(select.state.open).toBe(true)
+    expect(onChangeValue.mock.calls).toEqual([[['d']], [['d', 'a']], [['d', 'a', 'c']]])
+  })
+
+  it('extends a multiple select with Shift and the arrows, Space or Mod+End, selects every enabled option with Mod+A and clears them with it again', () => {
+    const extended = (...inputs: Parameters<typeof key.with>[]) => {
+      const select = simulate(selectWidget, multiple).send(key.arrowDown).observe({ shown: true })
+      for (const [spec, ...mods] of inputs) select.send(key.with(spec, ...mods))
+      return select.state
+    }
+
+    expect(extended([key.arrowDown, mod.shift])).toMatchObject({ active: 'c', value: ['c'], open: true })
+    expect(extended([key.space], [key.end], [key.space, mod.shift]).value).toEqual(['a', 'c', 'd'])
+    expect(extended([key.arrowDown], [key.end, mod.shift, mod.mod]).value).toEqual(['c', 'd'])
+    expect(extended([key.a, mod.mod]).value).toEqual(['a', 'c', 'd'])
+    expect(extended([key.a, mod.mod], [key.a, mod.mod]).value).toEqual([])
+  })
+
+  it('closes a multiple select with Tab, Shift+Tab and Alt+ArrowUp without toggling, and opens it by typing without selecting', () => {
+    for (const closing of [key.tab, key.with(key.tab, mod.shift), key.with(key.arrowUp, mod.alt)]) {
+      const select = simulate(selectWidget, multiple)
+
+      select.type('d')
+      expect(select.state).toMatchObject({ open: true, active: 'd', value: null })
+
+      select.observe({ shown: true }).send(closing)
+      expect(select.state).toMatchObject({ open: false, active: null, value: null })
+      expect(select.actions).toEqual([HIDE])
+    }
+  })
+
+  it('restores the default value of a multiple select or an empty one on a form reset and puts it back into the hidden select the reset cleared', () => {
+    const select = simulate(selectWidget, { ...multiple, defaultValue: ['c'] })
+
+    select.send(key.arrowDown).observe({ shown: true }).pressAt('a').send(browser.reset)
+    expect(select.state.value).toEqual(['c'])
+    expect(select.actions).toEqual([act.restoreValues(HIDDEN, ['c'])])
+
+    const empty = simulate(selectWidget, multiple)
+    empty.send(key.arrowDown).observe({ shown: true }).pressAt('a').send(browser.reset)
+    expect(empty.state.value).toEqual([])
+    expect(empty.actions).toEqual([act.restoreValues(HIDDEN, [])])
   })
 
   it('restores the default value on a form reset, but leaves a value the parent controls to the parent', () => {

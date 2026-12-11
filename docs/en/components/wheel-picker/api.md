@@ -74,6 +74,7 @@ Also accepts all `<span>` attributes.
 ## Integration Notes
 
 - A column renders no form input: mirror its value into `<input type="hidden">` when a form submits it.
+- A column fires no native `input` or `change`, unlike `Select` and `Listbox` with their hidden select, so `onChange` on a `<form>` and form libraries do not hear it. Keep the value in state and pass it to the form from `onChangeValue`: set it on your hidden input, or call the setter of your form library there.
 - A column reads its options from its direct children when it renders, so the options can change with the state, like the days of a month.
 - Inside a popover or a dialog, the columns measure themselves when they become visible.
 - `@vega-ui/widgets/wheel-picker` exports `wheelPickerWidget`, the framework-free behavior of a column.

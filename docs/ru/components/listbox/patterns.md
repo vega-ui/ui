@@ -81,17 +81,17 @@ export default function FilteredOptions() {
 Заметки о композиции:
 
 - храните значение в состоянии через `value` и `onChangeValue`
-- рендерите по одному `<input type='hidden'>` на каждое выбранное значение с `name` поля
-- восстанавливайте исходное состояние в `onReset` формы, потому что список не слушает форму
+- положите внутрь списка `ListboxHiddenSelect` с `name` поля
+- восстанавливайте исходное состояние в `onReset` формы, потому что при сбросе список сохраняет выбор
 
 Компромиссы:
 
-- форма читает то же состояние, что показывает список, поэтому они не расходятся
-- каждому списку в форме нужна такая обвязка; для компактного поля, которое отправляется само, используйте [Select](../select/) с `SelectHiddenSelect`
+- скрытый select держит те же значения, что показывает список, а выбор вызывает на нём `input` и `change` для библиотек форм
+- для сброса нужно состояние; для компактного поля, которое само возвращает значение по умолчанию, используйте [Select](../select/) с `SelectHiddenSelect`
 
 <!-- example: listbox/listbox-in-form.tsx -->
 ```tsx
-import { Button, Listbox, ListboxOption, Text } from '@vega-ui/react';
+import { Button, Listbox, ListboxHiddenSelect, ListboxOption, Text } from '@vega-ui/react';
 import { FormEvent, useId, useState } from 'react';
 
 const initialChannels = ['email'];
@@ -120,14 +120,12 @@ export default function ListboxInForm() {
     >
       <Text id={labelId} size={3} fontWeight={500}>Notify me about new orders by</Text>
       <Listbox aria-labelledby={labelId} multiple value={channels} onChangeValue={setChannels} style={{ border: '1px solid var(--separator-opaque)' }}>
+        <ListboxHiddenSelect name='channel' />
         <ListboxOption value='email'>Email</ListboxOption>
         <ListboxOption value='sms'>SMS</ListboxOption>
         <ListboxOption value='push'>Push notification</ListboxOption>
         <ListboxOption value='slack'>Slack</ListboxOption>
       </Listbox>
-      {channels.map((channel) => (
-        <input key={channel} type='hidden' name='channel' value={channel} />
-      ))}
       <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 'var(--spacing-4)', marginBlockStart: 'var(--spacing-9)' }}>
         <Button type='reset' variant='secondary' appearance='ghost'>Reset</Button>
         <Button type='submit'>Save</Button>
