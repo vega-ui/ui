@@ -9,8 +9,6 @@ import {
   Alert,
   AlertContent,
   AlertIcon,
-  AlertMain,
-  AlertTitle,
   Badge,
   Button,
   ColorSwatchPicker,
@@ -276,10 +274,10 @@ export default function ProductPage() {
             {added !== '' && (
               <Alert variant='success'>
                 <AlertIcon><CircleCheckIcon /></AlertIcon>
-                <AlertMain>
-                  <AlertTitle>Added to your bag</AlertTitle>
-                  <AlertContent>{`Merino crew sweater · ${added}`}</AlertContent>
-                </AlertMain>
+                <AlertContent>
+                  <Text>Added to your bag</Text>
+                  <Text textStyle='body-sm'>{`Merino crew sweater · ${added}`}</Text>
+                </AlertContent>
               </Alert>
             )}
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--spacing-4)' }}>

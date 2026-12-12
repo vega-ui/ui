@@ -3,8 +3,6 @@ import {
   Alert,
   AlertContent,
   AlertIcon,
-  AlertMain,
-  AlertTitle,
   Button,
   CalendarContent,
   CalendarDays,
@@ -398,10 +396,10 @@ export default function Availability() {
         {saved && (
           <Alert variant='success'>
             <AlertIcon><CircleCheckIcon /></AlertIcon>
-            <AlertMain>
-              <AlertTitle>Availability saved</AlertTitle>
-              <AlertContent>{`${describeHours(slots)} a week, shown in ${timezoneLabel}. New bookings follow these hours right away.`}</AlertContent>
-            </AlertMain>
+            <AlertContent>
+              <Text>Availability saved</Text>
+              <Text textStyle='body-sm'>{`${describeHours(slots)} a week, shown in ${timezoneLabel}. New bookings follow these hours right away.`}</Text>
+            </AlertContent>
           </Alert>
         )}
         <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'flex-end', gap: 'var(--spacing-4)' }}>

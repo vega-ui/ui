@@ -6,17 +6,15 @@
 
 ## Кратко
 
-`Alert` показывает короткие сообщения обратной связи или статуса с необязательными иконкой, заголовком и текстом. Это поверхность обратной связи уровня сообщения: когда `Badge` слишком мал, а `Card` слишком нейтральна.
+`Alert` показывает короткие сообщения обратной связи или статуса с иконкой и текстом, которые вы собираете внутри. Это поверхность обратной связи уровня сообщения: когда `Badge` слишком мал, а `Card` слишком нейтральна.
 
 ## Импорт
 
 ```tsx
 import {
   Alert,
-  AlertIcon,
-  AlertMain,
-  AlertTitle,
   AlertContent,
+  AlertIcon,
   type AlertProps,
 } from '@vega-ui/react';
 ```
@@ -24,10 +22,6 @@ import {
 ## Экспортируемые типы
 
 - `AlertProps`
-- `AlertIconProps`
-- `AlertMainProps`
-- `AlertTitleProps`
-- `AlertContentProps`
 
 ## Минимальная композиция
 
@@ -37,8 +31,7 @@ import {
   Alert,
   AlertContent,
   AlertIcon,
-  AlertMain,
-  AlertTitle,
+  Text,
 } from '@vega-ui/react';
 import { CircleCheckIcon } from '@vega-ui/icons';
 
@@ -46,10 +39,10 @@ export default function MinimalComposition() {
   return (
     <Alert variant='success' style={{ width: '100%' }}>
       <AlertIcon><CircleCheckIcon /></AlertIcon>
-      <AlertMain>
-        <AlertTitle>Saved</AlertTitle>
-        <AlertContent>Profile updated successfully.</AlertContent>
-      </AlertMain>
+      <AlertContent>
+        <Text>Saved</Text>
+        <Text textStyle='body-sm'>Profile updated successfully.</Text>
+      </AlertContent>
     </Alert>
   );
 }
@@ -58,7 +51,7 @@ export default function MinimalComposition() {
 
 ## Свой компонент
 
-Минимальная композиция выше показывает части на месте. В приложении соберите их один раз в своём файле, со своим набором иконок, и импортируйте этот компонент везде. `MyAlert` передаёт свои пропсы в `Alert` и выбирает иконку по `variant`: знак «i» для info, галочку для success, треугольник для warning и знак в круге для error. См. [Рецепты компонентов](../../recipes.md).
+Минимальная композиция выше показывает сообщение на месте. В приложении соберите его один раз в своём файле, со своим набором иконок, и импортируйте этот компонент везде. `MyAlert` передаёт свои пропсы в `Alert` и выбирает иконку по `variant`: знак «i» для info, галочку для success, треугольник для warning и знак в круге для error. См. [Рецепты компонентов](../../recipes.md).
 
 <!-- example: alert/recipe.tsx -->
 ```tsx
@@ -66,9 +59,8 @@ import {
   Alert,
   AlertContent,
   AlertIcon,
-  AlertMain,
-  AlertTitle,
   type AlertProps,
+  Text,
 } from '@vega-ui/react';
 import { CircleAlertIcon, CircleCheckIcon, InfoIcon, TriangleAlertIcon } from '@vega-ui/icons';
 import type { ReactNode } from 'react';
@@ -93,28 +85,28 @@ export default function Recipe() {
   return (
     <div style={{ display: 'grid', gap: 'var(--spacing-6)', width: '100%' }}>
       <MyAlert>
-        <AlertMain>
-          <AlertTitle>Scheduled maintenance</AlertTitle>
-          <AlertContent>The dashboard is read-only on Sunday from 02:00 to 03:00 UTC.</AlertContent>
-        </AlertMain>
+        <AlertContent>
+          <Text>Scheduled maintenance</Text>
+          <Text textStyle='body-sm'>The dashboard is read-only on Sunday from 02:00 to 03:00 UTC.</Text>
+        </AlertContent>
       </MyAlert>
       <MyAlert variant='success'>
-        <AlertMain>
-          <AlertTitle>Domain verified</AlertTitle>
-          <AlertContent>Emails from billing@northwind.io now pass SPF and DKIM checks.</AlertContent>
-        </AlertMain>
+        <AlertContent>
+          <Text>Domain verified</Text>
+          <Text textStyle='body-sm'>Emails from billing@northwind.io now pass SPF and DKIM checks.</Text>
+        </AlertContent>
       </MyAlert>
       <MyAlert variant='warning'>
-        <AlertMain>
-          <AlertTitle>Storage almost full</AlertTitle>
-          <AlertContent>You have used 46.2 GB of 50 GB.</AlertContent>
-        </AlertMain>
+        <AlertContent>
+          <Text>Storage almost full</Text>
+          <Text textStyle='body-sm'>You have used 46.2 GB of 50 GB.</Text>
+        </AlertContent>
       </MyAlert>
       <MyAlert variant='error'>
-        <AlertMain>
-          <AlertTitle>Card declined</AlertTitle>
-          <AlertContent>Update the card to keep your plan.</AlertContent>
-        </AlertMain>
+        <AlertContent>
+          <Text>Card declined</Text>
+          <Text textStyle='body-sm'>Update the card to keep your plan.</Text>
+        </AlertContent>
       </MyAlert>
     </div>
   );
@@ -125,21 +117,20 @@ export default function Recipe() {
 ## Обязательные части
 
 - `Alert`: корневая поверхность обратной связи
-- `AlertMain`: обёртка основного текста
 
 ## Необязательные части
 
-- `AlertIcon`: иконка сообщения, которую вы передаёте, в цвете варианта
-- `AlertTitle`: более выраженная визуальная иерархия
-- `AlertContent`: поясняющий текст сообщения
+Положите в `Alert`:
+
+- `AlertIcon` с иконкой, подходящей варианту; она берёт цвет варианта и размер от текста алерта и стоит по центру первой строки
+- `AlertContent`, колонку текста
+- `Text` для заголовка и сообщения; он берёт цвет варианта. Заголовок берёт стиль текста алерта, по умолчанию `label-lg`, а сообщение задаёт `textStyle='body-sm'`. Алерт без заголовка задаёт `textStyle='body-sm'` себе
 
 ## Порядок композиции
 
 1. `Alert`
 2. `AlertIcon`
-3. `AlertMain`
-4. `AlertTitle`
-5. `AlertContent`
+3. `AlertContent` с заголовком и сообщением
 
 ## Варианты
 

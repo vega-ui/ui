@@ -3,8 +3,6 @@ import {
   Alert,
   AlertContent,
   AlertIcon,
-  AlertMain,
-  AlertTitle,
   Button,
   Card,
   Checkbox,
@@ -135,10 +133,10 @@ export default function SignIn() {
       <Card style={card}>
         <Alert variant='success'>
           <AlertIcon><CircleCheckIcon /></AlertIcon>
-          <AlertMain>
-            <AlertTitle>You’re signed in</AlertTitle>
-            <AlertContent>{`Welcome back. Signed in as ${email}.`}</AlertContent>
-          </AlertMain>
+          <AlertContent>
+            <Text>You’re signed in</Text>
+            <Text textStyle='body-sm'>{`Welcome back. Signed in as ${email}.`}</Text>
+          </AlertContent>
         </Alert>
         <Button size='sm' variant='secondary' appearance='ghost' style={{ alignSelf: 'flex-start' }} onClick={restart}>Sign out</Button>
       </Card>
@@ -204,10 +202,10 @@ export default function SignIn() {
           {errors.form && (
             <Alert variant='error' role='alert'>
               <AlertIcon><CircleAlertIcon /></AlertIcon>
-              <AlertMain>
-                <AlertTitle>Couldn’t sign in</AlertTitle>
-                <AlertContent>{errors.form}</AlertContent>
-              </AlertMain>
+              <AlertContent>
+                <Text>Couldn’t sign in</Text>
+                <Text textStyle='body-sm'>{errors.form}</Text>
+              </AlertContent>
             </Alert>
           )}
 

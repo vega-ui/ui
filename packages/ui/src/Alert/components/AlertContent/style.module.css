@@ -1,3 +1,6 @@
-.text {
-    color: inherit;
+.content {
+    display: grid;
+    flex: 1;
+    gap: var(--spacing-2);
+    min-inline-size: 0;
 }

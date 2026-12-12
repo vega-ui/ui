@@ -3,14 +3,13 @@ import {
   Alert,
   AlertContent,
   AlertIcon,
-  AlertMain,
-  AlertTitle,
   Button,
   Checkbox,
   CheckboxCheckedIcon,
   CheckboxIndicator,
   CheckboxInput,
   Label,
+  Text,
   TextField,
   TextFieldInput,
 } from '@vega-ui/react';
@@ -61,21 +60,21 @@ export default function SaveFeedback() {
       <div style={{ display: 'grid' }}>
         <div role='status'>
           {status === 'saved' && (
-            <Alert variant='success'>
+            <Alert textStyle='body-sm' variant='success'>
               <AlertIcon><CircleCheckIcon /></AlertIcon>
-              <AlertMain>
-                <AlertContent>Workspace renamed to “{savedName}”.</AlertContent>
-              </AlertMain>
+              <AlertContent>
+                <Text>Workspace renamed to “{savedName}”.</Text>
+              </AlertContent>
             </Alert>
           )}
         </div>
         {status === 'failed' && (
           <Alert variant='error' role='alert'>
             <AlertIcon><CircleAlertIcon /></AlertIcon>
-            <AlertMain>
-              <AlertTitle>Changes not saved</AlertTitle>
-              <AlertContent>We could not reach the server. Check your connection and save again.</AlertContent>
-            </AlertMain>
+            <AlertContent>
+              <Text>Changes not saved</Text>
+              <Text textStyle='body-sm'>We could not reach the server. Check your connection and save again.</Text>
+            </AlertContent>
           </Alert>
         )}
       </div>

@@ -3,8 +3,6 @@ import {
   Alert,
   AlertContent,
   AlertIcon,
-  AlertMain,
-  AlertTitle,
   Avatar,
   AvatarFallback,
   Badge,
@@ -412,10 +410,10 @@ export default function CommandPalette() {
             {notice && (
               <Alert variant='success' className='paletteNotice'>
                 <AlertIcon><CircleCheckIcon /></AlertIcon>
-                <AlertMain>
-                  <AlertTitle>{notice.title}</AlertTitle>
-                  <AlertContent>{notice.text}</AlertContent>
-                </AlertMain>
+                <AlertContent>
+                  <Text>{notice.title}</Text>
+                  <Text textStyle='body-sm'>{notice.text}</Text>
+                </AlertContent>
                 <Button square size='sm' aria-label='Dismiss' variant='secondary' appearance='ghost' style={{ ...closeButton, alignSelf: 'flex-start' }} onClick={() => setNotice(null)}>
                   <Icon size='xs'><XIcon strokeWidth={2.5} /></Icon>
                 </Button>

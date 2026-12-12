@@ -9,7 +9,6 @@ import {
   AccordionItem,
   AccordionTrigger,
   Alert,
-  AlertContent,
   AlertIcon,
   Attachment,
   AttachmentThumbnail,
@@ -1294,9 +1293,9 @@ export const PREVIEWS: Record<string, Preview> = {
   },
   alert: {
     node: (
-      <Alert variant='success' appearance='surface' className={styles.wide}>
+      <Alert textStyle='body-sm' variant='success' appearance='surface' className={styles.wide}>
         <AlertIcon><CircleCheckIcon /></AlertIcon>
-        <AlertContent>Changes saved</AlertContent>
+        <Text>Changes saved</Text>
       </Alert>
     ),
   },

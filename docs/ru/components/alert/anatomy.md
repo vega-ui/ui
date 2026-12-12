@@ -2,45 +2,33 @@
 
 ## Обзор
 
-`Alert` — [составной компонент](../../glossary.md#составной-компонент-compound-component): корень, иконка, заголовок и текст работают вместе как единый паттерн сообщения с общим контекстом семантического варианта.
+`Alert` — одна поверхность для короткого сообщения обратной связи. Положите в него `AlertIcon` и `AlertContent` со своим текстом. `Text` внутри алерта берёт цвет его `variant`, иконка тоже. `textStyle` задаёт стиль текста алерта, по умолчанию `label-lg`: его берёт заголовок, а `AlertIcon` берёт от него размер, 1.125em, и стоит по центру первой строки.
 
 ## Обязательные части
 
 ### `Alert`
 
-Обязательна. Отвечает за семантический вариант и внешний вид.
-
-### `AlertMain`
-
-Обязательна в большинстве продуктовых алертов. Оборачивает иерархию сообщения.
+Обязательна. Отвечает за семантический вариант и внешний вид и раскладывает дочерние элементы в ряд.
 
 ## Необязательные части
 
-### `AlertIcon`
+Обычно в сообщении есть:
 
-Необязательная иконка сообщения. Иконке из дочерних элементов она задаёт размер алерта и цвет его `variant`, но не выбирает её: передайте подходящую варианту, например иконку информации, предупреждения или галочку из любого набора иконок. [Рецепт](./index.md#свой-компонент) выбирает её по `variant` один раз для всего приложения.
-
-### `AlertTitle`
-
-Необязательный заголовок для более сильного акцента.
-
-### `AlertContent`
-
-Необязательный поясняющий текст сообщения.
+- `AlertIcon` с иконкой, подходящей варианту, например иконка информации, предупреждения или галочка из любого набора иконок; [рецепт](./index.md#свой-компонент) выбирает её по `variant` один раз для всего приложения
+- `AlertContent`, колонка текста, которая занимает остаток ряда
+- в ней заголовок, `Text`, который берёт стиль текста алерта, и поясняющий текст, `Text` с `textStyle='body-sm'`
 
 ## Порядок композиции
 
 1. `Alert`
 2. `AlertIcon`
-3. `AlertMain`
-4. `AlertTitle`
-5. `AlertContent`
+3. `AlertContent` с заголовком и сообщением
 
 ## Корректные варианты композиции
 
 <!-- example: alert/variants.tsx -->
 ```tsx
-import { Alert, AlertContent, AlertIcon, AlertMain, AlertTitle } from '@vega-ui/react';
+import { Alert, AlertContent, AlertIcon, Text } from '@vega-ui/react';
 import { CircleAlertIcon, CircleCheckIcon, InfoIcon, TriangleAlertIcon } from '@vega-ui/icons';
 
 export default function Variants() {
@@ -48,31 +36,31 @@ export default function Variants() {
     <div style={{ display: 'grid', gap: 'var(--spacing-6)', width: '100%', maxWidth: 560 }}>
       <Alert variant='info'>
         <AlertIcon><InfoIcon /></AlertIcon>
-        <AlertMain>
-          <AlertTitle>Scheduled maintenance</AlertTitle>
-          <AlertContent>The dashboard will be read-only on Sunday from 02:00 to 03:00 UTC.</AlertContent>
-        </AlertMain>
+        <AlertContent>
+          <Text>Scheduled maintenance</Text>
+          <Text textStyle='body-sm'>The dashboard will be read-only on Sunday from 02:00 to 03:00 UTC.</Text>
+        </AlertContent>
       </Alert>
       <Alert variant='success'>
         <AlertIcon><CircleCheckIcon /></AlertIcon>
-        <AlertMain>
-          <AlertTitle>Domain verified</AlertTitle>
-          <AlertContent>Emails from billing@northwind.io will now pass SPF and DKIM checks.</AlertContent>
-        </AlertMain>
+        <AlertContent>
+          <Text>Domain verified</Text>
+          <Text textStyle='body-sm'>Emails from billing@northwind.io will now pass SPF and DKIM checks.</Text>
+        </AlertContent>
       </Alert>
       <Alert variant='warning'>
         <AlertIcon><TriangleAlertIcon /></AlertIcon>
-        <AlertMain>
-          <AlertTitle>Storage almost full</AlertTitle>
-          <AlertContent>You have used 46.2 GB of 50 GB. Uploads stop when the limit is reached.</AlertContent>
-        </AlertMain>
+        <AlertContent>
+          <Text>Storage almost full</Text>
+          <Text textStyle='body-sm'>You have used 46.2 GB of 50 GB. Uploads stop when the limit is reached.</Text>
+        </AlertContent>
       </Alert>
       <Alert variant='error' appearance='surface'>
         <AlertIcon><CircleAlertIcon /></AlertIcon>
-        <AlertMain>
-          <AlertTitle>Card declined</AlertTitle>
-          <AlertContent>The payment for invoice INV-2048 was declined by the bank. Update the card to keep your plan.</AlertContent>
-        </AlertMain>
+        <AlertContent>
+          <Text>Card declined</Text>
+          <Text textStyle='body-sm'>The payment for invoice INV-2048 was declined by the bank. Update the card to keep your plan.</Text>
+        </AlertContent>
       </Alert>
     </div>
   );

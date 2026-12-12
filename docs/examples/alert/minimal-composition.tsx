@@ -2,8 +2,7 @@ import {
   Alert,
   AlertContent,
   AlertIcon,
-  AlertMain,
-  AlertTitle,
+  Text,
 } from '@vega-ui/react';
 import { CircleCheckIcon } from '@vega-ui/icons';
 
@@ -11,10 +10,10 @@ export default function MinimalComposition() {
   return (
     <Alert variant='success' style={{ width: '100%' }}>
       <AlertIcon><CircleCheckIcon /></AlertIcon>
-      <AlertMain>
-        <AlertTitle>Saved</AlertTitle>
-        <AlertContent>Profile updated successfully.</AlertContent>
-      </AlertMain>
+      <AlertContent>
+        <Text>Saved</Text>
+        <Text textStyle='body-sm'>Profile updated successfully.</Text>
+      </AlertContent>
     </Alert>
   );
 }

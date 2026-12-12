@@ -3,8 +3,6 @@ import {
   Alert,
   AlertContent,
   AlertIcon,
-  AlertMain,
-  AlertTitle,
   Button,
   Dialog,
   DialogClose,
@@ -48,10 +46,10 @@ export default function DeleteDialog() {
         </Text>
         <Alert id='delete-project-warning' variant='warning'>
           <AlertIcon><TriangleAlertIcon /></AlertIcon>
-          <AlertMain>
-            <AlertTitle>3 services still use this project</AlertTitle>
-            <AlertContent>Billing API, Notifications and Search will stop receiving configuration updates.</AlertContent>
-          </AlertMain>
+          <AlertContent>
+            <Text>3 services still use this project</Text>
+            <Text textStyle='body-sm'>Billing API, Notifications and Search will stop receiving configuration updates.</Text>
+          </AlertContent>
         </Alert>
         <form method='dialog' style={{ display: 'flex', gap: 'var(--spacing-4)', justifyContent: 'flex-end', marginBlockStart: 'var(--spacing-12)' }}>
           <Button type='submit' variant='secondary' appearance='ghost'>Cancel</Button>

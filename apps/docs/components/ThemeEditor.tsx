@@ -5,8 +5,6 @@ import {
   Alert,
   AlertContent,
   AlertIcon,
-  AlertMain,
-  AlertTitle,
   Avatar,
   AvatarFallback,
   Badge,
@@ -520,10 +518,10 @@ export const ThemeEditor = () => {
 
           <Alert variant='warning'>
             <AlertIcon><TriangleAlertIcon /></AlertIcon>
-            <AlertMain>
-              <AlertTitle>{e.alert.title}</AlertTitle>
-              <AlertContent>{e.alert.description}</AlertContent>
-            </AlertMain>
+            <AlertContent>
+              <Text>{e.alert.title}</Text>
+              <Text textStyle='body-sm'>{e.alert.description}</Text>
+            </AlertContent>
           </Alert>
 
           <div className={styles.tableWrap}>

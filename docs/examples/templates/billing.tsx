@@ -3,8 +3,6 @@ import {
   Alert,
   AlertContent,
   AlertIcon,
-  AlertMain,
-  AlertTitle,
   Badge,
   Button,
   Card,
@@ -242,10 +240,10 @@ export default function Billing() {
       {canceled && (
         <Alert variant='warning'>
           <AlertIcon><TriangleAlertIcon /></AlertIcon>
-          <AlertMain>
-            <AlertTitle>Subscription canceled</AlertTitle>
-            <AlertContent>{`${currentPlan.title} features stay available until ${RENEWAL}. After that, the workspace moves to the Free plan.`}</AlertContent>
-          </AlertMain>
+          <AlertContent>
+            <Text>Subscription canceled</Text>
+            <Text textStyle='body-sm'>{`${currentPlan.title} features stay available until ${RENEWAL}. After that, the workspace moves to the Free plan.`}</Text>
+          </AlertContent>
           <Button size='sm' variant='secondary' appearance='ghost' onClick={() => setCanceled(false)} style={{ alignSelf: 'center', flexShrink: 0 }}>Resume</Button>
         </Alert>
       )}
@@ -586,10 +584,10 @@ export default function Billing() {
             </div>
             <Alert variant='warning' style={{ marginBlockStart: 'var(--spacing-8)' }}>
               <AlertIcon><TriangleAlertIcon /></AlertIcon>
-              <AlertMain>
-                <AlertTitle>{`Access ends on ${RENEWAL}`}</AlertTitle>
-                <AlertContent>{`After that, Northwind moves to the Free plan: 3 seats and 5 GB of storage. ${SEATS - 3} members lose access.`}</AlertContent>
-              </AlertMain>
+              <AlertContent>
+                <Text>{`Access ends on ${RENEWAL}`}</Text>
+                <Text textStyle='body-sm'>{`After that, Northwind moves to the Free plan: 3 seats and 5 GB of storage. ${SEATS - 3} members lose access.`}</Text>
+              </AlertContent>
             </Alert>
             <form method='dialog' onSubmit={() => setCanceled(true)} style={{ ...actions, marginBlockStart: 'var(--spacing-12)' }}>
               <DialogClose asChild>

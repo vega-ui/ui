@@ -3,8 +3,6 @@ import {
   Alert,
   AlertContent,
   AlertIcon,
-  AlertMain,
-  AlertTitle,
   Button,
   Card,
   Fieldset,
@@ -143,10 +141,10 @@ export default function Checkout() {
       <div style={{ display: 'grid', gap: 'var(--spacing-12)', width: '100%', maxWidth: 560, marginInline: 'auto' }}>
         <Alert variant='success'>
           <AlertIcon><CircleCheckIcon /></AlertIcon>
-          <AlertMain>
-            <AlertTitle>Order #10482 is confirmed</AlertTitle>
-            <AlertContent>{`We sent the receipt to ${placed}. You will get a tracking link when it ships.`}</AlertContent>
-          </AlertMain>
+          <AlertContent>
+            <Text>Order #10482 is confirmed</Text>
+            <Text textStyle='body-sm'>{`We sent the receipt to ${placed}. You will get a tracking link when it ships.`}</Text>
+          </AlertContent>
         </Alert>
         <Button size='sm' variant='secondary' appearance='ghost' style={{ justifySelf: 'start' }} onClick={() => setPlaced('')}>Back to checkout</Button>
       </div>
