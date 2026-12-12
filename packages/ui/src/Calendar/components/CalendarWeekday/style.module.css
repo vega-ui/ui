@@ -4,5 +4,4 @@
     align-items: center;
     text-align: center;
     color: var(--label-tertiary);
-    min-block-size: var(--spacing-18);
 }

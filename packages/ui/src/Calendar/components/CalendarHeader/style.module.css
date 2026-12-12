@@ -3,6 +3,7 @@
     flex-direction: row;
     position: relative;
     justify-content: space-between;
+    margin: calc(-1 * var(--spacing-2));
     padding: var(--spacing-2);
     overflow: clip;
     box-sizing: border-box;
