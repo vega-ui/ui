@@ -27,7 +27,7 @@ export default function NestedSheets() {
       <SheetContent aria-labelledby={placeTitleId}>
         <SheetHandle aria-label='Resize sheet' />
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--spacing-8)' }}>
-          <Heading id={placeTitleId} as='h2' size={4} fontWeight={600}>Blue Harbor Cafe</Heading>
+          <Heading id={placeTitleId} as='h2' textStyle='title'>Blue Harbor Cafe</Heading>
           <SheetClose asChild>
             <Button
               square
@@ -40,15 +40,15 @@ export default function NestedSheets() {
             </Button>
           </SheetClose>
         </div>
-        <Text size={3}>120 m · Open until 22:00 · ★ 4.8</Text>
-        <Text size={2} style={{ color: 'var(--label-secondary)' }}>{savedTo ? `Saved to ${savedTo}` : 'Not saved yet'}</Text>
+        <Text textStyle='body'>120 m · Open until 22:00 · ★ 4.8</Text>
+        <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>{savedTo ? `Saved to ${savedTo}` : 'Not saved yet'}</Text>
         <Sheet>
           <SheetTrigger asChild>
             <Button variant='secondary' appearance='ghost' style={{ marginBlockStart: 'var(--spacing-6)' }}>Save to list</Button>
           </SheetTrigger>
           <SheetContent aria-labelledby={listTitleId}>
             <SheetHandle aria-label='Resize sheet' />
-            <Heading id={listTitleId} as='h3' size={4} fontWeight={600}>Save to list</Heading>
+            <Heading id={listTitleId} as='h3' textStyle='title'>Save to list</Heading>
             <form method='dialog' style={{ display: 'grid', gap: 'var(--spacing-4)' }}>
               {lists.map((list) => (
                 <Button key={list} type='submit' value={list} variant='secondary' appearance='ghost' style={{ justifyContent: 'flex-start' }} onClick={() => setSavedTo(list)}>{list}</Button>

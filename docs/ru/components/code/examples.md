@@ -20,7 +20,7 @@ export default function InlineCommand() {
   return (
     <ol style={{ display: 'grid', gap: 'var(--spacing-6)', width: '100%', margin: 0, paddingInlineStart: 'var(--spacing-10)' }}>
       {steps.map((step) => (
-        <Text key={step.command} asChild size={3}>
+        <Text key={step.command} asChild textStyle='body'>
           <li>
             {step.text} <Code>{step.command}</Code>
           </li>
@@ -77,7 +77,7 @@ export default function CopyCommand() {
           <Icon>{status === 'copied' ? <CheckIcon /> : <CopyIcon />}</Icon>
         </Button>
       </div>
-      <Text size={2} role='status' style={{ minHeight: 'var(--line-height-2)', color: 'var(--label-secondary)' }}>
+      <Text textStyle='body-sm' role='status' style={{ minHeight: 'var(--text-body-sm-line-height)', color: 'var(--label-secondary)' }}>
         {status === 'copied' && 'Copied to clipboard'}
         {status === 'failed' && 'Copy failed. Select the command and copy it manually.'}
       </Text>
@@ -131,13 +131,13 @@ export default function InlineIdentifierInHelperCopy() {
         />
       </TextField>
       <HelperText id='workspace-url'>
-        Your URL will be <Code size={2}>{slug === '' ? '…' : slug}.vega.app</Code>
+        Your URL will be <Code textStyle='body-sm'>{slug === '' ? '…' : slug}.vega.app</Code>
       </HelperText>
       <input type='hidden' name='slug' value={slug} />
       <Button type='submit' disabled={slug === ''} style={{ justifySelf: 'end', marginBlockStart: 'var(--spacing-9)' }}>
         Create workspace
       </Button>
-      {saved && <Text size={2} role='status' style={{ color: 'var(--label-secondary)' }}>{saved}</Text>}
+      {saved && <Text textStyle='body-sm' role='status' style={{ color: 'var(--label-secondary)' }}>{saved}</Text>}
     </form>
   );
 }
@@ -148,7 +148,7 @@ export default function InlineIdentifierInHelperCopy() {
 
 ### Раскладка/оверлей: команды в диалоге
 
-Команды стоят внутри текста диалога. По умолчанию у `Code` размер 3, поэтому в примечании размера 2 он получает `size={2}`, чтобы совпадать с окружающим текстом.
+Команды стоят внутри текста диалога. Без `textStyle` `Code` берёт размер примечания `body-sm` вокруг него.
 
 <!-- example: code/command-in-a-dialog-body.tsx -->
 ```tsx
@@ -175,7 +175,7 @@ export default function CommandInADialogBody() {
       <DialogContent aria-labelledby='connect-cli-title' style={{ display: 'grid', gap: 'var(--spacing-12)' }}>
         <div style={{ display: 'grid', gap: 'var(--spacing-4)' }}>
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--spacing-8)' }}>
-            <Heading as='h2' size={5} id='connect-cli-title'>Connect the CLI</Heading>
+            <Heading as='h2' textStyle='title-lg' id='connect-cli-title'>Connect the CLI</Heading>
             <DialogClose asChild>
               <Button
                 square
@@ -188,14 +188,14 @@ export default function CommandInADialogBody() {
               </Button>
             </DialogClose>
           </div>
-          <Text asChild size={3}>
+          <Text asChild textStyle='body'>
             <p>
               Run <Code>vega login</Code>, then link this project with <Code>vega link --project web-app</Code>.
             </p>
           </Text>
-          <Text asChild size={2} style={{ color: 'var(--label-secondary)' }}>
+          <Text asChild textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>
             <p>
-              The token is stored in <Code size={2}>~/.vega/credentials</Code> and expires after 30 days.
+              The token is stored in <Code>~/.vega/credentials</Code> and expires after 30 days.
             </p>
           </Text>
         </div>
@@ -256,12 +256,12 @@ export default function InvalidTokenName() {
         />
       </TextField>
       <HelperText id='env-variable-hint' invalid={invalid}>
-        Use uppercase letters, digits and underscores, for example <Code size={2}>STRIPE_API_KEY</Code>.
+        Use uppercase letters, digits and underscores, for example <Code textStyle='body-sm'>STRIPE_API_KEY</Code>.
       </HelperText>
       <Button type='submit' style={{ justifySelf: 'end', marginBlockStart: 'var(--spacing-9)' }}>Add variable</Button>
       {added && (
-        <Text size={2} role='status' style={{ color: 'var(--label-secondary)' }}>
-          <Code size={2}>{added}</Code> added to Production.
+        <Text textStyle='body-sm' role='status' style={{ color: 'var(--label-secondary)' }}>
+          <Code textStyle='body-sm'>{added}</Code> added to Production.
         </Text>
       )}
     </form>
@@ -279,18 +279,16 @@ export default function InvalidTokenName() {
 <!-- example: code/unavailable-command-hint.tsx -->
 ```tsx
 import { Button, Code, Text } from '@vega-ui/react';
-import type { CSSProperties } from 'react';
 
 export default function UnavailableCommandHint() {
   return (
     <div style={{ display: 'grid', gap: 'var(--spacing-4)', justifyItems: 'start', width: '100%' }}>
       <Button disabled aria-describedby='deploy-blocked-reason'>Deploy to production</Button>
       <Text
-        id='deploy-blocked-reason'
-        size={2}
-        style={{ '--t-color': 'var(--label-secondary)' } as CSSProperties}
+        id='deploy-blocked-reason' textStyle='body-sm'
+        style={{ color: 'var(--label-secondary)' }}
       >
-        Deploys are blocked until the <Code size={2}>main</Code> branch passes <Code size={2}>pnpm test</Code>.
+        Deploys are blocked until the <Code textStyle='body-sm'>main</Code> branch passes <Code textStyle='body-sm'>pnpm test</Code>.
       </Text>
     </div>
   );
@@ -311,15 +309,15 @@ import { Code, Text } from '@vega-ui/react';
 export default function LongInlinePath() {
   return (
     <div style={{ display: 'grid', gap: 'var(--spacing-6)', width: '100%' }}>
-      <Text asChild size={2}>
+      <Text asChild textStyle='body-sm'>
         <p>
-          Edit <Code size={2}>packages/ui/src/Grid/components/GridColumnHeader/GridColumnHeader.tsx</Code>{' '}
+          Edit <Code textStyle='body-sm'>packages/ui/src/Grid/components/GridColumnHeader/GridColumnHeader.tsx</Code>{' '}
           to change the sort icon.
         </p>
       </Text>
-      <Text asChild size={2}>
+      <Text asChild textStyle='body-sm'>
         <p>
-          Deployed commit <Code size={2}>9f3c2a7e4b1d08c6f5a2e9d7b3c1f0a8e6d4b2c9</Code>
+          Deployed commit <Code textStyle='body-sm'>9f3c2a7e4b1d08c6f5a2e9d7b3c1f0a8e6d4b2c9</Code>
         </p>
       </Text>
     </div>
@@ -346,7 +344,7 @@ const snippet = `{
 export default function MultilineSnippet() {
   return (
     <pre style={{ margin: 0, width: '100%', overflowX: 'auto' }}>
-      <Code size={2} style={{ display: 'block', padding: 'var(--spacing-6)', whiteSpace: 'pre' }}>
+      <Code textStyle='body-sm' style={{ display: 'block', padding: 'var(--spacing-6)', whiteSpace: 'pre' }}>
         {snippet}
       </Code>
     </pre>
@@ -365,7 +363,7 @@ import { Code, Text } from '@vega-ui/react';
 
 export default function CodeInRtlText() {
   return (
-    <Text asChild size={3}>
+    <Text asChild textStyle='body'>
       <p dir='rtl' lang='ar'>
         شغّل الأمر <Code dir='ltr'>pnpm build --filter=@acme/web</Code> قبل النشر.
       </p>

@@ -39,7 +39,7 @@ export default function RtlNavigation() {
       >
         {headlines.map((headline, index) => (
           <SnapScrollerContent key={headline} index={index} style={slideStyle}>
-            <Text size={3}>{headline}</Text>
+            <Text textStyle='body'>{headline}</Text>
           </SnapScrollerContent>
         ))}
       </SnapScroller>
@@ -54,7 +54,7 @@ export default function RtlNavigation() {
         >
           <Icon><ChevronRightIcon /></Icon>
         </Button>
-        <Text size={2} dir='ltr' style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>{current + 1} / {headlines.length}</Text>
+        <Text textStyle='body-sm' dir='ltr' style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>{current + 1} / {headlines.length}</Text>
         <Button
           square
           aria-label='التالي'

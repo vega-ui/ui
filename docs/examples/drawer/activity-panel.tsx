@@ -31,7 +31,7 @@ export default function ActivityPanel() {
       </DrawerTrigger>
       <DrawerContent aria-labelledby={titleId} style={{ height: '100%', width: 400 }}>
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--spacing-8)' }}>
-          <Heading id={titleId} as='h2' size={4} fontWeight={600}>Activity</Heading>
+          <Heading id={titleId} as='h2' textStyle='title'>Activity</Heading>
           <DrawerClose asChild>
             <Button
               square
@@ -61,8 +61,8 @@ export default function ActivityPanel() {
         >
           {events.map((event) => (
             <li key={event.id} style={{ display: 'grid', gap: 'var(--spacing-1)' }}>
-              <Text size={3}><b>{event.who}</b> {event.what}</Text>
-              <Text size={2} style={{ color: 'var(--label-secondary)' }}>{event.when}</Text>
+              <Text textStyle='body'><b>{event.who}</b> {event.what}</Text>
+              <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>{event.when}</Text>
             </li>
           ))}
         </ol>

@@ -66,8 +66,8 @@ export default function Recipe() {
     >
       <Icon size='lg' style={muted}><FileTextIcon /></Icon>
       <div style={{ display: 'grid', minWidth: 0 }}>
-        <Text size={3} fontWeight={500}>Q3 report.pdf</Text>
-        <Text size={2} role='status' style={muted}>{status}</Text>
+        <Text textStyle='label-lg'>Q3 report.pdf</Text>
+        <Text textStyle='body-sm' role='status' style={muted}>{status}</Text>
       </div>
     </div>
   );

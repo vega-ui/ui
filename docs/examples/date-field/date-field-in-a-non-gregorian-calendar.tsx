@@ -102,7 +102,7 @@ export default function DateFieldInANonGregorianCalendar() {
           </Popover>
         </DateField>
       </div>
-      <Text size={2} style={{ color: 'var(--label-secondary)' }}>
+      <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>
         Stored value: {date ? <code>{date}</code> : 'no complete date'}
       </Text>
     </div>

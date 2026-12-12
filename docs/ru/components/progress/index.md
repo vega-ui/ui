@@ -70,8 +70,8 @@ export function MyProgress({ label, valueText, ...props }: MyProgressProps) {
   return (
     <div style={{ display: 'grid', gap: 'var(--spacing-3)', width: '100%' }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: 'var(--spacing-8)' }}>
-        <Text id={labelId} size={2} fontWeight={500}>{label}</Text>
-        <Text size={2} style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>{valueText}</Text>
+        <Text id={labelId} textStyle='label'>{label}</Text>
+        <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>{valueText}</Text>
       </div>
       <Progress aria-valuetext={valueText} aria-labelledby={labelId} {...props}>
         <ProgressTrack />

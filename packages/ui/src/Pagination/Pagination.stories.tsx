@@ -27,7 +27,7 @@ const meta = {
   argTypes: {
     size: {
       control: 'radio',
-      options: ['xs', 'sm', 'md', 'lg', 'xl'] as PaginationProps['size'][],
+      options: ['sm', 'md', 'lg'] as PaginationProps['size'][],
     },
     variant: {
       control: 'radio',
@@ -69,7 +69,7 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-const sizes: PaginationProps['size'][] = ['xs', 'sm', 'md', 'lg', 'xl'];
+const sizes: PaginationProps['size'][] = ['sm', 'md', 'lg'];
 const variants: PaginationProps['variant'][] = ['primary', 'secondary'];
 
 export const Playground: Story = {};

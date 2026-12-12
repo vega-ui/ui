@@ -12,31 +12,31 @@
     transition: outline-color var(--transition-state-delay) ease,
                 background-color var(--transition-state-delay) ease;
     border-radius: calc(var(--textarea-height) * var(--textarea-br-ratio));
-    min-height: var(--textarea-height);
+    min-block-size: var(--textarea-height);
 }
 
 .textarea:where([data-size='sm']) {
-    --textarea-height: var(--spacing-18);
+    --textarea-height: var(--control-sm-height);
 
-    padding: calc((var(--textarea-height) - var(--line-height-2)) / 2) var(--spacing-10);
-    font-size: var(--text-font-size-2);
-    line-height: var(--line-height-2);
+    padding: calc((var(--textarea-height) - var(--control-sm-line-height)) / 2) var(--spacing-10);
+    font-size: var(--control-sm-font-size);
+    line-height: var(--control-sm-line-height);
 }
 
 .textarea:where([data-size='md']) {
-    --textarea-height: var(--spacing-21);
+    --textarea-height: var(--control-md-height);
 
-    padding: calc((var(--textarea-height) - var(--line-height-3)) / 2) var(--spacing-12);
-    font-size: var(--text-font-size-3);
-    line-height: var(--line-height-3);
+    padding: calc((var(--textarea-height) - var(--control-md-line-height)) / 2) var(--spacing-12);
+    font-size: var(--control-md-font-size);
+    line-height: var(--control-md-line-height);
 }
 
 .textarea:where([data-size='lg'])  {
-    --textarea-height: var(--spacing-24);
+    --textarea-height: var(--control-lg-height);
 
-    padding: calc((var(--textarea-height) - var(--line-height-4)) / 2) var(--spacing-14);
-    font-size: var(--text-font-size-4);
-    line-height: var(--line-height-4);
+    padding: calc((var(--textarea-height) - var(--control-lg-line-height)) / 2) var(--spacing-14);
+    font-size: var(--control-lg-font-size);
+    line-height: var(--control-lg-line-height);
 }
 
 .textarea::placeholder {

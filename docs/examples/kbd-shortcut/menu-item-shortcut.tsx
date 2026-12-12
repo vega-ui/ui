@@ -24,7 +24,7 @@ export default function MenuItemShortcut() {
               onClick={() => setStatus(`${command.label} ran`)}
             >
               {command.label}
-              <KbdShortcut size={2} aria-hidden='true' style={{ marginInlineStart: 'auto' }}>
+              <KbdShortcut textStyle='body-sm' aria-hidden='true' style={{ marginInlineStart: 'auto' }}>
                 {command.keys.map((key, index) => (
                   <Fragment key={key}>
                     {index > 0 && '+'}
@@ -38,7 +38,7 @@ export default function MenuItemShortcut() {
           <MenuItem onClick={() => setStatus('Settings opened')}>Settings</MenuItem>
         </MenuContent>
       </Menu>
-      <Text size={2} role='status' style={{ color: 'var(--label-secondary)' }}>{status}</Text>
+      <Text textStyle='body-sm' role='status' style={{ color: 'var(--label-secondary)' }}>{status}</Text>
     </div>
   );
 }

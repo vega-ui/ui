@@ -45,9 +45,9 @@ export default function ConditionalDivider() {
         <Fragment key={group.status}>
           {index > 0 && <Separator />}
           <section aria-labelledby={`projects-${group.status}`} style={{ display: 'grid', gap: 'var(--spacing-3)' }}>
-            <Heading as='h3' size={2} id={`projects-${group.status}`} style={{ color: 'var(--label-secondary)' }}>{group.title}</Heading>
+            <Heading as='h3' textStyle='label' id={`projects-${group.status}`} style={{ color: 'var(--label-secondary)' }}>{group.title}</Heading>
             {group.items.map((project) => (
-              <Text key={project.name} size={3}>{project.name}</Text>
+              <Text key={project.name} textStyle='body'>{project.name}</Text>
             ))}
           </section>
         </Fragment>

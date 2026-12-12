@@ -6,6 +6,7 @@ This section documents the global styling model behind VegaUI. Read it before th
 
 - [Tokens](./tokens.md): global design tokens from `@vega-ui/tokens-core`
 - [Themes](./themes.md): light and dark theme layers from `@vega-ui/theme-core`
+- [Typography](./typography.md): fonts, text styles, headings and control text
 - [CSS variables](./css-variables.md): how global and component variables are composed in real apps
 
 ## Source Of Truth

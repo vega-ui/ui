@@ -224,7 +224,7 @@ export default function Recipe() {
 
 ## Варианты
 
-- Размер: `xs`, `sm`, `md`, `lg` или `xl` по шкале `Button`, по умолчанию `md`
+- Размер: `sm`, `md` или `lg` по шкале `Button`, по умолчанию `md`
 - Вариант: `primary` или `secondary`, по умолчанию `primary`
 - `size` и `variant` задаются на `Pagination` и переопределяются на каждом `PaginationLink`
 - Оформление: `fill` для текущей страницы и `transparent` для остальных; `appearance` на `PaginationLink` его переопределяет

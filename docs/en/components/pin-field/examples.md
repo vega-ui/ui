@@ -62,7 +62,7 @@ export default function AlphanumericActivationCode() {
         <PinFieldSlot index={3} />
         <PinFieldSlot index={4} />
       </PinField>
-      <Text size={2} style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>
+      <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>
         {code.length === 5 ? `Ready to activate ${code}.` : `${5 - code.length} characters left.`}
       </Text>
     </div>
@@ -179,7 +179,7 @@ export default function Example6DigitOtp() {
         <Button type='submit'>Verify</Button>
       </div>
       {submitted && (
-        <Text size={2} role='status' style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums', marginBlockStart: 'var(--spacing-4)' }}>
+        <Text textStyle='body-sm' role='status' style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums', marginBlockStart: 'var(--spacing-4)' }}>
           Submitted otp={submitted}
         </Text>
       )}
@@ -281,7 +281,7 @@ export default function WrongVerificationCode() {
       {error !== '' && <HelperText id={errorId} invalid>{error}</HelperText>}
       <Button type='submit' style={{ alignSelf: 'flex-end', marginBlockStart: 'var(--spacing-9)' }}>Confirm email</Button>
       {verified && (
-        <Text size={2} role='status' style={{ color: 'var(--label-secondary)', marginBlockStart: 'var(--spacing-4)' }}>
+        <Text textStyle='body-sm' role='status' style={{ color: 'var(--label-secondary)', marginBlockStart: 'var(--spacing-4)' }}>
           Email confirmed.
         </Text>
       )}
@@ -372,7 +372,7 @@ export default function Grouped8CharacterCode() {
         <PinFieldSlot index={6} />
         <PinFieldSlot index={7} />
       </PinField>
-      <Text size={2} style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>
+      <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>
         {code.length === 8 ? `Redeem ${code.slice(0, 4)}-${code.slice(4)}` : 'Paste the whole code or type it.'}
       </Text>
     </div>

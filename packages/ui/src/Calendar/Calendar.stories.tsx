@@ -116,7 +116,7 @@ const meta = {
     },
     size: {
       control: 'radio',
-      options: ['xs', 'sm', 'md', 'lg', 'xl'],
+      options: ['sm', 'md', 'lg'],
     },
     selection: {
       control: 'radio',
@@ -158,7 +158,7 @@ const isWeekend = (date: string) => {
 const grid = { display: 'flex', flexWrap: 'wrap', gap: 24, alignItems: 'flex-start' } as const;
 const cell = { display: 'flex', flexDirection: 'column', gap: 8 } as const;
 
-const sizes: CalendarProps['size'][] = ['xs', 'sm', 'md', 'lg', 'xl'];
+const sizes: CalendarProps['size'][] = ['sm', 'md', 'lg'];
 const variants: CalendarProps['variant'][] = ['primary', 'secondary'];
 const locales = ['en-US', 'de-DE', 'ja-JP', 'ar-EG'];
 
@@ -185,7 +185,7 @@ export const Matrix: Story = {
     <div style={grid}>
       {variants.map((variant) => sizes.map((size) => (
         <div key={`${variant}-${size}`} style={cell}>
-          <Text size={2}>{`${variant} / ${size}`}</Text>
+          <Text textStyle='body-sm'>{`${variant} / ${size}`}</Text>
           <Calendar variant={variant} size={size} defaultValue={today}>
             <CalendarParts />
           </Calendar>
@@ -199,19 +199,19 @@ export const SelectionModes: Story = {
   render: () => (
     <div style={grid}>
       <div style={cell}>
-        <Text size={2}>single</Text>
+        <Text textStyle='body-sm'>single</Text>
         <Calendar selection='single' defaultValue={today}>
           <CalendarParts />
         </Calendar>
       </div>
       <div style={cell}>
-        <Text size={2}>multiple</Text>
+        <Text textStyle='body-sm'>multiple</Text>
         <Calendar selection='multiple' defaultValue={[shift(-3), today, shift(3)]}>
           <CalendarParts />
         </Calendar>
       </div>
       <div style={cell}>
-        <Text size={2}>range</Text>
+        <Text textStyle='body-sm'>range</Text>
         <Calendar selection='range' defaultValue={[shift(-2), shift(4)]}>
           <CalendarParts />
         </Calendar>
@@ -224,19 +224,19 @@ export const States: Story = {
   render: () => (
     <div style={grid}>
       <div style={cell}>
-        <Text size={2}>min / max</Text>
+        <Text textStyle='body-sm'>min / max</Text>
         <Calendar min={shift(-7)} max={shift(30)}>
           <CalendarParts />
         </Calendar>
       </div>
       <div style={cell}>
-        <Text size={2}>disabledDates</Text>
+        <Text textStyle='body-sm'>disabledDates</Text>
         <Calendar disabledDates={isWeekend}>
           <CalendarParts />
         </Calendar>
       </div>
       <div style={cell}>
-        <Text size={2}>disabled</Text>
+        <Text textStyle='body-sm'>disabled</Text>
         <Calendar disabled defaultValue={today}>
           <CalendarParts />
         </Calendar>
@@ -250,7 +250,7 @@ export const Formats: Story = {
     <div style={grid}>
       {formats.map(({ caption, view, parts }) => (
         <div key={caption} style={cell}>
-          <Text size={2}>{caption}</Text>
+          <Text textStyle='body-sm'>{caption}</Text>
           <Calendar defaultView={view}>
             <CalendarParts {...parts} />
           </Calendar>
@@ -265,7 +265,7 @@ export const Locales: Story = {
     <div style={grid}>
       {locales.map((locale) => (
         <div key={locale} style={cell}>
-          <Text size={2}>{locale}</Text>
+          <Text textStyle='body-sm'>{locale}</Text>
           <Calendar locale={locale} defaultValue={today}>
             <CalendarParts />
           </Calendar>
@@ -280,7 +280,7 @@ export const CalendarSystems: Story = {
     <div style={grid}>
       {calendarSystems.map(({ name, locale, calendar }) => (
         <div key={name} style={cell}>
-          <Text size={2}>{`${name} / ${locale}`}</Text>
+          <Text textStyle='body-sm'>{`${name} / ${locale}`}</Text>
           <Calendar locale={locale} calendar={calendar} defaultValue={today}>
             <CalendarParts weekday='narrow' />
           </Calendar>

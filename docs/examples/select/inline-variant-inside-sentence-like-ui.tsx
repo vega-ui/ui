@@ -13,7 +13,7 @@ import { ChevronDownIcon } from '@vega-ui/icons';
 export default function InlineVariantInsideSentenceLikeUi() {
   return (
     <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--spacing-2)', flexWrap: 'wrap', width: '100%' }}>
-      <Text size={3}>Email me a digest</Text>
+      <Text textStyle='body'>Email me a digest</Text>
       <Select variant='inline' defaultValue='weekly'>
         <SelectHiddenSelect name='digest' />
         <SelectCombobox aria-label='Summary frequency'>

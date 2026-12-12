@@ -52,21 +52,21 @@ export default function ControlledOpenState() {
             }}
           >
             <div style={{ display: 'grid', minWidth: 0 }}>
-              <Text size={3} fontWeight={500}>{invoice.customer}</Text>
-              <Text size={2} style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>{invoice.number} · {invoice.amount}</Text>
+              <Text textStyle='label-lg'>{invoice.customer}</Text>
+              <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>{invoice.number} · {invoice.amount}</Text>
             </div>
             <Button size='sm' variant='secondary' appearance='ghost' onClick={() => openInvoice(invoice)}>View</Button>
           </li>
         ))}
       </ul>
-      <Text size={2} style={{ color: 'var(--label-secondary)' }}>
+      <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>
         Dialog: {open ? `open, showing ${selected.number}` : 'closed'}
       </Text>
 
       <Dialog open={open} onChangeOpen={setOpen}>
         <DialogContent aria-labelledby={titleId}>
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--spacing-8)' }}>
-            <Heading id={titleId} as='h2' size={4} fontWeight={600}>{selected.number}</Heading>
+            <Heading id={titleId} as='h2' textStyle='title'>{selected.number}</Heading>
             <DialogClose asChild>
               <Button
                 square
@@ -80,12 +80,12 @@ export default function ControlledOpenState() {
             </DialogClose>
           </div>
           <dl style={{ display: 'grid', gridTemplateColumns: 'auto 1fr', gap: 'var(--spacing-4) var(--spacing-12)', margin: 'var(--spacing-8) 0 0' }}>
-            <dt><Text size={3} style={{ color: 'var(--label-secondary)' }}>Customer</Text></dt>
-            <dd style={{ margin: 0 }}><Text size={3}>{selected.customer}</Text></dd>
-            <dt><Text size={3} style={{ color: 'var(--label-secondary)' }}>Amount</Text></dt>
-            <dd style={{ margin: 0 }}><Text size={3} style={{ fontVariantNumeric: 'tabular-nums' }}>{selected.amount}</Text></dd>
-            <dt><Text size={3} style={{ color: 'var(--label-secondary)' }}>Due</Text></dt>
-            <dd style={{ margin: 0 }}><Text size={3}>{selected.due}</Text></dd>
+            <dt><Text textStyle='body' style={{ color: 'var(--label-secondary)' }}>Customer</Text></dt>
+            <dd style={{ margin: 0 }}><Text textStyle='body'>{selected.customer}</Text></dd>
+            <dt><Text textStyle='body' style={{ color: 'var(--label-secondary)' }}>Amount</Text></dt>
+            <dd style={{ margin: 0 }}><Text textStyle='body' style={{ fontVariantNumeric: 'tabular-nums' }}>{selected.amount}</Text></dd>
+            <dt><Text textStyle='body' style={{ color: 'var(--label-secondary)' }}>Due</Text></dt>
+            <dd style={{ margin: 0 }}><Text textStyle='body'>{selected.due}</Text></dd>
           </dl>
         </DialogContent>
       </Dialog>

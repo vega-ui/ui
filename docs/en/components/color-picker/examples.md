@@ -54,8 +54,8 @@ export default function ThemeAccentPicker() {
         <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--spacing-6)' }}>
           <ColorSwatch size='lg' />
           <div style={{ display: 'grid', gap: 'var(--spacing-1)' }}>
-            <Heading id='accent-title' as='h3' size={4} fontWeight={600}>Accent color</Heading>
-            <Text size={2} style={{ color: 'var(--label-secondary)' }}>Buttons, links and selection</Text>
+            <Heading id='accent-title' as='h3' textStyle='title'>Accent color</Heading>
+            <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>Buttons, links and selection</Text>
           </div>
         </div>
         <ColorSwatchPicker name='accent-preset' aria-label='Preset accents' size='sm'>
@@ -131,7 +131,7 @@ export default function BrandColorEditor() {
             color: readableOn(brand),
           }}
         >
-          <Text size={3} fontWeight={600} style={{ color: 'inherit' }}>Start free trial</Text>
+          <Text textStyle='title-sm' style={{ color: 'inherit' }}>Start free trial</Text>
         </div>
         <ColorArea style={{ width: '100%' }}>
           <ColorAreaThumb />
@@ -146,10 +146,10 @@ export default function BrandColorEditor() {
           </SliderThumb>
         </ColorSlider>
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--spacing-4)' }}>
-          <Text size={2} style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>
+          <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>
             Value: <code>{brand}</code>
           </Text>
-          <Button size='xs' variant='secondary' appearance='ghost' disabled={brand === BRAND} onClick={() => setBrand(BRAND)}>
+          <Button size='sm' variant='secondary' appearance='ghost' disabled={brand === BRAND} onClick={() => setBrand(BRAND)}>
             Reset
           </Button>
         </div>
@@ -215,7 +215,7 @@ export default function SubmittingALabelColor() {
         <div role='group' aria-labelledby='label-color' style={{ display: 'grid', gap: 'var(--spacing-6)' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--spacing-4)' }}>
             <ColorSwatch size='xs' />
-            <Text id='label-color' size={3} fontWeight={500}>Label color</Text>
+            <Text id='label-color' textStyle='label-lg'>Label color</Text>
           </div>
           <ColorSlider channel='hue'>
             <ColorSliderTrack />
@@ -231,7 +231,7 @@ export default function SubmittingALabelColor() {
         <Button type='submit' size='sm'>Create label</Button>
         <Button type='reset' size='sm' variant='secondary' appearance='transparent'>Reset</Button>
       </div>
-      <Text size={2} role='status' style={{ color: 'var(--label-secondary)', minBlockSize: '1lh' }}>
+      <Text textStyle='body-sm' role='status' style={{ color: 'var(--label-secondary)', minBlockSize: '1lh' }}>
         {submitted && <>Submitted: <code>{submitted}</code></>}
       </Text>
     </form>
@@ -281,7 +281,7 @@ export default function ColorPickerInAPopover() {
     <ColorPicker defaultValue='#6366f1'>
       <Popover placement='bottom-start'>
         <PopoverTrigger asChild>
-          <Button size='xs' variant='secondary' appearance='ghost' style={{ gap: 'var(--spacing-3)' }}>
+          <Button size='sm' variant='secondary' appearance='ghost' style={{ gap: 'var(--spacing-3)' }}>
             <ColorSwatch size='xs' />
             Cover color
           </Button>
@@ -420,7 +420,7 @@ export default function TranslucentOverlayColor() {
         }}
       >
         <div style={{ position: 'absolute', inset: 0, background: scrim }} />
-        <Text size={4} fontWeight={600} style={{ position: 'relative', color: '#ffffff' }}>Summer collection</Text>
+        <Text textStyle='title' style={{ position: 'relative', color: '#ffffff' }}>Summer collection</Text>
       </div>
       <ColorPicker alpha value={scrim} onChangeValue={setScrim}>
         <div style={{ display: 'grid', gap: 'var(--spacing-8)' }}>
@@ -440,7 +440,7 @@ export default function TranslucentOverlayColor() {
           ))}
         </div>
       </ColorPicker>
-      <Text size={2} style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>
+      <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>
         Scrim: <code>{scrim}</code>
       </Text>
     </div>
@@ -491,8 +491,8 @@ export default function WideGamutDisplayP3Color() {
         <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--spacing-6)' }}>
           <ColorSwatch size='lg' style={{ '--color-swatch-br-ratio': 0.25 } as CSSProperties} />
           <div style={{ display: 'grid', gap: 'var(--spacing-1)', minWidth: 0 }}>
-            <Text size={3} fontWeight={500}>Highlight</Text>
-            <Text size={2} style={{ color: 'var(--label-secondary)', overflowWrap: 'anywhere' }}>
+            <Text textStyle='label-lg'>Highlight</Text>
+            <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)', overflowWrap: 'anywhere' }}>
               <code>{highlight}</code>
             </Text>
           </div>
@@ -545,7 +545,7 @@ export default function HueKeptThroughBlack() {
         </ColorSlider>
         <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--spacing-4)' }}>
           <ColorSwatch size='sm' />
-          <Text size={2} style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}><code>{color}</code></Text>
+          <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}><code>{color}</code></Text>
         </div>
       </div>
     </ColorPicker>

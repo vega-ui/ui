@@ -50,23 +50,23 @@ export default function TruncatedLargeRange() {
     <div style={{ display: 'grid', justifyItems: 'center', gap: 'var(--spacing-12)' }}>
       <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: 'var(--spacing-4) var(--spacing-12)' }}>
         <div role='group' aria-label='Total pages' style={{ display: 'flex', alignItems: 'center', gap: 'var(--spacing-2)' }}>
-          <Text size={2} style={{ color: 'var(--label-secondary)', marginInlineEnd: 'var(--spacing-2)' }}>Pages</Text>
+          <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)', marginInlineEnd: 'var(--spacing-2)' }}>Pages</Text>
           {totals.map((item) => (
-            <Button key={item} size='xs' variant={item === total ? 'primary' : 'secondary'} appearance='ghost' aria-pressed={item === total} onClick={() => changeTotal(item)}>
+            <Button key={item} size='sm' variant={item === total ? 'primary' : 'secondary'} appearance='ghost' aria-pressed={item === total} onClick={() => changeTotal(item)}>
               {item}
             </Button>
           ))}
         </div>
         <div role='group' aria-label='Siblings' style={{ display: 'flex', alignItems: 'center', gap: 'var(--spacing-2)' }}>
-          <Text size={2} style={{ color: 'var(--label-secondary)', marginInlineEnd: 'var(--spacing-2)' }}>Siblings</Text>
+          <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)', marginInlineEnd: 'var(--spacing-2)' }}>Siblings</Text>
           {siblingOptions.map((item) => (
-            <Button key={item} size='xs' variant={item === siblings ? 'primary' : 'secondary'} appearance='ghost' aria-pressed={item === siblings} onClick={() => setSiblings(item)}>
+            <Button key={item} size='sm' variant={item === siblings ? 'primary' : 'secondary'} appearance='ghost' aria-pressed={item === siblings} onClick={() => setSiblings(item)}>
               {item}
             </Button>
           ))}
         </div>
       </div>
-      <Pagination aria-label='Log pages' size='xs'>
+      <Pagination aria-label='Log pages' size='sm'>
         <PaginationList style={{ flexWrap: 'wrap', justifyContent: 'center' }}>
           <PaginationItem>
             <PaginationLink asChild>

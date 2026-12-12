@@ -1,5 +1,6 @@
 .kbdShortcut {
     display: inline-flex;
+    font-family: inherit;
     align-items: baseline;
     gap: .2em;
     box-sizing: border-box;
@@ -8,11 +9,12 @@
     background-color: var(--fills-secondary);
     white-space: nowrap;
 
-    --t-color: var(--label-secondary);
+    color: var(--label-secondary);
 }
 
 .kbdShortcut > kbd {
     min-width: 0;
+    font-family: inherit;
     padding: 0;
     border-radius: 0;
     background-color: transparent;

@@ -59,7 +59,7 @@ export default function AsyncOptions() {
           {loading && (
             <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--spacing-6)', padding: 'var(--spacing-6)' }}>
               <Spinner size={2} aria-label='Loading projects' />
-              <Text size={2}>Loading projects…</Text>
+              <Text textStyle='body-sm'>Loading projects…</Text>
             </div>
           )}
           {projects?.map((item) => (

@@ -21,7 +21,7 @@ const invoices = [
 export default function StandaloneNavigationLink() {
   return (
     <section aria-labelledby='recent-invoices' style={{ display: 'flex', flexDirection: 'column', gap: 'var(--spacing-8)', width: '100%' }}>
-      <Heading id='recent-invoices' as='h3' size={4} fontWeight={600}>Recent invoices</Heading>
+      <Heading id='recent-invoices' as='h3' textStyle='title'>Recent invoices</Heading>
       <ul style={{ margin: 0, padding: 0, listStyle: 'none' }}>
         {invoices.map((invoice) => (
           <li
@@ -195,7 +195,7 @@ export default function InlineHelpLinkInsideDialogCopy() {
       </DialogTrigger>
       <DialogContent aria-labelledby='publish-title' aria-describedby='publish-description'>
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--spacing-8)' }}>
-          <Heading id='publish-title' as='h2' size={4} fontWeight={600}>Publish to acme.design?</Heading>
+          <Heading id='publish-title' as='h2' textStyle='title'>Publish to acme.design?</Heading>
           <DialogClose asChild>
             <Button
               square
@@ -208,7 +208,7 @@ export default function InlineHelpLinkInsideDialogCopy() {
             </Button>
           </DialogClose>
         </div>
-        <Text id='publish-description' size={3}>
+        <Text id='publish-description' textStyle='body'>
           Everyone with the address can see the site. Review the{' '}
           <Link href='/docs/publishing-policy'>publishing policy</Link>{' '}
           if the site contains customer data.
@@ -306,7 +306,7 @@ import { ExternalLinkIcon } from '@vega-ui/icons';
 
 export default function ExternalLinkNewTab() {
   return (
-    <Text size={3}>
+    <Text textStyle='body'>
       Payments are processed by{' '}
       <Link href='https://stripe.com/privacy' target='_blank' rel='noopener noreferrer'>
         Stripe’s privacy policy
@@ -335,7 +335,7 @@ const webhookUrl = 'https://hooks.example.com/services/T024BE7LD/B08S9Q2KJ7H/aD4
 export default function LongUrlWrapping() {
   return (
     <div style={{ width: 240, padding: 'var(--spacing-8)', border: '1px solid var(--separator-opaque)', borderRadius: 'var(--radius-4)', background: 'var(--surface-primary)' }}>
-      <Text size={3}>
+      <Text textStyle='body'>
         Events are sent to{' '}
         <Link href={webhookUrl} style={{ overflowWrap: 'anywhere' }}>{webhookUrl}</Link>
       </Text>

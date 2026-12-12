@@ -13,7 +13,7 @@ export const SiteFooter = ({ locale }: { locale: Locale }) => {
         <div className={styles.brand}>
           <NextLink href={localize(locale, '/')} className={styles.logo}>
             <span className={styles.mark} aria-hidden='true' />
-            <Text fontWeight={600}>Vega UI</Text>
+            <Text style={{ fontWeight: 600 }}>Vega UI</Text>
           </NextLink>
           <Text className={styles.text}>
             <span className={styles.version}>{`v${getVersion()}`}</span>

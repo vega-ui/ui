@@ -4,7 +4,7 @@
 
 ### Симптом
 
-`size` у `Kbd` внутри `KbdShortcut` ни на что не влияет.
+`textStyle` у `Kbd` внутри `KbdShortcut` ни на что не влияет.
 
 ### Вероятная причина
 
@@ -16,7 +16,7 @@
 
 ### Исправление
 
-Задайте `size` у `KbdShortcut`.
+Задайте `textStyle` у `KbdShortcut`.
 
 ## Плашка на плашке
 

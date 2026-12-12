@@ -14,7 +14,6 @@
 import {
   Badge,
   type BadgeProps,
-  type BadgeSize,
   type BadgeAppearance,
   type BadgeVariant,
 } from '@vega-ui/react';
@@ -23,7 +22,6 @@ import {
 ## Exported Types
 
 - `BadgeProps`
-- `BadgeSize`
 - `BadgeAppearance`
 - `BadgeVariant`
 
@@ -45,9 +43,9 @@ export default function BasicUsage() {
     <ul style={{ listStyle: 'none', margin: 0, padding: 0, display: 'grid', gap: 'var(--spacing-6)', width: '100%', maxWidth: 420 }}>
       {releases.map((release) => (
         <li key={release.version} style={{ display: 'flex', alignItems: 'center', gap: 'var(--spacing-4)' }}>
-          <Text size={3} fontWeight={500}>{release.version}</Text>
-          <Badge size='sm' variant={release.variant}>{release.status}</Badge>
-          <Text size={2} style={{ marginInlineStart: 'auto', color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums', whiteSpace: 'nowrap' }}>{release.date}</Text>
+          <Text textStyle='label-lg'>{release.version}</Text>
+          <Badge variant={release.variant}>{release.status}</Badge>
+          <Text textStyle='body-sm' style={{ marginInlineStart: 'auto', color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums', whiteSpace: 'nowrap' }}>{release.date}</Text>
         </li>
       ))}
     </ul>
@@ -58,7 +56,7 @@ export default function BasicUsage() {
 
 ## Variants
 
-- Sizes: `xs`, `sm`, `md`, `lg`, `xl`
+- Size: the `label` text style, at most the text around it, as high as the line; see Styling
 - Appearances: `fill`, `outline`, `ghost`, `surface`
 - Variants: `success`, `error`, `warning`, `info`
 

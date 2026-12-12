@@ -55,7 +55,7 @@ export default function MinimalComposition() {
           borderRadius: 'var(--radius-5)',
         }}
       >
-        <Text size={2} style={{ color: 'var(--label-secondary)' }}>Right click or long press here</Text>
+        <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>Right click or long press here</Text>
       </ContextMenuTrigger>
       <MenuContent aria-label='Edit'>
         <MenuItem>Cut</MenuItem>
@@ -144,8 +144,8 @@ export default function Recipe() {
     >
       <Icon size='lg' style={muted}><FileTextIcon /></Icon>
       <div style={{ display: 'grid', minWidth: 0 }}>
-        <Text size={3} fontWeight={500}>Q3 report.pdf</Text>
-        <Text size={2} role='status' style={muted}>{status}</Text>
+        <Text textStyle='label-lg'>Q3 report.pdf</Text>
+        <Text textStyle='body-sm' role='status' style={muted}>{status}</Text>
       </div>
     </div>
   );
@@ -189,7 +189,7 @@ export default function Recipe() {
 ## Variants
 
 - Followed through `onChangeOpen`; there is no `open` or `defaultOpen`, as the menu opens only at a point the user gives
-- Size variants through `size`: `xs`, `sm`, `md`, `lg`, `xl`
+- Size variants through `size`: `sm`, `md`, `lg`
 - The area as a `<div>` or, with `asChild`, your own element, like a list row, a card or the wrapper of a canvas
 - Plain items, checkbox items, radio groups and submenus, as in `Menu`
 

@@ -24,14 +24,14 @@ The columns bend into one drum: each option sits on a face that turns away from 
 
 ## State And Variant Interaction
 
-- `[data-size]` on `WheelPicker` sets the row height and the text: `xs` 32px and `sm` 36px rows with `--text-font-size-2`, `md` 42px with `--text-font-size-3`, `lg` 48px and `xl` 52px with `--text-font-size-4`, like the fields of the same size.
+- `[data-size]` on `WheelPicker` sets the row height and the text: `sm` 32px, `md` 38px and `lg` 44px rows from `--control-<size>-height`, with the text of `--control-<size>-font-size` and `--control-<size>-line-height`, like the fields of the same size.
 - `[data-disabled]` on an option dims it with `opacity: var(--disabled-opacity)`. A disabled column is dimmed as a whole and sets `--disabled-opacity: 1` inside, so its options are not dimmed twice.
 - `[aria-disabled='true']` on a column dims all its options; `[aria-disabled='true']` and `[aria-readonly='true']` stop the column from scrolling.
 - `:focus-visible` on a column draws the focus ring around it.
 
 ## Examples
 
-Pass `className='strongBand'` to `WheelPicker` for a stronger band; for smaller rows pass `size='sm'` or `size='xs'`:
+Pass `className='strongBand'` to `WheelPicker` for a stronger band; for smaller rows pass `size='sm'`:
 
 <!-- example: wheel-picker/styling-examples.css -->
 ```css

@@ -43,7 +43,7 @@ export default function NativeRadioGroupParticipation() {
           <Button type='submit'>Export report</Button>
           <Button type='reset' variant='secondary' appearance='ghost'>Reset</Button>
         </div>
-        <Text size={2} aria-live='polite' style={{ color: 'var(--label-secondary)' }}>{result}</Text>
+        <Text textStyle='body-sm' aria-live='polite' style={{ color: 'var(--label-secondary)' }}>{result}</Text>
       </div>
     </form>
   );

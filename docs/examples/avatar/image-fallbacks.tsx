@@ -21,7 +21,7 @@ export default function ImageFallbacks() {
             <AvatarImage src={item.src} fallbackSrc={item.fallbackSrc} alt='' />
             <AvatarFallback>{item.initials}</AvatarFallback>
           </Avatar>
-          <figcaption><Text size={1} style={{ color: 'var(--label-secondary)' }}>{item.label}</Text></figcaption>
+          <figcaption><Text textStyle='caption' style={{ color: 'var(--label-secondary)' }}>{item.label}</Text></figcaption>
         </figure>
       ))}
     </div>

@@ -39,8 +39,8 @@ export default function LargeSemanticIcon() {
         <CircleCheckBigIcon />
       </Icon>
       <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--spacing-2)' }}>
-        <Heading as='h3' size={4} fontWeight={600}>Payment received</Heading>
-        <Text size={3} style={{ color: 'var(--label-secondary)', textWrap: 'balance' }}>We emailed the receipt to finance@acme.com.</Text>
+        <Heading as='h3' textStyle='title'>Payment received</Heading>
+        <Text textStyle='body' style={{ color: 'var(--label-secondary)', textWrap: 'balance' }}>We emailed the receipt to finance@acme.com.</Text>
       </div>
     </div>
   );

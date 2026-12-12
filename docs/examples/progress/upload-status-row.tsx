@@ -13,8 +13,8 @@ export default function UploadStatusRow() {
       <AttachmentThumbnail><Icon><FileTextIcon /></Icon></AttachmentThumbnail>
       <div style={{ display: 'grid', gap: 'var(--spacing-2)', flex: 1, minWidth: 0 }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: 'var(--spacing-8)' }}>
-          <Text id={nameId} size={2} style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>quarterly-report.pdf</Text>
-          <Text size={1} style={{ flexShrink: 0, color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>{uploadedMb} of {totalMb} MB</Text>
+          <Text id={nameId} textStyle='body-sm' style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>quarterly-report.pdf</Text>
+          <Text textStyle='caption' style={{ flexShrink: 0, color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>{uploadedMb} of {totalMb} MB</Text>
         </div>
         <Progress
           value={percent}

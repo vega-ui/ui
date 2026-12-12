@@ -23,14 +23,14 @@ export default function ProfilePhoto() {
         <AvatarFallback>JL</AvatarFallback>
       </Avatar>
       <div style={{ display: 'grid', justifyItems: 'start', gap: 'var(--spacing-3)', minWidth: 0, flex: 1 }}>
-        <Text size={2} fontWeight={500}>Profile photo</Text>
+        <Text textStyle='label'>Profile photo</Text>
         <FileField accept='image/*' onChangeFiles={(files) => setPhoto(files[0])}>
-          <FileFieldTrigger size='xs' variant='secondary' appearance='ghost'>
+          <FileFieldTrigger size='sm' variant='secondary' appearance='ghost'>
             <FileFieldInput name='photo' />
             {photo ? 'Change photo' : 'Upload photo'}
           </FileFieldTrigger>
         </FileField>
-        <Text size={1} style={{ color: 'var(--label-secondary)', maxWidth: '100%', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+        <Text textStyle='caption' style={{ color: 'var(--label-secondary)', maxWidth: '100%', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
           {photo ? photo.name : 'JPG, PNG or GIF'}
         </Text>
       </div>

@@ -37,7 +37,7 @@ export default function MobileLikePickerSurface() {
       <SheetContent aria-labelledby={titleId}>
         <SheetHandle aria-label='Resize sheet' />
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--spacing-8)' }}>
-          <Heading id={titleId} as='h2' size={4} fontWeight={600}>Delivery time</Heading>
+          <Heading id={titleId} as='h2' textStyle='title'>Delivery time</Heading>
           <SheetClose asChild>
             <Button
               square
@@ -61,7 +61,7 @@ export default function MobileLikePickerSurface() {
               onClick={() => choose(item)}
             >
               <span>{item.label}</span>
-              <Text size={2} style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>{item.detail}</Text>
+              <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>{item.detail}</Text>
             </Button>
           ))}
         </div>

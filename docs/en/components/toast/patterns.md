@@ -24,7 +24,7 @@ When to use:
 
 Composition notes:
 
-- Render the action as a `ToastClose` with `asChild` around a `Button` with `size='xs'`, so it runs and dismisses the toast in one press.
+- Render the action as a `ToastClose` with `asChild` around a `Button` with `size='sm'`, so it runs and dismisses the toast in one press.
 - Keep the same action in the page: an "Archived" list with "Move to inbox", Retry in the row of a failed upload, a field that invites a removed person again.
 - When that other way is used, close the toast with `queue.close(key)`, with the key `add()` returned, so the toast does not offer an action that no longer makes sense.
 
@@ -104,16 +104,16 @@ function ArchivedToast() {
   return (
     <Toast aria-labelledby={titleId} style={{ display: 'flex', alignItems: 'center', gap: 'var(--spacing-4)' }}>
       <div style={{ display: 'grid', flex: 1, minWidth: 0, paddingBlock: 'var(--spacing-2)' }}>
-        <Text id={titleId} size={2} fontWeight={500}>Conversation archived</Text>
-        <Text size={2} style={{ ...muted, ...oneLine }}>{content.subject}</Text>
+        <Text id={titleId} textStyle='label'>Conversation archived</Text>
+        <Text textStyle='body-sm' style={{ ...muted, ...oneLine }}>{content.subject}</Text>
       </div>
       <ToastClose asChild onClick={content.undo}>
-        <Button size='xs' variant='primary' appearance='ghost' style={{ flexShrink: 0 }}>Undo</Button>
+        <Button size='sm' variant='primary' appearance='ghost' style={{ flexShrink: 0 }}>Undo</Button>
       </ToastClose>
       <ToastClose asChild>
         <Button
           square
-          size='xs'
+          size='sm'
           aria-label='Dismiss'
           variant='secondary'
           appearance='ghost'
@@ -168,10 +168,10 @@ export default function UndoArchive() {
           }}
         >
           <div style={{ display: 'flex', alignItems: 'baseline', gap: 'var(--spacing-3)' }}>
-            <Text size={2} fontWeight={600}>Inbox</Text>
-            <Text size={1} style={{ ...muted, fontVariantNumeric: 'tabular-nums' }}>{inbox.length} of {conversations.length}</Text>
+            <Text textStyle='label' style={{ fontWeight: 600 }}>Inbox</Text>
+            <Text textStyle='caption' style={{ ...muted, fontVariantNumeric: 'tabular-nums' }}>{inbox.length} of {conversations.length}</Text>
           </div>
-          <Button size='xs' {...quiet} disabled={!current} style={{ gap: 'var(--spacing-2)' }} onClick={() => current && archive(current)}>
+          <Button size='sm' {...quiet} disabled={!current} style={{ gap: 'var(--spacing-2)' }} onClick={() => current && archive(current)}>
             <Icon size='xs'><ArchiveIcon /></Icon>
             Archive
           </Button>
@@ -183,29 +183,29 @@ export default function UndoArchive() {
                 <AvatarFallback>{current.initials}</AvatarFallback>
               </Avatar>
               <div style={{ display: 'grid', flex: 1, minWidth: 0 }}>
-                <Text size={2} fontWeight={500} style={oneLine}>{current.from}</Text>
-                <Text size={1} style={{ ...muted, ...oneLine }}>{current.email}</Text>
+                <Text textStyle='label' style={{ ...oneLine }}>{current.from}</Text>
+                <Text textStyle='caption' style={{ ...muted, ...oneLine }}>{current.email}</Text>
               </div>
-              <Text size={1} style={{ ...muted, flexShrink: 0 }}>{current.time}</Text>
+              <Text textStyle='caption' style={{ ...muted, flexShrink: 0 }}>{current.time}</Text>
             </div>
             <div style={{ display: 'grid', gap: 'var(--spacing-2)' }}>
-              <Heading as='h3' size={3} fontWeight={600}>{current.subject}</Heading>
-              <Text size={2} style={muted}>{current.body}</Text>
+              <Heading as='h3' textStyle='title-sm'>{current.subject}</Heading>
+              <Text textStyle='body-sm' style={muted}>{current.body}</Text>
             </div>
           </div>
         ) : (
           <div style={{ display: 'grid', placeItems: 'center', alignContent: 'center', gap: 'var(--spacing-3)', minHeight: 168, padding: 'var(--spacing-8)', textAlign: 'center' }}>
             <Icon size='md' style={{ color: 'var(--label-tertiary)' }}><InboxIcon /></Icon>
             <div style={{ display: 'grid', gap: 'var(--spacing-1)' }}>
-              <Text size={2} fontWeight={500}>You are all caught up</Text>
-              <Text size={1} style={muted}>Archived conversations wait below.</Text>
+              <Text textStyle='label'>You are all caught up</Text>
+              <Text textStyle='caption' style={muted}>Archived conversations wait below.</Text>
             </div>
           </div>
         )}
       </article>
       {archived.length > 0 && (
         <section aria-labelledby={archivedHeadingId} style={{ display: 'grid', gap: 'var(--spacing-3)' }}>
-          <Text id={archivedHeadingId} size={1} fontWeight={500} style={{ ...muted, paddingInline: 'var(--spacing-8)' }}>Archived</Text>
+          <Text id={archivedHeadingId} textStyle='label-sm' style={{ ...muted, paddingInline: 'var(--spacing-8)' }}>Archived</Text>
           <ul style={{ ...card, margin: 0, padding: 0, listStyle: 'none' }}>
             {archived.map((entry, index) => {
               const conversation = conversations.find((item) => item.id === entry.id);
@@ -223,10 +223,10 @@ export default function UndoArchive() {
                   }}
                 >
                   <div style={{ display: 'grid', flex: 1, minWidth: 0 }}>
-                    <Text size={2} fontWeight={500} style={oneLine}>{conversation.subject}</Text>
-                    <Text size={1} style={{ ...muted, ...oneLine }}>{conversation.from}</Text>
+                    <Text textStyle='label' style={{ ...oneLine }}>{conversation.subject}</Text>
+                    <Text textStyle='caption' style={{ ...muted, ...oneLine }}>{conversation.from}</Text>
                   </div>
-                  <Button size='xs' {...quiet} style={{ flexShrink: 0 }} onClick={() => moveToInbox(entry)}>
+                  <Button size='sm' {...quiet} style={{ flexShrink: 0 }} onClick={() => moveToInbox(entry)}>
                     Move to inbox
                   </Button>
                 </li>
@@ -354,11 +354,11 @@ function UploadErrorToast() {
       </span>
       <div style={{ display: 'grid', gap: 'var(--spacing-4)', flex: 1, minWidth: 0, paddingBlockStart: 'var(--spacing-2)' }}>
         <div style={{ display: 'grid', gap: 'var(--spacing-1)' }}>
-          <Text id={titleId} size={2} fontWeight={500}>{content.file} was not uploaded</Text>
-          <Text size={2} style={muted}>The connection dropped. Your other files are uploaded.</Text>
+          <Text id={titleId} textStyle='label'>{content.file} was not uploaded</Text>
+          <Text textStyle='body-sm' style={muted}>The connection dropped. Your other files are uploaded.</Text>
         </div>
         <ToastClose asChild onClick={content.retry}>
-          <Button size='xs' variant='primary' appearance='ghost' style={{ justifySelf: 'start' }}>
+          <Button size='sm' variant='primary' appearance='ghost' style={{ justifySelf: 'start' }}>
             Try again
           </Button>
         </ToastClose>
@@ -366,7 +366,7 @@ function UploadErrorToast() {
       <ToastClose asChild>
         <Button
           square
-          size='xs'
+          size='sm'
           aria-label='Dismiss'
           variant='secondary'
           appearance='ghost'
@@ -448,10 +448,10 @@ export default function UploadErrorExample() {
           }}
         >
           <div style={{ display: 'grid', minWidth: 0 }}>
-            <Text size={2} fontWeight={600}>Project files</Text>
-            <Text size={1} style={muted}>3 files · 8.1 MB</Text>
+            <Text textStyle='label' style={{ fontWeight: 600 }}>Project files</Text>
+            <Text textStyle='caption' style={muted}>3 files · 8.1 MB</Text>
           </div>
-          <Button size='xs' disabled={busy} style={{ flexShrink: 0, gap: 'var(--spacing-2)' }} onClick={start}>
+          <Button size='sm' disabled={busy} style={{ flexShrink: 0, gap: 'var(--spacing-2)' }} onClick={start}>
             <Icon size='xs'><UploadIcon /></Icon>
             {fresh ? 'Upload 3 files' : 'Upload again'}
           </Button>
@@ -467,8 +467,8 @@ export default function UploadErrorExample() {
                   <AttachmentThumbnail><Icon style={{ color: kind.color }}>{kind.icon}</Icon></AttachmentThumbnail>
                   <div style={{ display: 'grid', gap: 'var(--spacing-3)', flex: 1, minWidth: 0 }}>
                     <div style={{ display: 'grid' }}>
-                      <Text size={2} style={oneLine}>{upload.name}</Text>
-                      <Text size={1} style={{ ...oneLine, fontVariantNumeric: 'tabular-nums', color: failed ? 'var(--color-error)' : 'var(--label-secondary)' }}>
+                      <Text textStyle='body-sm' style={oneLine}>{upload.name}</Text>
+                      <Text textStyle='caption' style={{ ...oneLine, fontVariantNumeric: 'tabular-nums', color: failed ? 'var(--color-error)' : 'var(--label-secondary)' }}>
                         {statusText(upload)}
                       </Text>
                     </div>
@@ -484,7 +484,7 @@ export default function UploadErrorExample() {
                   </div>
                   <div style={{ display: 'grid', placeItems: 'center', flexShrink: 0, width: 32 }}>
                     {failed && (
-                      <Button square size='xs' {...quiet} aria-label={`Retry ${upload.name}`} onClick={() => retry(upload)}>
+                      <Button square size='sm' {...quiet} aria-label={`Retry ${upload.name}`} onClick={() => retry(upload)}>
                         <Icon size='sm'><RotateCwIcon /></Icon>
                       </Button>
                     )}
@@ -575,16 +575,16 @@ function ReminderToast() {
   return (
     <Toast aria-labelledby={titleId} style={{ display: 'flex', alignItems: 'center', gap: 'var(--spacing-4)' }}>
       <div style={{ display: 'grid', flex: 1, minWidth: 0, paddingBlock: 'var(--spacing-2)' }}>
-        <Text id={titleId} size={2} fontWeight={500}>{content.title}</Text>
-        <Text size={2} style={{ color: 'var(--label-secondary)' }}>{content.time}</Text>
+        <Text id={titleId} textStyle='label'>{content.title}</Text>
+        <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>{content.time}</Text>
       </div>
       <ToastClose asChild>
-        <Button size='xs' variant='primary' appearance='ghost' style={{ flexShrink: 0 }}>Join</Button>
+        <Button size='sm' variant='primary' appearance='ghost' style={{ flexShrink: 0 }}>Join</Button>
       </ToastClose>
       <ToastClose asChild>
         <Button
           square
-          size='xs'
+          size='sm'
           aria-label='Dismiss'
           variant='secondary'
           appearance='ghost'
@@ -619,11 +619,11 @@ export default function Hotkey() {
   return (
     <>
       <div style={{ display: 'grid', justifyItems: 'center', gap: 'var(--spacing-4)' }}>
-        <Button size='xs' onClick={() => reminders.add({ title: 'Design review', time: 'Starts in 5 minutes' }, { timeout: 10000 })}>
+        <Button size='sm' onClick={() => reminders.add({ title: 'Design review', time: 'Starts in 5 minutes' }, { timeout: 10000 })}>
           Remind me
         </Button>
-        <Text size={2} style={{ color: 'var(--label-secondary)' }}>
-          Press <Kbd size={2}>F8</Kbd> to move to the newest notification
+        <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>
+          Press <Kbd textStyle='body-sm'>F8</Kbd> to move to the newest notification
         </Text>
       </div>
       <ToastRegion ref={region} queue={reminders} aria-label='Notifications, F8'>
@@ -706,14 +706,14 @@ function RemovedToast() {
   return (
     <Toast aria-labelledby={titleId} style={{ display: 'flex', alignItems: 'center', gap: 'var(--spacing-4)' }}>
       <div style={{ display: 'grid', flex: 1, minWidth: 0, paddingBlock: 'var(--spacing-2)' }}>
-        <Text id={titleId} size={2} fontWeight={500}>{content.name} removed</Text>
-        <Text size={2} style={muted}>No longer has access</Text>
+        <Text id={titleId} textStyle='label'>{content.name} removed</Text>
+        <Text textStyle='body-sm' style={muted}>No longer has access</Text>
       </div>
       <ToastClose asChild onClick={content.undo}>
-        <Button size='xs' variant='primary' appearance='ghost' style={{ flexShrink: 0 }}>Undo</Button>
+        <Button size='sm' variant='primary' appearance='ghost' style={{ flexShrink: 0 }}>Undo</Button>
       </ToastClose>
       <ToastClose asChild>
-        <Button square size='xs' aria-label='Dismiss' variant='secondary' appearance='ghost' style={closeStyle}>
+        <Button square size='sm' aria-label='Dismiss' variant='secondary' appearance='ghost' style={closeStyle}>
           <Icon size='xs'><XIcon strokeWidth={2.5} /></Icon>
         </Button>
       </ToastClose>
@@ -752,11 +752,11 @@ export default function ToastsOverDialog() {
     <>
       <Dialog>
         <DialogTrigger asChild>
-          <Button size='xs' variant='secondary' appearance='ghost'>Share</Button>
+          <Button size='sm' variant='secondary' appearance='ghost'>Share</Button>
         </DialogTrigger>
         <DialogContent aria-labelledby={`${id}-title`} style={{ width: 'min(420px, 100%)' }}>
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--spacing-8)' }}>
-            <Heading id={`${id}-title`} as='h2' size={4} fontWeight={600}>Share Launch plan</Heading>
+            <Heading id={`${id}-title`} as='h2' textStyle='title'>Share Launch plan</Heading>
             <DialogClose asChild>
               <Button square aria-label='Close' variant='secondary' appearance='ghost' style={closeStyle}>
                 <Icon size='xs'><XIcon strokeWidth={2.5} /></Icon>
@@ -772,7 +772,7 @@ export default function ToastsOverDialog() {
               <Button type='submit' size='sm'>Invite</Button>
             </div>
           </form>
-          <Text id={`${id}-access`} size={2} fontWeight={500} style={{ ...muted, display: 'block', marginBlock: 'var(--spacing-12) var(--spacing-4)' }}>
+          <Text id={`${id}-access`} textStyle='label' style={{ ...muted, display: 'block', marginBlock: 'var(--spacing-12) var(--spacing-4)' }}>
             People with access
           </Text>
           <ul aria-labelledby={`${id}-access`} style={{ display: 'grid', gap: 'var(--spacing-6)', margin: 0, padding: 0, listStyle: 'none' }}>
@@ -782,15 +782,15 @@ export default function ToastsOverDialog() {
                   <AvatarFallback>{initialsOf(person.name)}</AvatarFallback>
                 </Avatar>
                 <div style={{ display: 'grid', flex: 1, minWidth: 0 }}>
-                  <Text size={2} fontWeight={500}>{person.name}</Text>
-                  <Text size={2} style={{ ...muted, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{person.email}</Text>
+                  <Text textStyle='label'>{person.name}</Text>
+                  <Text textStyle='body-sm' style={{ ...muted, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{person.email}</Text>
                 </div>
                 <Button
                   ref={(node) => {
                     if (node) removeButtons.current.set(person.email, node);
                     else removeButtons.current.delete(person.email);
                   }}
-                  size='xs'
+                  size='sm'
                   variant='secondary'
                   appearance='ghost'
                   aria-label={`Remove ${person.name}`}

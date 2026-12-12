@@ -17,7 +17,7 @@ export const ThemeEditorScreen = ({ locale }: { locale: Locale }) => {
   return (
     <div className={styles.page}>
       <header className={styles.header}>
-        <Heading as='h1' fontWeight={600} className={styles.title}>{t.title}</Heading>
+        <Heading as='h1' className={styles.title}>{t.title}</Heading>
         <Text className={styles.description}>{t.description}</Text>
       </header>
       <ThemeEditor />

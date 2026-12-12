@@ -59,7 +59,7 @@ export default function RouterLinks() {
           ))}
         </BreadcrumbList>
       </Breadcrumb>
-      <Text size={2} style={{ color: 'var(--label-secondary)' }}>Current route: {pathname}</Text>
+      <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>Current route: {pathname}</Text>
     </div>
   );
 }

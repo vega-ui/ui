@@ -358,23 +358,23 @@ export default function Security() {
 
   const stepHeader = (
     <div style={{ display: 'grid', gap: 'var(--spacing-2)', marginBlockStart: 'var(--spacing-8)' }}>
-      <Text size={2} style={{ ...muted, fontVariantNumeric: 'tabular-nums' }}>{`Step ${stepNumber} of 4`}</Text>
-      <Heading ref={stepRef} tabIndex={-1} id={`${id}-step-title`} as='h3' size={3} fontWeight={600} style={{ outline: 'none' }}>{stepTitle}</Heading>
+      <Text textStyle='body-sm' style={{ ...muted, fontVariantNumeric: 'tabular-nums' }}>{`Step ${stepNumber} of 4`}</Text>
+      <Heading ref={stepRef} tabIndex={-1} id={`${id}-step-title`} as='h3' textStyle='title-sm' style={{ outline: 'none' }}>{stepTitle}</Heading>
     </div>
   );
 
   return (
     <div className='sc-root' style={{ display: 'grid', gap: 'var(--spacing-16)', width: '100%', maxWidth: 760, marginInline: 'auto' }}>
       <header style={{ display: 'grid', gap: 'var(--spacing-2)' }}>
-        <Heading as='h1' size={7} fontWeight={700}>Security</Heading>
-        <Text size={3} style={muted}>Keep your Northwind account safe: a strong password, a second step at sign-in and a close eye on where you’re signed in.</Text>
+        <Heading as='h1'>Security</Heading>
+        <Text textStyle='body' style={muted}>Keep your Northwind account safe: a strong password, a second step at sign-in and a close eye on where you’re signed in.</Text>
       </header>
 
       <Card asChild style={{ gap: 'var(--spacing-12)' }}>
         <section aria-labelledby={`${id}-password`}>
           <div style={{ display: 'grid', gap: 'var(--spacing-2)' }}>
-            <Heading id={`${id}-password`} as='h2' size={4} fontWeight={600}>Password</Heading>
-            <Text size={2} style={muted}>{lastChanged}</Text>
+            <Heading id={`${id}-password`} as='h2' textStyle='title'>Password</Heading>
+            <Text textStyle='body-sm' style={muted}>{lastChanged}</Text>
           </div>
           <form noValidate onSubmit={submitPassword} style={{ display: 'grid', gap: 'var(--spacing-12)' }}>
             <div style={{ display: 'grid', gap: 'var(--spacing-8)', maxWidth: 400 }}>
@@ -400,8 +400,8 @@ export default function Security() {
                 />
                 <div style={{ display: 'grid', gap: 'var(--spacing-3)' }}>
                   <div style={{ display: 'flex', justifyContent: 'space-between', gap: 'var(--spacing-6)' }}>
-                    <Text id={`${id}-strength`} size={2} style={muted}>Strength</Text>
-                    <Text size={2} fontWeight={500} aria-hidden='true'>{password.next === '' ? '—' : strengths[score]}</Text>
+                    <Text id={`${id}-strength`} textStyle='body-sm' style={muted}>Strength</Text>
+                    <Text textStyle='label' aria-hidden='true'>{password.next === '' ? '—' : strengths[score]}</Text>
                   </div>
                   <Meter
                     value={score}
@@ -422,7 +422,7 @@ export default function Security() {
                     return (
                       <li key={rule.label} style={{ display: 'flex', alignItems: 'center', gap: 'var(--spacing-4)', color: ok ? 'var(--color-green-accent-600)' : 'var(--label-secondary)' }}>
                         <Icon size='xs' aria-hidden='true' style={{ flexShrink: 0 }}>{ok ? <CheckIcon strokeWidth={2.5} /> : <CircleIcon />}</Icon>
-                        <Text size={2} style={{ color: 'inherit' }}>
+                        <Text textStyle='body-sm' style={{ color: 'inherit' }}>
                           {rule.label}
                           <VisuallyHidden>{ok ? ', met' : ', not met'}</VisuallyHidden>
                         </Text>
@@ -454,7 +454,7 @@ export default function Security() {
               </Alert>
             )}
             <div style={actions}>
-              <Button size='xs' type='submit'>Update password</Button>
+              <Button size='sm' type='submit'>Update password</Button>
             </div>
           </form>
         </section>
@@ -465,21 +465,21 @@ export default function Security() {
           <div style={sectionHeader}>
             <div style={{ display: 'grid', gap: 'var(--spacing-2)', flex: '1 1 280px' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--spacing-4)' }}>
-                <Heading ref={twoFactorRef} tabIndex={-1} id={`${id}-2fa`} as='h2' size={4} fontWeight={600} style={{ outline: 'none' }}>Two-factor authentication</Heading>
+                <Heading ref={twoFactorRef} tabIndex={-1} id={`${id}-2fa`} as='h2' textStyle='title' style={{ outline: 'none' }}>Two-factor authentication</Heading>
                 {twoFactor
-                  ? <Badge size='xs' variant='success'>On</Badge>
-                  : <Badge size='xs' variant='warning'>Off</Badge>}
+                  ? <Badge variant='success'>On</Badge>
+                  : <Badge variant='warning'>Off</Badge>}
               </div>
-              <Text size={2} style={muted}>
+              <Text textStyle='body-sm' style={muted}>
                 {twoFactor === null && 'Ask for a code from your phone when you sign in on a new device.'}
                 {twoFactor?.method === 'app' && 'Codes come from your authenticator app.'}
                 {twoFactor?.method === 'sms' && `Codes are sent by text message to ${twoFactor.phone}.`}
               </Text>
             </div>
-            {twoFactor === null && <Button size='xs' type='button' onClick={() => changeSetupOpen(true)}>Set up</Button>}
+            {twoFactor === null && <Button size='sm' type='button' onClick={() => changeSetupOpen(true)}>Set up</Button>}
             {twoFactor && (
               <Button
-                size='xs'
+                size='sm'
                 type='button'
                 {...ghost}
                 onClick={() => ask({
@@ -503,10 +503,10 @@ export default function Security() {
       <Card asChild style={{ gap: 'var(--spacing-8)' }}>
         <section aria-labelledby={`${id}-passkeys`}>
           <div style={{ display: 'grid', gap: 'var(--spacing-2)' }}>
-            <Heading ref={passkeysRef} tabIndex={-1} id={`${id}-passkeys`} as='h2' size={4} fontWeight={600} style={{ outline: 'none' }}>Passkeys</Heading>
-            <Text size={2} style={muted}>Sign in with your fingerprint, face or screen lock instead of a password.</Text>
+            <Heading ref={passkeysRef} tabIndex={-1} id={`${id}-passkeys`} as='h2' textStyle='title' style={{ outline: 'none' }}>Passkeys</Heading>
+            <Text textStyle='body-sm' style={muted}>Sign in with your fingerprint, face or screen lock instead of a password.</Text>
           </div>
-          {passkeys.length === 0 && <Text size={2} style={{ ...muted, paddingBlock: 'var(--spacing-4)' }}>No passkeys yet. Your password and second step still protect the account.</Text>}
+          {passkeys.length === 0 && <Text textStyle='body-sm' style={{ ...muted, paddingBlock: 'var(--spacing-4)' }}>No passkeys yet. Your password and second step still protect the account.</Text>}
           {passkeys.length > 0 && (
             <ul style={list}>
               {passkeys.map((passkey, index) => (
@@ -522,11 +522,11 @@ export default function Security() {
                 >
                   <span className='sc-tile'><Icon size='sm' aria-hidden='true'><FingerprintIcon /></Icon></span>
                   <span style={{ display: 'grid', gap: 'var(--spacing-1)', flex: 1, minWidth: 0 }}>
-                    <Text size={3} fontWeight={500} style={{ overflowWrap: 'anywhere' }}>{passkey.name}</Text>
-                    <Text size={2} style={muted}>{`${passkey.added} · ${passkey.used}`}</Text>
+                    <Text textStyle='label-lg' style={{ overflowWrap: 'anywhere' }}>{passkey.name}</Text>
+                    <Text textStyle='body-sm' style={muted}>{`${passkey.added} · ${passkey.used}`}</Text>
                   </span>
                   <Button
-                    size='xs'
+                    size='sm'
                     type='button'
                     {...ghost}
                     aria-label={`Remove ${passkey.name}`}
@@ -553,12 +553,12 @@ export default function Security() {
       <section aria-labelledby={`${id}-sessions`} style={{ display: 'grid', gap: 'var(--spacing-8)' }}>
         <div style={sectionHeader}>
           <div style={{ display: 'grid', gap: 'var(--spacing-2)', flex: '1 1 280px' }}>
-            <Heading ref={sessionsRef} tabIndex={-1} id={`${id}-sessions`} as='h2' size={4} fontWeight={600} style={{ outline: 'none' }}>Where you’re signed in</Heading>
-            <Text size={2} style={muted}>Sign out of anything you don’t recognize, then change your password.</Text>
+            <Heading ref={sessionsRef} tabIndex={-1} id={`${id}-sessions`} as='h2' textStyle='title' style={{ outline: 'none' }}>Where you’re signed in</Heading>
+            <Text textStyle='body-sm' style={muted}>Sign out of anything you don’t recognize, then change your password.</Text>
           </div>
           {others.length > 0 && (
             <Button
-              size='xs'
+              size='sm'
               type='button'
               {...ghost}
               onClick={() => ask({
@@ -599,10 +599,10 @@ export default function Security() {
                       <span className='sc-tile'><Icon size='sm' aria-hidden='true'>{deviceIcons[session.kind]}</Icon></span>
                       <span style={{ display: 'grid', gap: 'var(--spacing-1)', minWidth: 0 }}>
                         <span style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 'var(--spacing-2) var(--spacing-4)' }}>
-                          <Text size={3} fontWeight={500} style={{ overflowWrap: 'anywhere' }}>{session.device}</Text>
-                          {session.current && <Badge size='xs' variant='info'>This device</Badge>}
+                          <Text textStyle='label-lg' style={{ overflowWrap: 'anywhere' }}>{session.device}</Text>
+                          {session.current && <Badge variant='info'>This device</Badge>}
                         </span>
-                        <Text size={2} className='sc-narrow' style={muted}>{`${session.location} · ${session.active}`}</Text>
+                        <Text textStyle='body-sm' className='sc-narrow' style={muted}>{`${session.location} · ${session.active}`}</Text>
                       </span>
                     </span>
                   </TableData>
@@ -610,7 +610,7 @@ export default function Security() {
                   <TableData className='sc-wide' style={{ whiteSpace: 'nowrap', ...muted }}>{session.active}</TableData>
                   <TableData style={{ textAlign: 'end' }}>
                     {!session.current && (
-                      <Button size='xs' type='button' {...ghost} aria-label={`Sign out ${session.device}`} onClick={() => signOut(session)} style={{ whiteSpace: 'nowrap' }}>
+                      <Button size='sm' type='button' {...ghost} aria-label={`Sign out ${session.device}`} onClick={() => signOut(session)} style={{ whiteSpace: 'nowrap' }}>
                         Sign out
                       </Button>
                     )}
@@ -620,14 +620,14 @@ export default function Security() {
             </TableBody>
           </Table>
         </div>
-        <Text size={2} role='status' style={{ ...muted, minBlockSize: 'var(--line-height-2)' }}>{notice}</Text>
+        <Text textStyle='body-sm' role='status' style={{ ...muted, minBlockSize: 'var(--text-body-sm-line-height)' }}>{notice}</Text>
       </section>
 
       <Card>
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--spacing-8)' }}>
           <div style={{ display: 'grid', gap: 'var(--spacing-1)', minWidth: 0 }}>
             <Label htmlFor={`${id}-alerts`}>Login alerts</Label>
-            <Text id={`${id}-alerts-description`} size={2} style={muted}>Email me when someone signs in from a new device or browser.</Text>
+            <Text id={`${id}-alerts-description`} textStyle='body-sm' style={muted}>Email me when someone signs in from a new device or browser.</Text>
           </div>
           <Switch style={{ flexShrink: 0 }}>
             <SwitchInput id={`${id}-alerts`} checked={loginAlerts} aria-describedby={`${id}-alerts-description`} onChange={(event) => setLoginAlerts(event.currentTarget.checked)} />
@@ -639,9 +639,9 @@ export default function Security() {
       <Dialog open={setupOpen} onChangeOpen={changeSetupOpen}>
         <DialogContent onClose={focusAfterSetup} aria-labelledby={`${id}-setup-title`} aria-describedby={`${id}-step-title`} style={{ width: 'min(460px, 100%)', boxSizing: 'border-box' }}>
           <div style={dialogHeader}>
-            <Heading id={`${id}-setup-title`} as='h2' size={4} fontWeight={600}>Two-factor authentication</Heading>
+            <Heading id={`${id}-setup-title`} as='h2' textStyle='title'>Two-factor authentication</Heading>
             <DialogClose asChild>
-              <Button square size='xs' aria-label='Close' {...ghost} style={closeButton}>
+              <Button square size='sm' aria-label='Close' {...ghost} style={closeButton}>
                 <Icon size='xs'><XIcon strokeWidth={2.5} /></Icon>
               </Button>
             </DialogClose>
@@ -674,10 +674,10 @@ export default function Security() {
                     />
                     <span style={{ display: 'grid', gap: 'var(--spacing-1)', flex: 1, minWidth: 0 }}>
                       <span style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 'var(--spacing-2) var(--spacing-4)' }}>
-                        <Text size={3} fontWeight={600}>{option.title}</Text>
-                        {option.value === 'app' && <Badge size='xs' variant='info'>Recommended</Badge>}
+                        <Text textStyle='title-sm'>{option.title}</Text>
+                        {option.value === 'app' && <Badge variant='info'>Recommended</Badge>}
                       </span>
-                      <Text id={`${id}-method-${option.value}-description`} size={2} style={muted}>{option.description}</Text>
+                      <Text id={`${id}-method-${option.value}-description`} textStyle='body-sm' style={muted}>{option.description}</Text>
                     </span>
                     <Icon size='sm' aria-hidden='true' style={{ flexShrink: 0, color: 'var(--label-tertiary)' }}>{option.icon}</Icon>
                   </label>
@@ -685,9 +685,9 @@ export default function Security() {
               </div>
               <div style={actions}>
                 <DialogClose asChild>
-                  <Button size='xs' type='button' {...ghost}>Cancel</Button>
+                  <Button size='sm' type='button' {...ghost}>Cancel</Button>
                 </DialogClose>
-                <Button size='xs' type='submit'>Continue</Button>
+                <Button size='sm' type='submit'>Continue</Button>
               </div>
             </form>
           )}
@@ -697,20 +697,20 @@ export default function Security() {
               <div className='sc-scan'>
                 <QrCode />
                 <div style={{ display: 'grid', gap: 'var(--spacing-4)', alignContent: 'center', minWidth: 0 }}>
-                  <Text size={2} style={muted}>Open your authenticator app and scan this code. Can’t scan it? Enter this key instead:</Text>
-                  <Code size={2} style={{ justifySelf: 'start', fontVariantNumeric: 'tabular-nums' }}>{SECRET}</Code>
+                  <Text textStyle='body-sm' style={muted}>Open your authenticator app and scan this code. Can’t scan it? Enter this key instead:</Text>
+                  <Code textStyle='body-sm' style={{ justifySelf: 'start', fontVariantNumeric: 'tabular-nums' }}>{SECRET}</Code>
                   <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--spacing-4)' }}>
-                    <Button size='xs' type='button' {...ghost} style={{ gap: 'var(--spacing-2)' }} onClick={() => copy('secret', SECRET.replaceAll(' ', ''))}>
+                    <Button size='sm' type='button' {...ghost} style={{ gap: 'var(--spacing-2)' }} onClick={() => copy('secret', SECRET.replaceAll(' ', ''))}>
                       <Icon size='xs' aria-hidden='true'>{copied === 'secret' ? <CheckIcon /> : <CopyIcon />}</Icon>
                       Copy key
                     </Button>
-                    <Text size={2} role='status' style={muted}>{copied === 'secret' ? 'Copied' : ''}</Text>
+                    <Text textStyle='body-sm' role='status' style={muted}>{copied === 'secret' ? 'Copied' : ''}</Text>
                   </div>
                 </div>
               </div>
               <div style={actions}>
-                <Button size='xs' type='button' {...ghost} onClick={() => goTo('method')}>Back</Button>
-                <Button size='xs' type='button' onClick={() => goTo('verify')}>Continue</Button>
+                <Button size='sm' type='button' {...ghost} onClick={() => goTo('method')}>Back</Button>
+                <Button size='sm' type='button' onClick={() => goTo('verify')}>Continue</Button>
               </div>
             </div>
           )}
@@ -739,8 +739,8 @@ export default function Security() {
                   : <HelperText id={`${id}-phone-error`} invalid>{phoneError}</HelperText>}
               </div>
               <div style={actions}>
-                <Button size='xs' type='button' {...ghost} onClick={() => goTo('method')}>Back</Button>
-                <Button size='xs' type='submit'>Send code</Button>
+                <Button size='sm' type='button' {...ghost} onClick={() => goTo('method')}>Back</Button>
+                <Button size='sm' type='submit'>Send code</Button>
               </div>
             </form>
           )}
@@ -766,33 +766,33 @@ export default function Security() {
                   {Array.from({ length: 6 }, (_, index) => <PinFieldSlot key={index} index={index} />)}
                 </PinField>
                 {codeError !== '' && <HelperText id={`${id}-code-error`} invalid>{codeError}</HelperText>}
-                <Text size={2} style={{ color: 'var(--label-tertiary)' }}>{`Demo code: ${DEMO_CODE}`}</Text>
+                <Text textStyle='body-sm' style={{ color: 'var(--label-tertiary)' }}>{`Demo code: ${DEMO_CODE}`}</Text>
               </div>
               <div style={actions}>
-                <Button size='xs' type='button' {...ghost} onClick={() => goTo(method === 'app' ? 'scan' : 'phone')}>Back</Button>
-                <Button size='xs' type='submit'>Verify</Button>
+                <Button size='sm' type='button' {...ghost} onClick={() => goTo(method === 'app' ? 'scan' : 'phone')}>Back</Button>
+                <Button size='sm' type='submit'>Verify</Button>
               </div>
             </form>
           )}
 
           {step === 'codes' && (
             <form noValidate onSubmit={finish} style={{ display: 'grid', gap: 'var(--spacing-10)', marginBlockStart: 'var(--spacing-6)' }}>
-              <Text size={2} style={muted}>Two-factor authentication is on. If you lose your phone, each code below lets you sign in once.</Text>
+              <Text textStyle='body-sm' style={muted}>Two-factor authentication is on. If you lose your phone, each code below lets you sign in once.</Text>
               <ul aria-label='Recovery codes' className='sc-codes'>
-                {recoveryCodes.map((item) => <li key={item}><Code size={2} style={{ fontVariantNumeric: 'tabular-nums' }}>{item}</Code></li>)}
+                {recoveryCodes.map((item) => <li key={item}><Code textStyle='body-sm' style={{ fontVariantNumeric: 'tabular-nums' }}>{item}</Code></li>)}
               </ul>
               <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 'var(--spacing-4)' }}>
-                <Button size='xs' type='button' {...ghost} style={{ gap: 'var(--spacing-2)' }} onClick={() => copy('codes', recoveryCodes.join('\n'))}>
+                <Button size='sm' type='button' {...ghost} style={{ gap: 'var(--spacing-2)' }} onClick={() => copy('codes', recoveryCodes.join('\n'))}>
                   <Icon size='xs' aria-hidden='true'>{copied === 'codes' ? <CheckIcon /> : <CopyIcon />}</Icon>
                   Copy codes
                 </Button>
-                <Button size='xs' asChild {...ghost} style={{ gap: 'var(--spacing-2)' }}>
+                <Button size='sm' asChild {...ghost} style={{ gap: 'var(--spacing-2)' }}>
                   <a href={`data:text/plain;charset=utf-8,${encodeURIComponent(recoveryCodes.join('\n'))}`} download='northwind-recovery-codes.txt'>
                     <Icon size='xs' aria-hidden='true'><DownloadIcon /></Icon>
                     Download .txt
                   </a>
                 </Button>
-                <Text size={2} role='status' style={muted}>{copied === 'codes' ? 'Copied' : ''}</Text>
+                <Text textStyle='body-sm' role='status' style={muted}>{copied === 'codes' ? 'Copied' : ''}</Text>
               </div>
               <Separator />
               <div style={{ display: 'grid', gap: 'var(--spacing-3)' }}>
@@ -814,7 +814,7 @@ export default function Security() {
                 {codesError !== '' && <HelperText id={`${id}-codes-error`} invalid>{codesError}</HelperText>}
               </div>
               <div style={actions}>
-                <Button size='xs' type='submit'>Done</Button>
+                <Button size='sm' type='submit'>Done</Button>
               </div>
             </form>
           )}
@@ -829,14 +829,14 @@ export default function Security() {
           style={{ width: 'min(420px, 100%)', boxSizing: 'border-box' }}
         >
           <div style={dialogHeader}>
-            <Heading id={`${id}-confirm-title`} as='h2' size={4} fontWeight={600}>{confirm?.title}</Heading>
+            <Heading id={`${id}-confirm-title`} as='h2' textStyle='title'>{confirm?.title}</Heading>
             <DialogClose asChild>
-              <Button square size='xs' aria-label='Close' {...ghost} style={closeButton}>
+              <Button square size='sm' aria-label='Close' {...ghost} style={closeButton}>
                 <Icon size='xs'><XIcon strokeWidth={2.5} /></Icon>
               </Button>
             </DialogClose>
           </div>
-          <Text id={`${id}-confirm-description`} size={3} style={{ display: 'block', marginBlockStart: 'var(--spacing-4)', ...muted }}>{confirm?.description}</Text>
+          <Text id={`${id}-confirm-description`} textStyle='body' style={{ display: 'block', marginBlockStart: 'var(--spacing-4)', ...muted }}>{confirm?.description}</Text>
           <form
             method='dialog'
             onSubmit={() => {
@@ -844,9 +844,9 @@ export default function Security() {
               confirm?.run();
             }} style={{ ...actions, marginBlockStart: 'var(--spacing-12)' }}>
             <DialogClose asChild>
-              <Button size='xs' type='button' {...ghost}>Cancel</Button>
+              <Button size='sm' type='button' {...ghost}>Cancel</Button>
             </DialogClose>
-            <Button size='xs' type='submit' style={destructive}>{confirm?.action}</Button>
+            <Button size='sm' type='submit' style={destructive}>{confirm?.action}</Button>
           </form>
         </DialogContent>
       </Dialog>

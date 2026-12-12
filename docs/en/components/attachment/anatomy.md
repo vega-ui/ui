@@ -116,17 +116,17 @@ export default function ChatUploads() {
               <li>
                 <AttachmentThumbnail><AttachmentImage file={upload.file} src={upload.src} alt='' /><Icon><FileTextIcon /></Icon></AttachmentThumbnail>
                 <div style={{ display: 'grid', flex: 1, minWidth: 0 }}>
-                  <Text size={2} title={upload.name} style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{upload.name}</Text>
+                  <Text textStyle='body-sm' title={upload.name} style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{upload.name}</Text>
                   {busy && <Progress size='sm' value={upload.progress} aria-label={`Uploading ${upload.name}`}><ProgressTrack /></Progress>}
-                  {upload.failed && <Text size={1} style={{ color: 'var(--color-error)' }}>Upload failed</Text>}
-                  {!busy && !upload.failed && <Text size={1} style={{ color: 'var(--label-secondary)' }}>{formatFileSize(upload.size, 'en-US')}</Text>}
+                  {upload.failed && <Text textStyle='caption' style={{ color: 'var(--color-error)' }}>Upload failed</Text>}
+                  {!busy && !upload.failed && <Text textStyle='caption' style={{ color: 'var(--label-secondary)' }}>{formatFileSize(upload.size, 'en-US')}</Text>}
                 </div>
                 {upload.failed && (
-                  <Button square size='xs' variant='secondary' appearance='ghost' style={smallButton} aria-label={`Retry ${upload.name}`} onClick={() => retry(upload.id)}>
+                  <Button square size='sm' variant='secondary' appearance='ghost' style={smallButton} aria-label={`Retry ${upload.name}`} onClick={() => retry(upload.id)}>
                     <Icon size='xs' strokeWidth={2.5}><RotateCwIcon /></Icon>
                   </Button>
                 )}
-                <Button square size='xs' variant='secondary' appearance='ghost' style={smallButton} aria-label={`Remove ${upload.name}`} onClick={() => remove(upload.id)}>
+                <Button square size='sm' variant='secondary' appearance='ghost' style={smallButton} aria-label={`Remove ${upload.name}`} onClick={() => remove(upload.id)}>
                   <Icon size='xs' strokeWidth={2.5}><XIcon /></Icon>
                 </Button>
               </li>
@@ -135,7 +135,7 @@ export default function ChatUploads() {
         })}
       </ul>
       <FileField multiple onChangeFiles={add}>
-        <FileFieldTrigger size='xs' variant='primary' appearance='ghost'>
+        <FileFieldTrigger size='sm' variant='primary' appearance='ghost'>
           <FileFieldInput ref={input} />
           <Icon size='xs'><PaperclipIcon /></Icon>
           Attach files

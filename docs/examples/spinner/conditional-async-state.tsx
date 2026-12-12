@@ -46,17 +46,17 @@ export default function ConditionalAsyncState() {
         }}
       >
         {!loading && items.length === 0 && (
-          <Text size={2} style={{ color: 'var(--label-tertiary)', textAlign: 'center' }}>No activity loaded yet</Text>
+          <Text textStyle='body-sm' style={{ color: 'var(--label-tertiary)', textAlign: 'center' }}>No activity loaded yet</Text>
         )}
         {loading && (
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 'var(--spacing-4)' }}>
             <Spinner size={3} aria-label='Loading activity' />
-            <Text size={2} style={{ color: 'var(--label-secondary)' }}>Loading…</Text>
+            <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>Loading…</Text>
           </div>
         )}
         {!loading && items.length > 0 && (
           <ul style={{ display: 'grid', gap: 'var(--spacing-5)', margin: 0, paddingInlineStart: 'var(--spacing-8)' }}>
-            {items.map((item) => <li key={item}><Text size={2}>{item}</Text></li>)}
+            {items.map((item) => <li key={item}><Text textStyle='body-sm'>{item}</Text></li>)}
           </ul>
         )}
       </section>

@@ -58,7 +58,7 @@ export const Shortcuts = () => {
                 {row.keys.map((combo, index) => (
                   <span key={combo.join()} className={styles.combo}>
                     {index > 0 && <span className={styles.or}>{t.or}</span>}
-                    {combo.map((key) => <Kbd key={key} size={1}>{key}</Kbd>)}
+                    {combo.map((key) => <Kbd key={key} textStyle='caption'>{key}</Kbd>)}
                   </span>
                 ))}
               </dd>

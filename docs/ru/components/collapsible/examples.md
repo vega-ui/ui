@@ -21,8 +21,8 @@ export default function PriceBreakdown() {
   return (
     <div style={{ display: 'grid', gap: 'var(--spacing-6)', width: '100%', maxWidth: 360 }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: 'var(--spacing-8)' }}>
-        <Text size={3} fontWeight={500}>Total due today</Text>
-        <Text size={3} fontWeight={500} style={{ fontVariantNumeric: 'tabular-nums' }}>$124.24</Text>
+        <Text textStyle='label-lg'>Total due today</Text>
+        <Text textStyle='label-lg' style={{ fontVariantNumeric: 'tabular-nums' }}>$124.24</Text>
       </div>
       <div style={{ display: 'grid' }}>
         <Collapsible>
@@ -33,8 +33,8 @@ export default function PriceBreakdown() {
             <dl style={{ margin: 0, paddingBlockStart: 'var(--spacing-6)', display: 'grid', gridTemplateColumns: '1fr auto', gap: 'var(--spacing-4) var(--spacing-8)' }}>
               {lines.map((line) => (
                 <div key={line.label} style={{ display: 'contents' }}>
-                  <dt><Text size={2} style={{ color: 'var(--label-secondary)' }}>{line.label}</Text></dt>
-                  <dd style={{ margin: 0, textAlign: 'end' }}><Text size={2} style={{ fontVariantNumeric: 'tabular-nums' }}>{line.amount}</Text></dd>
+                  <dt><Text textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>{line.label}</Text></dt>
+                  <dd style={{ margin: 0, textAlign: 'end' }}><Text textStyle='body-sm' style={{ fontVariantNumeric: 'tabular-nums' }}>{line.amount}</Text></dd>
                 </div>
               ))}
             </dl>
@@ -115,7 +115,7 @@ export default function AdvancedFilters() {
           </CollapsibleContent>
         </Collapsible>
       </div>
-      <Text size={2} style={{ color: 'var(--label-secondary)' }}>
+      <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>
         {summary}
       </Text>
     </div>
@@ -243,7 +243,7 @@ export default function ErrorDetailsDialog() {
       </DialogTrigger>
       <DialogContent aria-labelledby='export-error-title' aria-describedby='export-error-description' style={{ maxWidth: 480 }}>
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--spacing-8)' }}>
-          <Heading id='export-error-title' as='h2' size={4} fontWeight={600}>Export failed</Heading>
+          <Heading id='export-error-title' as='h2' textStyle='title'>Export failed</Heading>
           <DialogClose asChild>
             <Button
               square
@@ -256,7 +256,7 @@ export default function ErrorDetailsDialog() {
             </Button>
           </DialogClose>
         </div>
-        <Text id='export-error-description' size={3} asChild>
+        <Text id='export-error-description' textStyle='body' asChild>
           <p style={{ marginBlock: 'var(--spacing-4) var(--spacing-6)', color: 'var(--label-secondary)' }}>The CSV export of 48 210 rows did not finish. Try again with a shorter date range.</p>
         </Text>
         <Collapsible>
@@ -354,7 +354,7 @@ export default function PromoCode() {
           </CollapsibleContent>
         </Collapsible>
       </div>
-      <Text size={2} role='status' style={{ color: 'var(--label-secondary)' }}>{discount > 0 ? `${discount}% discount applied` : ''}</Text>
+      <Text textStyle='body-sm' role='status' style={{ color: 'var(--label-secondary)' }}>{discount > 0 ? `${discount}% discount applied` : ''}</Text>
     </div>
   );
 }
@@ -387,13 +387,13 @@ export default function LockedOrder() {
   return (
     <div style={{ display: 'grid', gap: 'var(--spacing-6)', width: '100%', maxWidth: 420 }}>
       <div style={{ display: 'flex', gap: 'var(--spacing-6)', alignItems: 'center', justifyContent: 'space-between' }}>
-        <Text size={3} fontWeight={500}>Order #10482</Text>
+        <Text textStyle='label-lg'>Order #10482</Text>
         <Button size='sm' variant='secondary' appearance='ghost' onClick={() => setLocked(!locked)}>
           {locked ? 'Unlock order' : 'Lock order'}
         </Button>
       </div>
       <fieldset disabled={locked} aria-describedby='order-lock-reason' style={{ border: 0, margin: 0, padding: 0, display: 'grid', gap: 'var(--spacing-6)' }}>
-        <Text id='order-lock-reason' size={2} style={{ color: 'var(--label-secondary)' }}>
+        <Text id='order-lock-reason' textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>
           {locked ? 'The order has shipped. Unlock it to change the delivery notes.' : 'Delivery notes can be edited.'}
         </Text>
         <div style={{ display: 'grid' }}>
@@ -454,7 +454,7 @@ export default function LiveLog() {
           <CollapsibleTrigger asChild>
             <Button size='sm' variant='secondary' appearance='ghost'>Request log</Button>
           </CollapsibleTrigger>
-          <Text size={2} style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>
+          <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>
             {hidden ? `Paused · ${lines.length} lines` : `Streaming · ${lines.length} lines`}
           </Text>
         </div>

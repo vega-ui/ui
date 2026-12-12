@@ -47,10 +47,10 @@ export default function ChatComposer() {
               <li>
                 <AttachmentThumbnail><AttachmentImage file={file} alt='' /><Icon><FileIcon /></Icon></AttachmentThumbnail>
                 <div style={{ display: 'grid', flex: 1, minWidth: 0 }}>
-                  <Text size={2} style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{file.name}</Text>
-                  <Text size={1} style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>{formatFileSize(file.size, 'en-US')}</Text>
+                  <Text textStyle='body-sm' style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{file.name}</Text>
+                  <Text textStyle='caption' style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>{formatFileSize(file.size, 'en-US')}</Text>
                 </div>
-                <Button type='button' square size='xs' variant='secondary' appearance='ghost' style={smallButton} aria-label={`Remove ${file.name}`} onClick={() => remove(id)}>
+                <Button type='button' square size='sm' variant='secondary' appearance='ghost' style={smallButton} aria-label={`Remove ${file.name}`} onClick={() => remove(id)}>
                   <Icon size='xs' strokeWidth={2.5}><XIcon /></Icon>
                 </Button>
               </li>
@@ -72,7 +72,7 @@ export default function ChatComposer() {
           <Icon><SendIcon /></Icon>
         </Button>
       </div>
-      <Text size={1} role='status' style={{ color: 'var(--label-secondary)' }}>{status}</Text>
+      <Text textStyle='caption' role='status' style={{ color: 'var(--label-secondary)' }}>{status}</Text>
     </form>
   );
 }

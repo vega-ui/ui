@@ -99,7 +99,7 @@
 Также принимает все HTML-атрибуты.
 <!-- AUTO-GENERATED:PART_API:ComboboxIcon:end -->
 
-- Размер берётся из окружающего `TextField`: полям `xs` и `sm` достаётся иконка `xs`, `md` — `sm`, `lg` и `xl` — `md`
+- Размер берётся из окружающего `TextField`: полям `sm` достаётся иконка `xs`, `md` — `sm`, `lg` — `md`
 - Переворачивается, пока у её родителя `ComboboxTrigger` есть `aria-expanded="true"`; стилизуйте поворот через `[aria-expanded='true'] > .myIcon`
 
 ## `ListboxOption`

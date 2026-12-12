@@ -41,7 +41,7 @@ export default function GroupHint() {
       </Fieldset>
       <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--spacing-6)' }}>
         <Button type='submit'>Save</Button>
-        <Text size={2} role='status' style={{ color: 'var(--label-secondary)' }}>{saved}</Text>
+        <Text textStyle='body-sm' role='status' style={{ color: 'var(--label-secondary)' }}>{saved}</Text>
       </div>
     </form>
   );

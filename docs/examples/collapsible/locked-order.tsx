@@ -16,13 +16,13 @@ export default function LockedOrder() {
   return (
     <div style={{ display: 'grid', gap: 'var(--spacing-6)', width: '100%', maxWidth: 420 }}>
       <div style={{ display: 'flex', gap: 'var(--spacing-6)', alignItems: 'center', justifyContent: 'space-between' }}>
-        <Text size={3} fontWeight={500}>Order #10482</Text>
+        <Text textStyle='label-lg'>Order #10482</Text>
         <Button size='sm' variant='secondary' appearance='ghost' onClick={() => setLocked(!locked)}>
           {locked ? 'Unlock order' : 'Lock order'}
         </Button>
       </div>
       <fieldset disabled={locked} aria-describedby='order-lock-reason' style={{ border: 0, margin: 0, padding: 0, display: 'grid', gap: 'var(--spacing-6)' }}>
-        <Text id='order-lock-reason' size={2} style={{ color: 'var(--label-secondary)' }}>
+        <Text id='order-lock-reason' textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>
           {locked ? 'The order has shipped. Unlock it to change the delivery notes.' : 'Delivery notes can be edited.'}
         </Text>
         <div style={{ display: 'grid' }}>

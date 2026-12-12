@@ -73,11 +73,11 @@ function UploadErrorToast() {
       </span>
       <div style={{ display: 'grid', gap: 'var(--spacing-4)', flex: 1, minWidth: 0, paddingBlockStart: 'var(--spacing-2)' }}>
         <div style={{ display: 'grid', gap: 'var(--spacing-1)' }}>
-          <Text id={titleId} size={2} fontWeight={500}>{content.file} was not uploaded</Text>
-          <Text size={2} style={muted}>The connection dropped. Your other files are uploaded.</Text>
+          <Text id={titleId} textStyle='label'>{content.file} was not uploaded</Text>
+          <Text textStyle='body-sm' style={muted}>The connection dropped. Your other files are uploaded.</Text>
         </div>
         <ToastClose asChild onClick={content.retry}>
-          <Button size='xs' variant='primary' appearance='ghost' style={{ justifySelf: 'start' }}>
+          <Button size='sm' variant='primary' appearance='ghost' style={{ justifySelf: 'start' }}>
             Try again
           </Button>
         </ToastClose>
@@ -85,7 +85,7 @@ function UploadErrorToast() {
       <ToastClose asChild>
         <Button
           square
-          size='xs'
+          size='sm'
           aria-label='Dismiss'
           variant='secondary'
           appearance='ghost'
@@ -167,10 +167,10 @@ export default function UploadErrorExample() {
           }}
         >
           <div style={{ display: 'grid', minWidth: 0 }}>
-            <Text size={2} fontWeight={600}>Project files</Text>
-            <Text size={1} style={muted}>3 files · 8.1 MB</Text>
+            <Text textStyle='label' style={{ fontWeight: 600 }}>Project files</Text>
+            <Text textStyle='caption' style={muted}>3 files · 8.1 MB</Text>
           </div>
-          <Button size='xs' disabled={busy} style={{ flexShrink: 0, gap: 'var(--spacing-2)' }} onClick={start}>
+          <Button size='sm' disabled={busy} style={{ flexShrink: 0, gap: 'var(--spacing-2)' }} onClick={start}>
             <Icon size='xs'><UploadIcon /></Icon>
             {fresh ? 'Upload 3 files' : 'Upload again'}
           </Button>
@@ -186,8 +186,8 @@ export default function UploadErrorExample() {
                   <AttachmentThumbnail><Icon style={{ color: kind.color }}>{kind.icon}</Icon></AttachmentThumbnail>
                   <div style={{ display: 'grid', gap: 'var(--spacing-3)', flex: 1, minWidth: 0 }}>
                     <div style={{ display: 'grid' }}>
-                      <Text size={2} style={oneLine}>{upload.name}</Text>
-                      <Text size={1} style={{ ...oneLine, fontVariantNumeric: 'tabular-nums', color: failed ? 'var(--color-error)' : 'var(--label-secondary)' }}>
+                      <Text textStyle='body-sm' style={oneLine}>{upload.name}</Text>
+                      <Text textStyle='caption' style={{ ...oneLine, fontVariantNumeric: 'tabular-nums', color: failed ? 'var(--color-error)' : 'var(--label-secondary)' }}>
                         {statusText(upload)}
                       </Text>
                     </div>
@@ -203,7 +203,7 @@ export default function UploadErrorExample() {
                   </div>
                   <div style={{ display: 'grid', placeItems: 'center', flexShrink: 0, width: 32 }}>
                     {failed && (
-                      <Button square size='xs' {...quiet} aria-label={`Retry ${upload.name}`} onClick={() => retry(upload)}>
+                      <Button square size='sm' {...quiet} aria-label={`Retry ${upload.name}`} onClick={() => retry(upload)}>
                         <Icon size='sm'><RotateCwIcon /></Icon>
                       </Button>
                     )}

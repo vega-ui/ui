@@ -37,14 +37,14 @@ export default function DividerBeforeDestructiveSection() {
   return (
     <div style={{ display: 'grid', gap: 'var(--spacing-12)', width: '100%' }}>
       <div style={{ display: 'grid', gap: 'var(--spacing-2)' }}>
-        <Heading as='h3' size={4}>Workspace name</Heading>
-        <Text size={2} style={{ color: 'var(--label-secondary)' }}>{workspaceName}</Text>
+        <Heading as='h3' textStyle='title'>Workspace name</Heading>
+        <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>{workspaceName}</Text>
       </div>
       <Separator />
       <form onSubmit={onSubmit} aria-labelledby='danger-zone-title' style={{ display: 'grid', gap: 'var(--spacing-8)' }}>
         <div style={{ display: 'grid', gap: 'var(--spacing-2)' }}>
-          <Heading as='h3' size={4} id='danger-zone-title'>Delete workspace</Heading>
-          <Text size={2} style={{ color: 'var(--label-secondary)' }}>All projects, files and billing history are removed permanently.</Text>
+          <Heading as='h3' textStyle='title' id='danger-zone-title'>Delete workspace</Heading>
+          <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>All projects, files and billing history are removed permanently.</Text>
         </div>
         <div style={{ display: 'grid', gap: 'var(--spacing-3)' }}>
           <Label htmlFor='delete-confirmation'>Type {workspaceName} to confirm</Label>
@@ -62,7 +62,7 @@ export default function DividerBeforeDestructiveSection() {
         </div>
         <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--spacing-6)', flexWrap: 'wrap' }}>
           <Button type='submit' style={destructive}>Delete workspace</Button>
-          {deleted && <Text size={2} role='status' style={{ color: 'var(--label-secondary)' }}>Workspace scheduled for deletion.</Text>}
+          {deleted && <Text textStyle='body-sm' role='status' style={{ color: 'var(--label-secondary)' }}>Workspace scheduled for deletion.</Text>}
         </div>
       </form>
     </div>

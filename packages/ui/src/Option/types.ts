@@ -1,1 +1,1 @@
-export type OptionSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl' | (string & {})
+export type OptionSize = 'sm' | 'md' | 'lg' | (string & {})

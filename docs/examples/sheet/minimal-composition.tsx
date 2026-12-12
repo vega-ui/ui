@@ -23,7 +23,7 @@ export default function MinimalComposition() {
       <SheetContent aria-labelledby={titleId}>
         <SheetHandle aria-label='Resize sheet' />
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--spacing-8)' }}>
-          <Heading id={titleId} as='h2' size={4} fontWeight={600}>Order summary</Heading>
+          <Heading id={titleId} as='h2' textStyle='title'>Order summary</Heading>
           <SheetClose asChild>
             <Button
               square
@@ -36,7 +36,7 @@ export default function MinimalComposition() {
             </Button>
           </SheetClose>
         </div>
-        <Text size={3} style={{ color: 'var(--label-secondary)' }}>2 × Flat white, 1 × Almond croissant · $13.40</Text>
+        <Text textStyle='body' style={{ color: 'var(--label-secondary)' }}>2 × Flat white, 1 × Almond croissant · $13.40</Text>
         <form method='dialog' style={{ display: 'grid', marginBlockStart: 'var(--spacing-6)' }}>
           <Button type='submit' value='pay'>Pay $13.40</Button>
         </form>

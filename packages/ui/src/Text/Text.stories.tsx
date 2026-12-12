@@ -1,6 +1,9 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
-import { Text, TextProps } from './Text';
+import { Text } from './Text';
+import { TextStyle } from './types';
+
+const textStyles: TextStyle[] = ['caption', 'body-sm', 'body', 'body-lg', 'label-sm', 'label', 'label-lg', 'title-sm', 'title', 'title-lg', 'heading-sm', 'heading', 'heading-lg', 'display'];
 
 const meta = {
   title: 'Typography/Text',
@@ -14,9 +17,9 @@ const meta = {
   },
   tags: ['autodocs'],
   argTypes: {
-    size: {
-      control: 'radio',
-      options: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11],
+    textStyle: {
+      control: 'select',
+      options: textStyles,
     },
   },
   args: {
@@ -27,15 +30,13 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-const sizes: TextProps['size'][] = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11];
-
 export const Playground: Story = {};
 
 export const Matrix: Story = {
   render: (args) => (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
-      {sizes.map((size) => (
-        <Text key={size} {...args} size={size}>{`${size}: ${args.children}`}</Text>
+      {textStyles.map((textStyle) => (
+        <Text key={textStyle} {...args} textStyle={textStyle}>{`${textStyle}: ${args.children}`}</Text>
       ))}
     </div>
   ),

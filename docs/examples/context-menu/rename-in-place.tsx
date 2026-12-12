@@ -105,19 +105,19 @@ function FileRow({ file, onRename, onAdd }: FileRowProps) {
         <Icon size='md' style={muted}>{file.name.endsWith('.zip') ? <FileArchiveIcon /> : <FileTextIcon />}</Icon>
         <div style={{ display: 'flex', alignItems: 'center', flex: 1, minWidth: 0, height: 'var(--spacing-16)' }}>
           {editing ? (
-            <TextField size='xs' style={{ width: '100%' }}>
+            <TextField size='sm' style={{ width: '100%' }}>
               <TextFieldInput aria-label='File name' defaultValue={file.name} autoFocus onFocus={selectBase} onBlur={finish} onKeyDown={leaveOnKey} />
             </TextField>
           ) : (
-            <Text size={2} style={{ paddingInline: 'var(--spacing-8)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+            <Text textStyle='body-sm' style={{ paddingInline: 'var(--spacing-8)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
               {file.name}
             </Text>
           )}
         </div>
-        <Text size={2} style={{ ...muted, flexShrink: 0 }}>{file.edited}</Text>
+        <Text textStyle='body-sm' style={{ ...muted, flexShrink: 0 }}>{file.edited}</Text>
         <Menu placement='bottom-end' size='sm'>
           <MenuTrigger asChild>
-            <Button square ref={moreRef} size='xs' aria-label={`Actions for ${file.name}`} variant='secondary' appearance='ghost' style={{ flexShrink: 0 }}>
+            <Button square ref={moreRef} size='sm' aria-label={`Actions for ${file.name}`} variant='secondary' appearance='ghost' style={{ flexShrink: 0 }}>
               <Icon><EllipsisIcon /></Icon>
             </Button>
           </MenuTrigger>

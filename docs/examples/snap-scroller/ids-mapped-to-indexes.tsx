@@ -64,9 +64,9 @@ export default function IdsMappedToIndexes() {
       >
         {invoices.map((invoice, index) => (
           <SnapScrollerContent key={invoice.id} index={index} data-invoice-id={invoice.id} style={slideStyle}>
-            <Text size={3} fontWeight={500}>{invoice.id}</Text>
-            <Text size={2} style={{ color: 'var(--label-secondary)' }}>{invoice.customer}</Text>
-            <Text size={2} style={{ fontVariantNumeric: 'tabular-nums' }}>{invoice.total}</Text>
+            <Text textStyle='label-lg'>{invoice.id}</Text>
+            <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>{invoice.customer}</Text>
+            <Text textStyle='body-sm' style={{ fontVariantNumeric: 'tabular-nums' }}>{invoice.total}</Text>
           </SnapScrollerContent>
         ))}
       </SnapScroller>

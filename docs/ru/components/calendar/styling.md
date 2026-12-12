@@ -85,7 +85,7 @@ import { ChevronLeftIcon, ChevronRightIcon } from '@vega-ui/icons';
 
 export default function DenseEmbeddedCalendar() {
   return (
-    <Calendar size='xs' variant='primary' locale='en-US' defaultValue='2026-11-18'>
+    <Calendar size='sm' variant='primary' locale='en-US' defaultValue='2026-11-18'>
       <CalendarHeader>
         <CalendarPrevButton square aria-label='Previous month'><Icon><ChevronLeftIcon /></Icon></CalendarPrevButton>
         <CalendarHeading>

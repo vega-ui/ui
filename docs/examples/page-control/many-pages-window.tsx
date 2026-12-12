@@ -13,7 +13,7 @@ export default function ManyPagesWindow() {
 
   return (
     <div style={{ display: 'grid', gap: 'var(--spacing-6)', justifyItems: 'center', width: '100%' }}>
-      <Text size={3} fontWeight={500} style={{ fontVariantNumeric: 'tabular-nums' }}>Photo {active + 1} of {total}</Text>
+      <Text textStyle='label-lg' style={{ fontVariantNumeric: 'tabular-nums' }}>Photo {active + 1} of {total}</Text>
       <PageControl active={active} onChangeActive={setActive} aria-label={`Photos, ${total} in total`}>
         {visible.map((index) => (
           <PageControlItem
@@ -23,7 +23,7 @@ export default function ManyPagesWindow() {
           />
         ))}
       </PageControl>
-      <Text size={1} style={{ color: 'var(--label-secondary)' }}>Use the arrow keys to move through all {total} photos.</Text>
+      <Text textStyle='caption' style={{ color: 'var(--label-secondary)' }}>Use the arrow keys to move through all {total} photos.</Text>
     </div>
   );
 }

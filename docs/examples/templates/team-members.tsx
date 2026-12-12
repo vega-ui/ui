@@ -189,8 +189,8 @@ export default function TeamMembers() {
     <div style={{ display: 'grid', gap: 'var(--spacing-16)', width: '100%', maxWidth: 960, marginInline: 'auto' }}>
       <header style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'flex-end', justifyContent: 'space-between', gap: 'var(--spacing-8) var(--spacing-12)' }}>
         <div style={{ display: 'grid', gap: 'var(--spacing-2)', flex: '1 1 320px' }}>
-          <Heading as='h1' size={7} fontWeight={700}>Team members</Heading>
-          <Text size={3} style={{ color: 'var(--label-secondary)' }}>Invite people to Northwind and choose what they can change.</Text>
+          <Heading as='h1'>Team members</Heading>
+          <Text textStyle='body' style={{ color: 'var(--label-secondary)' }}>Invite people to Northwind and choose what they can change.</Text>
         </div>
         <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--spacing-8)' }}>
           <AvatarStack size='sm' role='group' aria-label={`${members.length} members`}>
@@ -207,18 +207,18 @@ export default function TeamMembers() {
           </AvatarStack>
           <Dialog open={inviteOpen} onChangeOpen={changeInviteOpen}>
             <DialogTrigger asChild>
-              <Button size='xs'>Invite members</Button>
+              <Button size='sm'>Invite members</Button>
             </DialogTrigger>
             <DialogContent aria-labelledby={`${id}-invite-title`} aria-describedby={`${id}-invite-description`}>
               <div style={dialogHeader}>
-                <Heading id={`${id}-invite-title`} as='h2' size={4} fontWeight={600}>Invite members</Heading>
+                <Heading id={`${id}-invite-title`} as='h2' textStyle='title'>Invite members</Heading>
                 <DialogClose asChild>
-                  <Button square size='xs' aria-label='Close' variant='secondary' appearance='ghost' style={closeButton}>
+                  <Button square size='sm' aria-label='Close' variant='secondary' appearance='ghost' style={closeButton}>
                     <Icon size='xs'><XIcon strokeWidth={2.5} /></Icon>
                   </Button>
                 </DialogClose>
               </div>
-              <Text id={`${id}-invite-description`} size={3} style={{ display: 'block', marginBlockStart: 'var(--spacing-4)', color: 'var(--label-secondary)' }}>
+              <Text id={`${id}-invite-description`} textStyle='body' style={{ display: 'block', marginBlockStart: 'var(--spacing-4)', color: 'var(--label-secondary)' }}>
                 Each invite takes a seat until it is accepted or revoked.
               </Text>
               <form noValidate onSubmit={sendInvites} style={{ display: 'grid', gap: 'var(--spacing-8)', marginBlockStart: 'var(--spacing-10)' }}>
@@ -257,9 +257,9 @@ export default function TeamMembers() {
                 </div>
                 <div style={{ ...actions, marginBlockStart: 'var(--spacing-4)' }}>
                   <DialogClose asChild>
-                    <Button size='xs' type='button' variant='secondary' appearance='ghost'>Cancel</Button>
+                    <Button size='sm' type='button' variant='secondary' appearance='ghost'>Cancel</Button>
                   </DialogClose>
-                  <Button size='xs' type='submit'>Send invites</Button>
+                  <Button size='sm' type='submit'>Send invites</Button>
                 </div>
               </form>
             </DialogContent>
@@ -269,21 +269,21 @@ export default function TeamMembers() {
 
       <Card style={{ gap: 'var(--spacing-3)' }}>
         <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'baseline', justifyContent: 'space-between', gap: 'var(--spacing-2) var(--spacing-8)' }}>
-          <Text id={`${id}-seats`} size={3} fontWeight={500}>Seats</Text>
-          <Text size={2} style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>{`${used} of ${SEATS} seats used`}</Text>
+          <Text id={`${id}-seats`} textStyle='label-lg'>Seats</Text>
+          <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>{`${used} of ${SEATS} seats used`}</Text>
         </div>
         <Meter value={used} max={SEATS} high={SEATS - 1} aria-valuetext={`${used} of ${SEATS} seats used`} aria-labelledby={`${id}-seats`}>
           <MeterTrack />
         </Meter>
-        <Text size={2} style={{ color: 'var(--label-secondary)' }}>
+        <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>
           {available === 0 ? 'All seats are taken. Add seats in Billing to invite more people.' : 'Pending invites count toward your seats.'}
         </Text>
       </Card>
 
       <section aria-labelledby={`${id}-members`} style={{ display: 'grid', gap: 'var(--spacing-8)' }}>
         <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'baseline', justifyContent: 'space-between', gap: 'var(--spacing-2) var(--spacing-8)' }}>
-          <Heading id={`${id}-members`} as='h2' size={4} fontWeight={600}>{`Members · ${members.length}`}</Heading>
-          <Text size={2} role='status' style={{ color: 'var(--label-secondary)' }}>{notice}</Text>
+          <Heading id={`${id}-members`} as='h2' textStyle='title'>{`Members · ${members.length}`}</Heading>
+          <Text textStyle='body-sm' role='status' style={{ color: 'var(--label-secondary)' }}>{notice}</Text>
         </div>
         <div
           role='region'
@@ -310,16 +310,16 @@ export default function TeamMembers() {
                         <AvatarFallback>{getInitials(member.name)}</AvatarFallback>
                       </Avatar>
                       <span style={{ display: 'grid' }}>
-                        <Text size={3} fontWeight={500} style={nowrap}>{member.name}</Text>
-                        <Text size={2} style={{ ...nowrap, color: 'var(--label-secondary)' }}>{member.email}</Text>
+                        <Text textStyle='label-lg' style={{ ...nowrap }}>{member.name}</Text>
+                        <Text textStyle='body-sm' style={{ ...nowrap, color: 'var(--label-secondary)' }}>{member.email}</Text>
                       </span>
                     </span>
                   </TableData>
                   <TableData>
                     {member.role === 'owner'
-                      ? <Text size={3} style={{ ...nowrap, paddingInline: 'var(--spacing-6)' }}>Owner</Text>
+                      ? <Text textStyle='body' style={{ ...nowrap, paddingInline: 'var(--spacing-6)' }}>Owner</Text>
                       : (
-                          <Select size='xs' value={member.role} onChangeValue={(role) => changeRole(member, role)} style={{ minWidth: 120 }}>
+                          <Select size='sm' value={member.role} onChangeValue={(role) => changeRole(member, role)} style={{ minWidth: 120 }}>
                             <SelectCombobox aria-label={`Role of ${member.name}`}>
                               <SelectValue />
                               <SelectIcon><ChevronDownIcon /></SelectIcon>
@@ -331,12 +331,12 @@ export default function TeamMembers() {
                         )}
                   </TableData>
                   <TableData>
-                    <Badge size='sm' variant='success'>Active</Badge>
+                    <Badge variant='success'>Active</Badge>
                   </TableData>
                   <TableData style={{ ...nowrap, color: 'var(--label-secondary)' }}>{member.lastActive}</TableData>
                   <TableData style={{ textAlign: 'end' }}>
                     {member.role !== 'owner' && (
-                      <Button size='xs' variant='secondary' appearance='ghost' aria-label={`Remove ${member.name}`} onClick={() => askRemove(member)}>Remove</Button>
+                      <Button size='sm' variant='secondary' appearance='ghost' aria-label={`Remove ${member.name}`} onClick={() => askRemove(member)}>Remove</Button>
                     )}
                   </TableData>
                 </TableRow>
@@ -347,10 +347,10 @@ export default function TeamMembers() {
       </section>
 
       <section aria-labelledby={`${id}-invites`} style={{ display: 'grid', gap: 'var(--spacing-8)' }}>
-        <Heading id={`${id}-invites`} as='h2' size={4} fontWeight={600}>{`Pending invites · ${invites.length}`}</Heading>
+        <Heading id={`${id}-invites`} as='h2' textStyle='title'>{`Pending invites · ${invites.length}`}</Heading>
         <Card style={{ gap: 0, paddingBlock: 'var(--spacing-2)' }}>
           {invites.length === 0 && (
-            <Text size={3} style={{ paddingBlock: 'var(--spacing-8)', color: 'var(--label-secondary)', textAlign: 'center' }}>No pending invites.</Text>
+            <Text textStyle='body' style={{ paddingBlock: 'var(--spacing-8)', color: 'var(--label-secondary)', textAlign: 'center' }}>No pending invites.</Text>
           )}
           {invites.length > 0 && (
             <ul style={{ display: 'grid', margin: 0, padding: 0, listStyle: 'none' }}>
@@ -370,17 +370,17 @@ export default function TeamMembers() {
                     <AvatarFallback>{invite.email[0].toUpperCase()}</AvatarFallback>
                   </Avatar>
                   <span style={{ display: 'grid', gap: 'var(--spacing-1)', flex: '1 1 200px', minWidth: 0 }}>
-                    <Text size={3} fontWeight={500} style={{ overflowWrap: 'anywhere' }}>{invite.email}</Text>
+                    <Text textStyle='label-lg' style={{ overflowWrap: 'anywhere' }}>{invite.email}</Text>
                     <span style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 'var(--spacing-1) var(--spacing-4)' }}>
-                      <Badge size='xs' variant='info'>Invited</Badge>
-                      <Text size={2} style={{ color: 'var(--label-secondary)' }}>{`${roles[invite.role]} · ${invite.sent}`}</Text>
+                      <Badge variant='info'>Invited</Badge>
+                      <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>{`${roles[invite.role]} · ${invite.sent}`}</Text>
                     </span>
                   </span>
                   <span style={{ display: 'flex', gap: 'var(--spacing-2)', marginInlineStart: 'auto' }}>
-                    <Button size='xs' variant='secondary' appearance='ghost' disabled={invite.resent} aria-label={`Resend invite to ${invite.email}`} onClick={() => resend(invite)}>
+                    <Button size='sm' variant='secondary' appearance='ghost' disabled={invite.resent} aria-label={`Resend invite to ${invite.email}`} onClick={() => resend(invite)}>
                       {invite.resent ? 'Sent' : 'Resend'}
                     </Button>
-                    <Button size='xs' variant='secondary' appearance='ghost' aria-label={`Revoke invite for ${invite.email}`} onClick={() => revoke(invite)}>Revoke</Button>
+                    <Button size='sm' variant='secondary' appearance='ghost' aria-label={`Revoke invite for ${invite.email}`} onClick={() => revoke(invite)}>Revoke</Button>
                   </span>
                 </li>
               ))}
@@ -392,21 +392,21 @@ export default function TeamMembers() {
       <Dialog open={removeOpen} onChangeOpen={setRemoveOpen}>
         <DialogContent aria-labelledby={`${id}-remove-title`} aria-describedby={`${id}-remove-description`}>
           <div style={dialogHeader}>
-            <Heading id={`${id}-remove-title`} as='h2' size={4} fontWeight={600}>{`Remove ${target?.name ?? 'member'}?`}</Heading>
+            <Heading id={`${id}-remove-title`} as='h2' textStyle='title'>{`Remove ${target?.name ?? 'member'}?`}</Heading>
             <DialogClose asChild>
-              <Button square size='xs' aria-label='Close' variant='secondary' appearance='ghost' style={closeButton}>
+              <Button square size='sm' aria-label='Close' variant='secondary' appearance='ghost' style={closeButton}>
                 <Icon size='xs'><XIcon strokeWidth={2.5} /></Icon>
               </Button>
             </DialogClose>
           </div>
-          <Text id={`${id}-remove-description`} size={3} style={{ display: 'block', marginBlockStart: 'var(--spacing-4)', color: 'var(--label-secondary)' }}>
+          <Text id={`${id}-remove-description`} textStyle='body' style={{ display: 'block', marginBlockStart: 'var(--spacing-4)', color: 'var(--label-secondary)' }}>
             They lose access to Northwind right away. Their files and comments stay in the workspace, and the seat becomes free.
           </Text>
           <form method='dialog' onSubmit={removeMember} style={{ ...actions, marginBlockStart: 'var(--spacing-12)' }}>
             <DialogClose asChild>
-              <Button size='xs' type='button' variant='secondary' appearance='ghost'>Cancel</Button>
+              <Button size='sm' type='button' variant='secondary' appearance='ghost'>Cancel</Button>
             </DialogClose>
-            <Button size='xs' type='submit' style={destructive}>Remove member</Button>
+            <Button size='sm' type='submit' style={destructive}>Remove member</Button>
           </form>
         </DialogContent>
       </Dialog>

@@ -52,7 +52,7 @@ export const Playground: Story = {
           <Button>Discard draft</Button>
         </DialogTrigger>
         <DialogContent {...contentProps} aria-labelledby='discard-title'>
-          <Heading id='discard-title' as='h2' size={4} fontWeight={600}>Discard draft?</Heading>
+          <Heading id='discard-title' as='h2' textStyle='title'>Discard draft?</Heading>
           <DialogClose asChild>
             <Button
               square
@@ -64,7 +64,7 @@ export const Playground: Story = {
               <Icon size='xs'><XIcon strokeWidth={2.5} /></Icon>
             </Button>
           </DialogClose>
-          <Text size={3}>The message you started will be deleted. This can’t be undone.</Text>
+          <Text textStyle='body'>The message you started will be deleted. This can’t be undone.</Text>
           <form method='dialog' style={{ display: 'flex', gap: 8, justifyContent: 'flex-end', marginTop: 16 }}>
             <Button type='submit' variant='secondary' appearance='transparent'>Cancel</Button>
             <Button type='submit'>Discard</Button>
@@ -85,10 +85,10 @@ export const Scrollable: Story = {
           <Button>Read terms</Button>
         </DialogTrigger>
         <DialogContent {...contentProps} aria-labelledby='terms-title' style={{ maxHeight: '70vh' }}>
-          <Heading id='terms-title' as='h2' size={4} fontWeight={600}>Terms of service</Heading>
+          <Heading id='terms-title' as='h2' textStyle='title'>Terms of service</Heading>
           <div style={{ overflow: 'auto', display: 'flex', flexDirection: 'column', gap: 12, maxWidth: 440, marginTop: 16 }}>
             {Array.from({ length: 12 }, (_, index) => (
-              <Text key={index} size={3}>
+              <Text key={index} textStyle='body'>
                 {index + 1}. You keep ownership of everything you create. We store your projects only to provide the
                 service, never sell them, and delete them within 30 days after you close your account.
               </Text>

@@ -1,5 +1,5 @@
 .code {
-    font-family: var(--code-font-family), monospace !important;
+    font-family: var(--code-font-family), monospace;
     line-height: 1.25;
     display: inline-block;
     background-color: var(--fills-secondary);
@@ -8,5 +8,5 @@
     break-inside: avoid;
     overflow-wrap: anywhere;
 
-    --t-color: var(--label-secondary);
+    color: var(--label-secondary);
 }

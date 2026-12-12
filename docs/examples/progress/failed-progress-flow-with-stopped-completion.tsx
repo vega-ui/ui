@@ -42,8 +42,8 @@ export default function FailedProgressFlowWithStoppedCompletion() {
     <div style={{ display: 'grid', gap: 'var(--spacing-12)', width: '100%' }}>
       <div style={{ display: 'grid', gap: 'var(--spacing-3)' }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: 'var(--spacing-8)' }}>
-          <Text id={labelId} size={2} fontWeight={500}>customers-2026.csv</Text>
-          <Text size={2} style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>{percent}%</Text>
+          <Text id={labelId} textStyle='label'>customers-2026.csv</Text>
+          <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>{percent}%</Text>
         </div>
         <Progress
           value={percent}

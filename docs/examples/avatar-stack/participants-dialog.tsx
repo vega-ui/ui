@@ -32,7 +32,7 @@ export default function ParticipantsDialog() {
       <DialogContent aria-labelledby='sprint-review-title' style={{ maxWidth: 420 }}>
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--spacing-8)' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--spacing-6)' }}>
-            <Heading id='sprint-review-title' as='h2' size={4} fontWeight={600}>Sprint review</Heading>
+            <Heading id='sprint-review-title' as='h2' textStyle='title'>Sprint review</Heading>
             <AvatarStack size='xs' aria-hidden='true'>
               {attendees.slice(0, 3).map((person) => (
                 <AvatarStackItem key={person.name}>
@@ -53,15 +53,15 @@ export default function ParticipantsDialog() {
             </Button>
           </DialogClose>
         </div>
-        <Text size={2} style={{ color: 'var(--label-secondary)', marginBlockStart: 'var(--spacing-2)' }}>Thursday, 15:00–16:00 · {attendees.length} attendees</Text>
+        <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)', marginBlockStart: 'var(--spacing-2)' }}>Thursday, 15:00–16:00 · {attendees.length} attendees</Text>
         <ul aria-label='Attendees' style={{ listStyle: 'none', margin: 0, marginBlockStart: 'var(--spacing-10)', padding: 0, display: 'grid', gap: 'var(--spacing-6)', maxHeight: 220, overflowY: 'auto' }}>
           {attendees.map((person) => (
             <li key={person.name} style={{ display: 'flex', alignItems: 'center', gap: 'var(--spacing-6)' }}>
               <Avatar size='xs' aria-hidden='true'>
                 <AvatarFallback>{person.initials}</AvatarFallback>
               </Avatar>
-              <Text size={2} fontWeight={500} style={{ flex: 1 }}>{person.name}</Text>
-              <Text size={2} style={{ color: 'var(--label-secondary)' }}>{person.role}</Text>
+              <Text textStyle='label' style={{ flex: 1 }}>{person.name}</Text>
+              <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>{person.role}</Text>
             </li>
           ))}
         </ul>

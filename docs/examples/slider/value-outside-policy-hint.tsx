@@ -22,7 +22,7 @@ export default function ValueOutsidePolicyHint() {
     <div style={{ display: 'grid', gap: 'var(--spacing-3)', width: '100%', maxWidth: 400 }}>
       <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', gap: 'var(--spacing-6)' }}>
         <Label htmlFor='cpu-limit'>CPU limit</Label>
-        <Text size={3} aria-hidden style={{ fontVariantNumeric: 'tabular-nums' }}>{cpu}%</Text>
+        <Text textStyle='body' aria-hidden style={{ fontVariantNumeric: 'tabular-nums' }}>{cpu}%</Text>
       </div>
       <Slider name='cpu-limit' value={cpu} onChangeValue={setCpu}>
         <SliderTrack>

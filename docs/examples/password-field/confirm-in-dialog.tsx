@@ -50,7 +50,7 @@ export default function ConfirmInDialog() {
         </DialogTrigger>
         <DialogContent aria-labelledby={`${id}-title`} aria-describedby={`${id}-text`} style={{ width: 'min(400px, 100%)' }}>
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--spacing-8)' }}>
-            <Heading id={`${id}-title`} as='h2' size={4} fontWeight={600}>Confirm it’s you</Heading>
+            <Heading id={`${id}-title`} as='h2' textStyle='title'>Confirm it’s you</Heading>
             <DialogClose asChild>
               <Button
                 square
@@ -63,7 +63,7 @@ export default function ConfirmInDialog() {
               </Button>
             </DialogClose>
           </div>
-          <Text id={`${id}-text`} size={3} style={{ color: 'var(--label-secondary)', marginBlockStart: 'var(--spacing-2)' }}>
+          <Text id={`${id}-text`} textStyle='body' style={{ color: 'var(--label-secondary)', marginBlockStart: 'var(--spacing-2)' }}>
             Old recovery codes stop working right away.
           </Text>
           <form onSubmit={onSubmit} style={{ display: 'grid', gap: 'var(--spacing-12)', marginBlockStart: 'var(--spacing-8)' }}>
@@ -95,7 +95,7 @@ export default function ConfirmInDialog() {
           </form>
         </DialogContent>
       </Dialog>
-      <Text size={2} role='status' style={{ color: 'var(--label-secondary)', textAlign: 'center' }}>{status}</Text>
+      <Text textStyle='body-sm' role='status' style={{ color: 'var(--label-secondary)', textAlign: 'center' }}>{status}</Text>
     </div>
   );
 }

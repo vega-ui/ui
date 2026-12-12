@@ -115,12 +115,12 @@ export default function FileBrowser() {
             }}
           >
             <Icon size={view === 'grid' ? 'lg' : 'sm'} style={{ flexShrink: 0, color: 'var(--label-secondary)' }}>{file.icon}</Icon>
-            <Text size={2} style={{ flex: view === 'grid' ? undefined : 1, minWidth: 0, overflowWrap: 'anywhere' }}>{file.name}</Text>
-            {view === 'list' && <Text size={2} style={{ flexShrink: 0, color: 'var(--label-secondary)' }}>{file.edited}</Text>}
+            <Text textStyle='body-sm' style={{ flex: view === 'grid' ? undefined : 1, minWidth: 0, overflowWrap: 'anywhere' }}>{file.name}</Text>
+            {view === 'list' && <Text textStyle='body-sm' style={{ flexShrink: 0, color: 'var(--label-secondary)' }}>{file.edited}</Text>}
           </li>
         ))}
       </ul>
-      <Text size={2} role='status' style={{ color: 'var(--label-secondary)' }}>
+      <Text textStyle='body-sm' role='status' style={{ color: 'var(--label-secondary)' }}>
         {shown.length === 0 ? 'No files match your search' : `${shown.length} of ${files.length} files`}
       </Text>
     </div>

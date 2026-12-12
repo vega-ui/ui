@@ -26,7 +26,7 @@ import { Code, Text } from '@vega-ui/react';
 
 export default function BasicUsage() {
   return (
-    <Text asChild size={3}>
+    <Text asChild textStyle='body'>
       <p>
         Run <Code>pnpm dev</Code> and open <Code>localhost:3000</Code> in your browser.
       </p>
@@ -38,7 +38,7 @@ export default function BasicUsage() {
 
 ## Варианты
 
-- Типографика: наследует размеры `Text`
+- Типографика: `textStyle`, как у `Text`
 - Композиция: семантический встроенный элемент `<code>`
 - Оформление: плашка кода с `inline-block` на приглушённой подложке
 
@@ -57,7 +57,7 @@ export default function BasicUsage() {
 
 - Длинные значения переносятся внутри плашки, потому что компонент задаёт `overflow-wrap: anywhere`.
 - `Code` рассчитан на встроенные фрагменты, а не на большие блоки кода.
-- Он наследует пропсы `Text`, поэтому изменение размера влияет и на пропорции плашки.
+- Он наследует пропсы `Text`, поэтому стиль текста меняет и пропорции плашки.
 
 ## Типичные ошибки
 

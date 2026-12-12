@@ -90,7 +90,7 @@ export default function LinkError() {
           </form>
         </PopoverContent>
       </Popover>
-      <Text size={2} style={{ minWidth: 0, color: 'var(--label-secondary)', overflowWrap: 'anywhere' }}>{href ? `Linked to ${href}` : 'No link yet'}</Text>
+      <Text textStyle='body-sm' style={{ minWidth: 0, color: 'var(--label-secondary)', overflowWrap: 'anywhere' }}>{href ? `Linked to ${href}` : 'No link yet'}</Text>
     </div>
   );
 }

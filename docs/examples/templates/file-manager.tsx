@@ -400,7 +400,7 @@ export default function FileManager() {
 
   const sortHeading = (key: SortKey, label: string, align: 'start' | 'end', className?: string) => (
     <TableHeading scope='col' className={className} aria-sort={sort.key === key ? sort.direction : undefined} style={{ textAlign: align }}>
-      <Button size='xs' type='button' {...quiet} className='fm-sort' data-active={(sort.key === key) || undefined} onClick={() => sortBy(key)}>
+      <Button size='sm' type='button' {...quiet} className='fm-sort' data-active={(sort.key === key) || undefined} onClick={() => sortBy(key)}>
         {label}
         <Icon size='xs' aria-hidden='true' className='fm-sort-icon'>{sortIcon(key)}</Icon>
       </Button>
@@ -421,7 +421,7 @@ export default function FileManager() {
   );
 
   const itemName = (item: Item) => {
-    if (item.kind !== 'folder') return <Text size={3} fontWeight={500} className='fm-name'>{item.name}</Text>;
+    if (item.kind !== 'folder') return <Text textStyle='label-lg' className='fm-name'>{item.name}</Text>;
 
     return (
       <Link
@@ -443,7 +443,7 @@ export default function FileManager() {
       <Avatar size='sm' aria-hidden='true'>
         <AvatarFallback>{people[item.owner].initials}</AvatarFallback>
       </Avatar>
-      <Text size={2} style={nowrap}>{item.owner === ME ? 'You' : people[item.owner].name}</Text>
+      <Text textStyle='body-sm' style={nowrap}>{item.owner === ME ? 'You' : people[item.owner].name}</Text>
     </span>
   );
 
@@ -451,21 +451,21 @@ export default function FileManager() {
     <span style={{ display: 'inline-flex', gap: 'var(--spacing-1)' }}>
       <Popover placement='bottom-end' onChangeOpen={(open) => open && setCopied('')}>
         <PopoverTrigger asChild>
-          <Button square size='xs' type='button' {...quiet} aria-label={`Share ${item.name}`}>
+          <Button square size='sm' type='button' {...quiet} aria-label={`Share ${item.name}`}>
             <Icon size='sm'><Share2Icon /></Icon>
           </Button>
         </PopoverTrigger>
         <PopoverContent role='dialog' aria-labelledby={`${id}-${item.id}-share`} style={{ width: 'min(340px, calc(100vw - 32px))', padding: 'var(--spacing-8)', boxSizing: 'border-box', textAlign: 'start' }}>
           <div style={{ display: 'grid', gap: 'var(--spacing-8)' }}>
-            <Heading id={`${id}-${item.id}-share`} as='h2' size={3} fontWeight={600} style={{ overflowWrap: 'anywhere' }}>{`Share “${item.name}”`}</Heading>
+            <Heading id={`${id}-${item.id}-share`} as='h2' textStyle='title-sm' style={{ overflowWrap: 'anywhere' }}>{`Share “${item.name}”`}</Heading>
             <ul aria-label='People with access' style={{ display: 'grid', gap: 'var(--spacing-6)', margin: 0, padding: 0, listStyle: 'none' }}>
               {Object.keys(people).map((person) => (
                 <li key={person} style={{ display: 'flex', alignItems: 'center', gap: 'var(--spacing-5)' }}>
                   <Avatar size='sm' aria-hidden='true'>
                     <AvatarFallback>{people[person].initials}</AvatarFallback>
                   </Avatar>
-                  <Text size={3} style={{ flex: 1, minWidth: 0, overflowWrap: 'anywhere' }}>{person === ME ? `${people[person].name} (you)` : people[person].name}</Text>
-                  <Text size={2} style={{ ...nowrap, color: 'var(--label-secondary)' }}>
+                  <Text textStyle='body' style={{ flex: 1, minWidth: 0, overflowWrap: 'anywhere' }}>{person === ME ? `${people[person].name} (you)` : people[person].name}</Text>
+                  <Text textStyle='body-sm' style={{ ...nowrap, color: 'var(--label-secondary)' }}>
                     {person === item.owner ? 'Owner' : person === 'lena' ? 'Can view' : 'Can edit'}
                   </Text>
                 </li>
@@ -475,7 +475,7 @@ export default function FileManager() {
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--spacing-8)' }}>
               <div style={{ display: 'grid', gap: 'var(--spacing-1)', minWidth: 0 }}>
                 <Label htmlFor={`${id}-${item.id}-link`}>Anyone with the link</Label>
-                <Text id={`${id}-${item.id}-link-hint`} size={2} style={{ color: 'var(--label-secondary)' }}>
+                <Text id={`${id}-${item.id}-link-hint`} textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>
                   {linkShared[item.id] ? 'Anyone with the link can view.' : 'Only people above can open it.'}
                 </Text>
               </div>
@@ -490,8 +490,8 @@ export default function FileManager() {
               </Switch>
             </div>
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'flex-end', gap: 'var(--spacing-6)' }}>
-              <Text size={2} role='status' style={{ color: 'var(--label-secondary)' }}>{copied === item.id ? 'Link copied' : ''}</Text>
-              <Button size='xs' type='button' {...ghost} style={{ gap: 'var(--spacing-2)' }} onClick={() => copyLink(item)}>
+              <Text textStyle='body-sm' role='status' style={{ color: 'var(--label-secondary)' }}>{copied === item.id ? 'Link copied' : ''}</Text>
+              <Button size='sm' type='button' {...ghost} style={{ gap: 'var(--spacing-2)' }} onClick={() => copyLink(item)}>
                 <Icon size='xs' aria-hidden='true'><CopyIcon /></Icon>
                 Copy link
               </Button>
@@ -499,7 +499,7 @@ export default function FileManager() {
           </div>
         </PopoverContent>
       </Popover>
-      <Button square size='xs' type='button' {...quiet} aria-label={`Rename ${item.name}`} onClick={() => openNaming('rename', item)}>
+      <Button square size='sm' type='button' {...quiet} aria-label={`Rename ${item.name}`} onClick={() => openNaming('rename', item)}>
         <Icon size='sm'><PencilIcon /></Icon>
       </Button>
     </span>
@@ -533,8 +533,8 @@ export default function FileManager() {
   const empty = (
     <div style={{ display: 'grid', justifyItems: 'center', gap: 'var(--spacing-3)', padding: 'var(--spacing-24) var(--spacing-8)', textAlign: 'center' }}>
       <Icon size='lg' aria-hidden='true' style={{ color: 'var(--label-tertiary)' }}><FolderIcon /></Icon>
-      <Text size={3} fontWeight={500}>This folder is empty</Text>
-      <Text size={2} style={{ color: 'var(--label-secondary)' }}>Upload files or create a folder to get started.</Text>
+      <Text textStyle='label-lg'>This folder is empty</Text>
+      <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>Upload files or create a folder to get started.</Text>
     </div>
   );
 
@@ -566,7 +566,7 @@ export default function FileManager() {
                     <li key={entry.id} style={{ display: 'flex', alignItems: 'center', gap: 'var(--spacing-2)', minWidth: 0 }}>
                       {index > 0 && <Icon size='xs' aria-hidden='true' className='fm-mirror' style={{ flexShrink: 0, color: 'var(--label-tertiary)' }}><ChevronRightIcon /></Icon>}
                       {index === all.length - 1
-                        ? <Text size={2} aria-current='page' style={{ ...nowrap, color: 'var(--label-secondary)' }}>{entry.name}</Text>
+                        ? <Text textStyle='body-sm' aria-current='page' style={{ ...nowrap, color: 'var(--label-secondary)' }}>{entry.name}</Text>
                         : (
                             <Link
                               href={`?folder=${entry.id}`}
@@ -584,20 +584,20 @@ export default function FileManager() {
                 </ol>
               </nav>
               <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--spacing-6) var(--spacing-8)' }}>
-                <Heading ref={headingRef} tabIndex={-1} id={`${id}-title`} as='h1' size={6} fontWeight={700} style={{ outline: 'none', overflowWrap: 'anywhere' }}>{title}</Heading>
+                <Heading ref={headingRef} tabIndex={-1} id={`${id}-title`} as='h1' textStyle='heading-sm' style={{ outline: 'none', overflowWrap: 'anywhere' }}>{title}</Heading>
                 <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 'var(--spacing-4)' }}>
-                  <Button size='xs' type='button' {...ghost} style={{ gap: 'var(--spacing-2)' }} onClick={() => openNaming('create')}>
+                  <Button size='sm' type='button' {...ghost} style={{ gap: 'var(--spacing-2)' }} onClick={() => openNaming('create')}>
                     <Icon size='xs' aria-hidden='true'><FolderPlusIcon /></Icon>
                     New folder
                   </Button>
                   <FileField multiple onChangeFiles={upload}>
-                    <FileFieldTrigger size='xs' style={{ gap: 'var(--spacing-2)' }}>
+                    <FileFieldTrigger size='sm' style={{ gap: 'var(--spacing-2)' }}>
                       <FileFieldInput ref={uploadRef} />
                       <Icon size='xs' aria-hidden='true'><UploadIcon /></Icon>
                       Upload
                     </FileFieldTrigger>
                   </FileField>
-                  <SegmentedControl size='xs' name={`${id}-view`} aria-label='View' value={view} onChangeValue={(value) => setView(value === 'grid' ? 'grid' : 'list')}>
+                  <SegmentedControl size='sm' name={`${id}-view`} aria-label='View' value={view} onChangeValue={(value) => setView(value === 'grid' ? 'grid' : 'list')}>
                     <SegmentedControlItem value='list'>
                       <SegmentedControlItemInput aria-label='List view' />
                       <Icon size='xs'><ListIcon /></Icon>
@@ -614,26 +614,26 @@ export default function FileManager() {
   
             <div className='fm-bar' data-active={(chosen.length > 0) || undefined}>
               {chosen.length === 0 && (
-                <Text size={2} style={{ ...tabular, color: 'var(--label-secondary)' }}>
+                <Text textStyle='body-sm' style={{ ...tabular, color: 'var(--label-secondary)' }}>
                   {`${plural(visible.length, 'item')} · ${formatSize(visible.reduce((total, item) => total + sizeOf(item), 0))}`}
                 </Text>
               )}
               {chosen.length > 0 && (
                 <>
-                  <Button square size='xs' type='button' {...quiet} aria-label='Clear selection' onClick={() => setSelected([])}>
+                  <Button square size='sm' type='button' {...quiet} aria-label='Clear selection' onClick={() => setSelected([])}>
                     <Icon size='sm'><XIcon /></Icon>
                   </Button>
-                  <Text size={2} fontWeight={600} style={tabular}>{`${chosen.length} selected`}</Text>
+                  <Text textStyle='label' style={{ fontWeight: 600, ...tabular }}>{`${chosen.length} selected`}</Text>
                   <div role='toolbar' aria-label='Selected items' style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--spacing-2)', marginInlineStart: 'auto' }}>
-                    <Button size='xs' type='button' {...quiet} style={{ gap: 'var(--spacing-2)' }} onClick={download}>
+                    <Button size='sm' type='button' {...quiet} style={{ gap: 'var(--spacing-2)' }} onClick={download}>
                       <Icon size='xs' aria-hidden='true'><DownloadIcon /></Icon>
                       Download
                     </Button>
-                    <Button size='xs' type='button' {...quiet} style={{ gap: 'var(--spacing-2)' }} disabled={folders.length === 0} onClick={openMove}>
+                    <Button size='sm' type='button' {...quiet} style={{ gap: 'var(--spacing-2)' }} disabled={folders.length === 0} onClick={openMove}>
                       <Icon size='xs' aria-hidden='true'><FolderInputIcon /></Icon>
                       Move
                     </Button>
-                    <Button size='xs' type='button' {...quiet} className='fm-danger' style={{ gap: 'var(--spacing-2)' }} onClick={() => setDeleteOpen(true)}>
+                    <Button size='sm' type='button' {...quiet} className='fm-danger' style={{ gap: 'var(--spacing-2)' }} onClick={() => setDeleteOpen(true)}>
                       <Icon size='xs' aria-hidden='true'><Trash2Icon /></Icon>
                       Delete
                     </Button>
@@ -677,7 +677,7 @@ export default function FileManager() {
                             {typeIcon(item, 'sm')}
                             <span style={{ display: 'grid', minWidth: 0 }}>
                               {itemName(item)}
-                              <Text size={2} className='fm-meta' style={{ ...tabular, color: 'var(--label-secondary)' }}>{`${formatSize(sizeOf(item))} · ${formatModified(item.modified)}`}</Text>
+                              <Text textStyle='body-sm' className='fm-meta' style={{ ...tabular, color: 'var(--label-secondary)' }}>{`${formatSize(sizeOf(item))} · ${formatModified(item.modified)}`}</Text>
                             </span>
                           </span>
                         </TableData>
@@ -705,7 +705,7 @@ export default function FileManager() {
                     <span className='fm-preview' style={{ color: kinds[item.kind].color }}>{typeIcon(item, 'lg')}</span>
                     <span style={{ display: 'grid', gap: 'var(--spacing-1)', minWidth: 0 }}>
                       {itemName(item)}
-                      <Text size={2} style={{ ...tabular, color: 'var(--label-secondary)', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                      <Text textStyle='body-sm' style={{ ...tabular, color: 'var(--label-secondary)', overflow: 'hidden', textOverflow: 'ellipsis' }}>
                         {`${formatSize(sizeOf(item))} · ${formatModified(item.modified)}`}
                       </Text>
                     </span>
@@ -714,7 +714,7 @@ export default function FileManager() {
               </ul>
             )}
   
-            <Text size={2} role='status' style={{ color: 'var(--label-secondary)', minBlockSize: 'var(--line-height-2)' }}>{notice}</Text>
+            <Text textStyle='body-sm' role='status' style={{ color: 'var(--label-secondary)', minBlockSize: 'var(--text-body-sm-line-height)' }}>{notice}</Text>
           <div className='fm-drop-hint' aria-hidden='true'>
             <Icon size='lg'><UploadIcon /></Icon>
             {`Drop files to upload them to ${title}`}
@@ -725,24 +725,24 @@ export default function FileManager() {
         <aside aria-labelledby={`${id}-storage`} className='fm-aside'>
           <Card style={{ gap: 'var(--spacing-8)' }}>
             <div style={{ display: 'grid', gap: 'var(--spacing-4)' }}>
-              <Heading id={`${id}-storage`} as='h2' size={3} fontWeight={600}>Storage</Heading>
+              <Heading id={`${id}-storage`} as='h2' textStyle='title-sm'>Storage</Heading>
               <Meter value={used} max={QUOTA} high={QUOTA * 0.9} aria-valuetext={`${formatSize(used)} of ${formatSize(QUOTA)} used`} aria-labelledby={`${id}-storage`}>
                 <MeterTrack />
               </Meter>
-              <Text size={2} style={{ ...tabular, color: 'var(--label-secondary)' }}>{`${formatSize(used)} of ${formatSize(QUOTA)} used`}</Text>
+              <Text textStyle='body-sm' style={{ ...tabular, color: 'var(--label-secondary)' }}>{`${formatSize(used)} of ${formatSize(QUOTA)} used`}</Text>
             </div>
             <ul style={{ display: 'grid', gap: 'var(--spacing-5)', margin: 0, padding: 0, listStyle: 'none' }}>
               {breakdown.map((entry) => (
                 <li key={entry.kind} style={{ display: 'flex', alignItems: 'center', gap: 'var(--spacing-4)' }}>
                   <Icon size='sm' aria-hidden='true' style={{ flexShrink: 0, color: kinds[entry.kind].color }}>{kinds[entry.kind].icon}</Icon>
-                  <Text size={2} style={{ flex: 1 }}>{kinds[entry.kind].label === 'PDF' ? 'PDFs' : `${kinds[entry.kind].label}s`}</Text>
-                  <Text size={2} style={{ ...tabular, color: 'var(--label-secondary)' }}>{formatSize(entry.size)}</Text>
+                  <Text textStyle='body-sm' style={{ flex: 1 }}>{kinds[entry.kind].label === 'PDF' ? 'PDFs' : `${kinds[entry.kind].label}s`}</Text>
+                  <Text textStyle='body-sm' style={{ ...tabular, color: 'var(--label-secondary)' }}>{formatSize(entry.size)}</Text>
                 </li>
               ))}
               <li style={{ display: 'flex', alignItems: 'center', gap: 'var(--spacing-4)' }}>
                 <Icon size='sm' aria-hidden='true' style={{ flexShrink: 0, color: 'var(--label-tertiary)' }}><FileArchiveIcon /></Icon>
-                <Text size={2} style={{ flex: 1 }}>Device backups</Text>
-                <Text size={2} style={{ ...tabular, color: 'var(--label-secondary)' }}>{formatSize(BACKUPS)}</Text>
+                <Text textStyle='body-sm' style={{ flex: 1 }}>Device backups</Text>
+                <Text textStyle='body-sm' style={{ ...tabular, color: 'var(--label-secondary)' }}>{formatSize(BACKUPS)}</Text>
               </li>
             </ul>
           </Card>
@@ -752,9 +752,9 @@ export default function FileManager() {
       <Dialog open={naming !== null} onChangeOpen={(open) => !open && setNaming(null)}>
         <DialogContent aria-labelledby={`${id}-name-title`} style={{ width: 'min(420px, 100%)', boxSizing: 'border-box' }}>
           <div style={dialogHeader}>
-            <Heading id={`${id}-name-title`} as='h2' size={4} fontWeight={600}>{naming?.mode === 'rename' ? 'Rename' : 'New folder'}</Heading>
+            <Heading id={`${id}-name-title`} as='h2' textStyle='title'>{naming?.mode === 'rename' ? 'Rename' : 'New folder'}</Heading>
             <DialogClose asChild>
-              <Button square size='xs' aria-label='Close' {...ghost} style={closeButton}>
+              <Button square size='sm' aria-label='Close' {...ghost} style={closeButton}>
                 <Icon size='xs'><XIcon strokeWidth={2.5} /></Icon>
               </Button>
             </DialogClose>
@@ -783,9 +783,9 @@ export default function FileManager() {
               </div>
               <div style={actions}>
                 <DialogClose asChild>
-                  <Button size='xs' type='button' {...ghost}>Cancel</Button>
+                  <Button size='sm' type='button' {...ghost}>Cancel</Button>
                 </DialogClose>
-                <Button size='xs' type='submit'>{naming.mode === 'rename' ? 'Rename' : 'Create folder'}</Button>
+                <Button size='sm' type='submit'>{naming.mode === 'rename' ? 'Rename' : 'Create folder'}</Button>
               </div>
             </form>
           )}
@@ -795,16 +795,16 @@ export default function FileManager() {
       <Dialog open={moveOpen} onChangeOpen={setMoveOpen}>
         <DialogContent onClose={focusHeading} aria-labelledby={`${id}-move-title`} style={{ width: 'min(420px, 100%)', boxSizing: 'border-box' }}>
           <div style={dialogHeader}>
-            <Heading id={`${id}-move-title`} as='h2' size={4} fontWeight={600}>{`Move ${plural(chosen.length, 'item')}`}</Heading>
+            <Heading id={`${id}-move-title`} as='h2' textStyle='title'>{`Move ${plural(chosen.length, 'item')}`}</Heading>
             <DialogClose asChild>
-              <Button square size='xs' aria-label='Close' {...ghost} style={closeButton}>
+              <Button square size='sm' aria-label='Close' {...ghost} style={closeButton}>
                 <Icon size='xs'><XIcon strokeWidth={2.5} /></Icon>
               </Button>
             </DialogClose>
           </div>
           <form method='dialog' onSubmit={moveSelected} style={{ display: 'grid', gap: 'var(--spacing-12)', marginBlockStart: 'var(--spacing-10)' }}>
             <div style={field}>
-              <Text id={`${id}-destination`} size={2} fontWeight={500}>Destination</Text>
+              <Text id={`${id}-destination`} textStyle='label'>Destination</Text>
               <div className='fm-destinations'>
                 <Tree
                   aria-labelledby={`${id}-destination`}
@@ -820,9 +820,9 @@ export default function FileManager() {
             </div>
             <div style={actions}>
               <DialogClose asChild>
-                <Button size='xs' type='button' {...ghost}>Cancel</Button>
+                <Button size='sm' type='button' {...ghost}>Cancel</Button>
               </DialogClose>
-              <Button size='xs' type='submit' disabled={destination === null}>Move here</Button>
+              <Button size='sm' type='submit' disabled={destination === null}>Move here</Button>
             </div>
           </form>
         </DialogContent>
@@ -831,25 +831,25 @@ export default function FileManager() {
       <Dialog open={deleteOpen} onChangeOpen={setDeleteOpen}>
         <DialogContent onClose={focusHeading} aria-labelledby={`${id}-delete-title`} aria-describedby={`${id}-delete-description`} style={{ width: 'min(420px, 100%)', boxSizing: 'border-box' }}>
           <div style={dialogHeader}>
-            <Heading id={`${id}-delete-title`} as='h2' size={4} fontWeight={600} style={{ overflowWrap: 'anywhere' }}>
+            <Heading id={`${id}-delete-title`} as='h2' textStyle='title' style={{ overflowWrap: 'anywhere' }}>
               {chosenItems.length === 1 ? `Delete “${chosenItems[0].name}”?` : `Delete ${plural(chosen.length, 'item')}?`}
             </Heading>
             <DialogClose asChild>
-              <Button square size='xs' aria-label='Close' {...ghost} style={closeButton}>
+              <Button square size='sm' aria-label='Close' {...ghost} style={closeButton}>
                 <Icon size='xs'><XIcon strokeWidth={2.5} /></Icon>
               </Button>
             </DialogClose>
           </div>
-          <Text id={`${id}-delete-description`} size={3} style={{ display: 'block', marginBlockStart: 'var(--spacing-4)', color: 'var(--label-secondary)' }}>
+          <Text id={`${id}-delete-description`} textStyle='body' style={{ display: 'block', marginBlockStart: 'var(--spacing-4)', color: 'var(--label-secondary)' }}>
             {chosenItems.some((item) => item.kind === 'folder')
               ? 'Folders go to Trash with everything inside. You can restore them for 30 days.'
               : 'Items go to Trash. You can restore them for 30 days.'}
           </Text>
           <form method='dialog' onSubmit={deleteSelected} style={{ ...actions, marginBlockStart: 'var(--spacing-12)' }}>
             <DialogClose asChild>
-              <Button size='xs' type='button' {...ghost}>Cancel</Button>
+              <Button size='sm' type='button' {...ghost}>Cancel</Button>
             </DialogClose>
-            <Button size='xs' type='submit' style={destructive}>Delete</Button>
+            <Button size='sm' type='submit' style={destructive}>Delete</Button>
           </form>
         </DialogContent>
       </Dialog>

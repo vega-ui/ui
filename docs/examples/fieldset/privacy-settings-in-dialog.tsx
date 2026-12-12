@@ -35,7 +35,7 @@ export default function PrivacySettingsInDialog() {
       </DialogTrigger>
       <DialogContent aria-labelledby={`${id}-title`} style={{ width: 'min(440px, 100%)' }}>
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--spacing-8)' }}>
-          <Heading id={`${id}-title`} as='h2' size={4} fontWeight={600}>Privacy</Heading>
+          <Heading id={`${id}-title`} as='h2' textStyle='title'>Privacy</Heading>
           <DialogClose asChild>
             <Button
               square
@@ -53,7 +53,7 @@ export default function PrivacySettingsInDialog() {
             <FieldsetLegend>Profile visibility</FieldsetLegend>
             {SETTINGS.map((setting) => (
               <div key={setting.name} style={rowStyle}>
-                <Label htmlFor={`${id}-${setting.name}`} fontWeight={400}>{setting.label}</Label>
+                <Label htmlFor={`${id}-${setting.name}`} style={{ fontWeight: 400 }}>{setting.label}</Label>
                 <Switch style={{ flexShrink: 0 }}>
                   <SwitchInput id={`${id}-${setting.name}`} name={setting.name} defaultChecked={setting.checked} />
                   <SwitchIndicator />

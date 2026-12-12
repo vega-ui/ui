@@ -54,8 +54,8 @@ export default function ButtonControlledCarousel() {
       >
         {products.map((product, index) => (
           <SnapScrollerContent key={product.name} index={index} style={cardStyle}>
-            <Text size={3} fontWeight={500}>{product.name}</Text>
-            <Text size={2} style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>{product.price}</Text>
+            <Text textStyle='label-lg'>{product.name}</Text>
+            <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>{product.price}</Text>
           </SnapScrollerContent>
         ))}
       </SnapScroller>

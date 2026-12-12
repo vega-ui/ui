@@ -116,10 +116,10 @@ export default function PresetRanges() {
         </DateRangeField>
       </div>
       <div role='group' aria-label='Quick periods' style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--spacing-3)' }}>
-        <Button size='xs' variant='secondary' appearance='ghost' onClick={() => setPeriod(lastDays(7))}>7 days</Button>
-        <Button size='xs' variant='secondary' appearance='ghost' onClick={() => setPeriod(lastDays(30))}>30 days</Button>
-        <Button size='xs' variant='secondary' appearance='ghost' onClick={() => setPeriod(thisMonth())}>This month</Button>
-        <Button size='xs' variant='secondary' appearance='transparent' onClick={() => setPeriod(['', ''])}>Clear</Button>
+        <Button size='sm' variant='secondary' appearance='ghost' onClick={() => setPeriod(lastDays(7))}>7 days</Button>
+        <Button size='sm' variant='secondary' appearance='ghost' onClick={() => setPeriod(lastDays(30))}>30 days</Button>
+        <Button size='sm' variant='secondary' appearance='ghost' onClick={() => setPeriod(thisMonth())}>This month</Button>
+        <Button size='sm' variant='secondary' appearance='transparent' onClick={() => setPeriod(['', ''])}>Clear</Button>
       </div>
     </div>
   );

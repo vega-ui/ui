@@ -24,7 +24,7 @@ export default function NotificationChannels() {
     <Fieldset appearance='outlined' aria-describedby={`${id}-description`} style={{ width: '100%' }}>
       <FieldsetLegend>Payment failure alerts</FieldsetLegend>
       <FieldsetHeader>
-        <Text id={`${id}-description`} size={2} style={{ color: 'var(--label-secondary)' }}>
+        <Text id={`${id}-description`} textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>
           Sent when a card is declined or an invoice is overdue.
         </Text>
       </FieldsetHeader>

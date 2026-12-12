@@ -74,8 +74,8 @@ const validateProfile = (data: FormData) => {
 const Section = ({ id, title, description, children }: { id: string, title: string, description: string, children: ReactNode }) => (
   <section aria-labelledby={id} style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--spacing-8) var(--spacing-16)' }}>
     <div style={{ display: 'grid', gap: 'var(--spacing-2)', alignContent: 'start', flex: '1 1 220px' }}>
-      <Heading id={id} as='h2' size={4} fontWeight={600}>{title}</Heading>
-      <Text size={2} style={{ color: 'var(--label-secondary)' }}>{description}</Text>
+      <Heading id={id} as='h2' textStyle='title'>{title}</Heading>
+      <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>{description}</Text>
     </div>
     {children}
   </section>
@@ -134,8 +134,8 @@ export default function AccountSettings() {
   return (
     <div style={{ display: 'grid', gap: 'var(--spacing-16)', width: '100%', maxWidth: 960, marginInline: 'auto' }}>
       <header style={{ display: 'grid', gap: 'var(--spacing-2)' }}>
-        <Heading as='h1' size={7} fontWeight={700}>Settings</Heading>
-        <Text size={3} style={{ color: 'var(--label-secondary)' }}>Manage your profile, notifications and account.</Text>
+        <Heading as='h1'>Settings</Heading>
+        <Text textStyle='body' style={{ color: 'var(--label-secondary)' }}>Manage your profile, notifications and account.</Text>
       </header>
 
       <Section id={`${id}-profile`} title='Profile' description='Shown to people in your workspace and on comments you leave.'>
@@ -148,10 +148,10 @@ export default function AccountSettings() {
                   <AvatarFallback>EM</AvatarFallback>
                 </Avatar>
                 <div style={{ display: 'grid', flex: 1, minWidth: 0 }}>
-                  <Text size={3} fontWeight={500}>Elena Moreau</Text>
-                  <Text size={2} style={{ color: 'var(--label-secondary)', overflowWrap: 'anywhere' }}>Member since March 2024</Text>
+                  <Text textStyle='label-lg'>Elena Moreau</Text>
+                  <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)', overflowWrap: 'anywhere' }}>Member since March 2024</Text>
                 </div>
-                <FileFieldTrigger size='xs' variant='secondary' appearance='ghost' style={{ flexShrink: 0 }}>
+                <FileFieldTrigger size='sm' variant='secondary' appearance='ghost' style={{ flexShrink: 0 }}>
                   <FileFieldInput name='photo' />
                   {photo ? 'Change photo' : 'Upload photo'}
                 </FileFieldTrigger>
@@ -209,9 +209,9 @@ export default function AccountSettings() {
             </div>
 
             <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'flex-end', gap: 'var(--spacing-4)' }}>
-              <Text size={2} role='status' style={{ marginInlineEnd: 'auto', color: 'var(--label-secondary)' }}>{saved ? 'Profile saved.' : ''}</Text>
-              <Button size='xs' type='reset' variant='secondary' appearance='ghost'>Discard</Button>
-              <Button size='xs' type='submit'>Save changes</Button>
+              <Text textStyle='body-sm' role='status' style={{ marginInlineEnd: 'auto', color: 'var(--label-secondary)' }}>{saved ? 'Profile saved.' : ''}</Text>
+              <Button size='sm' type='reset' variant='secondary' appearance='ghost'>Discard</Button>
+              <Button size='sm' type='submit'>Save changes</Button>
             </div>
           </form>
         </Card>
@@ -225,7 +225,7 @@ export default function AccountSettings() {
             <div key={item.name} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--spacing-8)' }}>
               <div style={{ display: 'grid', gap: 'var(--spacing-1)', minWidth: 0 }}>
                 <Label htmlFor={`${id}-${item.name}`}>{item.title}</Label>
-                <Text id={`${id}-${item.name}-description`} size={2} style={{ color: 'var(--label-secondary)' }}>{item.description}</Text>
+                <Text id={`${id}-${item.name}-description`} textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>{item.description}</Text>
               </div>
               <Switch style={{ flexShrink: 0 }}>
                 <SwitchInput id={`${id}-${item.name}`} name={item.name} defaultChecked={item.checked} aria-describedby={`${id}-${item.name}-description`} />
@@ -249,23 +249,23 @@ export default function AccountSettings() {
               </AlertMain>
             </Alert>
           )}
-          <Text size={3} style={{ color: 'var(--label-secondary)' }}>
+          <Text textStyle='body' style={{ color: 'var(--label-secondary)' }}>
             Your 12 projects, 340 files and comment history are deleted permanently. Workspaces you own are transferred to another admin or closed.
           </Text>
           <Dialog onChangeOpen={() => setConfirmation('')}>
             <DialogTrigger asChild>
-              <Button size='xs' disabled={deleted} style={{ ...destructive, alignSelf: 'flex-start' }}>Delete account</Button>
+              <Button size='sm' disabled={deleted} style={{ ...destructive, alignSelf: 'flex-start' }}>Delete account</Button>
             </DialogTrigger>
             <DialogContent aria-labelledby={`${id}-dialog-title`} aria-describedby={`${id}-dialog-description`}>
               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--spacing-8)' }}>
-                <Heading id={`${id}-dialog-title`} as='h2' size={4} fontWeight={600}>Delete your account?</Heading>
+                <Heading id={`${id}-dialog-title`} as='h2' textStyle='title'>Delete your account?</Heading>
                 <DialogClose asChild>
-                  <Button square size='xs' aria-label='Close' variant='secondary' appearance='ghost' style={closeButton}>
+                  <Button square size='sm' aria-label='Close' variant='secondary' appearance='ghost' style={closeButton}>
                     <Icon size='xs'><XIcon strokeWidth={2.5} /></Icon>
                   </Button>
                 </DialogClose>
               </div>
-              <Text id={`${id}-dialog-description`} size={3} style={{ display: 'block', marginBlockStart: 'var(--spacing-4)', color: 'var(--label-secondary)' }}>
+              <Text id={`${id}-dialog-description`} textStyle='body' style={{ display: 'block', marginBlockStart: 'var(--spacing-4)', color: 'var(--label-secondary)' }}>
                 You have 30 days to change your mind. After that, your data can’t be recovered.
               </Text>
               <form method='dialog' onSubmit={deleteAccount} style={{ display: 'grid', gap: 'var(--spacing-3)', marginBlockStart: 'var(--spacing-10)' }}>
@@ -282,9 +282,9 @@ export default function AccountSettings() {
                 </TextField>
                 <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'flex-end', gap: 'var(--spacing-4)', marginBlockStart: 'var(--spacing-9)' }}>
                   <DialogClose asChild>
-                    <Button size='xs' type='button' variant='secondary' appearance='ghost'>Cancel</Button>
+                    <Button size='sm' type='button' variant='secondary' appearance='ghost'>Cancel</Button>
                   </DialogClose>
-                  <Button size='xs' type='submit' disabled={confirmation !== ACCOUNT_EMAIL} style={confirmation === ACCOUNT_EMAIL ? destructive : undefined}>
+                  <Button size='sm' type='submit' disabled={confirmation !== ACCOUNT_EMAIL} style={confirmation === ACCOUNT_EMAIL ? destructive : undefined}>
                     Delete account
                   </Button>
                 </div>

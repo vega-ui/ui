@@ -47,7 +47,7 @@ export default function ChatWindow() {
         className='fileTargetChat'
         style={{ display: 'grid', gap: 'var(--spacing-6)', width: '100%', maxWidth: 400, padding: 'var(--spacing-8)', borderRadius: 'var(--radius-6)', backgroundColor: 'var(--fills-tertiary)' }}
       >
-        <Text size={2} style={{ justifySelf: 'start', maxWidth: '80%', padding: 'var(--spacing-4) var(--spacing-6)', borderRadius: 'var(--radius-5)', backgroundColor: 'var(--fills-secondary)' }}>
+        <Text textStyle='body-sm' style={{ justifySelf: 'start', maxWidth: '80%', padding: 'var(--spacing-4) var(--spacing-6)', borderRadius: 'var(--radius-5)', backgroundColor: 'var(--fills-secondary)' }}>
           Could you send me the floor plan and a few photos of the room?
         </Text>
         <form onSubmit={send} style={{ display: 'grid', gap: 'var(--spacing-4)' }}>
@@ -58,10 +58,10 @@ export default function ChatWindow() {
                   <li>
                     <AttachmentThumbnail><AttachmentImage file={file} alt='' /><Icon><FileIcon /></Icon></AttachmentThumbnail>
                     <div style={{ display: 'grid', flex: 1, minWidth: 0 }}>
-                      <Text size={2} style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{file.name}</Text>
-                      <Text size={1} style={{ color: 'var(--label-secondary)' }}>{formatFileSize(file.size, 'en-US')}</Text>
+                      <Text textStyle='body-sm' style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{file.name}</Text>
+                      <Text textStyle='caption' style={{ color: 'var(--label-secondary)' }}>{formatFileSize(file.size, 'en-US')}</Text>
                     </div>
-                    <Button type='button' square size='xs' variant='secondary' appearance='ghost' style={smallButton} aria-label={`Remove ${file.name}`} onClick={() => remove(id)}>
+                    <Button type='button' square size='sm' variant='secondary' appearance='ghost' style={smallButton} aria-label={`Remove ${file.name}`} onClick={() => remove(id)}>
                       <Icon size='xs' strokeWidth={2.5}><XIcon /></Icon>
                     </Button>
                   </li>
@@ -83,7 +83,7 @@ export default function ChatWindow() {
               <Icon><SendIcon /></Icon>
             </Button>
           </div>
-          <Text size={1} role='status' style={{ color: 'var(--label-secondary)' }}>{status}</Text>
+          <Text textStyle='caption' role='status' style={{ color: 'var(--label-secondary)' }}>{status}</Text>
         </form>
         <div className='fileTargetDropHint' aria-hidden='true'>
           <Icon size='lg'><UploadIcon /></Icon>

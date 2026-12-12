@@ -67,7 +67,7 @@ export interface MonthPickerProps<SelectionMode extends GridSelection = 'single'
   /**
    * Controls the size of the cells.
    *
-   * @default 'xs'
+   * @default 'sm'
    */
   size?: GridItemSize
 
@@ -113,7 +113,7 @@ export interface MonthPickerProps<SelectionMode extends GridSelection = 'single'
  * `YYYY-MM-DD` string, so a year can have any number of months.
  *
  * It shows the year of the focused month and applies a default size of
- * `"xs"`. The tab stop is the focused month; without one it is the selected
+ * `"sm"`. The tab stop is the focused month; without one it is the selected
  * month, otherwise the current month, otherwise the first available month of
  * the year.
  *
@@ -124,7 +124,7 @@ export const MonthPicker = <SelectionMode extends GridSelection = 'single'>({
   children,
   calendar = gregorianCalendar,
   locale = 'en-US',
-  size = 'xs',
+  size = 'sm',
   variant = 'secondary',
   selection = 'single' as SelectionMode,
   today: _today,

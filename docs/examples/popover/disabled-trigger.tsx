@@ -80,7 +80,7 @@ export default function DisabledTrigger() {
           </PopoverContent>
         </Popover>
         {none && <HelperText id={hintId}>Select at least one file.</HelperText>}
-        {!none && <Text size={2} role='status' style={{ color: 'var(--label-secondary)' }}>{status}</Text>}
+        {!none && <Text textStyle='body-sm' role='status' style={{ color: 'var(--label-secondary)' }}>{status}</Text>}
       </div>
     </div>
   );

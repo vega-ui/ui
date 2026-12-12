@@ -3,21 +3,21 @@ import { Heading, Kbd, KbdShortcut, Text } from '@vega-ui/react';
 export default function Sizes() {
   return (
     <div style={{ display: 'grid', gap: 'var(--spacing-6)' }}>
-      <Text size={2}>
+      <Text textStyle='body-sm'>
         Default size inside small text:{' '}
         <KbdShortcut>
           <Kbd>Ctrl</Kbd>+<Kbd>S</Kbd>
         </KbdShortcut>
       </Text>
-      <Text size={2}>
+      <Text textStyle='body-sm'>
         Matched to the text:{' '}
-        <KbdShortcut size={2}>
+        <KbdShortcut textStyle='body-sm'>
           <Kbd>Ctrl</Kbd>+<Kbd>S</Kbd>
         </KbdShortcut>
       </Text>
-      <Heading as='h3' size={6}>
+      <Heading as='h3' textStyle='heading-sm'>
         Save with{' '}
-        <KbdShortcut size={6}>
+        <KbdShortcut textStyle='heading-sm'>
           <Kbd>Ctrl</Kbd>+<Kbd>S</Kbd>
         </KbdShortcut>
       </Heading>

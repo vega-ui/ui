@@ -28,7 +28,7 @@ export default function PhotoSelection() {
   return (
     <div style={{ display: 'grid', gap: 'var(--spacing-6)', boxSizing: 'border-box', width: '100%', maxWidth: 480 }}>
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--spacing-6)', flexWrap: 'wrap' }}>
-        <Text size={3} fontWeight={500}>{current.name}</Text>
+        <Text textStyle='label-lg'>{current.name}</Text>
         <div style={{ display: 'flex', gap: 'var(--spacing-2)' }}>
           <Button size='sm' variant='secondary' appearance='ghost' onClick={() => download(current.name)}>Download</Button>
           <Button size='sm' variant='secondary' appearance='ghost' onClick={() => copyLink(current.name)}>Copy link</Button>
@@ -62,10 +62,10 @@ export default function PhotoSelection() {
                     cursor: 'pointer',
                   }}
                 >
-                  <Text size={1} fontWeight={500} style={{ color: 'inherit', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                  <Text textStyle='label-sm' style={{ color: 'inherit', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                     {photo.name}
                   </Text>
-                  {cover === photo.id && <Text size={1} style={{ color: 'inherit', opacity: 0.8 }}>Cover</Text>}
+                  {cover === photo.id && <Text textStyle='caption' style={{ color: 'inherit', opacity: 0.8 }}>Cover</Text>}
                 </button>
               </ContextMenuTrigger>
               <MenuContent aria-label={photo.name}>
@@ -78,7 +78,7 @@ export default function PhotoSelection() {
           );
         })}
       </div>
-      <Text size={2} role='status' style={{ color: 'var(--label-secondary)' }}>{status}</Text>
+      <Text textStyle='body-sm' role='status' style={{ color: 'var(--label-secondary)' }}>{status}</Text>
     </div>
   );
 }

@@ -40,8 +40,8 @@ export default function CarouselIndicators() {
         aria-labelledby={`${prefix}-tab-${active}`}
         style={{ display: 'grid', alignContent: 'start', gap: 'var(--spacing-3)', minHeight: 96, textAlign: 'center' }}
       >
-        <Heading as='h3' size={4} fontWeight={600}>{slide.title}</Heading>
-        <Text size={2} style={{ color: 'var(--label-secondary)' }}>{slide.text}</Text>
+        <Heading as='h3' textStyle='title'>{slide.title}</Heading>
+        <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>{slide.text}</Text>
       </div>
       <PageControl active={active} onChangeActive={setActive} aria-label='Feature tour'>
         {slides.map((item, index) => (
@@ -91,7 +91,7 @@ export default function TimedProgressIndicators() {
 
   return (
     <div style={{ display: 'grid', gap: 'var(--spacing-8)', justifyItems: 'center', width: '100%' }}>
-      <Text size={4} fontWeight={600} aria-live={paused ? 'polite' : 'off'}>{stories[active]}</Text>
+      <Text textStyle='title' aria-live={paused ? 'polite' : 'off'}>{stories[active]}</Text>
       <PageControl active={active} onChangeActive={setActive} aria-label='Stories'>
         {stories.map((story, index) => {
           if (paused) {
@@ -183,7 +183,7 @@ export default function StepIndicatorAboveFormPages() {
             />
           ))}
         </PageControl>
-        <Text size={2} style={{ color: 'var(--label-secondary)' }}>Step {step + 1} of {steps.length}: {steps[step]}</Text>
+        <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>Step {step + 1} of {steps.length}: {steps[step]}</Text>
       </div>
 
       <fieldset name='step-0' hidden={step !== 0} style={{ margin: 0, padding: 0, border: 'none' }}>

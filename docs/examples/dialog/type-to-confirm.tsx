@@ -37,7 +37,7 @@ export default function TypeToConfirm() {
       </DialogTrigger>
       <DialogContent aria-labelledby={titleId} aria-describedby={descriptionId}>
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--spacing-8)' }}>
-          <Heading id={titleId} as='h2' size={4} fontWeight={600}>Delete {workspace}?</Heading>
+          <Heading id={titleId} as='h2' textStyle='title'>Delete {workspace}?</Heading>
           <DialogClose asChild>
             <Button
               square
@@ -50,7 +50,7 @@ export default function TypeToConfirm() {
             </Button>
           </DialogClose>
         </div>
-        <Text id={descriptionId} size={3} style={{ display: 'block', marginBlockStart: 'var(--spacing-4)', color: 'var(--label-secondary)' }}>
+        <Text id={descriptionId} textStyle='body' style={{ display: 'block', marginBlockStart: 'var(--spacing-4)', color: 'var(--label-secondary)' }}>
           This permanently deletes 14 projects, 312 files and the billing history. Members lose access immediately.
         </Text>
         <form method='dialog' style={{ display: 'grid', gap: 'var(--spacing-3)', marginBlockStart: 'var(--spacing-10)' }}>

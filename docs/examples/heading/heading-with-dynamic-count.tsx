@@ -14,12 +14,12 @@ export default function HeadingWithDynamicCount() {
 
   return (
     <section aria-labelledby='members-title' style={{ display: 'grid', gap: 'var(--spacing-4)', width: '100%' }}>
-      <Heading as='h3' size={5} id='members-title' style={{ fontVariantNumeric: 'tabular-nums', marginBlockEnd: 'var(--spacing-2)' }}>
+      <Heading as='h3' id='members-title' style={{ fontVariantNumeric: 'tabular-nums', marginBlockEnd: 'var(--spacing-2)' }}>
         Members ({members.length})
       </Heading>
       {members.map((name) => (
         <div key={name} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--spacing-4)' }}>
-          <Text size={3}>{name}</Text>
+          <Text textStyle='body'>{name}</Text>
           <Button
             size='sm'
             variant='secondary'
@@ -31,7 +31,7 @@ export default function HeadingWithDynamicCount() {
           </Button>
         </div>
       ))}
-      {members.length === 0 && <Text size={2} style={{ color: 'var(--label-secondary)' }}>No members yet.</Text>}
+      {members.length === 0 && <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>No members yet.</Text>}
       <Button
         size='sm'
         variant='secondary'

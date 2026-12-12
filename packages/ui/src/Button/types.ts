@@ -1,4 +1,4 @@
-export type ButtonSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl' | (string & {})
+export type ButtonSize = 'sm' | 'md' | 'lg' | (string & {})
 
 export type ButtonName = { 'aria-label': string } | { 'aria-labelledby': string }
 

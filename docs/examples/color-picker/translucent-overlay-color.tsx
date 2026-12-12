@@ -35,7 +35,7 @@ export default function TranslucentOverlayColor() {
         }}
       >
         <div style={{ position: 'absolute', inset: 0, background: scrim }} />
-        <Text size={4} fontWeight={600} style={{ position: 'relative', color: '#ffffff' }}>Summer collection</Text>
+        <Text textStyle='title' style={{ position: 'relative', color: '#ffffff' }}>Summer collection</Text>
       </div>
       <ColorPicker alpha value={scrim} onChangeValue={setScrim}>
         <div style={{ display: 'grid', gap: 'var(--spacing-8)' }}>
@@ -55,7 +55,7 @@ export default function TranslucentOverlayColor() {
           ))}
         </div>
       </ColorPicker>
-      <Text size={2} style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>
+      <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>
         Scrim: <code>{scrim}</code>
       </Text>
     </div>

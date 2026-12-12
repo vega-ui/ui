@@ -47,7 +47,7 @@ export default function FormSubmitAndReset() {
         <Button type='submit'>Save</Button>
         <Button type='reset' variant='secondary' appearance='ghost'>Reset</Button>
       </div>
-      <Text size={2} role='status' style={{ color: 'var(--label-secondary)' }}>{submitted}</Text>
+      <Text textStyle='body-sm' role='status' style={{ color: 'var(--label-secondary)' }}>{submitted}</Text>
     </form>
   );
 }

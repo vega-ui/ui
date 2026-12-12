@@ -165,7 +165,7 @@ const ghost = { variant: 'secondary', appearance: 'ghost' } as const;
 const truncate = { minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' } as const;
 
 const renderText = (text: string) => text.split(TOKEN).map((part, index) => {
-  if (part.startsWith('`') && part.endsWith('`') && part.length > 2) return <Code key={index} size={2}>{part.slice(1, -1)}</Code>;
+  if (part.startsWith('`') && part.endsWith('`') && part.length > 2) return <Code key={index} textStyle='body-sm'>{part.slice(1, -1)}</Code>;
   if (part.startsWith('https://')) return <Link key={index} href={part} target='_blank' rel='noreferrer'>{part.slice(8)}</Link>;
 
   return part;
@@ -208,8 +208,8 @@ const AttachmentCard = ({ attachment }: { attachment: SharedFile }) => {
       <figure style={{ margin: 0, inlineSize: 'min(100%, 320px)', overflow: 'hidden', border: '1px solid var(--separator-opaque)', borderRadius: 'var(--radius-3)', background: 'var(--surface-primary)' }}>
         <img src={attachment.image.src} alt={attachment.image.alt} style={{ display: 'block', inlineSize: '100%', aspectRatio: '8 / 5', objectFit: 'cover' }} />
         <figcaption style={{ display: 'flex', justifyContent: 'space-between', gap: 'var(--spacing-6)', padding: 'var(--spacing-4) var(--spacing-6)' }}>
-          <Text size={2} fontWeight={500} style={truncate}>{attachment.name}</Text>
-          <Text size={2} className='chat-muted' style={{ flexShrink: 0, fontVariantNumeric: 'tabular-nums' }}>{formatFileSize(attachment.size, 'en-US')}</Text>
+          <Text textStyle='label' style={{ ...truncate }}>{attachment.name}</Text>
+          <Text textStyle='body-sm' className='chat-muted' style={{ flexShrink: 0, fontVariantNumeric: 'tabular-nums' }}>{formatFileSize(attachment.size, 'en-US')}</Text>
         </figcaption>
       </figure>
     );
@@ -219,8 +219,8 @@ const AttachmentCard = ({ attachment }: { attachment: SharedFile }) => {
     <Attachment style={{ inlineSize: 'min(100%, 320px)' }}>
       <AttachmentThumbnail><Icon><FileTextIcon /></Icon></AttachmentThumbnail>
       <div style={{ display: 'grid', minWidth: 0 }}>
-        <Text size={2} fontWeight={500} style={truncate}>{attachment.name}</Text>
-        <Text size={1} className='chat-muted' style={{ fontVariantNumeric: 'tabular-nums' }}>{formatFileSize(attachment.size, 'en-US')}</Text>
+        <Text textStyle='label' style={{ ...truncate }}>{attachment.name}</Text>
+        <Text textStyle='caption' className='chat-muted' style={{ fontVariantNumeric: 'tabular-nums' }}>{formatFileSize(attachment.size, 'en-US')}</Text>
       </div>
     </Attachment>
   );
@@ -260,7 +260,7 @@ const MessageItem = ({ message, first, receipt, fresh, quoted, onToggleReaction 
       <div style={{ display: 'grid', justifyItems: own ? 'end' : 'start', gap: 'var(--spacing-2)', minWidth: 0 }}>
         {first && !own && (
           <div style={{ display: 'flex', alignItems: 'baseline', gap: 'var(--spacing-4)', minWidth: 0 }}>
-            <Text size={2} fontWeight={600} style={truncate}>{author}</Text>
+            <Text textStyle='label' style={{ fontWeight: 600, ...truncate }}>{author}</Text>
             {time}
           </div>
         )}
@@ -280,11 +280,11 @@ const MessageItem = ({ message, first, receipt, fresh, quoted, onToggleReaction 
           >
             {quoted && (
               <blockquote style={{ display: 'grid', margin: 0, paddingBlock: 'var(--spacing-1)', paddingInline: 'var(--spacing-5) 0', borderInlineStart: '2px solid var(--color-primary-500)' }}>
-                <Text size={1} fontWeight={600} style={{ color: 'var(--color-primary-500)' }}>{quoted.author === ME ? 'You' : people[quoted.author].name}</Text>
-                <Text dir='auto' size={2} className='chat-muted' style={truncate}>{quoted.text.replaceAll('`', '')}</Text>
+                <Text textStyle='label-sm' style={{ fontWeight: 600, color: 'var(--color-primary-500)' }}>{quoted.author === ME ? 'You' : people[quoted.author].name}</Text>
+                <Text dir='auto' textStyle='body-sm' className='chat-muted' style={truncate}>{quoted.text.replaceAll('`', '')}</Text>
               </blockquote>
             )}
-            {message.text !== '' && <Text dir='auto' size={3} style={{ whiteSpace: 'pre-wrap', overflowWrap: 'anywhere' }}>{renderText(message.text)}</Text>}
+            {message.text !== '' && <Text dir='auto' textStyle='body' style={{ whiteSpace: 'pre-wrap', overflowWrap: 'anywhere' }}>{renderText(message.text)}</Text>}
             {message.attachment && <AttachmentCard attachment={message.attachment} />}
           </div>
           {(!first || own) && time}
@@ -295,7 +295,7 @@ const MessageItem = ({ message, first, receipt, fresh, quoted, onToggleReaction 
               <Button
                 key={reaction.name}
                 type='button'
-                size='xs'
+                size='sm'
                 {...ghost}
                 className='chat-reaction'
                 aria-pressed={reaction.mine}
@@ -310,7 +310,7 @@ const MessageItem = ({ message, first, receipt, fresh, quoted, onToggleReaction 
           </div>
         )}
         {receipt && message.status && (
-          <Text size={1} style={{ display: 'inline-flex', alignItems: 'center', gap: 'var(--spacing-1)', color: 'var(--label-tertiary)' }}>
+          <Text textStyle='caption' style={{ display: 'inline-flex', alignItems: 'center', gap: 'var(--spacing-1)', color: 'var(--label-tertiary)' }}>
             <Icon size='xs' aria-hidden='true'>{message.status === 'read' ? <CheckCheckIcon /> : <CheckIcon />}</Icon>
             {message.status === 'read' ? 'Read' : 'Sent'}
           </Text>
@@ -543,7 +543,7 @@ export default function Chat() {
           : <PersonAvatar person={item.id} />}
         <span style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', flex: 1, minWidth: 0 }}>
           <span style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', gap: 'var(--spacing-4)' }}>
-            <span style={{ ...truncate, fontWeight: count > 0 ? 600 : 500 }}>
+            <span style={{ fontWeight: count > 0 ? 600 : 500, ...truncate }}>
               {item.title}
               {item.kind === 'direct' && <VisuallyHidden>{`, ${presenceLabels[people[item.id].presence]}`}</VisuallyHidden>}
             </span>
@@ -554,7 +554,7 @@ export default function Chat() {
           <span style={{ display: 'flex', alignItems: 'center', gap: 'var(--spacing-4)' }}>
             <span dir='auto' className='chat-muted' style={{ ...truncate, flex: 1, fontSize: 'var(--font-size-2)' }}>{getPreview(last)}</span>
             {count > 0 && (
-              <Badge size='xs' variant='info' appearance='fill' style={{ flexShrink: 0, fontVariantNumeric: 'tabular-nums' }}>
+              <Badge variant='info' appearance='fill' style={{ flexShrink: 0, fontVariantNumeric: 'tabular-nums' }}>
                 {count}
                 <VisuallyHidden> unread</VisuallyHidden>
               </Badge>
@@ -586,7 +586,7 @@ export default function Chat() {
       <div className='chat-layout' data-view={view}>
         <div ref={sidebarRef} className='chat-sidebar'>
           <div style={{ display: 'grid', gap: 'var(--spacing-6)', padding: 'var(--spacing-8) var(--spacing-8) var(--spacing-4)' }}>
-            <Heading as='h2' size={5} fontWeight={700}>Messages</Heading>
+            <Heading as='h2' textStyle='title-lg'>Messages</Heading>
             <TextField size='sm'>
               <Icon size='sm' aria-hidden='true' style={{ flexShrink: 0, marginInlineStart: 'var(--spacing-5)', color: 'var(--label-secondary)' }}>
                 <SearchIcon />
@@ -602,7 +602,7 @@ export default function Chat() {
             </TextField>
           </div>
           {visible.length === 0 && (
-            <Text size={2} className='chat-muted' style={{ padding: 'var(--spacing-8)', overflowWrap: 'anywhere' }}>{`No conversations match “${query.trim()}”.`}</Text>
+            <Text textStyle='body-sm' className='chat-muted' style={{ padding: 'var(--spacing-8)', overflowWrap: 'anywhere' }}>{`No conversations match “${query.trim()}”.`}</Text>
           )}
           {visible.length > 0 && (
             <Listbox
@@ -615,11 +615,9 @@ export default function Chat() {
               {[{ name: 'Channels', items: channels }, { name: 'Direct messages', items: directs }].filter((group) => group.items.length > 0).map((group) => (
                 <ListboxGroup key={group.name} aria-labelledby={`${id}-${group.name}`} style={{ gap: 'var(--spacing-1)' }}>
                   <Text
-                    id={`${id}-${group.name}`}
-                    size={1}
-                    fontWeight={600}
+                    id={`${id}-${group.name}`} textStyle='label-sm'
                     className='chat-muted'
-                    style={{ paddingInline: 'var(--spacing-6)', paddingBlock: 'var(--spacing-6) var(--spacing-2)', textTransform: 'uppercase', letterSpacing: '0.04em' }}
+                    style={{ fontWeight: 600, paddingInline: 'var(--spacing-6)', paddingBlock: 'var(--spacing-6) var(--spacing-2)', textTransform: 'uppercase', letterSpacing: '0.04em' }}
                   >
                     {group.name}
                   </Text>
@@ -633,13 +631,13 @@ export default function Chat() {
         <FileTarget onAcceptFiles={attach} asChild>
           <section ref={paneRef} className='chat-pane' aria-labelledby={`${id}-title`}>
             <header style={{ display: 'flex', alignItems: 'center', gap: 'var(--spacing-6)', minHeight: 'var(--spacing-32)', paddingBlock: 'var(--spacing-6)', paddingInline: 'var(--spacing-6) var(--spacing-8)', borderBlockEnd: '1px solid var(--separator-opaque)', boxSizing: 'border-box' }}>
-              <Button square size='xs' type='button' className='chat-back' aria-label='Back to conversations' {...ghost} onClick={goBack} style={{ flexShrink: 0 }}>
+              <Button square size='sm' type='button' className='chat-back' aria-label='Back to conversations' {...ghost} onClick={goBack} style={{ flexShrink: 0 }}>
                 <Icon size='sm' className='chat-mirror'><ArrowLeftIcon /></Icon>
               </Button>
               {conversation.kind === 'direct' && <PersonAvatar person={conversation.id} />}
               <div style={{ display: 'grid', flex: 1, minWidth: 0, paddingInlineStart: 'var(--spacing-2)' }}>
-                <Heading ref={titleRef} id={`${id}-title`} as='h2' size={4} fontWeight={600} tabIndex={-1} style={{ ...truncate, outline: 'none' }}><bdi>{title}</bdi></Heading>
-                <Text size={2} className='chat-muted' style={truncate}>
+                <Heading ref={titleRef} id={`${id}-title`} as='h2' textStyle='title' tabIndex={-1} style={{ ...truncate, outline: 'none' }}><bdi>{title}</bdi></Heading>
+                <Text textStyle='body-sm' className='chat-muted' style={truncate}>
                   <bdi>{conversation.kind === 'direct' ? presenceLabels[people[conversation.id].presence] : conversation.topic}</bdi>
                 </Text>
               </div>
@@ -659,38 +657,38 @@ export default function Chat() {
               )}
               <Drawer>
                 <DrawerTrigger asChild>
-                  <Button square size='xs' type='button' aria-label='Conversation details' {...ghost} style={{ flexShrink: 0 }}>
+                  <Button square size='sm' type='button' aria-label='Conversation details' {...ghost} style={{ flexShrink: 0 }}>
                     <Icon size='sm' className='chat-mirror'><PanelRightIcon /></Icon>
                   </Button>
                 </DrawerTrigger>
                 <DrawerContent aria-labelledby={`${id}-details`} style={{ height: '100%', width: 'min(360px, 100vw)', boxSizing: 'border-box' }}>
                   <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--spacing-8)' }}>
-                    <Heading id={`${id}-details`} as='h2' size={4} fontWeight={600} style={truncate}><bdi>{title}</bdi></Heading>
+                    <Heading id={`${id}-details`} as='h2' textStyle='title' style={{ ...truncate }}><bdi>{title}</bdi></Heading>
                     <DrawerClose asChild>
-                      <Button square size='xs' aria-label='Close' {...ghost} style={closeButton}>
+                      <Button square size='sm' aria-label='Close' {...ghost} style={closeButton}>
                         <Icon size='xs'><XIcon strokeWidth={2.5} /></Icon>
                       </Button>
                     </DrawerClose>
                   </div>
-                  <Text size={2} className='chat-muted' style={{ display: 'block', marginBlockStart: 'var(--spacing-2)' }}>{conversation.topic}</Text>
+                  <Text textStyle='body-sm' className='chat-muted' style={{ display: 'block', marginBlockStart: 'var(--spacing-2)' }}>{conversation.topic}</Text>
                   <div style={{ display: 'grid', alignContent: 'start', gap: 'var(--spacing-12)', flex: 1, minHeight: 0, overflow: 'auto', marginBlockStart: 'var(--spacing-12)' }}>
                     <section aria-labelledby={`${id}-members`} style={{ display: 'grid', gap: 'var(--spacing-6)' }}>
-                      <Heading id={`${id}-members`} as='h3' size={2} fontWeight={600}>{`Members · ${conversation.members.length}`}</Heading>
+                      <Heading id={`${id}-members`} as='h3' textStyle='label' style={{ fontWeight: 600 }}>{`Members · ${conversation.members.length}`}</Heading>
                       <ul style={{ display: 'grid', gap: 'var(--spacing-6)', margin: 0, padding: 0, listStyle: 'none' }}>
                         {conversation.members.map((member) => (
                           <li key={member} style={{ display: 'flex', alignItems: 'center', gap: 'var(--spacing-6)', minWidth: 0 }}>
                             <PersonAvatar person={member} />
                             <div style={{ display: 'grid', minWidth: 0 }}>
-                              <Text size={3} fontWeight={500} style={truncate}>{member === ME ? `${people[member].name} (you)` : people[member].name}</Text>
-                              <Text size={2} className='chat-muted' style={truncate}>{`${people[member].role} · ${presenceLabels[people[member].presence]}`}</Text>
+                              <Text textStyle='label-lg' style={{ ...truncate }}>{member === ME ? `${people[member].name} (you)` : people[member].name}</Text>
+                              <Text textStyle='body-sm' className='chat-muted' style={truncate}>{`${people[member].role} · ${presenceLabels[people[member].presence]}`}</Text>
                             </div>
                           </li>
                         ))}
                       </ul>
                     </section>
                     <section aria-labelledby={`${id}-files`} style={{ display: 'grid', gap: 'var(--spacing-6)', alignContent: 'start' }}>
-                      <Heading id={`${id}-files`} as='h3' size={2} fontWeight={600}>Shared files</Heading>
-                      {files.length === 0 && <Text size={2} className='chat-muted'>No files shared yet.</Text>}
+                      <Heading id={`${id}-files`} as='h3' textStyle='label' style={{ fontWeight: 600 }}>Shared files</Heading>
+                      {files.length === 0 && <Text textStyle='body-sm' className='chat-muted'>No files shared yet.</Text>}
                       {files.length > 0 && (
                         <ul style={{ display: 'grid', gap: 'var(--spacing-4)', margin: 0, padding: 0, listStyle: 'none' }}>
                           {files.map((file) => (
@@ -698,8 +696,8 @@ export default function Chat() {
                               <li>
                                 <AttachmentThumbnail><AttachmentImage src={file.image?.src} alt='' /><Icon><FileTextIcon /></Icon></AttachmentThumbnail>
                                 <div style={{ display: 'grid', minWidth: 0 }}>
-                                  <Text size={2} style={truncate}>{file.name}</Text>
-                                  <Text size={1} className='chat-muted' style={{ fontVariantNumeric: 'tabular-nums' }}>{formatFileSize(file.size, 'en-US')}</Text>
+                                  <Text textStyle='body-sm' style={truncate}>{file.name}</Text>
+                                  <Text textStyle='caption' className='chat-muted' style={{ fontVariantNumeric: 'tabular-nums' }}>{formatFileSize(file.size, 'en-US')}</Text>
                                 </div>
                               </li>
                             </Attachment>
@@ -755,7 +753,7 @@ export default function Chat() {
                   <span style={{ pointerEvents: 'auto', borderRadius: 'var(--radius-8)', background: 'var(--surface-primary)', boxShadow: 'var(--surface-shadow)' }}>
                     <Button
                       type='button'
-                      size='xs'
+                      size='sm'
                       {...ghost}
                       onClick={jumpToLatest}
                       style={{ gap: 'var(--spacing-3)', '--button-br-ratio': 0.5 } as CSSProperties}
@@ -769,7 +767,7 @@ export default function Chat() {
             </div>
 
             <form onSubmit={submit} style={{ display: 'grid', gap: 'var(--spacing-2)', padding: 'var(--spacing-2) var(--spacing-8) var(--spacing-8)' }}>
-              <Text size={1} className='chat-muted' style={{ display: 'flex', alignItems: 'center', gap: 'var(--spacing-3)', minBlockSize: 'var(--line-height-1)', paddingInlineStart: 'var(--spacing-2)' }}>
+              <Text textStyle='caption' className='chat-muted' style={{ display: 'flex', alignItems: 'center', gap: 'var(--spacing-3)', minBlockSize: 'var(--text-caption-line-height)', paddingInlineStart: 'var(--spacing-2)' }}>
                 {typing?.conversation === activeId && (
                   <>
                     <span aria-hidden='true' style={{ display: 'inline-flex', gap: 'var(--spacing-1)' }}>
@@ -783,7 +781,7 @@ export default function Chat() {
               </Text>
               <div style={{ display: 'flex', alignItems: 'flex-end', gap: 'var(--spacing-3)' }}>
                 <FileField onChangeFiles={attach}>
-                  <FileFieldTrigger square size='xs' {...ghost} style={{ flexShrink: 0, marginBlockEnd: 'var(--spacing-5)' }}>
+                  <FileFieldTrigger square size='sm' {...ghost} style={{ flexShrink: 0, marginBlockEnd: 'var(--spacing-5)' }}>
                     <FileFieldInput ref={fileRef} aria-label='Attach file' />
                     <Icon size='sm'><PaperclipIcon /></Icon>
                   </FileFieldTrigger>
@@ -798,7 +796,7 @@ export default function Chat() {
                   onKeyDown={onComposerKeyDown}
                   style={{ width: '100%', minWidth: 0, maxHeight: 160, resize: 'none', fieldSizing: 'content' } as CSSProperties}
                 />
-                <Button square size='xs' type='submit' aria-label='Send message' disabled={draft.trim() === ''} style={{ flexShrink: 0, marginBlockEnd: 'var(--spacing-5)' }}>
+                <Button square size='sm' type='submit' aria-label='Send message' disabled={draft.trim() === ''} style={{ flexShrink: 0, marginBlockEnd: 'var(--spacing-5)' }}>
                   <Icon size='sm' className='chat-mirror'><SendHorizontalIcon /></Icon>
                 </Button>
               </div>

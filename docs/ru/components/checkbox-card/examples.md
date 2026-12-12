@@ -122,7 +122,7 @@ export default function ParentManagedCheckedState() {
           </CheckboxCard>
         ))}
       </div>
-      <Text size={3} fontWeight={600} aria-live='polite' style={{ fontVariantNumeric: 'tabular-nums' }}>Extras total: ${total}/mo</Text>
+      <Text textStyle='title-sm' aria-live='polite' style={{ fontVariantNumeric: 'tabular-nums' }}>Extras total: ${total}/mo</Text>
     </div>
   );
 }
@@ -197,7 +197,7 @@ export default function FormDataSubmission() {
           <Button type='submit'>Start export</Button>
           <Button type='reset' variant='secondary' appearance='ghost'>Reset</Button>
         </div>
-        <Text size={2} aria-live='polite' style={{ color: 'var(--label-secondary)' }}>{result}</Text>
+        <Text textStyle='body-sm' aria-live='polite' style={{ color: 'var(--label-secondary)' }}>{result}</Text>
       </div>
     </form>
   );

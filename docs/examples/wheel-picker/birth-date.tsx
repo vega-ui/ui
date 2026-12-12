@@ -24,7 +24,7 @@ export default function BirthDate() {
 
   return (
     <div style={{ display: 'grid', justifyItems: 'center', gap: 'var(--spacing-6)', width: '100%' }}>
-      <Text id='birth-date-label' size={3} fontWeight={600}>Date of birth</Text>
+      <Text id='birth-date-label' textStyle='title-sm'>Date of birth</Text>
       <WheelPicker aria-labelledby='birth-date-label'>
         <WheelPickerColumn aria-label='Month' loop value={month} onChangeValue={changeMonth} style={{ minInlineSize: '7.5em' }}>
           {monthNames.map((name, index) => <WheelPickerOption key={name} value={index}><WheelPickerFace>{name}</WheelPickerFace></WheelPickerOption>)}
@@ -36,7 +36,7 @@ export default function BirthDate() {
           {years.map((value) => <WheelPickerOption key={value} value={value}><WheelPickerFace>{value}</WheelPickerFace></WheelPickerOption>)}
         </WheelPickerColumn>
       </WheelPicker>
-      <Text size={2} role='status' style={{ color: 'var(--label-secondary)' }}>
+      <Text textStyle='body-sm' role='status' style={{ color: 'var(--label-secondary)' }}>
         {`${monthNames[month]} ${day}, ${year}`}
       </Text>
     </div>

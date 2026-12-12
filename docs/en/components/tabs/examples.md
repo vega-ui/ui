@@ -19,13 +19,13 @@ export default function ProductDetails() {
         <TabsTab value='shipping'>Shipping</TabsTab>
       </TabsList>
       <TabsPanel value='description'>
-        <Text size={3}>A merino wool sweater with a relaxed fit and ribbed cuffs.</Text>
+        <Text textStyle='body'>A merino wool sweater with a relaxed fit and ribbed cuffs.</Text>
       </TabsPanel>
       <TabsPanel value='specs'>
-        <Text size={3}>100% merino wool, 280 g/m², machine wash at 30 °C.</Text>
+        <Text textStyle='body'>100% merino wool, 280 g/m², machine wash at 30 °C.</Text>
       </TabsPanel>
       <TabsPanel value='shipping'>
-        <Text size={3}>Free delivery in 3–5 days, free returns within 30 days.</Text>
+        <Text textStyle='body'>Free delivery in 3–5 days, free returns within 30 days.</Text>
       </TabsPanel>
     </Tabs>
   );
@@ -45,18 +45,18 @@ export default function IssueCounts() {
   return (
     <Tabs defaultValue='open' style={{ width: '100%', maxWidth: 480 }}>
       <TabsList aria-label='Issues'>
-        <TabsTab value='open'>Open <Badge size='xs' variant='info' appearance='ghost'>12</Badge></TabsTab>
-        <TabsTab value='review'>In review <Badge size='xs' variant='warning' appearance='ghost'>3</Badge></TabsTab>
+        <TabsTab value='open'>Open <Badge variant='info' appearance='ghost'>12</Badge></TabsTab>
+        <TabsTab value='review'>In review <Badge variant='warning' appearance='ghost'>3</Badge></TabsTab>
         <TabsTab value='closed'>Closed</TabsTab>
       </TabsList>
       <TabsPanel value='open'>
-        <Text size={3}>12 issues need an owner.</Text>
+        <Text textStyle='body'>12 issues need an owner.</Text>
       </TabsPanel>
       <TabsPanel value='review'>
-        <Text size={3}>3 pull requests wait for a review.</Text>
+        <Text textStyle='body'>3 pull requests wait for a review.</Text>
       </TabsPanel>
       <TabsPanel value='closed'>
-        <Text size={3}>Closed issues from the last 30 days.</Text>
+        <Text textStyle='body'>Closed issues from the last 30 days.</Text>
       </TabsPanel>
     </Tabs>
   );
@@ -93,12 +93,12 @@ export default function ControlledSteps() {
         </TabsList>
         {steps.map((item) => (
           <TabsPanel key={item.value} value={item.value}>
-            <Text size={3}>{item.text}</Text>
+            <Text textStyle='body'>{item.text}</Text>
           </TabsPanel>
         ))}
       </Tabs>
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--spacing-8)' }}>
-        <Text size={2} style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>Step {position + 1} of {steps.length}</Text>
+        <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>Step {position + 1} of {steps.length}</Text>
         <div style={{ display: 'flex', gap: 'var(--spacing-4)' }}>
           <Button size='sm' variant='secondary' appearance='ghost' disabled={position === 0} onClick={() => setStep(steps[position - 1].value)}>Back</Button>
           <Button size='sm' disabled={position === steps.length - 1} onClick={() => setStep(steps[position + 1].value)}>Next</Button>
@@ -142,7 +142,7 @@ export default function ManualActivationLoading() {
         <TabsPanel key={value} value={value}>
           <div style={{ display: 'grid', gap: 'var(--spacing-4)', minHeight: 'calc(2lh + var(--spacing-4))', alignContent: 'start' }}>
             {loaded.includes(value)
-              ? report.rows.map((row) => <Text key={row} size={3} style={{ fontVariantNumeric: 'tabular-nums' }}>{row}</Text>)
+              ? report.rows.map((row) => <Text key={row} textStyle='body' style={{ fontVariantNumeric: 'tabular-nums' }}>{row}</Text>)
               : <Spinner size={3} aria-label={`Loading ${report.label.toLowerCase()}`} />}
           </div>
         </TabsPanel>
@@ -223,7 +223,7 @@ export default function AccountSettingsForm() {
         </TabsPanel>
       </Tabs>
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--spacing-8)' }}>
-        <Text size={2} role='status' style={{ color: 'var(--label-secondary)' }}>{saved}</Text>
+        <Text textStyle='body-sm' role='status' style={{ color: 'var(--label-secondary)' }}>{saved}</Text>
         <Button type='submit'>Save changes</Button>
       </div>
     </form>
@@ -301,7 +301,7 @@ export default function TabsInsideDialog() {
       </DialogTrigger>
       <DialogContent aria-labelledby={titleId} style={{ width: 'min(440px, 100%)' }}>
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--spacing-8)', marginBlockEnd: 'var(--spacing-8)' }}>
-          <Heading id={titleId} as='h2' size={4} fontWeight={600}>Share “Spring release”</Heading>
+          <Heading id={titleId} as='h2' textStyle='title'>Share “Spring release”</Heading>
           <DialogClose asChild>
             <Button
               square
@@ -328,7 +328,7 @@ export default function TabsInsideDialog() {
             </div>
           </TabsPanel>
           <TabsPanel value='link'>
-            <Text size={3} style={{ color: 'var(--label-secondary)' }}>Anyone with the link can view the project, but not edit it.</Text>
+            <Text textStyle='body' style={{ color: 'var(--label-secondary)' }}>Anyone with the link can view the project, but not edit it.</Text>
           </TabsPanel>
         </Tabs>
         <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 'var(--spacing-4)', marginBlockStart: 'var(--spacing-12)' }}>
@@ -369,13 +369,13 @@ export default function PlanLimitedTab() {
           <TabsTab value='audit' disabled aria-describedby={reasonId}>Audit log</TabsTab>
         </TabsList>
         <TabsPanel value='members'>
-          <Text size={3}>8 members, 2 pending invitations.</Text>
+          <Text textStyle='body'>8 members, 2 pending invitations.</Text>
         </TabsPanel>
         <TabsPanel value='roles'>
-          <Text size={3}>Admins manage billing; members create projects.</Text>
+          <Text textStyle='body'>Admins manage billing; members create projects.</Text>
         </TabsPanel>
         <TabsPanel value='audit'>
-          <Text size={3}>Sign-ins and permission changes for the last 12 months.</Text>
+          <Text textStyle='body'>Sign-ins and permission changes for the last 12 months.</Text>
         </TabsPanel>
       </Tabs>
       <HelperText id={reasonId}>The audit log is available on the Business plan.</HelperText>
@@ -398,7 +398,7 @@ import { Tabs, TabsList, TabsPanel, TabsTab, Text } from '@vega-ui/react';
 export default function FindInPage() {
   return (
     <div style={{ display: 'grid', gap: 'var(--spacing-8)', width: '100%', maxWidth: 480 }}>
-      <Text size={2} style={{ color: 'var(--label-secondary)' }}>
+      <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>
         Press Ctrl+F or ⌘F and search for “rollback window”: the browser finds it in a hidden tab and shows that tab.
       </Text>
       <Tabs defaultValue='builds'>
@@ -407,10 +407,10 @@ export default function FindInPage() {
           <TabsTab value='deploys'>Deploys</TabsTab>
         </TabsList>
         <TabsPanel value='builds'>
-          <Text size={3}>Builds now cache dependencies between branches.</Text>
+          <Text textStyle='body'>Builds now cache dependencies between branches.</Text>
         </TabsPanel>
         <TabsPanel value='deploys'>
-          <Text size={3}>Every deploy keeps a 30-minute rollback window.</Text>
+          <Text textStyle='body'>Every deploy keeps a 30-minute rollback window.</Text>
         </TabsPanel>
       </Tabs>
     </div>

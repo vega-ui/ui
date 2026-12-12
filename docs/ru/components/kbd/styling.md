@@ -9,7 +9,7 @@
 | Переменная | Где используется | Назначение |
 | --- | --- | --- |
 | `--fills-secondary` | корень | фон плашки |
-| `--label-secondary` | сопоставление `--t-color` | цвет текста клавиши |
+| `--label-secondary` | `color` | цвет текста клавиши |
 | `--br-ratio` | корень | радиус скругления относительно высоты строки |
 
 ## Переменные частей
@@ -19,7 +19,7 @@
 Корень задаёт:
 
 - `background-color: var(--fills-secondary)` без рамки
-- `--t-color: var(--label-secondary)` для цвета текста
+- `color: var(--label-secondary)` для цвета текста
 - `padding-inline: .35em` и `border-radius: calc(1lh * var(--br-ratio))`
 - `min-width: 1lh`, чтобы плашка с одним символом была квадратной
 - `white-space: nowrap`, чтобы клавиша не разрывалась
@@ -29,13 +29,13 @@
 ## Взаимодействие состояний и вариантов
 
 - У `Kbd` нет вариантов состояния.
-- `size` меняет пропорции плашки вместе с текстом: отступы и радиус заданы относительно шрифта.
+- `textStyle` меняет пропорции плашки вместе с текстом: отступы и радиус заданы относительно шрифта.
 
 ## Примеры
 
 ### Размер внутри окружающего текста
 
-У `Kbd` свой `size`, по умолчанию 3, и размер окружающего текста он не наследует. Передавайте тот же `size`, что у окружающего `Text` или `Heading`.
+Без `textStyle` `Kbd` берёт размер окружающего текста. Передавайте `textStyle`, только чтобы задать другой стиль текста.
 
 <!-- example: kbd/sizes.tsx -->
 ```tsx
@@ -44,14 +44,14 @@ import { Heading, Kbd, Text } from '@vega-ui/react';
 export default function Sizes() {
   return (
     <div style={{ display: 'grid', gap: 'var(--spacing-6)' }}>
-      <Text size={2}>
+      <Text textStyle='body-sm'>
         Default size inside small text: <Kbd>Esc</Kbd>
       </Text>
-      <Text size={2}>
-        Matched to the text: <Kbd size={2}>Esc</Kbd>
+      <Text textStyle='body-sm'>
+        Matched to the text: <Kbd textStyle='body-sm'>Esc</Kbd>
       </Text>
-      <Heading as='h3' size={6}>
-        Press <Kbd size={6}>Tab</Kbd> to move on
+      <Heading as='h3' textStyle='heading-sm'>
+        Press <Kbd textStyle='heading-sm'>Tab</Kbd> to move on
       </Heading>
     </div>
   );

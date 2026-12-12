@@ -17,8 +17,8 @@
     background-color: var(--menu-item-background-color);
     color: var(--text-color);
     font-family: var(--font-family);
-    font-size: var(--text-font-size-3);
-    line-height: var(--line-height-3);
+    font-size: var(--control-md-font-size);
+    line-height: var(--control-md-line-height);
     text-align: start;
     text-decoration: none;
     white-space: nowrap;
@@ -26,24 +26,14 @@
     cursor: pointer;
 }
 
-.item:where([data-size='xs']) {
-    font-size: var(--text-font-size-2);
-    line-height: var(--line-height-2);
-}
-
 .item:where([data-size='sm']) {
-    font-size: var(--text-font-size-2);
-    line-height: var(--line-height-2);
+    font-size: var(--control-sm-font-size);
+    line-height: var(--control-sm-line-height);
 }
 
 .item:where([data-size='lg']) {
-    font-size: var(--text-font-size-4);
-    line-height: var(--line-height-4);
-}
-
-.item:where([data-size='xl']) {
-    font-size: var(--text-font-size-4);
-    line-height: var(--line-height-4);
+    font-size: var(--control-lg-font-size);
+    line-height: var(--control-lg-line-height);
 }
 
 .item:focus,

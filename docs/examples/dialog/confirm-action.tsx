@@ -40,14 +40,14 @@ export default function ConfirmAction() {
     >
       {deleted ? (
         <>
-          <Text size={3} role='status' style={{ color: 'var(--label-secondary)' }}>Q3 board deck.pdf moved to trash.</Text>
+          <Text textStyle='body' role='status' style={{ color: 'var(--label-secondary)' }}>Q3 board deck.pdf moved to trash.</Text>
           <Button size='sm' variant='secondary' appearance='ghost' onClick={() => setDeleted(false)}>Undo</Button>
         </>
       ) : (
         <>
           <div style={{ display: 'grid', minWidth: 0 }}>
-            <Text size={3} fontWeight={500}>Q3 board deck.pdf</Text>
-            <Text size={2} style={{ color: 'var(--label-secondary)' }}>4.2 MB · Edited yesterday</Text>
+            <Text textStyle='label-lg'>Q3 board deck.pdf</Text>
+            <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>4.2 MB · Edited yesterday</Text>
           </div>
           <Dialog>
             <DialogTrigger asChild>
@@ -59,7 +59,7 @@ export default function ConfirmAction() {
               onClose={(event) => setDeleted(event.currentTarget.returnValue === 'delete')}
             >
               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--spacing-8)' }}>
-                <Heading id={titleId} as='h2' size={4} fontWeight={600}>Delete Q3 board deck.pdf?</Heading>
+                <Heading id={titleId} as='h2' textStyle='title'>Delete Q3 board deck.pdf?</Heading>
                 <DialogClose asChild>
                   <Button
                     square
@@ -72,7 +72,7 @@ export default function ConfirmAction() {
                   </Button>
                 </DialogClose>
               </div>
-              <Text id={descriptionId} size={3} style={{ display: 'block', marginBlockStart: 'var(--spacing-4)', color: 'var(--label-secondary)' }}>
+              <Text id={descriptionId} textStyle='body' style={{ display: 'block', marginBlockStart: 'var(--spacing-4)', color: 'var(--label-secondary)' }}>
                 The file stays in trash for 30 days. Shared links stop working right away.
               </Text>
               <form method='dialog' style={{ display: 'flex', justifyContent: 'flex-end', gap: 'var(--spacing-4)', marginBlockStart: 'var(--spacing-12)' }}>

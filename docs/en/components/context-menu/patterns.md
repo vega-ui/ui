@@ -102,14 +102,14 @@ export default function FileList() {
                 <Attachment>
                   <AttachmentThumbnail><Icon>{file.icon}</Icon></AttachmentThumbnail>
                   <div style={{ display: 'grid', flex: 1, minWidth: 0 }}>
-                    <Text size={2}>{file.name}</Text>
-                    <Text size={1} role='status' style={{ ...muted, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                    <Text textStyle='body-sm'>{file.name}</Text>
+                    <Text textStyle='caption' role='status' style={{ ...muted, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                       {statuses[file.id] ?? file.meta}
                     </Text>
                   </div>
                   <Menu placement='bottom-end' size='sm'>
                     <MenuTrigger asChild>
-                      <Button square size='xs' aria-label={`Actions for ${file.name}`} variant='secondary' appearance='ghost' style={{ flexShrink: 0 }}>
+                      <Button square size='sm' aria-label={`Actions for ${file.name}`} variant='secondary' appearance='ghost' style={{ flexShrink: 0 }}>
                         <Icon><EllipsisIcon /></Icon>
                       </Button>
                     </MenuTrigger>
@@ -206,7 +206,7 @@ function ViewItems({ showGrid, snap, zoom, setShowGrid, setSnap, setZoom }: View
       </MenuCheckboxItem>
       <Separator />
       <MenuRadioGroup aria-labelledby={zoomHeadingId} value={zoom} onChangeValue={setZoom}>
-        <Text id={zoomHeadingId} size={2} fontWeight={500} style={groupHeading}>Zoom</Text>
+        <Text id={zoomHeadingId} textStyle='label' style={{ ...groupHeading }}>Zoom</Text>
         {zooms.map((value) => (
           <MenuRadioItem key={value} value={value}>
             <MenuItemIndicator><CheckIcon /></MenuItemIndicator>
@@ -230,7 +230,7 @@ export default function BoardViewOptions() {
   return (
     <div style={{ display: 'grid', gap: 'var(--spacing-4)', boxSizing: 'border-box', width: '100%', maxWidth: 480 }}>
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--spacing-8)' }}>
-        <Text size={2} style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>{summary}</Text>
+        <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>{summary}</Text>
         <Menu placement='bottom-end' size='sm'>
           <MenuTrigger asChild>
             <Button size='sm' variant='secondary' appearance='ghost' style={{ flexShrink: 0 }}>View</Button>
@@ -271,7 +271,7 @@ export default function BoardViewOptions() {
                   transition: 'inset-inline-start var(--transition-state-delay), inset-block-start var(--transition-state-delay)',
                 }}
               >
-                <Text size={2} fontWeight={500}>{note.text}</Text>
+                <Text textStyle='label'>{note.text}</Text>
               </div>
             ))}
           </div>
@@ -333,7 +333,7 @@ export default function PhotoSelection() {
   return (
     <div style={{ display: 'grid', gap: 'var(--spacing-6)', boxSizing: 'border-box', width: '100%', maxWidth: 480 }}>
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--spacing-6)', flexWrap: 'wrap' }}>
-        <Text size={3} fontWeight={500}>{current.name}</Text>
+        <Text textStyle='label-lg'>{current.name}</Text>
         <div style={{ display: 'flex', gap: 'var(--spacing-2)' }}>
           <Button size='sm' variant='secondary' appearance='ghost' onClick={() => download(current.name)}>Download</Button>
           <Button size='sm' variant='secondary' appearance='ghost' onClick={() => copyLink(current.name)}>Copy link</Button>
@@ -367,10 +367,10 @@ export default function PhotoSelection() {
                     cursor: 'pointer',
                   }}
                 >
-                  <Text size={1} fontWeight={500} style={{ color: 'inherit', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                  <Text textStyle='label-sm' style={{ color: 'inherit', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                     {photo.name}
                   </Text>
-                  {cover === photo.id && <Text size={1} style={{ color: 'inherit', opacity: 0.8 }}>Cover</Text>}
+                  {cover === photo.id && <Text textStyle='caption' style={{ color: 'inherit', opacity: 0.8 }}>Cover</Text>}
                 </button>
               </ContextMenuTrigger>
               <MenuContent aria-label={photo.name}>
@@ -383,7 +383,7 @@ export default function PhotoSelection() {
           );
         })}
       </div>
-      <Text size={2} role='status' style={{ color: 'var(--label-secondary)' }}>{status}</Text>
+      <Text textStyle='body-sm' role='status' style={{ color: 'var(--label-secondary)' }}>{status}</Text>
     </div>
   );
 }

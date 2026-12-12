@@ -26,7 +26,7 @@ import { Code, Text } from '@vega-ui/react';
 
 export default function BasicUsage() {
   return (
-    <Text asChild size={3}>
+    <Text asChild textStyle='body'>
       <p>
         Run <Code>pnpm dev</Code> and open <Code>localhost:3000</Code> in your browser.
       </p>
@@ -57,7 +57,7 @@ export default function BasicUsage() {
 
 - Long values wrap inside the chip because the component sets `overflow-wrap: anywhere`.
 - `Code` is optimized for inline snippets, not large fenced code blocks.
-- It inherits `Text` props, so size changes also affect the chip surface proportions.
+- It inherits `Text` props, so a text style also changes the chip surface proportions.
 
 ## Common Mistakes
 

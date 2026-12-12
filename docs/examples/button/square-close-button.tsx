@@ -21,14 +21,14 @@ export default function SquareCloseButton() {
       </DialogTrigger>
       <DialogContent aria-labelledby='whats-new-title'>
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--spacing-8)' }}>
-          <Heading id='whats-new-title' as='h2' size={4} fontWeight={600}>What’s new in 2.4</Heading>
+          <Heading id='whats-new-title' as='h2' textStyle='title'>What’s new in 2.4</Heading>
           <DialogClose asChild>
             <Button square aria-label='Close' variant='secondary' appearance='ghost' style={compact}>
               <Icon size='xs'><XIcon strokeWidth={2.5} /></Icon>
             </Button>
           </DialogClose>
         </div>
-        <Text size={3}>
+        <Text textStyle='body'>
           Shared libraries, faster exports, and a new dark theme. Press Escape or the cross to return to your work.
         </Text>
       </DialogContent>

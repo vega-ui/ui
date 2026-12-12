@@ -16,15 +16,15 @@ export default function InfoRow() {
     <ul style={{ display: 'flex', flexDirection: 'column', gap: 'var(--spacing-4)', margin: 0, padding: 0, listStyle: 'none', width: '100%' }}>
       <li style={{ display: 'flex', alignItems: 'flex-start', gap: 'var(--spacing-4)' }}>
         <Icon size='sm' style={{ flexShrink: 0, marginBlockStart: 'var(--spacing-3)', color: 'var(--color-green-accent-500)' }}><CircleCheckIcon /></Icon>
-        <Text size={3}>SSO is enabled for this workspace</Text>
+        <Text textStyle='body'>SSO is enabled for this workspace</Text>
       </li>
       <li style={{ display: 'flex', alignItems: 'flex-start', gap: 'var(--spacing-4)' }}>
         <Icon size='sm' style={{ flexShrink: 0, marginBlockStart: 'var(--spacing-3)', color: 'var(--color-primary-500)' }}><ShieldIcon /></Icon>
-        <Text size={3}>Two-factor authentication is required for admins</Text>
+        <Text textStyle='body'>Two-factor authentication is required for admins</Text>
       </li>
       <li style={{ display: 'flex', alignItems: 'flex-start', gap: 'var(--spacing-4)' }}>
         <Icon size='sm' style={{ flexShrink: 0, marginBlockStart: 'var(--spacing-3)', color: 'var(--color-error)' }}><TriangleAlertIcon /></Icon>
-        <Text size={3}>2 members have not verified their email</Text>
+        <Text textStyle='body'>2 members have not verified their email</Text>
       </li>
     </ul>
   );
@@ -90,7 +90,7 @@ export default function DisclosureChevron() {
         </Icon>
       </Button>
       <div id='shipping-details' hidden={!expanded}>
-        <Text size={3} style={{ color: 'var(--label-secondary)' }}>Ships in 2–3 business days from Berlin. Free returns within 30 days.</Text>
+        <Text textStyle='body' style={{ color: 'var(--label-secondary)' }}>Ships in 2–3 business days from Berlin. Free returns within 30 days.</Text>
       </div>
     </div>
   );
@@ -346,8 +346,8 @@ export default function CustomIconSize() {
         <InboxIcon />
       </Icon>
       <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--spacing-2)' }}>
-        <Heading as='h3' size={4} fontWeight={600}>Inbox zero</Heading>
-        <Text size={3} style={{ color: 'var(--label-secondary)', textWrap: 'balance' }}>New requests from your team show up here.</Text>
+        <Heading as='h3' textStyle='title'>Inbox zero</Heading>
+        <Text textStyle='body' style={{ color: 'var(--label-secondary)', textWrap: 'balance' }}>New requests from your team show up here.</Text>
       </div>
     </div>
   );

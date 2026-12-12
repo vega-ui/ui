@@ -21,7 +21,7 @@ export default function CommandInADialogBody() {
       <DialogContent aria-labelledby='connect-cli-title' style={{ display: 'grid', gap: 'var(--spacing-12)' }}>
         <div style={{ display: 'grid', gap: 'var(--spacing-4)' }}>
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--spacing-8)' }}>
-            <Heading as='h2' size={5} id='connect-cli-title'>Connect the CLI</Heading>
+            <Heading as='h2' textStyle='title-lg' id='connect-cli-title'>Connect the CLI</Heading>
             <DialogClose asChild>
               <Button
                 square
@@ -34,14 +34,14 @@ export default function CommandInADialogBody() {
               </Button>
             </DialogClose>
           </div>
-          <Text asChild size={3}>
+          <Text asChild textStyle='body'>
             <p>
               Run <Code>vega login</Code>, then link this project with <Code>vega link --project web-app</Code>.
             </p>
           </Text>
-          <Text asChild size={2} style={{ color: 'var(--label-secondary)' }}>
+          <Text asChild textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>
             <p>
-              The token is stored in <Code size={2}>~/.vega/credentials</Code> and expires after 30 days.
+              The token is stored in <Code>~/.vega/credentials</Code> and expires after 30 days.
             </p>
           </Text>
         </div>

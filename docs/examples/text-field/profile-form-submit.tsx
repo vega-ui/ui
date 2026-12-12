@@ -33,7 +33,7 @@ export default function ProfileFormSubmit() {
         <Button type='submit'>Save profile</Button>
         <Button type='reset' variant='secondary' appearance='ghost'>Reset</Button>
       </div>
-      <Text size={2} role='status' style={{ color: 'var(--label-secondary)', overflowWrap: 'anywhere' }}>{saved === '' ? '' : `Saved: ${saved}`}</Text>
+      <Text textStyle='body-sm' role='status' style={{ color: 'var(--label-secondary)', overflowWrap: 'anywhere' }}>{saved === '' ? '' : `Saved: ${saved}`}</Text>
     </form>
   );
 }

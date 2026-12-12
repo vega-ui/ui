@@ -64,7 +64,7 @@
 }
 
 .drawerLabel {
-    --t-color: var(--site-faint);
+    color: var(--site-faint);
     min-width: 0;
     overflow: hidden;
     white-space: nowrap;

@@ -9,5 +9,5 @@ export type CheckboxCardTitleProps = TextProps
 
 export const CheckboxCardTitle: FC<CheckboxCardTitleProps> = ({ className, ...props }) => {
   const { size } = useCheckboxCardContext()
-  return <Text className={csx(style.title, className)} size={sizeMapper(size)} fontWeight={500} {...props} />
+  return <Text className={csx(style.title, className)} textStyle={sizeMapper(size)} {...props} />
 }

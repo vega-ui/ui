@@ -6,6 +6,7 @@
     list-style-type: none;
     font-family: var(--font-family);
     font-size: var(--pagination-font-size);
+    line-height: var(--pagination-line-height);
     font-weight: 500;
     color: var(--pagination-color);
 }

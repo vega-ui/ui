@@ -104,7 +104,7 @@ export function MyTableSortHeading({ onSort, children, ...props }: MyTableSortHe
 
   return (
     <TableHeading scope='col' {...props}>
-      <Button size='xs' variant='secondary' appearance='transparent' style={{ display: 'inline-flex' }} onClick={onSort}>
+      <Button size='sm' variant='secondary' appearance='transparent' style={{ display: 'inline-flex' }} onClick={onSort}>
         {children}
         <Icon size='xs'>{icon}</Icon>
       </Button>

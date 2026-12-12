@@ -19,7 +19,7 @@ export default function Reviewers() {
 
   return (
     <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--spacing-6)' }}>
-      <Text size={2} style={{ color: 'var(--label-secondary)' }}>Reviewers</Text>
+      <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>Reviewers</Text>
       <AvatarStack size='sm' role='group' aria-label={`${reviewers.length} reviewers`}>
         {visible.map((reviewer) => (
           <AvatarStackItem key={reviewer.name} role='img' aria-label={reviewer.name} title={reviewer.name}>

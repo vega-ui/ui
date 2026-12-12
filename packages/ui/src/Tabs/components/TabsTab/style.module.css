@@ -5,14 +5,15 @@
     gap: var(--spacing-4);
     position: relative;
     box-sizing: border-box;
-    height: var(--tabs-tab-height, var(--spacing-21));
+    block-size: var(--tabs-tab-height, var(--control-md-height));
     margin: 0;
     padding: 0;
     border: none;
     border-radius: var(--radius-1);
     background-color: transparent;
     font-family: var(--font-family);
-    font-size: var(--font-size-3);
+    font-size: var(--control-md-font-size);
+    line-height: var(--control-md-line-height);
     font-weight: 400;
     white-space: nowrap;
     color: var(--label-secondary);
@@ -33,15 +34,17 @@
 }
 
 .tab:where([data-size='sm']) {
-    --tabs-tab-height: var(--spacing-18);
+    --tabs-tab-height: var(--control-sm-height);
 
-    font-size: var(--font-size-2);
+    font-size: var(--control-sm-font-size);
+    line-height: var(--control-sm-line-height);
 }
 
 .tab:where([data-size='lg']) {
-    --tabs-tab-height: var(--spacing-24);
+    --tabs-tab-height: var(--control-lg-height);
 
-    font-size: var(--font-size-4);
+    font-size: var(--control-lg-font-size);
+    line-height: var(--control-lg-line-height);
 }
 
 :where([aria-orientation='vertical']) > .tab {

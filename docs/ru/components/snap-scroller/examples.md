@@ -48,8 +48,8 @@ export default function SimpleCarouselShell() {
           aria-label={`${index + 1} of ${features.length}`}
           style={slideStyle}
         >
-          <Heading as='h3' size={5}>{feature.title}</Heading>
-          <Text size={2} style={{ '--t-color': 'var(--label-secondary)' } as CSSProperties}>
+          <Heading as='h3'>{feature.title}</Heading>
+          <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>
             {feature.description}
           </Text>
         </SnapScrollerContent>
@@ -110,8 +110,8 @@ export default function SyncedPageControl() {
       >
         {plans.map((plan, index) => (
           <SnapScrollerContent key={plan.name} index={index} style={slideStyle}>
-            <Heading as='h3' size={5}>{plan.name}</Heading>
-            <Text size={2} style={{ color: 'var(--label-secondary)' }}>{plan.detail}</Text>
+            <Heading as='h3'>{plan.name}</Heading>
+            <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>{plan.detail}</Text>
           </SnapScrollerContent>
         ))}
       </SnapScroller>
@@ -124,7 +124,7 @@ export default function SyncedPageControl() {
           <PageControlItem key={plan.name} index={index} aria-label={plan.name} />
         ))}
       </PageControl>
-      <Text size={2} aria-live='polite' style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>
+      <Text textStyle='body-sm' aria-live='polite' style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>
         {plans[active].name}: {plans[active].price} per month
       </Text>
     </div>
@@ -182,13 +182,13 @@ export default function HighlightWhileScrolling() {
               opacity: pending === index ? 1 : 0.5,
             }}
           >
-            <Text size={3} fontWeight={500}>{day.date}</Text>
-            <Text size={2} style={{ color: 'var(--label-secondary)' }}>{day.slots} delivery slots left</Text>
+            <Text textStyle='label-lg'>{day.date}</Text>
+            <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>{day.slots} delivery slots left</Text>
           </SnapScrollerContent>
         ))}
       </SnapScroller>
-      <Text size={2} style={{ color: 'var(--label-secondary)' }}>While scrolling: {days[pending].date}</Text>
-      <Text size={2} style={{ color: 'var(--label-secondary)' }}>Settled on: {days[committed].date}</Text>
+      <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>While scrolling: {days[pending].date}</Text>
+      <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>Settled on: {days[committed].date}</Text>
     </div>
   );
 }
@@ -290,7 +290,7 @@ export default function CheckoutWizardForm() {
       style={{ display: 'grid', gap: 'var(--spacing-12)', width: '100%' }}
     >
       <div style={{ display: 'grid', gap: 'var(--spacing-6)' }}>
-        <Text size={2} aria-live='polite' style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>
+        <Text textStyle='body-sm' aria-live='polite' style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>
           Step {step + 1} of {steps.length}: {steps[step].title}
         </Text>
         <SnapScroller
@@ -337,7 +337,7 @@ export default function CheckoutWizardForm() {
           <SnapScrollerContent index={2} inert={step !== 2} style={pageStyle}>
             <Fieldset name='review' style={fieldsetStyle}>
               <FieldsetLegend style={legendStyle}>Review</FieldsetLegend>
-              <Text size={2} style={{ color: 'var(--label-secondary)' }}>Payment is collected on delivery. You can cancel the order within 24 hours.</Text>
+              <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>Payment is collected on delivery. You can cancel the order within 24 hours.</Text>
             </Fieldset>
           </SnapScrollerContent>
         </SnapScroller>
@@ -357,7 +357,7 @@ export default function CheckoutWizardForm() {
           <Button type='submit'>{isLastStep ? 'Place order' : 'Next'}</Button>
         </div>
       </div>
-      {summary && <Text size={2} role='status' style={{ color: 'var(--label-secondary)' }}>{summary}</Text>}
+      {summary && <Text textStyle='body-sm' role='status' style={{ color: 'var(--label-secondary)' }}>{summary}</Text>}
     </form>
   );
 }
@@ -429,7 +429,7 @@ export default function GalleryInDialog() {
       <Dialog open={open} onChangeOpen={setOpen}>
         <DialogContent aria-labelledby='apartment-gallery-title' style={{ display: 'grid', gap: 'var(--spacing-8)' }}>
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--spacing-8)' }}>
-            <Heading as='h2' size={5} id='apartment-gallery-title'>Apartment 4B</Heading>
+            <Heading as='h2' textStyle='title-lg' id='apartment-gallery-title'>Apartment 4B</Heading>
             <DialogClose asChild>
               <Button
                 square
@@ -452,8 +452,8 @@ export default function GalleryInDialog() {
           >
             {rooms.map((room, index) => (
               <SnapScrollerContent key={room.name} index={index} style={slideStyle}>
-                <Text size={3} fontWeight={500}>{room.name}</Text>
-                <Text size={2} style={{ color: 'var(--label-secondary)' }}>{room.area}</Text>
+                <Text textStyle='label-lg'>{room.name}</Text>
+                <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>{room.area}</Text>
               </SnapScrollerContent>
             ))}
           </SnapScroller>
@@ -468,7 +468,7 @@ export default function GalleryInDialog() {
             >
               <Icon><ChevronLeftIcon /></Icon>
             </Button>
-            <Text size={2} style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>{current + 1} / {rooms.length}</Text>
+            <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>{current + 1} / {rooms.length}</Text>
             <Button
               square
               aria-label='Next room'
@@ -546,8 +546,8 @@ export default function FailedLoadRetry() {
       >
         {reviews.map((review, index) => (
           <SnapScrollerContent key={review.author} index={index} style={slideStyle}>
-            <Text size={2}>{review.text}</Text>
-            <Text size={2} style={{ color: 'var(--label-secondary)' }}>{review.author}</Text>
+            <Text textStyle='body-sm'>{review.text}</Text>
+            <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>{review.author}</Text>
           </SnapScrollerContent>
         ))}
       </SnapScroller>
@@ -557,7 +557,7 @@ export default function FailedLoadRetry() {
   return (
     <div style={{ display: 'grid', gap: 'var(--spacing-6)', justifyItems: 'start', width: '100%' }}>
       {status === 'error' && (
-        <Text size={2} role='alert' style={{ '--t-color': 'var(--color-error)' } as CSSProperties}>
+        <Text textStyle='body-sm' role='alert' style={{ color: 'var(--color-error)' }}>
           Reviews could not be loaded. Check your connection and try again.
         </Text>
       )}
@@ -565,7 +565,7 @@ export default function FailedLoadRetry() {
         <Button size='sm' disabled={status === 'loading'} onClick={load}>
           {status === 'idle' ? 'Load reviews' : 'Retry'}
         </Button>
-        {status === 'loading' && <Text size={2} role='status' style={{ color: 'var(--label-secondary)' }}>Loading reviews…</Text>}
+        {status === 'loading' && <Text textStyle='body-sm' role='status' style={{ color: 'var(--label-secondary)' }}>Loading reviews…</Text>}
       </div>
     </div>
   );
@@ -637,8 +637,8 @@ export default function ButtonControlledCarousel() {
       >
         {products.map((product, index) => (
           <SnapScrollerContent key={product.name} index={index} style={cardStyle}>
-            <Text size={3} fontWeight={500}>{product.name}</Text>
-            <Text size={2} style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>{product.price}</Text>
+            <Text textStyle='label-lg'>{product.name}</Text>
+            <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>{product.price}</Text>
           </SnapScrollerContent>
         ))}
       </SnapScroller>
@@ -732,9 +732,9 @@ export default function IdsMappedToIndexes() {
       >
         {invoices.map((invoice, index) => (
           <SnapScrollerContent key={invoice.id} index={index} data-invoice-id={invoice.id} style={slideStyle}>
-            <Text size={3} fontWeight={500}>{invoice.id}</Text>
-            <Text size={2} style={{ color: 'var(--label-secondary)' }}>{invoice.customer}</Text>
-            <Text size={2} style={{ fontVariantNumeric: 'tabular-nums' }}>{invoice.total}</Text>
+            <Text textStyle='label-lg'>{invoice.id}</Text>
+            <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>{invoice.customer}</Text>
+            <Text textStyle='body-sm' style={{ fontVariantNumeric: 'tabular-nums' }}>{invoice.total}</Text>
           </SnapScrollerContent>
         ))}
       </SnapScroller>
@@ -793,11 +793,11 @@ export default function VariableWidthItems() {
               whiteSpace: 'nowrap',
             }}
           >
-            <Text size={2}>{name}</Text>
+            <Text textStyle='body-sm'>{name}</Text>
           </SnapScrollerContent>
         ))}
       </SnapScroller>
-      <Text size={2} style={{ color: 'var(--label-secondary)' }}>Committed item: {collections[committed]}</Text>
+      <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>Committed item: {collections[committed]}</Text>
     </div>
   );
 }
@@ -851,7 +851,7 @@ export default function RtlNavigation() {
       >
         {headlines.map((headline, index) => (
           <SnapScrollerContent key={headline} index={index} style={slideStyle}>
-            <Text size={3}>{headline}</Text>
+            <Text textStyle='body'>{headline}</Text>
           </SnapScrollerContent>
         ))}
       </SnapScroller>
@@ -866,7 +866,7 @@ export default function RtlNavigation() {
         >
           <Icon><ChevronRightIcon /></Icon>
         </Button>
-        <Text size={2} dir='ltr' style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>{current + 1} / {headlines.length}</Text>
+        <Text textStyle='body-sm' dir='ltr' style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>{current + 1} / {headlines.length}</Text>
         <Button
           square
           aria-label='التالي'

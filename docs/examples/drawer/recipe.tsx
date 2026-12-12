@@ -26,7 +26,7 @@ export function MyDrawer({ trigger, title, closeLabel, children, ...props }: MyD
       <DrawerTrigger asChild>{trigger}</DrawerTrigger>
       <DrawerContent aria-labelledby={titleId} style={{ width: 360 }}>
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--spacing-8)' }}>
-          <Heading id={titleId} as='h2' size={4} fontWeight={600}>{title}</Heading>
+          <Heading id={titleId} as='h2' textStyle='title'>{title}</Heading>
           <DrawerClose asChild>
             <Button
               square
@@ -61,8 +61,8 @@ export default function Recipe() {
       <dl style={{ display: 'grid', gap: 'var(--spacing-8)', margin: 'var(--spacing-12) 0 0' }}>
         {details.map((detail) => (
           <div key={detail.term} style={{ display: 'grid', gap: 'var(--spacing-1)' }}>
-            <dt><Text size={2} style={{ color: 'var(--label-secondary)' }}>{detail.term}</Text></dt>
-            <dd style={{ margin: 0 }}><Text size={3}>{detail.value}</Text></dd>
+            <dt><Text textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>{detail.term}</Text></dt>
+            <dd style={{ margin: 0 }}><Text textStyle='body'>{detail.value}</Text></dd>
           </div>
         ))}
       </dl>

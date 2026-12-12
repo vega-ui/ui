@@ -4,8 +4,8 @@
     display: flex;
     justify-content: center;
     align-items: center;
-    height: var(--input-height);
-    width: var(--input-height);
+    block-size: var(--input-height);
+    inline-size: var(--input-height);
     aspect-ratio: 1 / 1;
     border-radius: calc(var(--input-height) * var(--input-br-ratio));
     outline: 1px solid var(--pin-field-slot-outline-color, transparent);
@@ -18,44 +18,28 @@
     cursor: text;
 }
 
-.slot:where([data-size='xs']) {
-    --input-height: var(--spacing-15);
-    --cursor-height: var(--text-font-size-2);
-
-    font-size: var(--text-font-size-2);
-    line-height: var(--line-height-2);
-}
-
 .slot:where([data-size='sm']) {
-    --input-height: var(--spacing-18);
-    --cursor-height: var(--text-font-size-2);
+    --input-height: var(--control-sm-height);
+    --cursor-height: var(--control-sm-font-size);
 
-    font-size: var(--text-font-size-2);
-    line-height: var(--line-height-2);
+    font-size: var(--control-sm-font-size);
+    line-height: var(--control-sm-line-height);
 }
 
 .slot:where([data-size='md']) {
-    --input-height: var(--spacing-21);
-    --cursor-height: var(--text-font-size-3);
+    --input-height: var(--control-md-height);
+    --cursor-height: var(--control-md-font-size);
 
-    font-size: var(--text-font-size-3);
-    line-height: var(--line-height-3);
+    font-size: var(--control-md-font-size);
+    line-height: var(--control-md-line-height);
 }
 
 .slot:where([data-size='lg']) {
-    --input-height: var(--spacing-24);
-    --cursor-height: var(--text-font-size-4);
+    --input-height: var(--control-lg-height);
+    --cursor-height: var(--control-lg-font-size);
 
-    font-size: var(--text-font-size-4);
-    line-height: var(--line-height-4);
-}
-
-.slot:where([data-size='xl']) {
-    --input-height: var(--spacing-27);
-    --cursor-height: var(--text-font-size-4);
-
-    font-size: var(--text-font-size-4);
-    line-height: var(--line-height-4);
+    font-size: var(--control-lg-font-size);
+    line-height: var(--control-lg-line-height);
 }
 
 .slot:before {

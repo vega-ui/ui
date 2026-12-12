@@ -24,14 +24,14 @@
 
 ## Взаимодействие состояний и вариантов
 
-- `[data-size]` на `WheelPicker` задаёт высоту строки и текст: строки `xs` 32px и `sm` 36px с `--text-font-size-2`, `md` 42px с `--text-font-size-3`, `lg` 48px и `xl` 52px с `--text-font-size-4`, как у полей того же размера.
+- `[data-size]` на `WheelPicker` задаёт высоту строки и текст: строки `sm` 32px, `md` 38px и `lg` 44px из `--control-<size>-height`, с текстом из `--control-<size>-font-size` и `--control-<size>-line-height`, как у полей того же размера.
 - `[data-disabled]` на опции приглушает её через `opacity: var(--disabled-opacity)`. Отключённая колонка приглушается целиком и задаёт `--disabled-opacity: 1` внутри, поэтому её опции не приглушаются дважды.
 - `[aria-disabled='true']` на колонке приглушает все её опции; `[aria-disabled='true']` и `[aria-readonly='true']` не дают колонке прокручиваться.
 - `:focus-visible` на колонке рисует вокруг неё кольцо фокуса.
 
 ## Примеры
 
-Передайте `className='strongBand'` в `WheelPicker`, чтобы полоса стала заметнее; для строк пониже передайте `size='sm'` или `size='xs'`:
+Передайте `className='strongBand'` в `WheelPicker`, чтобы полоса стала заметнее; для строк пониже передайте `size='sm'`:
 
 <!-- example: wheel-picker/styling-examples.css -->
 ```css

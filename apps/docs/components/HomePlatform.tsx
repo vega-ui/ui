@@ -127,7 +127,7 @@ export const HomePlatform = () => {
       </div>
       <div className={`${section.frame} ${section.card}`} data-label={`<${DEMOS[demo].tag}>`}>
         <div className={styles.stage}>
-          <SegmentedControl size='xs' variant='secondary' name={`${id}-demo`} aria-label={t.demos} value={demo} onChangeValue={setDemo}>
+          <SegmentedControl size='sm' variant='secondary' name={`${id}-demo`} aria-label={t.demos} value={demo} onChangeValue={setDemo}>
             {(Object.keys(DEMOS) as Demo[]).map((value) => (
               <SegmentedControlItem key={value} value={value}>
                 <SegmentedControlItemInput />
@@ -143,8 +143,8 @@ export const HomePlatform = () => {
                   <Button size='sm' variant='secondary' appearance='ghost'>{t.dialog.trigger}</Button>
                 </DialogTrigger>
                 <DialogContent ref={dialogRef} aria-labelledby={`${id}-dialog`}>
-                  <Heading id={`${id}-dialog`} as='h3' size={4} fontWeight={600}>{t.dialog.title}</Heading>
-                  <Text size={3} className={styles.dialogText}>{t.dialog.text}</Text>
+                  <Heading id={`${id}-dialog`} as='h3' textStyle='title'>{t.dialog.title}</Heading>
+                  <Text textStyle='body' className={styles.dialogText}>{t.dialog.text}</Text>
                   <form method='dialog' className={styles.dialogActions}>
                     <Button type='submit' size='sm' variant='secondary' appearance='ghost'>{t.dialog.cancel}</Button>
                     <Button type='submit' size='sm'>{t.dialog.confirm}</Button>
@@ -159,8 +159,8 @@ export const HomePlatform = () => {
                 </PopoverTrigger>
                 <PopoverContent role='dialog' ref={popoverRef} aria-labelledby={`${id}-popover`}>
                   <div className={styles.popover}>
-                    <Heading id={`${id}-popover`} as='h3' size={5} fontWeight={600}>{t.popover.title}</Heading>
-                    <Text size={2} className={styles.popoverText}>{t.popover.text}</Text>
+                    <Heading id={`${id}-popover`} as='h3'>{t.popover.title}</Heading>
+                    <Text textStyle='body-sm' className={styles.popoverText}>{t.popover.text}</Text>
                   </div>
                 </PopoverContent>
               </Popover>

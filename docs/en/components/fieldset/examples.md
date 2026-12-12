@@ -34,7 +34,7 @@ export default function NotificationChannels() {
     <Fieldset appearance='outlined' aria-describedby={`${id}-description`} style={{ width: '100%' }}>
       <FieldsetLegend>Payment failure alerts</FieldsetLegend>
       <FieldsetHeader>
-        <Text id={`${id}-description`} size={2} style={{ color: 'var(--label-secondary)' }}>
+        <Text id={`${id}-description`} textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>
           Sent when a card is declined or an invoice is overdue.
         </Text>
       </FieldsetHeader>
@@ -83,11 +83,11 @@ export default function DeliveryMethod() {
     <div style={{ display: 'grid', gap: 'var(--spacing-12)', width: '100%' }}>
       <Fieldset>
         <FieldsetLegend>Delivery method</FieldsetLegend>
-        <Label fontWeight={400} style={radioRowStyle}>
+        <Label style={{ fontWeight: 400, ...radioRowStyle }}>
           <Radio name='method' value='courier' checked={method === 'courier'} onChange={() => setMethod('courier')} />
           Courier to your door, $7.90
         </Label>
-        <Label fontWeight={400} style={radioRowStyle}>
+        <Label style={{ fontWeight: 400, ...radioRowStyle }}>
           <Radio name='method' value='pickup' checked={method === 'pickup'} onChange={() => setMethod('pickup')} />
           Pickup point, free
         </Label>
@@ -198,7 +198,7 @@ export default function SettingsFormSections() {
         <Button type='submit'>Save settings</Button>
         <Button type='reset' variant='secondary' appearance='ghost'>Discard changes</Button>
       </div>
-      <Text size={2} role='status' style={{ whiteSpace: 'pre-wrap', overflowWrap: 'anywhere', fontFamily: 'monospace', color: 'var(--label-secondary)' }}>{payload}</Text>
+      <Text textStyle='body-sm' role='status' style={{ whiteSpace: 'pre-wrap', overflowWrap: 'anywhere', fontFamily: 'monospace', color: 'var(--label-secondary)' }}>{payload}</Text>
     </form>
   );
 }
@@ -250,7 +250,7 @@ export default function PrivacySettingsInDialog() {
       </DialogTrigger>
       <DialogContent aria-labelledby={`${id}-title`} style={{ width: 'min(440px, 100%)' }}>
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--spacing-8)' }}>
-          <Heading id={`${id}-title`} as='h2' size={4} fontWeight={600}>Privacy</Heading>
+          <Heading id={`${id}-title`} as='h2' textStyle='title'>Privacy</Heading>
           <DialogClose asChild>
             <Button
               square
@@ -268,7 +268,7 @@ export default function PrivacySettingsInDialog() {
             <FieldsetLegend>Profile visibility</FieldsetLegend>
             {SETTINGS.map((setting) => (
               <div key={setting.name} style={rowStyle}>
-                <Label htmlFor={`${id}-${setting.name}`} fontWeight={400}>{setting.label}</Label>
+                <Label htmlFor={`${id}-${setting.name}`} style={{ fontWeight: 400 }}>{setting.label}</Label>
                 <Switch style={{ flexShrink: 0 }}>
                   <SwitchInput id={`${id}-${setting.name}`} name={setting.name} defaultChecked={setting.checked} />
                   <SwitchIndicator />
@@ -434,7 +434,7 @@ export default function UseOrganizationDefaults() {
         </Button>
       </Fieldset>
       <Button type='submit' style={{ justifySelf: 'start', marginBlockStart: 'var(--spacing-4)' }}>Save</Button>
-      <Text size={2} role='status' style={{ color: 'var(--label-secondary)' }}>{submitted === '' ? '' : `Submitted fields: ${submitted}`}</Text>
+      <Text textStyle='body-sm' role='status' style={{ color: 'var(--label-secondary)' }}>{submitted === '' ? '' : `Submitted fields: ${submitted}`}</Text>
     </form>
   );
 }
@@ -480,7 +480,7 @@ export default function NestedGroups() {
       <Fieldset>
         <FieldsetLegend>Delivery window</FieldsetLegend>
         {WINDOWS.map((window) => (
-          <Label key={window.value} fontWeight={400} style={{ display: 'flex', alignItems: 'center', gap: 'var(--spacing-4)' }}>
+          <Label key={window.value} style={{ fontWeight: 400, display: 'flex', alignItems: 'center', gap: 'var(--spacing-4)' }}>
             <Radio name='window' value={window.value} defaultChecked={window.value === 'morning'} />
             {window.label}
           </Label>

@@ -73,7 +73,7 @@ export default function ManyOptionsWithSelectAll() {
           </Checkbox>
         ))}
       </div>
-      <Text size={2} aria-live='polite' style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>
+      <Text textStyle='body-sm' aria-live='polite' style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>
         {selected.size} of {deployments.length} selected
       </Text>
     </div>

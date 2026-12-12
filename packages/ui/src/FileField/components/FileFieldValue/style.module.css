@@ -17,32 +17,20 @@
     opacity: var(--disabled-opacity);
 }
 
-.value:where([data-size='xs']) {
-    padding-inline: var(--spacing-8);
-    font-size: var(--text-font-size-2);
-    line-height: var(--line-height-2);
-}
-
 .value:where([data-size='sm']) {
-    padding-inline: var(--spacing-10);
-    font-size: var(--text-font-size-2);
-    line-height: var(--line-height-2);
+    padding-inline: var(--spacing-8);
+    font-size: var(--control-sm-font-size);
+    line-height: var(--control-sm-line-height);
 }
 
 .value:where([data-size='md']) {
     padding-inline: var(--spacing-12);
-    font-size: var(--text-font-size-3);
-    line-height: var(--line-height-3);
+    font-size: var(--control-md-font-size);
+    line-height: var(--control-md-line-height);
 }
 
 .value:where([data-size='lg']) {
     padding-inline: var(--spacing-14);
-    font-size: var(--text-font-size-4);
-    line-height: var(--line-height-4);
-}
-
-.value:where([data-size='xl']) {
-    padding-inline: var(--spacing-16);
-    font-size: var(--text-font-size-4);
-    line-height: var(--line-height-4);
+    font-size: var(--control-lg-font-size);
+    line-height: var(--control-lg-line-height);
 }

@@ -99,7 +99,7 @@ export default function OptionsWithDescriptions() {
             />
             <div style={{ display: 'grid', gap: 'var(--spacing-1)' }}>
               <label htmlFor={`sharing-${policy.value}`}>{policy.label}</label>
-              <Text id={`sharing-${policy.value}-description`} size={2} style={{ color: 'var(--label-secondary)' }}>
+              <Text id={`sharing-${policy.value}-description`} textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>
                 {policy.description}
               </Text>
             </div>
@@ -162,14 +162,14 @@ export default function RadioChoiceInOverlays() {
 
   return (
     <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--spacing-6)', width: '100%' }}>
-      <Text size={3}>Deploy target: <strong>{environment}</strong></Text>
+      <Text textStyle='body'>Deploy target: <strong>{environment}</strong></Text>
       <Dialog>
         <DialogTrigger asChild>
           <Button variant='secondary' appearance='ghost'>Change</Button>
         </DialogTrigger>
         <DialogContent aria-labelledby='deploy-target-title'>
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--spacing-8)' }}>
-            <Heading id='deploy-target-title' as='h2' size={4} fontWeight={600}>Deploy target</Heading>
+            <Heading id='deploy-target-title' as='h2' textStyle='title'>Deploy target</Heading>
             <DialogClose asChild>
               <Button
                 square

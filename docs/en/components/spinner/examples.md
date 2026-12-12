@@ -17,7 +17,7 @@ export default function InlineStatusRow() {
   return (
     <div style={{ display: 'flex', gap: 'var(--spacing-4)', alignItems: 'center' }}>
       <Spinner size={2} aria-labelledby={labelId} />
-      <Text id={labelId} size={2}>Syncing 128 contacts from Google</Text>
+      <Text id={labelId} textStyle='body-sm'>Syncing 128 contacts from Google</Text>
     </div>
   );
 }
@@ -80,17 +80,17 @@ export default function ConditionalAsyncState() {
         }}
       >
         {!loading && items.length === 0 && (
-          <Text size={2} style={{ color: 'var(--label-tertiary)', textAlign: 'center' }}>No activity loaded yet</Text>
+          <Text textStyle='body-sm' style={{ color: 'var(--label-tertiary)', textAlign: 'center' }}>No activity loaded yet</Text>
         )}
         {loading && (
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 'var(--spacing-4)' }}>
             <Spinner size={3} aria-label='Loading activity' />
-            <Text size={2} style={{ color: 'var(--label-secondary)' }}>Loading…</Text>
+            <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>Loading…</Text>
           </div>
         )}
         {!loading && items.length > 0 && (
           <ul style={{ display: 'grid', gap: 'var(--spacing-5)', margin: 0, paddingInlineStart: 'var(--spacing-8)' }}>
-            {items.map((item) => <li key={item}><Text size={2}>{item}</Text></li>)}
+            {items.map((item) => <li key={item}><Text textStyle='body-sm'>{item}</Text></li>)}
           </ul>
         )}
       </section>
@@ -197,7 +197,7 @@ export default function DialogContentLoader() {
       </DialogTrigger>
       <DialogContent aria-labelledby={titleId}>
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--spacing-8)' }}>
-          <Heading id={titleId} as='h2' size={4} fontWeight={600}>Order #10482</Heading>
+          <Heading id={titleId} as='h2' textStyle='title'>Order #10482</Heading>
           <DialogClose asChild>
             <Button
               square
@@ -216,9 +216,9 @@ export default function DialogContentLoader() {
           )}
           {loaded && (
             <div style={{ display: 'grid', gap: 'var(--spacing-3)', alignContent: 'start' }}>
-              <Text size={3}>2 × Linen shirt, 1 × Canvas tote</Text>
-              <Text size={2} style={{ color: 'var(--label-secondary)' }}>Shipped on 28 October via DHL Express</Text>
-              <Text size={3} fontWeight={600}>Total $148.00</Text>
+              <Text textStyle='body'>2 × Linen shirt, 1 × Canvas tote</Text>
+              <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>Shipped on 28 October via DHL Express</Text>
+              <Text textStyle='title-sm'>Total $148.00</Text>
             </div>
           )}
         </div>
@@ -272,7 +272,7 @@ export default function RetryRowStillPending() {
       {status === 'syncing' && (
         <div style={{ display: 'flex', gap: 'var(--spacing-4)', alignItems: 'center' }}>
           <Spinner size={2} aria-labelledby={labelId} />
-          <Text id={labelId} size={2}>{attempt === 1 ? 'Syncing calendar…' : `Retrying (attempt ${attempt})…`}</Text>
+          <Text id={labelId} textStyle='body-sm'>{attempt === 1 ? 'Syncing calendar…' : `Retrying (attempt ${attempt})…`}</Text>
         </div>
       )}
       {status === 'failed' && (
@@ -344,8 +344,8 @@ export default function DelayedSpinner() {
       </div>
       <div aria-live='polite' style={{ display: 'flex', alignItems: 'center', gap: 'var(--spacing-4)', minHeight: 'var(--spacing-12)' }}>
         {showSpinner && <Spinner size={3} aria-label='Searching' />}
-        {showSpinner && <Text size={2} style={{ color: 'var(--label-secondary)' }}>Searching…</Text>}
-        {result && <Text size={2} style={{ fontVariantNumeric: 'tabular-nums' }}>{result}</Text>}
+        {showSpinner && <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>Searching…</Text>}
+        {result && <Text textStyle='body-sm' style={{ fontVariantNumeric: 'tabular-nums' }}>{result}</Text>}
       </div>
     </div>
   );

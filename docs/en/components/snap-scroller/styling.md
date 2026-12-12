@@ -66,8 +66,8 @@ export default function PeekNextCard() {
     >
       {articles.map((article, index) => (
         <SnapScrollerContent key={article.title} index={index} style={cardStyle}>
-          <Heading as='h3' size={4}>{article.title}</Heading>
-          <Text size={2} style={{ color: 'var(--label-secondary)' }}>{article.minutes} min read</Text>
+          <Heading as='h3' textStyle='title'>{article.title}</Heading>
+          <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>{article.minutes} min read</Text>
         </SnapScrollerContent>
       ))}
     </SnapScroller>

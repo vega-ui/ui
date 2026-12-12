@@ -4,7 +4,7 @@
 
 ### Базовый: структура документа
 
-Сначала выбирайте `as` по структуре документа. Без `size` каждый уровень получает свой визуальный размер по умолчанию (`h1` → 11, `h2` → 10, `h3` → 8), поэтому обычной структуре дополнительные пропсы не нужны.
+Сначала выбирайте `as` по структуре документа. Без `textStyle` каждый уровень получает свой стиль текста по умолчанию (`h1` → `heading`, `h2` → `heading-sm`, `h3` → `title-lg`), поэтому обычной структуре дополнительные пропсы не нужны.
 
 <!-- example: heading/document-outline.tsx -->
 ```tsx
@@ -15,15 +15,15 @@ export default function DocumentOutline() {
     <article style={{ display: 'grid', gap: 'var(--spacing-12)', width: '100%', maxWidth: '60ch' }}>
       <div style={{ display: 'grid', gap: 'var(--spacing-3)' }}>
         <Heading as='h1'>Getting started</Heading>
-        <Text size={3} style={{ color: 'var(--label-secondary)' }}>Set up your workspace in three steps.</Text>
+        <Text textStyle='body' style={{ color: 'var(--label-secondary)' }}>Set up your workspace in three steps.</Text>
       </div>
       <div style={{ display: 'grid', gap: 'var(--spacing-3)' }}>
         <Heading as='h2'>Invite your team</Heading>
-        <Text size={3}>Members get access to every public project.</Text>
+        <Text textStyle='body'>Members get access to every public project.</Text>
       </div>
       <div style={{ display: 'grid', gap: 'var(--spacing-3)' }}>
         <Heading as='h3'>Roles and permissions</Heading>
-        <Text size={3}>Admins manage billing; editors can create projects.</Text>
+        <Text textStyle='body'>Admins manage billing; editors can create projects.</Text>
       </div>
     </article>
   );
@@ -55,12 +55,12 @@ export default function HeadingWithDynamicCount() {
 
   return (
     <section aria-labelledby='members-title' style={{ display: 'grid', gap: 'var(--spacing-4)', width: '100%' }}>
-      <Heading as='h3' size={5} id='members-title' style={{ fontVariantNumeric: 'tabular-nums', marginBlockEnd: 'var(--spacing-2)' }}>
+      <Heading as='h3' id='members-title' style={{ fontVariantNumeric: 'tabular-nums', marginBlockEnd: 'var(--spacing-2)' }}>
         Members ({members.length})
       </Heading>
       {members.map((name) => (
         <div key={name} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--spacing-4)' }}>
-          <Text size={3}>{name}</Text>
+          <Text textStyle='body'>{name}</Text>
           <Button
             size='sm'
             variant='secondary'
@@ -72,7 +72,7 @@ export default function HeadingWithDynamicCount() {
           </Button>
         </div>
       ))}
-      {members.length === 0 && <Text size={2} style={{ color: 'var(--label-secondary)' }}>No members yet.</Text>}
+      {members.length === 0 && <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>No members yet.</Text>}
       <Button
         size='sm'
         variant='secondary'
@@ -125,7 +125,7 @@ export default function FieldsetSectionTitle() {
       onReset={() => setSaved('')}
       style={{ display: 'grid', gap: 'var(--spacing-12)', width: '100%' }}
     >
-      <Heading as='h2' size={6} id='billing-form-title'>Billing details</Heading>
+      <Heading as='h2' id='billing-form-title'>Billing details</Heading>
       <Fieldset style={{ display: 'grid', gap: 'var(--spacing-3)' }}>
         <FieldsetLegend>Company</FieldsetLegend>
         <Label htmlFor='billing-company-name'>Legal name</Label>
@@ -145,7 +145,7 @@ export default function FieldsetSectionTitle() {
           <Button type='reset' variant='secondary' appearance='ghost'>Reset</Button>
           <Button type='submit'>Save</Button>
         </div>
-        {saved && <Text size={2} role='status' style={{ color: 'var(--label-secondary)', overflowWrap: 'anywhere' }}>{saved}</Text>}
+        {saved && <Text textStyle='body-sm' role='status' style={{ color: 'var(--label-secondary)', overflowWrap: 'anywhere' }}>{saved}</Text>}
       </div>
     </form>
   );
@@ -182,7 +182,7 @@ export default function DialogTitleHierarchy() {
       </DialogTrigger>
       <DialogContent aria-labelledby='plan-change-title' style={{ display: 'grid', gap: 'var(--spacing-12)' }}>
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--spacing-8)' }}>
-          <Heading as='h2' size={6} id='plan-change-title'>Switch to the Business plan</Heading>
+          <Heading as='h2' id='plan-change-title'>Switch to the Business plan</Heading>
           <DialogClose asChild>
             <Button
               square
@@ -197,12 +197,12 @@ export default function DialogTitleHierarchy() {
         </div>
         <div style={{ display: 'grid', gap: 'var(--spacing-8)' }}>
           <section style={{ display: 'grid', gap: 'var(--spacing-2)' }}>
-            <Heading as='h3' size={4}>What changes</Heading>
-            <Text size={2} style={{ color: 'var(--label-secondary)' }}>SSO, audit log and priority support are enabled immediately.</Text>
+            <Heading as='h3' textStyle='title'>What changes</Heading>
+            <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>SSO, audit log and priority support are enabled immediately.</Text>
           </section>
           <section style={{ display: 'grid', gap: 'var(--spacing-2)' }}>
-            <Heading as='h3' size={4}>Billing</Heading>
-            <Text size={2} style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>You pay a prorated $36.40 today, then $79 per month from April 1.</Text>
+            <Heading as='h3' textStyle='title'>Billing</Heading>
+            <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>You pay a prorated $36.40 today, then $79 per month from April 1.</Text>
           </section>
         </div>
         <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 'var(--spacing-4)' }}>
@@ -229,7 +229,7 @@ export default function DialogTitleHierarchy() {
 <!-- example: heading/error-summary-heading.tsx -->
 ```tsx
 import { Button, Heading, Label, Text, TextField, TextFieldInput } from '@vega-ui/react';
-import { useEffect, useRef, useState, type CSSProperties, type FormEvent } from 'react';
+import { useEffect, useRef, useState, type FormEvent } from 'react';
 
 interface FieldError {
   id: string
@@ -280,11 +280,11 @@ export default function ErrorSummaryHeading() {
             border: '1px solid var(--color-error)',
           }}
         >
-          <Heading as='h2' size={4} ref={summaryHeading} tabIndex={-1}>
+          <Heading as='h2' textStyle='title' ref={summaryHeading} tabIndex={-1}>
             There {errors.length === 1 ? 'is 1 problem' : `are ${errors.length} problems`} with your request
           </Heading>
           {errors.map((error) => (
-            <Text key={error.id} asChild size={2} style={{ '--t-color': 'var(--color-error)' } as CSSProperties}>
+            <Text key={error.id} asChild textStyle='body-sm' style={{ color: 'var(--color-error)' }}>
               <a href={`#${error.id}`}>{error.message}</a>
             </Text>
           ))}
@@ -310,7 +310,7 @@ export default function ErrorSummaryHeading() {
       </div>
       <div style={{ display: 'grid', gap: 'var(--spacing-6)', marginBlockStart: 'var(--spacing-4)' }}>
         <Button type='submit' style={{ justifySelf: 'end' }}>Request demo</Button>
-        {sent && <Text size={2} role='status' style={{ color: 'var(--label-secondary)' }}>Thanks, we will reply within one business day.</Text>}
+        {sent && <Text textStyle='body-sm' role='status' style={{ color: 'var(--label-secondary)' }}>Thanks, we will reply within one business day.</Text>}
       </div>
     </form>
   );
@@ -327,21 +327,19 @@ export default function ErrorSummaryHeading() {
 <!-- example: heading/muted-configuration-heading.tsx -->
 ```tsx
 import { Button, Heading, Label, Text, TextField, TextFieldInput } from '@vega-ui/react';
-import type { CSSProperties } from 'react';
 
 export default function MutedConfigurationHeading() {
   return (
     <section aria-labelledby='legacy-webhooks-title' style={{ display: 'grid', gap: 'var(--spacing-12)', width: '100%' }}>
       <div style={{ display: 'grid', gap: 'var(--spacing-2)' }}>
           <Heading
-          as='h3'
-          size={4}
+          as='h3' textStyle='title'
           id='legacy-webhooks-title'
           style={{ color: 'var(--label-tertiary)' }}
         >
         Legacy webhooks
         </Heading>
-        <Text id='legacy-webhooks-note' size={2} style={{ '--t-color': 'var(--label-secondary)' } as CSSProperties}>
+        <Text id='legacy-webhooks-note' textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>
           Read-only since the v2 API. Move your endpoints to Event subscriptions.
         </Text>
       </div>
@@ -369,7 +367,7 @@ export default function MutedConfigurationHeading() {
 
 ### Пограничный случай: маленький размер при верном уровне
 
-Заголовки разделов боковой панели — `h2` в структуре, но с `size={2}`: `as` и `size` независимы, поэтому плотная раскладка не вынуждает выбирать неверный уровень.
+Заголовки разделов боковой панели — `h2` в структуре, но с `textStyle='label'`: `as` и `textStyle` независимы, поэтому плотная раскладка не вынуждает выбирать неверный уровень.
 
 <!-- example: heading/visual-size-smaller-than-semantic-level.tsx -->
 ```tsx
@@ -385,9 +383,9 @@ export default function VisualSizeSmallerThanSemanticLevel() {
     <aside aria-label='Sidebar' style={{ display: 'grid', gap: 'var(--spacing-12)', width: '100%', maxWidth: 240 }}>
       {sections.map((section) => (
         <section key={section.title} style={{ display: 'grid', gap: 'var(--spacing-3)' }}>
-          <Heading as='h2' size={2} fontWeight={500} style={{ color: 'var(--label-secondary)' }}>{section.title}</Heading>
+          <Heading as='h2' textStyle='label' style={{ color: 'var(--label-secondary)' }}>{section.title}</Heading>
           {section.items.map((item) => (
-            <Text key={item} size={3}>{item}</Text>
+            <Text key={item} textStyle='body'>{item}</Text>
           ))}
         </section>
       ))}
@@ -408,10 +406,10 @@ import { Heading } from '@vega-ui/react';
 export default function LongHeadingWrap() {
   return (
     <div style={{ display: 'grid', gap: 'var(--spacing-12)', width: '100%' }}>
-      <Heading as='h3' size={6} style={{ textWrap: 'balance' }}>
+      <Heading as='h3' textStyle='heading-sm' style={{ textWrap: 'balance' }}>
         Quarterly revenue report for the Europe, Middle East and Africa region
       </Heading>
-      <Heading as='h3' size={6} style={{ overflowWrap: 'anywhere' }}>
+      <Heading as='h3' textStyle='heading-sm' style={{ overflowWrap: 'anywhere' }}>
         Datenschutzgrundverordnungskonformität
       </Heading>
     </div>
@@ -422,7 +420,7 @@ export default function LongHeadingWrap() {
 
 ### Пограничный случай: уровень по глубине вложенности
 
-Рекурсивный компонент вычисляет `as` из глубины и ограничивает его `h6`, потому что глубже уровней в HTML нет. Визуальный `size` уменьшается с глубиной отдельно от уровня.
+Рекурсивный компонент вычисляет `as` из глубины и ограничивает его `h6`, потому что глубже уровней в HTML нет. Каждый уровень берёт свой стиль текста по умолчанию, поэтому глубже заголовки мельче.
 
 <!-- example: heading/nested-heading-levels.tsx -->
 ```tsx
@@ -468,8 +466,8 @@ function TopicSection({ topic, depth }: { topic: Topic, depth: number }) {
 
   return (
     <section style={{ display: 'grid', gap: 'var(--spacing-4)', paddingInlineStart: depth === 0 ? 0 : 'var(--spacing-6)' }}>
-      <Heading as={level} size={Math.max(7 - depth, 2)}>{topic.title}</Heading>
-      {depth >= levels.length && <Text size={1} style={{ color: 'var(--label-tertiary)' }}>Deeper than h6, shown at the h6 level</Text>}
+      <Heading as={level}>{topic.title}</Heading>
+      {depth >= levels.length && <Text textStyle='caption' style={{ color: 'var(--label-tertiary)' }}>Deeper than h6, shown at the h6 level</Text>}
       {topic.children?.map((child) => (
         <TopicSection key={child.title} topic={child} depth={depth + 1} />
       ))}

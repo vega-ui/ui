@@ -57,7 +57,7 @@ export default function ControlledRangePickerGrid() {
         </GridRowGroup>
       </Grid>
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--spacing-4)' }}>
-        <Text size={2} style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>{describeRange(range)}</Text>
+        <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>{describeRange(range)}</Text>
         <Button size='sm' variant='secondary' appearance='ghost' onClick={() => setRange([])}>Clear</Button>
       </div>
     </div>

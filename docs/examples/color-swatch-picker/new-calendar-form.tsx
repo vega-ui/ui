@@ -39,7 +39,7 @@ export default function NewCalendarForm() {
           <Button type='reset' variant='secondary' appearance='ghost'>Reset</Button>
           <Button type='submit'>Create calendar</Button>
         </div>
-        {result && <Text size={2} aria-live='polite' style={{ color: 'var(--label-secondary)', overflowWrap: 'anywhere' }}>Sent: <code>{result}</code></Text>}
+        {result && <Text textStyle='body-sm' aria-live='polite' style={{ color: 'var(--label-secondary)', overflowWrap: 'anywhere' }}>Sent: <code>{result}</code></Text>}
       </div>
     </form>
   );

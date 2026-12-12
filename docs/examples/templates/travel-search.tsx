@@ -234,7 +234,7 @@ const FlightFilters = ({ prefix, filters, onChange }: FiltersProps) => (
     <div style={{ ...field, gap: 'var(--spacing-5)' }}>
       <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'baseline', justifyContent: 'space-between', gap: 'var(--spacing-2) var(--spacing-6)' }}>
         <Label id={`${prefix}-price`}>Price</Label>
-        <Text size={2} aria-hidden='true' style={{ ...secondary, ...tabular }}>{`${currency.format(filters.price[0])} – ${currency.format(filters.price[1])}`}</Text>
+        <Text textStyle='body-sm' aria-hidden='true' style={{ ...secondary, ...tabular }}>{`${currency.format(filters.price[0])} – ${currency.format(filters.price[1])}`}</Text>
       </div>
       <Slider
         min={PRICE_MIN}
@@ -295,7 +295,7 @@ const FlightFilters = ({ prefix, filters, onChange }: FiltersProps) => (
               <CheckboxCheckedIcon><CheckIcon strokeWidth={4} /></CheckboxCheckedIcon>
             </CheckboxIndicator>
             <span style={{ flex: 1, minWidth: 0 }}>{airline}</span>
-            <Text size={2} aria-hidden='true' style={{ ...secondary, ...tabular }}>{count}</Text>
+            <Text textStyle='body-sm' aria-hidden='true' style={{ ...secondary, ...tabular }}>{count}</Text>
             <VisuallyHidden>{`, ${count} ${count === 1 ? 'flight' : 'flights'}`}</VisuallyHidden>
           </Checkbox>
         );
@@ -305,7 +305,7 @@ const FlightFilters = ({ prefix, filters, onChange }: FiltersProps) => (
     <div style={field}>
       <Label id={`${prefix}-time`}>Departure time</Label>
       <SegmentedControl
-        size='xs'
+        size='sm'
         name={`${prefix}-time`}
         aria-labelledby={`${prefix}-time`}
         value={filters.time}
@@ -444,11 +444,11 @@ export default function TravelSearch() {
     <div className='travel' style={{ display: 'grid', gap: 'var(--spacing-16)', width: '100%', maxWidth: 960, marginInline: 'auto' }}>
       <Card asChild style={{ gap: 'var(--spacing-10)', minWidth: 0 }}>
         <form noValidate role='search' aria-labelledby={`${id}-title`} onSubmit={submit}>
-          <Heading id={`${id}-title`} as='h1' size={6} fontWeight={700}>Find flights</Heading>
+          <Heading id={`${id}-title`} as='h1' textStyle='heading-sm'>Find flights</Heading>
           <div className='travelSearchRow'>
             <div style={field}>
               <Label htmlFor={`${id}-from`}>From</Label>
-              <TextField size='xs'>
+              <TextField size='sm'>
                 <TextFieldInput id={`${id}-from`} name='from' value={`${ORIGIN.city} (${ORIGIN.code})`} readOnly />
               </TextField>
             </div>
@@ -456,7 +456,7 @@ export default function TravelSearch() {
               <Label htmlFor={`${id}-to`}>To</Label>
               <Popover placement='bottom-start' open={expanded} onChangeOpen={setSuggestOpen}>
                 <PopoverTrigger asChild>
-                  <TextField size='xs'>
+                  <TextField size='sm'>
                     <TextFieldInput
                       id={`${id}-to`}
                       name='to'
@@ -492,10 +492,10 @@ export default function TravelSearch() {
                       >
                         <Icon size='sm' aria-hidden='true' style={{ flexShrink: 0, color: 'var(--label-secondary)' }}><MapPinIcon /></Icon>
                         <span style={{ display: 'grid', flex: 1, minWidth: 0 }}>
-                          <Text size={3}>{item.city}</Text>
-                          <Text size={1} style={secondary}>{item.country}</Text>
+                          <Text textStyle='body'>{item.city}</Text>
+                          <Text textStyle='caption' style={secondary}>{item.country}</Text>
                         </span>
-                        <Text size={2} style={{ ...secondary, ...tabular }}>{item.code}</Text>
+                        <Text textStyle='body-sm' style={{ ...secondary, ...tabular }}>{item.code}</Text>
                       </Option>
                     ))}
                   </div>
@@ -506,7 +506,7 @@ export default function TravelSearch() {
             <div style={field}>
               <Label htmlFor={`${id}-dates`}>Dates</Label>
               <DateRangeField
-                size='xs'
+                size='sm'
                 format='MM/dd/yyyy'
                 min='2026-11-04'
                 value={dates}
@@ -576,13 +576,13 @@ export default function TravelSearch() {
                 </PopoverTrigger>
                 <PopoverContent role='dialog' aria-labelledby={`${id}-travellers-title`}>
                   <div style={{ display: 'grid', gap: 'var(--spacing-10)', width: 260 }}>
-                    <Heading id={`${id}-travellers-title`} as='h2' size={3} fontWeight={600}>Travellers</Heading>
+                    <Heading id={`${id}-travellers-title`} as='h2' textStyle='title-sm'>Travellers</Heading>
                     <div className='travelCounter'>
                       <span style={{ display: 'grid' }}>
                         <Label htmlFor={`${id}-adults`}>Adults</Label>
-                        <Text id={`${id}-adults-hint`} size={1} style={secondary}>12 years and older</Text>
+                        <Text id={`${id}-adults-hint`} textStyle='caption' style={secondary}>12 years and older</Text>
                       </span>
-                      <NumberField size='xs' min={1} max={9} value={adults} onChangeValue={(next) => setAdults(next ?? 1)} style={{ width: 112 }}>
+                      <NumberField size='sm' min={1} max={9} value={adults} onChangeValue={(next) => setAdults(next ?? 1)} style={{ width: 112 }}>
                         <NumberFieldDecrementButton square aria-label='Remove an adult'><Icon><MinusIcon /></Icon></NumberFieldDecrementButton>
                         <NumberFieldInput id={`${id}-adults`} aria-describedby={`${id}-adults-hint`} />
                         <NumberFieldIncrementButton square aria-label='Add an adult'><Icon><PlusIcon /></Icon></NumberFieldIncrementButton>
@@ -591,20 +591,20 @@ export default function TravelSearch() {
                     <div className='travelCounter'>
                       <span style={{ display: 'grid' }}>
                         <Label htmlFor={`${id}-children`}>Children</Label>
-                        <Text id={`${id}-children-hint`} size={1} style={secondary}>2 to 11 years</Text>
+                        <Text id={`${id}-children-hint`} textStyle='caption' style={secondary}>2 to 11 years</Text>
                       </span>
-                      <NumberField size='xs' min={0} max={8} value={children} onChangeValue={(next) => setChildren(next ?? 0)} style={{ width: 112 }}>
+                      <NumberField size='sm' min={0} max={8} value={children} onChangeValue={(next) => setChildren(next ?? 0)} style={{ width: 112 }}>
                         <NumberFieldDecrementButton square aria-label='Remove a child'><Icon><MinusIcon /></Icon></NumberFieldDecrementButton>
                         <NumberFieldInput id={`${id}-children`} aria-describedby={`${id}-children-hint`} />
                         <NumberFieldIncrementButton square aria-label='Add a child'><Icon><PlusIcon /></Icon></NumberFieldIncrementButton>
                       </NumberField>
                     </div>
-                    <Button size='xs' onClick={() => setTravellersOpen(false)} style={{ justifySelf: 'end' }}>Done</Button>
+                    <Button size='sm' onClick={() => setTravellersOpen(false)} style={{ justifySelf: 'end' }}>Done</Button>
                   </div>
                 </PopoverContent>
               </Popover>
             </div>
-            <Button size='xs' type='submit' className='travelSubmit'>Search</Button>
+            <Button size='sm' type='submit' className='travelSubmit'>Search</Button>
           </div>
         </form>
       </Card>
@@ -612,8 +612,8 @@ export default function TravelSearch() {
       <div className='travelResults'>
         <aside aria-labelledby={`${id}-filters`} className='travelFilters'>
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--spacing-8)' }}>
-            <Heading id={`${id}-filters`} as='h2' size={4} fontWeight={600}>Filters</Heading>
-            <Button size='xs' variant='secondary' appearance='ghost' disabled={activeFilters === 0} onClick={resetFilters}>Reset</Button>
+            <Heading id={`${id}-filters`} as='h2' textStyle='title'>Filters</Heading>
+            <Button size='sm' variant='secondary' appearance='ghost' disabled={activeFilters === 0} onClick={resetFilters}>Reset</Button>
           </div>
           <FlightFilters prefix={`${id}-aside`} filters={filters} onChange={setFilters} />
         </aside>
@@ -621,22 +621,22 @@ export default function TravelSearch() {
         <section aria-labelledby={`${id}-results`} style={{ display: 'grid', alignContent: 'start', gap: 'var(--spacing-8)', minWidth: 0 }}>
           <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'flex-end', justifyContent: 'space-between', gap: 'var(--spacing-6) var(--spacing-8)' }}>
             <div style={{ display: 'grid', gap: 'var(--spacing-1)', minWidth: 0 }}>
-              <Heading id={`${id}-results`} as='h2' size={5} fontWeight={600} style={{ display: 'flex', alignItems: 'center', gap: 'var(--spacing-3)' }}>
+              <Heading id={`${id}-results`} as='h2' textStyle='title-lg' style={{ display: 'flex', alignItems: 'center', gap: 'var(--spacing-3)' }}>
                 {ORIGIN.city}
                 <Icon size='sm' aria-hidden='true' className='travelArrow'><ArrowRightIcon /></Icon>
                 <VisuallyHidden>to</VisuallyHidden>
                 {search.destination.city}
               </Heading>
-              <Text size={2} role='status' style={{ ...secondary, fontVariantNumeric: 'tabular-nums' }}>
+              <Text textStyle='body-sm' role='status' style={{ ...secondary, fontVariantNumeric: 'tabular-nums' }}>
                 {`${formatRange(search.dates)} · ${search.label} · ${visible.length} of ${flights.length} flights`}
               </Text>
             </div>
             <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--spacing-4)' }}>
-              <Button size='xs' variant='secondary' appearance='ghost' className='travelFiltersTrigger' onClick={() => setFiltersOpen(true)} style={{ gap: 'var(--spacing-3)' }}>
+              <Button size='sm' variant='secondary' appearance='ghost' className='travelFiltersTrigger' onClick={() => setFiltersOpen(true)} style={{ gap: 'var(--spacing-3)' }}>
                 <Icon size='xs' aria-hidden='true'><SlidersHorizontalIcon /></Icon>
                 {activeFilters > 0 ? `Filters · ${activeFilters}` : 'Filters'}
               </Button>
-              <Select size='xs' value={sort} onChangeValue={(next) => setSort((next ?? 'best') as Sort)}>
+              <Select size='sm' value={sort} onChangeValue={(next) => setSort((next ?? 'best') as Sort)}>
                 <SelectCombobox aria-label='Sort flights' style={{ minWidth: 150 }}>
                   <SelectValue />
                   <SelectIcon><ChevronDownIcon /></SelectIcon>
@@ -653,10 +653,10 @@ export default function TravelSearch() {
           {visible.length === 0 && (
             <div style={{ display: 'grid', justifyItems: 'start', gap: 'var(--spacing-6)', padding: 'var(--spacing-12)', borderRadius: 'var(--radius-4)', background: 'var(--fills-quaternary)' }}>
               <div style={{ display: 'grid', gap: 'var(--spacing-2)' }}>
-                <Text size={3} fontWeight={500}>No flights match your filters</Text>
-                <Text size={2} style={secondary}>Widen the price range, allow more stops or include more airlines.</Text>
+                <Text textStyle='label-lg'>No flights match your filters</Text>
+                <Text textStyle='body-sm' style={secondary}>Widen the price range, allow more stops or include more airlines.</Text>
               </div>
-              <Button size='xs' variant='secondary' appearance='ghost' onClick={resetFilters}>Reset filters</Button>
+              <Button size='sm' variant='secondary' appearance='ghost' onClick={resetFilters}>Reset filters</Button>
             </div>
           )}
 
@@ -669,24 +669,24 @@ export default function TravelSearch() {
                       <span aria-hidden='true' className='travelAirline'><Icon size='sm'><PlaneIcon /></Icon></span>
                       <div style={{ display: 'grid', gap: 'var(--spacing-1)', minWidth: 0 }}>
                         <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 'var(--spacing-2) var(--spacing-4)' }}>
-                          <Text size={2} style={secondary}>{flight.airline}</Text>
-                          {flight === recommended && <Badge size='xs' variant='info'>Best</Badge>}
-                          {flight === cheapest && <Badge size='xs' variant='success'>Cheapest</Badge>}
+                          <Text textStyle='body-sm' style={secondary}>{flight.airline}</Text>
+                          {flight === recommended && <Badge variant='info'>Best</Badge>}
+                          {flight === cheapest && <Badge variant='success'>Cheapest</Badge>}
                         </div>
-                        <Text size={5} fontWeight={600} style={tabular}>{`${flight.depart} – ${flight.arrive}`}</Text>
-                        <Text size={2} style={{ ...secondary, fontVariantNumeric: 'tabular-nums' }}>
+                        <Text textStyle='title-lg' style={{ ...tabular }}>{`${flight.depart} – ${flight.arrive}`}</Text>
+                        <Text textStyle='body-sm' style={{ ...secondary, fontVariantNumeric: 'tabular-nums' }}>
                           {`${ORIGIN.code} – ${search.destination.code} · ${formatDuration(flight.duration)} · ${formatStops(flight)}`}
                         </Text>
                       </div>
                     </div>
                     <div className='travelFlightPrice'>
                       <span style={{ display: 'grid', justifyItems: 'end' }}>
-                        <Text size={5} fontWeight={700} style={tabular}>{currency.format(flight.price)}</Text>
-                        <Text size={1} style={{ ...secondary, ...tabular }}>
+                        <Text textStyle='title-lg' style={{ ...tabular }}>{currency.format(flight.price)}</Text>
+                        <Text textStyle='caption' style={{ ...secondary, ...tabular }}>
                           {search.travellers > 1 ? `${currency.format(flight.price * search.travellers)} total` : 'per traveller'}
                         </Text>
                       </span>
-                      <Button size='xs' variant='secondary' appearance='ghost' aria-label={`Select ${flight.airline} ${flight.depart} flight`}>Select</Button>
+                      <Button size='sm' variant='secondary' appearance='ghost' aria-label={`Select ${flight.airline} ${flight.depart} flight`}>Select</Button>
                     </div>
                   </Card>
                 </li>
@@ -700,11 +700,11 @@ export default function TravelSearch() {
         <SheetContent aria-labelledby={`${id}-sheet-title`}>
           <SheetHandle aria-label='Resize sheet' />
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--spacing-8)', marginBlockEnd: 'var(--spacing-10)' }}>
-            <Heading id={`${id}-sheet-title`} as='h2' size={4} fontWeight={600}>Filters</Heading>
+            <Heading id={`${id}-sheet-title`} as='h2' textStyle='title'>Filters</Heading>
             <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--spacing-4)' }}>
-              <Button size='xs' variant='secondary' appearance='ghost' disabled={activeFilters === 0} onClick={resetFilters}>Reset</Button>
+              <Button size='sm' variant='secondary' appearance='ghost' disabled={activeFilters === 0} onClick={resetFilters}>Reset</Button>
               <SheetClose asChild>
-                <Button square size='xs' aria-label='Close' variant='secondary' appearance='ghost' style={closeButton}>
+                <Button square size='sm' aria-label='Close' variant='secondary' appearance='ghost' style={closeButton}>
                   <Icon size='xs'><XIcon strokeWidth={2.5} /></Icon>
                 </Button>
               </SheetClose>

@@ -15,8 +15,8 @@ export default function BasicUsage() {
       {palette.map((color) => (
         <li key={color.token} style={{ display: 'flex', alignItems: 'center', gap: 'var(--spacing-6)' }}>
           <ColorSwatch color={`var(${color.token})`} size='sm' style={{ '--color-swatch-br-ratio': 0.25 } as CSSProperties} />
-          <Text size={3} fontWeight={500}>{color.name}</Text>
-          <Text size={2} style={{ marginInlineStart: 'auto', color: 'var(--label-secondary)' }}>
+          <Text textStyle='label-lg'>{color.name}</Text>
+          <Text textStyle='body-sm' style={{ marginInlineStart: 'auto', color: 'var(--label-secondary)' }}>
             <code>{color.token}</code>
           </Text>
         </li>

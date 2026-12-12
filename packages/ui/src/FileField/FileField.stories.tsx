@@ -6,7 +6,7 @@ import { FileFieldClear, FileFieldInput, FileFieldTrigger, FileFieldValue } from
 import { Icon } from '../Icon';
 import { TextField } from '../TextField';
 
-const sizes = ['xs', 'sm', 'md', 'lg', 'xl']
+const sizes = ['sm', 'md', 'lg']
 
 const meta = {
   title: 'Form/Fields/FileField',

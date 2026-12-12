@@ -47,7 +47,7 @@ export default function MinimalComposition() {
         <Button>Publish</Button>
       </TooltipTrigger>
       <TooltipContent>
-        <Text size={2}>Anyone with the link can view the page</Text>
+        <Text textStyle='body-sm'>Anyone with the link can view the page</Text>
       </TooltipContent>
     </Tooltip>
   );

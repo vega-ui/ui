@@ -52,7 +52,7 @@ export default function NativeFormParticipation() {
       <input type='hidden' name='countryCode' value={countryCode ?? ''} />
       <Button type='submit' style={{ alignSelf: 'flex-end', marginBlockStart: 'var(--spacing-9)' }}>Continue</Button>
       {submitted && (
-        <Text size={2} role='status' style={{ color: 'var(--label-secondary)' }}>
+        <Text textStyle='body-sm' role='status' style={{ color: 'var(--label-secondary)' }}>
           Submitted: {submitted}
         </Text>
       )}

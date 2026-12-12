@@ -23,7 +23,7 @@ export const TemplateCards = ({ templates, headingLevel = 'h2' }: { templates: T
         <li key={template.name} className={styles.card}>
           <TemplateThumbnail name={template.name} />
           <div className={styles.body}>
-            <Heading as={headingLevel} fontWeight={600} className={styles.title}>
+            <Heading as={headingLevel} className={styles.title}>
               <NextLink href={localize(locale, `/templates/${template.name}/`)} className={styles.link}>{template.title}</NextLink>
             </Heading>
             <Text className={styles.description}>{template.description}</Text>

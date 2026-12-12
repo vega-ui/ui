@@ -1,11 +1,10 @@
-import { TextProps } from '../../Text';
+import { TextStyle } from '../../Text';
 import { LabelSize } from '../types';
 
+const textStyles: Record<LabelSize, TextStyle> = {
+  sm: 'label',
+  md: 'label-lg',
+  lg: 'label-lg',
+}
 
-const mapperTextSize: Record<LabelSize, TextProps['size']> = {
-  'sm': 2,
-  'md': 3,
-  'lg': 4,
-} as const;
-
-export const sizeMapper = (type: LabelSize) => mapperTextSize?.[type] ?? 3
+export const sizeMapper = (type: LabelSize) => textStyles[type] ?? 'label-lg'

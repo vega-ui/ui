@@ -230,7 +230,7 @@ export default function CustomOverlayTrigger() {
       </PopoverTrigger>
       <PopoverContent>
         <div style={{ display: 'grid', gap: 'var(--spacing-4)' }}>
-          <Text size={2}>Signed in as jane@acme.com</Text>
+          <Text textStyle='body-sm'>Signed in as jane@acme.com</Text>
           <Button size='sm' variant='secondary' appearance='ghost'>Account settings</Button>
           <Button size='sm' variant='secondary' appearance='ghost'>Sign out</Button>
         </div>

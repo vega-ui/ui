@@ -70,7 +70,7 @@ export default function SearchWithClearAndSubmit() {
         )}
         <Button type='submit' size='sm' style={{ flexShrink: 0, marginInlineStart: 'var(--spacing-2)', marginInlineEnd: 'var(--spacing-3)' }}>Search</Button>
       </TextField>
-      <Text size={2} role='status' style={{ color: 'var(--label-secondary)', overflowWrap: 'anywhere' }}>
+      <Text textStyle='body-sm' role='status' style={{ color: 'var(--label-secondary)', overflowWrap: 'anywhere' }}>
         {searched === '' ? 'Showing all invoices' : `Results for “${searched}”`}
       </Text>
     </form>
@@ -120,14 +120,13 @@ export default function CharacterCounterSuffix() {
           onChange={(event) => setTitle(event.currentTarget.value)}
         />
         <Text
-          id={counterId}
-          size={2}
+          id={counterId} textStyle='body-sm'
           style={{ paddingInlineEnd: 'var(--spacing-6)', whiteSpace: 'nowrap', color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}
         >
           {remaining} left
         </Text>
       </TextField>
-      <Text size={2} style={{ color: 'var(--label-secondary)', overflowWrap: 'anywhere' }}>
+      <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)', overflowWrap: 'anywhere' }}>
         Calendar preview: {title.trim() === '' ? 'Untitled meeting' : title.trim()}
       </Text>
     </div>
@@ -176,7 +175,7 @@ export default function SubdomainPrefixSuffix() {
     <div style={{ display: 'grid', gap: 'var(--spacing-3)', width: '100%' }}>
       <Label htmlFor={id}>Workspace address</Label>
       <TextField>
-        <Text size={3} aria-hidden style={{ ...affixStyle, paddingInlineStart: 'var(--spacing-6)' }}>https://</Text>
+        <Text textStyle='body' aria-hidden style={{ ...affixStyle, paddingInlineStart: 'var(--spacing-6)' }}>https://</Text>
         <TextFieldInput
           id={id}
           name='subdomain'
@@ -186,7 +185,7 @@ export default function SubdomainPrefixSuffix() {
           onChange={(event) => onChange(event.currentTarget.value)}
           style={{ minWidth: 0, paddingInline: 'var(--spacing-1)' }}
         />
-        <Text size={3} aria-hidden style={{ ...affixStyle, paddingInlineEnd: 'var(--spacing-6)' }}>.vega.app</Text>
+        <Text textStyle='body' aria-hidden style={{ ...affixStyle, paddingInlineEnd: 'var(--spacing-6)' }}>.vega.app</Text>
       </TextField>
       <HelperText id={hintId} style={{ overflowWrap: 'anywhere' }}>
         Lowercase letters, digits and hyphens. Full address: https://{subdomain === '' ? '…' : subdomain}.vega.app

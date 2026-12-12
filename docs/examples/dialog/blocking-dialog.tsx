@@ -25,8 +25,8 @@ export default function BlockingDialog() {
           aria-describedby={descriptionId}
           onClose={(event) => setChoice(event.currentTarget.returnValue)}
         >
-          <Heading id={titleId} as='h2' size={4} fontWeight={600}>Your session is about to expire</Heading>
-          <Text id={descriptionId} size={3} style={{ display: 'block', marginBlockStart: 'var(--spacing-4)', color: 'var(--label-secondary)' }}>
+          <Heading id={titleId} as='h2' textStyle='title'>Your session is about to expire</Heading>
+          <Text id={descriptionId} textStyle='body' style={{ display: 'block', marginBlockStart: 'var(--spacing-4)', color: 'var(--label-secondary)' }}>
             You have been inactive for 25 minutes. Unsaved changes in the editor will be lost when you sign out.
           </Text>
           <form method='dialog' style={{ display: 'flex', justifyContent: 'flex-end', gap: 'var(--spacing-4)', marginBlockStart: 'var(--spacing-12)' }}>
@@ -35,7 +35,7 @@ export default function BlockingDialog() {
           </form>
         </DialogContent>
       </Dialog>
-      <Text size={2} style={{ color: 'var(--label-secondary)', minHeight: '1lh' }}>{choice ? `returnValue: ${choice}` : ''}</Text>
+      <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)', minHeight: '1lh' }}>{choice ? `returnValue: ${choice}` : ''}</Text>
     </div>
   );
 }

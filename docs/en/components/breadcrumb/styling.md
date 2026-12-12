@@ -20,7 +20,7 @@ There are no dedicated `--breadcrumb-*` public variables. The links take their c
 
 ### `Breadcrumb`
 
-The `<nav>` sets the font, and `font-size` from `size` through `data-size`: `--font-size-1` for `xs` up to `--font-size-5` for `xl`.
+The `<nav>` sets the font, and the text size from `size` through `data-size`: the `caption` style for `xs`, `body-sm` for `sm`, `body` for `md` and `body-lg` for `lg` and `xl`, size and line height only.
 
 ### `BreadcrumbList`
 

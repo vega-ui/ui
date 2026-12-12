@@ -55,7 +55,7 @@ export default function GalleryInDialog() {
       <Dialog open={open} onChangeOpen={setOpen}>
         <DialogContent aria-labelledby='apartment-gallery-title' style={{ display: 'grid', gap: 'var(--spacing-8)' }}>
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--spacing-8)' }}>
-            <Heading as='h2' size={5} id='apartment-gallery-title'>Apartment 4B</Heading>
+            <Heading as='h2' textStyle='title-lg' id='apartment-gallery-title'>Apartment 4B</Heading>
             <DialogClose asChild>
               <Button
                 square
@@ -78,8 +78,8 @@ export default function GalleryInDialog() {
           >
             {rooms.map((room, index) => (
               <SnapScrollerContent key={room.name} index={index} style={slideStyle}>
-                <Text size={3} fontWeight={500}>{room.name}</Text>
-                <Text size={2} style={{ color: 'var(--label-secondary)' }}>{room.area}</Text>
+                <Text textStyle='label-lg'>{room.name}</Text>
+                <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>{room.area}</Text>
               </SnapScrollerContent>
             ))}
           </SnapScroller>
@@ -94,7 +94,7 @@ export default function GalleryInDialog() {
             >
               <Icon><ChevronLeftIcon /></Icon>
             </Button>
-            <Text size={2} style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>{current + 1} / {rooms.length}</Text>
+            <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>{current + 1} / {rooms.length}</Text>
             <Button
               square
               aria-label='Next room'

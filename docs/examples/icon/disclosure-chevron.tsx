@@ -22,7 +22,7 @@ export default function DisclosureChevron() {
         </Icon>
       </Button>
       <div id='shipping-details' hidden={!expanded}>
-        <Text size={3} style={{ color: 'var(--label-secondary)' }}>Ships in 2–3 business days from Berlin. Free returns within 30 days.</Text>
+        <Text textStyle='body' style={{ color: 'var(--label-secondary)' }}>Ships in 2–3 business days from Berlin. Free returns within 30 days.</Text>
       </div>
     </div>
   );

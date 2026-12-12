@@ -41,10 +41,10 @@ export default function RichOptionContent() {
               style={{ height: 'auto', paddingBlock: 'var(--spacing-6)' }}
             >
               <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--spacing-1)' }}>
-                <Text size={3} fontWeight={500}>
+                <Text textStyle='label-lg'>
                   {item.name} · {item.price}
                 </Text>
-                <Text size={2} style={{ opacity: 0.75 }}>{item.description}</Text>
+                <Text textStyle='body-sm' style={{ opacity: 0.75 }}>{item.description}</Text>
               </div>
             </SelectOption>
           ))}

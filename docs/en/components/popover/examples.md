@@ -26,8 +26,8 @@ export default function AnchoredUserMenu() {
       <PopoverContent role='dialog' aria-label='Account' style={{ padding: 'var(--spacing-2)' }}>
         <div style={{ display: 'grid', gap: 'var(--spacing-1)', minWidth: 220 }}>
           <div style={{ display: 'grid', paddingInline: 'var(--spacing-6)', paddingBlock: 'var(--spacing-4)' }}>
-            <Text size={3} fontWeight={600}>Maria Chen</Text>
-            <Text size={2} style={{ color: 'var(--label-secondary)' }}>maria@northwind.dev</Text>
+            <Text textStyle='title-sm'>Maria Chen</Text>
+            <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>maria@northwind.dev</Text>
           </div>
           <Separator />
           <Button asChild variant='secondary' appearance='transparent' style={{ justifyContent: 'flex-start' }}>
@@ -106,18 +106,18 @@ export default function ControlledOpenState() {
         </PopoverTrigger>
         <PopoverContent role='dialog' aria-labelledby={titleId}>
           <div style={{ display: 'grid', gap: 'var(--spacing-8)', width: 280 }}>
-            <Heading id={titleId} as='h3' size={5} fontWeight={600}>Notifications</Heading>
+            <Heading id={titleId} as='h3'>Notifications</Heading>
             {notifications.map((item) => (
               <div key={item.id} style={{ display: 'grid', gap: 'var(--spacing-1)' }}>
-                <Text size={3}>{item.text}</Text>
-                <Text size={2} style={{ color: 'var(--label-secondary)' }}>{item.time}</Text>
+                <Text textStyle='body'>{item.text}</Text>
+                <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>{item.time}</Text>
               </div>
             ))}
           </div>
         </PopoverContent>
       </Popover>
-      {unread > 0 && <Badge variant='info' size='sm'>{unread} new</Badge>}
-      <Text size={2} style={{ marginInlineStart: 'auto', color: 'var(--label-secondary)' }}>Popover is {open ? 'open' : 'closed'}</Text>
+      {unread > 0 && <Badge variant='info'>{unread} new</Badge>}
+      <Text textStyle='body-sm' style={{ marginInlineStart: 'auto', color: 'var(--label-secondary)' }}>Popover is {open ? 'open' : 'closed'}</Text>
     </div>
   );
 }
@@ -168,7 +168,7 @@ export default function MenuClosesOnSelect() {
           </div>
         </PopoverContent>
       </Popover>
-      <Text size={2} style={{ minHeight: '1lh', color: 'var(--label-secondary)' }}>{last ? `Last action: ${last}` : ''}</Text>
+      <Text textStyle='body-sm' style={{ minHeight: '1lh', color: 'var(--label-secondary)' }}>{last ? `Last action: ${last}` : ''}</Text>
     </div>
   );
 }
@@ -233,13 +233,13 @@ export default function DestructiveConfirmInAPopover() {
           }}
         >
           <div style={{ display: 'grid', gap: 'var(--spacing-1)', minWidth: 0 }}>
-            <Text size={3} fontWeight={500}>{comment.author}</Text>
-            <Text size={3} style={{ color: 'var(--label-secondary)' }}>{comment.text}</Text>
+            <Text textStyle='label-lg'>{comment.author}</Text>
+            <Text textStyle='body' style={{ color: 'var(--label-secondary)' }}>{comment.text}</Text>
           </div>
           <DeleteComment onDelete={() => setComments(comments.filter((item) => item.id !== comment.id))} />
         </div>
       ))}
-      {comments.length === 0 && <Text size={3} style={{ paddingBlock: 'var(--spacing-6)', color: 'var(--label-secondary)' }}>No comments yet.</Text>}
+      {comments.length === 0 && <Text textStyle='body' style={{ paddingBlock: 'var(--spacing-6)', color: 'var(--label-secondary)' }}>No comments yet.</Text>}
     </div>
   );
 }
@@ -254,7 +254,7 @@ function DeleteComment({ onDelete }: { onDelete: () => void }) {
       </PopoverTrigger>
       <PopoverContent role='dialog' aria-labelledby={textId}>
         <div style={{ display: 'grid', gap: 'var(--spacing-8)', maxWidth: 240 }}>
-          <Text id={textId} size={3}>Delete this comment? It cannot be restored.</Text>
+          <Text id={textId} textStyle='body'>Delete this comment? It cannot be restored.</Text>
           <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 'var(--spacing-4)' }}>
             <PopoverClose asChild>
               <Button size='sm' variant='secondary' appearance='ghost' autoFocus>Keep</Button>
@@ -311,7 +311,7 @@ export default function InlineRenameFlow() {
       <PopoverContent role='dialog' aria-labelledby={titleId}>
         <form onSubmit={onSubmit} style={{ display: 'grid', width: 260 }}>
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--spacing-8)' }}>
-            <Heading id={titleId} as='h3' size={5} fontWeight={600}>Rename document</Heading>
+            <Heading id={titleId} as='h3'>Rename document</Heading>
             <Button
               square
               aria-label='Close'
@@ -387,7 +387,7 @@ export default function ScrollContainer() {
     >
       {members.map((member) => (
         <li key={member.id} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--spacing-6)', paddingInline: 'var(--spacing-8)', paddingBlock: 'var(--spacing-3)' }}>
-          <Text size={3}>{member.name}</Text>
+          <Text textStyle='body'>{member.name}</Text>
           <Popover placement='bottom-end'>
             <PopoverTrigger asChild>
               <Button square aria-label={`Details for ${member.name}`} size='sm' variant='secondary' appearance='ghost'>
@@ -396,8 +396,8 @@ export default function ScrollContainer() {
             </PopoverTrigger>
             <PopoverContent role='dialog' aria-label={`${member.name} details`}>
               <div style={{ display: 'grid', gap: 'var(--spacing-1)', minWidth: 180 }}>
-                <Text size={3} fontWeight={600}>{member.name}</Text>
-                <Text size={2} style={{ color: 'var(--label-secondary)' }}>{member.role} · last seen {member.lastSeen}</Text>
+                <Text textStyle='title-sm'>{member.name}</Text>
+                <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>{member.role} · last seen {member.lastSeen}</Text>
               </div>
             </PopoverContent>
           </Popover>
@@ -456,7 +456,7 @@ export default function FiltersAnchoredToASearchField() {
             <PopoverTrigger asChild>
               <Button
                 square
-                size='xs'
+                size='sm'
                 variant='secondary'
                 appearance='transparent'
                 aria-label={`Filters, ${applied.length} applied`}
@@ -470,7 +470,7 @@ export default function FiltersAnchoredToASearchField() {
         <PopoverContent role='dialog' aria-labelledby={titleId}>
           <div style={{ display: 'grid', gap: 'var(--spacing-8)', minWidth: 240 }}>
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--spacing-8)' }}>
-              <Text id={titleId} size={3} fontWeight={600}>Status</Text>
+              <Text id={titleId} textStyle='title-sm'>Status</Text>
               <PopoverClose asChild>
                 <Button square aria-label='Close' variant='secondary' appearance='ghost' style={closeButton}>
                   <Icon size='xs'><XIcon strokeWidth={2.5} /></Icon>
@@ -490,16 +490,16 @@ export default function FiltersAnchoredToASearchField() {
             </div>
             <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 'var(--spacing-4)' }}>
               <PopoverClose asChild>
-                <Button size='xs' variant='secondary' appearance='ghost'>Cancel</Button>
+                <Button size='sm' variant='secondary' appearance='ghost'>Cancel</Button>
               </PopoverClose>
               <PopoverClose asChild>
-                <Button size='xs' onClick={() => setApplied(draft)}>Apply</Button>
+                <Button size='sm' onClick={() => setApplied(draft)}>Apply</Button>
               </PopoverClose>
             </div>
           </div>
         </PopoverContent>
       </Popover>
-      <Text size={2} style={{ color: 'var(--label-secondary)' }}>
+      <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>
         {applied.length > 0 ? `Showing: ${applied.join(', ')}` : 'Showing all pull requests'}
       </Text>
     </div>
@@ -608,7 +608,7 @@ export default function LinkError() {
           </form>
         </PopoverContent>
       </Popover>
-      <Text size={2} style={{ minWidth: 0, color: 'var(--label-secondary)', overflowWrap: 'anywhere' }}>{href ? `Linked to ${href}` : 'No link yet'}</Text>
+      <Text textStyle='body-sm' style={{ minWidth: 0, color: 'var(--label-secondary)', overflowWrap: 'anywhere' }}>{href ? `Linked to ${href}` : 'No link yet'}</Text>
     </div>
   );
 }
@@ -705,7 +705,7 @@ export default function DisabledTrigger() {
           </PopoverContent>
         </Popover>
         {none && <HelperText id={hintId}>Select at least one file.</HelperText>}
-        {!none && <Text size={2} role='status' style={{ color: 'var(--label-secondary)' }}>{status}</Text>}
+        {!none && <Text textStyle='body-sm' role='status' style={{ color: 'var(--label-secondary)' }}>{status}</Text>}
       </div>
     </div>
   );
@@ -748,7 +748,7 @@ export default function NestedPopover() {
       </PopoverTrigger>
       <PopoverContent role='dialog' aria-label='Filters'>
         <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--spacing-6)' }}>
-          <Text size={3}>Label</Text>
+          <Text textStyle='body'>Label</Text>
           <Popover placement='right-start' open={labelOpen} onChangeOpen={setLabelOpen}>
             <PopoverTrigger asChild>
               <Button size='sm' variant='secondary' appearance='ghost'>{label}</Button>
@@ -803,8 +803,8 @@ export default function LongContent() {
       </PopoverTrigger>
       <PopoverContent role='dialog' aria-label='Webhook URL'>
         <div style={{ display: 'grid', gap: 'var(--spacing-2)', maxWidth: 'min(320px, calc(100vw - 48px))' }}>
-          <Text size={2} style={{ color: 'var(--label-secondary)' }}>Events are sent to</Text>
-          <Text size={3} style={{ overflowWrap: 'anywhere', fontFamily: 'monospace' }}>{webhook}</Text>
+          <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>Events are sent to</Text>
+          <Text textStyle='body' style={{ overflowWrap: 'anywhere', fontFamily: 'monospace' }}>{webhook}</Text>
         </div>
       </PopoverContent>
     </Popover>

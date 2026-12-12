@@ -26,10 +26,10 @@ const Release = ({ release }: { release: ChangelogRelease }) => {
   return (
     <section aria-labelledby={release.id} className={styles.release}>
       <header className={styles.releaseHeader}>
-        <Heading as='h2' fontWeight={600} id={release.id} className={styles.version}>
+        <Heading as='h2' id={release.id} className={styles.version}>
           <a href={`#${release.id}`} className={styles.anchor}>{title}</a>
         </Heading>
-        <Badge size='sm' variant={BADGE_VARIANTS[release.type]} appearance={release.breaking ? 'fill' : 'ghost'}>{t.changelog.types[release.type]}</Badge>
+        <Badge variant={BADGE_VARIANTS[release.type]} appearance={release.breaking ? 'fill' : 'ghost'}>{t.changelog.types[release.type]}</Badge>
         {release.breaking && (
           <Text className={styles.breaking}>
             <Icon size='xs'><TriangleAlert /></Icon>
@@ -42,7 +42,7 @@ const Release = ({ release }: { release: ChangelogRelease }) => {
       {!release.dependenciesOnly && release.sections.length === 0 && <Text className={styles.note}>{t.changelog.empty}</Text>}
       {release.sections.map((section) => (
         <div key={section.type} className={styles.section}>
-          <Heading as='h3' fontWeight={600} className={styles.sectionTitle}>{t.changelog.sections[section.type]}</Heading>
+          <Heading as='h3' className={styles.sectionTitle}>{t.changelog.sections[section.type]}</Heading>
           <ul className={styles.entries}>
             {section.entries.map((entry, index) => (
               <li key={entry.commit ?? index} className={styles.entry}>
@@ -86,9 +86,9 @@ export const ChangelogView = ({ packages, footers, feed }: { packages: Changelog
       description={t.changelog.description}
       toc={toc}
       actions={(
-        <Button asChild size='xs' variant='secondary' appearance='ghost'>
+        <Button asChild size='sm' variant='secondary' appearance='ghost'>
           <a href={feed} type='application/atom+xml' aria-label={t.changelog.feedLabel}>
-            <Icon size='xs'><Rss /></Icon>
+            <Icon size='sm'><Rss /></Icon>
             {t.changelog.feed}
           </a>
         </Button>
@@ -96,7 +96,7 @@ export const ChangelogView = ({ packages, footers, feed }: { packages: Changelog
     >
       <div className={styles.switch}>
         <SegmentedControl
-          size='xs'
+          size='sm'
           variant='primary'
           name='changelog-package'
           aria-label={t.changelog.package}

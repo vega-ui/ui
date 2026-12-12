@@ -53,7 +53,7 @@ export default function ValidCompositionPatterns() {
 
   return (
     <section style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: 'var(--spacing-6)', width: '100%', maxWidth: 320 }}>
-      <Heading id={titleId} as='h3' size={4} fontWeight={600}>Tasks</Heading>
+      <Heading id={titleId} as='h3' textStyle='title'>Tasks</Heading>
       <Tree aria-labelledby={titleId} size='sm' defaultExpanded={['spring']} defaultValue='design-review'>
         <TreeItem value='spring' label='Spring release'>
           <TreeItemLabel>
@@ -61,7 +61,7 @@ export default function ValidCompositionPatterns() {
               <Icon width='1em' height='1em'><ChevronRightIcon /></Icon>
             </TreeItemTrigger>
             Spring release
-            <Text size={2} style={countStyle}>3</Text>
+            <Text textStyle='body-sm' style={countStyle}>3</Text>
           </TreeItemLabel>
           <TreeGroup>
             <TreeItem value='design-review'><TreeItemLabel>Design review</TreeItemLabel></TreeItem>
@@ -75,7 +75,7 @@ export default function ValidCompositionPatterns() {
               <Icon width='1em' height='1em'><ChevronRightIcon /></Icon>
             </TreeItemTrigger>
             Backlog
-            <Text size={2} style={countStyle}>1</Text>
+            <Text textStyle='body-sm' style={countStyle}>1</Text>
           </TreeItemLabel>
           <TreeGroup>
             <TreeItem value='dark-mode'><TreeItemLabel>Dark mode for charts</TreeItemLabel></TreeItem>

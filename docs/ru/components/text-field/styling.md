@@ -44,7 +44,7 @@
 ```tsx
 import { Button, TextField, TextFieldInput } from '@vega-ui/react';
 
-const SIZES = ['xs', 'sm', 'md', 'lg', 'xl'] as const;
+const SIZES = ['sm', 'md', 'lg'] as const;
 
 export default function FieldSizes() {
   return (

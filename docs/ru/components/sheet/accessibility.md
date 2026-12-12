@@ -40,7 +40,7 @@ export default function SheetWithHeadingAndCloseButton() {
       <SheetContent aria-labelledby={titleId} aria-describedby={descriptionId}>
         <SheetHandle aria-label='Resize sheet' />
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--spacing-8)' }}>
-          <Heading id={titleId} as='h2' size={4} fontWeight={600}>Share Blue Harbor Cafe</Heading>
+          <Heading id={titleId} as='h2' textStyle='title'>Share Blue Harbor Cafe</Heading>
           <SheetClose asChild>
             <Button
               square
@@ -53,7 +53,7 @@ export default function SheetWithHeadingAndCloseButton() {
             </Button>
           </SheetClose>
         </div>
-        <Text id={descriptionId} size={3} style={{ color: 'var(--label-secondary)' }}>12 Quay Street · Open until 22:00</Text>
+        <Text id={descriptionId} textStyle='body' style={{ color: 'var(--label-secondary)' }}>12 Quay Street · Open until 22:00</Text>
         <div style={{ display: 'grid', gap: 'var(--spacing-4)', marginBlockStart: 'var(--spacing-4)' }}>
           <Button variant='secondary' appearance='ghost' style={{ justifyContent: 'flex-start' }} onClick={copy}>
             <Icon size='sm'><CopyIcon /></Icon>
@@ -72,7 +72,7 @@ export default function SheetWithHeadingAndCloseButton() {
             </a>
           </Button>
         </div>
-        <Text size={2} role='status' style={{ minHeight: '1lh', color: 'var(--label-secondary)' }}>{copied ? 'The link is on your clipboard.' : ''}</Text>
+        <Text textStyle='body-sm' role='status' style={{ minHeight: '1lh', color: 'var(--label-secondary)' }}>{copied ? 'The link is on your clipboard.' : ''}</Text>
       </SheetContent>
     </Sheet>
   );

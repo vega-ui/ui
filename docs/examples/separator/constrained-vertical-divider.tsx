@@ -13,8 +13,8 @@ export default function ConstrainedVerticalDivider() {
         <div key={stat.label} style={{ display: 'flex', gap: 'var(--spacing-10)' }}>
           {index > 0 && <Separator orientation='vertical' style={{ height: 'auto', alignSelf: 'stretch' }} />}
           <div style={{ display: 'grid', gap: 'var(--spacing-1)' }}>
-            <Text size={2} style={{ color: 'var(--label-secondary)' }}>{stat.label}</Text>
-            <Text size={5} fontWeight={500} style={{ fontVariantNumeric: 'tabular-nums' }}>{stat.value}</Text>
+            <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>{stat.label}</Text>
+            <Text textStyle='title-lg' style={{ fontWeight: 500, fontVariantNumeric: 'tabular-nums' }}>{stat.value}</Text>
           </div>
         </div>
       ))}

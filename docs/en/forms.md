@@ -51,7 +51,7 @@ export default function ProfileFormSubmit() {
         <Button type='submit'>Save profile</Button>
         <Button type='reset' variant='secondary' appearance='ghost'>Reset</Button>
       </div>
-      <Text size={2} role='status' style={{ color: 'var(--label-secondary)', overflowWrap: 'anywhere' }}>{saved === '' ? '' : `Saved: ${saved}`}</Text>
+      <Text textStyle='body-sm' role='status' style={{ color: 'var(--label-secondary)', overflowWrap: 'anywhere' }}>{saved === '' ? '' : `Saved: ${saved}`}</Text>
     </form>
   );
 }
@@ -142,7 +142,7 @@ export default function NativeFormParticipation() {
       </div>
       <Button type='submit' style={{ alignSelf: 'flex-end', marginBlockStart: 'var(--spacing-4)' }}>Continue to payment</Button>
       {submitted && (
-        <Text size={2} style={{ color: 'var(--label-secondary)' }}>
+        <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>
           Submitted: {submitted}
         </Text>
       )}

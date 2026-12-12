@@ -32,7 +32,7 @@ export default function QuarterSelectorInABillingFlow() {
   return (
     <form onSubmit={onSubmit} onReset={onReset} style={{ display: 'grid', gap: 'var(--spacing-12)', width: '100%', maxWidth: 280 }}>
       <div style={{ display: 'grid', gap: 'var(--spacing-3)' }}>
-        <Text id='invoice-period-label' fontWeight={500}>Invoice period</Text>
+        <Text id='invoice-period-label' style={{ fontWeight: 500 }}>Invoice period</Text>
         <Grid
           aria-labelledby='invoice-period-label'
           aria-describedby='invoice-period-hint'
@@ -60,7 +60,7 @@ export default function QuarterSelectorInABillingFlow() {
         <Button type='reset' variant='secondary' appearance='ghost'>Reset</Button>
         <Button type='submit'>Export invoices</Button>
       </div>
-      {result && <Text size={2} style={{ color: 'var(--label-secondary)' }}>{result}</Text>}
+      {result && <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>{result}</Text>}
     </form>
   );
 }

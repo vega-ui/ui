@@ -40,11 +40,9 @@ Flex-колонка с тем же `gap: var(--spacing-3)`, что и у спи�
 
 `size` на списке задаёт `--option-height` и шрифтовую шкалу всех строк, а `size` на варианте его переопределяет:
 
-- `xs`: `var(--spacing-16)`
-- `sm`: `var(--spacing-18)`
-- `md`: `var(--spacing-21)`, по умолчанию
-- `lg`: `var(--spacing-24)`
-- `xl`: `var(--spacing-26)`
+- `sm`: `var(--control-sm-height)`
+- `md`: `var(--control-md-height)`, по умолчанию
+- `lg`: `var(--control-lg-height)`
 
 Высота фиксированная, поэтому строкам с двумя строками содержимого нужен `height: 'auto'`.
 
@@ -133,7 +131,7 @@ export default function ManyOptions() {
           </ListboxOption>
         ))}
       </Listbox>
-      <Text size={2} style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>{build === null ? 'No build selected.' : `Build ${build} will be deployed to staging.`}</Text>
+      <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>{build === null ? 'No build selected.' : `Build ${build} will be deployed to staging.`}</Text>
     </div>
   );
 }
@@ -173,7 +171,7 @@ export default function SeveralChoices() {
         ))}
       </Listbox>
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--spacing-4)' }}>
-        <Text size={2} style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>
+        <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>
           {selected.length} selected · +${total.toFixed(2)}
         </Text>
         <Button size='sm' variant='secondary' appearance='ghost' disabled={selected.length === 0} onClick={() => setSelected([])}>

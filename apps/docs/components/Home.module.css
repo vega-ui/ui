@@ -37,7 +37,7 @@
 }
 
 .tagline {
-    --t-color: var(--site-text);
+    color: var(--site-text);
     font-size: var(--site-title-1-size);
     line-height: var(--site-title-1-leading);
     font-weight: 600;
@@ -46,7 +46,7 @@
 }
 
 .lead {
-    --t-color: var(--site-muted);
+    color: var(--site-muted);
     max-width: 44ch;
     font-size: var(--site-body-size);
     line-height: var(--site-body-leading);

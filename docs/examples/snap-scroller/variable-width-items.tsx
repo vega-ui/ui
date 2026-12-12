@@ -33,11 +33,11 @@ export default function VariableWidthItems() {
               whiteSpace: 'nowrap',
             }}
           >
-            <Text size={2}>{name}</Text>
+            <Text textStyle='body-sm'>{name}</Text>
           </SnapScrollerContent>
         ))}
       </SnapScroller>
-      <Text size={2} style={{ color: 'var(--label-secondary)' }}>Committed item: {collections[committed]}</Text>
+      <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>Committed item: {collections[committed]}</Text>
     </div>
   );
 }

@@ -29,7 +29,7 @@ export default function ErrorDetailsDialog() {
       </DialogTrigger>
       <DialogContent aria-labelledby='export-error-title' aria-describedby='export-error-description' style={{ maxWidth: 480 }}>
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--spacing-8)' }}>
-          <Heading id='export-error-title' as='h2' size={4} fontWeight={600}>Export failed</Heading>
+          <Heading id='export-error-title' as='h2' textStyle='title'>Export failed</Heading>
           <DialogClose asChild>
             <Button
               square
@@ -42,7 +42,7 @@ export default function ErrorDetailsDialog() {
             </Button>
           </DialogClose>
         </div>
-        <Text id='export-error-description' size={3} asChild>
+        <Text id='export-error-description' textStyle='body' asChild>
           <p style={{ marginBlock: 'var(--spacing-4) var(--spacing-6)', color: 'var(--label-secondary)' }}>The CSV export of 48 210 rows did not finish. Try again with a shorter date range.</p>
         </Text>
         <Collapsible>

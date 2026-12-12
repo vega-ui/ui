@@ -165,7 +165,7 @@ const FeatureValue = ({ value }: { value: string }) => {
     );
   }
 
-  return <Text size={2} style={amount}>{value}</Text>;
+  return <Text textStyle='body-sm' style={amount}>{value}</Text>;
 };
 
 export default function Pricing() {
@@ -225,8 +225,8 @@ export default function Pricing() {
     <div className='pricing' style={{ display: 'grid', gap: 'var(--spacing-24)', width: '100%', maxWidth: 960, marginInline: 'auto' }}>
       <header style={{ display: 'grid', justifyItems: 'center', gap: 'var(--spacing-10)', textAlign: 'center' }}>
         <div style={{ display: 'grid', gap: 'var(--spacing-3)', maxWidth: 560 }}>
-          <Heading as='h1' size={8} fontWeight={700}>Plans that grow with your team</Heading>
-          <Text size={4} style={secondary}>Start free, then pay per seat as you add people. Every paid plan comes with a 14-day trial.</Text>
+          <Heading as='h1' textStyle='heading-lg'>Plans that grow with your team</Heading>
+          <Text textStyle='body-lg' style={secondary}>Start free, then pay per seat as you add people. Every paid plan comes with a 14-day trial.</Text>
         </div>
         <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'center', gap: 'var(--spacing-4)' }}>
           <SegmentedControl
@@ -246,7 +246,7 @@ export default function Pricing() {
             </SegmentedControlItem>
             <SegmentedControlIndicator />
           </SegmentedControl>
-          <Badge id={`${id}-save`} size='sm' variant='success'>Save 20%</Badge>
+          <Badge id={`${id}-save`} variant='success'>Save 20%</Badge>
         </div>
       </header>
 
@@ -274,22 +274,22 @@ export default function Pricing() {
             >
               <div style={{ display: 'grid', gap: 'var(--spacing-2)' }}>
                 <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--spacing-4)' }}>
-                  <Heading id={`${id}-${plan.id}`} as='h2' size={5} fontWeight={600}>{plan.title}</Heading>
-                  {popular && <Badge size='sm' variant='info'>Most popular</Badge>}
+                  <Heading id={`${id}-${plan.id}`} as='h2' textStyle='title-lg'>{plan.title}</Heading>
+                  {popular && <Badge variant='info'>Most popular</Badge>}
                 </div>
-                <Text size={2} style={secondary}>{plan.description}</Text>
+                <Text textStyle='body-sm' style={secondary}>{plan.description}</Text>
               </div>
               <div style={{ display: 'grid', gap: 'var(--spacing-1)' }}>
                 <span style={{ display: 'flex', alignItems: 'baseline', gap: 'var(--spacing-3)' }}>
-                  <Text size={8} fontWeight={700} style={amount}>{currency.format(price(plan))}</Text>
-                  <Text size={2} style={secondary}>per seat / mo</Text>
+                  <Text textStyle='heading-lg' style={{ ...amount }}>{currency.format(price(plan))}</Text>
+                  <Text textStyle='body-sm' style={secondary}>per seat / mo</Text>
                 </span>
-                <Text size={2} style={{ ...secondary, fontVariantNumeric: 'tabular-nums' }}>
+                <Text textStyle='body-sm' style={{ ...secondary, fontVariantNumeric: 'tabular-nums' }}>
                   {plan.monthly === 0 ? 'Free forever' : cycle === 'yearly' ? `Billed yearly, ${currency.format(plan.yearly * 12)} per seat` : 'Billed monthly'}
                 </Text>
               </div>
               <Button
-                size='xs'
+                size='sm'
                 variant={popular ? undefined : 'secondary'}
                 appearance={popular ? undefined : 'ghost'}
                 aria-describedby={`${id}-${plan.id}`} style={{ width: '100%' }}
@@ -301,7 +301,7 @@ export default function Pricing() {
                 {plan.features.map((feature) => (
                   <li key={feature} style={{ display: 'flex', alignItems: 'flex-start', gap: 'var(--spacing-4)' }}>
                     <Icon size='sm' aria-hidden='true' style={{ flexShrink: 0, marginBlockStart: 'var(--spacing-1)', color: 'var(--color-primary-500)' }}><CheckIcon /></Icon>
-                    <Text size={3}>{feature}</Text>
+                    <Text textStyle='body'>{feature}</Text>
                   </li>
                 ))}
               </ul>
@@ -312,8 +312,8 @@ export default function Pricing() {
 
       <Card aria-labelledby={`${id}-calc`} style={{ gap: 'var(--spacing-12)', minWidth: 0 }}>
         <div style={{ display: 'grid', gap: 'var(--spacing-2)' }}>
-          <Heading id={`${id}-calc`} as='h2' size={5} fontWeight={600}>Estimate your cost</Heading>
-          <Text size={2} style={secondary}>{`Prices ${cycle === 'yearly' ? 'billed yearly' : 'billed monthly'}, before tax.`}</Text>
+          <Heading id={`${id}-calc`} as='h2' textStyle='title-lg'>Estimate your cost</Heading>
+          <Text textStyle='body-sm' style={secondary}>{`Prices ${cycle === 'yearly' ? 'billed yearly' : 'billed monthly'}, before tax.`}</Text>
         </div>
         <div className='pricingCalculator'>
           <div style={field}>
@@ -331,10 +331,10 @@ export default function Pricing() {
 
               return (
                 <div key={plan.id} className='pricingEstimate'>
-                  <dt><Text size={2} fontWeight={500} style={secondary}>{plan.title}</Text></dt>
+                  <dt><Text textStyle='label' style={{ ...secondary }}>{plan.title}</Text></dt>
                   <dd style={{ display: 'grid', gap: 'var(--spacing-1)', margin: 0 }}>
-                    <Text size={5} fontWeight={700} style={amount}>{estimate.main}</Text>
-                    <Text size={1} style={{ ...secondary, fontVariantNumeric: 'tabular-nums' }}>{estimate.note}</Text>
+                    <Text textStyle='title-lg' style={{ ...amount }}>{estimate.main}</Text>
+                    <Text textStyle='caption' style={{ ...secondary, fontVariantNumeric: 'tabular-nums' }}>{estimate.note}</Text>
                   </dd>
                 </div>
               );
@@ -344,7 +344,7 @@ export default function Pricing() {
       </Card>
 
       <section aria-labelledby={`${id}-compare`} style={{ display: 'grid', gap: 'var(--spacing-8)' }}>
-        <Heading id={`${id}-compare`} as='h2' size={6} fontWeight={700}>Compare plans</Heading>
+        <Heading id={`${id}-compare`} as='h2'>Compare plans</Heading>
         <div role='region' aria-labelledby={`${id}-compare`} tabIndex={0} className='pricingTableScroll'>
           <Table style={{ width: '100%' }} className='pricingTable'>
             <TableHead>
@@ -377,7 +377,7 @@ export default function Pricing() {
       </section>
 
       <section aria-labelledby={`${id}-faq`} className='pricingFaq'>
-        <Heading id={`${id}-faq`} as='h2' size={6} fontWeight={700}>Questions</Heading>
+        <Heading id={`${id}-faq`} as='h2'>Questions</Heading>
         <Accordion>
           {questions.map((item, index) => (
             <AccordionItem key={item.value} value={item.value}>
@@ -388,7 +388,7 @@ export default function Pricing() {
                 </AccordionTrigger>
               </AccordionHeader>
               <AccordionContent>
-                <Text size={3} style={secondary}>{item.answer}</Text>
+                <Text textStyle='body' style={secondary}>{item.answer}</Text>
               </AccordionContent>
               {index < questions.length - 1 && <Separator />}
             </AccordionItem>
@@ -398,18 +398,18 @@ export default function Pricing() {
 
       <Card aria-labelledby={`${id}-enterprise`} className='pricingEnterprise'>
         <div style={{ display: 'grid', gap: 'var(--spacing-2)', flex: '999 1 320px', minWidth: 0 }}>
-          <Heading id={`${id}-enterprise`} as='h2' size={5} fontWeight={600}>Enterprise</Heading>
-          <Text size={3} style={secondary}>{`More than ${MAX_SEATS} seats, a custom contract, data residency or an uptime SLA? Let’s talk.`}</Text>
+          <Heading id={`${id}-enterprise`} as='h2' textStyle='title-lg'>Enterprise</Heading>
+          <Text textStyle='body' style={secondary}>{`More than ${MAX_SEATS} seats, a custom contract, data residency or an uptime SLA? Let’s talk.`}</Text>
         </div>
         <Dialog open={contactOpen} onChangeOpen={changeContactOpen}>
           <DialogTrigger asChild>
-            <Button size='xs' style={{ flexShrink: 0 }}>Contact sales</Button>
+            <Button size='sm' style={{ flexShrink: 0 }}>Contact sales</Button>
           </DialogTrigger>
           <DialogContent aria-labelledby={`${id}-contact-title`}>
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--spacing-8)' }}>
-              <Heading id={`${id}-contact-title`} as='h2' size={4} fontWeight={600}>Contact sales</Heading>
+              <Heading id={`${id}-contact-title`} as='h2' textStyle='title'>Contact sales</Heading>
               <DialogClose asChild>
-                <Button square size='xs' aria-label='Close' variant='secondary' appearance='ghost' style={closeButton}>
+                <Button square size='sm' aria-label='Close' variant='secondary' appearance='ghost' style={closeButton}>
                   <Icon size='xs'><XIcon strokeWidth={2.5} /></Icon>
                 </Button>
               </DialogClose>
@@ -452,9 +452,9 @@ export default function Pricing() {
               </div>
               <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'flex-end', gap: 'var(--spacing-4)', marginBlockStart: 'var(--spacing-4)' }}>
                 <DialogClose asChild>
-                  <Button size='xs' type='button' variant='secondary' appearance='ghost'>Cancel</Button>
+                  <Button size='sm' type='button' variant='secondary' appearance='ghost'>Cancel</Button>
                 </DialogClose>
-                <Button size='xs' type='submit'>Send</Button>
+                <Button size='sm' type='submit'>Send</Button>
               </div>
             </form>
           </DialogContent>

@@ -18,16 +18,16 @@ function ReminderToast() {
   return (
     <Toast aria-labelledby={titleId} style={{ display: 'flex', alignItems: 'center', gap: 'var(--spacing-4)' }}>
       <div style={{ display: 'grid', flex: 1, minWidth: 0, paddingBlock: 'var(--spacing-2)' }}>
-        <Text id={titleId} size={2} fontWeight={500}>{content.title}</Text>
-        <Text size={2} style={{ color: 'var(--label-secondary)' }}>{content.time}</Text>
+        <Text id={titleId} textStyle='label'>{content.title}</Text>
+        <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>{content.time}</Text>
       </div>
       <ToastClose asChild>
-        <Button size='xs' variant='primary' appearance='ghost' style={{ flexShrink: 0 }}>Join</Button>
+        <Button size='sm' variant='primary' appearance='ghost' style={{ flexShrink: 0 }}>Join</Button>
       </ToastClose>
       <ToastClose asChild>
         <Button
           square
-          size='xs'
+          size='sm'
           aria-label='Dismiss'
           variant='secondary'
           appearance='ghost'
@@ -62,11 +62,11 @@ export default function Hotkey() {
   return (
     <>
       <div style={{ display: 'grid', justifyItems: 'center', gap: 'var(--spacing-4)' }}>
-        <Button size='xs' onClick={() => reminders.add({ title: 'Design review', time: 'Starts in 5 minutes' }, { timeout: 10000 })}>
+        <Button size='sm' onClick={() => reminders.add({ title: 'Design review', time: 'Starts in 5 minutes' }, { timeout: 10000 })}>
           Remind me
         </Button>
-        <Text size={2} style={{ color: 'var(--label-secondary)' }}>
-          Press <Kbd size={2}>F8</Kbd> to move to the newest notification
+        <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>
+          Press <Kbd textStyle='body-sm'>F8</Kbd> to move to the newest notification
         </Text>
       </div>
       <ToastRegion ref={region} queue={reminders} aria-label='Notifications, F8'>

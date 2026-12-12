@@ -1,1 +1,1 @@
-export type WheelPickerSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl' | (string & {})
+export type WheelPickerSize = 'sm' | 'md' | 'lg' | (string & {})

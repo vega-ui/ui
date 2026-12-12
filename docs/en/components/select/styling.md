@@ -39,9 +39,9 @@ Defined in `packages/ui/src/Select/style.module.css`:
 
 Default behavior:
 
-- `sm` maps `--select-size` to `var(--spacing-21)`
-- `md` maps `--select-size` to `var(--spacing-24)`
-- `lg` maps `--select-size` to `var(--spacing-27)`
+- `sm` maps `--select-size` to `var(--control-sm-height)`
+- `md` maps `--select-size` to `var(--control-md-height)`
+- `lg` maps `--select-size` to `var(--control-lg-height)`
 
 ### Combobox
 

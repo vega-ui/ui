@@ -127,7 +127,7 @@ export default function Recipe() {
 
 ## Варианты
 
-- Размеры: `xs`, `sm`, `md`, `lg`, `xl`
+- Размеры: `sm`, `md`, `lg`
 - Варианты: `primary`, `secondary`
 - Состояния: выбранный, невыбранный, отключённый
 

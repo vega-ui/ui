@@ -29,11 +29,9 @@
 
 Определены в `packages/ui/src/Combobox/style.module.css`. `size` задаёт `--combobox-size`:
 
-- `xs`: `var(--spacing-16)`
-- `sm`: `var(--spacing-18)`
-- `md`: `var(--spacing-21)`, по умолчанию
-- `lg`: `var(--spacing-24)`
-- `xl`: `var(--spacing-26)`
+- `sm`: `var(--control-sm-height)`
+- `md`: `var(--control-md-height)`, по умолчанию
+- `lg`: `var(--control-lg-height)`
 
 Тот же `size` задаёт высоту каждого `ListboxOption`. Высота поля берётся из `size` у `TextField`, поэтому задавайте обоим один и тот же токен.
 
@@ -47,7 +45,7 @@
 
 ### ComboboxIcon
 
-Размер иконки берётся из размера `TextField`: `xs` для полей `xs` и `sm`, `sm` для `md`, `md` для `lg` и `xl`. Его цвет — `var(--combobox-icon-color, var(--label-tertiary))`, и он переворачивается, пока список показан.
+Размер иконки берётся из размера `TextField`: `xs` для полей `sm`, `sm` для `md`, `md` для `lg`. Его цвет — `var(--combobox-icon-color, var(--label-tertiary))`, и он переворачивается, пока список показан.
 
 ### ListboxOption
 

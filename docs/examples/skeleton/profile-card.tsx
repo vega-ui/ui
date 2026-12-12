@@ -8,7 +8,7 @@ export default function ProfileCard() {
 
   return (
     <div style={{ display: 'grid', justifyItems: 'start', gap: 'var(--spacing-8)', width: '100%', maxWidth: 360 }}>
-      <Button size='xs' variant='secondary' appearance='transparent' onClick={() => setLoading(!loading)}>
+      <Button size='sm' variant='secondary' appearance='transparent' onClick={() => setLoading(!loading)}>
         {loading ? 'Show content' : 'Show placeholder'}
       </Button>
       <Card aria-busy={loading} style={{ width: '100%', gap: 'var(--spacing-8)' }}>
@@ -19,15 +19,15 @@ export default function ProfileCard() {
             </Avatar>
           </Skeleton>
           <div style={{ display: 'grid', gap: 'var(--spacing-1)' }}>
-            <Heading as='h3' size={4} fontWeight={600}>
+            <Heading as='h3' textStyle='title'>
               <Skeleton loading={loading}>Dana Whitfield</Skeleton>
             </Heading>
-            <Text size={2} style={{ color: 'var(--label-secondary)' }}>
+            <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>
               <Skeleton loading={loading}>Product designer</Skeleton>
             </Text>
           </div>
         </div>
-        <Text asChild size={3}>
+        <Text asChild textStyle='body'>
           <p style={{ margin: 0 }}>
             <Skeleton loading={loading}>
               Works on the design system and the onboarding flow. Usually answers within a day.

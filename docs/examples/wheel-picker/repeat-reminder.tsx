@@ -13,7 +13,7 @@ export default function RepeatReminder() {
 
   return (
     <div style={{ display: 'grid', justifyItems: 'center', gap: 'var(--spacing-6)', width: '100%' }}>
-      <Text id='repeat-label' size={3} fontWeight={600}>Water the plants</Text>
+      <Text id='repeat-label' textStyle='title-sm'>Water the plants</Text>
       <WheelPicker aria-labelledby='repeat-label'>
         <span style={{ alignSelf: 'center', paddingInlineEnd: 'var(--spacing-4)' }}>Every</span>
         <WheelPickerColumn aria-label='Amount' value={amount} onChangeValue={setAmount}>
@@ -23,7 +23,7 @@ export default function RepeatReminder() {
           {units.map((value) => <WheelPickerOption key={value} value={value}><WheelPickerFace>{value + plural}</WheelPickerFace></WheelPickerOption>)}
         </WheelPickerColumn>
       </WheelPicker>
-      <Text size={2} role='status' style={{ color: 'var(--label-secondary)' }}>
+      <Text textStyle='body-sm' role='status' style={{ color: 'var(--label-secondary)' }}>
         {amount === 1 ? `Reminds you every ${unit}` : `Reminds you every ${amount} ${unit}s`}
       </Text>
     </div>

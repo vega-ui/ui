@@ -72,7 +72,7 @@ export default function SelectRequiredError() {
         Cancel subscription
       </Button>
       {sent && (
-        <Text size={2} role='status' style={{ color: 'var(--label-secondary)', marginBlockStart: 'var(--spacing-4)' }}>
+        <Text textStyle='body-sm' role='status' style={{ color: 'var(--label-secondary)', marginBlockStart: 'var(--spacing-4)' }}>
           Your subscription ends on the last day of the billing period.
         </Text>
       )}

@@ -27,7 +27,7 @@ export default function MinimalComposition() {
       </DialogTrigger>
       <DialogContent aria-labelledby={titleId}>
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--spacing-8)' }}>
-          <Heading id={titleId} as='h2' size={4} fontWeight={600}>Leave Northwind Studio?</Heading>
+          <Heading id={titleId} as='h2' textStyle='title'>Leave Northwind Studio?</Heading>
           <DialogClose asChild>
             <Button
               square
@@ -40,7 +40,7 @@ export default function MinimalComposition() {
             </Button>
           </DialogClose>
         </div>
-        <Text size={3} style={{ display: 'block', marginBlockStart: 'var(--spacing-4)', color: 'var(--label-secondary)' }}>
+        <Text textStyle='body' style={{ display: 'block', marginBlockStart: 'var(--spacing-4)', color: 'var(--label-secondary)' }}>
           You will lose access to 14 projects until an admin invites you again.
         </Text>
         <form method='dialog' style={{ display: 'flex', justifyContent: 'flex-end', gap: 'var(--spacing-4)', marginBlockStart: 'var(--spacing-12)' }}>

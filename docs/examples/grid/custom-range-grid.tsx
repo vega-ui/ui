@@ -54,7 +54,7 @@ export default function CustomRangeGrid() {
           ))}
         </GridRowGroup>
       </Grid>
-      <Text size={2} style={{ color: 'var(--label-secondary)', contain: 'inline-size' }}>{describeWindow(maintenance)}</Text>
+      <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)', contain: 'inline-size' }}>{describeWindow(maintenance)}</Text>
     </div>
   );
 }

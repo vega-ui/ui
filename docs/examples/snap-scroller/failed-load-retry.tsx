@@ -48,8 +48,8 @@ export default function FailedLoadRetry() {
       >
         {reviews.map((review, index) => (
           <SnapScrollerContent key={review.author} index={index} style={slideStyle}>
-            <Text size={2}>{review.text}</Text>
-            <Text size={2} style={{ color: 'var(--label-secondary)' }}>{review.author}</Text>
+            <Text textStyle='body-sm'>{review.text}</Text>
+            <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>{review.author}</Text>
           </SnapScrollerContent>
         ))}
       </SnapScroller>
@@ -59,7 +59,7 @@ export default function FailedLoadRetry() {
   return (
     <div style={{ display: 'grid', gap: 'var(--spacing-6)', justifyItems: 'start', width: '100%' }}>
       {status === 'error' && (
-        <Text size={2} role='alert' style={{ '--t-color': 'var(--color-error)' } as CSSProperties}>
+        <Text textStyle='body-sm' role='alert' style={{ color: 'var(--color-error)' }}>
           Reviews could not be loaded. Check your connection and try again.
         </Text>
       )}
@@ -67,7 +67,7 @@ export default function FailedLoadRetry() {
         <Button size='sm' disabled={status === 'loading'} onClick={load}>
           {status === 'idle' ? 'Load reviews' : 'Retry'}
         </Button>
-        {status === 'loading' && <Text size={2} role='status' style={{ color: 'var(--label-secondary)' }}>Loading reviews…</Text>}
+        {status === 'loading' && <Text textStyle='body-sm' role='status' style={{ color: 'var(--label-secondary)' }}>Loading reviews…</Text>}
       </div>
     </div>
   );

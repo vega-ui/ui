@@ -39,7 +39,7 @@ export default function FiltersAnchoredToASearchField() {
             <PopoverTrigger asChild>
               <Button
                 square
-                size='xs'
+                size='sm'
                 variant='secondary'
                 appearance='transparent'
                 aria-label={`Filters, ${applied.length} applied`}
@@ -53,7 +53,7 @@ export default function FiltersAnchoredToASearchField() {
         <PopoverContent role='dialog' aria-labelledby={titleId}>
           <div style={{ display: 'grid', gap: 'var(--spacing-8)', minWidth: 240 }}>
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--spacing-8)' }}>
-              <Text id={titleId} size={3} fontWeight={600}>Status</Text>
+              <Text id={titleId} textStyle='title-sm'>Status</Text>
               <PopoverClose asChild>
                 <Button square aria-label='Close' variant='secondary' appearance='ghost' style={closeButton}>
                   <Icon size='xs'><XIcon strokeWidth={2.5} /></Icon>
@@ -73,16 +73,16 @@ export default function FiltersAnchoredToASearchField() {
             </div>
             <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 'var(--spacing-4)' }}>
               <PopoverClose asChild>
-                <Button size='xs' variant='secondary' appearance='ghost'>Cancel</Button>
+                <Button size='sm' variant='secondary' appearance='ghost'>Cancel</Button>
               </PopoverClose>
               <PopoverClose asChild>
-                <Button size='xs' onClick={() => setApplied(draft)}>Apply</Button>
+                <Button size='sm' onClick={() => setApplied(draft)}>Apply</Button>
               </PopoverClose>
             </div>
           </div>
         </PopoverContent>
       </Popover>
-      <Text size={2} style={{ color: 'var(--label-secondary)' }}>
+      <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>
         {applied.length > 0 ? `Showing: ${applied.join(', ')}` : 'Showing all pull requests'}
       </Text>
     </div>

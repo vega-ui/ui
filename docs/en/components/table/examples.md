@@ -398,7 +398,7 @@ export default function BillingTableInsideADialog() {
       </DialogTrigger>
       <DialogContent aria-labelledby={titleId} style={{ display: 'grid', gap: 'var(--spacing-8)' }}>
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--spacing-8)' }}>
-          <Heading id={titleId} as='h2' size={4} fontWeight={600}>October usage charges</Heading>
+          <Heading id={titleId} as='h2' textStyle='title'>October usage charges</Heading>
           <DialogClose asChild>
             <Button
               square
@@ -572,7 +572,7 @@ export default function VisuallySubduedArchivedRows() {
               <TableData>
                 <span style={{ display: 'inline-flex', alignItems: 'center', gap: 'var(--spacing-4)' }}>
                   {project.name}
-                  {project.archived && <Badge size='sm' appearance='surface'>Archived</Badge>}
+                  {project.archived && <Badge appearance='surface'>Archived</Badge>}
                 </span>
               </TableData>
               <TableData style={{ whiteSpace: 'nowrap' }}>{project.owner}</TableData>
@@ -648,7 +648,7 @@ export default function EmptyStateRowWhenDataIsUnavailable() {
               <TableRow>
                 <TableData colSpan={columns.length} style={{ textAlign: 'center' }}>
                   <div style={{ display: 'grid', gap: 'var(--spacing-6)', justifyItems: 'center', paddingBlock: 'var(--spacing-8)' }}>
-                    <Text size={2} style={{ color: 'var(--label-secondary)' }}>No customers match “{query}”.</Text>
+                    <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>No customers match “{query}”.</Text>
                     <Button size='sm' variant='secondary' appearance='ghost' onClick={() => setQuery('')}>Clear search</Button>
                   </div>
                 </TableData>
@@ -714,7 +714,7 @@ export default function ScrollableWideTable() {
 
   return (
     <div style={{ display: 'grid', gap: 'var(--spacing-3)', width: '100%' }}>
-      <Text id={captionId} size={2} fontWeight={500}>All orders ({rows.length})</Text>
+      <Text id={captionId} textStyle='label'>All orders ({rows.length})</Text>
       <div role='region' aria-labelledby={captionId} tabIndex={0} style={{ maxHeight: 320, overflow: 'auto', border: '1px solid var(--separator-opaque)', borderRadius: 'var(--radius-4)', background: 'var(--surface-primary)' }}>
         <Table style={{ borderStyle: 'hidden' }}>
           <TableHead>
@@ -827,7 +827,7 @@ export default function FlushEdgesWithoutExtraPadding() {
         Flush edges
       </Button>
       <Card appearance='outline' size='sm' style={{ width: '100%', maxWidth: 360 }}>
-        <Heading as='h3' size={4} fontWeight={600}>Subscription</Heading>
+        <Heading as='h3' textStyle='title'>Subscription</Heading>
         <Table className={flush ? 'flushEdges' : undefined} style={{ width: '100%' }}>
           <TableBody>
             {details.map(([label, value]) => (

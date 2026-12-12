@@ -18,7 +18,7 @@ export default function ControlledBrightness() {
       <div style={{ display: 'grid', gap: 'var(--spacing-3)' }}>
         <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', gap: 'var(--spacing-6)' }}>
           <Label htmlFor='screen-brightness'>Screen brightness</Label>
-          <Text size={3} aria-hidden style={{ fontVariantNumeric: 'tabular-nums' }}>{brightness}%</Text>
+          <Text textStyle='body' aria-hidden style={{ fontVariantNumeric: 'tabular-nums' }}>{brightness}%</Text>
         </div>
         <Slider value={brightness} onChangeValue={setBrightness}>
           <SliderTrack>

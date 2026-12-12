@@ -52,14 +52,14 @@ export default function ReschedulingInsideASheet() {
 
   return (
     <div style={{ display: 'grid', gap: 'var(--spacing-6)', justifyItems: 'center', width: '100%' }}>
-      <Text size={2} style={{ color: 'var(--label-secondary)', textAlign: 'center' }}>Appointment: <code>{appointment}</code></Text>
+      <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)', textAlign: 'center' }}>Appointment: <code>{appointment}</code></Text>
       <Sheet onChangeOpen={onChangeOpen}>
         <SheetTrigger asChild>
           <Button>Reschedule</Button>
         </SheetTrigger>
         <SheetContent aria-labelledby='reschedule-title'>
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--spacing-8)' }}>
-            <Heading id='reschedule-title' as='h2' size={4} fontWeight={600}>Reschedule appointment</Heading>
+            <Heading id='reschedule-title' as='h2' textStyle='title'>Reschedule appointment</Heading>
             <SheetClose asChild>
               <Button
                 square

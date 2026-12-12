@@ -23,7 +23,7 @@ const meta = {
   argTypes: {
     size: {
       control: 'radio',
-      options: ['xs', 'sm', 'md', 'lg', 'xl'],
+      options: ['sm', 'md', 'lg'],
     },
     selected: {
       control: 'boolean',
@@ -43,7 +43,7 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-const sizes: OptionProps['size'][] = ['xs', 'sm', 'md', 'lg', 'xl'];
+const sizes: OptionProps['size'][] = ['sm', 'md', 'lg'];
 const rows = [false, true].flatMap((selected) => [false, true].flatMap((active) => [false, true].map((disabled) => ({ selected, active, disabled }))));
 
 export const Playground: Story = {};

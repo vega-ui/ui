@@ -14,7 +14,7 @@ export default function Dismissible() {
 
   return (
     <section aria-labelledby='billing-heading' style={{ display: 'grid', gap: 'var(--spacing-6)', width: '100%', maxWidth: 560 }}>
-      <Heading ref={headingRef} id='billing-heading' as='h2' size={4} fontWeight={600} tabIndex={-1}>Billing</Heading>
+      <Heading ref={headingRef} id='billing-heading' as='h2' textStyle='title' tabIndex={-1}>Billing</Heading>
       {visible && (
         <Alert variant='info'>
           <AlertIcon><InfoIcon /></AlertIcon>

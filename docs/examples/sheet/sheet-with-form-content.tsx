@@ -38,7 +38,7 @@ export default function SheetWithFormContent() {
         <SheetContent aria-labelledby={titleId}>
           <SheetHandle aria-label='Resize sheet' />
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--spacing-8)' }}>
-            <Heading id={titleId} as='h2' size={4} fontWeight={600}>How was your delivery?</Heading>
+            <Heading id={titleId} as='h2' textStyle='title'>How was your delivery?</Heading>
             <SheetClose asChild>
               <Button
                 square
@@ -66,7 +66,7 @@ export default function SheetWithFormContent() {
           </form>
         </SheetContent>
       </Sheet>
-      <Text size={2} style={{ minHeight: '1lh', textAlign: 'center', overflowWrap: 'anywhere', color: 'var(--label-secondary)' }}>{summary ? `Sent: ${summary}` : ''}</Text>
+      <Text textStyle='body-sm' style={{ minHeight: '1lh', textAlign: 'center', overflowWrap: 'anywhere', color: 'var(--label-secondary)' }}>{summary ? `Sent: ${summary}` : ''}</Text>
     </div>
   );
 }

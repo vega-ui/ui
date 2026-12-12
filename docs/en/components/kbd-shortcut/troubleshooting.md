@@ -4,7 +4,7 @@
 
 ### Symptom
 
-`size` on a `Kbd` inside `KbdShortcut` has no effect.
+`textStyle` on a `Kbd` inside `KbdShortcut` has no effect.
 
 ### Likely Cause
 
@@ -16,7 +16,7 @@
 
 ### Fix
 
-Set `size` on `KbdShortcut`.
+Set `textStyle` on `KbdShortcut`.
 
 ## A Plate Inside A Plate
 

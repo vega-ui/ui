@@ -14,7 +14,7 @@ export default mergeConfig(
     test: {
       maxWorkers: 1,
       css: true,
-      setupFiles: ['../tokens/src/index.css', './vitest.motion.css', './vitest.pointer.ts'],
+      setupFiles: ['../theme/src/index.css', './vitest.motion.css', './vitest.pointer.ts'],
       browser: {
         enabled: true,
         headless: true,

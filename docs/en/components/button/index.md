@@ -53,7 +53,7 @@ export default function BasicUsage() {
 
 ## Variants
 
-- Sizes: `xs`, `sm`, `md`, `lg`, `xl`
+- Sizes: `sm`, `md`, `lg`
 - Variants: `primary`, `secondary`
 - Appearances: `fill`, `outline`, `ghost`, `transparent`
 - Layout: as wide as its content, any width you set with `style` or a class, or `square` for a single icon
@@ -68,7 +68,7 @@ export default function BasicUsage() {
 import { Button, Icon, type ButtonSize } from '@vega-ui/react';
 import { SettingsIcon } from '@vega-ui/icons';
 
-const sizes: ButtonSize[] = ['xs', 'sm', 'md', 'lg', 'xl'];
+const sizes: ButtonSize[] = ['sm', 'md', 'lg'];
 
 export default function SquareSizes() {
   return (
@@ -98,7 +98,7 @@ export default function SquareHeaderActions() {
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--spacing-2)', width: '100%', maxWidth: 400 }}>
       <header style={{ display: 'flex', alignItems: 'center', gap: 'var(--spacing-2)' }}>
-        <Text size={4} fontWeight={600} style={{ flex: 1, minWidth: 0 }}>Brand guidelines</Text>
+        <Text textStyle='title' style={{ flex: 1, minWidth: 0 }}>Brand guidelines</Text>
         <Button type='button' size='sm' variant='secondary' appearance='transparent' square aria-label='Rename document' onClick={() => setLastAction('Rename')}>
           <Icon><PencilIcon /></Icon>
         </Button>
@@ -109,7 +109,7 @@ export default function SquareHeaderActions() {
           <Icon><EllipsisIcon /></Icon>
         </Button>
       </header>
-      <Text size={2} style={{ color: 'var(--label-secondary)' }}>
+      <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>
         {lastAction === '' ? 'Updated 2 hours ago' : `Clicked: ${lastAction}`}
       </Text>
     </div>
@@ -159,7 +159,7 @@ export default function SquareTooltipLabel() {
           </Tooltip>
         ))}
       </div>
-      <Text size={2} style={{ color: 'var(--label-secondary)' }}>
+      <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>
         {lastAction === '' ? 'Hover or focus a button to see its label' : `${lastAction} done`}
       </Text>
     </div>
@@ -195,14 +195,14 @@ export default function SquareCloseButton() {
       </DialogTrigger>
       <DialogContent aria-labelledby='whats-new-title'>
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--spacing-8)' }}>
-          <Heading id='whats-new-title' as='h2' size={4} fontWeight={600}>What’s new in 2.4</Heading>
+          <Heading id='whats-new-title' as='h2' textStyle='title'>What’s new in 2.4</Heading>
           <DialogClose asChild>
             <Button square aria-label='Close' variant='secondary' appearance='ghost' style={compact}>
               <Icon size='xs'><XIcon strokeWidth={2.5} /></Icon>
             </Button>
           </DialogClose>
         </div>
-        <Text size={3}>
+        <Text textStyle='body'>
           Shared libraries, faster exports, and a new dark theme. Press Escape or the cross to return to your work.
         </Text>
       </DialogContent>

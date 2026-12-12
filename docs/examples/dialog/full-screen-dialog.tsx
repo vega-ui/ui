@@ -29,7 +29,7 @@ export default function FullScreenDialog() {
       <DialogContent aria-labelledby={titleId} style={fullScreen}>
         <div style={{ display: 'grid', maxWidth: 720, marginInline: 'auto' }}>
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--spacing-8)' }}>
-            <Heading id={titleId} as='h2' size={4} fontWeight={600}>New message to the design team</Heading>
+            <Heading id={titleId} as='h2' textStyle='title'>New message to the design team</Heading>
             <DialogClose asChild>
               <Button
                 square

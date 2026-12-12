@@ -98,10 +98,8 @@ export default function GroupsAndAScrollingList() {
       {countries.map((country) => (
         <ListboxGroup key={country.name} aria-labelledby={`${id}-${country.name}`}>
           <Text
-            id={`${id}-${country.name}`}
-            size={2}
-            fontWeight={600}
-            style={{ paddingInline: 'var(--spacing-10)', paddingBlockStart: 'var(--spacing-4)', color: 'var(--label-secondary)' }}
+            id={`${id}-${country.name}`} textStyle='label'
+            style={{ fontWeight: 600, paddingInline: 'var(--spacing-10)', paddingBlockStart: 'var(--spacing-4)', color: 'var(--label-secondary)' }}
           >
             {country.name}
           </Text>

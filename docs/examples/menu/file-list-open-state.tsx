@@ -27,12 +27,12 @@ export default function FileListOpenState() {
           <li>
             <AttachmentThumbnail><Icon><FileIcon /></Icon></AttachmentThumbnail>
             <div style={{ display: 'grid', flex: 1, minWidth: 0 }}>
-              <Text size={2}>{file.name}</Text>
-              <Text size={1} style={{ color: 'var(--label-secondary)' }}>{file.meta}</Text>
+              <Text textStyle='body-sm'>{file.name}</Text>
+              <Text textStyle='caption' style={{ color: 'var(--label-secondary)' }}>{file.meta}</Text>
             </div>
             <Menu placement='bottom-end' size='sm' open={openFile === file.id} onChangeOpen={(open) => changeOpen(file.id, open)}>
               <MenuTrigger asChild>
-                <Button square size='xs' aria-label={`Actions for ${file.name}`} variant='secondary' appearance='ghost' style={{ flexShrink: 0 }}>
+                <Button square size='sm' aria-label={`Actions for ${file.name}`} variant='secondary' appearance='ghost' style={{ flexShrink: 0 }}>
                   <Icon><EllipsisIcon /></Icon>
                 </Button>
               </MenuTrigger>

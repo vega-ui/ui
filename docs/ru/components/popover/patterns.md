@@ -57,7 +57,7 @@ export default function MenuClosesOnSelect() {
           </div>
         </PopoverContent>
       </Popover>
-      <Text size={2} style={{ minHeight: '1lh', color: 'var(--label-secondary)' }}>{last ? `Last action: ${last}` : ''}</Text>
+      <Text textStyle='body-sm' style={{ minHeight: '1lh', color: 'var(--label-secondary)' }}>{last ? `Last action: ${last}` : ''}</Text>
     </div>
   );
 }
@@ -115,7 +115,7 @@ export default function InlineRenameFlow() {
       <PopoverContent role='dialog' aria-labelledby={titleId}>
         <form onSubmit={onSubmit} style={{ display: 'grid', width: 260 }}>
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--spacing-8)' }}>
-            <Heading id={titleId} as='h3' size={5} fontWeight={600}>Rename document</Heading>
+            <Heading id={titleId} as='h3'>Rename document</Heading>
             <Button
               square
               aria-label='Close'
@@ -178,8 +178,8 @@ export default function AnchoredUserMenu() {
       <PopoverContent role='dialog' aria-label='Account' style={{ padding: 'var(--spacing-2)' }}>
         <div style={{ display: 'grid', gap: 'var(--spacing-1)', minWidth: 220 }}>
           <div style={{ display: 'grid', paddingInline: 'var(--spacing-6)', paddingBlock: 'var(--spacing-4)' }}>
-            <Text size={3} fontWeight={600}>Maria Chen</Text>
-            <Text size={2} style={{ color: 'var(--label-secondary)' }}>maria@northwind.dev</Text>
+            <Text textStyle='title-sm'>Maria Chen</Text>
+            <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>maria@northwind.dev</Text>
           </div>
           <Separator />
           <Button asChild variant='secondary' appearance='transparent' style={{ justifyContent: 'flex-start' }}>

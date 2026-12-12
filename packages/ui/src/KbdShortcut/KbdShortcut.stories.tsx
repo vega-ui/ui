@@ -1,9 +1,9 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { KbdShortcut } from './KbdShortcut';
 import { Kbd } from '../Kbd';
-import { TextSize } from '../Text';
+import { TextStyle } from '../Text';
 
-const sizes: TextSize[] = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11];
+const textStyles: TextStyle[] = ['caption', 'body-sm', 'body', 'body-lg', 'label-sm', 'label', 'label-lg', 'title-sm', 'title', 'title-lg', 'heading-sm', 'heading', 'heading-lg', 'display'];
 
 const meta = {
   title: 'Typography/KbdShortcut',
@@ -13,9 +13,9 @@ const meta = {
   },
   tags: ['autodocs'],
   argTypes: {
-    size: {
+    textStyle: {
       control: 'select',
-      options: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11],
+      options: textStyles,
     },
   },
   args: {
@@ -31,15 +31,15 @@ export const Playground: Story = {};
 export const Matrix: Story = {
   render: () => (
     <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: 12 }}>
-      {sizes.map((size) => (
-        <div key={size} style={{ display: 'flex', alignItems: 'baseline', gap: 4 }}>
-          <KbdShortcut size={size}>
+      {textStyles.map((textStyle) => (
+        <div key={textStyle} style={{ display: 'flex', alignItems: 'baseline', gap: 4 }}>
+          <KbdShortcut textStyle={textStyle}>
             <Kbd>⇧</Kbd><Kbd>⌘</Kbd><Kbd>N</Kbd>
           </KbdShortcut>
-          <KbdShortcut size={size}>
+          <KbdShortcut textStyle={textStyle}>
             <Kbd>Ctrl</Kbd>+<Kbd>Alt</Kbd>+<Kbd>Delete</Kbd>
           </KbdShortcut>
-          <Kbd size={size}>{`/ ${size}`}</Kbd>
+          <Kbd textStyle={textStyle}>{`/ ${textStyle}`}</Kbd>
         </div>
       ))}
     </div>

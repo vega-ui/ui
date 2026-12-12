@@ -60,8 +60,8 @@ export default function UnsavedChangesGuard() {
       }}
     >
       <div style={{ display: 'grid', minWidth: 0 }}>
-        <Text size={2} style={{ color: 'var(--label-secondary)' }}>Note for Maria Chen</Text>
-        <Text size={3} style={{ overflowWrap: 'anywhere' }}>{saved}</Text>
+        <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>Note for Maria Chen</Text>
+        <Text textStyle='body' style={{ overflowWrap: 'anywhere' }}>{saved}</Text>
       </div>
       <Dialog open={open} onChangeOpen={changeOpen}>
         <DialogTrigger asChild>
@@ -69,7 +69,7 @@ export default function UnsavedChangesGuard() {
         </DialogTrigger>
         <DialogContent aria-labelledby={titleId}>
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--spacing-8)' }}>
-            <Heading id={titleId} as='h2' size={4} fontWeight={600}>Note for Maria Chen</Heading>
+            <Heading id={titleId} as='h2' textStyle='title'>Note for Maria Chen</Heading>
             <DialogClose asChild>
               <Button
                 square

@@ -18,10 +18,10 @@ export const SiteHeader = ({ locale }: { locale: Locale }) => {
       <div className={`site-frame ${styles.inner}`}>
         <NextLink href={localize(locale, '/')} className={styles.logo}>
           <span className={styles.mark} aria-hidden='true' />
-          <Text fontWeight={600} className={styles.name}>Vega UI</Text>
+          <Text className={styles.name} style={{ fontWeight: 600 }}>Vega UI</Text>
         </NextLink>
         <NextLink href={localize(locale, `/changelog/#v${version.replace(/\./g, '-')}`)} className={styles.version}>
-          <Badge size='xs' variant='info' appearance='ghost'>{`v${version}`}</Badge>
+          <Badge variant='info' appearance='ghost'>{`v${version}`}</Badge>
         </NextLink>
         <HeaderNav className={styles.nav} />
         <div className={styles.tools}>

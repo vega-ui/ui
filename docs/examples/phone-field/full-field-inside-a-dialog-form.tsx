@@ -42,7 +42,7 @@ export default function FullFieldInsideADialogForm() {
         </DialogTrigger>
         <DialogContent aria-labelledby={`${id}-title`}>
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--spacing-8)' }}>
-            <Heading id={`${id}-title`} as='h2' size={4} fontWeight={600}>Emergency contact</Heading>
+            <Heading id={`${id}-title`} as='h2' textStyle='title'>Emergency contact</Heading>
             <DialogClose asChild>
               <Button
                 square
@@ -79,7 +79,7 @@ export default function FullFieldInsideADialogForm() {
           </form>
         </DialogContent>
       </Dialog>
-      {contact && <Text size={2} role='status' style={{ color: 'var(--label-secondary)' }}>Emergency contact: {contact}</Text>}
+      {contact && <Text textStyle='body-sm' role='status' style={{ color: 'var(--label-secondary)' }}>Emergency contact: {contact}</Text>}
     </div>
   );
 }

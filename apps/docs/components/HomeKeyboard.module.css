@@ -11,7 +11,7 @@
 }
 
 .hint {
-    --t-color: var(--site-muted);
+    color: var(--site-muted);
     font-size: var(--site-footnote-size);
     line-height: var(--site-footnote-leading);
 }

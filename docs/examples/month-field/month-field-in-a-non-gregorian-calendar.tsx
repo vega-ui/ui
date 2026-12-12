@@ -80,7 +80,7 @@ export default function MonthFieldInANonGregorianCalendar() {
           </Popover>
         </MonthField>
       </div>
-      <Text size={2} style={{ color: 'var(--label-secondary)' }}>
+      <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>
         Stored value: {month ? <code>{month}</code> : 'no complete month'}
       </Text>
     </div>

@@ -53,7 +53,7 @@ export default function MonthGranularity() {
           </CalendarYears>
         </CalendarContent>
       </Calendar>
-      <Text size={2} aria-live='polite' style={{ color: 'var(--label-secondary)' }}>
+      <Text textStyle='body-sm' aria-live='polite' style={{ color: 'var(--label-secondary)' }}>
         {month ? <>Report for {monthFormat.format(new Date(month))}: <code>{month}</code></> : 'No month selected'}
       </Text>
     </div>

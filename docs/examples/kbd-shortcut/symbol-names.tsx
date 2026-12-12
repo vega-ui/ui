@@ -17,11 +17,11 @@ export default function SymbolNames() {
     <dl style={{ display: 'grid', gap: 'var(--spacing-6)', width: '100%', maxWidth: 400, margin: 0 }}>
       {shortcuts.map((shortcut) => (
         <div key={shortcut.command} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--spacing-8)' }}>
-          <Text asChild size={3}>
+          <Text asChild textStyle='body'>
             <dt>{shortcut.command}</dt>
           </Text>
           <dd style={{ margin: 0 }}>
-            <KbdShortcut size={2}>
+            <KbdShortcut textStyle='body-sm'>
               {shortcut.keys.map((key) => {
                 const name = keyNames[key];
                 if (name === undefined) return <Kbd key={key}>{key}</Kbd>;

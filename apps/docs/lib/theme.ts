@@ -1,4 +1,5 @@
 import { ACCENTS } from './accent';
+import { decodeOverrides, DEFAULT_TYPOGRAPHY, encodeOverrides, FONT_PRESETS, HEADING_WEIGHTS, isValidStack, SCALES, typographyVars, type TypographySettings } from './typography';
 
 export const RADII = ['sharp', 'small', 'default', 'large', 'full'] as const;
 
@@ -22,6 +23,8 @@ const RADIUS_MULTIPLES = [1, 2, 3, 4, 5, 6, 8];
 
 const SPACING_MULTIPLES = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 14, 15, 16, 18, 19, 20, 21, 22, 24, 26, 27, 28, 30, 32, 36, 40, 44, 48, 52];
 
+const CONTROL_HEIGHTS: [string, number][] = [['sm', 16], ['md', 19], ['lg', 22]];
+
 export const DEFAULT_HUE = 250;
 
 export type Scheme = 'light' | 'dark';
@@ -31,9 +34,10 @@ export interface ThemeSettings {
   hue: number
   radius: number
   density: Density
+  typography: TypographySettings
 }
 
-export const DEFAULT_THEME: ThemeSettings = { accent: 'blue', hue: DEFAULT_HUE, radius: RADIUS_VALUES.default, density: 'default' };
+export const DEFAULT_THEME: ThemeSettings = { accent: 'blue', hue: DEFAULT_HUE, radius: RADIUS_VALUES.default, density: 'default', typography: DEFAULT_TYPOGRAPHY };
 
 const round = (value: number) => Math.round(value * 1000) / 1000;
 
@@ -73,7 +77,9 @@ export const previewVars = (settings: ThemeSettings, scheme: Scheme) => {
     ...RADIUS_MULTIPLES.map((multiple): [string, string] => [`--radius-${multiple}`, `${settings.radius * multiple}px`]),
     ['--spacing', `${spacing}px`],
     ...SPACING_MULTIPLES.map((multiple): [string, string] => [`--spacing-${multiple}`, `${round(spacing * multiple)}px`]),
+    ...CONTROL_HEIGHTS.map(([size, multiple]): [string, string] => [`--control-${size}-height`, `${round(spacing * multiple)}px`]),
     ['--theme-ratio', radiusRatio(settings.radius)],
+    ...typographyVars(settings.typography, false),
   ];
 
   return Object.fromEntries(entries);
@@ -87,6 +93,7 @@ export const exportCss = (settings: ThemeSettings) => {
 
   if (settings.radius !== RADIUS_VALUES.default) root.push(['--radius', `${settings.radius}px`], ['--br-ratio', radiusRatio(settings.radius)]);
   if (settings.density !== 'default') root.push(['--spacing', `${DENSITY_VALUES[settings.density]}px`]);
+  root.push(...typographyVars(settings.typography, true));
   if (root.length) blocks.push(block(':root', root));
 
   if (settings.accent === 'custom') {
@@ -110,6 +117,7 @@ export const siteCss = (settings: ThemeSettings) => {
   }
 
   if (settings.density !== 'default') root.push(['--spacing', `${DENSITY_VALUES[settings.density]}px`]);
+  root.push(...typographyVars(settings.typography, true));
   if (root.length) blocks.push(block(':root', root));
 
   if (settings.accent === 'custom') {
@@ -126,6 +134,18 @@ export const themeQuery = (settings: ThemeSettings, scheme: Scheme) => {
   if (settings.accent === 'custom') params.set('hue', String(settings.hue));
   if (settings.radius !== DEFAULT_THEME.radius) params.set('radius', String(settings.radius));
   if (settings.density !== DEFAULT_THEME.density) params.set('density', settings.density);
+
+  const typography = settings.typography;
+  if (typography.font !== DEFAULT_TYPOGRAPHY.font) params.set('font', typography.font);
+  if (typography.font === 'custom') params.set('fontStack', typography.fontStack);
+  if (typography.headingFont !== DEFAULT_TYPOGRAPHY.headingFont) params.set('headingFont', typography.headingFont);
+  if (typography.headingFont === 'custom') params.set('headingFontStack', typography.headingFontStack);
+  if (typography.scale !== DEFAULT_TYPOGRAPHY.scale) params.set('scale', typography.scale);
+  if (typography.headingWeight !== DEFAULT_TYPOGRAPHY.headingWeight) params.set('headingWeight', String(typography.headingWeight));
+
+  const overrides = encodeOverrides(typography.overrides);
+  if (overrides) params.set('type', overrides);
+
   params.set('scheme', scheme);
 
   return params.toString();
@@ -140,6 +160,25 @@ const readNumber = (value: string | null, max: number, step: number) => {
   return number;
 };
 
+const readFont = (value: string | null) => FONT_PRESETS.find((preset) => preset === value) ?? (value === 'custom' ? 'custom' : undefined);
+
+const readStack = (value: string | null) => (value && isValidStack(value) ? value : '');
+
+const parseTypography = (params: URLSearchParams): TypographySettings => {
+  const heading = params.get('headingFont');
+  const weight = Number(params.get('headingWeight'));
+
+  return {
+    font: readFont(params.get('font')) ?? DEFAULT_TYPOGRAPHY.font,
+    fontStack: readStack(params.get('fontStack')),
+    headingFont: heading === 'same' ? 'same' : readFont(heading) ?? DEFAULT_TYPOGRAPHY.headingFont,
+    headingFontStack: readStack(params.get('headingFontStack')),
+    scale: SCALES.find((value) => value === params.get('scale')) ?? DEFAULT_TYPOGRAPHY.scale,
+    headingWeight: HEADING_WEIGHTS.find((value) => value === weight) ?? DEFAULT_TYPOGRAPHY.headingWeight,
+    overrides: decodeOverrides(params.get('type')),
+  };
+};
+
 export const parseTheme = (params: URLSearchParams): ThemeSettings => {
   const accent = params.get('accent') ?? '';
   const density = DENSITIES.find((value) => value === params.get('density'));
@@ -149,5 +188,6 @@ export const parseTheme = (params: URLSearchParams): ThemeSettings => {
     hue: readNumber(params.get('hue'), 360, 1) ?? DEFAULT_THEME.hue,
     radius: readNumber(params.get('radius'), 10, 0.5) ?? DEFAULT_THEME.radius,
     density: density ?? DEFAULT_THEME.density,
+    typography: parseTypography(params),
   };
 };

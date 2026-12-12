@@ -28,7 +28,7 @@ export default function AreaWithAHueSlider() {
       <div role='group' aria-labelledby='highlight-color' style={{ display: 'grid', gap: 'var(--spacing-8)', width: '100%', maxWidth: 240 }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--spacing-4)' }}>
           <ColorSwatch size='sm' />
-          <Text id='highlight-color' size={2} fontWeight={600}>Highlight color</Text>
+          <Text id='highlight-color' textStyle='label' style={{ fontWeight: 600 }}>Highlight color</Text>
         </div>
         <ColorArea style={{ width: '100%' }}>
           <ColorAreaThumb />
@@ -71,7 +71,7 @@ export default function ShadeOfTheBrandColor() {
 
   return (
     <div role='group' aria-labelledby='chart-shade' style={{ display: 'grid', gap: 'var(--spacing-8)', width: '100%', maxWidth: 240 }}>
-      <Text id='chart-shade' size={2} fontWeight={600}>Chart series shade</Text>
+      <Text id='chart-shade' textStyle='label' style={{ fontWeight: 600 }}>Chart series shade</Text>
       <ColorArea value={shade} onChangeValue={setShade} style={{ width: '100%' }}>
         <ColorAreaThumb />
         <ColorAreaInput axis='x' aria-label='Saturation' />
@@ -79,14 +79,14 @@ export default function ShadeOfTheBrandColor() {
       </ColorArea>
       <div role='group' aria-label='Shade presets' style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--spacing-3)' }}>
         {shades.map(({ name, value }) => (
-          <Button key={name} size='xs' variant='secondary' appearance='ghost' onClick={() => setShade(value)}>
+          <Button key={name} size='sm' variant='secondary' appearance='ghost' onClick={() => setShade(value)}>
             {name}
           </Button>
         ))}
       </div>
       <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--spacing-4)' }}>
         <ColorSwatch size='xs' color={shade} />
-        <Text size={2} style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>
+        <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>
           Value: <code>{shade}</code>
         </Text>
       </div>
@@ -152,7 +152,7 @@ export default function SubmittingThePickedColor() {
         <div role='group' aria-labelledby='label-color' style={{ display: 'grid', gap: 'var(--spacing-6)' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--spacing-4)' }}>
             <ColorSwatch size='xs' />
-            <Text id='label-color' size={2} fontWeight={600}>Label color</Text>
+            <Text id='label-color' textStyle='label' style={{ fontWeight: 600 }}>Label color</Text>
           </div>
           <ColorArea style={{ width: '100%' }}>
             <ColorAreaThumb />
@@ -173,7 +173,7 @@ export default function SubmittingThePickedColor() {
         <Button type='reset' variant='secondary' appearance='ghost'>Reset</Button>
         <Button type='submit'>Save label</Button>
       </div>
-      {submitted && <Text size={2} style={{ color: 'var(--label-secondary)', overflowWrap: 'anywhere' }}>Sent: <code>{submitted}</code></Text>}
+      {submitted && <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)', overflowWrap: 'anywhere' }}>Sent: <code>{submitted}</code></Text>}
     </form>
   );
 }
@@ -212,7 +212,7 @@ export default function DisabledArea() {
         <HelperText id='follow-workspace-hint'>Turn it off to choose a shade of your own.</HelperText>
       </div>
       <div role='group' aria-labelledby='sidebar-shade' style={{ display: 'grid', gap: 'var(--spacing-4)' }}>
-        <Text id='sidebar-shade' size={2} fontWeight={600}>Sidebar shade</Text>
+        <Text id='sidebar-shade' textStyle='label' style={{ fontWeight: 600 }}>Sidebar shade</Text>
         <ColorArea defaultValue='#6366f1' disabled={followWorkspace} style={{ width: '100%' }}>
           <ColorAreaThumb />
           <ColorAreaInput axis='x' aria-label='Saturation' />
@@ -241,7 +241,7 @@ export default function RightToLeftArea() {
       <div dir='rtl' lang='ar' role='group' aria-labelledby='rtl-accent' style={{ display: 'grid', gap: 'var(--spacing-6)', justifyItems: 'start' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--spacing-4)' }}>
           <ColorSwatch size='xs' />
-          <Text id='rtl-accent' size={2} fontWeight={600}>لون التمييز</Text>
+          <Text id='rtl-accent' textStyle='label' style={{ fontWeight: 600 }}>لون التمييز</Text>
         </div>
         <ColorArea>
           <ColorAreaThumb />
@@ -290,9 +290,9 @@ export default function TranslucentColor() {
             background: `linear-gradient(${tint}, ${tint}), linear-gradient(135deg, #f97316, #8b5cf6)`,
           }}
         >
-          <Text size={2} fontWeight={600} style={{ color: '#ffffff' }}>Dialog backdrop</Text>
+          <Text textStyle='label' style={{ fontWeight: 600, color: '#ffffff' }}>Dialog backdrop</Text>
         </div>
-        <Text id='backdrop-tint' size={2} fontWeight={600}>Backdrop tint</Text>
+        <Text id='backdrop-tint' textStyle='label' style={{ fontWeight: 600 }}>Backdrop tint</Text>
         <ColorArea style={{ width: '100%' }}>
           <ColorAreaThumb />
           <ColorAreaInput axis='x' aria-label='Saturation' />
@@ -312,7 +312,7 @@ export default function TranslucentColor() {
             <ColorSliderThumb />
           </SliderThumb>
         </ColorSlider>
-        <Text size={2} style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>
+        <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>
           Value: <code>{tint}</code>
         </Text>
       </div>

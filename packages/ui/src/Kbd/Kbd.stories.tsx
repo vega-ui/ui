@@ -1,8 +1,8 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Kbd } from './Kbd';
-import { TextSize } from '../Text';
+import { TextStyle } from '../Text';
 
-const sizes: TextSize[] = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11];
+const textStyles: TextStyle[] = ['caption', 'body-sm', 'body', 'body-lg', 'label-sm', 'label', 'label-lg', 'title-sm', 'title', 'title-lg', 'heading-sm', 'heading', 'heading-lg', 'display'];
 
 const meta = {
   title: 'Typography/Kbd',
@@ -12,9 +12,9 @@ const meta = {
   },
   tags: ['autodocs'],
   argTypes: {
-    size: {
+    textStyle: {
       control: 'select',
-      options: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11],
+      options: textStyles,
     },
   },
   args: {
@@ -30,12 +30,12 @@ export const Playground: Story = {};
 export const Matrix: Story = {
   render: () => (
     <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: 12 }}>
-      {sizes.map((size) => (
-        <div key={size} style={{ display: 'flex', alignItems: 'baseline', gap: 4 }}>
-          <Kbd size={size}>Esc</Kbd>
-          <Kbd size={size}>⌘</Kbd>
-          <Kbd size={size}>Shift</Kbd>
-          <Kbd size={size}>{`/ ${size}`}</Kbd>
+      {textStyles.map((textStyle) => (
+        <div key={textStyle} style={{ display: 'flex', alignItems: 'baseline', gap: 4 }}>
+          <Kbd textStyle={textStyle}>Esc</Kbd>
+          <Kbd textStyle={textStyle}>⌘</Kbd>
+          <Kbd textStyle={textStyle}>Shift</Kbd>
+          <Kbd textStyle={textStyle}>{`/ ${textStyle}`}</Kbd>
         </div>
       ))}
     </div>

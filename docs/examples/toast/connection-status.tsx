@@ -18,8 +18,8 @@ function ConnectionToast() {
 
   return (
     <Toast aria-labelledby={titleId} style={{ display: 'grid', paddingBlock: 'var(--spacing-6)', paddingInlineEnd: 'var(--spacing-8)' }}>
-      <Text id={titleId} size={2} fontWeight={500}>{content.title}</Text>
-      <Text size={2} style={muted}>{content.description}</Text>
+      <Text id={titleId} textStyle='label'>{content.title}</Text>
+      <Text textStyle='body-sm' style={muted}>{content.description}</Text>
     </Toast>
   );
 }
@@ -74,13 +74,13 @@ export default function ConnectionStatus() {
       }}
     >
       <div style={{ display: 'grid', flex: 1, minWidth: 0 }}>
-        <Text size={2} fontWeight={500}>Launch plan</Text>
-        <Text size={2} style={muted}>{online ? 'Saved to the cloud' : 'Saved on this device'}</Text>
+        <Text textStyle='label'>Launch plan</Text>
+        <Text textStyle='body-sm' style={muted}>{online ? 'Saved to the cloud' : 'Saved on this device'}</Text>
       </div>
       {online ? (
-        <Button size='xs' variant='secondary' appearance='ghost' onClick={disconnect}>Go offline</Button>
+        <Button size='sm' variant='secondary' appearance='ghost' onClick={disconnect}>Go offline</Button>
       ) : (
-        <Button size='xs' variant='primary' appearance='ghost' onClick={reconnect}>Go online</Button>
+        <Button size='sm' variant='primary' appearance='ghost' onClick={reconnect}>Go online</Button>
       )}
       <ToastRegion queue={connectionToasts} aria-label='Connection'>
         <ConnectionToast />

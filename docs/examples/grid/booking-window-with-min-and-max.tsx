@@ -66,7 +66,7 @@ export default function BookingWindowWithMinAndMax() {
           ))}
         </GridRowGroup>
       </Grid>
-      <Text size={2} style={{ color: 'var(--label-secondary)', contain: 'inline-size' }}>{describeStay(stay)}</Text>
+      <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)', contain: 'inline-size' }}>{describeStay(stay)}</Text>
     </div>
   );
 }

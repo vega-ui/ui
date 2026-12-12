@@ -82,11 +82,11 @@ function ExportToast() {
     return (
       <Toast aria-labelledby={titleId} style={{ display: 'flex', alignItems: 'center', gap: 'var(--spacing-4)' }}>
         <div style={{ display: 'grid', flex: 1, minWidth: 0, paddingBlock: 'var(--spacing-2)' }}>
-          <Text id={titleId} size={2} fontWeight={500}>Export ready</Text>
-          <Text size={2} style={muted}>{job.name}.csv</Text>
+          <Text id={titleId} textStyle='label'>Export ready</Text>
+          <Text textStyle='body-sm' style={muted}>{job.name}.csv</Text>
         </div>
         <ToastClose asChild onClick={() => download(job)}>
-          <Button size='xs' variant='primary' appearance='ghost' style={{ flexShrink: 0 }}>Download</Button>
+          <Button size='sm' variant='primary' appearance='ghost' style={{ flexShrink: 0 }}>Download</Button>
         </ToastClose>
       </Toast>
     );
@@ -96,15 +96,15 @@ function ExportToast() {
     <Toast aria-labelledby={titleId} style={{ display: 'flex', alignItems: 'center', gap: 'var(--spacing-4)' }}>
       <div style={{ display: 'grid', gap: 'var(--spacing-2)', flex: 1, minWidth: 0, paddingBlock: 'var(--spacing-2)' }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', gap: 'var(--spacing-4)' }}>
-          <Text id={titleId} size={2} fontWeight={500}>Exporting {job.name}</Text>
-          <Text size={2} aria-hidden style={{ ...muted, fontVariantNumeric: 'tabular-nums' }}>{job.progress}%</Text>
+          <Text id={titleId} textStyle='label'>Exporting {job.name}</Text>
+          <Text textStyle='body-sm' aria-hidden style={{ ...muted, fontVariantNumeric: 'tabular-nums' }}>{job.progress}%</Text>
         </div>
         <Progress value={job.progress} size='sm' aria-labelledby={titleId}>
           <ProgressTrack />
         </Progress>
       </div>
       <ToastClose asChild onClick={() => cancel(job.id)}>
-        <Button size='xs' variant='secondary' appearance='ghost' style={{ flexShrink: 0 }}>Cancel</Button>
+        <Button size='sm' variant='secondary' appearance='ghost' style={{ flexShrink: 0 }}>Cancel</Button>
       </ToastClose>
     </Toast>
   );
@@ -127,19 +127,19 @@ export default function ExportProgress() {
       <ul style={{ display: 'grid', gap: 'var(--spacing-2)', margin: 0, padding: 0, listStyle: 'none' }}>
         {reports.map((report) => (
           <li key={report} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--spacing-6)' }}>
-            <Text size={2} fontWeight={500}>{report}</Text>
-            <Button size='xs' variant='secondary' appearance='ghost' onClick={() => startExport(report)}>Export CSV</Button>
+            <Text textStyle='label'>{report}</Text>
+            <Button size='sm' variant='secondary' appearance='ghost' onClick={() => startExport(report)}>Export CSV</Button>
           </li>
         ))}
       </ul>
       {finished.length > 0 && (
         <div style={{ display: 'grid', gap: 'var(--spacing-2)' }}>
-          <Text size={2} fontWeight={500} style={muted}>Recent exports</Text>
+          <Text textStyle='label' style={{ ...muted }}>Recent exports</Text>
           <ul style={{ display: 'grid', gap: 'var(--spacing-2)', margin: 0, padding: 0, listStyle: 'none' }}>
             {finished.map((job) => (
               <li key={job.id} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--spacing-6)' }}>
-                <Text size={2}>{job.name}.csv</Text>
-                <Button size='xs' variant='primary' appearance='ghost' onClick={() => download(job)}>Download</Button>
+                <Text textStyle='body-sm'>{job.name}.csv</Text>
+                <Button size='sm' variant='primary' appearance='ghost' onClick={() => download(job)}>Download</Button>
               </li>
             ))}
           </ul>

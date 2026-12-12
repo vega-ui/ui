@@ -32,7 +32,7 @@
 - `:active` uses `--menu-item-background-color-active`, except on a disabled item.
 - `[aria-disabled="true"]` keeps the item colors and dims it with `opacity: var(--disabled-opacity)`, with a `not-allowed` cursor and a neutral focus background.
 - `[aria-checked="true"]` marks a checked checkbox or radio item and shows its `MenuItemIndicator`.
-- `size` sets `data-size` on the content and the items: `xs`, `sm`, `md`, `lg` or `xl`, with a smaller or larger item height and font size.
+- `size` sets `data-size` on the content and the items: `sm`, `md` or `lg`, with a smaller or larger item height and font size.
 - `placement` sets `data-side` (`top`, `right`, `bottom` or `left`) and `data-align` (`start`, `center` or `end`) on the content; they choose the `position-area` and the side the menu scales from.
 - `[aria-expanded="true"]` marks the trigger while the menu is shown, a submenu trigger too; style an open trigger with it.
 - `:popover-open` on the content is true while the menu is shown.

@@ -30,7 +30,7 @@ export default function DrawerFromTheStartSide() {
         </DrawerTrigger>
         <DrawerContent dir={dir} aria-labelledby={titleId} style={{ height: '100%', width: 280 }}>
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--spacing-8)' }}>
-            <Heading id={titleId} as='h2' size={4} fontWeight={600}>{section.title}</Heading>
+            <Heading id={titleId} as='h2' textStyle='title'>{section.title}</Heading>
             <DrawerClose asChild>
               <Button
                 square

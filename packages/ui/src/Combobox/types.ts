@@ -1,1 +1,1 @@
-export type ComboboxSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl' | (string & {})
+export type ComboboxSize = 'sm' | 'md' | 'lg' | (string & {})

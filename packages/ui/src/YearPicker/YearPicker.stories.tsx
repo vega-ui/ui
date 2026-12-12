@@ -40,7 +40,7 @@ const meta = {
     },
     size: {
       control: 'radio',
-      options: ['xs', 'sm', 'md', 'lg', 'xl'],
+      options: ['sm', 'md', 'lg'],
     },
   },
   args: {
@@ -56,7 +56,7 @@ const thisYear = getCalendarYearStart(gregorianCalendar, formatISODate(getCurren
 const shift = (years: number) => addCalendarYears(gregorianCalendar, thisYear, years);
 
 const variants: YearPickerProps['variant'][] = ['primary', 'secondary'];
-const sizes: YearPickerProps['size'][] = ['xs', 'sm', 'md', 'lg', 'xl'];
+const sizes: YearPickerProps['size'][] = ['sm', 'md', 'lg'];
 
 const states: { label: string; start?: string; props: YearPickerProps<GridSelection> }[] = [
   { label: 'single', props: { selection: 'single', defaultValue: thisYear } },

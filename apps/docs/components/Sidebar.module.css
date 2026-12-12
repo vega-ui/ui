@@ -81,7 +81,6 @@
 }
 
 .title {
-    --t-color: currentColor;
     font-family: var(--site-mono);
     font-size: var(--site-footnote-size);
     line-height: var(--site-footnote-leading);

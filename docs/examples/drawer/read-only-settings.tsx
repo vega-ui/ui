@@ -43,7 +43,7 @@ export default function ReadOnlySettings() {
         </DrawerTrigger>
         <DrawerContent aria-labelledby={titleId} style={{ width: 400 }}>
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--spacing-8)' }}>
-            <Heading id={titleId} as='h2' size={4} fontWeight={600}>Workspace settings</Heading>
+            <Heading id={titleId} as='h2' textStyle='title'>Workspace settings</Heading>
             <DrawerClose asChild>
               <Button
                 square

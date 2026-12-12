@@ -27,7 +27,7 @@ export function MyPopover({ trigger, title, closeLabel, children, ...props }: My
       <PopoverContent role='dialog' aria-labelledby={titleId}>
         <div style={{ display: 'grid', gap: 'var(--spacing-4)', width: 280 }}>
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--spacing-8)' }}>
-            <Heading id={titleId} as='h3' size={5} fontWeight={600}>{title}</Heading>
+            <Heading id={titleId} as='h3'>{title}</Heading>
             <PopoverClose asChild>
               <Button
                 square
@@ -54,8 +54,8 @@ export default function Recipe() {
       title='16.4 GB of 20 GB used'
       closeLabel='Close'
     >
-      <Text size={2} style={{ color: 'var(--label-secondary)' }}>Videos take 11.2 GB. Old exports are removed after 90 days.</Text>
-      <Button size='xs' style={{ justifySelf: 'end' }}>Upgrade storage</Button>
+      <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>Videos take 11.2 GB. Old exports are removed after 90 days.</Text>
+      <Button size='sm' style={{ justifySelf: 'end' }}>Upgrade storage</Button>
     </MyPopover>
   );
 }

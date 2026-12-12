@@ -52,7 +52,7 @@ function ToneIcon({ tone, large }: { tone: Tone, large: boolean }) {
 
 const Action = ({ label, style }: { label: string, style?: CSSProperties }) => (
   <ToastClose asChild>
-    <Button size='xs' variant='primary' appearance='ghost' style={{ flexShrink: 0, ...style }}>{label}</Button>
+    <Button size='sm' variant='primary' appearance='ghost' style={{ flexShrink: 0, ...style }}>{label}</Button>
   </ToastClose>
 )
 
@@ -66,15 +66,15 @@ const Notification = () => {
     <Toast aria-labelledby={titleId} style={{ display: 'flex', alignItems: 'center', gap: 'var(--spacing-4)' }}>
       {content.tone && <ToneIcon tone={content.tone} large={Boolean(content.description)} />}
       <div style={{ display: 'grid', flex: 1, minWidth: 0, paddingBlock: 'var(--spacing-2)' }}>
-        <Text id={titleId} size={2} fontWeight={500}>{content.title}</Text>
-        {content.description && <Text size={2} style={{ color: 'var(--label-secondary)' }}>{content.description}</Text>}
+        <Text id={titleId} textStyle='label'>{content.title}</Text>
+        {content.description && <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>{content.description}</Text>}
         {actionBelow && <Action label={actionBelow} style={{ justifySelf: 'start', marginBlockStart: 'var(--spacing-4)' }} />}
       </div>
       {actionAside && <Action label={actionAside} />}
       <ToastClose asChild>
         <Button
           square
-          size='xs'
+          size='sm'
           variant='secondary'
           appearance='ghost'
           aria-label='Dismiss'

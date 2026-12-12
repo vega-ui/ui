@@ -35,7 +35,7 @@ export default function SquareTooltipLabel() {
           </Tooltip>
         ))}
       </div>
-      <Text size={2} style={{ color: 'var(--label-secondary)' }}>
+      <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>
         {lastAction === '' ? 'Hover or focus a button to see its label' : `${lastAction} done`}
       </Text>
     </div>

@@ -59,8 +59,8 @@ export default function ControlledOpenState() {
         <DrawerContent aria-labelledby={titleId} style={{ width: 380 }}>
           <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: 'var(--spacing-8)' }}>
             <div style={{ display: 'grid', gap: 'var(--spacing-1)' }}>
-              <Text size={2} style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>{ticket.id} · {index + 1} of {tickets.length}</Text>
-              <Heading id={titleId} as='h2' size={4} fontWeight={600}>{ticket.title}</Heading>
+              <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>{ticket.id} · {index + 1} of {tickets.length}</Text>
+              <Heading id={titleId} as='h2' textStyle='title'>{ticket.title}</Heading>
             </div>
             <DrawerClose asChild>
               <Button
@@ -74,7 +74,7 @@ export default function ControlledOpenState() {
               </Button>
             </DrawerClose>
           </div>
-          <Text size={3} style={{ display: 'block', marginBlockStart: 'var(--spacing-4)', color: 'var(--label-secondary)' }}>Requested by {ticket.requester} · {ticket.priority} priority</Text>
+          <Text textStyle='body' style={{ display: 'block', marginBlockStart: 'var(--spacing-4)', color: 'var(--label-secondary)' }}>Requested by {ticket.requester} · {ticket.priority} priority</Text>
           <div style={{ display: 'flex', gap: 'var(--spacing-4)', marginBlockStart: 'auto', paddingBlockStart: 'var(--spacing-12)' }}>
             <Button square aria-label='Previous ticket' variant='secondary' appearance='ghost' disabled={index === 0} onClick={() => setIndex(index - 1)}>
               <Icon><ChevronUpIcon /></Icon>

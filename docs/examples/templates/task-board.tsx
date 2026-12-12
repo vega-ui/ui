@@ -286,9 +286,7 @@ export default function TaskBoard() {
         >
           <div style={{ display: 'flex', alignItems: 'flex-start', gap: 'var(--spacing-4)' }}>
             <Text
-              id={`${id}-${task.id}-title`}
-              size={3}
-              fontWeight={500}
+              id={`${id}-${task.id}-title`} textStyle='label-lg'
               style={{ flex: 1, minWidth: 0, overflowWrap: 'anywhere', color: done ? 'var(--label-secondary)' : undefined }}
             >
               {task.title}
@@ -298,12 +296,12 @@ export default function TaskBoard() {
             </Avatar>
           </div>
           {task.description !== '' && (
-            <Text size={2} className='tb-description'>{task.description}</Text>
+            <Text textStyle='body-sm' className='tb-description'>{task.description}</Text>
           )}
           {task.labels.length > 0 && (
             <ul aria-label='Labels' style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--spacing-2)', margin: 0, padding: 0, listStyle: 'none' }}>
               {task.labels.map((label) => (
-                <li key={label}><Badge size='xs' variant={labels[label].variant}>{labels[label].title}</Badge></li>
+                <li key={label}><Badge variant={labels[label].variant}>{labels[label].title}</Badge></li>
               ))}
             </ul>
           )}
@@ -321,14 +319,14 @@ export default function TaskBoard() {
           <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--spacing-4)' }}>
             <span id={`${id}-${task.id}-meta`} style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 'var(--spacing-1) var(--spacing-6)', flex: 1, minWidth: 0 }}>
               {task.due !== '' && (
-                <Text size={2} style={{ ...meta, color: overdue ? 'var(--color-error)' : 'var(--label-secondary)', fontWeight: overdue ? 500 : undefined }}>
+                <Text textStyle='body-sm' style={{ ...meta, color: overdue ? 'var(--color-error)' : 'var(--label-secondary)', fontWeight: overdue ? 500 : undefined }}>
                   <Icon size='xs' aria-hidden='true'><CalendarDaysIcon /></Icon>
                   <VisuallyHidden>{overdue ? 'Overdue, was due' : 'Due'}</VisuallyHidden>
                   {dueLabel(task.due)}
                 </Text>
               )}
               {task.subtasks.total > 0 && (
-                <Text size={2} style={{ ...meta, color: 'var(--label-secondary)' }}>
+                <Text textStyle='body-sm' style={{ ...meta, color: 'var(--label-secondary)' }}>
                   <Icon size='xs' aria-hidden='true'><ListChecksIcon /></Icon>
                   <VisuallyHidden>Subtasks</VisuallyHidden>
                   {`${task.subtasks.done}/${task.subtasks.total}`}
@@ -338,7 +336,7 @@ export default function TaskBoard() {
             <span style={{ display: 'flex', gap: 'var(--spacing-1)', flexShrink: 0, marginInlineStart: 'auto' }}>
               <Button
                 square
-                size='xs'
+                size='sm'
                 type='button'
                 {...quiet}
                 data-move='prev'
@@ -350,7 +348,7 @@ export default function TaskBoard() {
               </Button>
               <Button
                 square
-                size='xs'
+                size='sm'
                 type='button'
                 {...quiet}
                 data-move='next'
@@ -372,14 +370,14 @@ export default function TaskBoard() {
     const headingId = `${id}-${status}`;
 
     const count = (
-      <Badge size='xs' variant='info' appearance='surface' style={{ fontVariantNumeric: 'tabular-nums' }}>
+      <Badge variant='info' appearance='surface' style={{ fontVariantNumeric: 'tabular-nums' }}>
         {items.length}
         <VisuallyHidden>{items.length === 1 ? ' task' : ' tasks'}</VisuallyHidden>
       </Badge>
     );
 
     const list = items.length === 0
-      ? <Text size={2} className='tb-empty'>{filtering ? 'No matching tasks' : 'No tasks yet'}</Text>
+      ? <Text textStyle='body-sm' className='tb-empty'>{filtering ? 'No matching tasks' : 'No tasks yet'}</Text>
       : <ul className='tb-list'>{items.map(renderCard)}</ul>;
 
     if (narrow) {
@@ -393,7 +391,7 @@ export default function TaskBoard() {
           >
             <h2 id={headingId} style={{ margin: 0 }}>
               <CollapsibleTrigger className='tb-toggle'>
-                <Text size={3} fontWeight={600}>{title}</Text>
+                <Text textStyle='title-sm'>{title}</Text>
                 {count}
                 <Icon size='sm' aria-hidden='true' className='tb-chevron' style={{ marginInlineStart: 'auto' }}><ChevronDownIcon /></Icon>
               </CollapsibleTrigger>
@@ -409,7 +407,7 @@ export default function TaskBoard() {
     return (
       <section key={status} className='tb-column' aria-labelledby={headingId}>
         <h2 id={headingId} className='tb-column-header'>
-          <Text size={3} fontWeight={600}>{title}</Text>
+          <Text textStyle='title-sm'>{title}</Text>
           {count}
         </h2>
         {list}
@@ -421,21 +419,21 @@ export default function TaskBoard() {
     <div ref={rootRef} className='tb-root' style={{ display: 'grid', gap: 'var(--spacing-12)', width: '100%', maxWidth: 1120, marginInline: 'auto' }}>
       <header style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'flex-end', justifyContent: 'space-between', gap: 'var(--spacing-8) var(--spacing-12)' }}>
         <div style={{ display: 'grid', gap: 'var(--spacing-2)', flex: '1 1 280px' }}>
-          <Heading as='h1' size={7} fontWeight={700}>Checkout v3</Heading>
-          <Text size={3} style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>Sprint 24 · Nov 2 – Nov 13</Text>
+          <Heading as='h1'>Checkout v3</Heading>
+          <Text textStyle='body' style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>Sprint 24 · Nov 2 – Nov 13</Text>
         </div>
         <Dialog open={createOpen} onChangeOpen={changeCreateOpen}>
           <DialogTrigger asChild>
-            <Button size='xs' style={{ gap: 'var(--spacing-2)' }}>
+            <Button size='sm' style={{ gap: 'var(--spacing-2)' }}>
               <Icon size='xs' aria-hidden='true'><PlusIcon strokeWidth={2.5} /></Icon>
               New task
             </Button>
           </DialogTrigger>
           <DialogContent aria-labelledby={`${id}-create-title`} style={{ width: 'min(480px, 100%)', boxSizing: 'border-box' }}>
             <div style={dialogHeader}>
-              <Heading id={`${id}-create-title`} as='h2' size={4} fontWeight={600}>New task</Heading>
+              <Heading id={`${id}-create-title`} as='h2' textStyle='title'>New task</Heading>
               <DialogClose asChild>
-                <Button square size='xs' aria-label='Close' {...ghost} style={closeButton}>
+                <Button square size='sm' aria-label='Close' {...ghost} style={closeButton}>
                   <Icon size='xs'><XIcon strokeWidth={2.5} /></Icon>
                 </Button>
               </DialogClose>
@@ -566,9 +564,9 @@ export default function TaskBoard() {
               </Fieldset>
               <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'flex-end', gap: 'var(--spacing-4)', marginBlockStart: 'var(--spacing-4)' }}>
                 <DialogClose asChild>
-                  <Button size='xs' type='button' {...ghost}>Cancel</Button>
+                  <Button size='sm' type='button' {...ghost}>Cancel</Button>
                 </DialogClose>
-                <Button size='xs' type='submit'>Create task</Button>
+                <Button size='sm' type='submit'>Create task</Button>
               </div>
             </form>
           </DialogContent>
@@ -577,7 +575,7 @@ export default function TaskBoard() {
 
       <div style={{ display: 'grid', gap: 'var(--spacing-4)' }}>
         <div role='search' style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 'var(--spacing-6) var(--spacing-10)' }}>
-          <TextField size='xs' style={{ flex: '1 1 220px', maxWidth: 320 }}>
+          <TextField size='sm' style={{ flex: '1 1 220px', maxWidth: 320 }}>
             <Icon size='sm' aria-hidden='true' style={{ flexShrink: 0, marginInlineStart: 'var(--spacing-4)', color: 'var(--label-secondary)' }}>
               <SearchIcon />
             </Icon>
@@ -608,10 +606,10 @@ export default function TaskBoard() {
                 </button>
               ))}
             </div>
-            {filtering && <Button size='xs' type='button' {...ghost} onClick={clearFilters}>Clear filters</Button>}
+            {filtering && <Button size='sm' type='button' {...ghost} onClick={clearFilters}>Clear filters</Button>}
           </div>
         </div>
-        <Text id={`${id}-hint`} size={2} style={{ color: 'var(--label-tertiary)' }}>
+        <Text id={`${id}-hint`} textStyle='body-sm' style={{ color: 'var(--label-tertiary)' }}>
           Focus a card and press Shift + ← or → to move it between columns.
         </Text>
       </div>

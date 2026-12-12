@@ -75,13 +75,13 @@ export default function BrandColorPreview() {
           color: readableOn(brand),
         }}
       >
-        <Text size={3} fontWeight={600} style={{ color: 'inherit' }}>Start free trial</Text>
+        <Text textStyle='title-sm' style={{ color: 'inherit' }}>Start free trial</Text>
       </div>
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--spacing-4)' }}>
-        <Text size={2} aria-live='polite' style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>
+        <Text textStyle='body-sm' aria-live='polite' style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>
           {brand === '' ? 'No complete color' : <>Value: <code>{brand}</code></>}
         </Text>
-        <Button size='xs' variant='secondary' appearance='ghost' disabled={brand === BRAND} onClick={() => setBrand(BRAND)}>
+        <Button size='sm' variant='secondary' appearance='ghost' disabled={brand === BRAND} onClick={() => setBrand(BRAND)}>
           Reset
         </Button>
       </div>

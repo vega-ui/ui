@@ -22,7 +22,7 @@ export default function DisabledSection() {
             </AccordionTrigger>
           </AccordionHeader>
           <AccordionContent>
-            <Text size={3}>Members sign in with an email and a password of at least 12 characters.</Text>
+            <Text textStyle='body'>Members sign in with an email and a password of at least 12 characters.</Text>
           </AccordionContent>
           <Separator />
         </AccordionItem>
@@ -34,11 +34,11 @@ export default function DisabledSection() {
             </AccordionTrigger>
           </AccordionHeader>
           <AccordionContent>
-            <Text size={3}>Connect Okta, Azure AD or any SAML 2.0 identity provider.</Text>
+            <Text textStyle='body'>Connect Okta, Azure AD or any SAML 2.0 identity provider.</Text>
           </AccordionContent>
         </AccordionItem>
       </Accordion>
-      <Text id='sso-reason' size={2} style={{ color: 'var(--label-secondary)' }}>
+      <Text id='sso-reason' textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>
         Single sign-on is available on the Enterprise plan.
       </Text>
     </div>

@@ -124,7 +124,7 @@ export default function ControlledValueWithClearAction() {
           Clear
         </Button>
       </div>
-      <Text size={2} style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums', marginBlockStart: 'var(--spacing-2)' }}>
+      <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums', marginBlockStart: 'var(--spacing-2)' }}>
         {digits.length === 11 ? `Stored as ${phone}` : 'Enter all 10 digits of the number.'}
       </Text>
     </div>
@@ -188,7 +188,7 @@ export default function UncontrolledNativeFormSubmit() {
       </PhoneField>
       <Button type='submit' style={{ alignSelf: 'flex-end', marginBlockStart: 'var(--spacing-9)' }}>Request a callback</Button>
       {submitted && (
-        <Text size={2} role='status' style={{ color: 'var(--label-secondary)', marginBlockStart: 'var(--spacing-4)' }}>
+        <Text textStyle='body-sm' role='status' style={{ color: 'var(--label-secondary)', marginBlockStart: 'var(--spacing-4)' }}>
           Submitted: {submitted}
         </Text>
       )}
@@ -250,7 +250,7 @@ export default function FullFieldInsideADialogForm() {
         </DialogTrigger>
         <DialogContent aria-labelledby={`${id}-title`}>
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--spacing-8)' }}>
-            <Heading id={`${id}-title`} as='h2' size={4} fontWeight={600}>Emergency contact</Heading>
+            <Heading id={`${id}-title`} as='h2' textStyle='title'>Emergency contact</Heading>
             <DialogClose asChild>
               <Button
                 square
@@ -287,7 +287,7 @@ export default function FullFieldInsideADialogForm() {
           </form>
         </DialogContent>
       </Dialog>
-      {contact && <Text size={2} role='status' style={{ color: 'var(--label-secondary)' }}>Emergency contact: {contact}</Text>}
+      {contact && <Text textStyle='body-sm' role='status' style={{ color: 'var(--label-secondary)' }}>Emergency contact: {contact}</Text>}
     </div>
   );
 }
@@ -337,7 +337,7 @@ export default function InvalidNumberState() {
       {invalid && <HelperText id={errorId} invalid>Enter all 10 digits of the US number.</HelperText>}
       <Button type='submit' style={{ alignSelf: 'flex-end', marginBlockStart: 'var(--spacing-9)' }}>Send a code</Button>
       {saved && (
-        <Text size={2} role='status' style={{ color: 'var(--label-secondary)', marginBlockStart: 'var(--spacing-4)' }}>
+        <Text textStyle='body-sm' role='status' style={{ color: 'var(--label-secondary)', marginBlockStart: 'var(--spacing-4)' }}>
           A code was sent to {phone}.
         </Text>
       )}
@@ -464,7 +464,7 @@ export default function NonStrictMaskForLenientPasteBehavior() {
         </PhoneFieldSelect>
         <PhoneFieldInput id={id} autoComplete='tel' />
       </PhoneField>
-      <Text size={2} style={{ color: 'var(--label-secondary)', marginBlockStart: 'var(--spacing-2)' }}>
+      <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)', marginBlockStart: 'var(--spacing-2)' }}>
         Paste +33 6 12 34 56 78 or +81 90-1234-5678: the country switches to match. Detected: {country}
       </Text>
     </div>

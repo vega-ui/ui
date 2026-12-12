@@ -235,8 +235,8 @@ export default function Billing() {
   return (
     <div style={{ display: 'grid', gap: 'var(--spacing-16)', width: '100%', maxWidth: 960, marginInline: 'auto' }}>
       <header style={{ display: 'grid', gap: 'var(--spacing-2)' }}>
-        <Heading as='h1' size={7} fontWeight={700}>Billing</Heading>
-        <Text size={3} style={{ color: 'var(--label-secondary)' }}>Your plan, usage, payment method and invoices for Northwind.</Text>
+        <Heading as='h1'>Billing</Heading>
+        <Text textStyle='body' style={{ color: 'var(--label-secondary)' }}>Your plan, usage, payment method and invoices for Northwind.</Text>
       </header>
 
       {canceled && (
@@ -246,7 +246,7 @@ export default function Billing() {
             <AlertTitle>Subscription canceled</AlertTitle>
             <AlertContent>{`${currentPlan.title} features stay available until ${RENEWAL}. After that, the workspace moves to the Free plan.`}</AlertContent>
           </AlertMain>
-          <Button size='xs' variant='secondary' appearance='ghost' onClick={() => setCanceled(false)} style={{ alignSelf: 'center', flexShrink: 0 }}>Resume</Button>
+          <Button size='sm' variant='secondary' appearance='ghost' onClick={() => setCanceled(false)} style={{ alignSelf: 'center', flexShrink: 0 }}>Resume</Button>
         </Alert>
       )}
 
@@ -255,18 +255,18 @@ export default function Billing() {
           <Card style={card} aria-labelledby={`${id}-current`}>
             <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'flex-start', justifyContent: 'space-between', gap: 'var(--spacing-4) var(--spacing-8)' }}>
               <div style={{ display: 'grid', gap: 'var(--spacing-1)' }}>
-                <Text size={2} style={{ color: 'var(--label-secondary)' }}>Current plan</Text>
-                <Heading id={`${id}-current`} as='h2' size={5} fontWeight={600}>{`${currentPlan.title} plan`}</Heading>
+                <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>Current plan</Text>
+                <Heading id={`${id}-current`} as='h2' textStyle='title-lg'>{`${currentPlan.title} plan`}</Heading>
               </div>
-              <Badge size='sm' variant={canceled ? 'warning' : 'success'}>{canceled ? `Ends ${RENEWAL}` : 'Active'}</Badge>
+              <Badge variant={canceled ? 'warning' : 'success'}>{canceled ? `Ends ${RENEWAL}` : 'Active'}</Badge>
             </div>
             <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'baseline', gap: 'var(--spacing-2) var(--spacing-6)' }}>
-              <Text size={6} fontWeight={700} style={amount}>{currency.format(getTotal(current.plan, current.cycle))}</Text>
-              <Text size={3} style={{ color: 'var(--label-secondary)' }}>
+              <Text textStyle='heading-sm' style={{ ...amount }}>{currency.format(getTotal(current.plan, current.cycle))}</Text>
+              <Text textStyle='body' style={{ color: 'var(--label-secondary)' }}>
                 {`per ${current.cycle === 'monthly' ? 'month' : 'year'} · ${SEATS} seats × ${currency.format(getSeatPrice(current.plan, current.cycle))}`}
               </Text>
             </div>
-            <Text size={2} style={{ color: 'var(--label-secondary)' }}>
+            <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>
               {canceled ? `No further charges. Access ends on ${RENEWAL}.` : `Renews on ${RENEWAL}.`}
             </Text>
           </Card>
@@ -274,7 +274,7 @@ export default function Billing() {
           <Card asChild style={card}>
             <form noValidate aria-labelledby={`${id}-plans`} onSubmit={switchPlan}>
               <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--spacing-6) var(--spacing-8)' }}>
-                <Heading id={`${id}-plans`} as='h2' size={4} fontWeight={600}>Change plan</Heading>
+                <Heading id={`${id}-plans`} as='h2' textStyle='title'>Change plan</Heading>
                 <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--spacing-4)' }}>
                   <SegmentedControl
                     size='sm'
@@ -293,7 +293,7 @@ export default function Billing() {
                     </SegmentedControlItem>
                     <SegmentedControlIndicator />
                   </SegmentedControl>
-                  <Badge id={`${id}-save`} size='sm' variant='info'>Save 20%</Badge>
+                  <Badge id={`${id}-save`} variant='info'>Save 20%</Badge>
                 </div>
               </div>
 
@@ -325,24 +325,24 @@ export default function Billing() {
                     />
                     <span style={{ display: 'grid', gap: 'var(--spacing-1)', flex: 1, minWidth: 0 }}>
                       <span style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 'var(--spacing-2) var(--spacing-4)' }}>
-                        <Text size={3} fontWeight={600}>{option.title}</Text>
-                        {option.id === current.plan && <Badge size='xs' variant='info' appearance='outline'>Current</Badge>}
+                        <Text textStyle='title-sm'>{option.title}</Text>
+                        {option.id === current.plan && <Badge variant='info' appearance='outline'>Current</Badge>}
                       </span>
-                      <Text id={`${id}-${option.id}-description`} size={2} style={{ color: 'var(--label-secondary)' }}>{option.description}</Text>
+                      <Text id={`${id}-${option.id}-description`} textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>{option.description}</Text>
                     </span>
                     <span style={{ display: 'grid', justifyItems: 'end', flexShrink: 0 }}>
-                      <Text size={4} fontWeight={700} style={amount}>{currency.format(getSeatPrice(option.id, cycle))}</Text>
-                      <Text size={1} style={{ ...nowrap, color: 'var(--label-secondary)' }}>per seat / mo</Text>
+                      <Text textStyle='title' style={{ ...amount }}>{currency.format(getSeatPrice(option.id, cycle))}</Text>
+                      <Text textStyle='caption' style={{ ...nowrap, color: 'var(--label-secondary)' }}>per seat / mo</Text>
                     </span>
                   </label>
                 ))}
               </div>
 
               <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'flex-end', gap: 'var(--spacing-4) var(--spacing-8)' }}>
-                <Text size={2} role='status' style={{ flex: '1 1 240px', color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>
+                <Text textStyle='body-sm' role='status' style={{ flex: '1 1 240px', color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>
                   {summary}
                 </Text>
-                <Button size='xs' type='submit' disabled={unchanged || canceled}>Switch plan</Button>
+                <Button size='sm' type='submit' disabled={unchanged || canceled}>Switch plan</Button>
               </div>
             </form>
           </Card>
@@ -351,13 +351,13 @@ export default function Billing() {
         <div style={{ display: 'grid', gap: 'var(--spacing-12)', flex: '1 1 320px', minWidth: 0 }}>
           <Card style={card} aria-labelledby={`${id}-usage`}>
             <div style={{ display: 'grid', gap: 'var(--spacing-1)' }}>
-              <Heading id={`${id}-usage`} as='h2' size={4} fontWeight={600}>Usage</Heading>
-              <Text size={2} style={{ color: 'var(--label-secondary)' }}>{`Resets on ${RENEWAL}.`}</Text>
+              <Heading id={`${id}-usage`} as='h2' textStyle='title'>Usage</Heading>
+              <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>{`Resets on ${RENEWAL}.`}</Text>
             </div>
             <div style={field}>
               <div style={meterHeader}>
-                <Text id={`${id}-api`} size={2} fontWeight={500}>API calls</Text>
-                <Text size={2} style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>{`${count.format(API_CALLS)} of ${count.format(API_LIMIT)}`}</Text>
+                <Text id={`${id}-api`} textStyle='label'>API calls</Text>
+                <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>{`${count.format(API_CALLS)} of ${count.format(API_LIMIT)}`}</Text>
               </div>
               <Meter value={API_CALLS} max={API_LIMIT} high={API_LIMIT * 0.9} aria-valuetext={`${count.format(API_CALLS)} of ${count.format(API_LIMIT)} calls`} aria-labelledby={`${id}-api`}>
                 <MeterTrack />
@@ -366,8 +366,8 @@ export default function Billing() {
             <div style={{ display: 'grid', gap: 'var(--spacing-5)' }}>
               <div style={field}>
                 <div style={meterHeader}>
-                  <Text id={`${id}-storage`} size={2} fontWeight={500}>Storage</Text>
-                  <Text size={2} style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>{`${storageUsed} of ${STORAGE_LIMIT} GB`}</Text>
+                  <Text id={`${id}-storage`} textStyle='label'>Storage</Text>
+                  <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>{`${storageUsed} of ${STORAGE_LIMIT} GB`}</Text>
                 </div>
                 <MeterStack max={STORAGE_LIMIT} aria-labelledby={`${id}-storage`}>
                   {storage.map((item) => (
@@ -385,15 +385,15 @@ export default function Billing() {
                 {storage.map((item) => (
                   <li key={item.id} style={{ display: 'flex', alignItems: 'center', gap: 'var(--spacing-3)' }}>
                     <span aria-hidden='true' style={{ flexShrink: 0, width: 8, height: 8, borderRadius: '50%', background: item.color }} />
-                    <Text size={2} style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>{`${item.label} ${item.gb} GB`}</Text>
+                    <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>{`${item.label} ${item.gb} GB`}</Text>
                   </li>
                 ))}
               </ul>
             </div>
             <div style={field}>
               <div style={meterHeader}>
-                <Text id={`${id}-seats`} size={2} fontWeight={500}>Seats</Text>
-                <Text size={2} style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>{`${SEATS} of ${SEAT_LIMIT}`}</Text>
+                <Text id={`${id}-seats`} textStyle='label'>Seats</Text>
+                <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>{`${SEATS} of ${SEAT_LIMIT}`}</Text>
               </div>
               <Meter value={SEATS} max={SEAT_LIMIT} aria-valuetext={`${SEATS} of ${SEAT_LIMIT} seats`} aria-labelledby={`${id}-seats`}>
                 <MeterTrack />
@@ -403,16 +403,16 @@ export default function Billing() {
 
           <Card style={{ ...card, gap: 'var(--spacing-8)' }} aria-labelledby={`${id}-payment`}>
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--spacing-8)' }}>
-              <Heading id={`${id}-payment`} as='h2' size={4} fontWeight={600} style={{ whiteSpace: 'nowrap' }}>Payment method</Heading>
+              <Heading id={`${id}-payment`} as='h2' textStyle='title' style={{ whiteSpace: 'nowrap' }}>Payment method</Heading>
               <Dialog open={cardOpen} onChangeOpen={changeCardOpen}>
                 <DialogTrigger asChild>
-                  <Button size='xs' variant='secondary' appearance='ghost' aria-label='Update payment method'>Update</Button>
+                  <Button size='sm' variant='secondary' appearance='ghost' aria-label='Update payment method'>Update</Button>
                 </DialogTrigger>
                 <DialogContent aria-labelledby={`${id}-card-title`}>
                   <div style={dialogHeader}>
-                    <Heading id={`${id}-card-title`} as='h2' size={4} fontWeight={600}>Update payment method</Heading>
+                    <Heading id={`${id}-card-title`} as='h2' textStyle='title'>Update payment method</Heading>
                     <DialogClose asChild>
-                      <Button square size='xs' aria-label='Close' variant='secondary' appearance='ghost' style={closeButton}>
+                      <Button square size='sm' aria-label='Close' variant='secondary' appearance='ghost' style={closeButton}>
                         <Icon size='xs'><XIcon strokeWidth={2.5} /></Icon>
                       </Button>
                     </DialogClose>
@@ -491,9 +491,9 @@ export default function Billing() {
                     </div>
                     <div style={{ ...actions, marginBlockStart: 'var(--spacing-4)' }}>
                       <DialogClose asChild>
-                        <Button size='xs' type='button' variant='secondary' appearance='ghost'>Cancel</Button>
+                        <Button size='sm' type='button' variant='secondary' appearance='ghost'>Cancel</Button>
                       </DialogClose>
-                      <Button size='xs' type='submit'>Save card</Button>
+                      <Button size='sm' type='submit'>Save card</Button>
                     </div>
                   </form>
                 </DialogContent>
@@ -507,8 +507,8 @@ export default function Billing() {
                 <Icon size='sm'><CreditCardIcon /></Icon>
               </span>
               <span style={{ display: 'grid', flex: 1, minWidth: 0 }}>
-                <Text size={3} fontWeight={500} style={{ fontVariantNumeric: 'tabular-nums' }}>{`${payment.brand} ending in ${payment.last4}`}</Text>
-                <Text size={2} style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>{`Expires ${payment.expiry}`}</Text>
+                <Text textStyle='label-lg' style={{ fontVariantNumeric: 'tabular-nums' }}>{`${payment.brand} ending in ${payment.last4}`}</Text>
+                <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>{`Expires ${payment.expiry}`}</Text>
               </span>
             </div>
           </Card>
@@ -516,7 +516,7 @@ export default function Billing() {
       </div>
 
       <section aria-labelledby={`${id}-invoices`} style={{ display: 'grid', gap: 'var(--spacing-8)' }}>
-        <Heading id={`${id}-invoices`} as='h2' size={4} fontWeight={600}>Invoices</Heading>
+        <Heading id={`${id}-invoices`} as='h2' textStyle='title'>Invoices</Heading>
         <div
           role='region'
           aria-labelledby={`${id}-invoices`}
@@ -539,12 +539,12 @@ export default function Billing() {
                   <TableData style={{ ...nowrap, fontVariantNumeric: 'tabular-nums' }}>{invoice.date}</TableData>
                   <TableData>
                     <span style={{ display: 'grid' }}>
-                      <Text size={3} fontWeight={500} style={{ ...nowrap, fontVariantNumeric: 'tabular-nums' }}>{invoice.id}</Text>
-                      <Text size={2} style={{ ...nowrap, color: 'var(--label-secondary)' }}>{invoice.description}</Text>
+                      <Text textStyle='label-lg' style={{ ...nowrap, fontVariantNumeric: 'tabular-nums' }}>{invoice.id}</Text>
+                      <Text textStyle='body-sm' style={{ ...nowrap, color: 'var(--label-secondary)' }}>{invoice.description}</Text>
                     </span>
                   </TableData>
                   <TableData>
-                    <Badge size='sm' variant={statuses[invoice.status].variant}>{statuses[invoice.status].label}</Badge>
+                    <Badge variant={statuses[invoice.status].variant}>{statuses[invoice.status].label}</Badge>
                   </TableData>
                   <TableData style={{ ...amount, textAlign: 'end' }}>{currency.format(invoice.amount)}</TableData>
                   <TableData style={{ textAlign: 'end' }}>
@@ -566,20 +566,20 @@ export default function Billing() {
 
       <Card style={{ ...card, gap: 'var(--spacing-8)', '--card-border-color': 'color-mix(in oklch, var(--color-error) 45%, transparent)' } as CSSProperties} aria-labelledby={`${id}-cancel`}>
         <div style={{ display: 'grid', gap: 'var(--spacing-2)' }}>
-          <Heading id={`${id}-cancel`} as='h2' size={4} fontWeight={600}>Cancel subscription</Heading>
-          <Text size={3} style={{ color: 'var(--label-secondary)' }}>
+          <Heading id={`${id}-cancel`} as='h2' textStyle='title'>Cancel subscription</Heading>
+          <Text textStyle='body' style={{ color: 'var(--label-secondary)' }}>
             {`You keep ${currentPlan.title} features until ${RENEWAL}. Projects and files stay, but seats above 3 are deactivated.`}
           </Text>
         </div>
         <Dialog>
           <DialogTrigger asChild>
-            <Button size='xs' disabled={canceled} style={canceled ? { alignSelf: 'flex-start' } : { ...destructive, alignSelf: 'flex-start' }}>Cancel subscription</Button>
+            <Button size='sm' disabled={canceled} style={canceled ? { alignSelf: 'flex-start' } : { ...destructive, alignSelf: 'flex-start' }}>Cancel subscription</Button>
           </DialogTrigger>
           <DialogContent aria-labelledby={`${id}-cancel-title`}>
             <div style={dialogHeader}>
-              <Heading id={`${id}-cancel-title`} as='h2' size={4} fontWeight={600}>Cancel your subscription?</Heading>
+              <Heading id={`${id}-cancel-title`} as='h2' textStyle='title'>Cancel your subscription?</Heading>
               <DialogClose asChild>
-                <Button square size='xs' aria-label='Close' variant='secondary' appearance='ghost' style={closeButton}>
+                <Button square size='sm' aria-label='Close' variant='secondary' appearance='ghost' style={closeButton}>
                   <Icon size='xs'><XIcon strokeWidth={2.5} /></Icon>
                 </Button>
               </DialogClose>
@@ -593,9 +593,9 @@ export default function Billing() {
             </Alert>
             <form method='dialog' onSubmit={() => setCanceled(true)} style={{ ...actions, marginBlockStart: 'var(--spacing-12)' }}>
               <DialogClose asChild>
-                <Button size='xs' type='button' variant='secondary' appearance='ghost'>Keep subscription</Button>
+                <Button size='sm' type='button' variant='secondary' appearance='ghost'>Keep subscription</Button>
               </DialogClose>
-              <Button size='xs' type='submit' style={destructive}>Cancel subscription</Button>
+              <Button size='sm' type='submit' style={destructive}>Cancel subscription</Button>
             </form>
           </DialogContent>
         </Dialog>

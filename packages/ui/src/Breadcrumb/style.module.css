@@ -3,21 +3,26 @@
 }
 
 .breadcrumb:where([data-size='xs']) {
-    font-size: var(--font-size-1);
+    font-size: var(--text-caption-font-size);
+    line-height: var(--text-caption-line-height);
 }
 
 .breadcrumb:where([data-size='sm']) {
-    font-size: var(--font-size-2);
+    font-size: var(--text-body-sm-font-size);
+    line-height: var(--text-body-sm-line-height);
 }
 
 .breadcrumb:where([data-size='md']) {
-    font-size: var(--font-size-3);
+    font-size: var(--text-body-font-size);
+    line-height: var(--text-body-line-height);
 }
 
 .breadcrumb:where([data-size='lg']) {
-    font-size: var(--font-size-4);
+    font-size: var(--text-body-lg-font-size);
+    line-height: var(--text-body-lg-line-height);
 }
 
 .breadcrumb:where([data-size='xl']) {
-    font-size: var(--font-size-5);
+    font-size: var(--text-body-lg-font-size);
+    line-height: var(--text-body-lg-line-height);
 }

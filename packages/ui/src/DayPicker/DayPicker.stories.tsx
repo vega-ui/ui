@@ -36,7 +36,7 @@ const meta = {
     },
     size: {
       control: 'radio',
-      options: ['xs', 'sm', 'md', 'lg', 'xl'],
+      options: ['sm', 'md', 'lg'],
     },
     selection: {
       control: 'radio',
@@ -63,7 +63,7 @@ const isWeekend = (date: string) => {
 const grid = { display: 'flex', flexWrap: 'wrap', gap: 24, alignItems: 'flex-start' } as const;
 const cell = { display: 'flex', flexDirection: 'column', gap: 8 } as const;
 
-const sizes: DayPickerProps['size'][] = ['xs', 'sm', 'md', 'lg', 'xl'];
+const sizes: DayPickerProps['size'][] = ['sm', 'md', 'lg'];
 const variants: DayPickerProps['variant'][] = ['primary', 'secondary'];
 const locales = ['en-US', 'de-DE', 'ja-JP', 'ar-EG'];
 
@@ -82,7 +82,7 @@ export const Matrix: Story = {
     <div style={grid}>
       {variants.map((variant) => sizes.map((size) => (
         <div key={`${variant}-${size}`} style={cell}>
-          <Text size={2}>{`${variant} / ${size}`}</Text>
+          <Text textStyle='body-sm'>{`${variant} / ${size}`}</Text>
           <DayPicker aria-label='Days' variant={variant} size={size} defaultValue={today}>
             <DayPickerLayout>
               <DayPickerCell />
@@ -98,7 +98,7 @@ export const SelectionModes: Story = {
   render: () => (
     <div style={grid}>
       <div style={cell}>
-        <Text size={2}>single</Text>
+        <Text textStyle='body-sm'>single</Text>
         <DayPicker aria-label='Days' selection='single' defaultValue={today}>
           <DayPickerLayout>
             <DayPickerCell />
@@ -106,7 +106,7 @@ export const SelectionModes: Story = {
         </DayPicker>
       </div>
       <div style={cell}>
-        <Text size={2}>multiple</Text>
+        <Text textStyle='body-sm'>multiple</Text>
         <DayPicker aria-label='Days' selection='multiple' defaultValue={[shift(-3), today, shift(3)]}>
           <DayPickerLayout>
             <DayPickerCell />
@@ -114,7 +114,7 @@ export const SelectionModes: Story = {
         </DayPicker>
       </div>
       <div style={cell}>
-        <Text size={2}>range</Text>
+        <Text textStyle='body-sm'>range</Text>
         <DayPicker aria-label='Days' selection='range' defaultValue={[shift(-2), shift(4)]}>
           <DayPickerLayout>
             <DayPickerCell />
@@ -129,7 +129,7 @@ export const States: Story = {
   render: () => (
     <div style={grid}>
       <div style={cell}>
-        <Text size={2}>from / to</Text>
+        <Text textStyle='body-sm'>from / to</Text>
         <DayPicker aria-label='Days' selection='range' min={today} max={shift(14)}>
           <DayPickerLayout>
             <DayPickerCell />
@@ -137,7 +137,7 @@ export const States: Story = {
         </DayPicker>
       </div>
       <div style={cell}>
-        <Text size={2}>disabled</Text>
+        <Text textStyle='body-sm'>disabled</Text>
         <DayPicker aria-label='Days' selection='multiple' disabledDates={isWeekend}>
           <DayPickerLayout>
             <DayPickerCell />
@@ -145,7 +145,7 @@ export const States: Story = {
         </DayPicker>
       </div>
       <div style={cell}>
-        <Text size={2}>range into the next month</Text>
+        <Text textStyle='body-sm'>range into the next month</Text>
         <DayPicker aria-label='Days' selection='range' defaultFocusedDate='2026-03-15' defaultValue={['2026-03-25', '2026-04-05']}>
           <DayPickerLayout>
             <DayPickerCell />
@@ -153,7 +153,7 @@ export const States: Story = {
         </DayPicker>
       </div>
       <div style={cell}>
-        <Text size={2}>days of other months</Text>
+        <Text textStyle='body-sm'>days of other months</Text>
         <DayPicker aria-label='Days' selection='range' defaultFocusedDate='2026-03-15' defaultValue={['2026-03-25', '2026-04-05']}>
           <DayPickerLayout includeOverflowDays>
             <DayPickerCell />
@@ -184,7 +184,7 @@ export const Locales: Story = {
     <div style={grid}>
       {locales.map((locale) => (
         <div key={locale} style={cell}>
-          <Text size={2}>{locale}</Text>
+          <Text textStyle='body-sm'>{locale}</Text>
           <DayPicker aria-label='Days' locale={locale} defaultValue={today}>
             <DayPickerLayout>
               <DayPickerCell />
@@ -201,7 +201,7 @@ export const CalendarSystems: Story = {
     <div style={grid}>
       {calendarSystems.map(({ name, locale, calendar }) => (
         <div key={name} style={cell}>
-          <Text size={2}>{`${name} / ${locale}`}</Text>
+          <Text textStyle='body-sm'>{`${name} / ${locale}`}</Text>
           <DayPicker aria-label='Days' calendar={calendar} locale={locale} defaultValue={today}>
             <DayPickerLayout>
               <DayPickerCell />

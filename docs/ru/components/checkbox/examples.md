@@ -112,7 +112,7 @@ export default function IndeterminateParentSelector() {
           </Checkbox>
         ))}
       </div>
-      <Text size={2} style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>
+      <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>
         {selected.length} of {permissions.length} permissions granted
       </Text>
     </div>
@@ -193,7 +193,7 @@ export default function FormDataSubmission() {
           <Button type='submit'>Save preferences</Button>
           <Button type='reset' variant='secondary' appearance='ghost'>Reset</Button>
         </div>
-        <Text size={2} aria-live='polite' style={{ color: 'var(--label-secondary)' }}>{result}</Text>
+        <Text textStyle='body-sm' aria-live='polite' style={{ color: 'var(--label-secondary)' }}>{result}</Text>
       </div>
     </form>
   );
@@ -250,7 +250,7 @@ export default function CheckboxListInsideADrawer() {
       </DrawerTrigger>
       <DrawerContent aria-labelledby='issue-filters-title' style={{ boxShadow: 'var(--surface-shadow)' }}>
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--spacing-8)' }}>
-          <Heading id='issue-filters-title' as='h2' size={4} fontWeight={600}>Filter issues</Heading>
+          <Heading id='issue-filters-title' as='h2' textStyle='title'>Filter issues</Heading>
           <DrawerClose asChild>
             <Button
               square
@@ -344,7 +344,7 @@ export default function TableRowSelection() {
   return (
     <div style={{ display: 'grid', gap: 'var(--spacing-6)', width: '100%' }}>
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--spacing-6)' }}>
-        <Text size={2} style={{ fontVariantNumeric: 'tabular-nums' }}>{selected.length} selected</Text>
+        <Text textStyle='body-sm' style={{ fontVariantNumeric: 'tabular-nums' }}>{selected.length} selected</Text>
         <Button size='sm' variant='secondary' appearance='ghost' disabled={selected.length === 0}>Download PDF</Button>
       </div>
       <Table style={{ width: '100%', whiteSpace: 'nowrap' }}>
@@ -657,7 +657,7 @@ export default function ManyOptionsWithSelectAll() {
           </Checkbox>
         ))}
       </div>
-      <Text size={2} aria-live='polite' style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>
+      <Text textStyle='body-sm' aria-live='polite' style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>
         {selected.size} of {deployments.length} selected
       </Text>
     </div>

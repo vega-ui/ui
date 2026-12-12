@@ -34,7 +34,7 @@ const defaultHandle = createHandle(defaultPicker, defaultPicker.emptyOptions, { 
 export const [DayPickerProvider, useDayPickerInternalContext] = createContext<DayPickerInternalContextData>('DayPickerContext', {
   handle: defaultHandle,
   calendar: gregorianCalendar,
-  size: 'xs',
+  size: 'sm',
   variant: 'secondary',
   locale: 'en-US',
   show() {},

@@ -3,7 +3,7 @@
     --toast-gap: var(--spacing-4);
     --toast-peek: var(--spacing-6);
     --toast-br-ratio: var(--br-ratio);
-    --toast-radius: calc(var(--spacing-16) * var(--toast-br-ratio) + var(--spacing-4));
+    --toast-radius: calc(var(--control-sm-height) * var(--toast-br-ratio) + var(--spacing-4));
     --toast-shadow: var(--surface-shadow), 0 4px 12px -4px rgb(0 0 0 / 0.16);
     position: fixed;
     inset: auto;

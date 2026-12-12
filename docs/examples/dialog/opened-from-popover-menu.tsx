@@ -41,8 +41,8 @@ export default function OpenedFromPopoverMenu() {
       }}
     >
       <div style={{ display: 'grid', minWidth: 0 }}>
-        <Text size={3} fontWeight={500}>Website redesign</Text>
-        <Text size={2} style={{ color: 'var(--label-secondary)' }}>{archived ? 'Archived · read-only' : '12 tasks · updated today'}</Text>
+        <Text textStyle='label-lg'>Website redesign</Text>
+        <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>{archived ? 'Archived · read-only' : '12 tasks · updated today'}</Text>
       </div>
       <Popover placement='bottom-end' open={menuOpen} onChangeOpen={setMenuOpen}>
         <PopoverTrigger asChild ref={menuTrigger}>
@@ -61,7 +61,7 @@ export default function OpenedFromPopoverMenu() {
       <Dialog open={dialogOpen} onChangeOpen={setDialogOpen}>
         <DialogContent aria-labelledby={titleId} onClose={() => menuTrigger.current?.focus()}>
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--spacing-8)' }}>
-            <Heading id={titleId} as='h2' size={4} fontWeight={600}>Archive Website redesign?</Heading>
+            <Heading id={titleId} as='h2' textStyle='title'>Archive Website redesign?</Heading>
             <DialogClose asChild>
               <Button
                 square
@@ -74,7 +74,7 @@ export default function OpenedFromPopoverMenu() {
               </Button>
             </DialogClose>
           </div>
-          <Text size={3} style={{ display: 'block', marginBlockStart: 'var(--spacing-4)', color: 'var(--label-secondary)' }}>
+          <Text textStyle='body' style={{ display: 'block', marginBlockStart: 'var(--spacing-4)', color: 'var(--label-secondary)' }}>
             Archived projects are read-only and hidden from the sidebar.
           </Text>
           <form method='dialog' style={{ display: 'flex', justifyContent: 'flex-end', gap: 'var(--spacing-4)', marginBlockStart: 'var(--spacing-12)' }}>

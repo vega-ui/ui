@@ -55,7 +55,7 @@ export default function Faq() {
             </AccordionTrigger>
           </AccordionHeader>
           <AccordionContent>
-            <Text size={3}>{item.answer}</Text>
+            <Text textStyle='body'>{item.answer}</Text>
           </AccordionContent>
           {index < questions.length - 1 && <Separator />}
         </AccordionItem>
@@ -111,7 +111,7 @@ export default function ExpandAll() {
   return (
     <div style={{ display: 'grid', gap: 'var(--spacing-4)', width: '100%', maxWidth: 560 }}>
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--spacing-6)' }}>
-        <Text size={2} style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>
+        <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>
           {expanded.length} of {sections.length} sections open
         </Text>
         <Button size='sm' variant='secondary' appearance='ghost' onClick={toggleAll}>
@@ -128,7 +128,7 @@ export default function ExpandAll() {
               </AccordionTrigger>
             </AccordionHeader>
             <AccordionContent>
-              <Text size={3}>{section.body}</Text>
+              <Text textStyle='body'>{section.body}</Text>
             </AccordionContent>
             {index < sections.length - 1 && <Separator />}
           </AccordionItem>
@@ -289,7 +289,7 @@ export default function HelpDrawer() {
       </DrawerTrigger>
       <DrawerContent aria-labelledby='billing-help-title' style={{ height: '100%', boxShadow: 'var(--surface-shadow)' }}>
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--spacing-8)' }}>
-          <Heading id='billing-help-title' as='h2' size={4} fontWeight={600}>Billing help</Heading>
+          <Heading id='billing-help-title' as='h2' textStyle='title'>Billing help</Heading>
           <DrawerClose asChild>
             <Button
               square
@@ -313,7 +313,7 @@ export default function HelpDrawer() {
                   </AccordionTrigger>
                 </AccordionHeader>
                 <AccordionContent>
-                  <Text size={2}>{topic.body}</Text>
+                  <Text textStyle='body-sm'>{topic.body}</Text>
                 </AccordionContent>
                 {index < topics.length - 1 && <Separator />}
               </AccordionItem>
@@ -386,7 +386,7 @@ export default function SectionErrors() {
             <AccordionTrigger>
               <span style={{ display: 'flex', gap: 'var(--spacing-4)', alignItems: 'baseline' }}>
                 Payout details
-                {error && <Text size={2} style={{ color: 'var(--color-error)' }}>1 error</Text>}
+                {error && <Text textStyle='body-sm' style={{ color: 'var(--color-error)' }}>1 error</Text>}
               </span>
               <AccordionIcon><ChevronDownIcon /></AccordionIcon>
             </AccordionTrigger>
@@ -410,7 +410,7 @@ export default function SectionErrors() {
       </Accordion>
       <div style={{ display: 'flex', gap: 'var(--spacing-6)', alignItems: 'center' }}>
         <Button onClick={save}>Save payout</Button>
-        <Text size={2} role='status' style={{ color: 'var(--label-secondary)' }}>{saved ? 'Payout account saved.' : ''}</Text>
+        <Text textStyle='body-sm' role='status' style={{ color: 'var(--label-secondary)' }}>{saved ? 'Payout account saved.' : ''}</Text>
       </div>
     </div>
   );
@@ -450,7 +450,7 @@ export default function DisabledSection() {
             </AccordionTrigger>
           </AccordionHeader>
           <AccordionContent>
-            <Text size={3}>Members sign in with an email and a password of at least 12 characters.</Text>
+            <Text textStyle='body'>Members sign in with an email and a password of at least 12 characters.</Text>
           </AccordionContent>
           <Separator />
         </AccordionItem>
@@ -462,11 +462,11 @@ export default function DisabledSection() {
             </AccordionTrigger>
           </AccordionHeader>
           <AccordionContent>
-            <Text size={3}>Connect Okta, Azure AD or any SAML 2.0 identity provider.</Text>
+            <Text textStyle='body'>Connect Okta, Azure AD or any SAML 2.0 identity provider.</Text>
           </AccordionContent>
         </AccordionItem>
       </Accordion>
-      <Text id='sso-reason' size={2} style={{ color: 'var(--label-secondary)' }}>
+      <Text id='sso-reason' textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>
         Single sign-on is available on the Enterprise plan.
       </Text>
     </div>
@@ -533,7 +533,7 @@ export default function ReleaseNotes() {
           <ul style={{ margin: 0, paddingInlineStart: 'var(--spacing-10)', display: 'grid', gap: 'var(--spacing-2)' }}>
             {changes.slice(0, visible).map((change) => (
               <li key={change}>
-                <Text size={2}>{change}</Text>
+                <Text textStyle='body-sm'>{change}</Text>
               </li>
             ))}
           </ul>
@@ -578,7 +578,7 @@ const endpoints = [
 export default function NestedSections() {
   return (
     <section aria-labelledby='api-reference-title' style={{ width: '100%', maxWidth: 560 }}>
-      <Heading id='api-reference-title' as='h2' size={5} fontWeight={600}>API reference</Heading>
+      <Heading id='api-reference-title' as='h2' textStyle='title-lg'>API reference</Heading>
       <Accordion defaultExpanded={['invoices']}>
         <AccordionItem value='invoices'>
           <AccordionHeader as='h3'>
@@ -598,7 +598,7 @@ export default function NestedSections() {
                     </AccordionTrigger>
                   </AccordionHeader>
                   <AccordionContent>
-                    <Text size={2}>{endpoint.body}</Text>
+                    <Text textStyle='body-sm'>{endpoint.body}</Text>
                   </AccordionContent>
                 </AccordionItem>
               ))}
@@ -614,7 +614,7 @@ export default function NestedSections() {
             </AccordionTrigger>
           </AccordionHeader>
           <AccordionContent>
-            <Text size={3}>Create, update and archive the customers that invoices are billed to.</Text>
+            <Text textStyle='body'>Create, update and archive the customers that invoices are billed to.</Text>
           </AccordionContent>
         </AccordionItem>
       </Accordion>

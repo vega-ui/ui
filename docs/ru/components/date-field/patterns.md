@@ -333,7 +333,7 @@ export default function DateFieldInsideADialog() {
       </DialogTrigger>
       <DialogContent aria-labelledby='schedule-review-title' style={{ minWidth: 320 }}>
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--spacing-8)' }}>
-          <Heading id='schedule-review-title' as='h2' size={4} fontWeight={600}>Schedule review</Heading>
+          <Heading id='schedule-review-title' as='h2' textStyle='title'>Schedule review</Heading>
           <DialogClose asChild>
             <Button
               square
@@ -531,7 +531,7 @@ export default function DateFieldInANonGregorianCalendar() {
           </Popover>
         </DateField>
       </div>
-      <Text size={2} style={{ color: 'var(--label-secondary)' }}>
+      <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>
         Stored value: {date ? <code>{date}</code> : 'no complete date'}
       </Text>
     </div>

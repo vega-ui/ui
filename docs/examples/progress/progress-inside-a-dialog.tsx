@@ -44,7 +44,7 @@ export default function ProgressInsideADialog() {
       </DialogTrigger>
       <DialogContent aria-labelledby={titleId} style={{ display: 'grid', gap: 'var(--spacing-8)' }}>
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--spacing-8)' }}>
-          <Heading id={titleId} as='h2' size={4} fontWeight={600}>Exporting invoices</Heading>
+          <Heading id={titleId} as='h2' textStyle='title'>Exporting invoices</Heading>
           <DialogClose asChild>
             <Button
               square
@@ -66,7 +66,7 @@ export default function ProgressInsideADialog() {
           >
             <ProgressTrack />
           </Progress>
-          <Text size={2} role='status' style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>
+          <Text textStyle='body-sm' role='status' style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>
             {running ? `${exported} of ${total} invoices exported` : 'invoices-2026-q3.csv is ready'}
           </Text>
         </div>

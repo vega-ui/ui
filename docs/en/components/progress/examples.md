@@ -23,8 +23,8 @@ export default function UploadStatusRow() {
       <AttachmentThumbnail><Icon><FileTextIcon /></Icon></AttachmentThumbnail>
       <div style={{ display: 'grid', gap: 'var(--spacing-2)', flex: 1, minWidth: 0 }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: 'var(--spacing-8)' }}>
-          <Text id={nameId} size={2} style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>quarterly-report.pdf</Text>
-          <Text size={1} style={{ flexShrink: 0, color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>{uploadedMb} of {totalMb} MB</Text>
+          <Text id={nameId} textStyle='body-sm' style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>quarterly-report.pdf</Text>
+          <Text textStyle='caption' style={{ flexShrink: 0, color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>{uploadedMb} of {totalMb} MB</Text>
         </div>
         <Progress
           value={percent}
@@ -88,13 +88,13 @@ export default function ParentOwnedUploadProgress() {
     <div style={{ display: 'grid', gap: 'var(--spacing-12)', width: '100%' }}>
       <div style={{ display: 'grid', gap: 'var(--spacing-3)' }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: 'var(--spacing-8)' }}>
-          <Text id={labelId} size={2} fontWeight={500}>product-demo.mp4 · 48 MB</Text>
-          <Text size={2} style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>{percent}%</Text>
+          <Text id={labelId} textStyle='label'>product-demo.mp4 · 48 MB</Text>
+          <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>{percent}%</Text>
         </div>
         <Progress value={percent} aria-valuetext={`${percent}%`} aria-labelledby={labelId}>
           <ProgressTrack />
         </Progress>
-        <Text size={2} role='status' style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>{status}</Text>
+        <Text textStyle='body-sm' role='status' style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>{status}</Text>
       </div>
       <div style={{ display: 'flex', gap: 'var(--spacing-4)' }}>
         <Button size='sm' onClick={() => setRunning(!uploading)} disabled={done}>
@@ -198,7 +198,7 @@ export default function FormAttachmentUpload() {
           <Attachment aria-busy={uploading}>
             <AttachmentThumbnail><Icon><FilePlayIcon /></Icon></AttachmentThumbnail>
             <div style={{ display: 'grid', gap: 'var(--spacing-2)', flex: 1, minWidth: 0 }}>
-              <Text id={progressLabelId} size={2} title={fileName} style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{fileName}</Text>
+              <Text id={progressLabelId} textStyle='body-sm' title={fileName} style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{fileName}</Text>
               <Progress value={percent} aria-valuetext={`${percent}%`} aria-labelledby={progressLabelId} size='sm'>
                 <ProgressTrack />
               </Progress>
@@ -267,7 +267,7 @@ export default function ProgressInsideADialog() {
       </DialogTrigger>
       <DialogContent aria-labelledby={titleId} style={{ display: 'grid', gap: 'var(--spacing-8)' }}>
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--spacing-8)' }}>
-          <Heading id={titleId} as='h2' size={4} fontWeight={600}>Exporting invoices</Heading>
+          <Heading id={titleId} as='h2' textStyle='title'>Exporting invoices</Heading>
           <DialogClose asChild>
             <Button
               square
@@ -289,7 +289,7 @@ export default function ProgressInsideADialog() {
           >
             <ProgressTrack />
           </Progress>
-          <Text size={2} role='status' style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>
+          <Text textStyle='body-sm' role='status' style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>
             {running ? `${exported} of ${total} invoices exported` : 'invoices-2026-q3.csv is ready'}
           </Text>
         </div>
@@ -357,8 +357,8 @@ export default function FailedProgressFlowWithStoppedCompletion() {
     <div style={{ display: 'grid', gap: 'var(--spacing-12)', width: '100%' }}>
       <div style={{ display: 'grid', gap: 'var(--spacing-3)' }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: 'var(--spacing-8)' }}>
-          <Text id={labelId} size={2} fontWeight={500}>customers-2026.csv</Text>
-          <Text size={2} style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>{percent}%</Text>
+          <Text id={labelId} textStyle='label'>customers-2026.csv</Text>
+          <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>{percent}%</Text>
         </div>
         <Progress
           value={percent}
@@ -441,7 +441,7 @@ export default function IndeterminateProgress() {
   return (
     <div style={{ display: 'grid', gap: 'var(--spacing-12)', width: '100%' }}>
       <div style={{ display: 'grid', gap: 'var(--spacing-3)' }}>
-        <Text id={labelId} size={2} style={{ fontVariantNumeric: 'tabular-nums' }}>{status}</Text>
+        <Text id={labelId} textStyle='body-sm' style={{ fontVariantNumeric: 'tabular-nums' }}>{status}</Text>
         <Progress
           value={preparing ? undefined : imported}
           max={preparing ? undefined : Math.max(total, 1)}

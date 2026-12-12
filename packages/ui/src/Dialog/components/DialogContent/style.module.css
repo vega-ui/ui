@@ -6,7 +6,7 @@
     --dialog-scale-from: .96;
     box-sizing: border-box;
     border: none;
-    color: inherit;
+    color: var(--text-color);
     background: var(--surface-primary);
     border-radius: var(--radius-6);
     padding: var(--spacing-14) var(--spacing-12);

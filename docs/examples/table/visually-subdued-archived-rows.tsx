@@ -35,7 +35,7 @@ export default function VisuallySubduedArchivedRows() {
               <TableData>
                 <span style={{ display: 'inline-flex', alignItems: 'center', gap: 'var(--spacing-4)' }}>
                   {project.name}
-                  {project.archived && <Badge size='sm' appearance='surface'>Archived</Badge>}
+                  {project.archived && <Badge appearance='surface'>Archived</Badge>}
                 </span>
               </TableData>
               <TableData style={{ whiteSpace: 'nowrap' }}>{project.owner}</TableData>

@@ -127,7 +127,7 @@ export default function DaysOfTheYear() {
           </GridRowGroup>
         </Grid>
       </div>
-      <Text size={2} style={{ color: 'var(--label-secondary)' }}>{describeKey(active)}</Text>
+      <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>{describeKey(active)}</Text>
     </div>
   );
 }
@@ -198,7 +198,7 @@ export default function ControlledActiveCell() {
           ))}
         </GridRowGroup>
       </Grid>
-      <Text size={2} style={{ color: 'var(--label-secondary)' }}>
+      <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>
         {person.name} · {days[col]}: {person.shifts[col]}
       </Text>
       <div style={{ display: 'flex', gap: 'var(--spacing-4)' }}>
@@ -270,7 +270,7 @@ export default function ParentManagedMultiSelect() {
           ))}
         </GridRowGroup>
       </Grid>
-      <Text size={2} style={{ color: 'var(--label-secondary)', contain: 'inline-size' }}>
+      <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)', contain: 'inline-size' }}>
         {selected.length === 0 ? 'No slots picked yet' : `${selected.length} slots: ${selected.join(', ')}`}
       </Text>
       <Button size='sm' variant='secondary' appearance='ghost' disabled={selected.length === 0} style={{ justifySelf: 'start' }} onClick={() => setSelected([])}>
@@ -351,7 +351,7 @@ export default function CustomRangeGrid() {
           ))}
         </GridRowGroup>
       </Grid>
-      <Text size={2} style={{ color: 'var(--label-secondary)', contain: 'inline-size' }}>{describeWindow(maintenance)}</Text>
+      <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)', contain: 'inline-size' }}>{describeWindow(maintenance)}</Text>
     </div>
   );
 }
@@ -489,7 +489,7 @@ export default function PagedPickerWithOwnButtons() {
         <Button square aria-label='Previous years' size='sm' variant='secondary' appearance='transparent' onClick={() => scrollerRef.current?.prev()}>
           <Icon><ChevronLeftIcon /></Icon>
         </Button>
-        <Text size={2} aria-live='polite'>{getPageStart(page)}–{getPageStart(page) + perPage - 1}</Text>
+        <Text textStyle='body-sm' aria-live='polite'>{getPageStart(page)}–{getPageStart(page) + perPage - 1}</Text>
         <Button square aria-label='Next years' size='sm' variant='secondary' appearance='transparent' onClick={() => scrollerRef.current?.next()}>
           <Icon><ChevronRightIcon /></Icon>
         </Button>
@@ -593,7 +593,7 @@ export default function SortableTable() {
                     aria-sort={sort.column === column.key ? sort.direction : undefined}
                   >
                     <th className={column.numeric ? 'gridNumeric' : undefined}>
-                      <Button size='xs' variant='secondary' appearance='ghost' tabIndex={-1} onClick={() => sortBy(column.key)}>
+                      <Button size='sm' variant='secondary' appearance='ghost' tabIndex={-1} onClick={() => sortBy(column.key)}>
                         {column.label}
                         <Icon size='xs'>{sortIcon(column.key)}</Icon>
                       </Button>
@@ -721,8 +721,8 @@ export default function InlineEditing() {
         </GridRowGroup>
       </Grid>
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--spacing-4)' }}>
-        <Text size={2} style={{ color: 'var(--label-secondary)' }}>{`Left this month: ${money.format(left)}`}</Text>
-        <Button size='xs' variant='secondary' appearance='ghost' onClick={() => setBudget(initialBudget)}>Reset</Button>
+        <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>{`Left this month: ${money.format(left)}`}</Text>
+        <Button size='sm' variant='secondary' appearance='ghost' onClick={() => setBudget(initialBudget)}>Reset</Button>
       </div>
     </div>
   );

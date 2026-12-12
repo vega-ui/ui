@@ -84,7 +84,7 @@ export default function MultipleDates() {
         </CalendarContent>
       </Calendar>
       <div style={{ display: 'grid', gap: 'var(--spacing-3)' }}>
-        <Text aria-live='polite' fontWeight={500} style={{ fontVariantNumeric: 'tabular-nums' }}>
+        <Text aria-live='polite' style={{ fontWeight: 500, fontVariantNumeric: 'tabular-nums' }}>
           {days.length} of {MAX_DAYS} office days{isFull ? ', unselect a day to pick another' : ''}
         </Text>
         <ul style={{ margin: 0, paddingInlineStart: 'var(--spacing-12)' }}>

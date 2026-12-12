@@ -54,7 +54,7 @@
   border-radius: inherit;
   background-color: color-mix(in oklch, var(--color-primary-500) 10%, var(--background-color));
   color: var(--color-primary-500);
-  font-size: var(--text-font-size-2);
+  font-size: var(--text-body-sm-font-size);
   opacity: 0;
   pointer-events: none;
   transition: opacity var(--transition-state-delay) ease;

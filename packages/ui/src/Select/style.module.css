@@ -6,29 +6,19 @@
     --select-br-ratio: var(--br-ratio);
 }
 
-.select:where([data-size='xs']) {
-    --select-gap: var(--spacing-6);
-    --select-size: var(--spacing-16);
-}
-
 .select:where([data-size='sm']) {
-    --select-gap: var(--spacing-8);
-    --select-size: var(--spacing-18);
+    --select-gap: var(--spacing-6);
+    --select-size: var(--control-sm-height);
 }
 
 .select:where([data-size='md']) {
     --select-gap: var(--spacing-10);
-    --select-size: var(--spacing-21);
+    --select-size: var(--control-md-height);
 }
 
 .select:where([data-size='lg']) {
     --select-gap: var(--spacing-12);
-    --select-size: var(--spacing-24);
-}
-
-.select:where([data-size='xl']) {
-    --select-gap: var(--spacing-14);
-    --select-size: var(--spacing-26);
+    --select-size: var(--control-lg-height);
 }
 
 .select:where(:has(:is([role='combobox'][aria-invalid='true'], select:user-invalid))) {

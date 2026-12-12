@@ -37,7 +37,7 @@ export default function WhatsNewDialog() {
           style={{ display: 'grid', alignContent: 'start', gap: 'var(--spacing-3)', minHeight: 88 }}
         >
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--spacing-8)' }}>
-            <Heading id={`${prefix}-title`} as='h2' size={4} fontWeight={600}>{updates[active].title}</Heading>
+            <Heading id={`${prefix}-title`} as='h2' textStyle='title'>{updates[active].title}</Heading>
             <DialogClose asChild>
               <Button
                 square
@@ -50,7 +50,7 @@ export default function WhatsNewDialog() {
               </Button>
             </DialogClose>
           </div>
-          <Text size={3} style={{ color: 'var(--label-secondary)' }}>{updates[active].text}</Text>
+          <Text textStyle='body' style={{ color: 'var(--label-secondary)' }}>{updates[active].text}</Text>
         </div>
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
           <PageControl active={active} onChangeActive={setActive} aria-label='Updates'>

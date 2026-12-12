@@ -73,7 +73,7 @@ export default function SecondaryPaginationText() {
           </PaginationLink>
         </PaginationItem>
         <PaginationItem>
-          <Text size={3} fontWeight={500} aria-live='polite' style={{ paddingInline: 'var(--spacing-8)', color: 'var(--color-secondary-500)', whiteSpace: 'nowrap' }}>
+          <Text textStyle='label-lg' aria-live='polite' style={{ paddingInline: 'var(--spacing-8)', color: 'var(--color-secondary-500)', whiteSpace: 'nowrap' }}>
             Page {page} of {total}
           </Text>
         </PaginationItem>

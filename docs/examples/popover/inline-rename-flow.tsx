@@ -32,7 +32,7 @@ export default function InlineRenameFlow() {
       <PopoverContent role='dialog' aria-labelledby={titleId}>
         <form onSubmit={onSubmit} style={{ display: 'grid', width: 260 }}>
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--spacing-8)' }}>
-            <Heading id={titleId} as='h3' size={5} fontWeight={600}>Rename document</Heading>
+            <Heading id={titleId} as='h3'>Rename document</Heading>
             <Button
               square
               aria-label='Close'

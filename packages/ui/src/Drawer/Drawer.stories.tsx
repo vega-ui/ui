@@ -67,7 +67,7 @@ export const Playground: Story = {
           {...contentProps}
           aria-labelledby='settings-title'
         >
-          <Heading id='settings-title' as='h2' size={4} fontWeight={600}>Settings</Heading>
+          <Heading id='settings-title' as='h2' textStyle='title'>Settings</Heading>
           <DrawerClose asChild>
             <Button
               square
@@ -85,7 +85,7 @@ export const Playground: Story = {
               <TextFieldInput id='display-name' defaultValue='Ada Lovelace' />
             </TextField>
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12 }}>
-              <Text size={3} id='email-notifications'>Email notifications</Text>
+              <Text textStyle='body' id='email-notifications'>Email notifications</Text>
               <Switch>
                 <SwitchInput defaultChecked aria-labelledby='email-notifications' />
                 <SwitchIndicator />
@@ -108,8 +108,8 @@ export const Matrix: Story = {
             <Button variant='secondary'>{position}</Button>
           </DrawerTrigger>
           <DrawerContent aria-labelledby={`${position}-title`}>
-            <Heading id={`${position}-title`} as='h2' size={4} fontWeight={600}>{position}</Heading>
-            <Text size={3}>{`This drawer slides in from ${position}.`}</Text>
+            <Heading id={`${position}-title`} as='h2' textStyle='title'>{position}</Heading>
+            <Text textStyle='body'>{`This drawer slides in from ${position}.`}</Text>
           </DrawerContent>
         </Drawer>
       ))}
@@ -131,10 +131,10 @@ export const Scrollable: Story = {
           aria-labelledby='activity-title'
           style={{ height: '100%' }}
         >
-          <Heading id='activity-title' as='h2' size={4} fontWeight={600}>Activity</Heading>
+          <Heading id='activity-title' as='h2' textStyle='title'>Activity</Heading>
           <div style={{ overflow: 'auto', display: 'flex', flexDirection: 'column', gap: 12, maxWidth: 320 }}>
             {Array.from({ length: 30 }, (_, index) => (
-              <Text key={index} size={3}>{`${index + 1} min ago — a teammate updated the roadmap.`}</Text>
+              <Text key={index} textStyle='body'>{`${index + 1} min ago — a teammate updated the roadmap.`}</Text>
             ))}
           </div>
         </DrawerContent>

@@ -36,7 +36,7 @@ Heading levels were chosen by desired font size instead of structure.
 
 ### Fix
 
-Set `as` from the document hierarchy first, then adjust `size` for visuals.
+Set `as` from the document hierarchy first, then adjust `textStyle` for visuals.
 
 ## Headings And Labels Are Being Mixed
 

@@ -75,7 +75,7 @@ export default function ParentOwnedSelectedPlan() {
           ))}
         </div>
       </Fieldset>
-      <Text size={3} aria-live='polite' style={{ fontVariantNumeric: 'tabular-nums' }}>
+      <Text textStyle='body' aria-live='polite' style={{ fontVariantNumeric: 'tabular-nums' }}>
         {seats} seats × ${selected.perMonth.toFixed(2)} = <strong>${total.toFixed(2)}</strong> per month
       </Text>
     </div>
@@ -128,7 +128,7 @@ export default function FormDataSubmission() {
           <Button type='submit'>Create server</Button>
           <Button type='reset' variant='secondary' appearance='ghost'>Reset</Button>
         </div>
-        <Text size={2} aria-live='polite' style={{ color: 'var(--label-secondary)' }}>{result}</Text>
+        <Text textStyle='body-sm' aria-live='polite' style={{ color: 'var(--label-secondary)' }}>{result}</Text>
       </div>
     </form>
   );
@@ -176,14 +176,14 @@ export default function RadioChoiceInOverlays() {
 
   return (
     <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--spacing-6)', width: '100%' }}>
-      <Text size={3}>Deploy target: <strong>{environment}</strong></Text>
+      <Text textStyle='body'>Deploy target: <strong>{environment}</strong></Text>
       <Dialog>
         <DialogTrigger asChild>
           <Button variant='secondary' appearance='ghost'>Change</Button>
         </DialogTrigger>
         <DialogContent aria-labelledby='deploy-target-title'>
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--spacing-8)' }}>
-            <Heading id='deploy-target-title' as='h2' size={4} fontWeight={600}>Deploy target</Heading>
+            <Heading id='deploy-target-title' as='h2' textStyle='title'>Deploy target</Heading>
             <DialogClose asChild>
               <Button
                 square
@@ -382,7 +382,7 @@ export default function OptionsWithDescriptions() {
             />
             <div style={{ display: 'grid', gap: 'var(--spacing-1)' }}>
               <label htmlFor={`sharing-${policy.value}`}>{policy.label}</label>
-              <Text id={`sharing-${policy.value}-description`} size={2} style={{ color: 'var(--label-secondary)' }}>
+              <Text id={`sharing-${policy.value}-description`} textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>
                 {policy.description}
               </Text>
             </div>

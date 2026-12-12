@@ -30,7 +30,7 @@ The size variables are declared on `Tree`, so set them on the tree with a `class
 
 ## State And Variant Interaction
 
-- `size` sets `data-size` on `Tree`: `xs`, `sm`, `md` (the default), `lg` or `xl` change the row height and the font size of every row. A size of your own, such as `size='dense'`, keeps the `md` values until you set `--tree-item-height`, `--tree-indent` and `font-size` for `[data-size='dense']`.
+- `size` sets `data-size` on `Tree`: `sm`, `md` (the default) or `lg` change the row height and the font size of every row. A size of your own, such as `size='dense'`, keeps the `md` values until you set `--tree-item-height`, `--tree-indent` and `font-size` for `[data-size='dense']`.
 - `[data-selected]` on the row: a neutral `--fills-secondary` background, with `--fills-secondary-hover` under the pointer. The text color stays the same.
 - `[data-expanded]` on the row marks an open item with children; on the group it is the open state that the height and opacity animation follows.
 - `[data-expanded]` on the trigger turns it by 90°, by −90° in right-to-left. In right-to-left the trigger also mirrors the `<svg>` inside it, so a chevron that points to the inline end needs no mirroring of its own.

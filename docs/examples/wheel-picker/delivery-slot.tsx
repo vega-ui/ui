@@ -21,7 +21,7 @@ export default function DeliverySlot() {
 
   return (
     <div style={{ display: 'grid', justifyItems: 'center', gap: 'var(--spacing-3)', width: '100%' }}>
-      <Text id='delivery-label' size={2} style={{ color: 'var(--label-secondary)' }}>Delivery</Text>
+      <Text id='delivery-label' textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>Delivery</Text>
       <Popover placement='bottom'>
         <PopoverTrigger asChild>
           <Button variant='secondary' appearance='ghost' aria-describedby='delivery-label'>

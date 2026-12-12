@@ -60,7 +60,7 @@ export default function AccountSettingsForm() {
         </TabsPanel>
       </Tabs>
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--spacing-8)' }}>
-        <Text size={2} role='status' style={{ color: 'var(--label-secondary)' }}>{saved}</Text>
+        <Text textStyle='body-sm' role='status' style={{ color: 'var(--label-secondary)' }}>{saved}</Text>
         <Button type='submit'>Save changes</Button>
       </div>
     </form>

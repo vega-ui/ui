@@ -160,17 +160,17 @@ export default function Booking() {
       <article aria-labelledby={`${id}-title`} style={{ display: 'grid', gap: 'var(--spacing-12)', flex: '999 1 400px', minWidth: 0 }}>
         <header style={{ display: 'grid', gap: 'var(--spacing-4)' }}>
           <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 'var(--spacing-4)' }}>
-            <Badge size='sm' variant='info'>Guest favourite</Badge>
-            <Text size={2} style={{ display: 'inline-flex', alignItems: 'center', gap: 'var(--spacing-2)', ...amount }}>
+            <Badge variant='info'>Guest favourite</Badge>
+            <Text textStyle='body-sm' style={{ display: 'inline-flex', alignItems: 'center', gap: 'var(--spacing-2)', ...amount }}>
               <Icon size='xs' aria-hidden='true'><StarIcon /></Icon>
               4.92 · 128 reviews
             </Text>
           </div>
-          <Heading id={`${id}-title`} as='h1' size={7} fontWeight={700}>Lakeside cabin with a wood sauna</Heading>
-          <Text size={3} style={{ color: 'var(--label-secondary)' }}>Hallstatt, Austria · 2 bedrooms · 3 beds · 1 bath</Text>
+          <Heading id={`${id}-title`} as='h1'>Lakeside cabin with a wood sauna</Heading>
+          <Text textStyle='body' style={{ color: 'var(--label-secondary)' }}>Hallstatt, Austria · 2 bedrooms · 3 beds · 1 bath</Text>
         </header>
 
-        <Text size={3} style={{ maxWidth: '60ch' }}>
+        <Text textStyle='body' style={{ maxWidth: '60ch' }}>
           A quiet timber cabin on the western shore, hosted by Marta since 2019. Mornings start with mist over the water,
           evenings end in the sauna. The village and the ferry are a 15-minute walk along the lake.
         </Text>
@@ -178,14 +178,14 @@ export default function Booking() {
         <Separator />
 
         <section aria-labelledby={`${id}-offers`} style={{ display: 'grid', gap: 'var(--spacing-8)' }}>
-          <Heading id={`${id}-offers`} as='h2' size={4} fontWeight={600}>What this place offers</Heading>
+          <Heading id={`${id}-offers`} as='h2' textStyle='title'>What this place offers</Heading>
           <ul style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 220px), 1fr))', gap: 'var(--spacing-10) var(--spacing-12)', margin: 0, padding: 0, listStyle: 'none' }}>
             {highlights.map((item) => (
               <li key={item.title} style={{ display: 'flex', alignItems: 'flex-start', gap: 'var(--spacing-6)' }}>
                 <Icon aria-hidden='true' style={{ flexShrink: 0, color: 'var(--label-secondary)' }}>{item.icon}</Icon>
                 <span style={{ display: 'grid', gap: 'var(--spacing-1)' }}>
-                  <Text size={3} fontWeight={500}>{item.title}</Text>
-                  <Text size={2} style={{ color: 'var(--label-secondary)' }}>{item.text}</Text>
+                  <Text textStyle='label-lg'>{item.title}</Text>
+                  <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>{item.text}</Text>
                 </span>
               </li>
             ))}
@@ -195,8 +195,8 @@ export default function Booking() {
 
       <Card asChild style={{ gap: 'var(--spacing-10)', flex: '1 1 340px', minWidth: 0 }}>
         <form noValidate aria-labelledby={`${id}-price`} onSubmit={reserve}>
-          <Text id={`${id}-price`} size={2} style={{ color: 'var(--label-secondary)' }}>
-            <Text size={5} fontWeight={700} style={{ color: 'var(--label-primary)', ...amount }}>{currency.format(NIGHTLY_RATE)}</Text>
+          <Text id={`${id}-price`} textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>
+            <Text textStyle='title-lg' style={{ color: 'var(--label-primary)', ...amount }}>{currency.format(NIGHTLY_RATE)}</Text>
             {' per night'}
           </Text>
 
@@ -291,27 +291,27 @@ export default function Booking() {
           {nights > 0 && (
             <div style={{ display: 'grid', gap: 'var(--spacing-4)' }}>
               <div style={row}>
-                <Text size={2}>{`${currency.format(NIGHTLY_RATE)} × ${nights} ${nights === 1 ? 'night' : 'nights'}`}</Text>
-                <Text size={2} style={amount}>{currency.format(lodging)}</Text>
+                <Text textStyle='body-sm'>{`${currency.format(NIGHTLY_RATE)} × ${nights} ${nights === 1 ? 'night' : 'nights'}`}</Text>
+                <Text textStyle='body-sm' style={amount}>{currency.format(lodging)}</Text>
               </div>
               <div style={row}>
-                <Text size={2}>Cleaning fee</Text>
-                <Text size={2} style={amount}>{currency.format(CLEANING_FEE)}</Text>
+                <Text textStyle='body-sm'>Cleaning fee</Text>
+                <Text textStyle='body-sm' style={amount}>{currency.format(CLEANING_FEE)}</Text>
               </div>
               <div style={row}>
-                <Text size={2}>Service fee</Text>
-                <Text size={2} style={amount}>{currency.format(service)}</Text>
+                <Text textStyle='body-sm'>Service fee</Text>
+                <Text textStyle='body-sm' style={amount}>{currency.format(service)}</Text>
               </div>
               <Separator style={{ marginBlock: 'var(--spacing-2)' }} />
               <div style={row}>
-                <Text size={3} fontWeight={700}>Total</Text>
-                <Text size={3} fontWeight={700} aria-live='polite' style={amount}>{currency.format(total)}</Text>
+                <Text textStyle='title-sm'>Total</Text>
+                <Text textStyle='title-sm' aria-live='polite' style={{ ...amount }}>{currency.format(total)}</Text>
               </div>
             </div>
           )}
 
           <Button type='submit' size='sm' style={{ width: '100%' }}>Reserve</Button>
-          <Text size={2} style={{ color: 'var(--label-secondary)', textAlign: 'center' }}>You won’t be charged until Marta accepts.</Text>
+          <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)', textAlign: 'center' }}>You won’t be charged until Marta accepts.</Text>
         </form>
       </Card>
 
@@ -319,14 +319,14 @@ export default function Booking() {
         <SheetContent aria-labelledby={`${id}-sheet-title`} aria-describedby={`${id}-sheet-summary`}>
           <SheetHandle aria-label='Resize sheet' />
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--spacing-8)' }}>
-            <Heading id={`${id}-sheet-title`} as='h2' size={4} fontWeight={600}>Request to book</Heading>
+            <Heading id={`${id}-sheet-title`} as='h2' textStyle='title'>Request to book</Heading>
             <SheetClose asChild>
-              <Button square size='xs' aria-label='Close' variant='secondary' appearance='ghost' style={closeButton}>
+              <Button square size='sm' aria-label='Close' variant='secondary' appearance='ghost' style={closeButton}>
                 <Icon size='xs'><XIcon strokeWidth={2.5} /></Icon>
               </Button>
             </SheetClose>
           </div>
-          <Text id={`${id}-sheet-summary`} size={3} style={{ display: 'block', marginBlockStart: 'var(--spacing-2)', color: 'var(--label-secondary)', ...amount, whiteSpace: 'normal' }}>
+          <Text id={`${id}-sheet-summary`} textStyle='body' style={{ display: 'block', marginBlockStart: 'var(--spacing-2)', color: 'var(--label-secondary)', ...amount, whiteSpace: 'normal' }}>
             {nights > 0 ? `${formatStay(stay)} · ${guests} ${guests === 1 ? 'guest' : 'guests'} · ${currency.format(total)} total` : ''}
           </Text>
           <form noValidate onSubmit={sendRequest} style={{ display: 'grid', gap: 'var(--spacing-8)', marginBlockStart: 'var(--spacing-10)' }}>
@@ -363,9 +363,9 @@ export default function Booking() {
             </div>
             <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'flex-end', gap: 'var(--spacing-4)', marginBlockStart: 'var(--spacing-4)' }}>
               <SheetClose asChild>
-                <Button size='xs' type='button' variant='secondary' appearance='ghost'>Cancel</Button>
+                <Button size='sm' type='button' variant='secondary' appearance='ghost'>Cancel</Button>
               </SheetClose>
-              <Button size='xs' type='submit'>Send request</Button>
+              <Button size='sm' type='submit'>Send request</Button>
             </div>
           </form>
         </SheetContent>

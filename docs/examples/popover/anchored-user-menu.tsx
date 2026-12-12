@@ -16,8 +16,8 @@ export default function AnchoredUserMenu() {
       <PopoverContent role='dialog' aria-label='Account' style={{ padding: 'var(--spacing-2)' }}>
         <div style={{ display: 'grid', gap: 'var(--spacing-1)', minWidth: 220 }}>
           <div style={{ display: 'grid', paddingInline: 'var(--spacing-6)', paddingBlock: 'var(--spacing-4)' }}>
-            <Text size={3} fontWeight={600}>Maria Chen</Text>
-            <Text size={2} style={{ color: 'var(--label-secondary)' }}>maria@northwind.dev</Text>
+            <Text textStyle='title-sm'>Maria Chen</Text>
+            <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>maria@northwind.dev</Text>
           </div>
           <Separator />
           <Button asChild variant='secondary' appearance='transparent' style={{ justifyContent: 'flex-start' }}>

@@ -2,7 +2,7 @@
 
 ## Overview
 
-`Label` has a minimal local styling contract. It mostly inherits typography from `Text` and only adds `display: inline-block`.
+`Label` has a minimal local styling contract. Its `size` picks a theme text style: `label` for `sm`, `label-lg` for `md` and `lg`. It only adds `display: inline-block`.
 
 ## Public CSS Variables
 
@@ -14,18 +14,17 @@ The component inherits the `Text` token model, including:
 | --- | --- | --- |
 | `--font-family` | `Text` foundation | base label font family |
 | `--text-color` | inherited text color | readable label color |
-| `--text-font-size-*` | size scale | label size mapping |
-| `--line-height-*` | size scale | label line-height mapping |
+| `--text-label-*`, `--text-label-lg-*` | `[data-text-style]` | values of the label styles |
 
 ## Part-Level Variables
 
 ### Root
 
-`Label` itself only sets `display: inline-block`. Typography comes from `Text`.
+`Label` itself only sets `display: inline-block`. The typography comes from its text style.
 
 ## State And Variant Interaction
 
-- visual sizing is inherited from the text-size data attributes
+- `size` maps to `data-text-style`
 - no dedicated disabled or error styling is defined on the label root
 - disabled presentation usually comes from surrounding layout or the associated control
 
@@ -33,7 +32,7 @@ The component inherits the `Text` token model, including:
 
 ### Sizes
 
-`size` maps to the text scale: `sm`, `md` and `lg` pair with the field sizes of the same name.
+`size` maps to the label text styles: `sm`, `md` and `lg` pair with the field sizes of the same name.
 
 <!-- example: label/label-sizes.tsx -->
 ```tsx

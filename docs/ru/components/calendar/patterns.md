@@ -539,7 +539,7 @@ export default function OneDateInTwoCalendars() {
           <CalendarHeader>
             <CalendarPrevButton square aria-label='Previous month'><Icon><ChevronLeftIcon /></Icon></CalendarPrevButton>
             <CalendarHeading>
-              <Text fontWeight={600}><CalendarMonthLabel /> <CalendarYearLabel /></Text>
+              <Text style={{ fontWeight: 600 }}><CalendarMonthLabel /> <CalendarYearLabel /></Text>
             </CalendarHeading>
             <CalendarNextButton square aria-label='Next month'><Icon><ChevronRightIcon /></Icon></CalendarNextButton>
           </CalendarHeader>
@@ -562,7 +562,7 @@ export default function OneDateInTwoCalendars() {
           <CalendarHeader>
             <CalendarPrevButton square aria-label='الشهر السابق'><Icon><ChevronLeftIcon /></Icon></CalendarPrevButton>
             <CalendarHeading>
-              <Text fontWeight={600}><CalendarMonthLabel /> <CalendarYearLabel /></Text>
+              <Text style={{ fontWeight: 600 }}><CalendarMonthLabel /> <CalendarYearLabel /></Text>
             </CalendarHeading>
             <CalendarNextButton square aria-label='الشهر التالي'><Icon><ChevronRightIcon /></Icon></CalendarNextButton>
           </CalendarHeader>
@@ -768,7 +768,7 @@ export default function MonthGranularity() {
           </CalendarYears>
         </CalendarContent>
       </Calendar>
-      <Text size={2} aria-live='polite' style={{ color: 'var(--label-secondary)' }}>
+      <Text textStyle='body-sm' aria-live='polite' style={{ color: 'var(--label-secondary)' }}>
         {month ? <>Report for {monthFormat.format(new Date(month))}: <code>{month}</code></> : 'No month selected'}
       </Text>
     </div>
@@ -878,7 +878,7 @@ export default function WeekGranularity() {
           </CalendarYears>
         </CalendarContent>
       </Calendar>
-      <Text size={2} aria-live='polite' style={{ color: 'var(--label-secondary)' }}>
+      <Text textStyle='body-sm' aria-live='polite' style={{ color: 'var(--label-secondary)' }}>
         {week ? <>Timesheet for the week of {dayFormat.format(new Date(week))}: <code>{week}</code></> : 'No week selected'}
       </Text>
     </div>

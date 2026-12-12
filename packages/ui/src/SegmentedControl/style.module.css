@@ -29,12 +29,8 @@
     outline: 2px solid var(--focus-color);
 }
 
-.segmentedControl:where([data-size='xs']) {
-    --segmented-control-height: var(--spacing-16);
-}
-
 .segmentedControl:where([data-size='sm']) {
-    --segmented-control-height: var(--spacing-18);
+    --segmented-control-height: var(--spacing-16);
 }
 
 .segmentedControl:where([data-size='md']) {
@@ -43,8 +39,4 @@
 
 .segmentedControl:where([data-size='lg']) {
     --segmented-control-height: var(--spacing-24);
-}
-
-.segmentedControl:where([data-size='xl']) {
-    --segmented-control-height: var(--spacing-26);
 }

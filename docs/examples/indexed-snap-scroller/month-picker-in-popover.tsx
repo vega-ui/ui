@@ -35,7 +35,7 @@ function YearPage({ selected, onSelect }: YearPageProps) {
       aria-label={String(year)}
       style={{ display: 'grid', gap: 'var(--spacing-4)', width: '100%' }}
     >
-      <Text size={3} fontWeight={500} style={{ paddingInlineStart: 'var(--spacing-2)' }}>{year}</Text>
+      <Text textStyle='label-lg' style={{ paddingInlineStart: 'var(--spacing-2)' }}>{year}</Text>
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, minmax(0, 1fr))', gap: 'var(--spacing-2)' }}>
         {monthNames.map((name, month) => {
           const isSelected = selected.year === year && selected.month === month;

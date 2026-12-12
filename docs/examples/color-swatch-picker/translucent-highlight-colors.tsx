@@ -15,7 +15,7 @@ export default function TranslucentHighlightColors() {
 
   return (
     <div style={{ display: 'grid', gap: 'var(--spacing-8)', width: '100%', maxWidth: 360 }}>
-      <Text size={3} style={{ lineHeight: 1.6 }}>
+      <Text textStyle='body' style={{ lineHeight: 1.6 }}>
         The quarterly review moves to <mark style={{ background: highlight, color: 'inherit', borderRadius: 'var(--radius-1)', paddingInline: 'var(--spacing-1)' }}>Thursday, 14 May</mark>, right after the design sync.
       </Text>
       <div style={{ display: 'grid', gap: 'var(--spacing-4)' }}>

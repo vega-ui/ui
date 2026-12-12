@@ -233,7 +233,7 @@ export default function SortableTable() {
                     aria-sort={sort.column === column.key ? sort.direction : undefined}
                   >
                     <th className={column.numeric ? 'gridNumeric' : undefined}>
-                      <Button size='xs' variant='secondary' appearance='ghost' tabIndex={-1} onClick={() => sortBy(column.key)}>
+                      <Button size='sm' variant='secondary' appearance='ghost' tabIndex={-1} onClick={() => sortBy(column.key)}>
                         {column.label}
                         <Icon size='xs'>{sortIcon(column.key)}</Icon>
                       </Button>
@@ -383,7 +383,7 @@ export default function ControlledActiveCell() {
           ))}
         </GridRowGroup>
       </Grid>
-      <Text size={2} style={{ color: 'var(--label-secondary)' }}>
+      <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>
         {person.name} · {days[col]}: {person.shifts[col]}
       </Text>
       <div style={{ display: 'flex', gap: 'var(--spacing-4)' }}>
@@ -448,7 +448,7 @@ export default function ParentManagedMultiSelect() {
           ))}
         </GridRowGroup>
       </Grid>
-      <Text size={2} style={{ color: 'var(--label-secondary)', contain: 'inline-size' }}>
+      <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)', contain: 'inline-size' }}>
         {selected.length === 0 ? 'No slots picked yet' : `${selected.length} slots: ${selected.join(', ')}`}
       </Text>
       <Button size='sm' variant='secondary' appearance='ghost' disabled={selected.length === 0} style={{ justifySelf: 'start' }} onClick={() => setSelected([])}>
@@ -525,7 +525,7 @@ export default function ControlledRangePickerGrid() {
         </GridRowGroup>
       </Grid>
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--spacing-4)' }}>
-        <Text size={2} style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>{describeRange(range)}</Text>
+        <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>{describeRange(range)}</Text>
         <Button size='sm' variant='secondary' appearance='ghost' onClick={() => setRange([])}>Clear</Button>
       </div>
     </div>
@@ -630,7 +630,7 @@ export default function EditACellInADialog() {
       <Dialog open={editing !== null} onChangeOpen={onChangeOpen}>
         <DialogContent aria-labelledby='edit-shift-title'>
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--spacing-8)' }}>
-            <Heading id='edit-shift-title' as='h2' size={4} fontWeight={600}>
+            <Heading id='edit-shift-title' as='h2' textStyle='title'>
               {person?.name}, {day}
             </Heading>
             <DialogClose asChild>
@@ -726,7 +726,7 @@ export default function DeliverySlotForm() {
   return (
     <form onSubmit={onSubmit} onReset={onReset} style={{ display: 'grid', gap: 'var(--spacing-12)', width: 'fit-content' }}>
       <div style={{ display: 'grid', gap: 'var(--spacing-3)' }}>
-        <Text id='delivery-slot-label' fontWeight={500}>Delivery window</Text>
+        <Text id='delivery-slot-label' style={{ fontWeight: 500 }}>Delivery window</Text>
         <Grid
           aria-labelledby='delivery-slot-label'
           selection='single'
@@ -756,7 +756,7 @@ export default function DeliverySlotForm() {
         <Button type='reset' variant='secondary' appearance='ghost'>Reset</Button>
         <Button type='submit'>Book delivery</Button>
       </div>
-      {submitted && <Text size={2} style={{ color: 'var(--label-secondary)', contain: 'inline-size' }}>Submitted slot={submitted}</Text>}
+      {submitted && <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)', contain: 'inline-size' }}>Submitted slot={submitted}</Text>}
     </form>
   );
 }
@@ -803,7 +803,7 @@ export default function QuarterSelectorInABillingFlow() {
   return (
     <form onSubmit={onSubmit} onReset={onReset} style={{ display: 'grid', gap: 'var(--spacing-12)', width: '100%', maxWidth: 280 }}>
       <div style={{ display: 'grid', gap: 'var(--spacing-3)' }}>
-        <Text id='invoice-period-label' fontWeight={500}>Invoice period</Text>
+        <Text id='invoice-period-label' style={{ fontWeight: 500 }}>Invoice period</Text>
         <Grid
           aria-labelledby='invoice-period-label'
           aria-describedby='invoice-period-hint'
@@ -831,7 +831,7 @@ export default function QuarterSelectorInABillingFlow() {
         <Button type='reset' variant='secondary' appearance='ghost'>Reset</Button>
         <Button type='submit'>Export invoices</Button>
       </div>
-      {result && <Text size={2} style={{ color: 'var(--label-secondary)' }}>{result}</Text>}
+      {result && <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>{result}</Text>}
     </form>
   );
 }
@@ -1116,8 +1116,8 @@ export default function InlineEditing() {
         </GridRowGroup>
       </Grid>
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--spacing-4)' }}>
-        <Text size={2} style={{ color: 'var(--label-secondary)' }}>{`Left this month: ${money.format(left)}`}</Text>
-        <Button size='xs' variant='secondary' appearance='ghost' onClick={() => setBudget(initialBudget)}>Reset</Button>
+        <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>{`Left this month: ${money.format(left)}`}</Text>
+        <Button size='sm' variant='secondary' appearance='ghost' onClick={() => setBudget(initialBudget)}>Reset</Button>
       </div>
     </div>
   );
@@ -1244,7 +1244,7 @@ export default function TeamAccess() {
               </GridCell>
               <GridRowHeader col={1}>{member.name}</GridRowHeader>
               <GridCell col={2} className='teamAccessRole'>
-                <Select size='xs' value={member.role} onChangeValue={(role) => change(member.name, { role: role as Role })}>
+                <Select size='sm' value={member.role} onChangeValue={(role) => change(member.name, { role: role as Role })}>
                   <SelectCombobox aria-label={`${member.name} role`}>
                     <SelectValue>{roles.find((role) => role.value === member.role)?.label}</SelectValue>
                     <SelectIcon><ChevronDownIcon /></SelectIcon>
@@ -1278,7 +1278,7 @@ export default function TeamAccess() {
               <GridCell col={5} className='teamAccessActions'>
                 <Button
                   square
-                  size='xs'
+                  size='sm'
                   variant='secondary'
                   appearance='transparent'
                   aria-label={`Resend invite to ${member.name}`}
@@ -1288,7 +1288,7 @@ export default function TeamAccess() {
                 </Button>
                 <Button
                   square
-                  size='xs'
+                  size='sm'
                   variant='secondary'
                   appearance='transparent'
                   aria-label={`Remove ${member.name}`}
@@ -1302,10 +1302,10 @@ export default function TeamAccess() {
         </GridRowGroup>
       </Grid>
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--spacing-4)' }}>
-        <Text size={2} role='status' style={{ color: 'var(--label-secondary)' }}>{status}</Text>
+        <Text textStyle='body-sm' role='status' style={{ color: 'var(--label-secondary)' }}>{status}</Text>
         <div style={{ display: 'flex', gap: 'var(--spacing-2)' }}>
-          <Button size='xs' variant='secondary' appearance='ghost' onClick={reset}>Reset</Button>
-          <Button size='xs' disabled={checked.length === 0} onClick={() => remove(checked)}>
+          <Button size='sm' variant='secondary' appearance='ghost' onClick={reset}>Reset</Button>
+          <Button size='sm' disabled={checked.length === 0} onClick={() => remove(checked)}>
             Remove selected
           </Button>
         </div>
@@ -1521,7 +1521,7 @@ export default function PagedPickerWithOwnButtons() {
         <Button square aria-label='Previous years' size='sm' variant='secondary' appearance='transparent' onClick={() => scrollerRef.current?.prev()}>
           <Icon><ChevronLeftIcon /></Icon>
         </Button>
-        <Text size={2} aria-live='polite'>{getPageStart(page)}–{getPageStart(page) + perPage - 1}</Text>
+        <Text textStyle='body-sm' aria-live='polite'>{getPageStart(page)}–{getPageStart(page) + perPage - 1}</Text>
         <Button square aria-label='Next years' size='sm' variant='secondary' appearance='transparent' onClick={() => scrollerRef.current?.next()}>
           <Icon><ChevronRightIcon /></Icon>
         </Button>
@@ -1584,7 +1584,7 @@ export default function AtLeastThreeDays() {
   return (
     <form onSubmit={onSubmit} style={{ display: 'grid', gap: 'var(--spacing-12)', width: '100%', maxWidth: 320 }}>
       <div style={{ display: 'grid', gap: 'var(--spacing-3)' }}>
-        <Text id='training-days-label' fontWeight={500}>Training days</Text>
+        <Text id='training-days-label' style={{ fontWeight: 500 }}>Training days</Text>
         <Grid
           aria-labelledby='training-days-label'
           aria-describedby='training-days-message'
@@ -1613,7 +1613,7 @@ export default function AtLeastThreeDays() {
       <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 'var(--spacing-4)' }}>
         <Button type='submit'>Save plan</Button>
       </div>
-      {saved && <Text size={2} style={{ color: 'var(--label-secondary)' }}>Saved: {saved}</Text>}
+      {saved && <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>Saved: {saved}</Text>}
     </form>
   );
 }
@@ -1832,7 +1832,7 @@ export default function DaysOfTheYear() {
           </GridRowGroup>
         </Grid>
       </div>
-      <Text size={2} style={{ color: 'var(--label-secondary)' }}>{describeKey(active)}</Text>
+      <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>{describeKey(active)}</Text>
     </div>
   );
 }
@@ -2031,7 +2031,7 @@ export default function BookingWindowWithMinAndMax() {
           ))}
         </GridRowGroup>
       </Grid>
-      <Text size={2} style={{ color: 'var(--label-secondary)', contain: 'inline-size' }}>{describeStay(stay)}</Text>
+      <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)', contain: 'inline-size' }}>{describeStay(stay)}</Text>
     </div>
   );
 }
@@ -2106,7 +2106,7 @@ export default function CustomRangeResolution() {
           ))}
         </GridRowGroup>
       </Grid>
-      <Text size={2} style={{ color: 'var(--label-secondary)', contain: 'inline-size' }}>{describeSprint(sprint)}</Text>
+      <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)', contain: 'inline-size' }}>{describeSprint(sprint)}</Text>
     </div>
   );
 }
@@ -2166,7 +2166,7 @@ export default function LotteryNumbers() {
 
                 return (
                   <GridCell key={value} col={col} value={value} disabled={isLocked(value)} asChild>
-                    <GridItem size='xs'>{value}</GridItem>
+                    <GridItem size='sm'>{value}</GridItem>
                   </GridCell>
                 );
               })}
@@ -2175,7 +2175,7 @@ export default function LotteryNumbers() {
         </GridRowGroup>
       </Grid>
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--spacing-4)' }}>
-        <Text size={2} style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>{describePicked(picked)}</Text>
+        <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>{describePicked(picked)}</Text>
         <Button size='sm' variant='secondary' appearance='ghost' disabled={picked.length === 0} onClick={() => setPicked([])}>Clear</Button>
       </div>
     </div>

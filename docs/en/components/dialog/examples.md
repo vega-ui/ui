@@ -50,14 +50,14 @@ export default function ConfirmAction() {
     >
       {deleted ? (
         <>
-          <Text size={3} role='status' style={{ color: 'var(--label-secondary)' }}>Q3 board deck.pdf moved to trash.</Text>
+          <Text textStyle='body' role='status' style={{ color: 'var(--label-secondary)' }}>Q3 board deck.pdf moved to trash.</Text>
           <Button size='sm' variant='secondary' appearance='ghost' onClick={() => setDeleted(false)}>Undo</Button>
         </>
       ) : (
         <>
           <div style={{ display: 'grid', minWidth: 0 }}>
-            <Text size={3} fontWeight={500}>Q3 board deck.pdf</Text>
-            <Text size={2} style={{ color: 'var(--label-secondary)' }}>4.2 MB · Edited yesterday</Text>
+            <Text textStyle='label-lg'>Q3 board deck.pdf</Text>
+            <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>4.2 MB · Edited yesterday</Text>
           </div>
           <Dialog>
             <DialogTrigger asChild>
@@ -69,7 +69,7 @@ export default function ConfirmAction() {
               onClose={(event) => setDeleted(event.currentTarget.returnValue === 'delete')}
             >
               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--spacing-8)' }}>
-                <Heading id={titleId} as='h2' size={4} fontWeight={600}>Delete Q3 board deck.pdf?</Heading>
+                <Heading id={titleId} as='h2' textStyle='title'>Delete Q3 board deck.pdf?</Heading>
                 <DialogClose asChild>
                   <Button
                     square
@@ -82,7 +82,7 @@ export default function ConfirmAction() {
                   </Button>
                 </DialogClose>
               </div>
-              <Text id={descriptionId} size={3} style={{ display: 'block', marginBlockStart: 'var(--spacing-4)', color: 'var(--label-secondary)' }}>
+              <Text id={descriptionId} textStyle='body' style={{ display: 'block', marginBlockStart: 'var(--spacing-4)', color: 'var(--label-secondary)' }}>
                 The file stays in trash for 30 days. Shared links stop working right away.
               </Text>
               <form method='dialog' style={{ display: 'flex', justifyContent: 'flex-end', gap: 'var(--spacing-4)', marginBlockStart: 'var(--spacing-12)' }}>
@@ -161,21 +161,21 @@ export default function ControlledOpenState() {
             }}
           >
             <div style={{ display: 'grid', minWidth: 0 }}>
-              <Text size={3} fontWeight={500}>{invoice.customer}</Text>
-              <Text size={2} style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>{invoice.number} · {invoice.amount}</Text>
+              <Text textStyle='label-lg'>{invoice.customer}</Text>
+              <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>{invoice.number} · {invoice.amount}</Text>
             </div>
             <Button size='sm' variant='secondary' appearance='ghost' onClick={() => openInvoice(invoice)}>View</Button>
           </li>
         ))}
       </ul>
-      <Text size={2} style={{ color: 'var(--label-secondary)' }}>
+      <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>
         Dialog: {open ? `open, showing ${selected.number}` : 'closed'}
       </Text>
 
       <Dialog open={open} onChangeOpen={setOpen}>
         <DialogContent aria-labelledby={titleId}>
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--spacing-8)' }}>
-            <Heading id={titleId} as='h2' size={4} fontWeight={600}>{selected.number}</Heading>
+            <Heading id={titleId} as='h2' textStyle='title'>{selected.number}</Heading>
             <DialogClose asChild>
               <Button
                 square
@@ -189,12 +189,12 @@ export default function ControlledOpenState() {
             </DialogClose>
           </div>
           <dl style={{ display: 'grid', gridTemplateColumns: 'auto 1fr', gap: 'var(--spacing-4) var(--spacing-12)', margin: 'var(--spacing-8) 0 0' }}>
-            <dt><Text size={3} style={{ color: 'var(--label-secondary)' }}>Customer</Text></dt>
-            <dd style={{ margin: 0 }}><Text size={3}>{selected.customer}</Text></dd>
-            <dt><Text size={3} style={{ color: 'var(--label-secondary)' }}>Amount</Text></dt>
-            <dd style={{ margin: 0 }}><Text size={3} style={{ fontVariantNumeric: 'tabular-nums' }}>{selected.amount}</Text></dd>
-            <dt><Text size={3} style={{ color: 'var(--label-secondary)' }}>Due</Text></dt>
-            <dd style={{ margin: 0 }}><Text size={3}>{selected.due}</Text></dd>
+            <dt><Text textStyle='body' style={{ color: 'var(--label-secondary)' }}>Customer</Text></dt>
+            <dd style={{ margin: 0 }}><Text textStyle='body'>{selected.customer}</Text></dd>
+            <dt><Text textStyle='body' style={{ color: 'var(--label-secondary)' }}>Amount</Text></dt>
+            <dd style={{ margin: 0 }}><Text textStyle='body' style={{ fontVariantNumeric: 'tabular-nums' }}>{selected.amount}</Text></dd>
+            <dt><Text textStyle='body' style={{ color: 'var(--label-secondary)' }}>Due</Text></dt>
+            <dd style={{ margin: 0 }}><Text textStyle='body'>{selected.due}</Text></dd>
           </dl>
         </DialogContent>
       </Dialog>
@@ -272,8 +272,8 @@ export default function UnsavedChangesGuard() {
       }}
     >
       <div style={{ display: 'grid', minWidth: 0 }}>
-        <Text size={2} style={{ color: 'var(--label-secondary)' }}>Note for Maria Chen</Text>
-        <Text size={3} style={{ overflowWrap: 'anywhere' }}>{saved}</Text>
+        <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>Note for Maria Chen</Text>
+        <Text textStyle='body' style={{ overflowWrap: 'anywhere' }}>{saved}</Text>
       </div>
       <Dialog open={open} onChangeOpen={changeOpen}>
         <DialogTrigger asChild>
@@ -281,7 +281,7 @@ export default function UnsavedChangesGuard() {
         </DialogTrigger>
         <DialogContent aria-labelledby={titleId}>
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--spacing-8)' }}>
-            <Heading id={titleId} as='h2' size={4} fontWeight={600}>Note for Maria Chen</Heading>
+            <Heading id={titleId} as='h2' textStyle='title'>Note for Maria Chen</Heading>
             <DialogClose asChild>
               <Button
                 square
@@ -378,8 +378,8 @@ export default function FormInModal() {
       }}
     >
       <div style={{ display: 'grid', minWidth: 0 }}>
-        <Text size={3} fontWeight={500} style={{ overflowWrap: 'anywhere' }}>{project.name}</Text>
-        <Text size={2} style={{ color: 'var(--label-secondary)', overflowWrap: 'anywhere' }}>vega.app/{project.slug}</Text>
+        <Text textStyle='label-lg' style={{ overflowWrap: 'anywhere' }}>{project.name}</Text>
+        <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)', overflowWrap: 'anywhere' }}>vega.app/{project.slug}</Text>
       </div>
       <Dialog>
         <DialogTrigger asChild>
@@ -387,7 +387,7 @@ export default function FormInModal() {
         </DialogTrigger>
         <DialogContent aria-labelledby={titleId}>
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--spacing-8)' }}>
-            <Heading id={titleId} as='h2' size={4} fontWeight={600}>Rename project</Heading>
+            <Heading id={titleId} as='h2' textStyle='title'>Rename project</Heading>
             <DialogClose asChild>
               <Button
                 square
@@ -513,8 +513,8 @@ export default function ServerValidationError() {
       }}
     >
       <div style={{ display: 'grid', minWidth: 0 }}>
-        <Text size={2} style={{ color: 'var(--label-secondary)' }}>Sign-in email</Text>
-        <Text size={3} fontWeight={500} style={{ overflowWrap: 'anywhere' }}>{email}</Text>
+        <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>Sign-in email</Text>
+        <Text textStyle='label-lg' style={{ overflowWrap: 'anywhere' }}>{email}</Text>
       </div>
       <Dialog open={open} onChangeOpen={changeOpen}>
         <DialogTrigger asChild>
@@ -522,7 +522,7 @@ export default function ServerValidationError() {
         </DialogTrigger>
         <DialogContent aria-labelledby={titleId}>
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--spacing-8)' }}>
-            <Heading id={titleId} as='h2' size={4} fontWeight={600}>Change sign-in email</Heading>
+            <Heading id={titleId} as='h2' textStyle='title'>Change sign-in email</Heading>
             <DialogClose asChild>
               <Button
                 square
@@ -612,7 +612,7 @@ export default function TypeToConfirm() {
       </DialogTrigger>
       <DialogContent aria-labelledby={titleId} aria-describedby={descriptionId}>
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--spacing-8)' }}>
-          <Heading id={titleId} as='h2' size={4} fontWeight={600}>Delete {workspace}?</Heading>
+          <Heading id={titleId} as='h2' textStyle='title'>Delete {workspace}?</Heading>
           <DialogClose asChild>
             <Button
               square
@@ -625,7 +625,7 @@ export default function TypeToConfirm() {
             </Button>
           </DialogClose>
         </div>
-        <Text id={descriptionId} size={3} style={{ display: 'block', marginBlockStart: 'var(--spacing-4)', color: 'var(--label-secondary)' }}>
+        <Text id={descriptionId} textStyle='body' style={{ display: 'block', marginBlockStart: 'var(--spacing-4)', color: 'var(--label-secondary)' }}>
           This permanently deletes 14 projects, 312 files and the billing history. Members lose access immediately.
         </Text>
         <form method='dialog' style={{ display: 'grid', gap: 'var(--spacing-3)', marginBlockStart: 'var(--spacing-10)' }}>
@@ -694,7 +694,7 @@ export default function ScrollableContentDialog() {
       </DialogTrigger>
       <DialogContent aria-labelledby={titleId}>
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--spacing-8)' }}>
-          <Heading id={titleId} as='h2' size={4} fontWeight={600}>Activity log</Heading>
+          <Heading id={titleId} as='h2' textStyle='title'>Activity log</Heading>
           <DialogClose asChild>
             <Button
               square
@@ -725,8 +725,8 @@ export default function ScrollableContentDialog() {
         >
           {events.map((event) => (
             <li key={event.id} style={{ display: 'flex', alignItems: 'baseline', gap: 'var(--spacing-6)' }}>
-              <Text size={2} style={{ flexShrink: 0, minWidth: '5ch', color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>{event.time}</Text>
-              <Text size={3}>{event.text}</Text>
+              <Text textStyle='body-sm' style={{ flexShrink: 0, minWidth: '5ch', color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>{event.time}</Text>
+              <Text textStyle='body'>{event.text}</Text>
             </li>
           ))}
         </ol>
@@ -789,8 +789,8 @@ export default function OpenedFromPopoverMenu() {
       }}
     >
       <div style={{ display: 'grid', minWidth: 0 }}>
-        <Text size={3} fontWeight={500}>Website redesign</Text>
-        <Text size={2} style={{ color: 'var(--label-secondary)' }}>{archived ? 'Archived · read-only' : '12 tasks · updated today'}</Text>
+        <Text textStyle='label-lg'>Website redesign</Text>
+        <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>{archived ? 'Archived · read-only' : '12 tasks · updated today'}</Text>
       </div>
       <Popover placement='bottom-end' open={menuOpen} onChangeOpen={setMenuOpen}>
         <PopoverTrigger asChild ref={menuTrigger}>
@@ -809,7 +809,7 @@ export default function OpenedFromPopoverMenu() {
       <Dialog open={dialogOpen} onChangeOpen={setDialogOpen}>
         <DialogContent aria-labelledby={titleId} onClose={() => menuTrigger.current?.focus()}>
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--spacing-8)' }}>
-            <Heading id={titleId} as='h2' size={4} fontWeight={600}>Archive Website redesign?</Heading>
+            <Heading id={titleId} as='h2' textStyle='title'>Archive Website redesign?</Heading>
             <DialogClose asChild>
               <Button
                 square
@@ -822,7 +822,7 @@ export default function OpenedFromPopoverMenu() {
               </Button>
             </DialogClose>
           </div>
-          <Text size={3} style={{ display: 'block', marginBlockStart: 'var(--spacing-4)', color: 'var(--label-secondary)' }}>
+          <Text textStyle='body' style={{ display: 'block', marginBlockStart: 'var(--spacing-4)', color: 'var(--label-secondary)' }}>
             Archived projects are read-only and hidden from the sidebar.
           </Text>
           <form method='dialog' style={{ display: 'flex', justifyContent: 'flex-end', gap: 'var(--spacing-4)', marginBlockStart: 'var(--spacing-12)' }}>
@@ -891,8 +891,8 @@ export default function NestedConfirmStep() {
       }}
     >
       <div style={{ display: 'grid', minWidth: 0 }}>
-        <Text size={3} fontWeight={500}>Grace Hopper</Text>
-        <Text size={2} role='status' style={{ color: 'var(--label-secondary)' }}>
+        <Text textStyle='label-lg'>Grace Hopper</Text>
+        <Text textStyle='body-sm' role='status' style={{ color: 'var(--label-secondary)' }}>
           {removed ? 'Removed from the team' : 'Admin · grace@northwind.dev'}
         </Text>
       </div>
@@ -904,7 +904,7 @@ export default function NestedConfirmStep() {
           </DialogTrigger>
           <DialogContent aria-labelledby={memberTitleId}>
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--spacing-8)' }}>
-              <Heading id={memberTitleId} as='h2' size={4} fontWeight={600}>Grace Hopper</Heading>
+              <Heading id={memberTitleId} as='h2' textStyle='title'>Grace Hopper</Heading>
               <DialogClose asChild>
                 <Button
                   square
@@ -917,7 +917,7 @@ export default function NestedConfirmStep() {
                 </Button>
               </DialogClose>
             </div>
-            <Text size={3} style={{ display: 'block', marginBlockStart: 'var(--spacing-4)', color: 'var(--label-secondary)' }}>
+            <Text textStyle='body' style={{ display: 'block', marginBlockStart: 'var(--spacing-4)', color: 'var(--label-secondary)' }}>
               grace@northwind.dev · Admin since March 2024
             </Text>
             <div style={{ display: 'flex', justifyContent: 'space-between', gap: 'var(--spacing-4)', marginBlockStart: 'var(--spacing-12)' }}>
@@ -926,8 +926,8 @@ export default function NestedConfirmStep() {
                   <Button variant='secondary' appearance='ghost'>Remove from team…</Button>
                 </DialogTrigger>
                 <DialogContent aria-labelledby={confirmTitleId}>
-                  <Heading id={confirmTitleId} as='h2' size={4} fontWeight={600}>Remove Grace Hopper?</Heading>
-                  <Text size={3} style={{ display: 'block', marginBlockStart: 'var(--spacing-4)', color: 'var(--label-secondary)' }}>
+                  <Heading id={confirmTitleId} as='h2' textStyle='title'>Remove Grace Hopper?</Heading>
+                  <Text textStyle='body' style={{ display: 'block', marginBlockStart: 'var(--spacing-4)', color: 'var(--label-secondary)' }}>
                     She loses access to all team projects. Her files stay in the workspace.
                   </Text>
                   <form method='dialog' style={{ display: 'flex', justifyContent: 'flex-end', gap: 'var(--spacing-4)', marginBlockStart: 'var(--spacing-12)' }}>
@@ -982,8 +982,8 @@ export default function BlockingDialog() {
           aria-describedby={descriptionId}
           onClose={(event) => setChoice(event.currentTarget.returnValue)}
         >
-          <Heading id={titleId} as='h2' size={4} fontWeight={600}>Your session is about to expire</Heading>
-          <Text id={descriptionId} size={3} style={{ display: 'block', marginBlockStart: 'var(--spacing-4)', color: 'var(--label-secondary)' }}>
+          <Heading id={titleId} as='h2' textStyle='title'>Your session is about to expire</Heading>
+          <Text id={descriptionId} textStyle='body' style={{ display: 'block', marginBlockStart: 'var(--spacing-4)', color: 'var(--label-secondary)' }}>
             You have been inactive for 25 minutes. Unsaved changes in the editor will be lost when you sign out.
           </Text>
           <form method='dialog' style={{ display: 'flex', justifyContent: 'flex-end', gap: 'var(--spacing-4)', marginBlockStart: 'var(--spacing-12)' }}>
@@ -992,7 +992,7 @@ export default function BlockingDialog() {
           </form>
         </DialogContent>
       </Dialog>
-      <Text size={2} style={{ color: 'var(--label-secondary)', minHeight: '1lh' }}>{choice ? `returnValue: ${choice}` : ''}</Text>
+      <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)', minHeight: '1lh' }}>{choice ? `returnValue: ${choice}` : ''}</Text>
     </div>
   );
 }

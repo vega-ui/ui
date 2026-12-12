@@ -11,7 +11,7 @@ export default function TimedProgressIndicators() {
 
   return (
     <div style={{ display: 'grid', gap: 'var(--spacing-8)', justifyItems: 'center', width: '100%' }}>
-      <Text size={4} fontWeight={600} aria-live={paused ? 'polite' : 'off'}>{stories[active]}</Text>
+      <Text textStyle='title' aria-live={paused ? 'polite' : 'off'}>{stories[active]}</Text>
       <PageControl active={active} onChangeActive={setActive} aria-label='Stories'>
         {stories.map((story, index) => {
           if (paused) {

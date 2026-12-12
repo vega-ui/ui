@@ -54,9 +54,9 @@ export default function SaveListing() {
       }}
     >
       <div style={{ display: 'grid', gap: 'var(--spacing-1)', flex: 1, minWidth: 0 }}>
-        <Text size={3} fontWeight={600}>Cabin by the lake</Text>
-        <Text size={2} style={{ color: 'var(--label-secondary)' }}>2 guests · 1 bedroom · €120 a night</Text>
-        <Text size={2} role='status' style={{ color: 'var(--label-secondary)' }}>
+        <Text textStyle='title-sm'>Cabin by the lake</Text>
+        <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>2 guests · 1 bedroom · €120 a night</Text>
+        <Text textStyle='body-sm' role='status' style={{ color: 'var(--label-secondary)' }}>
           {saved ? 'Saved to your favorites' : 'Not saved'}
         </Text>
       </div>
@@ -100,10 +100,10 @@ export default function CodeViewOptions() {
     >
       <Toolbar aria-label='Code view' style={{ padding: 'var(--spacing-3)', borderBlockEnd: '1px solid var(--separator-opaque)' }}>
         <ToolbarItem asChild>
-          <Toggle square size='xs' aria-label='Wrap lines' pressed={wrap} onChangePressed={setWrap}><Icon><WrapTextIcon /></Icon></Toggle>
+          <Toggle square size='sm' aria-label='Wrap lines' pressed={wrap} onChangePressed={setWrap}><Icon><WrapTextIcon /></Icon></Toggle>
         </ToolbarItem>
         <ToolbarItem asChild>
-          <Toggle square size='xs' aria-label='Line numbers' pressed={numbers} onChangePressed={setNumbers}><Icon><ListOrderedIcon /></Icon></Toggle>
+          <Toggle square size='sm' aria-label='Line numbers' pressed={numbers} onChangePressed={setNumbers}><Icon><ListOrderedIcon /></Icon></Toggle>
         </ToolbarItem>
       </Toolbar>
       <pre

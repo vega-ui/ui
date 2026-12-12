@@ -197,26 +197,26 @@ export default function Notifications() {
   return (
     <div className='nt-root' style={{ display: 'grid', gap: 'var(--spacing-16)', width: '100%', maxWidth: 960, marginInline: 'auto' }}>
       <header style={{ display: 'flex', alignItems: 'center', gap: 'var(--spacing-6)', padding: 'var(--spacing-4) var(--spacing-4) var(--spacing-4) var(--spacing-8)', border: '1px solid var(--separator-opaque)', borderRadius: 'var(--radius-5)', background: 'var(--surface-primary)' }}>
-        <Text size={3} fontWeight={700} style={{ flex: 1 }}>Northwind</Text>
+        <Text textStyle='title-sm' style={{ flex: 1 }}>Northwind</Text>
         <Popover placement='bottom-end' open={open} onChangeOpen={setOpen}>
           <span style={{ position: 'relative', display: 'inline-flex' }}>
             <PopoverTrigger asChild>
-              <Button square size='xs' type='button' {...ghost} aria-label={unread > 0 ? `Notifications, ${unread} unread` : 'Notifications'}>
+              <Button square size='sm' type='button' {...ghost} aria-label={unread > 0 ? `Notifications, ${unread} unread` : 'Notifications'}>
                 <Icon size='sm'><BellIcon /></Icon>
               </Button>
             </PopoverTrigger>
             {unread > 0 && (
-              <Badge size='xs' variant='error' appearance='fill' aria-hidden='true' className='nt-count'>{unread}</Badge>
+              <Badge variant='error' appearance='fill' aria-hidden='true' className='nt-count'>{unread}</Badge>
             )}
           </span>
           <PopoverContent role='dialog' aria-labelledby={`${id}-popover-title`} className='nt-popover'>
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--spacing-8)', padding: 'var(--spacing-8) var(--spacing-8) 0' }}>
-              <Heading ref={popoverTitleRef} tabIndex={-1} id={`${id}-popover-title`} as='h2' size={4} fontWeight={600} style={{ outline: 'none' }}>Notifications</Heading>
-              <Button size='xs' type='button' {...quiet} disabled={unread === 0} onClick={markAllRead}>Mark all as read</Button>
+              <Heading ref={popoverTitleRef} tabIndex={-1} id={`${id}-popover-title`} as='h2' textStyle='title' style={{ outline: 'none' }}>Notifications</Heading>
+              <Button size='sm' type='button' {...quiet} disabled={unread === 0} onClick={markAllRead}>Mark all as read</Button>
             </div>
             <div style={{ padding: 'var(--spacing-6) var(--spacing-8) var(--spacing-4)' }}>
               <SegmentedControl
-                size='xs'
+                size='sm'
                 name={`${id}-filter`}
                 aria-label='Show'
                 value={filter}
@@ -242,15 +242,15 @@ export default function Notifications() {
               {groups.length === 0 && (
                 <div style={{ display: 'grid', justifyItems: 'center', gap: 'var(--spacing-3)', padding: 'var(--spacing-20) var(--spacing-8)', textAlign: 'center' }}>
                   <Icon size='lg' aria-hidden='true' style={{ color: 'var(--label-tertiary)' }}><BellOffIcon /></Icon>
-                  <Text size={3} fontWeight={500}>You’re all caught up</Text>
-                  <Text size={2} style={{ color: 'var(--label-secondary)' }}>
+                  <Text textStyle='label-lg'>You’re all caught up</Text>
+                  <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>
                     {filter === 'mentions' ? 'No one has mentioned you yet.' : 'New notifications will show up here.'}
                   </Text>
                 </div>
               )}
               {groups.map((group) => (
                 <section key={group.name} aria-labelledby={`${id}-${group.name}`}>
-                  <Heading id={`${id}-${group.name}`} as='h3' size={1} fontWeight={600} className='nt-group'>{group.name}</Heading>
+                  <Heading id={`${id}-${group.name}`} as='h3' textStyle='label-sm' className='nt-group' style={{ fontWeight: 600 }}>{group.name}</Heading>
                   <ul style={{ display: 'grid', margin: 0, padding: 0, listStyle: 'none' }}>
                     {group.items.map((item) => (
                       <li key={item.id} className='nt-item' data-unread={item.unread || undefined}>
@@ -258,9 +258,9 @@ export default function Notifications() {
                           <AvatarFallback>{people[item.actor].initials}</AvatarFallback>
                         </Avatar>
                         <div style={{ display: 'grid', gap: 'var(--spacing-2)', flex: 1, minWidth: 0 }}>
-                          <Text size={2} style={{ overflowWrap: 'anywhere' }}>
+                          <Text textStyle='body-sm' style={{ overflowWrap: 'anywhere' }}>
                             {item.unread && <VisuallyHidden>Unread: </VisuallyHidden>}
-                            <Text size={2} fontWeight={600}>{people[item.actor].name}</Text>
+                            <Text textStyle='label' style={{ fontWeight: 600 }}>{people[item.actor].name}</Text>
                             {` ${item.action} `}
                             <Link
                               href={`?notification=${item.id}`}
@@ -272,20 +272,20 @@ export default function Notifications() {
                               {item.target}
                             </Link>
                           </Text>
-                          {item.quote && <Text size={2} className='nt-quote'>{item.quote}</Text>}
-                          <Text size={1} style={{ color: 'var(--label-tertiary)' }}>{item.time}</Text>
+                          {item.quote && <Text textStyle='body-sm' className='nt-quote'>{item.quote}</Text>}
+                          <Text textStyle='caption' style={{ color: 'var(--label-tertiary)' }}>{item.time}</Text>
                           {item.request === 'pending' && (
                             <div style={{ display: 'flex', gap: 'var(--spacing-4)', marginBlockStart: 'var(--spacing-2)' }}>
-                              <Button size='xs' type='button' onClick={() => respond(item.id, 'approved')} aria-label={`Approve ${people[item.actor].name}’s request`}>Approve</Button>
-                              <Button size='xs' type='button' {...ghost} onClick={() => respond(item.id, 'declined')} aria-label={`Decline ${people[item.actor].name}’s request`}>Decline</Button>
+                              <Button size='sm' type='button' onClick={() => respond(item.id, 'approved')} aria-label={`Approve ${people[item.actor].name}’s request`}>Approve</Button>
+                              <Button size='sm' type='button' {...ghost} onClick={() => respond(item.id, 'declined')} aria-label={`Decline ${people[item.actor].name}’s request`}>Decline</Button>
                             </div>
                           )}
-                          {item.request === 'approved' && <Text size={2} style={{ color: 'var(--label-secondary)' }}>Access granted</Text>}
-                          {item.request === 'declined' && <Text size={2} style={{ color: 'var(--label-secondary)' }}>Request declined</Text>}
+                          {item.request === 'approved' && <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>Access granted</Text>}
+                          {item.request === 'declined' && <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>Request declined</Text>}
                         </div>
                         <span style={{ display: 'flex', justifyContent: 'center', flexShrink: 0, inlineSize: 'var(--spacing-16)' }}>
                           {item.unread && (
-                            <Button square size='xs' type='button' {...quiet} aria-label={`Mark as read: ${item.target}`} onClick={() => markRead(item.id)} style={{ '--button-height': '24px' } as CSSProperties}>
+                            <Button square size='sm' type='button' {...quiet} aria-label={`Mark as read: ${item.target}`} onClick={() => markRead(item.id)} style={{ '--button-height': '24px' } as CSSProperties}>
                               <span className='nt-dot' />
                             </Button>
                           )}
@@ -298,7 +298,7 @@ export default function Notifications() {
             </div>
             <Separator />
             <div style={{ display: 'flex', justifyContent: 'center', padding: 'var(--spacing-4)' }}>
-              <Button size='xs' asChild {...quiet}>
+              <Button size='sm' asChild {...quiet}>
                 <a
                   href={`#${id}-settings`}
                   onClick={(event) => {
@@ -321,12 +321,12 @@ export default function Notifications() {
 
       <form noValidate onSubmit={save} aria-labelledby={`${id}-settings`} style={{ display: 'grid', gap: 'var(--spacing-12)' }}>
         <div style={{ display: 'grid', gap: 'var(--spacing-2)' }}>
-          <Heading ref={settingsRef} tabIndex={-1} id={`${id}-settings`} as='h1' size={7} fontWeight={700} style={{ outline: 'none', scrollMarginBlockStart: 'var(--spacing-40)' }}>Notifications</Heading>
-          <Text size={3} style={{ color: 'var(--label-secondary)' }}>Choose what reaches you and where. In-app notifications live under the bell.</Text>
+          <Heading ref={settingsRef} tabIndex={-1} id={`${id}-settings`} as='h1' style={{ outline: 'none', scrollMarginBlockStart: 'var(--spacing-40)' }}>Notifications</Heading>
+          <Text textStyle='body' style={{ color: 'var(--label-secondary)' }}>Choose what reaches you and where. In-app notifications live under the bell.</Text>
         </div>
 
         <section aria-labelledby={`${id}-delivery`} style={{ display: 'grid', gap: 'var(--spacing-6)' }}>
-          <Heading id={`${id}-delivery`} as='h2' size={4} fontWeight={600}>Delivery</Heading>
+          <Heading id={`${id}-delivery`} as='h2' textStyle='title'>Delivery</Heading>
           <div
             role='region'
             aria-labelledby={`${id}-delivery`}
@@ -345,8 +345,8 @@ export default function Notifications() {
                   <TableRow key={row.key}>
                     <TableHeading scope='row' style={{ fontWeight: 400 }}>
                       <span style={{ display: 'grid', gap: 'var(--spacing-1)', minWidth: 0 }}>
-                        <Text size={3} fontWeight={500}>{row.label}</Text>
-                        <Text size={2} className='nt-description'>{row.description}</Text>
+                        <Text textStyle='label-lg'>{row.label}</Text>
+                        <Text textStyle='body-sm' className='nt-description'>{row.description}</Text>
                       </span>
                     </TableHeading>
                     {channels.map((channel, index) => {
@@ -354,7 +354,7 @@ export default function Notifications() {
 
                       return (
                         <TableData key={channel.key} style={{ textAlign: 'center' }}>
-                          {!available && <Text size={2} aria-label='Not available' style={{ color: 'var(--label-quaternary)' }}>—</Text>}
+                          {!available && <Text textStyle='body-sm' aria-label='Not available' style={{ color: 'var(--label-quaternary)' }}>—</Text>}
                           {available && (
                             <Checkbox>
                               <CheckboxInput
@@ -410,7 +410,7 @@ export default function Notifications() {
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--spacing-8)' }}>
               <div style={{ display: 'grid', gap: 'var(--spacing-1)', minWidth: 0 }}>
                 <Label htmlFor={`${id}-quiet`}>Quiet hours</Label>
-                <Text id={`${id}-quiet-description`} size={2} style={{ color: 'var(--label-secondary)' }}>Hold push notifications every night and deliver them in the morning.</Text>
+                <Text id={`${id}-quiet-description`} textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>Hold push notifications every night and deliver them in the morning.</Text>
               </div>
               <Switch style={{ flexShrink: 0 }}>
                 <SwitchInput
@@ -480,7 +480,7 @@ export default function Notifications() {
             )}
           <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'flex-end', gap: 'var(--spacing-4)' }}>
             <Button
-              size='xs'
+              size='sm'
               type='button'
               {...ghost}
               onClick={() => {
@@ -495,7 +495,7 @@ export default function Notifications() {
             >
               Reset to defaults
             </Button>
-            <Button size='xs' type='submit'>Save preferences</Button>
+            <Button size='sm' type='submit'>Save preferences</Button>
           </div>
         </div>
       </form>

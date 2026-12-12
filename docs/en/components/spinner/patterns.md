@@ -27,7 +27,7 @@ export default function InlineStatusRow() {
   return (
     <div style={{ display: 'flex', gap: 'var(--spacing-4)', alignItems: 'center' }}>
       <Spinner size={2} aria-labelledby={labelId} />
-      <Text id={labelId} size={2}>Syncing 128 contacts from Google</Text>
+      <Text id={labelId} textStyle='body-sm'>Syncing 128 contacts from Google</Text>
     </div>
   );
 }
@@ -91,7 +91,7 @@ export default function DialogContentLoader() {
       </DialogTrigger>
       <DialogContent aria-labelledby={titleId}>
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--spacing-8)' }}>
-          <Heading id={titleId} as='h2' size={4} fontWeight={600}>Order #10482</Heading>
+          <Heading id={titleId} as='h2' textStyle='title'>Order #10482</Heading>
           <DialogClose asChild>
             <Button
               square
@@ -110,9 +110,9 @@ export default function DialogContentLoader() {
           )}
           {loaded && (
             <div style={{ display: 'grid', gap: 'var(--spacing-3)', alignContent: 'start' }}>
-              <Text size={3}>2 × Linen shirt, 1 × Canvas tote</Text>
-              <Text size={2} style={{ color: 'var(--label-secondary)' }}>Shipped on 28 October via DHL Express</Text>
-              <Text size={3} fontWeight={600}>Total $148.00</Text>
+              <Text textStyle='body'>2 × Linen shirt, 1 × Canvas tote</Text>
+              <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>Shipped on 28 October via DHL Express</Text>
+              <Text textStyle='title-sm'>Total $148.00</Text>
             </div>
           )}
         </div>

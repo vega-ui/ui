@@ -37,10 +37,10 @@ export default function DisabledActionReason() {
             <Button aria-disabled={!verified} onClick={invite}>Invite members</Button>
           </TooltipTrigger>
           <TooltipContent>
-            <Text size={2}>{verified ? 'Send invites to your team' : 'Verify billing to invite more than 5 members'}</Text>
+            <Text textStyle='body-sm'>{verified ? 'Send invites to your team' : 'Verify billing to invite more than 5 members'}</Text>
           </TooltipContent>
         </Tooltip>
-      <Text size={2} role='status' style={{ minHeight: '1lh', color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>
+      <Text textStyle='body-sm' role='status' style={{ minHeight: '1lh', color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>
         {invited > 0 ? `Invites sent: ${invited}` : ''}
       </Text>
     </div>

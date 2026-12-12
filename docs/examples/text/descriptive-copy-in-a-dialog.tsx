@@ -24,7 +24,7 @@ export default function DescriptiveCopyInADialog() {
       >
         <div style={{ display: 'grid', gap: 'var(--spacing-4)' }}>
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--spacing-8)' }}>
-            <Heading as='h2' size={5} id='transfer-title'>Transfer ownership?</Heading>
+            <Heading as='h2' textStyle='title-lg' id='transfer-title'>Transfer ownership?</Heading>
             <DialogClose asChild>
               <Button
                 square
@@ -37,7 +37,7 @@ export default function DescriptiveCopyInADialog() {
               </Button>
             </DialogClose>
           </div>
-          <Text asChild id='transfer-description' size={3} style={{ '--t-color': 'var(--label-secondary)' } as CSSProperties}>
+          <Text asChild id='transfer-description' textStyle='body' style={{ color: 'var(--label-secondary)' }}>
             <p>
               Dana Novak becomes the owner of the Acme workspace and gets access to billing. You stay an admin
               and can be removed by the new owner.

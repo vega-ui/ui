@@ -229,15 +229,15 @@ export default function Inbox() {
   return (
     <div className='inbox' style={{ display: 'grid', gap: 'var(--spacing-12)', width: '100%', maxWidth: 960, marginInline: 'auto' }}>
       <header style={{ display: 'grid', gap: 'var(--spacing-2)' }}>
-        <Heading as='h1' size={7} fontWeight={700}>Inbox</Heading>
-        <Text size={3} style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>
+        <Heading as='h1'>Inbox</Heading>
+        <Text textStyle='body' style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>
           {unreadCount === 0 ? 'You’re all caught up.' : `${unreadCount} unread conversation${unreadCount === 1 ? '' : 's'} in Support.`}
         </Text>
       </header>
 
       <div className='inboxPanes' data-view={view}>
         <section className='inboxList' aria-labelledby={`${id}-list`}>
-          <Heading id={`${id}-list`} as='h2' size={4} fontWeight={600}>Conversations</Heading>
+          <Heading id={`${id}-list`} as='h2' textStyle='title'>Conversations</Heading>
           <SegmentedControl
             size='sm'
             name={`${id}-filter`}
@@ -256,8 +256,8 @@ export default function Inbox() {
           </SegmentedControl>
           {visible.length === 0 && (
             <div style={{ display: 'grid', gap: 'var(--spacing-2)', justifyItems: 'center', paddingBlock: 'var(--spacing-20)', textAlign: 'center' }}>
-              <Text size={3} fontWeight={600}>Nothing here</Text>
-              <Text size={2} style={{ color: 'var(--label-secondary)' }}>{filter === 'unread' ? 'You’ve read every conversation.' : 'No conversations are assigned to you.'}</Text>
+              <Text textStyle='title-sm'>Nothing here</Text>
+              <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>{filter === 'unread' ? 'You’ve read every conversation.' : 'No conversations are assigned to you.'}</Text>
             </div>
           )}
           {visible.length > 0 && (
@@ -269,15 +269,15 @@ export default function Inbox() {
                   </Avatar>
                   <span style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: 'var(--spacing-1)', flex: 1, minWidth: 0 }}>
                     <span style={{ display: 'flex', alignItems: 'baseline', gap: 'var(--spacing-4)' }}>
-                      <Text size={3} fontWeight={item.unread ? 700 : 500} style={ellipsis}>{item.name}</Text>
-                      <Text size={1} style={{ marginInlineStart: 'auto', flexShrink: 0, color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>{item.time}</Text>
+                      <Text textStyle='body' style={{ fontWeight: item.unread ? 700 : 500, ...ellipsis }}>{item.name}</Text>
+                      <Text textStyle='caption' style={{ marginInlineStart: 'auto', flexShrink: 0, color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>{item.time}</Text>
                     </span>
                     <span style={{ display: 'flex', alignItems: 'center', gap: 'var(--spacing-4)' }}>
-                      <Text size={2} fontWeight={item.unread ? 600 : 400} style={ellipsis}>{item.subject}</Text>
-                      {item.unread && <Badge size='xs' variant='info' style={{ marginInlineStart: 'auto' }}>New</Badge>}
-                      {item.resolved && <Badge size='xs' variant='success' style={{ marginInlineStart: 'auto' }}>Resolved</Badge>}
+                      <Text textStyle='body-sm' style={{ fontWeight: item.unread ? 600 : 400, ...ellipsis }}>{item.subject}</Text>
+                      {item.unread && <Badge variant='info' style={{ marginInlineStart: 'auto' }}>New</Badge>}
+                      {item.resolved && <Badge variant='success' style={{ marginInlineStart: 'auto' }}>Resolved</Badge>}
                     </span>
-                    <Text size={2} style={{ ...ellipsis, color: 'var(--label-secondary)' }}>{item.messages[item.messages.length - 1].body}</Text>
+                    <Text textStyle='body-sm' style={{ ...ellipsis, color: 'var(--label-secondary)' }}>{item.messages[item.messages.length - 1].body}</Text>
                   </span>
                 </ListboxOption>
               ))}
@@ -291,7 +291,7 @@ export default function Inbox() {
               <Button
                 square
                 ref={backRef}
-                size='xs'
+                size='sm'
                 variant='secondary'
                 appearance='ghost'
                 aria-label='Back to conversations'
@@ -301,18 +301,18 @@ export default function Inbox() {
                 <Icon size='sm'><ChevronLeftIcon /></Icon>
               </Button>
               <div style={{ display: 'grid', gap: 'var(--spacing-1)', flex: 1, minWidth: 0 }}>
-                <Heading ref={titleRef} id={`${id}-subject`} as='h2' size={5} fontWeight={600} tabIndex={-1} style={{ outline: 'none', overflowWrap: 'anywhere' }}>
+                <Heading ref={titleRef} id={`${id}-subject`} as='h2' textStyle='title-lg' tabIndex={-1} style={{ outline: 'none', overflowWrap: 'anywhere' }}>
                   {conversation.subject}
                 </Heading>
-                <Text size={2} style={{ color: 'var(--label-secondary)', overflowWrap: 'anywhere' }}>{`${conversation.name} · ${conversation.email}`}</Text>
+                <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)', overflowWrap: 'anywhere' }}>{`${conversation.name} · ${conversation.email}`}</Text>
               </div>
-              <Badge size='sm' variant={conversation.resolved ? 'success' : 'warning'} style={{ marginBlockStart: 'var(--spacing-2)' }}>
+              <Badge variant={conversation.resolved ? 'success' : 'warning'} style={{ marginBlockStart: 'var(--spacing-2)' }}>
                 {conversation.resolved ? 'Resolved' : 'Open'}
               </Badge>
             </div>
             <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 'var(--spacing-4) var(--spacing-6)' }}>
               <Label htmlFor={`${id}-assignee`}>Assignee</Label>
-              <Select size='xs' value={conversation.assignee} onChangeValue={assign} style={{ flex: '1 1 180px', maxWidth: 240 }}>
+              <Select size='sm' value={conversation.assignee} onChangeValue={assign} style={{ flex: '1 1 180px', maxWidth: 240 }}>
                 <SelectCombobox id={`${id}-assignee`}>
                   <SelectValue />
                   <SelectIcon><ChevronDownIcon /></SelectIcon>
@@ -321,7 +321,7 @@ export default function Inbox() {
                   {agents.map((agent) => <SelectOption key={agent.value} value={agent.value}>{agent.label}</SelectOption>)}
                 </SelectListbox>
               </Select>
-              <Button size='xs' variant='secondary' appearance='ghost' onClick={toggleResolved} style={{ marginInlineStart: 'auto' }}>
+              <Button size='sm' variant='secondary' appearance='ghost' onClick={toggleResolved} style={{ marginInlineStart: 'auto' }}>
                 {conversation.resolved ? 'Reopen' : 'Mark as resolved'}
               </Button>
             </div>
@@ -335,11 +335,10 @@ export default function Inbox() {
                 </Avatar>
                 <div style={{ display: 'grid', gap: 'var(--spacing-2)', minWidth: 0 }}>
                   <span style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'baseline', gap: 'var(--spacing-1) var(--spacing-4)' }}>
-                    <Text size={2} fontWeight={600}>{message.author}</Text>
-                    <Text size={1} style={{ color: 'var(--label-secondary)' }}>{message.time}</Text>
+                    <Text textStyle='label' style={{ fontWeight: 600 }}>{message.author}</Text>
+                    <Text textStyle='caption' style={{ color: 'var(--label-secondary)' }}>{message.time}</Text>
                   </span>
-                  <Text
-                    size={3}
+                  <Text textStyle='body'
                     style={{
                       display: 'block',
                       padding: 'var(--spacing-5) var(--spacing-7)',
@@ -373,8 +372,8 @@ export default function Inbox() {
             />
             {replyError && <HelperText id={`${id}-reply-error`} invalid>{replyError}</HelperText>}
             <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'flex-end', gap: 'var(--spacing-4)', marginBlockStart: 'var(--spacing-3)' }}>
-              <Text size={2} role='status' style={{ marginInlineEnd: 'auto', color: 'var(--label-secondary)' }}>{notice}</Text>
-              <Button size='xs' type='submit'>Send reply</Button>
+              <Text textStyle='body-sm' role='status' style={{ marginInlineEnd: 'auto', color: 'var(--label-secondary)' }}>{notice}</Text>
+              <Button size='sm' type='submit'>Send reply</Button>
             </div>
           </form>
         </section>

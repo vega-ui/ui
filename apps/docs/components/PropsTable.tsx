@@ -6,7 +6,7 @@ import type { PropRow } from '@/lib/content';
 import { useDictionary } from './LocaleProvider';
 import styles from './PropsTable.module.css';
 
-const renderInline = (text: string) => text.split('`').map((part, index) => index % 2 === 1 ? <Code key={index} size={2}>{part}</Code> : part);
+const renderInline = (text: string) => text.split('`').map((part, index) => index % 2 === 1 ? <Code key={index} textStyle='body-sm'>{part}</Code> : part);
 
 export const PropsTable = ({ rows: json }: { rows: string }) => {
   const rows = useMemo<PropRow[]>(() => JSON.parse(json), [json]);

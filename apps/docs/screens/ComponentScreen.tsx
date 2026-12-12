@@ -131,7 +131,7 @@ export const ComponentScreen = async ({ locale, params }: { locale: Locale, para
           current: name === current,
         }))}
       />
-      {!translated && <Text size={2} className={styles.untranslated}>{t.doc.untranslated}</Text>}
+      {!translated && <Text textStyle='body-sm' className={styles.untranslated}>{t.doc.untranslated}</Text>}
       <div lang={translated ? undefined : 'en'}>
         <Markdown source={source} slug={slug} headings={toc} highlighted={highlighted} />
       </div>

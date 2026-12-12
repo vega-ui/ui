@@ -36,7 +36,7 @@ export default function ToolbarSharedDelay() {
             </Button>
           </TooltipTrigger>
           <TooltipContent>
-            <Text size={2}>{`${label} ${shortcut}`}</Text>
+            <Text textStyle='body-sm'>{`${label} ${shortcut}`}</Text>
           </TooltipContent>
         </Tooltip>
       ))}

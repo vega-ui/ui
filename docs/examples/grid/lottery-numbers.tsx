@@ -45,7 +45,7 @@ export default function LotteryNumbers() {
 
                 return (
                   <GridCell key={value} col={col} value={value} disabled={isLocked(value)} asChild>
-                    <GridItem size='xs'>{value}</GridItem>
+                    <GridItem size='sm'>{value}</GridItem>
                   </GridCell>
                 );
               })}
@@ -54,7 +54,7 @@ export default function LotteryNumbers() {
         </GridRowGroup>
       </Grid>
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--spacing-4)' }}>
-        <Text size={2} style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>{describePicked(picked)}</Text>
+        <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>{describePicked(picked)}</Text>
         <Button size='sm' variant='secondary' appearance='ghost' disabled={picked.length === 0} onClick={() => setPicked([])}>Clear</Button>
       </div>
     </div>

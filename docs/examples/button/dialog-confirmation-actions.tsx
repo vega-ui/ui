@@ -24,7 +24,7 @@ export default function DialogConfirmationActions() {
   if (deleted) {
     return (
       <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--spacing-8)' }}>
-        <Text size={3}>Q3 report.pdf was deleted.</Text>
+        <Text textStyle='body'>Q3 report.pdf was deleted.</Text>
         <Button type='button' size='sm' variant='secondary' appearance='ghost' onClick={() => setDeleted(false)}>
           Undo
         </Button>
@@ -42,7 +42,7 @@ export default function DialogConfirmationActions() {
       </DialogTrigger>
       <DialogContent aria-labelledby='delete-file-title' aria-describedby='delete-file-description'>
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--spacing-8)' }}>
-          <Heading id='delete-file-title' as='h2' size={4} fontWeight={600}>Delete Q3 report.pdf?</Heading>
+          <Heading id='delete-file-title' as='h2' textStyle='title'>Delete Q3 report.pdf?</Heading>
           <DialogClose asChild>
             <Button
               square
@@ -55,7 +55,7 @@ export default function DialogConfirmationActions() {
             </Button>
           </DialogClose>
         </div>
-        <Text id='delete-file-description' size={3}>
+        <Text id='delete-file-description' textStyle='body'>
           The file is removed for everyone in the workspace. Shared links stop working.
         </Text>
         <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 'var(--spacing-4)', marginBlockStart: 'var(--spacing-12)' }}>
