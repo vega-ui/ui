@@ -21,7 +21,7 @@
 - `background-color: var(--fills-secondary)` без рамки
 - `color: var(--label-secondary)` для цвета текста
 - `padding-inline: .35em` и `border-radius: calc(1lh * var(--br-ratio))`
-- `min-width: 1lh`, чтобы плашка с одним символом была квадратной
+- `min-inline-size: 1lh`, чтобы плашка с одним символом была квадратной
 - `white-space: nowrap`, чтобы клавиша не разрывалась
 
 Внутри [KbdShortcut](../kbd-shortcut/styling.md) `Kbd` теряет плашку и берёт размер сочетания.

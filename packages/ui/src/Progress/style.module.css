@@ -4,8 +4,8 @@
     --progress-value: 0;
     --progress-max: 0;
 
-    width: 100%;
-    height: var(--progress-size);
+    inline-size: 100%;
+    block-size: var(--progress-size);
     border-radius: calc(var(--progress-size) * var(--progress-br-ratio));
 
     background-color: var(--fills-secondary);

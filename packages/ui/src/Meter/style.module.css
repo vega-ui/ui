@@ -9,8 +9,8 @@
     --meter-track-suboptimum-color: var(--color-amber-500);
     --meter-track-even-less-good-color: var(--color-red-500);
 
-    width: 100%;
-    height: var(--meter-size);
+    inline-size: 100%;
+    block-size: var(--meter-size);
     border-radius: calc(var(--meter-size) * var(--meter-br-ratio));
 
     background-color: var(--fills-secondary);

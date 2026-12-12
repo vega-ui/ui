@@ -1,5 +1,5 @@
 .content {
     padding: var(--spacing-1);
     box-sizing: border-box;
-    width: 100%;
+    inline-size: 100%;
 }

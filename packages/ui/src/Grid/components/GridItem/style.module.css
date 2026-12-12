@@ -86,10 +86,10 @@
 .item:where([data-range]):after {
     content: '';
     position: absolute;
-    top: 0;
+    inset-block-start: 0;
     z-index: -1;
-    width: 100%;
-    height: 100%;
+    inline-size: 100%;
+    block-size: 100%;
     background: var(--grid-item-range-background-color);
     inset: 0;
 }

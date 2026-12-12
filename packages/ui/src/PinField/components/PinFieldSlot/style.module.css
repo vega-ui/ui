@@ -45,11 +45,11 @@
 .slot:before {
     content: '';
     visibility: hidden;
-    width: 1px;
+    inline-size: 1px;
     display: block;
     background-color: var(--text-color);
     animation: cursor-blink 1s steps(2) infinite;
-    height: var(--cursor-size);
+    block-size: var(--cursor-size);
 }
 
 /* slot/hover */

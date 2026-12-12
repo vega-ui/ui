@@ -2,8 +2,8 @@
     display: block;
     background-color: var(--switch-indicator-color, var(--color-white));
     border-radius: inherit;
-    width: var(--switch-indicator-width, var(--switch-indicator-size));
-    height: var(--switch-indicator-size);
+    inline-size: var(--switch-indicator-width, var(--switch-indicator-size));
+    block-size: var(--switch-indicator-size);
     position: relative;
     inset-inline-start: var(--switch-indicator-offset, 0%);
     transition:

@@ -5,8 +5,8 @@
     --meter-stack-min: 0;
     --meter-stack-max: 1;
 
-    width: 100%;
-    height: var(--meter-stack-size);
+    inline-size: 100%;
+    block-size: var(--meter-stack-size);
     border-radius: calc(var(--meter-stack-size) * var(--meter-stack-br-ratio));
     overflow: hidden;
 

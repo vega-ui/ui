@@ -2,7 +2,7 @@
     display: inline-block;
     font-family: inherit;
     box-sizing: border-box;
-    min-width: 1lh;
+    min-inline-size: 1lh;
     padding: 0 .35em;
     border-radius: calc(1lh * var(--br-ratio));
     background-color: var(--fills-secondary);

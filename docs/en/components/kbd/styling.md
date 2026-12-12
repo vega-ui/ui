@@ -21,7 +21,7 @@ The root sets:
 - `background-color: var(--fills-secondary)` with no border
 - `color: var(--label-secondary)` for the text color
 - `padding-inline: .35em` and `border-radius: calc(1lh * var(--br-ratio))`
-- `min-width: 1lh`, so a single glyph sits on a square plate
+- `min-inline-size: 1lh`, so a single glyph sits on a square plate
 - `white-space: nowrap`, so a key never breaks inside
 
 Inside [KbdShortcut](../kbd-shortcut/styling.md), `Kbd` loses its plate and takes the size of the shortcut.

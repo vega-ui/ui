@@ -10,7 +10,7 @@
     align-items: center;
     justify-content: center;
     box-sizing: border-box;
-    min-width: 0;
+    min-inline-size: 0;
     overflow: hidden;
     border-radius: inherit;
     position: relative;
@@ -18,7 +18,7 @@
     white-space: nowrap;
     font-family: var(--font-family);
     font-weight: 500;
-    height: 100%;
+    block-size: 100%;
     cursor: pointer;
     color: var(--item-color);
     background-color: var(--item-background-color);

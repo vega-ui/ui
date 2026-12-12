@@ -10,9 +10,9 @@
     gap: var(--spacing-1);
     padding: var(--spacing-4);
     box-sizing: border-box;
-    width: max-content;
-    min-width: var(--spacing-52);
-    max-height: var(--menu-max-height, 320px);
+    inline-size: max-content;
+    min-inline-size: var(--spacing-52);
+    max-block-size: var(--menu-max-height, 320px);
     overflow: auto;
     outline: none;
     background: color-mix(in srgb, var(--surface-floating-base) var(--surface-floating-veil), transparent);

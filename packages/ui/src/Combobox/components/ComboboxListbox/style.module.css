@@ -16,10 +16,10 @@
     background: color-mix(in srgb, var(--surface-floating-base) var(--surface-floating-veil), transparent);
     backdrop-filter: var(--surface-floating-backdrop);
     box-shadow: var(--surface-shadow);
-    width: max-content;
+    inline-size: max-content;
     z-index: var(--z-index-popover);
     overflow: auto;
-    max-height: 250px;
+    max-block-size: 250px;
     transition:
             scale var(--duration-spring) var(--ease-spring),
             opacity var(--duration-exit) var(--ease-smooth);

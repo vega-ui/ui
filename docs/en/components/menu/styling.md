@@ -21,7 +21,7 @@
 
 ## Part-Level Variables
 
-- `MenuContent`: flex column with a small gap and padding, `width: max-content` with a minimum width, the secondary surface, the surface shadow, the scroll when it is taller than `--menu-max-height`, and the space around a `Separator` inside it.
+- `MenuContent`: flex column with a small gap and padding, `inline-size: max-content` with a minimum width, the secondary surface, the surface shadow, the scroll when it is taller than `--menu-max-height`, and the space around a `Separator` inside it.
 - `MenuItem`, `MenuCheckboxItem`, `MenuRadioItem`: flex row with a gap between the indicator, the label and anything after it, height from `--menu-item-size`, inline padding, font size by `data-size`, no wrapping, start-aligned text and no underline, so a link item looks like the others.
 - `MenuGroup`, `MenuRadioGroup`: a column with the same gap as the menu.
 - `MenuItemIndicator`: does not shrink, takes the primary label color, and is `visibility: hidden` unless its item is checked, so it keeps its space.
