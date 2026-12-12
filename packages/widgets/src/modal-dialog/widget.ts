@@ -105,7 +105,7 @@ export const modalDialogSteps = <State extends ModalDialogState>(): DialogStep<S
       const reset = fields.pressedBackdrop.set(state, false)
       if (!backdrop || !state.closedByAny || !state.open) return keep(reset)
 
-      return closeModalDialog(reset)
+      return handled(reset, [act.requestClose(DIALOG, { light: true })])
     }
 
     return undefined

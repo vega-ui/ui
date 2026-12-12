@@ -609,6 +609,28 @@ describe('Sheet', () => {
   });
 
   describe('Edge Cases', () => {
+    it('asks onCancel before a flick closes it, and stays open when it prevents the close, like Escape', async () => {
+      const onCancel = vi.fn((event: { preventDefault(): void }) => event.preventDefault());
+      const r = render(
+        <Sheet defaultOpen>
+          <SheetContent data-testid={TESTID_CONTENT} aria-label='Details' onCancel={onCancel}>
+            <div data-testid={TESTID_MAIN}>{LOREM}</div>
+          </SheetContent>
+        </Sheet>
+      );
+      await waitOpened(r);
+
+      await drag(getMain(r), 60, { flick: true });
+      await expect.poll(() => onCancel.mock.calls.length).toBe(1);
+      await expect.element(getContent(r)).toHaveAttribute('data-status', 'open');
+      await expect.poll(() => getOffset(r)).toBe(0);
+
+      onCancel.mockImplementation(() => {});
+      await drag(getMain(r), 60, { flick: true });
+      await waitClosed(r);
+      expect(onCancel).toHaveBeenCalledTimes(2);
+    });
+
     it('slides in when something reads its style before it opens, as password managers do', async () => {
       document.documentElement.dataset.motion = '';
       onTestFinished(() => {

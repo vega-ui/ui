@@ -46,7 +46,7 @@
 Также принимает все атрибуты `<dialog>`.
 <!-- AUTO-GENERATED:PART_API:SheetContent:end -->
 
-- Сам не выставляет `id` и `aria-labelledby`: назовите его через `aria-labelledby`, указывающий на `id` вашего заголовка, или через `aria-label`. `onCancel` и `onClose` выполняются после внутренних обработчиков. `ref` указывает на элемент `<dialog>`.
+- Сам не выставляет `id` и `aria-labelledby`: назовите его через `aria-labelledby`, указывающий на `id` вашего заголовка, или через `aria-label`. `onCancel` и `onClose` вызываются до внутренних обработчиков. Escape, нажатие на подложку и перетаскивание или бросок вниз сначала вызывают `cancel`, как у нативного `<dialog>`, поэтому `event.preventDefault()` в `onCancel` оставляет его открытым. `ref` указывает на элемент `<dialog>`.
 - Шторка не размывает страницу за собой; добавьте размытие через `.my-sheet::backdrop { backdrop-filter: blur(16px); }` на своём классе.
 - `::backdrop` всегда затемняет страницу через `--overlay`; `.my-sheet::backdrop { background: none; }` на вашем классе оставляет страницу видимой, а шторку — модальной.
 - У шторки нет тени.

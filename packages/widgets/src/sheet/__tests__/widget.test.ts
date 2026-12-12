@@ -109,8 +109,25 @@ describe('Critical User Paths', () => {
 
     sheet.send(pointer.release, at(650, 1000))
     settle(sheet)
+    expect(sheet.actions.at(-1)).toEqual(act.requestClose(DIALOG))
+    expect(onChangeOpen).not.toHaveBeenCalled()
 
+    sheet.send(browser.cancel, { part: DIALOG }).send(browser.closeRequested, { part: DIALOG })
     expect(onChangeOpen).toHaveBeenLastCalledWith(false)
+  })
+
+  it('holds the dragged look while it asks to close and springs back when the close is kept off', () => {
+    const sheet = grab(openSheet(), 300)
+
+    sheet.send(pointer.drag, at(350, 16)).send(pointer.drag, at(650, 32)).send(pointer.release, at(650, 1000))
+    settle(sheet)
+    const dragged = sheet.state.paint?.offset
+    expect(sheet.actions.at(-1)).toEqual(act.requestClose(DIALOG))
+    expect(dragged).toBeGreaterThan(200)
+
+    sheet.send(browser.closeRequested, { part: DIALOG })
+    expect(sheet.state.open).toBe(true)
+    expect(sheet.state.paint?.offset).toBe(200)
   })
 
   it('stays open on a light flick down, settles at the lowest snap point on a flick from the top and closes on a long flick', () => {
@@ -132,7 +149,7 @@ describe('Critical User Paths', () => {
     const long = grab(openSheet({ onChangeOpen }), 500)
 
     long.send(pointer.drag, at(575, 48)).send(pointer.release, at(650, 96))
-    settle(long)
+    settle(long).send(browser.cancel, { part: DIALOG }).send(browser.closeRequested, { part: DIALOG })
     expect(onChangeOpen).toHaveBeenLastCalledWith(false)
   })
 

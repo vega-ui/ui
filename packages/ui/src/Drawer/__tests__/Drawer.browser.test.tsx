@@ -348,6 +348,34 @@ describe('Drawer', () => {
   });
   
   describe('Edge Cases', () => {
+    it('asks onCancel before a swipe or a backdrop press closes it, and stays open when it prevents the close, like Escape', async () => {
+      const onCancel = vi.fn((event: { preventDefault(): void }) => event.preventDefault());
+      const r = render(
+        <Drawer defaultOpen position='end'>
+          <DrawerContent data-testid={TESTID_CONTENT} aria-label='Filters' onCancel={onCancel}>
+            <p>Filters</p>
+          </DrawerContent>
+        </Drawer>
+      );
+      await waitOpened(r);
+
+      await swipe(getContent(r), 'x', getContent(r).offsetWidth);
+      await expect.poll(() => onCancel.mock.calls.length).toBe(1);
+      await expect.element(getContent(r)).not.toHaveAttribute('data-dragging');
+      await expect.element(getContent(r)).toHaveAttribute('data-status', 'open');
+
+      await clickBackdrop(getContent(r));
+      await expect.poll(() => onCancel.mock.calls.length).toBe(2);
+      await wait(100);
+      expect(onCancel).toHaveBeenCalledTimes(2);
+      await expect.element(getContent(r)).toHaveAttribute('data-status', 'open');
+
+      onCancel.mockImplementation(() => {});
+      await swipe(getContent(r), 'x', getContent(r).offsetWidth);
+      await waitClosed(r);
+      expect(onCancel).toHaveBeenCalledTimes(3);
+    });
+
     it('slides in when something reads its style before it opens, as password managers do', async () => {
       document.documentElement.dataset.motion = '';
       onTestFinished(() => {

@@ -1,6 +1,6 @@
 import { act, browser, command, controlled, defineWidget, internal, keep, layout as layoutInput, listening, measure, Point, pointer, ScrollBox, state, Step } from '@vega-ui/core'
 import { clamp, projectMomentum, resolveLength, rubberBand } from '@vega-ui/utils'
-import { closeModalDialog, DIALOG, isRendered, modalDialogStatus, modalDialogSteps, modalDialogValues } from '../modal-dialog'
+import { DIALOG, isRendered, modalDialogStatus, modalDialogSteps, modalDialogValues } from '../modal-dialog'
 import { dragIntentOf, getReleaseDuration, Sample, velocityOf, withSample } from '../drag'
 import { getFloatExpansion } from './getFloatExpansion'
 import { getSnapLimits } from './getSnapLimits'
@@ -67,6 +67,7 @@ export const sheetShape = state({
     paint: internal(null as Paint | null),
     progress: internal(1),
     releaseDuration: internal(null as number | null),
+    closing: internal(false),
   },
   observes: modalDialogValues.observes,
   follows: ['snapPoints'],
@@ -158,7 +159,7 @@ const isDragging = (state: SheetSnapshot) => {
 }
 
 const rest = (state: SheetSnapshot) => {
-  if (!isOpen(state) || isDragging(state)) return state
+  if (!isOpen(state) || isDragging(state) || state.closing) return state
 
   const layout = layoutOf(state)
   const paint = paintOf(state, layout, layout.resting)
@@ -334,15 +335,18 @@ const settling: Step<SheetSnapshot> = (state, input) => {
   const ended = sheetShape.releaseDuration.set(sheetShape.gesture.set(state, null), duration)
   const after = [act.stopScrub(DIALOG), act.flushStyles(DIALOG)]
 
-  if (closing) {
-    const closed = closeModalDialog(ended)
-    return keep(closed.state, [...closed.actions, ...after])
-  }
+  if (closing) return keep(sheetShape.closing.set(ended, true), [...after, act.requestClose(DIALOG)])
 
   if (target === layout.resting) return keep(ended, after)
 
   return keep(sheetShape.activeSnapPoint.set(ended, layout.offsets.lastIndexOf(target)), after)
 }
+
+const answered = listening<SheetSnapshot>([browser.closeRequested], (state, input) => {
+  if (!input.is(browser.closeRequested) || input.part !== DIALOG) return undefined
+
+  return keep(sheetShape.closing.set(state, false))
+})
 
 const paintStyles = (paint: Paint | null) => {
   if (!paint) return {}
@@ -370,7 +374,7 @@ const renderDialog = ([open, paint, progress, dragging, keyboardInset, releaseDu
 export const sheetWidget = defineWidget({
   state: sheetShape,
 
-  step: [dragging, measuring, snapping, pressing, grabbing, releasing, settling, ...modalDialogSteps<SheetSnapshot>()].map(resting),
+  step: [dragging, measuring, snapping, pressing, grabbing, releasing, settling, answered, ...modalDialogSteps<SheetSnapshot>()].map(resting),
 
   output: {
     dialog: {
