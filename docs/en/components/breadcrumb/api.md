@@ -74,7 +74,7 @@ Also accepts all `<li>` attributes.
 - `BreadcrumbItemProps`
 - `BreadcrumbLinkProps`
 - `BreadcrumbSeparatorProps`
-- `BreadcrumbSize`: `'xs' | 'sm' | 'md' | 'lg' | 'xl'`
+- `BreadcrumbSize`: `'sm' | 'md' | 'lg'`
 
 ## State Model
 
