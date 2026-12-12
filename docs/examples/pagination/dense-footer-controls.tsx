@@ -56,7 +56,7 @@ export default function DenseFooterControls() {
                 variant='secondary'
                 style={{ display: 'flex', alignItems: 'center', justifyContent: 'flex-end', gap: 'var(--spacing-8)' }}
               >
-                <Text size={2} fontWeight={500} aria-live='polite' style={{ color: 'var(--color-secondary-500)', fontVariantNumeric: 'tabular-nums', whiteSpace: 'nowrap' }}>
+                <Text textStyle='label' aria-live='polite' style={{ color: 'var(--color-secondary-500)', fontVariantNumeric: 'tabular-nums', whiteSpace: 'nowrap' }}>
                   {start + 1}–{start + visible.length} of {members.length}
                 </Text>
                 <PaginationList>

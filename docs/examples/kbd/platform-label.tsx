@@ -9,7 +9,7 @@ export default function PlatformLabel() {
   }, []);
 
   return (
-    <Text asChild size={3}>
+    <Text asChild textStyle='body'>
       <p>
         Press{' '}
         <Kbd>

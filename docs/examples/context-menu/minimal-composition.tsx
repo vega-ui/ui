@@ -16,7 +16,7 @@ export default function MinimalComposition() {
           borderRadius: 'var(--radius-5)',
         }}
       >
-        <Text size={2} style={{ color: 'var(--label-secondary)' }}>Right click or long press here</Text>
+        <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>Right click or long press here</Text>
       </ContextMenuTrigger>
       <MenuContent aria-label='Edit'>
         <MenuItem>Cut</MenuItem>

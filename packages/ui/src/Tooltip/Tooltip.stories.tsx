@@ -31,7 +31,7 @@ const meta = {
         <Button variant='secondary'>Save draft</Button>
       </TooltipTrigger>,
       <TooltipContent key='content'>
-        <Text size={2}>Drafts are saved automatically every minute</Text>
+        <Text textStyle='body-sm'>Drafts are saved automatically every minute</Text>
       </TooltipContent>,
     ],
   },

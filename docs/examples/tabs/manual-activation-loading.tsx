@@ -24,7 +24,7 @@ export default function ManualActivationLoading() {
         <TabsPanel key={value} value={value}>
           <div style={{ display: 'grid', gap: 'var(--spacing-4)', minHeight: 'calc(2lh + var(--spacing-4))', alignContent: 'start' }}>
             {loaded.includes(value)
-              ? report.rows.map((row) => <Text key={row} size={3} style={{ fontVariantNumeric: 'tabular-nums' }}>{row}</Text>)
+              ? report.rows.map((row) => <Text key={row} textStyle='body' style={{ fontVariantNumeric: 'tabular-nums' }}>{row}</Text>)
               : <Spinner size={3} aria-label={`Loading ${report.label.toLowerCase()}`} />}
           </div>
         </TabsPanel>

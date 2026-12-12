@@ -14,6 +14,7 @@
 
 .nt-count {
   --badge-size: var(--spacing-9);
+  --badge-font-size: var(--text-label-sm-font-size);
   --badge-br-ratio: 0.5;
 
   position: absolute;

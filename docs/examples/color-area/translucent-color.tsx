@@ -27,9 +27,9 @@ export default function TranslucentColor() {
             background: `linear-gradient(${tint}, ${tint}), linear-gradient(135deg, #f97316, #8b5cf6)`,
           }}
         >
-          <Text size={2} fontWeight={600} style={{ color: '#ffffff' }}>Dialog backdrop</Text>
+          <Text textStyle='label' style={{ fontWeight: 600, color: '#ffffff' }}>Dialog backdrop</Text>
         </div>
-        <Text id='backdrop-tint' size={2} fontWeight={600}>Backdrop tint</Text>
+        <Text id='backdrop-tint' textStyle='label' style={{ fontWeight: 600 }}>Backdrop tint</Text>
         <ColorArea style={{ width: '100%' }}>
           <ColorAreaThumb />
           <ColorAreaInput axis='x' aria-label='Saturation' />
@@ -49,7 +49,7 @@ export default function TranslucentColor() {
             <ColorSliderThumb />
           </SliderThumb>
         </ColorSlider>
-        <Text size={2} style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>
+        <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>
           Value: <code>{tint}</code>
         </Text>
       </div>

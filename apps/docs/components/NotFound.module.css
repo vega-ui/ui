@@ -21,7 +21,7 @@ html[lang='ru'] :is(.page, .chrome)[data-locale='en'] {
 }
 
 .code {
-    --t-color: var(--site-faint);
+    color: var(--site-faint);
     font-family: var(--site-mono);
     font-size: var(--site-subheadline-size);
     line-height: var(--site-subheadline-leading);
@@ -35,7 +35,7 @@ html[lang='ru'] :is(.page, .chrome)[data-locale='en'] {
 }
 
 .text {
-    --t-color: var(--site-muted);
+    color: var(--site-muted);
     max-width: 48ch;
     font-size: var(--site-title-3-size);
     line-height: var(--site-title-3-leading);
@@ -43,7 +43,7 @@ html[lang='ru'] :is(.page, .chrome)[data-locale='en'] {
 }
 
 .hint {
-    --t-color: var(--site-faint);
+    color: var(--site-faint);
     max-width: 48ch;
     font-size: var(--site-callout-size);
     line-height: var(--site-callout-leading);

@@ -10,7 +10,7 @@ These variables belong to the option rows that `ListboxOption` renders.
 
 | Variable | Used By | Purpose |
 | --- | --- | --- |
-| `--option-height` | `ListboxOption` | Row height, set by `size` |
+| `--option-size` | `ListboxOption` | Row height, set by `size` |
 | `--option-br-ratio` | `ListboxOption` | Row radius as a share of its height |
 | `--option-color` | `ListboxOption` | Text color |
 | `--option-background-color` | `ListboxOption` | Default background |
@@ -38,13 +38,11 @@ A flex column with the same `gap: var(--spacing-3)` as the list, so grouped and 
 
 `ListboxOption` defines all `--option-*` variables on the row itself, so values set on `Listbox` do not reach it. Override them with a selector that targets the rows, or with `style` on each option.
 
-`size` on the list sets `--option-height` and the type scale of every row, and `size` on an option overrides it:
+`size` on the list sets `--option-size` and the type scale of every row, and `size` on an option overrides it:
 
-- `xs`: `var(--spacing-16)`
-- `sm`: `var(--spacing-18)`
-- `md`: `var(--spacing-21)`, the default
-- `lg`: `var(--spacing-24)`
-- `xl`: `var(--spacing-26)`
+- `sm`: `var(--control-sm-size)`
+- `md`: `var(--control-md-size)`, the default
+- `lg`: `var(--control-lg-size)`
 
 The height is fixed, so rows with two lines of content need `height: 'auto'`.
 
@@ -133,7 +131,7 @@ export default function ManyOptions() {
           </ListboxOption>
         ))}
       </Listbox>
-      <Text size={2} style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>{build === null ? 'No build selected.' : `Build ${build} will be deployed to staging.`}</Text>
+      <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>{build === null ? 'No build selected.' : `Build ${build} will be deployed to staging.`}</Text>
     </div>
   );
 }
@@ -173,7 +171,7 @@ export default function SeveralChoices() {
         ))}
       </Listbox>
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--spacing-4)' }}>
-        <Text size={2} style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>
+        <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>
           {selected.length} selected · +${total.toFixed(2)}
         </Text>
         <Button size='sm' variant='secondary' appearance='ghost' disabled={selected.length === 0} onClick={() => setSelected([])}>

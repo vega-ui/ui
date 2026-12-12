@@ -26,7 +26,7 @@ export default function ExplainAnEmptyRequiredChoice() {
 
   return (
     <form onSubmit={onSubmit} style={{ display: 'flex', flexDirection: 'column', gap: 'var(--spacing-3)', width: '100%', maxWidth: 320 }}>
-      <Text id={`${id}-label`} size={3} fontWeight={500}>Workspace plan</Text>
+      <Text id={`${id}-label`} textStyle='label-lg'>Workspace plan</Text>
       <Listbox
         aria-labelledby={`${id}-label`}
         aria-invalid={invalid}
@@ -42,7 +42,7 @@ export default function ExplainAnEmptyRequiredChoice() {
       {invalid && <HelperText id={errorId} invalid>Choose a plan to create the workspace.</HelperText>}
       <Button type='submit' style={{ alignSelf: 'flex-end', marginBlockStart: 'var(--spacing-9)' }}>Create workspace</Button>
       {done && (
-        <Text size={2} role='status' style={{ color: 'var(--label-secondary)', marginBlockStart: 'var(--spacing-4)' }}>
+        <Text textStyle='body-sm' role='status' style={{ color: 'var(--label-secondary)', marginBlockStart: 'var(--spacing-4)' }}>
           Workspace created on the {plan} plan.
         </Text>
       )}

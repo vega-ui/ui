@@ -33,7 +33,7 @@ export default function ManySmallSegments() {
   return (
     <div style={{ display: 'grid', gap: 'var(--spacing-8)', width: '100%' }}>
       <div style={{ display: 'grid', gap: 'var(--spacing-3)' }}>
-        <Text id={titleId} size={2} fontWeight={500}>Languages</Text>
+        <Text id={titleId} textStyle='label'>Languages</Text>
         <MeterStack max={total} aria-labelledby={titleId}>
           {segments.map((segment) => (
             <MeterStackSegment
@@ -50,12 +50,12 @@ export default function ManySmallSegments() {
         {segments.map((segment) => (
           <li key={segment.label} style={{ display: 'flex', alignItems: 'center', gap: 'var(--spacing-3)' }}>
             <span aria-hidden='true' style={{ flexShrink: 0, width: 8, height: 8, borderRadius: '50%', background: segment.color }} />
-            <Text size={2}>{segment.label}</Text>
-            <Text size={2} style={{ marginInlineStart: 'auto', color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>{percent(segment.bytes)}</Text>
+            <Text textStyle='body-sm'>{segment.label}</Text>
+            <Text textStyle='body-sm' style={{ marginInlineStart: 'auto', color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>{percent(segment.bytes)}</Text>
           </li>
         ))}
       </ul>
-      <Text size={1} style={{ color: 'var(--label-tertiary)' }}>
+      <Text textStyle='caption' style={{ color: 'var(--label-tertiary)' }}>
         Other: {hidden.map((language) => language.name).join(', ')}
       </Text>
     </div>

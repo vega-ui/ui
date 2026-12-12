@@ -55,7 +55,7 @@ export default function MinimalComposition() {
           borderRadius: 'var(--radius-5)',
         }}
       >
-        <Text size={2} style={{ color: 'var(--label-secondary)' }}>Right click or long press here</Text>
+        <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>Right click or long press here</Text>
       </ContextMenuTrigger>
       <MenuContent aria-label='Edit'>
         <MenuItem>Cut</MenuItem>
@@ -144,8 +144,8 @@ export default function Recipe() {
     >
       <Icon size='lg' style={muted}><FileTextIcon /></Icon>
       <div style={{ display: 'grid', minWidth: 0 }}>
-        <Text size={3} fontWeight={500}>Q3 report.pdf</Text>
-        <Text size={2} role='status' style={muted}>{status}</Text>
+        <Text textStyle='label-lg'>Q3 report.pdf</Text>
+        <Text textStyle='body-sm' role='status' style={muted}>{status}</Text>
       </div>
     </div>
   );
@@ -189,7 +189,7 @@ export default function Recipe() {
 ## Варианты
 
 - Отслеживается через `onChangeOpen`; `open` и `defaultOpen` нет, потому что меню открывается только в точке, которую задаёт пользователь
-- Размеры через `size`: `xs`, `sm`, `md`, `lg`, `xl`
+- Размеры через `size`: `sm`, `md`, `lg`
 - Область — `<div>` или, через `asChild`, ваш элемент: строка списка, карточка или обёртка холста
 - Обычные пункты, пункты-флажки, группы радиопунктов и вложенные меню — как в `Menu`
 

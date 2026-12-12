@@ -35,7 +35,7 @@ export default function CopyCommand() {
           <Icon>{status === 'copied' ? <CheckIcon /> : <CopyIcon />}</Icon>
         </Button>
       </div>
-      <Text size={2} role='status' style={{ minHeight: 'var(--line-height-2)', color: 'var(--label-secondary)' }}>
+      <Text textStyle='body-sm' role='status' style={{ minHeight: 'var(--text-body-sm-line-height)', color: 'var(--label-secondary)' }}>
         {status === 'copied' && 'Copied to clipboard'}
         {status === 'failed' && 'Copy failed. Select the command and copy it manually.'}
       </Text>

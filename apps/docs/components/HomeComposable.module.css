@@ -140,7 +140,7 @@
 }
 
 .description {
-    --t-color: var(--site-muted);
+    color: var(--site-muted);
     min-height: calc(2 * var(--site-callout-leading));
     font-family: var(--font-family);
     font-size: var(--site-callout-size);

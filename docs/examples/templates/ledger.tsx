@@ -118,8 +118,8 @@ export default function Ledger() {
   return (
     <div className='lg-root'>
       <header style={{ display: 'grid', gap: 'var(--spacing-2)' }}>
-        <Heading id={`${id}-title`} as='h1' size={7} fontWeight={700}>Ledger</Heading>
-        <Text size={3} style={{ color: 'var(--label-secondary)' }}>
+        <Heading id={`${id}-title`} as='h1'>Ledger</Heading>
+        <Text textStyle='body' style={{ color: 'var(--label-secondary)' }}>
           {count.format(ROWS)} transactions. Select cells with Shift + arrows, a drag or Ctrl+A to add up the amounts.
         </Text>
       </header>
@@ -176,16 +176,16 @@ export default function Ledger() {
       </Grid>
 
       <div className='lg-status'>
-        <Text size={2} style={{ color: 'var(--label-secondary)' }}>
+        <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>
           Row {count.format(rowOf(active) + 1)} of {count.format(ROWS)}
         </Text>
         <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--spacing-6)' }}>
-          <Text size={2} role='status'>
+          <Text textStyle='body-sm' role='status'>
             {selected.length === 0
               ? 'No cells selected'
               : `${plural(selected.length, 'cell')} · ${plural(amounts, 'amount')} · Sum ${currency.format(sum)}`}
           </Text>
-          <Button size='xs' variant='secondary' appearance='ghost' disabled={selected.length === 0} onClick={() => setSelected([])}>
+          <Button size='sm' variant='secondary' appearance='ghost' disabled={selected.length === 0} onClick={() => setSelected([])}>
             Clear
           </Button>
         </div>

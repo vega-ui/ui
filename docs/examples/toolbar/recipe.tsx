@@ -16,7 +16,7 @@ interface MyToolbarToggleProps extends ToggleProps {
 export function MyToolbarToggle({ label, children, ...props }: MyToolbarToggleProps) {
   return (
     <ToolbarItem asChild>
-      <Toggle square size='xs' aria-label={label} {...props}>
+      <Toggle square size='sm' aria-label={label} {...props}>
         <Icon>{children}</Icon>
       </Toggle>
     </ToolbarItem>
@@ -60,7 +60,7 @@ export default function Recipe() {
         <MyToolbarToggle label='Underline' pressed={underline} onChangePressed={setUnderline}><UnderlineIcon /></MyToolbarToggle>
         <MyToolbarToggle label='Strikethrough' pressed={strikethrough} onChangePressed={setStrikethrough}><StrikethroughIcon /></MyToolbarToggle>
       </Toolbar>
-      <Text asChild size={3}>
+      <Text asChild textStyle='body'>
         <p style={preview}>Ship the toolbar first, then write its docs and examples.</p>
       </Text>
     </div>

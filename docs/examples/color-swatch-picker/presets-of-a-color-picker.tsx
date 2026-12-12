@@ -53,7 +53,7 @@ export default function PresetsOfAColorPicker() {
         </div>
         <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--spacing-4)' }}>
           <ColorSwatch size='sm' />
-          <Text size={2} aria-live='polite' style={{ color: 'var(--label-secondary)' }}>
+          <Text textStyle='body-sm' aria-live='polite' style={{ color: 'var(--label-secondary)' }}>
             {preset ?? 'Custom'} · <code>{color}</code>
           </Text>
         </div>

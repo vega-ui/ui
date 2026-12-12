@@ -8,8 +8,8 @@
     align-items: center;
     justify-content: center;
     box-sizing: border-box;
-    width: var(--attachment-thumbnail-size);
-    height: var(--attachment-thumbnail-size);
+    inline-size: var(--attachment-thumbnail-size);
+    block-size: var(--attachment-thumbnail-size);
     border-radius: var(--radius-3);
     background-color: var(--fills-secondary);
     color: var(--label-secondary);

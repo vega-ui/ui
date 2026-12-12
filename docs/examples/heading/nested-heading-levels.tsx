@@ -40,8 +40,8 @@ function TopicSection({ topic, depth }: { topic: Topic, depth: number }) {
 
   return (
     <section style={{ display: 'grid', gap: 'var(--spacing-4)', paddingInlineStart: depth === 0 ? 0 : 'var(--spacing-6)' }}>
-      <Heading as={level} size={Math.max(7 - depth, 2)}>{topic.title}</Heading>
-      {depth >= levels.length && <Text size={1} style={{ color: 'var(--label-tertiary)' }}>Deeper than h6, shown at the h6 level</Text>}
+      <Heading as={level}>{topic.title}</Heading>
+      {depth >= levels.length && <Text textStyle='caption' style={{ color: 'var(--label-tertiary)' }}>Deeper than h6, shown at the h6 level</Text>}
       {topic.children?.map((child) => (
         <TopicSection key={child.title} topic={child} depth={depth + 1} />
       ))}

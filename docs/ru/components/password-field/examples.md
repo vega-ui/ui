@@ -107,12 +107,12 @@ export default function NewPasswordChecklist() {
               <Icon size='xs' aria-hidden style={{ flexShrink: 0 }}>
                 {ok ? <CheckIcon strokeWidth={2.5} /> : <CircleIcon />}
               </Icon>
-              <Text size={2} style={{ color: 'inherit' }}>{rule.label}</Text>
+              <Text textStyle='body-sm' style={{ color: 'inherit' }}>{rule.label}</Text>
             </li>
           );
         })}
       </ul>
-      <Text size={2} fontWeight={500} role='status' style={{ fontVariantNumeric: 'tabular-nums' }}>
+      <Text textStyle='label' role='status' style={{ fontVariantNumeric: 'tabular-nums' }}>
         {passed} of {RULES.length} requirements met
       </Text>
     </div>
@@ -221,7 +221,7 @@ export default function SignInForm() {
         </PasswordField>
       </div>
       <Button type='submit' style={{ marginBlockStart: 'var(--spacing-4)' }}>Sign in</Button>
-      <Text size={2} role='status' style={{ color: 'var(--label-secondary)', overflowWrap: 'anywhere' }}>{status}</Text>
+      <Text textStyle='body-sm' role='status' style={{ color: 'var(--label-secondary)', overflowWrap: 'anywhere' }}>{status}</Text>
     </form>
   );
 }
@@ -288,20 +288,20 @@ export default function ConfirmInDialog() {
         </DialogTrigger>
         <DialogContent aria-labelledby={`${id}-title`} aria-describedby={`${id}-text`} style={{ width: 'min(400px, 100%)' }}>
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--spacing-8)' }}>
-            <Heading id={`${id}-title`} as='h2' size={4} fontWeight={600}>Confirm it’s you</Heading>
+            <Heading id={`${id}-title`} as='h2' textStyle='title'>Confirm it’s you</Heading>
             <DialogClose asChild>
               <Button
                 square
                 aria-label='Close'
                 variant='secondary'
                 appearance='ghost'
-                style={{ flexShrink: 0, '--button-height': '24px', '--button-br-ratio': 0.5 } as CSSProperties}
+                style={{ flexShrink: 0, '--button-size': '24px', '--button-br-ratio': 0.5 } as CSSProperties}
               >
                 <Icon size='xs'><XIcon strokeWidth={2.5} /></Icon>
               </Button>
             </DialogClose>
           </div>
-          <Text id={`${id}-text`} size={3} style={{ color: 'var(--label-secondary)', marginBlockStart: 'var(--spacing-2)' }}>
+          <Text id={`${id}-text`} textStyle='body' style={{ color: 'var(--label-secondary)', marginBlockStart: 'var(--spacing-2)' }}>
             Old recovery codes stop working right away.
           </Text>
           <form onSubmit={onSubmit} style={{ display: 'grid', gap: 'var(--spacing-12)', marginBlockStart: 'var(--spacing-8)' }}>
@@ -333,7 +333,7 @@ export default function ConfirmInDialog() {
           </form>
         </DialogContent>
       </Dialog>
-      <Text size={2} role='status' style={{ color: 'var(--label-secondary)', textAlign: 'center' }}>{status}</Text>
+      <Text textStyle='body-sm' role='status' style={{ color: 'var(--label-secondary)', textAlign: 'center' }}>{status}</Text>
     </div>
   );
 }

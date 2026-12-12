@@ -25,7 +25,7 @@ export default function FlushEdgesWithoutExtraPadding() {
         Flush edges
       </Button>
       <Card appearance='outline' size='sm' style={{ width: '100%', maxWidth: 360 }}>
-        <Heading as='h3' size={4} fontWeight={600}>Subscription</Heading>
+        <Heading as='h3' textStyle='title'>Subscription</Heading>
         <Table className={flush ? 'flushEdges' : undefined} style={{ width: '100%' }}>
           <TableBody>
             {details.map(([label, value]) => (

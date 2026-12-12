@@ -29,14 +29,14 @@ export function MySheet({ trigger, title, closeLabel, handleLabel, children, ...
       <SheetContent aria-labelledby={titleId}>
         <SheetHandle aria-label={handleLabel} />
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--spacing-8)' }}>
-          <Heading id={titleId} as='h2' size={4} fontWeight={600}>{title}</Heading>
+          <Heading id={titleId} as='h2' textStyle='title'>{title}</Heading>
           <SheetClose asChild>
             <Button
               square
               aria-label={closeLabel}
               variant='secondary'
               appearance='ghost'
-              style={{ flexShrink: 0, '--button-height': '24px', '--button-br-ratio': 0.5 } as CSSProperties}
+              style={{ flexShrink: 0, '--button-size': '24px', '--button-br-ratio': 0.5 } as CSSProperties}
             >
               <Icon size='xs'><XIcon strokeWidth={2.5} /></Icon>
             </Button>
@@ -56,7 +56,7 @@ export default function Recipe() {
       closeLabel='Close'
       handleLabel='Resize sheet'
     >
-      <Text size={3} style={{ color: 'var(--label-secondary)' }}>Blue Harbor Cafe · Tonight at 19:30</Text>
+      <Text textStyle='body' style={{ color: 'var(--label-secondary)' }}>Blue Harbor Cafe · Tonight at 19:30</Text>
       <form method='dialog' style={{ display: 'grid', marginBlockStart: 'var(--spacing-6)' }}>
         <Button type='submit' value='book'>Confirm booking</Button>
       </form>

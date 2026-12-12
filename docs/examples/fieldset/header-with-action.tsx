@@ -24,8 +24,8 @@ export default function HeaderWithAction() {
     <Fieldset appearance='outlined' style={{ gap: 'var(--spacing-8)', width: '100%' }}>
       <FieldsetLegend>Shipping address</FieldsetLegend>
       <FieldsetHeader style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--spacing-6)' }}>
-        <Text size={2} style={{ flex: 1, minWidth: 0, color: 'var(--label-secondary)' }}>Where should we send the hardware?</Text>
-        <Button type='button' size='xs' variant='secondary' appearance='ghost' onClick={() => setAddress(BILLING)} style={{ flexShrink: 0 }}>
+        <Text textStyle='body-sm' style={{ flex: 1, minWidth: 0, color: 'var(--label-secondary)' }}>Where should we send the hardware?</Text>
+        <Button type='button' size='sm' variant='secondary' appearance='ghost' onClick={() => setAddress(BILLING)} style={{ flexShrink: 0 }}>
           Copy billing address
         </Button>
       </FieldsetHeader>

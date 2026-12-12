@@ -20,7 +20,7 @@ export const HomeStart = () => {
   return (
     <section className='site-frame' aria-labelledby={`${id}-title`}>
       <div className={`${section.frame} ${styles.tile}`}>
-        <Heading id={`${id}-title`} as='h2' fontWeight={700} className={styles.title}>{t.title}</Heading>
+        <Heading id={`${id}-title`} as='h2' className={styles.title}>{t.title}</Heading>
         <Text className={styles.text}>{t.text}</Text>
         <div className={styles.command}>
           <code className={styles.code}>{INSTALL}</code>

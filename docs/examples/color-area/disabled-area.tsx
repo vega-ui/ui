@@ -22,7 +22,7 @@ export default function DisabledArea() {
         <HelperText id='follow-workspace-hint'>Turn it off to choose a shade of your own.</HelperText>
       </div>
       <div role='group' aria-labelledby='sidebar-shade' style={{ display: 'grid', gap: 'var(--spacing-4)' }}>
-        <Text id='sidebar-shade' size={2} fontWeight={600}>Sidebar shade</Text>
+        <Text id='sidebar-shade' textStyle='label' style={{ fontWeight: 600 }}>Sidebar shade</Text>
         <ColorArea defaultValue='#6366f1' disabled={followWorkspace} style={{ width: '100%' }}>
           <ColorAreaThumb />
           <ColorAreaInput axis='x' aria-label='Saturation' />

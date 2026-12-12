@@ -64,7 +64,7 @@ export default function SelectedStateFromParent() {
           </Option>
         ))}
       </div>
-      <Text size={2} style={{ color: 'var(--label-secondary)' }}>Status: {current?.label}</Text>
+      <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>Status: {current?.label}</Text>
     </div>
   );
 }

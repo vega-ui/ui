@@ -97,7 +97,7 @@ export const HomeKeyboard = ({ rows, count }: HomeKeyboardProps) => {
             {table.map((row, index) => (
               <tr key={row.keys.join()} data-pressed={(pressed === index) || undefined} className={styles.row}>
                 <td className={styles.keys}>
-                  {row.keys.map((key) => <Kbd key={key} size={1} className={styles.kbd}>{key}</Kbd>)}
+                  {row.keys.map((key) => <Kbd key={key} textStyle='caption' className={styles.kbd}>{key}</Kbd>)}
                 </td>
                 <td>
                   {row.text.split('`').map((part, partIndex) => partIndex % 2 === 1 ? <code key={partIndex}>{part}</code> : part)}

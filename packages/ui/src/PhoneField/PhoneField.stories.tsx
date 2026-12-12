@@ -34,7 +34,7 @@ const meta = {
   parameters: { layout: 'centered' },
   tags: ['autodocs'],
   argTypes: {
-    size: { control: 'radio', options: ['xs', 'sm', 'md', 'lg', 'xl'] },
+    size: { control: 'radio', options: ['sm', 'md', 'lg'] },
     country: { control: 'select', options: countries },
     strictMask: { control: 'boolean' },
   },
@@ -51,7 +51,7 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-const sizes: PhoneFieldProps['size'][] = ['xs', 'sm', 'md', 'lg', 'xl'];
+const sizes: PhoneFieldProps['size'][] = ['sm', 'md', 'lg'];
 const states = [
   { label: 'default', inputDisabled: false, selectDisabled: false, invalid: false },
   { label: 'disabled', inputDisabled: true, selectDisabled: true, invalid: false },

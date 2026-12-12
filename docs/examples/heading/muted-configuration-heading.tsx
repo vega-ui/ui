@@ -1,19 +1,17 @@
 import { Button, Heading, Label, Text, TextField, TextFieldInput } from '@vega-ui/react';
-import type { CSSProperties } from 'react';
 
 export default function MutedConfigurationHeading() {
   return (
     <section aria-labelledby='legacy-webhooks-title' style={{ display: 'grid', gap: 'var(--spacing-12)', width: '100%' }}>
       <div style={{ display: 'grid', gap: 'var(--spacing-2)' }}>
           <Heading
-          as='h3'
-          size={4}
+          as='h3' textStyle='title'
           id='legacy-webhooks-title'
           style={{ color: 'var(--label-tertiary)' }}
         >
         Legacy webhooks
         </Heading>
-        <Text id='legacy-webhooks-note' size={2} style={{ '--t-color': 'var(--label-secondary)' } as CSSProperties}>
+        <Text id='legacy-webhooks-note' textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>
           Read-only since the v2 API. Move your endpoints to Event subscriptions.
         </Text>
       </div>

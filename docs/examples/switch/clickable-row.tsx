@@ -15,8 +15,8 @@ export default function ClickableRow() {
           style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--spacing-8)', padding: 'var(--spacing-6)', borderBlockStart: index === 0 ? undefined : '1px solid var(--separator-opaque)', cursor: 'pointer' }}
         >
           <span style={{ display: 'grid', gap: 'var(--spacing-1)' }}>
-            <Text id={`${setting.id}-title`} fontWeight={500}>{setting.title}</Text>
-            <Text id={`${setting.id}-description`} size={2} style={{ color: 'var(--label-secondary)' }}>
+            <Text id={`${setting.id}-title`} style={{ fontWeight: 500 }}>{setting.title}</Text>
+            <Text id={`${setting.id}-description`} textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>
               {setting.description}
             </Text>
           </span>

@@ -37,7 +37,7 @@
 
 ### Шапка в стиле Apple
 
-Шапка с небольшим заголовком и круглой кнопкой закрытия 24px в углу — обычная композиция: `Heading` с `size={4}` и `fontWeight={600}` и `DrawerClose asChild` вокруг `Button` с `square`, абсолютно позиционированного в верхнем конечном углу (`position: absolute`, `insetBlockStart: 16`, `insetInlineEnd: 16`); его содержащим блоком служит открытый модальный `<dialog>`. У `Button` нет для этого размера; круглая кнопка 24px получается из двух CSS-переменных, заданных на ней, — `--button-height: 24px` и `--button-br-ratio: 0.5`, — с `Icon size='xs'` внутри.
+Шапка с небольшим заголовком и круглой кнопкой закрытия 24px в углу — обычная композиция: `Heading` с `textStyle='title'` и `DrawerClose asChild` вокруг `Button` с `square`, абсолютно позиционированного в верхнем конечном углу (`position: absolute`, `insetBlockStart: 16`, `insetInlineEnd: 16`); его содержащим блоком служит открытый модальный `<dialog>`. У `Button` нет для этого размера; круглая кнопка 24px получается из двух CSS-переменных, заданных на ней, — `--button-size: 24px` и `--button-br-ratio: 0.5`, — с `Icon size='xs'` внутри.
 
 ## Не переопределяйте
 

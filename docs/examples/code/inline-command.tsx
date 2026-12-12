@@ -10,7 +10,7 @@ export default function InlineCommand() {
   return (
     <ol style={{ display: 'grid', gap: 'var(--spacing-6)', width: '100%', margin: 0, paddingInlineStart: 'var(--spacing-10)' }}>
       {steps.map((step) => (
-        <Text key={step.command} asChild size={3}>
+        <Text key={step.command} asChild textStyle='body'>
           <li>
             {step.text} <Code>{step.command}</Code>
           </li>

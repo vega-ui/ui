@@ -55,7 +55,7 @@ export default function PickFromTheScreen() {
           </ColorSlider>
           <Button
             square
-            size='xs'
+            size='sm'
             variant='secondary'
             appearance='transparent'
             disabled={!supported}
@@ -65,7 +65,7 @@ export default function PickFromTheScreen() {
             <Icon><PipetteIcon /></Icon>
           </Button>
         </div>
-        <Text size={2} style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>
+        <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>
           Value: <code>{color}</code>
         </Text>
       </div>

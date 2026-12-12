@@ -30,7 +30,7 @@ export default function BasicUsage() {
   return (
     <div style={{ display: 'grid', gap: 'var(--spacing-4)', width: '100%' }}>
       <Heading as='h2'>Workspace settings</Heading>
-      <Text size={3} style={{ color: 'var(--label-secondary)' }}>Manage the name, members and billing of the Acme workspace.</Text>
+      <Text textStyle='body' style={{ color: 'var(--label-secondary)' }}>Manage the name, members and billing of the Acme workspace.</Text>
     </div>
   );
 }
@@ -40,8 +40,7 @@ export default function BasicUsage() {
 ## Варианты
 
 - Уровень: от `h1` до `h6`
-- Размер: визуальная шкала от `1` до `11`
-- Насыщенность: `400`, `500`, `600`, `700`, `900`
+- Стиль текста: стиль уровня по умолчанию или любой стиль темы через `textStyle`
 
 ## Связанные документы
 
@@ -57,11 +56,10 @@ export default function BasicUsage() {
 ## Пограничные случаи
 
 - Визуальный размер и семантический уровень независимы.
-- Крупные размеры заголовков всё равно наследуют токены межстрочного интервала заголовков, а не основного текста.
 - `as` должен следовать структуре документа, а не только визуальному вкусу.
 
 ## Частые ошибки
 
 - Выбор уровня заголовка по размеру вместо структуры документа.
 - Использование `Heading` для подписей полей формы.
-- Смешивание произвольных размеров шрифта со шкалой заголовков.
+- Смешивание произвольных размеров шрифта со стилями текста.

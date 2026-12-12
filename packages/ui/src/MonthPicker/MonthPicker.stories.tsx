@@ -34,7 +34,7 @@ const meta = {
     },
     size: {
       control: 'radio',
-      options: ['xs', 'sm', 'md', 'lg', 'xl'],
+      options: ['sm', 'md', 'lg'],
     },
   },
   args: {
@@ -54,7 +54,7 @@ const monthOfYear = (index: number) => addCalendarMonths(gregorianCalendar, this
 const isSummer = (month: string) => [6, 7, 8].includes(gregorianCalendar.toFields(month).month);
 
 const variants: MonthPickerProps['variant'][] = ['primary', 'secondary'];
-const sizes: MonthPickerProps['size'][] = ['xs', 'sm', 'md', 'lg', 'xl'];
+const sizes: MonthPickerProps['size'][] = ['sm', 'md', 'lg'];
 
 const states: { label: string; props: MonthPickerProps<GridSelection> }[] = [
   { label: 'single', props: { selection: 'single', defaultValue: thisMonth } },

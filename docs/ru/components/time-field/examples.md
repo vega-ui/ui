@@ -117,7 +117,7 @@ export default function ShiftHours() {
           <TimeFieldInput id='shift-end' placeholder='hh:mm' aria-invalid={endsBeforeStart} />
         </TimeField>
       </div>
-      <Text size={2} aria-live='polite' style={{ color: 'var(--label-secondary)' }}>
+      <Text textStyle='body-sm' aria-live='polite' style={{ color: 'var(--label-secondary)' }}>
         Length: {describeShift(start, end)}
       </Text>
     </Fieldset>
@@ -165,7 +165,7 @@ export default function QuietHoursForm() {
         <Button type='reset' variant='secondary' appearance='ghost'>Reset</Button>
         <Button type='submit'>Save</Button>
       </div>
-      {submitted && <Text size={2} style={{ color: 'var(--label-secondary)', overflowWrap: 'anywhere' }}>Sent: <code>{submitted}</code></Text>}
+      {submitted && <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)', overflowWrap: 'anywhere' }}>Sent: <code>{submitted}</code></Text>}
     </form>
   );
 }
@@ -452,7 +452,7 @@ export default function BoundTimeWindow() {
           {outsideHours ? 'Outside support hours, 09:00–18:00.' : 'Support works 09:00–18:00. Try 07:15 or 19:40.'}
         </HelperText>
       </div>
-      <Text size={2} style={{ color: 'var(--label-secondary)' }}>
+      <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>
         Value: {callback ? <code>{callback}</code> : 'no complete time'}
       </Text>
     </div>
@@ -532,7 +532,7 @@ export default function SecondsPrecisionRule() {
           </Popover>
         </TimeField>
       </div>
-      <Text size={2} style={{ color: 'var(--label-secondary)' }}>
+      <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>
         Value: {runAt ? <code>{runAt}</code> : 'no complete time'}
       </Text>
     </div>

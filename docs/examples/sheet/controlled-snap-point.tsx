@@ -25,7 +25,7 @@ export default function ControlledSnapPoint() {
       </SheetTrigger>
       <SheetContent aria-labelledby={titleId} style={{ height: '100%' }}>
         <SheetHandle aria-label='Resize sheet' />
-        <Heading id={titleId} as='h2' size={4} fontWeight={600}>Bus 42 · next in 4 min</Heading>
+        <Heading id={titleId} as='h2' textStyle='title'>Bus 42 · next in 4 min</Heading>
         <div role='group' aria-label='Sheet height' style={{ display: 'flex', gap: 'var(--spacing-4)' }}>
           {snapLabels.map((label, index) => (
             <Button
@@ -43,8 +43,8 @@ export default function ControlledSnapPoint() {
         <ol style={{ display: 'grid', gap: 'var(--spacing-6)', margin: 0, padding: 0, listStyle: 'none', overflow: 'auto', overscrollBehavior: 'contain' }}>
           {stops.map((stop, index) => (
             <li key={stop} style={{ display: 'flex', justifyContent: 'space-between', gap: 'var(--spacing-6)' }}>
-              <Text size={3}>{stop}</Text>
-              <Text size={3} style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>{4 + index * 3} min</Text>
+              <Text textStyle='body'>{stop}</Text>
+              <Text textStyle='body' style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>{4 + index * 3} min</Text>
             </li>
           ))}
         </ol>

@@ -1,5 +1,5 @@
 .compactTree {
-  --tree-item-height: var(--spacing-14);
+  --tree-item-size: var(--spacing-14);
   --tree-indent: var(--spacing-8);
 }
 

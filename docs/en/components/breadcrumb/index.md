@@ -67,7 +67,7 @@ export default function MinimalComposition() {
                 <Icon width='1em' height='1em' style={{ verticalAlign: '-0.125em' }}><HouseIcon /></Icon>
               </BreadcrumbLink>
             </TooltipTrigger>
-            <TooltipContent><Text size={2}>Home</Text></TooltipContent>
+            <TooltipContent><Text textStyle='body-sm'>Home</Text></TooltipContent>
           </Tooltip>
         </BreadcrumbItem>
         <BreadcrumbSeparator>
@@ -134,7 +134,7 @@ export function MyBreadcrumbHome({ label, href }: Crumb) {
             <Icon width='1em' height='1em' style={{ verticalAlign: '-0.125em' }}><HouseIcon /></Icon>
           </BreadcrumbLink>
         </TooltipTrigger>
-        <TooltipContent><Text size={2}>{label}</Text></TooltipContent>
+        <TooltipContent><Text textStyle='body-sm'>{label}</Text></TooltipContent>
       </Tooltip>
     </BreadcrumbItem>
   );

@@ -8,8 +8,8 @@
     cursor: pointer;
     aspect-ratio: 1 / 1;
     user-select: none;
-    width: var(--page-control-item-size);
-    height: var(--page-control-item-size);
+    inline-size: var(--page-control-item-size);
+    block-size: var(--page-control-item-size);
     background-color: var(--page-item-background-color);
     border-radius: var(--page-control-item-size);
     border: none;

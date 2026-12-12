@@ -11,8 +11,8 @@
     object-fit: cover;
     position: relative;
 
-    height: var(--avatar-size);
-    width: var(--avatar-size);
+    block-size: var(--avatar-size);
+    inline-size: var(--avatar-size);
     border-radius: calc(var(--avatar-size) * var(--avatar-br-ratio));
 }
 

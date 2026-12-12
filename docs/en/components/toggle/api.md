@@ -12,8 +12,8 @@
 | `disabled` | `boolean` | — | No | Disables the toggle, also the child element with `asChild`. |
 | `className` | `string` | — | No | Optional custom CSS class for the button element. Useful for design system overrides or scoped styles. |
 | `children` | `ReactNode` | — | No | Content of the button — text, icon, or any React node. |
-| `size` | `ButtonSize` | — | No | Defines the size of the button. Affects padding, font size, and overall dimensions. |
 | `ref` | `Ref<HTMLButtonElement>` | — | No | Ref forwarded to the native `<button>` element. Allows direct DOM access for focus management or measuring. |
+| `size` | `ButtonSize` | — | No | Defines the size of the button. Affects padding, font size, and overall dimensions. |
 | `square` | `false` | — | No | Makes the button a square as wide as it is high, for a single icon. Name it with `aria-label` or `aria-labelledby`. |
 
 Also accepts all `<button>` attributes.

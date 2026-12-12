@@ -44,7 +44,7 @@ export default function ParentManagedMultiSelect() {
           ))}
         </GridRowGroup>
       </Grid>
-      <Text size={2} style={{ color: 'var(--label-secondary)', contain: 'inline-size' }}>
+      <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)', contain: 'inline-size' }}>
         {selected.length === 0 ? 'No slots picked yet' : `${selected.length} slots: ${selected.join(', ')}`}
       </Text>
       <Button size='sm' variant='secondary' appearance='ghost' disabled={selected.length === 0} style={{ justifySelf: 'start' }} onClick={() => setSelected([])}>

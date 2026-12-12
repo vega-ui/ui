@@ -11,15 +11,14 @@ export default function LongTextOverflow() {
     <div style={{ display: 'grid', gap: 'var(--spacing-4)', width: '100%' }}>
       {files.map((file) => (
         <Text
-          key={file}
-          size={2}
+          key={file} textStyle='body-sm'
           title={file}
           style={{ display: 'block', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}
         >
           {file}
         </Text>
       ))}
-      <Text size={2} style={{ overflowWrap: 'anywhere' }}>
+      <Text textStyle='body-sm' style={{ overflowWrap: 'anywhere' }}>
         Invoices are sent to accounts-payable.emea-region@northwind-traders.example.com
       </Text>
     </div>

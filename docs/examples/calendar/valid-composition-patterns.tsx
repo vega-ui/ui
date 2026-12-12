@@ -25,7 +25,7 @@ export default function ValidCompositionPatterns() {
       <CalendarHeader>
         <CalendarPrevButton square aria-label='Previous month'><Icon><ChevronLeftIcon /></Icon></CalendarPrevButton>
         <CalendarHeading>
-          <Text fontWeight={600}>
+          <Text style={{ fontWeight: 600 }}>
             <CalendarMonthLabel /> <CalendarYearLabel />
           </Text>
         </CalendarHeading>

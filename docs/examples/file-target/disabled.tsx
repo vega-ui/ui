@@ -12,8 +12,8 @@ export default function Disabled() {
       <FileField accept='.pdf' multiple disabled>
         <FileFieldTarget className='fileTargetArea'>
           <Icon size='lg' style={{ color: 'var(--label-secondary)' }}><UploadIcon /></Icon>
-          <Text size={2}>Drop invoices here, or</Text>
-          <FileFieldTrigger size='xs' variant='secondary' appearance='ghost'>
+          <Text textStyle='body-sm'>Drop invoices here, or</Text>
+          <FileFieldTrigger size='sm' variant='secondary' appearance='ghost'>
             <FileFieldInput id={id} name='invoices' aria-describedby={`${id}-hint`} />
             Browse
           </FileFieldTrigger>

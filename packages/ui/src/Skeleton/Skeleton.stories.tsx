@@ -34,15 +34,15 @@ const Profile = ({ loading }: { loading: boolean }) => (
         </Avatar>
       </Skeleton>
       <div style={{ display: 'grid' }}>
-        <Heading as='h3' size={3}>
+        <Heading as='h3' textStyle='title-sm'>
           <Skeleton loading={loading}>Dana Whitfield</Skeleton>
         </Heading>
-        <Text size={2}>
+        <Text textStyle='body-sm'>
           <Skeleton loading={loading}>Product designer</Skeleton>
         </Text>
       </div>
     </div>
-    <Text size={3}>
+    <Text textStyle='body'>
       <Skeleton loading={loading}>
         Works on the design system and the onboarding flow. Usually answers within a day.
       </Skeleton>
@@ -70,7 +70,7 @@ export const WrappedContent: Story = {
     return (
       <div style={{ display: 'grid', gap: 24 }}>
         <div>
-          <Button size='xs' variant='secondary' appearance='transparent' onClick={() => setLoading(!loading)}>
+          <Button size='sm' variant='secondary' appearance='transparent' onClick={() => setLoading(!loading)}>
             {loading ? 'Show content' : 'Show skeleton'}
           </Button>
         </div>

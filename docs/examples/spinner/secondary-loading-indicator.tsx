@@ -7,7 +7,7 @@ export default function SecondaryLoadingIndicator() {
   return (
     <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--spacing-4)' }}>
       <Spinner size={5} variant='secondary' aria-labelledby={labelId} />
-      <Text id={labelId} size={5}>Generating preview</Text>
+      <Text id={labelId} textStyle='body-lg'>Generating preview</Text>
     </div>
   );
 }

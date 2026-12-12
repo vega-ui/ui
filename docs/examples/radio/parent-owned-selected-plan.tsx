@@ -31,7 +31,7 @@ export default function ParentOwnedSelectedPlan() {
           ))}
         </div>
       </Fieldset>
-      <Text size={3} aria-live='polite' style={{ fontVariantNumeric: 'tabular-nums' }}>
+      <Text textStyle='body' aria-live='polite' style={{ fontVariantNumeric: 'tabular-nums' }}>
         {seats} seats × ${selected.perMonth.toFixed(2)} = <strong>${total.toFixed(2)}</strong> per month
       </Text>
     </div>

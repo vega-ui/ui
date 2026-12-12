@@ -25,7 +25,7 @@ export function MyFieldset({ legend, description, children, ...props }: MyFields
       <FieldsetLegend>{legend}</FieldsetLegend>
       {description && (
         <FieldsetHeader>
-          <Text id={descriptionId} size={2} style={{ color: 'var(--label-secondary)' }}>{description}</Text>
+          <Text id={descriptionId} textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>{description}</Text>
         </FieldsetHeader>
       )}
       {children}

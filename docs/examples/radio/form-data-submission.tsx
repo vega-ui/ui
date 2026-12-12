@@ -34,7 +34,7 @@ export default function FormDataSubmission() {
           <Button type='submit'>Create server</Button>
           <Button type='reset' variant='secondary' appearance='ghost'>Reset</Button>
         </div>
-        <Text size={2} aria-live='polite' style={{ color: 'var(--label-secondary)' }}>{result}</Text>
+        <Text textStyle='body-sm' aria-live='polite' style={{ color: 'var(--label-secondary)' }}>{result}</Text>
       </div>
     </form>
   );

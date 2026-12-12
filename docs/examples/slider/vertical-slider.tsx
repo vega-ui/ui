@@ -24,9 +24,9 @@ export default function VerticalSlider() {
             <SliderThumbIndicator />
           </SliderThumb>
         </Slider>
-        <Text size={1} fontWeight={600} style={{ fontVariantNumeric: 'tabular-nums' }}>{level}%</Text>
+        <Text textStyle='label-sm' style={{ fontWeight: 600, fontVariantNumeric: 'tabular-nums' }}>{level}%</Text>
       </div>
-      <Text size={2} style={{ maxWidth: 220, color: 'var(--label-secondary)' }}>
+      <Text textStyle='body-sm' style={{ maxWidth: 220, color: 'var(--label-secondary)' }}>
         A vertical slider needs an explicit height. Arrow Up and Arrow Right raise the value, Page Up and Page Down jump by a tenth.
       </Text>
     </div>

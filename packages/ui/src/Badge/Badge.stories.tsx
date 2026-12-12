@@ -1,9 +1,10 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Badge, BadgeProps } from './Badge';
+import { Text, TextStyle } from '../Text';
 
 const variants: BadgeProps['variant'][] = ['info', 'error', 'success', 'warning'];
 const appearances: BadgeProps['appearance'][] = ['ghost', 'outline', 'fill', 'surface'];
-const sizes: BadgeProps['size'][] = ['xs', 'sm', 'md', 'lg', 'xl'];
+const textStyles: TextStyle[] = ['caption', 'body-sm', 'body', 'title', 'heading'];
 const rows = variants.flatMap((variant) => appearances.map((appearance) => ({ variant, appearance })));
 
 const meta = {
@@ -26,10 +27,6 @@ const meta = {
       control: 'radio',
       options: ['fill', 'outline', 'ghost', 'surface'],
     },
-    size: {
-      control: 'radio',
-      options: ['xs', 'sm', 'md', 'lg', 'xl'],
-    },
   },
   args: {
     children: 'Badge',
@@ -43,11 +40,11 @@ export const Playground: Story = {};
 
 export const Matrix: Story = {
   render: () => (
-    <div style={{ display: 'grid', gridTemplateColumns: `repeat(${sizes.length}, min-content)`, gap: 12, alignItems: 'center' }}>
-      {rows.map((row) => sizes.map((size) => (
-        <Badge key={`${row.variant}-${row.appearance}-${size}`} {...row} size={size}>
-          {`${row.variant} / ${row.appearance} / ${size}`}
-        </Badge>
+    <div style={{ display: 'grid', gridTemplateColumns: `repeat(${textStyles.length}, min-content)`, gap: 12, alignItems: 'center' }}>
+      {rows.map((row) => textStyles.map((textStyle) => (
+        <Text key={`${row.variant}-${row.appearance}-${textStyle}`} textStyle={textStyle}>
+          <Badge {...row}>{`${row.variant} / ${row.appearance} / ${textStyle}`}</Badge>
+        </Text>
       )))}
     </div>
   ),

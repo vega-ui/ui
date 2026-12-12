@@ -34,7 +34,7 @@ export default function Timer() {
         background: 'var(--surface-primary)',
       }}
     >
-      <Text id='timer-title' size={3} fontWeight={600} style={{ justifySelf: 'start' }}>Focus timer</Text>
+      <Text id='timer-title' textStyle='title-sm' style={{ justifySelf: 'start' }}>Focus timer</Text>
       <WheelPicker aria-labelledby='timer-title'>
         <WheelPickerColumn aria-label='Hours' value={hour} onChangeValue={setHour}>
           {hours.map((value) => <WheelPickerOption key={value} value={value}><WheelPickerFace>{value}</WheelPickerFace></WheelPickerOption>)}
@@ -50,8 +50,8 @@ export default function Timer() {
         <span aria-hidden='true' style={unit}>s</span>
       </WheelPicker>
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--spacing-6)', width: '100%' }}>
-        <Text size={2} role='status' style={{ color: 'var(--label-secondary)' }}>{summaryOf(hour, minute, second)}</Text>
-        <Button size='xs' disabled={empty}>Start</Button>
+        <Text textStyle='body-sm' role='status' style={{ color: 'var(--label-secondary)' }}>{summaryOf(hour, minute, second)}</Text>
+        <Button size='sm' disabled={empty}>Start</Button>
       </div>
     </section>
   );

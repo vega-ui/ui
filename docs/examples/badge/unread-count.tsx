@@ -15,9 +15,9 @@ export default function UnreadCount() {
   return (
     <div style={{ display: 'grid', gap: 'var(--spacing-8)', justifyItems: 'start', width: '100%' }}>
       <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--spacing-4)' }}>
-        <Text size={3} fontWeight={500}>Inbox</Text>
+        <Text textStyle='label-lg'>Inbox</Text>
         {count > 0 && (
-          <Badge size='xs' variant='error' appearance='fill' style={{ fontVariantNumeric: 'tabular-nums' }}>
+          <Badge variant='error' appearance='fill' style={{ fontVariantNumeric: 'tabular-nums' }}>
             <span aria-hidden='true'>{shown}</span>
             <VisuallyHidden>{label}</VisuallyHidden>
           </Badge>

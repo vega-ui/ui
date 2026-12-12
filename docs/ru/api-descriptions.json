@@ -35,17 +35,13 @@
     "en": "The HTML heading tag to render (e.g., 'h1', 'h2'). Defines semantic structure and accessibility level.",
     "ru": "HTML-тег заголовка для рендера (например, 'h1', 'h2'). Определяет семантическую структуру и уровень для доступности."
   },
-  "AccordionHeader.fontWeight": {
-    "en": "Font weight of the heading text. 400: Regular; 500: Medium; 600: Semi-bold; 700: Bold; 900: Extra bold",
-    "ru": "Насыщенность шрифта текста заголовка. 400: обычный; 500: средний; 600: полужирный; 700: жирный; 900: сверхжирный"
-  },
   "AccordionHeader.ref": {
     "en": "Ref to the native HTML heading element. Useful for DOM access or focus management.",
     "ru": "Ref на нативный HTML-элемент заголовка. Полезен для доступа к DOM или управления фокусом."
   },
-  "AccordionHeader.size": {
-    "en": "Visual size of the heading, independent of the `as` tag. Typically mapped to a design system's type scale. Accepts values from 1 (smallest) to 11 (largest).",
-    "ru": "Визуальный размер заголовка, независимый от тега `as`. Обычно соответствует типографической шкале дизайн-системы. Принимает значения от 1 (наименьший) до 11 (наибольший)."
+  "AccordionHeader.textStyle": {
+    "en": "Text style from the theme, independent of the `as` tag. Defaults by level: `heading` for h1, `heading-sm` for h2, `title-lg` for h3, `title` for h4, `title-sm` for h5 and h6.",
+    "ru": "Стиль текста из темы, независимый от тега `as`. По умолчанию зависит от уровня: `heading` для h1, `heading-sm` для h2, `title-lg` для h3, `title` для h4, `title-sm` для h5 и h6."
   },
   "AccordionIcon.children": {
     "en": "Icon content. Accepts: icons from `@vega-ui/icons`; custom inline SVG; third-party icon components (e.g. Lucide, Tabler)",
@@ -91,17 +87,13 @@
     "en": "If true, renders the text as a child component using `Slot`. Useful for compatibility with native elements or other components.",
     "ru": "Если true, рендерит текст как дочерний компонент через `Slot`. Полезно для совместимости с нативными элементами или другими компонентами."
   },
-  "AlertContent.fontWeight": {
-    "en": "Font weight applied to the text. Common values: 400: Regular; 500: Medium; 600: Semi-bold; 700: Bold; 900: Extra bold",
-    "ru": "Насыщенность шрифта текста. Распространённые значения: 400: обычный; 500: средний; 600: полужирный; 700: жирный; 900: сверхжирный"
-  },
   "AlertContent.ref": {
     "en": "Ref to the underlying `<span>` or slotted element. Useful for measuring, focusing, or DOM manipulation.",
     "ru": "Ref на нижележащий `<span>` или элемент в слоте. Полезен для измерений, фокуса или работы с DOM."
   },
-  "AlertContent.size": {
-    "en": "Visual size of the text, typically mapped to the design system’s type scale.",
-    "ru": "Визуальный размер текста, обычно соответствует типографической шкале дизайн-системы."
+  "AlertContent.textStyle": {
+    "en": "Text style from the theme: font size, line height, weight and letter spacing. Without it, the text inherits them from its parent.",
+    "ru": "Стиль текста из темы: размер, межстрочный интервал, насыщенность и трекинг. Без него текст наследует их от родителя."
   },
   "AlertIcon.children": {
     "en": "Icon content. Accepts: icons from `@vega-ui/icons`; custom inline SVG; third-party icon components (e.g. Lucide, Tabler)",
@@ -123,17 +115,13 @@
     "en": "If true, renders the text as a child component using `Slot`. Useful for compatibility with native elements or other components.",
     "ru": "Если true, рендерит текст как дочерний компонент через `Slot`. Полезно для совместимости с нативными элементами или другими компонентами."
   },
-  "AlertTitle.fontWeight": {
-    "en": "Font weight applied to the text. Common values: 400: Regular; 500: Medium; 600: Semi-bold; 700: Bold; 900: Extra bold",
-    "ru": "Насыщенность шрифта текста. Распространённые значения: 400: обычный; 500: средний; 600: полужирный; 700: жирный; 900: сверхжирный"
-  },
   "AlertTitle.ref": {
     "en": "Ref to the underlying `<span>` or slotted element. Useful for measuring, focusing, or DOM manipulation.",
     "ru": "Ref на нижележащий `<span>` или элемент в слоте. Полезен для измерений, фокуса или работы с DOM."
   },
-  "AlertTitle.size": {
-    "en": "Visual size of the text, typically mapped to the design system’s type scale.",
-    "ru": "Визуальный размер текста, обычно соответствует типографической шкале дизайн-системы."
+  "AlertTitle.textStyle": {
+    "en": "Text style from the theme: font size, line height, weight and letter spacing. Without it, the text inherits them from its parent.",
+    "ru": "Стиль текста из темы: размер, межстрочный интервал, насыщенность и трекинг. Без него текст наследует их от родителя."
   },
   "Avatar.ref": {
     "en": "Ref forwarded to the root `span` element of the avatar. Enables access to the DOM node, e.g., for focus or measurements.",
@@ -150,10 +138,6 @@
   "AvatarFallback.asChild": {
     "en": "If true, renders the text as a child component using `Slot`. Useful for compatibility with native elements or other components.",
     "ru": "Если true, рендерит текст как дочерний компонент через `Slot`. Полезно для совместимости с нативными элементами или другими компонентами."
-  },
-  "AvatarFallback.fontWeight": {
-    "en": "Font weight applied to the text. Common values: 400: Regular; 500: Medium; 600: Semi-bold; 700: Bold; 900: Extra bold",
-    "ru": "Насыщенность шрифта текста. Распространённые значения: 400: обычный; 500: средний; 600: полужирный; 700: жирный; 900: сверхжирный"
   },
   "AvatarFallback.ref": {
     "en": "Ref to the underlying `<span>` or slotted element. Useful for measuring, focusing, or DOM manipulation.",
@@ -210,10 +194,6 @@
   "Badge.appearance": {
     "en": "Visual appearance of the badge. Defines how the badge is styled (background, border, etc.).",
     "ru": "Внешний вид бейджа. Определяет стилизацию бейджа (фон, рамка и т. д.)."
-  },
-  "Badge.size": {
-    "en": "Size of the badge. Affects padding, font size, and overall dimensions.",
-    "ru": "Размер бейджа. Влияет на отступы, размер шрифта и общие габариты."
   },
   "Badge.variant": {
     "en": "Semantic color style of the badge. Indicates the meaning or status represented by the badge. 'success': For positive/confirmed status; 'error': For error/negative status; 'warning': For cautionary/in-progress status; 'info': For neutral/informational status",
@@ -575,17 +555,13 @@
     "en": "If true, renders the text as a child component using `Slot`. Useful for compatibility with native elements or other components.",
     "ru": "Если true, рендерит текст как дочерний компонент через `Slot`. Полезно для совместимости с нативными элементами или другими компонентами."
   },
-  "CalendarWeekday.fontWeight": {
-    "en": "Font weight applied to the text. Common values: 400: Regular; 500: Medium; 600: Semi-bold; 700: Bold; 900: Extra bold",
-    "ru": "Насыщенность шрифта текста. Распространённые значения: 400: обычный; 500: средний; 600: полужирный; 700: жирный; 900: сверхжирный"
-  },
   "CalendarWeekday.ref": {
     "en": "Ref to the underlying `<span>` or slotted element. Useful for measuring, focusing, or DOM manipulation.",
     "ru": "Ref на нижележащий `<span>` или элемент в слоте. Полезен для измерений, фокуса или работы с DOM."
   },
-  "CalendarWeekday.size": {
-    "en": "Visual size of the text, typically mapped to the design system’s type scale.",
-    "ru": "Визуальный размер текста, обычно соответствует типографической шкале дизайн-системы."
+  "CalendarWeekday.textStyle": {
+    "en": "Text style from the theme: font size, line height, weight and letter spacing. Without it, the text inherits them from its parent.",
+    "ru": "Стиль текста из темы: размер, межстрочный интервал, насыщенность и трекинг. Без него текст наследует их от родителя."
   },
   "CalendarWeekdays.children": {
     "en": "Template rendered once per weekday, usually `<CalendarWeekday />`. Read the weekday with `useCalendarWeekdayContext()`.",
@@ -727,33 +703,25 @@
     "en": "If true, renders the text as a child component using `Slot`. Useful for compatibility with native elements or other components.",
     "ru": "Если true, рендерит текст как дочерний компонент через `Slot`. Полезно для совместимости с нативными элементами или другими компонентами."
   },
-  "CheckboxCardDescription.fontWeight": {
-    "en": "Font weight applied to the text. Common values: 400: Regular; 500: Medium; 600: Semi-bold; 700: Bold; 900: Extra bold",
-    "ru": "Насыщенность шрифта текста. Распространённые значения: 400: обычный; 500: средний; 600: полужирный; 700: жирный; 900: сверхжирный"
-  },
   "CheckboxCardDescription.ref": {
     "en": "Ref to the underlying `<span>` or slotted element. Useful for measuring, focusing, or DOM manipulation.",
     "ru": "Ref на нижележащий `<span>` или элемент в слоте. Полезен для измерений, фокуса или работы с DOM."
   },
-  "CheckboxCardDescription.size": {
-    "en": "Visual size of the text, typically mapped to the design system’s type scale.",
-    "ru": "Визуальный размер текста, обычно соответствует типографической шкале дизайн-системы."
+  "CheckboxCardDescription.textStyle": {
+    "en": "Text style from the theme: font size, line height, weight and letter spacing. Without it, the text inherits them from its parent.",
+    "ru": "Стиль текста из темы: размер, межстрочный интервал, насыщенность и трекинг. Без него текст наследует их от родителя."
   },
   "CheckboxCardTitle.asChild": {
     "en": "If true, renders the text as a child component using `Slot`. Useful for compatibility with native elements or other components.",
     "ru": "Если true, рендерит текст как дочерний компонент через `Slot`. Полезно для совместимости с нативными элементами или другими компонентами."
   },
-  "CheckboxCardTitle.fontWeight": {
-    "en": "Font weight applied to the text. Common values: 400: Regular; 500: Medium; 600: Semi-bold; 700: Bold; 900: Extra bold",
-    "ru": "Насыщенность шрифта текста. Распространённые значения: 400: обычный; 500: средний; 600: полужирный; 700: жирный; 900: сверхжирный"
-  },
   "CheckboxCardTitle.ref": {
     "en": "Ref to the underlying `<span>` or slotted element. Useful for measuring, focusing, or DOM manipulation.",
     "ru": "Ref на нижележащий `<span>` или элемент в слоте. Полезен для измерений, фокуса или работы с DOM."
   },
-  "CheckboxCardTitle.size": {
-    "en": "Visual size of the text, typically mapped to the design system’s type scale.",
-    "ru": "Визуальный размер текста, обычно соответствует типографической шкале дизайн-системы."
+  "CheckboxCardTitle.textStyle": {
+    "en": "Text style from the theme: font size, line height, weight and letter spacing. Without it, the text inherits them from its parent.",
+    "ru": "Стиль текста из темы: размер, межстрочный интервал, насыщенность и трекинг. Без него текст наследует их от родителя."
   },
   "CheckboxCheckedIcon.children": {
     "en": "Icon content. Accepts: icons from `@vega-ui/icons`; custom inline SVG; third-party icon components (e.g. Lucide, Tabler)",
@@ -799,17 +767,13 @@
     "en": "If true, renders the text as a child component using `Slot`. Useful for compatibility with native elements or other components.",
     "ru": "Если true, рендерит текст как дочерний компонент через `Slot`. Полезно для совместимости с нативными элементами или другими компонентами."
   },
-  "Code.fontWeight": {
-    "en": "Font weight applied to the text. Common values: 400: Regular; 500: Medium; 600: Semi-bold; 700: Bold; 900: Extra bold",
-    "ru": "Насыщенность шрифта текста. Распространённые значения: 400: обычный; 500: средний; 600: полужирный; 700: жирный; 900: сверхжирный"
-  },
   "Code.ref": {
     "en": "Ref forwarded to the native `<code>` HTML element. Enables direct access for focus, measurement, or custom logic.",
     "ru": "Ref, передаваемый на нативный HTML-элемент `<code>`. Даёт прямой доступ для фокуса, измерений или собственной логики."
   },
-  "Code.size": {
-    "en": "Defines the font size of the code element. Inherits from the typography system’s `TextSize` type.",
-    "ru": "Определяет размер шрифта элемента кода. Наследуется от типа `TextSize` типографической системы."
+  "Code.textStyle": {
+    "en": "Text style from the theme: font size, line height, weight and letter spacing. Without it, the text inherits them from its parent.",
+    "ru": "Стиль текста из темы: размер, межстрочный интервал, насыщенность и трекинг. Без него текст наследует их от родителя."
   },
   "Collapsible.children": {
     "en": "The content to render inside the collapsible container. Can be a single node or a list of React nodes.",
@@ -1783,17 +1747,13 @@
     "en": "If true, renders the text as a child component using `Slot`. Useful for compatibility with native elements or other components.",
     "ru": "Если true, рендерит текст как дочерний компонент через `Slot`. Полезно для совместимости с нативными элементами или другими компонентами."
   },
-  "FieldsetLegend.fontWeight": {
-    "en": "Font weight applied to the text. Common values: 400: Regular; 500: Medium; 600: Semi-bold; 700: Bold; 900: Extra bold",
-    "ru": "Насыщенность шрифта текста. Распространённые значения: 400: обычный; 500: средний; 600: полужирный; 700: жирный; 900: сверхжирный"
-  },
   "FieldsetLegend.ref": {
     "en": "Ref to the underlying `<span>` or slotted element. Useful for measuring, focusing, or DOM manipulation.",
     "ru": "Ref на нижележащий `<span>` или элемент в слоте. Полезен для измерений, фокуса или работы с DOM."
   },
-  "FieldsetLegend.size": {
-    "en": "Visual size of the text, typically mapped to the design system’s type scale.",
-    "ru": "Визуальный размер текста, обычно соответствует типографической шкале дизайн-системы."
+  "FieldsetLegend.textStyle": {
+    "en": "Text style from the theme: font size, line height, weight and letter spacing. Without it, the text inherits them from its parent.",
+    "ru": "Стиль текста из темы: размер, межстрочный интервал, насыщенность и трекинг. Без него текст наследует их от родителя."
   },
   "Grid.active": {
     "en": "Controlled active (focused) cell key.",
@@ -1991,25 +1951,17 @@
     "en": "The HTML heading tag to render (e.g., 'h1', 'h2'). Defines semantic structure and accessibility level.",
     "ru": "HTML-тег заголовка для рендера (например, 'h1', 'h2'). Определяет семантическую структуру и уровень для доступности."
   },
-  "Heading.fontWeight": {
-    "en": "Font weight of the heading text. 400: Regular; 500: Medium; 600: Semi-bold; 700: Bold; 900: Extra bold",
-    "ru": "Насыщенность шрифта текста заголовка. 400: обычный; 500: средний; 600: полужирный; 700: жирный; 900: сверхжирный"
-  },
   "Heading.ref": {
     "en": "Ref to the native HTML heading element. Useful for DOM access or focus management.",
     "ru": "Ref на нативный HTML-элемент заголовка. Полезен для доступа к DOM или управления фокусом."
   },
-  "Heading.size": {
-    "en": "Visual size of the heading, independent of the `as` tag. Typically mapped to a design system's type scale. Accepts values from 1 (smallest) to 11 (largest).",
-    "ru": "Визуальный размер заголовка, независимый от тега `as`. Обычно соответствует типографической шкале дизайн-системы. Принимает значения от 1 (наименьший) до 11 (наибольший)."
+  "Heading.textStyle": {
+    "en": "Text style from the theme, independent of the `as` tag. Defaults by level: `heading` for h1, `heading-sm` for h2, `title-lg` for h3, `title` for h4, `title-sm` for h5 and h6.",
+    "ru": "Стиль текста из темы, независимый от тега `as`. По умолчанию зависит от уровня: `heading` для h1, `heading-sm` для h2, `title-lg` для h3, `title` для h4, `title-sm` для h5 и h6."
   },
   "HelperText.asChild": {
     "en": "If true, renders the text as a child component using `Slot`. Useful for compatibility with native elements or other components.",
     "ru": "Если true, рендерит текст как дочерний компонент через `Slot`. Полезно для совместимости с нативными элементами или другими компонентами."
-  },
-  "HelperText.fontWeight": {
-    "en": "Font weight applied to the text. Common values: 400: Regular; 500: Medium; 600: Semi-bold; 700: Bold; 900: Extra bold",
-    "ru": "Насыщенность шрифта текста. Распространённые значения: 400: обычный; 500: средний; 600: полужирный; 700: жирный; 900: сверхжирный"
   },
   "HelperText.invalid": {
     "en": "Shows the helper text as the message of an invalid field. Changes color to red.",
@@ -2095,41 +2047,29 @@
     "en": "If true, renders the text as a child component using `Slot`. Useful for compatibility with native elements or other components.",
     "ru": "Если true, рендерит текст как дочерний компонент через `Slot`. Полезно для совместимости с нативными элементами или другими компонентами."
   },
-  "Kbd.fontWeight": {
-    "en": "Font weight applied to the text. Common values: 400: Regular; 500: Medium; 600: Semi-bold; 700: Bold; 900: Extra bold",
-    "ru": "Насыщенность шрифта текста. Распространённые значения: 400: обычный; 500: средний; 600: полужирный; 700: жирный; 900: сверхжирный"
-  },
   "Kbd.ref": {
     "en": "Ref forwarded to the native `<kbd>` HTML element.",
     "ru": "Ref, передаваемый на нативный HTML-элемент `<kbd>`."
   },
-  "Kbd.size": {
-    "en": "Defines the font size of the key. Inherits from the typography system’s `TextSize` type.",
-    "ru": "Определяет размер шрифта клавиши. Наследуется от типа `TextSize` типографической системы."
+  "Kbd.textStyle": {
+    "en": "Text style from the theme: font size, line height, weight and letter spacing. Without it, the text inherits them from its parent.",
+    "ru": "Стиль текста из темы: размер, межстрочный интервал, насыщенность и трекинг. Без него текст наследует их от родителя."
   },
   "KbdShortcut.asChild": {
     "en": "If true, renders the text as a child component using `Slot`. Useful for compatibility with native elements or other components.",
     "ru": "Если true, рендерит текст как дочерний компонент через `Slot`. Полезно для совместимости с нативными элементами или другими компонентами."
   },
-  "KbdShortcut.fontWeight": {
-    "en": "Font weight applied to the text. Common values: 400: Regular; 500: Medium; 600: Semi-bold; 700: Bold; 900: Extra bold",
-    "ru": "Насыщенность шрифта текста. Распространённые значения: 400: обычный; 500: средний; 600: полужирный; 700: жирный; 900: сверхжирный"
-  },
   "KbdShortcut.ref": {
     "en": "Ref forwarded to the native `<kbd>` HTML element.",
     "ru": "Ref, передаваемый на нативный HTML-элемент `<kbd>`."
   },
-  "KbdShortcut.size": {
-    "en": "Defines the font size of the shortcut and of the keys inside it. Inherits from the typography system’s `TextSize` type.",
-    "ru": "Определяет размер шрифта сочетания и клавиш внутри него. Наследуется от типа `TextSize` типографической системы."
+  "KbdShortcut.textStyle": {
+    "en": "Text style from the theme: font size, line height, weight and letter spacing. Without it, the text inherits them from its parent.",
+    "ru": "Стиль текста из темы: размер, межстрочный интервал, насыщенность и трекинг. Без него текст наследует их от родителя."
   },
   "Label.asChild": {
     "en": "If true, renders the text as a child component using `Slot`. Useful for compatibility with native elements or other components.",
     "ru": "Если true, рендерит текст как дочерний компонент через `Slot`. Полезно для совместимости с нативными элементами или другими компонентами."
-  },
-  "Label.fontWeight": {
-    "en": "Font weight applied to the text. Common values: 400: Regular; 500: Medium; 600: Semi-bold; 700: Bold; 900: Extra bold",
-    "ru": "Насыщенность шрифта текста. Распространённые значения: 400: обычный; 500: средний; 600: полужирный; 700: жирный; 900: сверхжирный"
   },
   "Label.htmlFor": {
     "en": "Associates the label with an input by its `id`. Enables native focus and screen reader linking.",
@@ -3535,17 +3475,13 @@
     "en": "If true, renders the text as a child component using `Slot`. Useful for compatibility with native elements or other components.",
     "ru": "Если true, рендерит текст как дочерний компонент через `Slot`. Полезно для совместимости с нативными элементами или другими компонентами."
   },
-  "Text.fontWeight": {
-    "en": "Font weight applied to the text. Common values: 400: Regular; 500: Medium; 600: Semi-bold; 700: Bold; 900: Extra bold",
-    "ru": "Насыщенность шрифта текста. Распространённые значения: 400: обычный; 500: средний; 600: полужирный; 700: жирный; 900: сверхжирный"
-  },
   "Text.ref": {
     "en": "Ref to the underlying `<span>` or slotted element. Useful for measuring, focusing, or DOM manipulation.",
     "ru": "Ref на нижележащий `<span>` или элемент в слоте. Полезен для измерений, фокуса или работы с DOM."
   },
-  "Text.size": {
-    "en": "Visual size of the text, typically mapped to the design system’s type scale.",
-    "ru": "Визуальный размер текста, обычно соответствует типографической шкале дизайн-системы."
+  "Text.textStyle": {
+    "en": "Text style from the theme: font size, line height, weight and letter spacing. Without it, the text inherits them from its parent.",
+    "ru": "Стиль текста из темы: размер, межстрочный интервал, насыщенность и трекинг. Без него текст наследует их от родителя."
   },
   "TextArea.placeholder": {
     "en": "Placeholder text shown when the textarea is empty.",

@@ -31,7 +31,7 @@ export default function Example6DigitOtp() {
         <Button type='submit'>Verify</Button>
       </div>
       {submitted && (
-        <Text size={2} role='status' style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums', marginBlockStart: 'var(--spacing-4)' }}>
+        <Text textStyle='body-sm' role='status' style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums', marginBlockStart: 'var(--spacing-4)' }}>
           Submitted otp={submitted}
         </Text>
       )}

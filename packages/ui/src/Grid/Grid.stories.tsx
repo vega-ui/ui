@@ -44,7 +44,7 @@ const meta = {
           <GridRow row={row} key={row}>
             {cols.map((col) => (
               <GridCell style={{ width: 42, height: 42 }} col={col} key={col}>
-                <Text size={2}>{col + 1}</Text>
+                <Text textStyle='body-sm'>{col + 1}</Text>
               </GridCell>
             ))}
           </GridRow>

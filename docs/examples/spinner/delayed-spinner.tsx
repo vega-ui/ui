@@ -37,8 +37,8 @@ export default function DelayedSpinner() {
       </div>
       <div aria-live='polite' style={{ display: 'flex', alignItems: 'center', gap: 'var(--spacing-4)', minHeight: 'var(--spacing-12)' }}>
         {showSpinner && <Spinner size={3} aria-label='Searching' />}
-        {showSpinner && <Text size={2} style={{ color: 'var(--label-secondary)' }}>Searching…</Text>}
-        {result && <Text size={2} style={{ fontVariantNumeric: 'tabular-nums' }}>{result}</Text>}
+        {showSpinner && <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>Searching…</Text>}
+        {result && <Text textStyle='body-sm' style={{ fontVariantNumeric: 'tabular-nums' }}>{result}</Text>}
       </div>
     </div>
   );

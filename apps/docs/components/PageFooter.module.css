@@ -10,5 +10,5 @@
 }
 
 .updated {
-    --t-color: var(--site-muted);
+    color: var(--site-muted);
 }

@@ -18,7 +18,7 @@ export const RadiusPicker = ({ name = 'radius' }: { name?: string }) => {
 
   return (
     <SegmentedControl
-      size='xs'
+      size='sm'
       variant='secondary'
       name={name}
       aria-label={t.settings.radius}

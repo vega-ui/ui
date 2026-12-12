@@ -37,8 +37,8 @@ export default function RichOptionContent() {
             <action.icon />
           </Icon>
           <span style={{ display: 'flex', flexDirection: 'column' }}>
-            <Text size={3}>{action.label}</Text>
-            <Text size={2} style={{ opacity: 0.75 }}>{action.hint}</Text>
+            <Text textStyle='body'>{action.label}</Text>
+            <Text textStyle='body-sm' style={{ opacity: 0.75 }}>{action.hint}</Text>
           </span>
         </Option>
       ))}

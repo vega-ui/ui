@@ -39,8 +39,8 @@ export default function MemberList() {
             <AvatarFallback>{member.initials}</AvatarFallback>
           </Avatar>
           <div style={{ display: 'grid', minWidth: 0 }}>
-            <Text size={2} fontWeight={500}>{member.name}</Text>
-            <Text size={1} style={{ color: 'var(--label-secondary)' }}>
+            <Text textStyle='label'>{member.name}</Text>
+            <Text textStyle='caption' style={{ color: 'var(--label-secondary)' }}>
               {member.active ? member.email : 'Deactivated'}
             </Text>
           </div>
@@ -93,7 +93,7 @@ export default function ImageFallbacks() {
             <AvatarImage src={item.src} fallbackSrc={item.fallbackSrc} alt='' />
             <AvatarFallback>{item.initials}</AvatarFallback>
           </Avatar>
-          <figcaption><Text size={1} style={{ color: 'var(--label-secondary)' }}>{item.label}</Text></figcaption>
+          <figcaption><Text textStyle='caption' style={{ color: 'var(--label-secondary)' }}>{item.label}</Text></figcaption>
         </figure>
       ))}
     </div>
@@ -130,19 +130,19 @@ export default function GenericEntities() {
         <Avatar size='sm' variant='secondary' aria-hidden='true'>
           <AvatarIcon><BotIcon /></AvatarIcon>
         </Avatar>
-        <Text size={3}>Release bot merged 3 pull requests</Text>
+        <Text textStyle='body'>Release bot merged 3 pull requests</Text>
       </li>
       <li style={{ display: 'flex', alignItems: 'center', gap: 'var(--spacing-6)' }}>
         <Avatar size='sm' variant='secondary' aria-hidden='true'>
           <AvatarIcon><UsersIcon /></AvatarIcon>
         </Avatar>
-        <Text size={3}>Design team was mentioned in “Q4 roadmap”</Text>
+        <Text textStyle='body'>Design team was mentioned in “Q4 roadmap”</Text>
       </li>
       <li style={{ display: 'flex', alignItems: 'center', gap: 'var(--spacing-6)' }}>
         <Avatar size='sm' variant='secondary' aria-hidden='true'>
           <AvatarIcon><Building2Icon /></AvatarIcon>
         </Avatar>
-        <Text size={3}>Northwind Traders</Text>
+        <Text textStyle='body'>Northwind Traders</Text>
       </li>
     </ul>
   );

@@ -39,9 +39,9 @@
 
 Поведение по умолчанию:
 
-- `sm` сопоставляет `--select-size` с `var(--spacing-21)`
-- `md` сопоставляет `--select-size` с `var(--spacing-24)`
-- `lg` сопоставляет `--select-size` с `var(--spacing-27)`
+- `sm` сопоставляет `--select-size` с `var(--control-sm-size)`
+- `md` сопоставляет `--select-size` с `var(--control-md-size)`
+- `lg` сопоставляет `--select-size` с `var(--control-lg-size)`
 
 ### Combobox
 

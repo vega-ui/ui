@@ -8,7 +8,7 @@
 
 | Variable | Used By | Purpose |
 | --- | --- | --- |
-| `--pagination-link-size` | `Pagination`, `PaginationItem` | the side of a link for the `size` of `Pagination`, and the minimum width of every item |
+| `--pagination-item-size` | `Pagination`, `PaginationItem` | the side of a link for the `size` of `Pagination`, and the minimum width of every item |
 | `--pagination-font-size` | `Pagination`, `PaginationItem` | the font size of a link for the `size` of `Pagination` |
 | `--pagination-color` | `Pagination`, `PaginationItem` | the text color of a link for the `variant` of `Pagination` |
 | `--spacing-2` | `PaginationList` | gap between items |
@@ -19,7 +19,7 @@
 
 ### `Pagination`
 
-The `<nav>` styles nothing itself. For its `size` and `variant`, through `data-size` and `data-variant`, it sets `--pagination-link-size`, `--pagination-font-size` and `--pagination-color` to the side, font size and color of a link, so content placed next to the list keeps its own look. Put layout styles on it when it holds more than the list, for example a status `Text` next to `PaginationList`.
+The `<nav>` styles nothing itself. For its `size` and `variant`, through `data-size` and `data-variant`, it sets `--pagination-item-size`, `--pagination-font-size` and `--pagination-color` to the side, font size and color of a link, so content placed next to the list keeps its own look. Put layout styles on it when it holds more than the list, for example a status `Text` next to `PaginationList`.
 
 ### `PaginationList`
 
@@ -73,7 +73,7 @@ export default function SecondaryPaginationText() {
           </PaginationLink>
         </PaginationItem>
         <PaginationItem>
-          <Text size={3} fontWeight={500} aria-live='polite' style={{ paddingInline: 'var(--spacing-8)', color: 'var(--color-secondary-500)', whiteSpace: 'nowrap' }}>
+          <Text textStyle='label-lg' aria-live='polite' style={{ paddingInline: 'var(--spacing-8)', color: 'var(--color-secondary-500)', whiteSpace: 'nowrap' }}>
             Page {page} of {total}
           </Text>
         </PaginationItem>

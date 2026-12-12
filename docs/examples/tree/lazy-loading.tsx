@@ -40,7 +40,7 @@ export default function LazyLoading() {
                 ? (
                     <li role='none' className='treeLoadingRow'>
                       <Spinner size={2} aria-hidden />
-                      <Text size={2}>Loading…</Text>
+                      <Text textStyle='body-sm'>Loading…</Text>
                     </li>
                   )
                 : months.map((month) => (

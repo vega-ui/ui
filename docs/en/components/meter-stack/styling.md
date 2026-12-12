@@ -8,7 +8,7 @@
 
 | Variable | Used By | Purpose |
 | --- | --- | --- |
-| `--meter-stack-height` | root | track height |
+| `--meter-stack-size` | root | track height |
 | `--meter-stack-br-ratio` | root | track radius ratio |
 | `--meter-stack-gap-ratio` | root | gap between segments |
 | `--meter-stack-min` | root and segments | proportional width calculations |
@@ -29,7 +29,7 @@ Each segment computes width from `value / max` and can override its color with `
 ## State And Variant Interaction
 
 - size changes the track height
-- the root is always `width: 100%`; a narrower bar takes its width from your class
+- the root is always `inline-size: 100%`; a narrower bar takes its width from your class
 - segment color is per-item rather than root-wide
 
 ## Examples

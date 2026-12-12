@@ -21,7 +21,7 @@ The root sets `display: inline-block` and changes color based on `data-invalid`.
 
 - default state uses `--label-tertiary`
 - `invalid` uses `--color-error`
-- font size still comes from the `Text` size mapping chosen by the helper-text size mapper
+- font size comes from the text style its `size` picks: `caption`, `body-sm` or `body`
 
 ## Examples
 

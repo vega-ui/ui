@@ -55,7 +55,7 @@ export default function DividerBetweenFieldGroups() {
           <Button type='reset' variant='secondary' appearance='ghost'>Reset</Button>
           <Button type='submit'>Save</Button>
         </div>
-        {saved && <Text size={2} role='status' style={{ color: 'var(--label-secondary)', overflowWrap: 'anywhere' }}>{saved}</Text>}
+        {saved && <Text textStyle='body-sm' role='status' style={{ color: 'var(--label-secondary)', overflowWrap: 'anywhere' }}>{saved}</Text>}
       </div>
     </form>
   );

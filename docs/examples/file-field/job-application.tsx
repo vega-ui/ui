@@ -54,7 +54,7 @@ export default function JobApplication() {
         <Button type='reset' size='sm' variant='secondary' appearance='ghost'>Reset</Button>
         <Button type='submit' size='sm'>Apply</Button>
       </div>
-      <Text size={2} role='status' style={{ color: 'var(--label-secondary)', overflowWrap: 'anywhere' }}>{status}</Text>
+      <Text textStyle='body-sm' role='status' style={{ color: 'var(--label-secondary)', overflowWrap: 'anywhere' }}>{status}</Text>
     </form>
   );
 }

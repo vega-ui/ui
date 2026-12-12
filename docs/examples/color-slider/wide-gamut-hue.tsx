@@ -20,7 +20,7 @@ export default function WideGamutHue() {
       <div style={{ display: 'grid', gap: 'var(--spacing-8)', width: '100%', maxWidth: 320 }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--spacing-6)' }}>
           <ColorSwatch style={squareSwatch} size='lg' />
-          <Text size={2} style={{ color: 'var(--label-secondary)', overflowWrap: 'anywhere' }}><code>{color}</code></Text>
+          <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)', overflowWrap: 'anywhere' }}><code>{color}</code></Text>
         </div>
         <ColorSlider channel='hue'>
           <ColorSliderTrack />

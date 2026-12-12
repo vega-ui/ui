@@ -85,7 +85,7 @@ export default function CheckoutWizardForm() {
       style={{ display: 'grid', gap: 'var(--spacing-12)', width: '100%' }}
     >
       <div style={{ display: 'grid', gap: 'var(--spacing-6)' }}>
-        <Text size={2} aria-live='polite' style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>
+        <Text textStyle='body-sm' aria-live='polite' style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>
           Step {step + 1} of {steps.length}: {steps[step].title}
         </Text>
         <SnapScroller
@@ -132,7 +132,7 @@ export default function CheckoutWizardForm() {
           <SnapScrollerContent index={2} inert={step !== 2} style={pageStyle}>
             <Fieldset name='review' style={fieldsetStyle}>
               <FieldsetLegend style={legendStyle}>Review</FieldsetLegend>
-              <Text size={2} style={{ color: 'var(--label-secondary)' }}>Payment is collected on delivery. You can cancel the order within 24 hours.</Text>
+              <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>Payment is collected on delivery. You can cancel the order within 24 hours.</Text>
             </Fieldset>
           </SnapScrollerContent>
         </SnapScroller>
@@ -152,7 +152,7 @@ export default function CheckoutWizardForm() {
           <Button type='submit'>{isLastStep ? 'Place order' : 'Next'}</Button>
         </div>
       </div>
-      {summary && <Text size={2} role='status' style={{ color: 'var(--label-secondary)' }}>{summary}</Text>}
+      {summary && <Text textStyle='body-sm' role='status' style={{ color: 'var(--label-secondary)' }}>{summary}</Text>}
     </form>
   );
 }

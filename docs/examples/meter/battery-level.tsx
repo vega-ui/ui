@@ -20,8 +20,8 @@ export default function BatteryLevel() {
     <div style={{ display: 'grid', gap: 'var(--spacing-12)', width: '100%', maxWidth: 360 }}>
       <div style={{ display: 'grid', gap: 'var(--spacing-3)' }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: 'var(--spacing-8)' }}>
-          <Text id={labelId} size={2} fontWeight={500}>Headphones battery</Text>
-          <Text size={2} style={{ fontVariantNumeric: 'tabular-nums' }}>{level}%</Text>
+          <Text id={labelId} textStyle='label'>Headphones battery</Text>
+          <Text textStyle='body-sm' style={{ fontVariantNumeric: 'tabular-nums' }}>{level}%</Text>
         </div>
         <Meter
           value={level}
@@ -35,7 +35,7 @@ export default function BatteryLevel() {
         >
           <MeterTrack />
         </Meter>
-        <Text id={statusId} size={2} style={{ color: 'var(--label-secondary)' }}>{status}</Text>
+        <Text id={statusId} textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>{status}</Text>
       </div>
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--spacing-4)' }}>
         <Button size='sm' variant='secondary' appearance='ghost' onClick={discharge} disabled={level === 0}>

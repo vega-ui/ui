@@ -32,7 +32,7 @@ export default function ComposerImages() {
 
   if (images.length === 0) {
     return (
-      <Button autoFocus size='xs' variant='primary' appearance='ghost' onClick={restore}>Restore images</Button>
+      <Button autoFocus size='sm' variant='primary' appearance='ghost' onClick={restore}>Restore images</Button>
     );
   }
 
@@ -42,7 +42,7 @@ export default function ComposerImages() {
         <Attachment key={image.name} asChild className='attachmentPreview'>
           <li>
             <AttachmentThumbnail className='attachmentPreviewImage'><AttachmentImage src={image.src} alt='' /></AttachmentThumbnail>
-            <Button autoFocus={restored && index === 0} square size='xs' className='attachmentPreviewRemove' aria-label={`Remove ${image.name}`} onClick={() => remove(image.name, index)}>
+            <Button autoFocus={restored && index === 0} square size='sm' className='attachmentPreviewRemove' aria-label={`Remove ${image.name}`} onClick={() => remove(image.name, index)}>
               <Icon size='xs' strokeWidth={2.5}><XIcon /></Icon>
             </Button>
           </li>

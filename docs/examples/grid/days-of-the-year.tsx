@@ -49,7 +49,7 @@ export default function DaysOfTheYear() {
           </GridRowGroup>
         </Grid>
       </div>
-      <Text size={2} style={{ color: 'var(--label-secondary)' }}>{describeKey(active)}</Text>
+      <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>{describeKey(active)}</Text>
     </div>
   );
 }

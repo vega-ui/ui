@@ -139,12 +139,11 @@ export function ThemeSwitcher() {
 }
 ```
 
-Give the page the theme background and text color:
+The theme class also sets `color`, `font-family`, `font-size` and `line-height` on its element, and the text inside inherits them. Give the page the theme background:
 
 ```css
 body {
   background: var(--background-color);
-  color: var(--text-color);
 }
 ```
 
@@ -170,9 +169,13 @@ The safest customization path is to define your own theme class and override sem
 }
 ```
 
-Then put that class on `<html>` the same way as `.light` or `.dark`.
+Then put that class on `<html>` next to `.light` or `.dark`.
 
 Customize semantic variables first. Reach for component-local variables only when the change should affect one component family rather than the whole application.
+
+## Typography
+
+The theme also sets the text: the page font and size, the text styles and the text of controls. See [Typography](./typography.md).
 
 ## Floating Surfaces
 

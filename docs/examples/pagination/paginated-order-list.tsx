@@ -85,7 +85,7 @@ export default function PaginatedOrderList() {
             </PaginationItem>
           </PaginationList>
         </Pagination>
-        <Text size={2} role='status' style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>
+        <Text textStyle='body-sm' role='status' style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>
           Showing {start + 1}–{start + visible.length} of {orders.length} orders
         </Text>
       </div>

@@ -36,14 +36,14 @@ export default function TooltipInsideDialog() {
       </DialogTrigger>
       <DialogContent aria-labelledby={titleId}>
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--spacing-8)' }}>
-          <Heading id={titleId} as='h2' size={4} fontWeight={600}>Production API key</Heading>
+          <Heading id={titleId} as='h2' textStyle='title'>Production API key</Heading>
           <DialogClose asChild>
             <Button
               square
               aria-label='Close'
               variant='secondary'
               appearance='ghost'
-              style={{ flexShrink: 0, '--button-height': '24px', '--button-br-ratio': 0.5 } as CSSProperties}
+              style={{ flexShrink: 0, '--button-size': '24px', '--button-br-ratio': 0.5 } as CSSProperties}
             >
               <Icon size='xs'><XIcon strokeWidth={2.5} /></Icon>
             </Button>
@@ -62,11 +62,11 @@ export default function TooltipInsideDialog() {
                 </Button>
               </TooltipTrigger>
               <TooltipContent>
-                <Text size={2}>{copied ? 'Copied to clipboard' : 'Copy to clipboard'}</Text>
+                <Text textStyle='body-sm'>{copied ? 'Copied to clipboard' : 'Copy to clipboard'}</Text>
               </TooltipContent>
             </Tooltip>
           </div>
-          <Text size={2} style={{ color: 'var(--label-secondary)' }}>Keep this key secret. Anyone with it can charge your account.</Text>
+          <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>Keep this key secret. Anyone with it can charge your account.</Text>
         </div>
       </DialogContent>
     </Dialog>

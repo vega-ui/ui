@@ -16,8 +16,8 @@ export default function FullWidthStackedActions() {
       }}
     >
       <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--spacing-3)' }}>
-        <Heading id='upgrade-title' as='h3' size={4} fontWeight={600}>Team plan</Heading>
-        <Text size={3} style={{ color: 'var(--label-secondary)' }}>
+        <Heading id='upgrade-title' as='h3' textStyle='title'>Team plan</Heading>
+        <Text textStyle='body' style={{ color: 'var(--label-secondary)' }}>
           $12 per seat each month. Unlimited projects and shared libraries.
         </Text>
       </div>

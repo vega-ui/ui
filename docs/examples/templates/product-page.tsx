@@ -74,7 +74,7 @@ const currency = new Intl.NumberFormat('en-US', { style: 'currency', currency: '
 
 const field = { display: 'grid', gap: 'var(--spacing-3)', alignContent: 'start' } as const;
 const fullScreen = { width: '100%', maxWidth: 'none', height: '100%', maxHeight: 'none', margin: 0, overflow: 'auto', borderRadius: 0 } as CSSProperties;
-const closeButton = { flexShrink: 0, '--button-height': '24px', '--button-br-ratio': 0.5 } as CSSProperties;
+const closeButton = { flexShrink: 0, '--button-size': '24px', '--button-br-ratio': 0.5 } as CSSProperties;
 
 const photoStyle = (swatch: string, height: string): CSSProperties => ({
   display: 'grid',
@@ -103,7 +103,7 @@ const ProductOptions = ({ prefix, color, size, sizeError, onChangeColor, onChang
       <div style={{ display: 'grid', gap: 'var(--spacing-5)' }}>
         <Label id={`${prefix}-color-label`}>
           {'Color: '}
-          <Text size={3} style={{ color: 'var(--label-secondary)' }}>{colorName}</Text>
+          <Text textStyle='body' style={{ color: 'var(--label-secondary)' }}>{colorName}</Text>
         </Label>
         <ColorSwatchPicker name={`${prefix}-color`} value={color} aria-labelledby={`${prefix}-color-label`} style={{ paddingInline: 'var(--spacing-1)' }} onChangeValue={onChangeColor}>
           {colors.map((item) => <ColorSwatchPickerItem key={item.value} value={item.value} aria-label={item.name} />)}
@@ -214,7 +214,7 @@ export default function ProductPage() {
                 </SnapScrollerContent>
               ))}
             </SnapScroller>
-            <Button square size='xs'
+            <Button square size='sm'
               aria-label='Open full-screen photos'
               variant='secondary'
               appearance='ghost'
@@ -234,21 +234,21 @@ export default function ProductPage() {
         <form noValidate aria-labelledby={`${id}-title`} onSubmit={addToBag} style={{ display: 'grid', gap: 'var(--spacing-12)', flex: '1 1 340px', minWidth: 0 }}>
           <header style={{ display: 'grid', gap: 'var(--spacing-4)' }}>
             <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 'var(--spacing-4)' }}>
-              <Badge size='sm' variant='info'>New season</Badge>
-              <Text size={2} style={{ display: 'inline-flex', alignItems: 'center', gap: 'var(--spacing-2)', fontVariantNumeric: 'tabular-nums' }}>
+              <Badge variant='info'>New season</Badge>
+              <Text textStyle='body-sm' style={{ display: 'inline-flex', alignItems: 'center', gap: 'var(--spacing-2)', fontVariantNumeric: 'tabular-nums' }}>
                 <Icon size='xs' aria-hidden='true'><StarIcon /></Icon>
                 4.8 · 214 reviews
               </Text>
             </div>
-            <Heading id={`${id}-title`} as='h1' size={7} fontWeight={700}>Merino crew sweater</Heading>
-            <Text size={5} fontWeight={600} style={{ fontVariantNumeric: 'tabular-nums' }}>{currency.format(PRICE)}</Text>
+            <Heading id={`${id}-title`} as='h1'>Merino crew sweater</Heading>
+            <Text textStyle='title-lg' style={{ fontVariantNumeric: 'tabular-nums' }}>{currency.format(PRICE)}</Text>
           </header>
 
           <div className='productPageOptions'>
             <ProductOptions prefix={`${id}-inline`} color={color} size={size} sizeError={sizeError} onChangeColor={changeColor} onChangeSize={changeSize} />
           </div>
 
-          <Button size='xs'
+          <Button size='sm'
             type='button'
             variant='secondary'
             appearance='ghost'
@@ -283,8 +283,8 @@ export default function ProductPage() {
               </Alert>
             )}
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--spacing-4)' }}>
-              <Button type='submit' size='xs' style={{ flex: '999 1 200px' }}>{`Add to bag · ${currency.format(PRICE * quantity)}`}</Button>
-              <Button type='button' size='xs' variant='secondary' appearance='ghost' aria-pressed={saved} onClick={() => setSaved(!saved)} style={{ flex: '1 1 auto', gap: 'var(--spacing-4)' }}>
+              <Button type='submit' size='sm' style={{ flex: '999 1 200px' }}>{`Add to bag · ${currency.format(PRICE * quantity)}`}</Button>
+              <Button type='button' size='sm' variant='secondary' appearance='ghost' aria-pressed={saved} onClick={() => setSaved(!saved)} style={{ flex: '1 1 auto', gap: 'var(--spacing-4)' }}>
                 <Icon size='xs' aria-hidden='true'><HeartIcon fill={saved ? 'currentColor' : 'none'} /></Icon>
                 {saved ? 'Saved' : 'Save'}
               </Button>
@@ -295,13 +295,13 @@ export default function ProductPage() {
             <li style={{ display: 'flex', alignItems: 'flex-start', gap: 'var(--spacing-6)' }}>
               <Icon aria-hidden='true' style={{ flexShrink: 0, color: 'var(--label-secondary)' }}><TruckIcon /></Icon>
               <span style={{ display: 'grid', gap: 'var(--spacing-1)' }}>
-                <Text size={3} fontWeight={500}>Free delivery Thu, Nov 12 – Mon, Nov 16</Text>
-                <Text size={2} style={{ color: 'var(--label-secondary)' }}>Order within 3 h 20 min for dispatch today.</Text>
+                <Text textStyle='label-lg'>Free delivery Thu, Nov 12 – Mon, Nov 16</Text>
+                <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>Order within 3 h 20 min for dispatch today.</Text>
               </span>
             </li>
             <li style={{ display: 'flex', alignItems: 'flex-start', gap: 'var(--spacing-6)' }}>
               <Icon aria-hidden='true' style={{ flexShrink: 0, color: 'var(--label-secondary)' }}><RotateCcwIcon /></Icon>
-              <Text size={3} fontWeight={500}>Free returns within 30 days</Text>
+              <Text textStyle='label-lg'>Free returns within 30 days</Text>
             </li>
           </ul>
 
@@ -316,7 +316,7 @@ export default function ProductPage() {
                   </AccordionTrigger>
                 </AccordionHeader>
                 <AccordionContent>
-                  <Text size={3} style={{ color: 'var(--label-secondary)' }}>{item.text}</Text>
+                  <Text textStyle='body' style={{ color: 'var(--label-secondary)' }}>{item.text}</Text>
                 </AccordionContent>
                 <Separator />
               </AccordionItem>
@@ -329,7 +329,7 @@ export default function ProductPage() {
         <SheetContent aria-labelledby={`${id}-options-title`}>
           <SheetHandle aria-label='Resize sheet' />
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--spacing-8)', marginBlockEnd: 'var(--spacing-10)' }}>
-            <Heading id={`${id}-options-title`} as='h2' size={4} fontWeight={600}>Choose options</Heading>
+            <Heading id={`${id}-options-title`} as='h2' textStyle='title'>Choose options</Heading>
             <SheetClose asChild>
               <Button square aria-label='Close' variant='secondary' appearance='ghost' style={closeButton}>
                 <Icon size='xs'><XIcon strokeWidth={2.5} /></Icon>
@@ -338,7 +338,7 @@ export default function ProductPage() {
           </div>
           <ProductOptions prefix={`${id}-sheet`} color={color} size={size} sizeError={sizeError} onChangeColor={changeColor} onChangeSize={changeSize} />
           <SheetClose asChild>
-            <Button size='xs' style={{ width: '100%', marginBlockStart: 'var(--spacing-12)' }}>Done</Button>
+            <Button size='sm' style={{ width: '100%', marginBlockStart: 'var(--spacing-12)' }}>Done</Button>
           </SheetClose>
         </SheetContent>
       </Sheet>
@@ -347,7 +347,7 @@ export default function ProductPage() {
         <DialogContent aria-labelledby={`${id}-viewer-title`} style={fullScreen}>
           <div style={{ display: 'grid', gap: 'var(--spacing-8)', maxWidth: 960, marginInline: 'auto' }}>
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--spacing-8)' }}>
-              <Heading id={`${id}-viewer-title`} as='h2' size={4} fontWeight={600}>{`Merino crew sweater, ${selectedColor.name}`}</Heading>
+              <Heading id={`${id}-viewer-title`} as='h2' textStyle='title'>{`Merino crew sweater, ${selectedColor.name}`}</Heading>
               <DialogClose asChild>
                 <Button square aria-label='Close' variant='secondary' appearance='ghost' style={closeButton}>
                   <Icon size='xs'><XIcon strokeWidth={2.5} /></Icon>
@@ -371,13 +371,13 @@ export default function ProductPage() {
               ))}
             </SnapScroller>
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--spacing-8)' }}>
-              <Button square size='xs' aria-label='Previous photo' variant='secondary' appearance='ghost' disabled={viewerPhoto === 0} onClick={() => viewer.current?.prev()}>
+              <Button square size='sm' aria-label='Previous photo' variant='secondary' appearance='ghost' disabled={viewerPhoto === 0} onClick={() => viewer.current?.prev()}>
                 <Icon size='xs' className='productPageChevron'><ChevronLeftIcon /></Icon>
               </Button>
-              <Text size={2} aria-live='polite' style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>
+              <Text textStyle='body-sm' aria-live='polite' style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>
                 {`${photos[viewerPhoto]} · ${viewerPhoto + 1} of ${photos.length}`}
               </Text>
-              <Button square size='xs' aria-label='Next photo' variant='secondary' appearance='ghost' disabled={viewerPhoto === photos.length - 1} onClick={() => viewer.current?.next()}>
+              <Button square size='sm' aria-label='Next photo' variant='secondary' appearance='ghost' disabled={viewerPhoto === photos.length - 1} onClick={() => viewer.current?.next()}>
                 <Icon size='xs' className='productPageChevron'><ChevronRightIcon /></Icon>
               </Button>
             </div>

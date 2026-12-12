@@ -15,13 +15,13 @@ const features = ['Up to 25 members', '100 GB of storage', 'Priority email suppo
 export default function BasicUsage() {
   return (
     <Card aria-labelledby='plan-team-title' style={{ width: '100%', maxWidth: 320, gap: 'var(--spacing-6)' }}>
-      <Heading id='plan-team-title' as='h3' size={4} fontWeight={600}>Team</Heading>
-      <Text size={3}>
-        <Text size={6} fontWeight={500}>$12</Text> per member / month
+      <Heading id='plan-team-title' as='h3' textStyle='title'>Team</Heading>
+      <Text textStyle='body'>
+        <Text textStyle='heading-sm' style={{ fontWeight: 500 }}>$12</Text> per member / month
       </Text>
       <ul style={{ margin: 0, paddingInlineStart: 'var(--spacing-9)', display: 'grid', gap: 'var(--spacing-2)' }}>
         {features.map((feature) => (
-          <li key={feature}><Text size={2} style={{ color: 'var(--label-secondary)' }}>{feature}</Text></li>
+          <li key={feature}><Text textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>{feature}</Text></li>
         ))}
       </ul>
       <Button style={{ width: '100%', marginBlockStart: 'var(--spacing-6)' }}>Start 14-day trial</Button>
@@ -54,8 +54,8 @@ export default function LinkCards() {
           <li key={destination.href} style={{ display: 'grid' }}>
             <Card asChild size='sm' className='linkCard'>
               <a href={destination.href} style={{ color: 'inherit', textDecoration: 'none', gap: 'var(--spacing-2)' }}>
-                <Heading as='h3' size={3} fontWeight={600}>{destination.title}</Heading>
-                <Text size={2} style={{ color: 'var(--label-secondary)' }}>{destination.description}</Text>
+                <Heading as='h3' textStyle='title-sm'>{destination.title}</Heading>
+                <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>{destination.description}</Text>
               </a>
             </Card>
           </li>
@@ -97,12 +97,12 @@ export default function MetricsCard() {
 
   return (
     <Card aria-labelledby='revenue-title' aria-busy={loading} style={{ width: '100%', maxWidth: 300, gap: 'var(--spacing-2)' }}>
-      <Heading id='revenue-title' as='h3' size={2} fontWeight={500} style={{ color: 'var(--label-secondary)' }}>Revenue this month</Heading>
+      <Heading id='revenue-title' as='h3' textStyle='label' style={{ color: 'var(--label-secondary)' }}>Revenue this month</Heading>
       <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--spacing-4)', minHeight: 36 }}>
-        <Text size={7} fontWeight={500} style={{ fontVariantNumeric: 'tabular-nums' }}>{formatter.format(revenue)}</Text>
+        <Text textStyle='heading' style={{ fontWeight: 500, fontVariantNumeric: 'tabular-nums' }}>{formatter.format(revenue)}</Text>
         {loading && <Spinner size={3} aria-label='Refreshing revenue' />}
       </div>
-      <Text size={2} style={{ color: 'var(--label-tertiary)', fontVariantNumeric: 'tabular-nums' }}>Updated at {updatedAt}</Text>
+      <Text textStyle='body-sm' style={{ color: 'var(--label-tertiary)', fontVariantNumeric: 'tabular-nums' }}>Updated at {updatedAt}</Text>
       <Button size='sm' variant='secondary' appearance='ghost' disabled={loading} onClick={refresh} style={{ marginBlockStart: 'var(--spacing-6)', alignSelf: 'flex-start' }}>Refresh</Button>
     </Card>
   );
@@ -134,8 +134,8 @@ export default function SettingsFormCard() {
     <Card asChild style={{ width: '100%', maxWidth: 420, gap: 'var(--spacing-12)' }}>
       <form aria-labelledby='workspace-card-title' onSubmit={submit} onReset={() => setSaved('')}>
         <div style={{ display: 'grid', gap: 'var(--spacing-2)' }}>
-          <Heading id='workspace-card-title' as='h3' size={4} fontWeight={600}>Workspace</Heading>
-          <Text size={2} style={{ color: 'var(--label-secondary)' }}>Shown in invitations and in the browser tab.</Text>
+          <Heading id='workspace-card-title' as='h3' textStyle='title'>Workspace</Heading>
+          <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>Shown in invitations and in the browser tab.</Text>
         </div>
         <div style={{ display: 'grid', gap: 'var(--spacing-8)' }}>
           <div style={{ display: 'grid', gap: 'var(--spacing-3)' }}>
@@ -154,7 +154,7 @@ export default function SettingsFormCard() {
         <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 'var(--spacing-4)' }}>
           <Button type='submit' size='sm'>Save</Button>
           <Button type='reset' size='sm' variant='secondary' appearance='ghost'>Reset</Button>
-          <Text size={2} role='status' style={{ color: 'var(--label-secondary)', overflowWrap: 'anywhere' }}>{saved}</Text>
+          <Text textStyle='body-sm' role='status' style={{ color: 'var(--label-secondary)', overflowWrap: 'anywhere' }}>{saved}</Text>
         </div>
       </form>
     </Card>
@@ -184,8 +184,8 @@ export default function ResponsiveGrid() {
     <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(220px, 100%), 1fr))', gap: 'var(--spacing-6)', width: '100%' }}>
       {integrations.map((integration) => (
         <Card key={integration.id} size='sm' aria-labelledby={`integration-${integration.id}`} style={{ gap: 'var(--spacing-4)' }}>
-          <Heading id={`integration-${integration.id}`} as='h3' size={3} fontWeight={600}>{integration.name}</Heading>
-          <Text size={2} style={{ color: 'var(--label-secondary)' }}>{integration.description}</Text>
+          <Heading id={`integration-${integration.id}`} as='h3' textStyle='title-sm'>{integration.name}</Heading>
+          <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>{integration.description}</Text>
           <Button size='sm' variant='secondary' appearance='ghost' aria-describedby={`integration-${integration.id}`} style={{ marginBlockStart: 'auto', alignSelf: 'flex-start' }}>
             Connect
           </Button>
@@ -220,16 +220,16 @@ export default function LoadErrorCard() {
 
   return (
     <Card aria-labelledby='usage-card-title' aria-busy={state === 'loading'} style={{ width: '100%', maxWidth: 340, gap: 'var(--spacing-4)' }}>
-      <Heading id='usage-card-title' as='h3' size={3} fontWeight={600}>API usage</Heading>
+      <Heading id='usage-card-title' as='h3' textStyle='title-sm'>API usage</Heading>
       {state === 'loading' && <Spinner size={3} aria-label='Loading API usage' />}
       {state === 'failed' && (
         <div role='alert' style={{ display: 'grid', gap: 'var(--spacing-6)', justifyItems: 'start' }}>
-          <Text size={2} style={{ color: 'var(--label-secondary)' }}>Usage could not be loaded: the metrics service timed out.</Text>
+          <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>Usage could not be loaded: the metrics service timed out.</Text>
           <Button size='sm' variant='secondary' appearance='ghost' onClick={retry}>Try again</Button>
         </div>
       )}
       {state === 'loaded' && (
-        <Text size={3}>1.82 M of 2 M requests used this month</Text>
+        <Text textStyle='body'>1.82 M of 2 M requests used this month</Text>
       )}
     </Card>
   );
@@ -251,8 +251,8 @@ export default function ReadOnlyBilling() {
   return (
     <Card aria-labelledby='billing-contact-title' style={{ width: '100%', maxWidth: 420, gap: 'var(--spacing-12)' }}>
       <div style={{ display: 'grid', gap: 'var(--spacing-2)' }}>
-        <Heading id='billing-contact-title' as='h3' size={4} fontWeight={600}>Billing contact</Heading>
-        <Text id='billing-contact-note' size={2} style={{ color: 'var(--label-secondary)' }}>
+        <Heading id='billing-contact-title' as='h3' textStyle='title'>Billing contact</Heading>
+        <Text id='billing-contact-note' textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>
           Only workspace owners can change billing details. Ask Maria Chen to update them.
         </Text>
       </div>
@@ -303,13 +303,13 @@ export default function EmptyAndMany() {
   return (
     <Card aria-labelledby='api-keys-title' style={{ width: '100%', maxWidth: 360, gap: 'var(--spacing-6)' }}>
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--spacing-4)' }}>
-        <Heading id='api-keys-title' as='h3' size={3} fontWeight={600} style={{ fontVariantNumeric: 'tabular-nums' }}>API keys ({keys.length})</Heading>
+        <Heading id='api-keys-title' as='h3' textStyle='title-sm' style={{ fontVariantNumeric: 'tabular-nums' }}>API keys ({keys.length})</Heading>
         <Button size='sm' variant='secondary' appearance='ghost' onClick={toggle}>
           {keys.length === 0 ? 'Load 240 keys' : 'Clear'}
         </Button>
       </div>
       {keys.length === 0 && (
-        <Text size={2} style={{ color: 'var(--label-secondary)' }}>No API keys yet. Create one to call the API from your servers.</Text>
+        <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>No API keys yet. Create one to call the API from your servers.</Text>
       )}
       {keys.length > 0 && (
         <ul
@@ -319,7 +319,7 @@ export default function EmptyAndMany() {
         >
           {keys.map((key) => (
             <li key={key} style={{ paddingBlock: 'var(--spacing-2)' }}>
-              <Text size={2} style={{ fontFamily: 'var(--code-font-family)' }}>{key}</Text>
+              <Text textStyle='body-sm' style={{ fontFamily: 'var(--code-font-family)' }}>{key}</Text>
             </li>
           ))}
         </ul>

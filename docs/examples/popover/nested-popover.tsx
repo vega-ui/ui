@@ -25,7 +25,7 @@ export default function NestedPopover() {
       </PopoverTrigger>
       <PopoverContent role='dialog' aria-label='Filters'>
         <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--spacing-6)' }}>
-          <Text size={3}>Label</Text>
+          <Text textStyle='body'>Label</Text>
           <Popover placement='right-start' open={labelOpen} onChangeOpen={setLabelOpen}>
             <PopoverTrigger asChild>
               <Button size='sm' variant='secondary' appearance='ghost'>{label}</Button>

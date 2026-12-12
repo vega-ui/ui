@@ -47,8 +47,8 @@ export default function BasicUsage() {
             background: 'var(--surface-primary)',
           }}
         >
-          <Heading as='h3' size={3} fontWeight={600}>{plan.name}</Heading>
-          <Text size={3} style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>{plan.price}</Text>
+          <Heading as='h3' textStyle='title-sm'>{plan.name}</Heading>
+          <Text textStyle='body' style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>{plan.price}</Text>
           <Link href={`/pricing/${plan.slug}`} style={{ marginBlockStart: 'var(--spacing-4)', fontSize: 'var(--font-size-2)' }}>
             Learn more
             <VisuallyHidden> about the {plan.name} plan</VisuallyHidden>

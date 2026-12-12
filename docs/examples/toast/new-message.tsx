@@ -58,20 +58,20 @@ function MessageToast() {
         <AvatarFallback>{content.person.initials}</AvatarFallback>
       </Avatar>
       <div style={{ display: 'grid', flex: 1, minWidth: 0, paddingBlock: 'var(--spacing-2)' }}>
-        <Text id={titleId} size={2} fontWeight={500}>{content.person.name}</Text>
-        <Text size={2} style={{ ...muted, ...oneLine }}>{content.text}</Text>
+        <Text id={titleId} textStyle='label'>{content.person.name}</Text>
+        <Text textStyle='body-sm' style={{ ...muted, ...oneLine }}>{content.text}</Text>
       </div>
       <ToastClose asChild onClick={content.reply}>
-        <Button size='xs' variant='primary' appearance='ghost' style={{ flexShrink: 0 }}>Reply</Button>
+        <Button size='sm' variant='primary' appearance='ghost' style={{ flexShrink: 0 }}>Reply</Button>
       </ToastClose>
       <ToastClose asChild>
         <Button
           square
-          size='xs'
+          size='sm'
           aria-label='Dismiss'
           variant='secondary'
           appearance='ghost'
-          style={{ flexShrink: 0, '--button-height': '24px', '--button-br-ratio': 0.5 } as CSSProperties}
+          style={{ flexShrink: 0, '--button-size': '24px', '--button-br-ratio': 0.5 } as CSSProperties}
         >
           <Icon size='xs'><XIcon strokeWidth={2.5} /></Icon>
         </Button>
@@ -125,16 +125,16 @@ export default function NewMessage() {
       }}
     >
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', paddingInlineStart: 'var(--spacing-4)' }}>
-        <Text size={2} fontWeight={500} style={muted}>Messages</Text>
-        <Button size='xs' variant='secondary' appearance='ghost' onClick={receive}>Receive a message</Button>
+        <Text textStyle='label' style={{ ...muted }}>Messages</Text>
+        <Button size='sm' variant='secondary' appearance='ghost' onClick={receive}>Receive a message</Button>
       </div>
       {openPerson ? (
         <div style={{ display: 'grid', gap: 'var(--spacing-4)', padding: 'var(--spacing-4)' }}>
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--spacing-4)' }}>
-            <Text size={2} fontWeight={500}>{openPerson.name}</Text>
-            <Button size='xs' variant='secondary' appearance='ghost' onClick={() => setOpen(null)}>All chats</Button>
+            <Text textStyle='label'>{openPerson.name}</Text>
+            <Button size='sm' variant='secondary' appearance='ghost' onClick={() => setOpen(null)}>All chats</Button>
           </div>
-          <Text size={2} style={muted}>{lastFrom(openPerson)?.text ?? 'No messages yet'}</Text>
+          <Text textStyle='body-sm' style={muted}>{lastFrom(openPerson)?.text ?? 'No messages yet'}</Text>
           <TextField size='sm'>
             <TextFieldInput ref={reply} aria-label={`Reply to ${openPerson.name}`} placeholder='Reply…' />
           </TextField>
@@ -148,10 +148,10 @@ export default function NewMessage() {
                 <AvatarFallback>{person.initials}</AvatarFallback>
               </Avatar>
               <div style={{ display: 'grid', flex: 1, minWidth: 0 }}>
-                <Text size={2} fontWeight={500}>{person.name}</Text>
-                <Text size={2} style={{ ...muted, ...oneLine }}>{lastFrom(person)?.text ?? 'No messages yet'}</Text>
+                <Text textStyle='label'>{person.name}</Text>
+                <Text textStyle='body-sm' style={{ ...muted, ...oneLine }}>{lastFrom(person)?.text ?? 'No messages yet'}</Text>
               </div>
-              <Button size='xs' variant='secondary' appearance='ghost' aria-label={`Open chat with ${person.name}`} onClick={() => openChat(person)}>Open</Button>
+              <Button size='sm' variant='secondary' appearance='ghost' aria-label={`Open chat with ${person.name}`} onClick={() => openChat(person)}>Open</Button>
             </li>
           ))}
         </ul>

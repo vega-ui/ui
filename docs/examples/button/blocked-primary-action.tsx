@@ -15,7 +15,7 @@ export default function BlockedPrimaryAction() {
 
   if (deleted) {
     return (
-      <Text role='status' size={3} style={{ width: '100%' }}>
+      <Text role='status' textStyle='body' style={{ width: '100%' }}>
         Workspace acme-design was deleted.
       </Text>
     );

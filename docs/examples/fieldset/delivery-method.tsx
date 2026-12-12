@@ -20,11 +20,11 @@ export default function DeliveryMethod() {
     <div style={{ display: 'grid', gap: 'var(--spacing-12)', width: '100%' }}>
       <Fieldset>
         <FieldsetLegend>Delivery method</FieldsetLegend>
-        <Label fontWeight={400} style={radioRowStyle}>
+        <Label style={{ fontWeight: 400, ...radioRowStyle }}>
           <Radio name='method' value='courier' checked={method === 'courier'} onChange={() => setMethod('courier')} />
           Courier to your door, $7.90
         </Label>
-        <Label fontWeight={400} style={radioRowStyle}>
+        <Label style={{ fontWeight: 400, ...radioRowStyle }}>
           <Radio name='method' value='pickup' checked={method === 'pickup'} onChange={() => setMethod('pickup')} />
           Pickup point, free
         </Label>

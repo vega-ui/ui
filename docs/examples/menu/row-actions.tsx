@@ -9,12 +9,12 @@ export default function RowActions() {
     <Attachment style={{ width: '100%', maxWidth: 420 }}>
       <AttachmentThumbnail><Icon><FileTextIcon /></Icon></AttachmentThumbnail>
       <div style={{ display: 'grid', flex: 1, minWidth: 0 }}>
-        <Text size={2}>Q3 report.pdf</Text>
-        <Text size={1} role='status' style={{ color: 'var(--label-secondary)' }}>{status}</Text>
+        <Text textStyle='body-sm'>Q3 report.pdf</Text>
+        <Text textStyle='caption' role='status' style={{ color: 'var(--label-secondary)' }}>{status}</Text>
       </div>
       <Menu placement='bottom-end' size='sm'>
         <MenuTrigger asChild>
-          <Button square size='xs' aria-label='Actions for Q3 report.pdf' variant='secondary' appearance='ghost' style={{ flexShrink: 0 }}>
+          <Button square size='sm' aria-label='Actions for Q3 report.pdf' variant='secondary' appearance='ghost' style={{ flexShrink: 0 }}>
             <Icon><EllipsisIcon /></Icon>
           </Button>
         </MenuTrigger>

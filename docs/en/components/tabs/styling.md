@@ -10,7 +10,7 @@
 | --- | --- | --- |
 | `--tabs-indicator-color` | `Tabs` | Color of the line under the selected tab; `variant` sets it. |
 | `--tabs-separator-color` | `TabsList` | Color of the line along the list: transparent in a horizontal list, the rail of a vertical one. |
-| `--tabs-tab-height` | `TabsTab` | Height of a tab; `size` sets it. |
+| `--tabs-tab-size` | `TabsTab` | Height of a tab; `size` sets it. |
 | `--focus-color` | `TabsTab`, `TabsPanel` | Focus outline color. |
 | `--duration-spring` | `TabsList`, `TabsTab` | Duration of the line movement and of the tab color change; both use `--ease-smooth`. |
 | `--transition-fast-state-delay` | `TabsTab` | Duration of the hover line fade. |
@@ -36,7 +36,7 @@
 <!-- example: tabs/examples.css -->
 ```css
 .compactTabs [role='tab'] {
-  --tabs-tab-height: 28px;
+  --tabs-tab-size: 28px;
 }
 ```
 <!-- /example -->

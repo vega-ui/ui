@@ -52,7 +52,7 @@ export default function Example6DigitOtp() {
         <Button type='submit'>Verify</Button>
       </div>
       {submitted && (
-        <Text size={2} role='status' style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums', marginBlockStart: 'var(--spacing-4)' }}>
+        <Text textStyle='body-sm' role='status' style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums', marginBlockStart: 'var(--spacing-4)' }}>
           Submitted otp={submitted}
         </Text>
       )}
@@ -147,7 +147,7 @@ export default function AlphanumericActivationCode() {
         <PinFieldSlot index={3} />
         <PinFieldSlot index={4} />
       </PinField>
-      <Text size={2} style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>
+      <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>
         {code.length === 5 ? `Ready to activate ${code}.` : `${5 - code.length} characters left.`}
       </Text>
     </div>

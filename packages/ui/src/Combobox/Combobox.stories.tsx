@@ -24,7 +24,7 @@ const meta = {
   },
   tags: ['autodocs'],
   argTypes: {
-    size: { control: 'radio', options: ['xs', 'sm', 'md', 'lg', 'xl'] },
+    size: { control: 'radio', options: ['sm', 'md', 'lg'] },
     disabled: { control: 'boolean' },
     readOnly: { control: 'boolean' },
     autocomplete: { control: 'radio', options: ['list', 'none', 'both', 'inline'] },
@@ -39,7 +39,7 @@ export default meta;
 type Story = StoryObj<ComboboxProps>;
 
 const states = ['default', 'disabled', 'readOnly', 'invalid'] as const;
-const sizes: ComboboxSize[] = ['xs', 'sm', 'md', 'lg', 'xl'];
+const sizes: ComboboxSize[] = ['sm', 'md', 'lg'];
 
 export const Playground: Story = {
   parameters: {

@@ -34,8 +34,8 @@ export default function WideGamutDisplayP3Color() {
         <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--spacing-6)' }}>
           <ColorSwatch size='lg' style={{ '--color-swatch-br-ratio': 0.25 } as CSSProperties} />
           <div style={{ display: 'grid', gap: 'var(--spacing-1)', minWidth: 0 }}>
-            <Text size={3} fontWeight={500}>Highlight</Text>
-            <Text size={2} style={{ color: 'var(--label-secondary)', overflowWrap: 'anywhere' }}>
+            <Text textStyle='label-lg'>Highlight</Text>
+            <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)', overflowWrap: 'anywhere' }}>
               <code>{highlight}</code>
             </Text>
           </div>

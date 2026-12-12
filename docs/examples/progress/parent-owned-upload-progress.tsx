@@ -37,13 +37,13 @@ export default function ParentOwnedUploadProgress() {
     <div style={{ display: 'grid', gap: 'var(--spacing-12)', width: '100%' }}>
       <div style={{ display: 'grid', gap: 'var(--spacing-3)' }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: 'var(--spacing-8)' }}>
-          <Text id={labelId} size={2} fontWeight={500}>product-demo.mp4 · 48 MB</Text>
-          <Text size={2} style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>{percent}%</Text>
+          <Text id={labelId} textStyle='label'>product-demo.mp4 · 48 MB</Text>
+          <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>{percent}%</Text>
         </div>
         <Progress value={percent} aria-valuetext={`${percent}%`} aria-labelledby={labelId}>
           <ProgressTrack />
         </Progress>
-        <Text size={2} role='status' style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>{status}</Text>
+        <Text textStyle='body-sm' role='status' style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>{status}</Text>
       </div>
       <div style={{ display: 'flex', gap: 'var(--spacing-4)' }}>
         <Button size='sm' onClick={() => setRunning(!uploading)} disabled={done}>

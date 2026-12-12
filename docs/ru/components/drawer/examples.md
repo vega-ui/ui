@@ -40,27 +40,27 @@ export default function SideInspector() {
       </DrawerTrigger>
       <DrawerContent aria-labelledby={titleId} style={{ width: 400 }}>
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--spacing-8)' }}>
-          <Heading id={titleId} as='h2' size={4} fontWeight={600}>Order #10482</Heading>
+          <Heading id={titleId} as='h2' textStyle='title'>Order #10482</Heading>
           <DrawerClose asChild>
             <Button
               square
               aria-label='Close'
               variant='secondary'
               appearance='ghost'
-              style={{ flexShrink: 0, '--button-height': '24px', '--button-br-ratio': 0.5 } as CSSProperties}
+              style={{ flexShrink: 0, '--button-size': '24px', '--button-br-ratio': 0.5 } as CSSProperties}
             >
               <Icon size='xs'><XIcon strokeWidth={2.5} /></Icon>
             </Button>
           </DrawerClose>
         </div>
         <div style={{ marginBlockStart: 'var(--spacing-4)' }}>
-          <Badge variant='warning' size='sm'>Awaiting payment</Badge>
+          <Badge variant='warning'>Awaiting payment</Badge>
         </div>
         <dl style={{ display: 'grid', gap: 'var(--spacing-8)', margin: 'var(--spacing-12) 0 0' }}>
           {details.map((detail) => (
             <div key={detail.term} style={{ display: 'grid', gap: 'var(--spacing-1)' }}>
-              <dt><Text size={2} style={{ color: 'var(--label-secondary)' }}>{detail.term}</Text></dt>
-              <dd style={{ margin: 0 }}><Text size={3}>{detail.value}</Text></dd>
+              <dt><Text textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>{detail.term}</Text></dt>
+              <dd style={{ margin: 0 }}><Text textStyle='body'>{detail.value}</Text></dd>
             </div>
           ))}
         </dl>
@@ -140,8 +140,8 @@ export default function ControlledOpenState() {
         <DrawerContent aria-labelledby={titleId} style={{ width: 380 }}>
           <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: 'var(--spacing-8)' }}>
             <div style={{ display: 'grid', gap: 'var(--spacing-1)' }}>
-              <Text size={2} style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>{ticket.id} · {index + 1} of {tickets.length}</Text>
-              <Heading id={titleId} as='h2' size={4} fontWeight={600}>{ticket.title}</Heading>
+              <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>{ticket.id} · {index + 1} of {tickets.length}</Text>
+              <Heading id={titleId} as='h2' textStyle='title'>{ticket.title}</Heading>
             </div>
             <DrawerClose asChild>
               <Button
@@ -149,13 +149,13 @@ export default function ControlledOpenState() {
                 aria-label='Close'
                 variant='secondary'
                 appearance='ghost'
-                style={{ flexShrink: 0, '--button-height': '24px', '--button-br-ratio': 0.5 } as CSSProperties}
+                style={{ flexShrink: 0, '--button-size': '24px', '--button-br-ratio': 0.5 } as CSSProperties}
               >
                 <Icon size='xs'><XIcon strokeWidth={2.5} /></Icon>
               </Button>
             </DrawerClose>
           </div>
-          <Text size={3} style={{ display: 'block', marginBlockStart: 'var(--spacing-4)', color: 'var(--label-secondary)' }}>Requested by {ticket.requester} · {ticket.priority} priority</Text>
+          <Text textStyle='body' style={{ display: 'block', marginBlockStart: 'var(--spacing-4)', color: 'var(--label-secondary)' }}>Requested by {ticket.requester} · {ticket.priority} priority</Text>
           <div style={{ display: 'flex', gap: 'var(--spacing-4)', marginBlockStart: 'auto', paddingBlockStart: 'var(--spacing-12)' }}>
             <Button square aria-label='Previous ticket' variant='secondary' appearance='ghost' disabled={index === 0} onClick={() => setIndex(index - 1)}>
               <Icon><ChevronUpIcon /></Icon>
@@ -220,14 +220,14 @@ export default function ShortFormFlow() {
         </DrawerTrigger>
         <DrawerContent aria-labelledby={titleId} style={{ width: 420 }}>
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--spacing-8)' }}>
-            <Heading id={titleId} as='h2' size={4} fontWeight={600}>Invite members</Heading>
+            <Heading id={titleId} as='h2' textStyle='title'>Invite members</Heading>
             <DrawerClose asChild>
               <Button
                 square
                 aria-label='Close'
                 variant='secondary'
                 appearance='ghost'
-                style={{ flexShrink: 0, '--button-height': '24px', '--button-br-ratio': 0.5 } as CSSProperties}
+                style={{ flexShrink: 0, '--button-size': '24px', '--button-br-ratio': 0.5 } as CSSProperties}
               >
                 <Icon size='xs'><XIcon strokeWidth={2.5} /></Icon>
               </Button>
@@ -263,7 +263,7 @@ export default function ShortFormFlow() {
           </form>
         </DrawerContent>
       </Drawer>
-      <Text size={2} style={{ minHeight: '1lh', textAlign: 'center', overflowWrap: 'anywhere', color: 'var(--label-secondary)' }}>
+      <Text textStyle='body-sm' style={{ minHeight: '1lh', textAlign: 'center', overflowWrap: 'anywhere', color: 'var(--label-secondary)' }}>
         {invited.length > 0 ? `Pending invites: ${invited.join(', ')}` : ''}
       </Text>
     </div>
@@ -313,14 +313,14 @@ export default function ActivityPanel() {
       </DrawerTrigger>
       <DrawerContent aria-labelledby={titleId} style={{ height: '100%', width: 400 }}>
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--spacing-8)' }}>
-          <Heading id={titleId} as='h2' size={4} fontWeight={600}>Activity</Heading>
+          <Heading id={titleId} as='h2' textStyle='title'>Activity</Heading>
           <DrawerClose asChild>
             <Button
               square
               aria-label='Close'
               variant='secondary'
               appearance='ghost'
-              style={{ flexShrink: 0, '--button-height': '24px', '--button-br-ratio': 0.5 } as CSSProperties}
+              style={{ flexShrink: 0, '--button-size': '24px', '--button-br-ratio': 0.5 } as CSSProperties}
             >
               <Icon size='xs'><XIcon strokeWidth={2.5} /></Icon>
             </Button>
@@ -343,8 +343,8 @@ export default function ActivityPanel() {
         >
           {events.map((event) => (
             <li key={event.id} style={{ display: 'grid', gap: 'var(--spacing-1)' }}>
-              <Text size={3}><b>{event.who}</b> {event.what}</Text>
-              <Text size={2} style={{ color: 'var(--label-secondary)' }}>{event.when}</Text>
+              <Text textStyle='body'><b>{event.who}</b> {event.what}</Text>
+              <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>{event.when}</Text>
             </li>
           ))}
         </ol>
@@ -392,14 +392,14 @@ export default function DrawerWithoutOverlay() {
       </DrawerTrigger>
       <DrawerContent className='inspectorDrawer' aria-labelledby={titleId} style={{ width: 320, boxShadow: 'var(--surface-shadow)' }}>
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--spacing-8)' }}>
-          <Heading id={titleId} as='h2' size={4} fontWeight={600}>Revenue widget</Heading>
+          <Heading id={titleId} as='h2' textStyle='title'>Revenue widget</Heading>
           <DrawerClose asChild>
             <Button
               square
               aria-label='Close'
               variant='secondary'
               appearance='ghost'
-              style={{ flexShrink: 0, '--button-height': '24px', '--button-br-ratio': 0.5 } as CSSProperties}
+              style={{ flexShrink: 0, '--button-size': '24px', '--button-br-ratio': 0.5 } as CSSProperties}
             >
               <Icon size='xs'><XIcon strokeWidth={2.5} /></Icon>
             </Button>
@@ -408,8 +408,8 @@ export default function DrawerWithoutOverlay() {
         <dl style={{ display: 'grid', gap: 'var(--spacing-8)', margin: 'var(--spacing-8) 0 0' }}>
           {metrics.map((metric) => (
             <div key={metric.label} style={{ display: 'grid', gap: 'var(--spacing-1)' }}>
-              <dt><Text size={2} style={{ color: 'var(--label-secondary)' }}>{metric.label}</Text></dt>
-              <dd style={{ margin: 0 }}><Text size={3}>{metric.value}</Text></dd>
+              <dt><Text textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>{metric.label}</Text></dt>
+              <dd style={{ margin: 0 }}><Text textStyle='body'>{metric.value}</Text></dd>
             </div>
           ))}
         </dl>
@@ -510,8 +510,8 @@ export default function FormError() {
       }}
     >
       <div style={{ display: 'grid', minWidth: 0 }}>
-        <Text size={2} style={{ color: 'var(--label-secondary)' }}>Payout account</Text>
-        <Text size={3} fontWeight={500} style={{ fontVariantNumeric: 'tabular-nums', overflowWrap: 'anywhere' }}>{payout}</Text>
+        <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>Payout account</Text>
+        <Text textStyle='label-lg' style={{ fontVariantNumeric: 'tabular-nums', overflowWrap: 'anywhere' }}>{payout}</Text>
       </div>
       <Drawer open={open} onChangeOpen={changeOpen}>
         <DrawerTrigger asChild>
@@ -519,14 +519,14 @@ export default function FormError() {
         </DrawerTrigger>
         <DrawerContent aria-labelledby={titleId} style={{ width: 420 }}>
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--spacing-8)' }}>
-            <Heading id={titleId} as='h2' size={4} fontWeight={600}>Payout account</Heading>
+            <Heading id={titleId} as='h2' textStyle='title'>Payout account</Heading>
             <DrawerClose asChild>
               <Button
                 square
                 aria-label='Close'
                 variant='secondary'
                 appearance='ghost'
-                style={{ flexShrink: 0, '--button-height': '24px', '--button-br-ratio': 0.5 } as CSSProperties}
+                style={{ flexShrink: 0, '--button-size': '24px', '--button-br-ratio': 0.5 } as CSSProperties}
               >
                 <Icon size='xs'><XIcon strokeWidth={2.5} /></Icon>
               </Button>
@@ -614,14 +614,14 @@ export default function ReadOnlySettings() {
         </DrawerTrigger>
         <DrawerContent aria-labelledby={titleId} style={{ width: 400 }}>
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--spacing-8)' }}>
-            <Heading id={titleId} as='h2' size={4} fontWeight={600}>Workspace settings</Heading>
+            <Heading id={titleId} as='h2' textStyle='title'>Workspace settings</Heading>
             <DrawerClose asChild>
               <Button
                 square
                 aria-label='Close'
                 variant='secondary'
                 appearance='ghost'
-                style={{ flexShrink: 0, '--button-height': '24px', '--button-br-ratio': 0.5 } as CSSProperties}
+                style={{ flexShrink: 0, '--button-size': '24px', '--button-br-ratio': 0.5 } as CSSProperties}
               >
                 <Icon size='xs'><XIcon strokeWidth={2.5} /></Icon>
               </Button>
@@ -696,14 +696,14 @@ export default function NestedDrawers() {
       </DrawerTrigger>
       <DrawerContent aria-labelledby={orderTitleId} style={{ width: 420 }}>
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--spacing-8)' }}>
-          <Heading id={orderTitleId} as='h2' size={4} fontWeight={600}>Order #10482</Heading>
+          <Heading id={orderTitleId} as='h2' textStyle='title'>Order #10482</Heading>
           <DrawerClose asChild>
             <Button
               square
               aria-label='Close'
               variant='secondary'
               appearance='ghost'
-              style={{ flexShrink: 0, '--button-height': '24px', '--button-br-ratio': 0.5 } as CSSProperties}
+              style={{ flexShrink: 0, '--button-size': '24px', '--button-br-ratio': 0.5 } as CSSProperties}
             >
               <Icon size='xs'><XIcon strokeWidth={2.5} /></Icon>
             </Button>
@@ -711,8 +711,8 @@ export default function NestedDrawers() {
         </div>
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--spacing-6)', marginBlockStart: 'var(--spacing-8)' }}>
           <div style={{ display: 'grid', gap: 'var(--spacing-1)', minWidth: 0 }}>
-            <Text size={2} style={{ color: 'var(--label-secondary)' }}>Ship to</Text>
-            <Text size={3}>{address.street}, {address.city}</Text>
+            <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>Ship to</Text>
+            <Text textStyle='body'>{address.street}, {address.city}</Text>
           </div>
           <Drawer>
             <DrawerTrigger asChild>
@@ -720,14 +720,14 @@ export default function NestedDrawers() {
             </DrawerTrigger>
             <DrawerContent aria-labelledby={addressTitleId} style={{ width: 360 }}>
               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--spacing-8)' }}>
-                <Heading id={addressTitleId} as='h3' size={4} fontWeight={600}>Shipping address</Heading>
+                <Heading id={addressTitleId} as='h3' textStyle='title'>Shipping address</Heading>
                 <DrawerClose asChild>
                   <Button
                     square
                     aria-label='Close'
                     variant='secondary'
                     appearance='ghost'
-                    style={{ flexShrink: 0, '--button-height': '24px', '--button-br-ratio': 0.5 } as CSSProperties}
+                    style={{ flexShrink: 0, '--button-size': '24px', '--button-br-ratio': 0.5 } as CSSProperties}
                   >
                     <Icon size='xs'><XIcon strokeWidth={2.5} /></Icon>
                   </Button>
@@ -796,14 +796,14 @@ export default function DrawerFromTheStartSide() {
         </DrawerTrigger>
         <DrawerContent dir={dir} aria-labelledby={titleId} style={{ height: '100%', width: 280 }}>
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--spacing-8)' }}>
-            <Heading id={titleId} as='h2' size={4} fontWeight={600}>{section.title}</Heading>
+            <Heading id={titleId} as='h2' textStyle='title'>{section.title}</Heading>
             <DrawerClose asChild>
               <Button
                 square
                 aria-label='Close'
                 variant='secondary'
                 appearance='ghost'
-                style={{ flexShrink: 0, '--button-height': '24px', '--button-br-ratio': 0.5 } as CSSProperties}
+                style={{ flexShrink: 0, '--button-size': '24px', '--button-br-ratio': 0.5 } as CSSProperties}
               >
                 <Icon size='xs'><XIcon strokeWidth={2.5} /></Icon>
               </Button>

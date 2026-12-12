@@ -43,7 +43,7 @@ export default function BasicUsage() {
 ## Variants
 
 - Selection: one value, or an array with `multiple`
-- Size: `xs`, `sm`, `md`, `lg`, `xl`
+- Size: `sm`, `md`, `lg`
 - Content: plain text, or markup with `label` for typeahead
 
 ## Related Docs

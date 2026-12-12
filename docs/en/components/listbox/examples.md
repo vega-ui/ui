@@ -23,7 +23,7 @@ export default function VisibleLabel() {
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--spacing-3)', width: '100%', maxWidth: 280 }}>
-      <Text id={labelId} size={3} fontWeight={500}>Default project view</Text>
+      <Text id={labelId} textStyle='label-lg'>Default project view</Text>
       <Listbox aria-labelledby={labelId} defaultValue='board' style={{ border: '1px solid var(--separator-opaque)' }}>
         {layouts.map((layout) => (
           <ListboxOption key={layout.value} value={layout.value}>
@@ -67,7 +67,7 @@ export default function ValueWithAReset() {
           </ListboxOption>
         ))}
       </Listbox>
-      <Text size={3} style={{ fontFamily: current?.family, minHeight: 'calc(var(--line-height-3) * 2)' }}>
+      <Text textStyle='body' style={{ fontFamily: current?.family, minHeight: 'calc(var(--text-body-line-height) * 2)' }}>
         The quick brown fox jumps over the lazy dog.
       </Text>
       <Button size='sm' variant='secondary' appearance='ghost' style={{ alignSelf: 'flex-end' }} disabled={font === null} onClick={() => setFont(null)}>
@@ -112,7 +112,7 @@ export default function SeveralChoices() {
         ))}
       </Listbox>
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--spacing-4)' }}>
-        <Text size={2} style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>
+        <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>
           {selected.length} selected · +${total.toFixed(2)}
         </Text>
         <Button size='sm' variant='secondary' appearance='ghost' disabled={selected.length === 0} onClick={() => setSelected([])}>
@@ -160,7 +160,7 @@ export default function ListboxInForm() {
       onReset={onReset}
       style={{ display: 'flex', flexDirection: 'column', gap: 'var(--spacing-3)', width: '100%', maxWidth: 320 }}
     >
-      <Text id={labelId} size={3} fontWeight={500}>Notify me about new orders by</Text>
+      <Text id={labelId} textStyle='label-lg'>Notify me about new orders by</Text>
       <Listbox aria-labelledby={labelId} multiple value={channels} onChangeValue={setChannels} style={{ border: '1px solid var(--separator-opaque)' }}>
         <ListboxHiddenSelect name='channel' />
         <ListboxOption value='email'>Email</ListboxOption>
@@ -173,7 +173,7 @@ export default function ListboxInForm() {
         <Button type='submit'>Save</Button>
       </div>
       {submitted && (
-        <Text size={2} role='status' style={{ color: 'var(--label-secondary)', marginBlockStart: 'var(--spacing-4)' }}>
+        <Text textStyle='body-sm' role='status' style={{ color: 'var(--label-secondary)', marginBlockStart: 'var(--spacing-4)' }}>
           Saved channels: {submitted}
         </Text>
       )}
@@ -230,10 +230,8 @@ export default function GroupsAndAScrollingList() {
       {countries.map((country) => (
         <ListboxGroup key={country.name} aria-labelledby={`${id}-${country.name}`}>
           <Text
-            id={`${id}-${country.name}`}
-            size={2}
-            fontWeight={600}
-            style={{ paddingInline: 'var(--spacing-10)', paddingBlockStart: 'var(--spacing-4)', color: 'var(--label-secondary)' }}
+            id={`${id}-${country.name}`} textStyle='label'
+            style={{ fontWeight: 600, paddingInline: 'var(--spacing-10)', paddingBlockStart: 'var(--spacing-4)', color: 'var(--label-secondary)' }}
           >
             {country.name}
           </Text>
@@ -287,7 +285,7 @@ export default function ExplainAnEmptyRequiredChoice() {
 
   return (
     <form onSubmit={onSubmit} style={{ display: 'flex', flexDirection: 'column', gap: 'var(--spacing-3)', width: '100%', maxWidth: 320 }}>
-      <Text id={`${id}-label`} size={3} fontWeight={500}>Workspace plan</Text>
+      <Text id={`${id}-label`} textStyle='label-lg'>Workspace plan</Text>
       <Listbox
         aria-labelledby={`${id}-label`}
         aria-invalid={invalid}
@@ -303,7 +301,7 @@ export default function ExplainAnEmptyRequiredChoice() {
       {invalid && <HelperText id={errorId} invalid>Choose a plan to create the workspace.</HelperText>}
       <Button type='submit' style={{ alignSelf: 'flex-end', marginBlockStart: 'var(--spacing-9)' }}>Create workspace</Button>
       {done && (
-        <Text size={2} role='status' style={{ color: 'var(--label-secondary)', marginBlockStart: 'var(--spacing-4)' }}>
+        <Text textStyle='body-sm' role='status' style={{ color: 'var(--label-secondary)', marginBlockStart: 'var(--spacing-4)' }}>
           Workspace created on the {plan} plan.
         </Text>
       )}
@@ -337,7 +335,7 @@ export default function DisabledOptions() {
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--spacing-3)', width: '100%', maxWidth: 280 }}>
-      <Text id={id} size={3} fontWeight={500}>Size</Text>
+      <Text id={id} textStyle='label-lg'>Size</Text>
       <Listbox aria-labelledby={id} defaultValue='m' style={{ border: '1px solid var(--separator-opaque)' }}>
         {sizes.map((size) => (
           <ListboxOption key={size.value} value={size.value} disabled={size.stock === 0}>
@@ -469,7 +467,7 @@ export default function ManyOptions() {
           </ListboxOption>
         ))}
       </Listbox>
-      <Text size={2} style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>{build === null ? 'No build selected.' : `Build ${build} will be deployed to staging.`}</Text>
+      <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>{build === null ? 'No build selected.' : `Build ${build} will be deployed to staging.`}</Text>
     </div>
   );
 }
@@ -523,9 +521,9 @@ export default function FilteredOptions() {
         ))}
       </Listbox>
       {matches.length === 0 && (
-        <Text size={2} role='status' style={{ color: 'var(--label-secondary)' }}>No labels match “{query}”.</Text>
+        <Text textStyle='body-sm' role='status' style={{ color: 'var(--label-secondary)' }}>No labels match “{query}”.</Text>
       )}
-      <Text size={2} style={{ color: 'var(--label-secondary)' }}>Selected: {selected.join(', ') || 'none'}</Text>
+      <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>Selected: {selected.join(', ') || 'none'}</Text>
     </div>
   );
 }

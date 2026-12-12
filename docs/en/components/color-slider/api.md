@@ -6,9 +6,9 @@
 | Prop | Type | Default | Required | Description |
 | --- | --- | --- | --- | --- |
 | `channel` | `ColorChannel` | — | Yes | The channel the slider changes: `hue` in degrees, `saturation`, `brightness` and `alpha` in percent, `red`, `green` and `blue` from `0` to `255`. The native input reports the channel in these units. |
-| `size` | `SliderSize` | — | No | Visual size of the slider. |
 | `ref` | `Ref<HTMLDivElement>` | — | No | Ref to the root element. |
 | `disabled` | `boolean` | — | No | Disables all thumbs. |
+| `size` | `SliderSize` | — | No | Visual size of the slider. |
 | `orientation` | `SliderOrientation` | — | No | `'horizontal'` (default) or `'vertical'`, which grows from the bottom. |
 | `name` | `string` | — | No | Form field name of the thumbs, unless a thumb sets its own. |
 | `value` | `string` | — | No | Controlled color: a lowercase `#rrggbb`, like a native `<input type="color">`; `#rrggbbaa` with `alpha`, where a native input gives `color(srgb r g b / a)`; or `color(display-p3 r g b)` with `colorSpace="display-p3"`; `''` for no color. Ignored inside a `ColorPicker` or `ColorField`, whose color the part changes. |
@@ -104,13 +104,13 @@ export default function OverlayOpacity() {
       >
         <div style={{ position: 'absolute', inset: 0, background: scrim }} />
         <div style={{ position: 'relative', padding: 'var(--spacing-4) var(--spacing-8)', borderRadius: 'var(--radius-3)', background: 'var(--background-color)' }}>
-          <Text size={2} fontWeight={600}>Dialog</Text>
+          <Text textStyle='label' style={{ fontWeight: 600 }}>Dialog</Text>
         </div>
       </div>
       <div style={{ display: 'grid', gap: 'var(--spacing-3)' }}>
         <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', gap: 'var(--spacing-6)' }}>
           <Label htmlFor='overlay-opacity'>Overlay opacity</Label>
-          <Text size={3} aria-hidden style={{ fontVariantNumeric: 'tabular-nums' }}>{opacity}%</Text>
+          <Text textStyle='body' aria-hidden style={{ fontVariantNumeric: 'tabular-nums' }}>{opacity}%</Text>
         </div>
         <ColorSlider channel='alpha' alpha value={scrim} onChangeValue={setScrim}>
           <ColorSliderTrack />
@@ -122,7 +122,7 @@ export default function OverlayOpacity() {
       </div>
       <div role='group' aria-label='Overlay presets' style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--spacing-3)' }}>
         {PRESETS.map((preset) => (
-          <Button key={preset.label} size='xs' variant='secondary' appearance='ghost' onClick={() => setScrim(preset.value)}>{preset.label}</Button>
+          <Button key={preset.label} size='sm' variant='secondary' appearance='ghost' onClick={() => setScrim(preset.value)}>{preset.label}</Button>
         ))}
       </div>
     </div>

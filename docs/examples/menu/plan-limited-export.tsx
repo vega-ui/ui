@@ -13,7 +13,7 @@ export default function PlanLimitedExport() {
         <Separator />
         <MenuItem disabled>
           Publish to web
-          <Badge size='xs' variant='info' appearance='ghost' style={{ marginInlineStart: 'auto' }}>Business plan</Badge>
+          <Badge variant='info' appearance='ghost' style={{ marginInlineStart: 'auto' }}>Business plan</Badge>
         </MenuItem>
       </MenuContent>
     </Menu>

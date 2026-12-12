@@ -53,8 +53,8 @@ export default function ViewSwitcher() {
   return (
     <div style={{ display: 'grid', gap: 'var(--spacing-6)', boxSizing: 'border-box', width: '100%', maxWidth: 440 }}>
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--spacing-4)', flexWrap: 'wrap' }}>
-        <Text size={4} fontWeight={600}>Launch plan</Text>
-        <ToggleGroup aria-label='View' size='xs' value={view} onChangeValue={setView}>
+        <Text textStyle='title'>Launch plan</Text>
+        <ToggleGroup aria-label='View' size='sm' value={view} onChangeValue={setView}>
           {views.map((item) => (
             <ToggleGroupToggle key={item.value} value={item.value}>
               <Icon size='xs'>{item.icon}</Icon>
@@ -73,7 +73,7 @@ export default function ViewSwitcher() {
           borderRadius: 'var(--radius-5)',
         }}
       >
-        <Text size={2} style={{ color: 'var(--label-secondary)', textAlign: 'center' }}>{current.summary}</Text>
+        <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)', textAlign: 'center' }}>{current.summary}</Text>
       </div>
     </div>
   );

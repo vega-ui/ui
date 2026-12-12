@@ -8,7 +8,7 @@
 
 | Переменная | Где используется | Назначение |
 | --- | --- | --- |
-| `--button-height` | `MonthFieldTrigger` | Выравнивает триггер по высоте поля. |
+| `--button-size` | `MonthFieldTrigger` | Выравнивает триггер по высоте поля. |
 | `--button-color` | `MonthFieldTrigger` | Цвет иконки триггера. |
 | `--button-background-color-hover` | `MonthFieldTrigger` | Фон триггера при наведении. |
 | `--button-color-hover` | `MonthFieldTrigger` | Цвет иконки триггера при наведении. |

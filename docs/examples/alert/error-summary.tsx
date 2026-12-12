@@ -51,7 +51,7 @@ export default function ErrorSummary() {
             <ul style={{ margin: 0, paddingInlineStart: 'var(--spacing-9)' }}>
               {messages.map(([field, message]) => (
                 <li key={field}>
-                  <Text size={2}>
+                  <Text textStyle='body-sm'>
                     <a href={`#order-${field}`} onClick={(event) => focusField(event, `order-${field}`)} style={{ color: 'inherit' }}>{message}</a>
                   </Text>
                 </li>
@@ -92,7 +92,7 @@ export default function ErrorSummary() {
       </div>
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--spacing-6)', alignItems: 'center' }}>
         <Button type='submit'>Continue to payment</Button>
-        <Text size={2} role='status' style={{ color: 'var(--label-secondary)' }}>{submitted && messages.length === 0 ? 'Order details are valid.' : ''}</Text>
+        <Text textStyle='body-sm' role='status' style={{ color: 'var(--label-secondary)' }}>{submitted && messages.length === 0 ? 'Order details are valid.' : ''}</Text>
       </div>
     </form>
   );

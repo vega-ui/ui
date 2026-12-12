@@ -8,7 +8,7 @@
 
 | Variable | Used By | Purpose |
 | --- | --- | --- |
-| `--button-height` | `DateRangeFieldTrigger` | Keeps the trigger aligned with input height. |
+| `--button-size` | `DateRangeFieldTrigger` | Keeps the trigger aligned with input height. |
 | `--button-color` | `DateRangeFieldTrigger` | Trigger icon color. |
 | `--button-background-color-hover` | `DateRangeFieldTrigger` | Hover background for the trigger. |
 | `--button-color-hover` | `DateRangeFieldTrigger` | Trigger icon color on hover. |
@@ -52,7 +52,7 @@
 <!-- example: date-range-field/styling-examples.css -->
 ```css
 .compactRangeTrigger {
-  --button-height: 32px;
+  --button-size: 32px;
 }
 ```
 <!-- /example -->

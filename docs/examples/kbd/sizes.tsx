@@ -3,14 +3,14 @@ import { Heading, Kbd, Text } from '@vega-ui/react';
 export default function Sizes() {
   return (
     <div style={{ display: 'grid', gap: 'var(--spacing-6)' }}>
-      <Text size={2}>
+      <Text textStyle='body-sm'>
         Default size inside small text: <Kbd>Esc</Kbd>
       </Text>
-      <Text size={2}>
-        Matched to the text: <Kbd size={2}>Esc</Kbd>
+      <Text textStyle='body-sm'>
+        Matched to the text: <Kbd textStyle='body-sm'>Esc</Kbd>
       </Text>
-      <Heading as='h3' size={6}>
-        Press <Kbd size={6}>Tab</Kbd> to move on
+      <Heading as='h3' textStyle='heading-sm'>
+        Press <Kbd textStyle='heading-sm'>Tab</Kbd> to move on
       </Heading>
     </div>
   );

@@ -41,7 +41,7 @@ export default function StalePageHintAfterFilterChange() {
           <TextFieldInput id={fieldId} type='search' value={query} onChange={(event) => setQuery(event.target.value)} placeholder='Try “ber”' />
         </TextField>
       </div>
-      <Text size={2} style={{ color: 'var(--label-secondary)' }}>
+      <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>
         {visible.length > 0 ? visible.join(', ') : 'No customers match this filter.'}
       </Text>
       <div style={{ display: 'grid', justifyItems: 'center', gap: 'var(--spacing-4)' }}>

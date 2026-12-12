@@ -31,18 +31,14 @@ export default function ValueLabelOnThumb() {
               justifyContent: 'center',
             }}
           >
-            <Text
-              size={1}
-              fontWeight={600}
-              style={{
-                paddingBlock: 'var(--spacing-1)',
+            <Text textStyle='label-sm'
+              style={{ fontWeight: 600, paddingBlock: 'var(--spacing-1)',
                 paddingInline: 'var(--spacing-3)',
                 borderRadius: 'var(--radius-2)',
                 color: 'var(--color-white)',
                 background: 'var(--color-primary-500)',
                 fontVariantNumeric: 'tabular-nums',
-                whiteSpace: 'nowrap',
-              }}
+                whiteSpace: 'nowrap', }}
             >
               {volume}
             </Text>

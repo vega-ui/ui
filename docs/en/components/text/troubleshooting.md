@@ -55,4 +55,4 @@ Low-contrast overrides were applied through inline styles or custom variables.
 
 ### Fix
 
-Prefer semantic theme tokens and retest contrast when overriding `--t-color`.
+Prefer semantic theme tokens and retest contrast when overriding `color`.

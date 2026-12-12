@@ -8,12 +8,12 @@
 
 | Variable | Used By | Purpose |
 | --- | --- | --- |
-| `--meter-height` | `Meter`, `MeterTrack` | Bar thickness. |
+| `--meter-size` | `Meter`, `MeterTrack` | Bar thickness. |
 | `--meter-value` | `MeterTrack` | Current value. |
 | `--meter-max` | `MeterTrack` | Maximum range. |
 | `--meter-track-color` | `MeterTrack` | Current fill color. |
 | `--meter-br-ratio` | `Meter` | Radius ratio of the bar. |
-| `--meter-track-height` | `MeterTrack` | Fill thickness, defaults to the bar height. |
+| `--meter-track-size` | `MeterTrack` | Fill thickness, defaults to the bar height. |
 | `--meter-track-br-ratio` | `MeterTrack` | Radius ratio of the fill. |
 | `--meter-track-even-less-good-color` | `Meter` | Fill color when the value is in the worst range. |
 
@@ -33,7 +33,7 @@
 <!-- example: meter/examples.css -->
 ```css
 .compactMeter {
-  --meter-height: 4px;
+  --meter-size: 4px;
 }
 ```
 <!-- /example -->

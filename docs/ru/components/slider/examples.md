@@ -105,7 +105,7 @@ export default function ControlledBrightness() {
       <div style={{ display: 'grid', gap: 'var(--spacing-3)' }}>
         <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', gap: 'var(--spacing-6)' }}>
           <Label htmlFor='screen-brightness'>Screen brightness</Label>
-          <Text size={3} aria-hidden style={{ fontVariantNumeric: 'tabular-nums' }}>{brightness}%</Text>
+          <Text textStyle='body' aria-hidden style={{ fontVariantNumeric: 'tabular-nums' }}>{brightness}%</Text>
         </div>
         <Slider value={brightness} onChangeValue={setBrightness}>
           <SliderTrack>
@@ -173,7 +173,7 @@ export default function ControlledRange() {
     <div style={{ display: 'grid', gap: 'var(--spacing-6)', width: '100%', maxWidth: 400 }}>
       <Fieldset>
         <FieldsetLegend style={{ marginBlockEnd: 'var(--spacing-5)' }}>Price</FieldsetLegend>
-        <Text size={3} aria-hidden style={{ fontVariantNumeric: 'tabular-nums' }}>{currency.format(price[0])} – {currency.format(price[1])}</Text>
+        <Text textStyle='body' aria-hidden style={{ fontVariantNumeric: 'tabular-nums' }}>{currency.format(price[0])} – {currency.format(price[1])}</Text>
         <Slider min={0} max={600} step={10} minStepsBetweenThumbs={5} value={price} onChangeValue={setPrice}>
           <SliderTrack>
             <SliderRange />
@@ -188,7 +188,7 @@ export default function ControlledRange() {
           </SliderThumb>
         </Slider>
       </Fieldset>
-      <Text size={2} aria-live='polite' style={{ color: 'var(--label-secondary)' }}>
+      <Text textStyle='body-sm' aria-live='polite' style={{ color: 'var(--label-secondary)' }}>
         {matching.length} of {products.length} products{matching.length > 0 ? `: ${matching.map((product) => product.name).join(', ')}` : ''}
       </Text>
     </div>
@@ -243,7 +243,7 @@ export default function AnyNumberOfThumbs() {
           </SliderThumb>
         ))}
       </Slider>
-      <Text size={2} style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>
+      <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>
         {limits.map((limit, index) => `${tierNames[index]}: up to ${limit.toLocaleString('en-US')}`).join(' · ')}
       </Text>
       <div style={{ display: 'flex', gap: 'var(--spacing-4)' }}>
@@ -324,7 +324,7 @@ export default function NativeFormValue() {
           <Button type='submit'>Save campaign</Button>
           <Button type='reset' variant='secondary' appearance='ghost'>Reset</Button>
         </div>
-        <Text size={2} aria-live='polite' style={{ color: 'var(--label-secondary)' }}>{result}</Text>
+        <Text textStyle='body-sm' aria-live='polite' style={{ color: 'var(--label-secondary)' }}>{result}</Text>
       </div>
     </form>
   );
@@ -366,9 +366,9 @@ export default function VerticalSlider() {
             <SliderThumbIndicator />
           </SliderThumb>
         </Slider>
-        <Text size={1} fontWeight={600} style={{ fontVariantNumeric: 'tabular-nums' }}>{level}%</Text>
+        <Text textStyle='label-sm' style={{ fontWeight: 600, fontVariantNumeric: 'tabular-nums' }}>{level}%</Text>
       </div>
-      <Text size={2} style={{ maxWidth: 220, color: 'var(--label-secondary)' }}>
+      <Text textStyle='body-sm' style={{ maxWidth: 220, color: 'var(--label-secondary)' }}>
         A vertical slider needs an explicit height. Arrow Up and Arrow Right raise the value, Page Up and Page Down jump by a tenth.
       </Text>
     </div>
@@ -467,7 +467,7 @@ export default function ValueOutsidePolicyHint() {
     <div style={{ display: 'grid', gap: 'var(--spacing-3)', width: '100%', maxWidth: 400 }}>
       <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', gap: 'var(--spacing-6)' }}>
         <Label htmlFor='cpu-limit'>CPU limit</Label>
-        <Text size={3} aria-hidden style={{ fontVariantNumeric: 'tabular-nums' }}>{cpu}%</Text>
+        <Text textStyle='body' aria-hidden style={{ fontVariantNumeric: 'tabular-nums' }}>{cpu}%</Text>
       </div>
       <Slider name='cpu-limit' value={cpu} onChangeValue={setCpu}>
         <SliderTrack>
@@ -591,7 +591,7 @@ export default function FreePrecisionStep() {
     <div style={{ display: 'grid', gap: 'var(--spacing-3)', width: '100%', maxWidth: 400 }}>
       <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', gap: 'var(--spacing-6)' }}>
         <Label htmlFor='overlay-opacity'>Overlay opacity</Label>
-        <Text size={3} aria-hidden style={{ fontVariantNumeric: 'tabular-nums' }}>{opacity.toFixed(3)}</Text>
+        <Text textStyle='body' aria-hidden style={{ fontVariantNumeric: 'tabular-nums' }}>{opacity.toFixed(3)}</Text>
       </div>
       <Slider min={0} max={1} step='any' name='overlay-opacity' value={opacity} onChangeValue={setOpacity}>
         <SliderTrack>
@@ -726,7 +726,7 @@ export default function VerticalGroupNegativeRange() {
               <SliderThumbIndicator />
             </SliderThumb>
           </Slider>
-          <Text size={1} fontWeight={600}>{band}</Text>
+          <Text textStyle='label-sm' style={{ fontWeight: 600 }}>{band}</Text>
         </div>
       ))}
     </div>

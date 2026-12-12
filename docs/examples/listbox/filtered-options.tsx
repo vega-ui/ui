@@ -39,9 +39,9 @@ export default function FilteredOptions() {
         ))}
       </Listbox>
       {matches.length === 0 && (
-        <Text size={2} role='status' style={{ color: 'var(--label-secondary)' }}>No labels match “{query}”.</Text>
+        <Text textStyle='body-sm' role='status' style={{ color: 'var(--label-secondary)' }}>No labels match “{query}”.</Text>
       )}
-      <Text size={2} style={{ color: 'var(--label-secondary)' }}>Selected: {selected.join(', ') || 'none'}</Text>
+      <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>Selected: {selected.join(', ') || 'none'}</Text>
     </div>
   );
 }

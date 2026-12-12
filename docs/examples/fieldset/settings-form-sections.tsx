@@ -62,7 +62,7 @@ export default function SettingsFormSections() {
         <Button type='submit'>Save settings</Button>
         <Button type='reset' variant='secondary' appearance='ghost'>Discard changes</Button>
       </div>
-      <Text size={2} role='status' style={{ whiteSpace: 'pre-wrap', overflowWrap: 'anywhere', fontFamily: 'monospace', color: 'var(--label-secondary)' }}>{payload}</Text>
+      <Text textStyle='body-sm' role='status' style={{ whiteSpace: 'pre-wrap', overflowWrap: 'anywhere', fontFamily: 'monospace', color: 'var(--label-secondary)' }}>{payload}</Text>
     </form>
   );
 }

@@ -41,7 +41,7 @@ export default function SettingsForm() {
         </Skeleton>
       </div>
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--spacing-8)' }}>
-        <Text size={2} role='status' style={{ color: 'var(--label-secondary)' }}>{saved}</Text>
+        <Text textStyle='body-sm' role='status' style={{ color: 'var(--label-secondary)' }}>{saved}</Text>
         <Skeleton asChild loading={loading}>
           <Button type='submit'>Save changes</Button>
         </Skeleton>

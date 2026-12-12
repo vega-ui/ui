@@ -22,7 +22,7 @@ export default function SidebarNavigation() {
   const link = (href: string, label: string) => (
     <Button
       asChild
-      size='xs'
+      size='sm'
       variant='secondary'
       appearance={href === current ? 'ghost' : 'transparent'}
       style={{ justifyContent: 'flex-start', width: '100%' }}
@@ -38,7 +38,7 @@ export default function SidebarNavigation() {
           <li key={section.title}>
             <Collapsible defaultOpen>
               <CollapsibleTrigger asChild>
-                <Button size='xs' variant='secondary' appearance='transparent' className='sidebarSection' style={{ justifyContent: 'flex-start', width: '100%' }}>
+                <Button size='sm' variant='secondary' appearance='transparent' className='sidebarSection' style={{ justifyContent: 'flex-start', width: '100%' }}>
                   <Icon width='1em' height='1em' className='directionalIcon'><ChevronRightIcon /></Icon>
                   {section.title}
                 </Button>

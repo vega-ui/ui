@@ -35,7 +35,7 @@ export default function ExpandAll() {
   return (
     <div style={{ display: 'grid', gap: 'var(--spacing-4)', width: '100%', maxWidth: 560 }}>
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--spacing-6)' }}>
-        <Text size={2} style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>
+        <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>
           {expanded.length} of {sections.length} sections open
         </Text>
         <Button size='sm' variant='secondary' appearance='ghost' onClick={toggleAll}>
@@ -52,7 +52,7 @@ export default function ExpandAll() {
               </AccordionTrigger>
             </AccordionHeader>
             <AccordionContent>
-              <Text size={3}>{section.body}</Text>
+              <Text textStyle='body'>{section.body}</Text>
             </AccordionContent>
             {index < sections.length - 1 && <Separator />}
           </AccordionItem>

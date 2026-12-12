@@ -65,7 +65,7 @@ export default function MinimalComposition() {
 
 - One pressed item (default), with a `string | null` value, or each item by itself with `multiple` and a `string[]` value
 - Uncontrolled through `defaultValue`, or controlled through `value` and `onChangeValue`
-- Sizes through `size`: `xs`, `sm`, `md`, `lg`, `xl`, as in `Button`; `size` on an item overrides it
+- Sizes through `size`: `sm`, `md`, `lg`, as in `Button`; `size` on an item overrides it
 - Disabled through `disabled` on the group for all its items, or on an item for that item only
 - Items with text, an icon and text, or an icon alone with `square` and an `aria-label`
 

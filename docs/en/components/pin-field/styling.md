@@ -8,14 +8,14 @@
 
 | Variable | Used By | Purpose |
 | --- | --- | --- |
-| `--input-height` | slot | slot size baseline |
+| `--input-size` | slot | slot size baseline |
 | `--input-br-ratio` | slot | slot radius ratio |
 | `--fills-tertiary` | slot | default slot surface |
 | `--fills-tertiary-hover` | slot | hover slot surface |
 | `--color-primary-500` | slot active | active outline |
 | `--color-error` | slot error | error outline |
 | `--separator-opaque` | separator | group divider color |
-| `--cursor-height` | `PinFieldSlot` | Height of the caret in the active slot. |
+| `--cursor-size` | `PinFieldSlot` | Height of the caret in the active slot. |
 | `--pin-field-slot-outline-color` | `PinFieldSlot` | Outline of the slots. The root sets it to `--color-error` while `PinFieldInput` has `aria-invalid='true'` or matches `:user-invalid` or `[data-user-edited]:invalid`. |
 
 ## Part-Level Variables

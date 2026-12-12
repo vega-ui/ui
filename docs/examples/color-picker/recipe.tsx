@@ -70,7 +70,7 @@ export default function Recipe() {
         hueLabel='Hue'
         alphaLabel='Opacity'
       />
-      <Text size={2} style={{ color: 'var(--label-secondary)' }}>
+      <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>
         Highlight: <code>{color}</code>
       </Text>
     </div>

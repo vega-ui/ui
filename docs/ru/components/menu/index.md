@@ -162,7 +162,7 @@ export default function Recipe() {
 
 - Неконтролируемое через `defaultOpen` или [контролируемое](../../glossary.md#контролируемый-controlled) через `open` и `onChangeOpen`
 - Расположение через `placement`: сторона (`top`, `right`, `bottom`, `left`) с необязательным `-start` или `-end`; по умолчанию `bottom-start`
-- Размеры через `size`: `xs`, `sm`, `md`, `lg`, `xl`
+- Размеры через `size`: `sm`, `md`, `lg`
 - Обычные пункты с действием, пункты-флажки, группы радиопунктов и пункты-ссылки через `asChild`
 - Вложенные меню через `MenuSubmenu` и `MenuSubmenuTrigger` любой глубины
 

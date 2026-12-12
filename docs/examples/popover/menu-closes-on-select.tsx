@@ -36,7 +36,7 @@ export default function MenuClosesOnSelect() {
           </div>
         </PopoverContent>
       </Popover>
-      <Text size={2} style={{ minHeight: '1lh', color: 'var(--label-secondary)' }}>{last ? `Last action: ${last}` : ''}</Text>
+      <Text textStyle='body-sm' style={{ minHeight: '1lh', color: 'var(--label-secondary)' }}>{last ? `Last action: ${last}` : ''}</Text>
     </div>
   );
 }

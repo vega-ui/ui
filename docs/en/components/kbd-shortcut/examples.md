@@ -22,7 +22,7 @@ const shortcuts = [
 export default function ShortcutsList() {
   return (
     <section aria-labelledby='editor-shortcuts-title' style={{ display: 'grid', gap: 'var(--spacing-6)', width: '100%', maxWidth: 400 }}>
-      <Heading as='h3' size={4} fontWeight={600} id='editor-shortcuts-title'>Editor shortcuts</Heading>
+      <Heading as='h3' textStyle='title' id='editor-shortcuts-title'>Editor shortcuts</Heading>
       <dl style={{ display: 'grid', margin: 0 }}>
         {shortcuts.map((shortcut, index) => (
           <div
@@ -36,11 +36,11 @@ export default function ShortcutsList() {
               borderBlockStart: index === 0 ? 'none' : '1px solid var(--separator-opaque)',
             }}
           >
-            <Text asChild size={3}>
+            <Text asChild textStyle='body'>
               <dt>{shortcut.command}</dt>
             </Text>
             <dd style={{ margin: 0 }}>
-              <KbdShortcut size={2}>
+              <KbdShortcut textStyle='body-sm'>
                 {shortcut.keys.map((key, keyIndex) => (
                   <Fragment key={key}>
                     {keyIndex > 0 && '+'}
@@ -92,7 +92,7 @@ export default function MenuItemShortcut() {
               onClick={() => setStatus(`${command.label} ran`)}
             >
               {command.label}
-              <KbdShortcut size={2} aria-hidden='true' style={{ marginInlineStart: 'auto' }}>
+              <KbdShortcut textStyle='body-sm' aria-hidden='true' style={{ marginInlineStart: 'auto' }}>
                 {command.keys.map((key, index) => (
                   <Fragment key={key}>
                     {index > 0 && '+'}
@@ -106,7 +106,7 @@ export default function MenuItemShortcut() {
           <MenuItem onClick={() => setStatus('Settings opened')}>Settings</MenuItem>
         </MenuContent>
       </Menu>
-      <Text size={2} role='status' style={{ color: 'var(--label-secondary)' }}>{status}</Text>
+      <Text textStyle='body-sm' role='status' style={{ color: 'var(--label-secondary)' }}>{status}</Text>
     </div>
   );
 }
@@ -140,11 +140,11 @@ export default function SymbolNames() {
     <dl style={{ display: 'grid', gap: 'var(--spacing-6)', width: '100%', maxWidth: 400, margin: 0 }}>
       {shortcuts.map((shortcut) => (
         <div key={shortcut.command} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--spacing-8)' }}>
-          <Text asChild size={3}>
+          <Text asChild textStyle='body'>
             <dt>{shortcut.command}</dt>
           </Text>
           <dd style={{ margin: 0 }}>
-            <KbdShortcut size={2}>
+            <KbdShortcut textStyle='body-sm'>
               {shortcut.keys.map((key) => {
                 const name = keyNames[key];
                 if (name === undefined) return <Kbd key={key}>{key}</Kbd>;

@@ -185,7 +185,7 @@ Typical composition:
 
 ## Variants
 
-- Size: `xs`, `sm`, `md`, `lg`, `xl` on the root for the options and the list corners; the field takes its own `size` on `TextField`
+- Size: `sm`, `md`, `lg` on the root for the options and the list corners; the field takes its own `size` on `TextField`
 - Autocomplete: `list` (default) when the app filters by the text, `none` when the options do not depend on it, `both` to complete the text inline as well, `inline` to complete it without opening the list while typing
 - Text: uncontrolled, or controlled with `value` and `onChange` on `ComboboxInput`
 - Value: [controlled](../../glossary.md#controlled) with `value` or [uncontrolled](../../glossary.md#uncontrolled) with `defaultValue` on `Combobox`

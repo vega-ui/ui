@@ -2,10 +2,10 @@
     --meter-stack-segment-value: 0;
     --meter-stack-segment-color: var(--color-primary-500);
 
-    width: calc(var(--meter-stack-segment-value) / (var(--meter-stack-max) - var(--meter-stack-min)) * 100%);
+    inline-size: calc(var(--meter-stack-segment-value) / (var(--meter-stack-max) - var(--meter-stack-min)) * 100%);
     background-color: var(--meter-stack-segment-color);
-    height: 100%;
-    transition: width var(--transition-state-delay) ease,
+    block-size: 100%;
+    transition: inline-size var(--transition-state-delay) ease,
                 background-color var(--transition-state-delay) ease;
 }
 

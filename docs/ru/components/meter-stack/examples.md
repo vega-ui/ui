@@ -27,8 +27,8 @@ export default function StorageBreakdown() {
     <div style={{ display: 'grid', gap: 'var(--spacing-8)', width: '100%' }}>
       <div style={{ display: 'grid', gap: 'var(--spacing-3)' }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: 'var(--spacing-8)' }}>
-          <Text id={titleId} size={2} fontWeight={500}>iPhone storage</Text>
-          <Text size={2} style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>{used} GB of {capacity} GB used</Text>
+          <Text id={titleId} textStyle='label'>iPhone storage</Text>
+          <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>{used} GB of {capacity} GB used</Text>
         </div>
         <MeterStack max={capacity} aria-labelledby={titleId}>
           {categories.map((category) => (
@@ -46,8 +46,8 @@ export default function StorageBreakdown() {
         {categories.map((category) => (
           <li key={category.id} style={{ display: 'flex', alignItems: 'center', gap: 'var(--spacing-3)' }}>
             <span aria-hidden='true' style={{ flexShrink: 0, width: 8, height: 8, borderRadius: '50%', background: category.color }} />
-            <Text size={2}>{category.label}</Text>
-            <Text size={2} style={{ marginInlineStart: 'auto', color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>{category.gb} GB</Text>
+            <Text textStyle='body-sm'>{category.label}</Text>
+            <Text textStyle='body-sm' style={{ marginInlineStart: 'auto', color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>{category.gb} GB</Text>
           </li>
         ))}
       </ul>
@@ -104,8 +104,8 @@ export default function ServiceHealthByPeriod() {
       </div>
       <div style={{ display: 'grid', gap: 'var(--spacing-3)' }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: 'var(--spacing-8)' }}>
-          <Text id={titleId} size={2} fontWeight={500}>Checkout API</Text>
-          <Text size={2} style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>{uptime}% healthy</Text>
+          <Text id={titleId} textStyle='label'>Checkout API</Text>
+          <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>{uptime}% healthy</Text>
         </div>
         <MeterStack max={total} aria-labelledby={titleId}>
           <MeterStackSegment
@@ -127,7 +127,7 @@ export default function ServiceHealthByPeriod() {
             style={{ '--meter-stack-segment-color': 'var(--color-red-500)' } as CSSProperties}
           />
         </MeterStack>
-        <Text size={2} style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>
+        <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>
           Degraded {degraded} min · Outage {outage} min
         </Text>
       </div>
@@ -244,8 +244,8 @@ export default function RevenueSplitSummary() {
   return (
     <Card size='sm' style={{ display: 'grid', gap: 'var(--spacing-8)', width: '100%' }}>
       <div style={{ display: 'grid', gap: 'var(--spacing-2)' }}>
-        <Heading id={titleId} as='h3' size={4} fontWeight={600}>Q3 revenue by channel</Heading>
-        <Text size={2} style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>{currency.format(total)} total</Text>
+        <Heading id={titleId} as='h3' textStyle='title'>Q3 revenue by channel</Heading>
+        <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>{currency.format(total)} total</Text>
       </div>
       <MeterStack max={total} aria-labelledby={titleId} size='lg'>
         {channels.map((channel) => (
@@ -263,13 +263,13 @@ export default function RevenueSplitSummary() {
           <div key={channel.id} style={{ display: 'contents' }}>
             <dt style={{ display: 'flex', alignItems: 'center', gap: 'var(--spacing-3)' }}>
               <span aria-hidden='true' style={{ flexShrink: 0, width: 8, height: 8, borderRadius: '50%', background: channel.color }} />
-              <Text size={2}>{channel.label}</Text>
+              <Text textStyle='body-sm'>{channel.label}</Text>
             </dt>
             <dd style={{ margin: 0, textAlign: 'end' }}>
-              <Text size={2} style={{ fontVariantNumeric: 'tabular-nums' }}>{currency.format(channel.amount)}</Text>
+              <Text textStyle='body-sm' style={{ fontVariantNumeric: 'tabular-nums' }}>{currency.format(channel.amount)}</Text>
             </dd>
             <dd style={{ margin: 0, textAlign: 'end' }}>
-              <Text size={2} style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>{Math.round((channel.amount / total) * 100)}%</Text>
+              <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>{Math.round((channel.amount / total) * 100)}%</Text>
             </dd>
           </div>
         ))}
@@ -307,8 +307,8 @@ export default function OverloadedQuotaBreakdown() {
     <div style={{ display: 'grid', gap: 'var(--spacing-12)', width: '100%' }}>
       <div style={{ display: 'grid', gap: 'var(--spacing-3)' }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: 'var(--spacing-8)' }}>
-          <Text id={titleId} size={2} fontWeight={500}>Team seats</Text>
-          <Text size={2} style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>{used} of {seats}</Text>
+          <Text id={titleId} textStyle='label'>Team seats</Text>
+          <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>{used} of {seats}</Text>
         </div>
         <MeterStack
           max={seats}
@@ -324,7 +324,7 @@ export default function OverloadedQuotaBreakdown() {
             style={{ '--meter-stack-segment-color': overloaded ? 'var(--color-red-500)' : 'var(--color-green-500)' } as CSSProperties}
           />
         </MeterStack>
-        <Text size={2} style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>
+        <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>
           Admins {admins} · Members {members} · Guests {guests}
         </Text>
         {overloaded && (
@@ -390,7 +390,7 @@ export default function ManySmallSegments() {
   return (
     <div style={{ display: 'grid', gap: 'var(--spacing-8)', width: '100%' }}>
       <div style={{ display: 'grid', gap: 'var(--spacing-3)' }}>
-        <Text id={titleId} size={2} fontWeight={500}>Languages</Text>
+        <Text id={titleId} textStyle='label'>Languages</Text>
         <MeterStack max={total} aria-labelledby={titleId}>
           {segments.map((segment) => (
             <MeterStackSegment
@@ -407,12 +407,12 @@ export default function ManySmallSegments() {
         {segments.map((segment) => (
           <li key={segment.label} style={{ display: 'flex', alignItems: 'center', gap: 'var(--spacing-3)' }}>
             <span aria-hidden='true' style={{ flexShrink: 0, width: 8, height: 8, borderRadius: '50%', background: segment.color }} />
-            <Text size={2}>{segment.label}</Text>
-            <Text size={2} style={{ marginInlineStart: 'auto', color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>{percent(segment.bytes)}</Text>
+            <Text textStyle='body-sm'>{segment.label}</Text>
+            <Text textStyle='body-sm' style={{ marginInlineStart: 'auto', color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>{percent(segment.bytes)}</Text>
           </li>
         ))}
       </ul>
-      <Text size={1} style={{ color: 'var(--label-tertiary)' }}>
+      <Text textStyle='caption' style={{ color: 'var(--label-tertiary)' }}>
         Other: {hidden.map((language) => language.name).join(', ')}
       </Text>
     </div>

@@ -46,7 +46,7 @@ export const TemplateScreen = async ({ locale, params }: { locale: Locale, param
           <ChevronLeft size={16} aria-hidden='true' />
           {t.all}
         </NextLink>
-        <Heading as='h1' fontWeight={600} className={styles.title}>{template.title}</Heading>
+        <Heading as='h1' className={styles.title}>{template.title}</Heading>
         <Text className={styles.description}>{template.description}</Text>
       </header>
 
@@ -54,7 +54,7 @@ export const TemplateScreen = async ({ locale, params }: { locale: Locale, param
 
       <section className={styles.section} aria-labelledby='template-code'>
         <div>
-          <Heading as='h2' id='template-code' fontWeight={600} className={styles.sectionTitle}>{t.code}</Heading>
+          <Heading as='h2' id='template-code' className={styles.sectionTitle}>{t.code}</Heading>
           <Text className={styles.file}>{`docs/examples/templates/${name}.tsx`}</Text>
         </div>
         <div className={styles.code}>
@@ -63,7 +63,7 @@ export const TemplateScreen = async ({ locale, params }: { locale: Locale, param
       </section>
 
       <section className={styles.section} aria-labelledby='template-components'>
-        <Heading as='h2' id='template-components' fontWeight={600} className={styles.sectionTitle}>{t.componentsUsed}</Heading>
+        <Heading as='h2' id='template-components' className={styles.sectionTitle}>{t.componentsUsed}</Heading>
         <ul className={styles.chips}>
           {components.map((component) => (
             <li key={component.slug}>

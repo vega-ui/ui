@@ -76,8 +76,8 @@ export default function InlineEditing() {
         </GridRowGroup>
       </Grid>
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--spacing-4)' }}>
-        <Text size={2} style={{ color: 'var(--label-secondary)' }}>{`Left this month: ${money.format(left)}`}</Text>
-        <Button size='xs' variant='secondary' appearance='ghost' onClick={() => setBudget(initialBudget)}>Reset</Button>
+        <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>{`Left this month: ${money.format(left)}`}</Text>
+        <Button size='sm' variant='secondary' appearance='ghost' onClick={() => setBudget(initialBudget)}>Reset</Button>
       </div>
     </div>
   );

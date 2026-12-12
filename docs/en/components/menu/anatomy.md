@@ -103,13 +103,13 @@ export default function ValidCompositionPatterns() {
         <MenuItem>Full screen</MenuItem>
         <Separator />
         <MenuGroup aria-labelledby={panelsId}>
-          <Text id={panelsId} size={2} fontWeight={500} style={groupHeading}>Panels</Text>
+          <Text id={panelsId} textStyle='label' style={{ ...groupHeading }}>Panels</Text>
           <MenuCheckboxItem defaultChecked>Outline<MenuItemIndicator style={indicatorEnd}><CheckIcon /></MenuItemIndicator></MenuCheckboxItem>
           <MenuCheckboxItem>Comments<MenuItemIndicator style={indicatorEnd}><CheckIcon /></MenuItemIndicator></MenuCheckboxItem>
         </MenuGroup>
         <Separator />
         <MenuRadioGroup aria-labelledby={widthId} defaultValue='standard'>
-          <Text id={widthId} size={2} fontWeight={500} style={groupHeading}>Page width</Text>
+          <Text id={widthId} textStyle='label' style={{ ...groupHeading }}>Page width</Text>
           <MenuRadioItem value='standard'>Standard<MenuItemIndicator style={indicatorEnd}><CheckIcon /></MenuItemIndicator></MenuRadioItem>
           <MenuRadioItem value='wide'>Wide<MenuItemIndicator style={indicatorEnd}><CheckIcon /></MenuItemIndicator></MenuRadioItem>
         </MenuRadioGroup>

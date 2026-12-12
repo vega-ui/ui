@@ -28,8 +28,8 @@ export default function AlarmForm() {
       </WheelPicker>
       <input type='hidden' name='hour' value={hour} />
       <input type='hidden' name='minute' value={minute} />
-      <Button type='submit' size='xs'>Save alarm</Button>
-      <Text size={2} role='status' style={{ color: 'var(--label-secondary)', minHeight: '1lh' }}>{saved}</Text>
+      <Button type='submit' size='sm'>Save alarm</Button>
+      <Text textStyle='body-sm' role='status' style={{ color: 'var(--label-secondary)', minHeight: '1lh' }}>{saved}</Text>
     </form>
   );
 }

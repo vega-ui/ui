@@ -1,8 +1,8 @@
 .helperText {
     display: inline-block;
-    --t-color: var(--label-tertiary);
+    color: var(--label-tertiary);
 }
 
 .helperText:where([data-invalid]) {
-    --t-color: var(--color-error);
+    color: var(--color-error);
 }

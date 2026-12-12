@@ -4,7 +4,7 @@
     --link-decoration-color: transparent;
 
     display: block;
-    min-width: 0;
+    min-inline-size: 0;
     padding-block: max(0.35em, calc((24px - 1lh) / 2));
     padding-inline: 0;
     overflow-x: clip;
@@ -17,7 +17,7 @@
 }
 
 :where(li:has(> .breadcrumbLink)) {
-    min-width: 0;
+    min-inline-size: 0;
 }
 
 .breadcrumbLink[aria-current='page'] {

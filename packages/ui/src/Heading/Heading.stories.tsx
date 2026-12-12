@@ -1,9 +1,9 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
 import { Heading } from './Heading';
-import { HeadingSize } from './types';
+import { TextStyle } from '../Text';
 
-const sizes: HeadingSize[] = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11];
+const textStyles: TextStyle[] = ['caption', 'body-sm', 'body', 'body-lg', 'label-sm', 'label', 'label-lg', 'title-sm', 'title', 'title-lg', 'heading-sm', 'heading', 'heading-lg', 'display'];
 
 const meta = {
   title: 'Typography/Heading',
@@ -21,13 +21,9 @@ const meta = {
       control: 'radio',
       options: ['h1', 'h2', 'h3', 'h4', 'h5', 'h6'],
     },
-    size: {
+    textStyle: {
       control: 'select',
-      options: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11],
-    },
-    fontWeight: {
-      control: 'radio',
-      options: [400, 500, 600, 700, 900],
+      options: textStyles,
     },
   },
   args: {
@@ -43,8 +39,8 @@ export const Playground: Story = {};
 export const Matrix: Story = {
   render: () => (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
-      {sizes.map((size) => (
-        <Heading key={size} as='h2' size={size}>{`Heading / ${size}`}</Heading>
+      {textStyles.map((textStyle) => (
+        <Heading key={textStyle} as='h2' textStyle={textStyle}>{`Heading / ${textStyle}`}</Heading>
       ))}
     </div>
   ),

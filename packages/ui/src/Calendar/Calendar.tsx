@@ -23,7 +23,7 @@ export interface CalendarProps<SelectionMode extends CalendarSelection = 'single
 
   /**
    * Size of the buttons, cells and weekday names of the calendar.
-   * @default "xs"
+   * @default "sm"
    */
   size?: CalendarSize;
 
@@ -203,7 +203,7 @@ export const Calendar = <SelectionMode extends CalendarSelection = 'single'>({
   readOnly,
   autoFocus,
   disabledDates,
-  size = 'xs',
+  size = 'sm',
   defaultValue,
   focusedDate,
   defaultFocusedDate,

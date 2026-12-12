@@ -32,7 +32,7 @@ export default function MutedSectionBreakInDisabledPanel() {
         </div>
       </Fieldset>
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--spacing-8)' }}>
-        <Text id='smtp-lock-note' size={2} style={{ color: 'var(--label-secondary)' }}>
+        <Text id='smtp-lock-note' textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>
           {locked ? 'Managed by your IT team.' : 'Changes apply to new messages only.'}
         </Text>
         <Button

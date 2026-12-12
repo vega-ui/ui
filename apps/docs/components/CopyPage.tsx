@@ -35,11 +35,11 @@ export const CopyPage = () => {
 
   return (
     <div className={styles.copy}>
-      <Button size='xs' variant='secondary' appearance='ghost' className={styles.compact} onClick={copy} aria-label={copied ? t.doc.copied : t.doc.copyPageLabel}>
+      <Button size='sm' variant='secondary' appearance='ghost' className={styles.compact} onClick={copy} aria-label={copied ? t.doc.copied : t.doc.copyPageLabel}>
         <Icon size='xs'>{copied ? <Check /> : <Copy />}</Icon>
         <span className={styles.copyLabel}>{copied ? t.doc.copied : t.doc.copyPage}</span>
       </Button>
-      <Button square asChild size='xs' variant='secondary' appearance='ghost' className={styles.compact}>
+      <Button square asChild size='sm' variant='secondary' appearance='ghost' className={styles.compact}>
         <a href={href} aria-label={t.doc.markdown} title={t.doc.markdown}>
           <Icon size='xs'><FileText /></Icon>
         </a>

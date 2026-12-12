@@ -57,14 +57,14 @@ export default function MobileLikePickerSurface() {
       <SheetContent aria-labelledby={titleId}>
         <SheetHandle aria-label='Resize sheet' />
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--spacing-8)' }}>
-          <Heading id={titleId} as='h2' size={4} fontWeight={600}>Delivery time</Heading>
+          <Heading id={titleId} as='h2' textStyle='title'>Delivery time</Heading>
           <SheetClose asChild>
             <Button
               square
               aria-label='Close'
               variant='secondary'
               appearance='ghost'
-              style={{ flexShrink: 0, '--button-height': '24px', '--button-br-ratio': 0.5 } as CSSProperties}
+              style={{ flexShrink: 0, '--button-size': '24px', '--button-br-ratio': 0.5 } as CSSProperties}
             >
               <Icon size='xs'><XIcon strokeWidth={2.5} /></Icon>
             </Button>
@@ -81,7 +81,7 @@ export default function MobileLikePickerSurface() {
               onClick={() => choose(item)}
             >
               <span>{item.label}</span>
-              <Text size={2} style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>{item.detail}</Text>
+              <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>{item.detail}</Text>
             </Button>
           ))}
         </div>
@@ -140,7 +140,7 @@ export default function LongScrollableSheet() {
       </SheetTrigger>
       <SheetContent aria-labelledby={titleId}>
         <SheetHandle aria-label='Resize sheet' />
-        <Heading id={titleId} as='h2' size={4} fontWeight={600}>Coffee nearby · {places.length} places</Heading>
+        <Heading id={titleId} as='h2' textStyle='title'>Coffee nearby · {places.length} places</Heading>
         <ul
           tabIndex={0}
           aria-labelledby={titleId}
@@ -148,8 +148,8 @@ export default function LongScrollableSheet() {
         >
           {places.map((place) => (
             <li key={place.id} style={{ display: 'grid', gap: 'var(--spacing-1)' }}>
-              <Text size={3} fontWeight={500}>{place.name}</Text>
-              <Text size={2} style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>{place.distance} · ★ {place.rating}</Text>
+              <Text textStyle='label-lg'>{place.name}</Text>
+              <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>{place.distance} · ★ {place.rating}</Text>
             </li>
           ))}
         </ul>
@@ -205,8 +205,8 @@ export default function BlockingStepSheet() {
           aria-describedby={descriptionId}
           onClose={(event) => setAnswer(event.currentTarget.returnValue)}
         >
-          <Heading id={titleId} as='h2' size={4} fontWeight={600}>Allow substitutions?</Heading>
-          <Text id={descriptionId} size={3} style={{ color: 'var(--label-secondary)' }}>
+          <Heading id={titleId} as='h2' textStyle='title'>Allow substitutions?</Heading>
+          <Text id={descriptionId} textStyle='body' style={{ color: 'var(--label-secondary)' }}>
             If an item is out of stock, the store can replace it with a similar one. You can change this later in settings.
           </Text>
           <form method='dialog' style={{ display: 'grid', gap: 'var(--spacing-4)', marginBlockStart: 'var(--spacing-6)' }}>
@@ -215,7 +215,7 @@ export default function BlockingStepSheet() {
           </form>
         </SheetContent>
       </Sheet>
-      <Text size={2} style={{ color: 'var(--label-secondary)', minHeight: '1lh' }}>{answer ? `returnValue: ${answer}` : ''}</Text>
+      <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)', minHeight: '1lh' }}>{answer ? `returnValue: ${answer}` : ''}</Text>
     </div>
   );
 }

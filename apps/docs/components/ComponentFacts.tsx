@@ -93,7 +93,7 @@ export const ComponentFacts = ({ facts }: { facts: ComponentFactsData }) => {
         <div className={styles.item}>
           <dt className={styles.term}>{t.facts.support}</dt>
           <dd className={styles.value}>
-            <Badge size='sm' variant={BADGE_VARIANTS[facts.baseline]}>{baseline}</Badge>
+            <Badge variant={BADGE_VARIANTS[facts.baseline]}>{baseline}</Badge>
             <ul className={styles.browsers}>
               {Object.entries(facts.browsers).map(([browser, version]) => (
                 <li key={browser}>
@@ -114,7 +114,7 @@ export const ComponentFacts = ({ facts }: { facts: ComponentFactsData }) => {
                 </Button>
               </PopoverTrigger>
               <PopoverContent role='dialog' aria-label={t.facts.size} className={styles.popover}>
-                <Text size={2}>
+                <Text textStyle='body-sm'>
                   {fill(t.facts.sizeHint, {
                     entry: facts.entry,
                     js: format.format(facts.size.js.gzip),

@@ -33,19 +33,19 @@ export default function DenseDataHint() {
       {metrics.map((metric) => (
         <div key={metric.label} style={{ display: 'grid', gap: 'var(--spacing-1)', minWidth: 0 }}>
           <dt style={{ display: 'flex', alignItems: 'center', gap: 'var(--spacing-1)' }}>
-            <Text size={2} style={{ color: 'var(--label-secondary)' }}>{metric.label}</Text>
+            <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>{metric.label}</Text>
             <Tooltip>
               <TooltipTrigger asChild>
-                <Button square aria-label={`About ${metric.label}`} size='xs' variant='secondary' appearance='ghost'>
+                <Button square aria-label={`About ${metric.label}`} size='sm' variant='secondary' appearance='ghost'>
                   <Icon size='xs'><InfoIcon /></Icon>
                 </Button>
               </TooltipTrigger>
               <TooltipContent>
-                <Text size={2} style={{ display: 'block', maxWidth: 240 }}>{metric.hint}</Text>
+                <Text textStyle='body-sm' style={{ display: 'block', maxWidth: 240 }}>{metric.hint}</Text>
               </TooltipContent>
             </Tooltip>
           </dt>
-          <dd style={{ margin: 0 }}><Text size={6} fontWeight={600} style={{ fontVariantNumeric: 'tabular-nums' }}>{metric.value}</Text></dd>
+          <dd style={{ margin: 0 }}><Text textStyle='heading-sm' style={{ fontVariantNumeric: 'tabular-nums' }}>{metric.value}</Text></dd>
         </div>
       ))}
     </dl>

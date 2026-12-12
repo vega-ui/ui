@@ -10,5 +10,5 @@ export type CheckboxCardDescriptionProps = TextProps
 export const CheckboxCardDescription: FC<CheckboxCardDescriptionProps> = ({ className, ...props }) => {
   const { size } = useCheckboxCardContext()
   
-  return <Text size={sizeMapper(size)} className={csx(style.description, className)} {...props} />
+  return <Text textStyle={sizeMapper(size)} className={csx(style.description, className)} {...props} />
 }

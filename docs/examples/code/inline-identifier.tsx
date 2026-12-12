@@ -11,8 +11,8 @@ export default function InlineIdentifier() {
     <dl style={{ display: 'grid', gap: 'var(--spacing-8)', width: '100%', margin: 0 }}>
       {variables.map((variable) => (
         <div key={variable.name} style={{ display: 'grid', gap: 'var(--spacing-2)' }}>
-          <dt><Code size={2}>{variable.name}</Code></dt>
-          <Text asChild size={2} style={{ color: 'var(--label-secondary)' }}>
+          <dt><Code textStyle='body-sm'>{variable.name}</Code></dt>
+          <Text asChild textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>
             <dd style={{ margin: 0 }}>{variable.description}</dd>
           </Text>
         </div>

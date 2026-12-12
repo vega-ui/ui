@@ -2,7 +2,7 @@
 
 ## Overview
 
-`Text` is a single-part typography primitive. The root owns the full public contract for body copy sizing, weight, and semantic composition.
+`Text` is a single-part typography primitive. The root owns the text style and semantic composition of body copy.
 
 ## Required Parts
 
@@ -29,9 +29,9 @@ import { Text } from '@vega-ui/react';
 
 export default function ValidCompositionPatterns() {
   return (
-    <Text asChild size={3}>
+    <Text asChild textStyle='body'>
       <p>
-        Order <Text fontWeight={700}>#4821</Text> ships on{' '}
+        Order <Text style={{ fontWeight: 700 }}>#4821</Text> ships on{' '}
         <Text asChild>
           <time dateTime='2026-03-14'>March 14</time>
         </Text>
@@ -49,6 +49,6 @@ export default function ValidCompositionPatterns() {
 
 This may look correct visually but loses heading semantics.
 
-### Arbitrary raw CSS used instead of the size scale
+### Arbitrary raw CSS used instead of the text styles
 
 This creates drift from the shared typography system.

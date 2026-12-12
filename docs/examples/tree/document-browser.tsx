@@ -55,8 +55,8 @@ export default function DocumentBrowser() {
         ))}
       </Tree>
       <article aria-live='polite' style={{ flex: '2 1 220px', display: 'grid', gap: 'var(--spacing-4)', minWidth: 0 }}>
-        <Heading as='h3' size={4} fontWeight={600}>{opened.title}</Heading>
-        <Text size={2} style={{ color: 'var(--label-secondary)' }}>{opened.summary}</Text>
+        <Heading as='h3' textStyle='title'>{opened.title}</Heading>
+        <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>{opened.summary}</Text>
       </article>
     </div>
   );

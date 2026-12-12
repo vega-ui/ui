@@ -38,7 +38,7 @@ export default function AnyNumberOfThumbs() {
           </SliderThumb>
         ))}
       </Slider>
-      <Text size={2} style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>
+      <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>
         {limits.map((limit, index) => `${tierNames[index]}: up to ${limit.toLocaleString('en-US')}`).join(' · ')}
       </Text>
       <div style={{ display: 'flex', gap: 'var(--spacing-4)' }}>

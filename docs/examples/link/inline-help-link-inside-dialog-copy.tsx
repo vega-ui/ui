@@ -20,20 +20,20 @@ export default function InlineHelpLinkInsideDialogCopy() {
       </DialogTrigger>
       <DialogContent aria-labelledby='publish-title' aria-describedby='publish-description'>
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--spacing-8)' }}>
-          <Heading id='publish-title' as='h2' size={4} fontWeight={600}>Publish to acme.design?</Heading>
+          <Heading id='publish-title' as='h2' textStyle='title'>Publish to acme.design?</Heading>
           <DialogClose asChild>
             <Button
               square
               aria-label='Close'
               variant='secondary'
               appearance='ghost'
-              style={{ flexShrink: 0, '--button-height': '24px', '--button-br-ratio': 0.5 } as CSSProperties}
+              style={{ flexShrink: 0, '--button-size': '24px', '--button-br-ratio': 0.5 } as CSSProperties}
             >
               <Icon size='xs'><XIcon strokeWidth={2.5} /></Icon>
             </Button>
           </DialogClose>
         </div>
-        <Text id='publish-description' size={3}>
+        <Text id='publish-description' textStyle='body'>
           Everyone with the address can see the site. Review the{' '}
           <Link href='/docs/publishing-policy'>publishing policy</Link>{' '}
           if the site contains customer data.

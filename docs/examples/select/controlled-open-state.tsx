@@ -44,14 +44,14 @@ export default function ControlledOpenState() {
       </Select>
       {reviewer === null && (
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--spacing-4)', marginBlockStart: 'var(--spacing-2)' }}>
-          <Text size={2} style={{ color: 'var(--label-secondary)' }}>Needs one review.</Text>
+          <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>Needs one review.</Text>
           <Button size='sm' variant='secondary' appearance='ghost' onClick={chooseReviewer} style={{ flexShrink: 0 }}>
             Choose reviewer
           </Button>
         </div>
       )}
       {open && (
-        <Text size={2} style={{ color: 'var(--label-secondary)' }}>
+        <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>
           Arrow keys move through the list, Enter picks, Escape closes.
         </Text>
       )}

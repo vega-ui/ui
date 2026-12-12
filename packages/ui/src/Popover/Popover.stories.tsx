@@ -52,8 +52,8 @@ export const Playground: Story = {
         </PopoverTrigger>
         <PopoverContent>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 8, maxWidth: 260 }}>
-            <Heading size={5} fontWeight={600} as='h3'>Share project</Heading>
-            <Text size={2}>Anyone with the link can view this project.</Text>
+            <Heading as='h3'>Share project</Heading>
+            <Text textStyle='body-sm'>Anyone with the link can view this project.</Text>
             <Button>Copy link</Button>
           </div>
         </PopoverContent>
@@ -71,7 +71,7 @@ export const Matrix: Story = {
             <Button variant='secondary'>{placement}</Button>
           </PopoverTrigger>
           <PopoverContent>
-            <Text size={2}>{`Grows out of the side facing ${placement}.`}</Text>
+            <Text textStyle='body-sm'>{`Grows out of the side facing ${placement}.`}</Text>
           </PopoverContent>
         </Popover>
       ))}

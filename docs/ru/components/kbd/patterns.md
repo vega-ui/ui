@@ -9,7 +9,7 @@
 Заметки о композиции:
 
 - оборачивайте в `Kbd` только название клавиши
-- подбирайте `size` под окружающий текст
+- не задавайте `textStyle`, чтобы клавиша совпадала с окружающим текстом
 
 Компромиссы:
 
@@ -22,7 +22,7 @@ import { Kbd, Text } from '@vega-ui/react';
 
 export default function BasicUsage() {
   return (
-    <Text asChild size={3}>
+    <Text asChild textStyle='body'>
       <p>
         Press <Kbd>Esc</Kbd> to close the panel without saving.
       </p>
@@ -55,7 +55,7 @@ import { Kbd, Text } from '@vega-ui/react';
 
 export default function SiblingKeys() {
   return (
-    <Text asChild size={3}>
+    <Text asChild textStyle='body'>
       <p style={{ maxWidth: '60ch' }}>
         Press <Kbd>Ctrl</Kbd> <Kbd>K</Kbd> to open the command menu, or <Kbd>G</Kbd> then <Kbd>P</Kbd> to go to
         your projects.

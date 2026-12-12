@@ -111,7 +111,7 @@ export default function TeamAccess() {
               </GridCell>
               <GridRowHeader col={1}>{member.name}</GridRowHeader>
               <GridCell col={2} className='teamAccessRole'>
-                <Select size='xs' value={member.role} onChangeValue={(role) => change(member.name, { role: role as Role })}>
+                <Select size='sm' value={member.role} onChangeValue={(role) => change(member.name, { role: role as Role })}>
                   <SelectCombobox aria-label={`${member.name} role`}>
                     <SelectValue>{roles.find((role) => role.value === member.role)?.label}</SelectValue>
                     <SelectIcon><ChevronDownIcon /></SelectIcon>
@@ -145,7 +145,7 @@ export default function TeamAccess() {
               <GridCell col={5} className='teamAccessActions'>
                 <Button
                   square
-                  size='xs'
+                  size='sm'
                   variant='secondary'
                   appearance='transparent'
                   aria-label={`Resend invite to ${member.name}`}
@@ -155,7 +155,7 @@ export default function TeamAccess() {
                 </Button>
                 <Button
                   square
-                  size='xs'
+                  size='sm'
                   variant='secondary'
                   appearance='transparent'
                   aria-label={`Remove ${member.name}`}
@@ -169,10 +169,10 @@ export default function TeamAccess() {
         </GridRowGroup>
       </Grid>
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--spacing-4)' }}>
-        <Text size={2} role='status' style={{ color: 'var(--label-secondary)' }}>{status}</Text>
+        <Text textStyle='body-sm' role='status' style={{ color: 'var(--label-secondary)' }}>{status}</Text>
         <div style={{ display: 'flex', gap: 'var(--spacing-2)' }}>
-          <Button size='xs' variant='secondary' appearance='ghost' onClick={reset}>Reset</Button>
-          <Button size='xs' disabled={checked.length === 0} onClick={() => remove(checked)}>
+          <Button size='sm' variant='secondary' appearance='ghost' onClick={reset}>Reset</Button>
+          <Button size='sm' disabled={checked.length === 0} onClick={() => remove(checked)}>
             Remove selected
           </Button>
         </div>

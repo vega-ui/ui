@@ -89,13 +89,13 @@ export default function SectionBreakInsideAPanel() {
   return (
     <Card style={{ display: 'grid', gap: 'var(--spacing-8)', width: '100%' }}>
       <section aria-labelledby='plan-usage-title' style={{ display: 'grid', gap: 'var(--spacing-2)' }}>
-        <Heading as='h3' size={4} id='plan-usage-title'>Usage this month</Heading>
-        <Text size={2} style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>7,420 of 10,000 API requests used.</Text>
+        <Heading as='h3' textStyle='title' id='plan-usage-title'>Usage this month</Heading>
+        <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>7,420 of 10,000 API requests used.</Text>
       </section>
       <Separator />
       <section aria-labelledby='plan-billing-title' style={{ display: 'grid', gap: 'var(--spacing-2)' }}>
-        <Heading as='h3' size={4} id='plan-billing-title'>Next invoice</Heading>
-        <Text size={2} style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>$49.00 on April 1, charged to Visa ending in 4242.</Text>
+        <Heading as='h3' textStyle='title' id='plan-billing-title'>Next invoice</Heading>
+        <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>$49.00 on April 1, charged to Visa ending in 4242.</Text>
       </section>
     </Card>
   );
@@ -178,7 +178,7 @@ export default function DividerBetweenFieldGroups() {
           <Button type='reset' variant='secondary' appearance='ghost'>Reset</Button>
           <Button type='submit'>Save</Button>
         </div>
-        {saved && <Text size={2} role='status' style={{ color: 'var(--label-secondary)', overflowWrap: 'anywhere' }}>{saved}</Text>}
+        {saved && <Text textStyle='body-sm' role='status' style={{ color: 'var(--label-secondary)', overflowWrap: 'anywhere' }}>{saved}</Text>}
       </div>
     </form>
   );

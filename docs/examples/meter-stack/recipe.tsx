@@ -26,8 +26,8 @@ export function MyMeterStack({ label, summary, segments, ...props }: MyMeterStac
     <div style={{ display: 'grid', gap: 'var(--spacing-8)', width: '100%' }}>
       <div style={{ display: 'grid', gap: 'var(--spacing-3)' }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: 'var(--spacing-8)' }}>
-          <Text id={labelId} size={2} fontWeight={500}>{label}</Text>
-          <Text size={2} style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>{summary}</Text>
+          <Text id={labelId} textStyle='label'>{label}</Text>
+          <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>{summary}</Text>
         </div>
         <MeterStack aria-labelledby={labelId} {...props}>
           {segments.map((segment) => (
@@ -45,8 +45,8 @@ export function MyMeterStack({ label, summary, segments, ...props }: MyMeterStac
         {segments.map((segment) => (
           <li key={segment.label} style={{ display: 'flex', alignItems: 'center', gap: 'var(--spacing-3)' }}>
             <span aria-hidden='true' style={{ flexShrink: 0, width: 8, height: 8, borderRadius: '50%', background: segment.color }} />
-            <Text size={2}>{segment.label}</Text>
-            <Text size={2} style={{ marginInlineStart: 'auto', color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>{segment.valueText}</Text>
+            <Text textStyle='body-sm'>{segment.label}</Text>
+            <Text textStyle='body-sm' style={{ marginInlineStart: 'auto', color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>{segment.valueText}</Text>
           </li>
         ))}
       </ul>

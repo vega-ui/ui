@@ -37,7 +37,7 @@ export default function AtLeastThreeDays() {
   return (
     <form onSubmit={onSubmit} style={{ display: 'grid', gap: 'var(--spacing-12)', width: '100%', maxWidth: 320 }}>
       <div style={{ display: 'grid', gap: 'var(--spacing-3)' }}>
-        <Text id='training-days-label' fontWeight={500}>Training days</Text>
+        <Text id='training-days-label' style={{ fontWeight: 500 }}>Training days</Text>
         <Grid
           aria-labelledby='training-days-label'
           aria-describedby='training-days-message'
@@ -66,7 +66,7 @@ export default function AtLeastThreeDays() {
       <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 'var(--spacing-4)' }}>
         <Button type='submit'>Save plan</Button>
       </div>
-      {saved && <Text size={2} style={{ color: 'var(--label-secondary)' }}>Saved: {saved}</Text>}
+      {saved && <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>Saved: {saved}</Text>}
     </form>
   );
 }

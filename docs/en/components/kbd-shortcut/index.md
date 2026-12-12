@@ -26,10 +26,10 @@ import { Kbd, KbdShortcut, Text } from '@vega-ui/react';
 
 export default function BasicUsage() {
   return (
-    <Text asChild size={2}>
+    <Text asChild textStyle='body-sm'>
       <p>
         Show all commands with{' '}
-        <KbdShortcut size={2}>
+        <KbdShortcut textStyle='body-sm'>
           <Kbd>Ctrl</Kbd>+<Kbd>Shift</Kbd>+<Kbd>P</Kbd>
         </KbdShortcut>
         .
@@ -42,7 +42,7 @@ export default function BasicUsage() {
 
 ## Variants
 
-- Typography: `size` from 1 to 11, 3 by default, applied to the keys inside
+- Typography: `textStyle`, applied to the keys inside; without it, the size of the text around
 - Separators: text such as `+` between the `Kbd`, or none
 
 ## Related Docs
@@ -60,7 +60,7 @@ export default function BasicUsage() {
 ## Edge Cases
 
 - A shortcut never wraps; a long one overflows a narrow column instead.
-- The `size` of `KbdShortcut` sets the size of every key inside, and the sizes of the `Kbd` are ignored.
+- The text style of `KbdShortcut` sets the size of every key inside, and the text styles of the `Kbd` are ignored.
 - `KbdShortcut` does nothing when the keys are pressed. Handle the shortcut in your app, and expose it with `aria-keyshortcuts` on the control it triggers.
 
 ## Common Mistakes

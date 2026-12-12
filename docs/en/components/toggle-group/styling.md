@@ -8,7 +8,7 @@
 
 | Variable | Used By | Purpose |
 | --- | --- | --- |
-| `--button-height` | items | Height, and the width with `square`; `size` sets it. |
+| `--button-size` | items | Height, and the width with `square`; `size` sets it. |
 | `--button-color` | items | Text and icon color, with `--button-color-hover` and `--button-color-active`. |
 | `--button-background-color` | items | Background, with `--button-background-color-hover` and `--button-background-color-active`. |
 | `--button-border-color` | items | Border color, with `-hover` and `-active`. |

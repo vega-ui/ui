@@ -90,14 +90,14 @@ export default function FullScreenDialog() {
       <DialogContent aria-labelledby={titleId} style={fullScreen}>
         <div style={{ display: 'grid', maxWidth: 720, marginInline: 'auto' }}>
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--spacing-8)' }}>
-            <Heading id={titleId} as='h2' size={4} fontWeight={600}>New message to the design team</Heading>
+            <Heading id={titleId} as='h2' textStyle='title'>New message to the design team</Heading>
             <DialogClose asChild>
               <Button
                 square
                 aria-label='Close'
                 variant='secondary'
                 appearance='ghost'
-                style={{ flexShrink: 0, '--button-height': '24px', '--button-br-ratio': 0.5 } as CSSProperties}
+                style={{ flexShrink: 0, '--button-size': '24px', '--button-br-ratio': 0.5 } as CSSProperties}
               >
                 <Icon size='xs'><XIcon strokeWidth={2.5} /></Icon>
               </Button>
@@ -128,7 +128,7 @@ export default function FullScreenDialog() {
 
 ### Apple-like header
 
-The header with a small title and a 24px round close button in the corner is plain composition: a `Heading` with `size={4}` and `fontWeight={600}`, and `DialogClose asChild` around a `Button` with `square` placed absolutely in the top end corner (`position: absolute`, `insetBlockStart: 16`, `insetInlineEnd: 16`); the open modal `<dialog>` is its containing block. `Button` has no size for this; the round 24px button comes from two CSS variables set on it, `--button-height: 24px` and `--button-br-ratio: 0.5`, with `Icon size='xs'` inside.
+The header with a small title and a 24px round close button in the corner is plain composition: a `Heading` with `textStyle='title'`, and `DialogClose asChild` around a `Button` with `square` placed absolutely in the top end corner (`position: absolute`, `insetBlockStart: 16`, `insetInlineEnd: 16`); the open modal `<dialog>` is its containing block. `Button` has no size for this; the round 24px button comes from two CSS variables set on it, `--button-size: 24px` and `--button-br-ratio: 0.5`, with `Icon size='xs'` inside.
 
 ## Do Not Override
 

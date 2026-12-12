@@ -67,8 +67,8 @@ export default function ServerValidationError() {
       }}
     >
       <div style={{ display: 'grid', minWidth: 0 }}>
-        <Text size={2} style={{ color: 'var(--label-secondary)' }}>Sign-in email</Text>
-        <Text size={3} fontWeight={500} style={{ overflowWrap: 'anywhere' }}>{email}</Text>
+        <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>Sign-in email</Text>
+        <Text textStyle='label-lg' style={{ overflowWrap: 'anywhere' }}>{email}</Text>
       </div>
       <Dialog open={open} onChangeOpen={changeOpen}>
         <DialogTrigger asChild>
@@ -76,14 +76,14 @@ export default function ServerValidationError() {
         </DialogTrigger>
         <DialogContent aria-labelledby={titleId}>
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--spacing-8)' }}>
-            <Heading id={titleId} as='h2' size={4} fontWeight={600}>Change sign-in email</Heading>
+            <Heading id={titleId} as='h2' textStyle='title'>Change sign-in email</Heading>
             <DialogClose asChild>
               <Button
                 square
                 aria-label='Close'
                 variant='secondary'
                 appearance='ghost'
-                style={{ flexShrink: 0, '--button-height': '24px', '--button-br-ratio': 0.5 } as CSSProperties}
+                style={{ flexShrink: 0, '--button-size': '24px', '--button-br-ratio': 0.5 } as CSSProperties}
               >
                 <Icon size='xs'><XIcon strokeWidth={2.5} /></Icon>
               </Button>

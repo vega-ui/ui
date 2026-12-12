@@ -8,7 +8,7 @@
 
 | Variable | Used By | Purpose |
 | --- | --- | --- |
-| `--input-height` | toggle button | keeps the toggle square with the field height |
+| `--input-size` | toggle button | keeps the toggle square with the field height |
 | `--text-color` | toggle button | color of the icons inside |
 | `--fills-quaternary-hover` | toggle button | hover surface |
 | `--fills-quaternary-active` | toggle button | active surface |
@@ -27,7 +27,7 @@ The root inherits the same wrapper contract as `TextField`.
 
 ### Toggle Button
 
-`PasswordFieldToggle` maps `--button-height` to `--input-height` and uses transparent background until hover or active state.
+`PasswordFieldToggle` maps `--button-size` to `--input-size` and uses transparent background until hover or active state.
 
 ## State And Variant Interaction
 
@@ -74,4 +74,4 @@ export default function CustomVisibilityIcons() {
 ## Do Not Override
 
 - making the toggle look like a separate unrelated action
-- breaking the shared `--input-height` sizing between field and toggle
+- breaking the shared `--input-size` sizing between field and toggle

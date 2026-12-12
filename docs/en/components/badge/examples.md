@@ -22,9 +22,9 @@ export default function BasicUsage() {
     <ul style={{ listStyle: 'none', margin: 0, padding: 0, display: 'grid', gap: 'var(--spacing-6)', width: '100%', maxWidth: 420 }}>
       {releases.map((release) => (
         <li key={release.version} style={{ display: 'flex', alignItems: 'center', gap: 'var(--spacing-4)' }}>
-          <Text size={3} fontWeight={500}>{release.version}</Text>
-          <Badge size='sm' variant={release.variant}>{release.status}</Badge>
-          <Text size={2} style={{ marginInlineStart: 'auto', color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums', whiteSpace: 'nowrap' }}>{release.date}</Text>
+          <Text textStyle='label-lg'>{release.version}</Text>
+          <Badge variant={release.variant}>{release.status}</Badge>
+          <Text textStyle='body-sm' style={{ marginInlineStart: 'auto', color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums', whiteSpace: 'nowrap' }}>{release.date}</Text>
         </li>
       ))}
     </ul>
@@ -46,17 +46,17 @@ export default function HeadingFlags() {
     <div style={{ display: 'grid', gap: 'var(--spacing-10)', width: '100%', maxWidth: 520 }}>
       <div style={{ display: 'grid', gap: 'var(--spacing-2)' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--spacing-4)' }}>
-          <Heading as='h3' size={4} fontWeight={600}>Usage-based billing</Heading>
-          <Badge size='xs' variant='info' appearance='outline'>Beta</Badge>
+          <Heading as='h3' textStyle='title'>Usage-based billing</Heading>
+          <Badge variant='info' appearance='outline'>Beta</Badge>
         </div>
-        <Text size={2} style={{ color: 'var(--label-secondary)' }}>Charge customers for API calls, seats or storage.</Text>
+        <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>Charge customers for API calls, seats or storage.</Text>
       </div>
       <div style={{ display: 'grid', gap: 'var(--spacing-2)' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--spacing-4)' }}>
-          <Heading as='h3' size={4} fontWeight={600}>Audit log export</Heading>
-          <Badge size='xs' variant='warning' appearance='surface'>Enterprise</Badge>
+          <Heading as='h3' textStyle='title'>Audit log export</Heading>
+          <Badge variant='warning' appearance='surface'>Enterprise</Badge>
         </div>
-        <Text size={2} style={{ color: 'var(--label-secondary)' }}>Stream every admin action to your SIEM.</Text>
+        <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>Stream every admin action to your SIEM.</Text>
       </div>
     </div>
   );
@@ -103,9 +103,9 @@ export default function DeployStatus() {
   return (
     <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--spacing-6)', width: '100%' }}>
       <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--spacing-4)', flex: 1, minWidth: 0 }}>
-        <Text size={3} fontWeight={500}>checkout-service</Text>
+        <Text textStyle='label-lg'>checkout-service</Text>
         <span role='status'>
-          <Badge size='sm' variant={stages[stage].variant} appearance={stage === 'live' ? 'fill' : 'ghost'}>
+          <Badge variant={stages[stage].variant} appearance={stage === 'live' ? 'fill' : 'ghost'}>
             {stages[stage].label}
           </Badge>
         </span>
@@ -149,23 +149,23 @@ export default function InvoicesTable() {
       <Table aria-label='Recent invoices' style={{ width: '100%' }}>
         <TableHead>
           <TableRow>
-            <TableHeading><Text size={2} style={{ color: 'var(--label-secondary)' }}>Customer</Text></TableHeading>
-            <TableHeading style={{ textAlign: 'end' }}><Text size={2} style={{ color: 'var(--label-secondary)' }}>Amount</Text></TableHeading>
-            <TableHeading style={{ textAlign: 'end' }}><Text size={2} style={{ color: 'var(--label-secondary)' }}>Status</Text></TableHeading>
+            <TableHeading><Text textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>Customer</Text></TableHeading>
+            <TableHeading style={{ textAlign: 'end' }}><Text textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>Amount</Text></TableHeading>
+            <TableHeading style={{ textAlign: 'end' }}><Text textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>Status</Text></TableHeading>
           </TableRow>
         </TableHead>
         <TableBody>
           {invoices.map((invoice) => (
             <TableRow key={invoice.id}>
               <TableData>
-                <Text size={2} fontWeight={500} asChild><div>{invoice.customer}</div></Text>
-                <Text size={1} style={{ color: 'var(--label-secondary)' }}>{invoice.id}</Text>
+                <Text textStyle='label' asChild><div>{invoice.customer}</div></Text>
+                <Text textStyle='caption' style={{ color: 'var(--label-secondary)' }}>{invoice.id}</Text>
               </TableData>
               <TableData style={{ textAlign: 'end' }}>
-                <Text size={2} style={{ fontVariantNumeric: 'tabular-nums', whiteSpace: 'nowrap' }}>{invoice.amount}</Text>
+                <Text textStyle='body-sm' style={{ fontVariantNumeric: 'tabular-nums', whiteSpace: 'nowrap' }}>{invoice.amount}</Text>
               </TableData>
               <TableData style={{ textAlign: 'end' }}>
-                <Badge size='sm' variant={statusVariant[invoice.status]}>{invoice.status}</Badge>
+                <Badge variant={statusVariant[invoice.status]}>{invoice.status}</Badge>
               </TableData>
             </TableRow>
           ))}
@@ -203,14 +203,14 @@ export default function WebhookHealth() {
   return (
     <div style={{ display: 'grid', gap: 'var(--spacing-4)', width: '100%', maxWidth: 520 }}>
       <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--spacing-4)', flexWrap: 'wrap' }}>
-        <Text size={3} fontWeight={500} style={{ overflowWrap: 'anywhere' }}>https://hooks.northwind.io/orders</Text>
+        <Text textStyle='label-lg' style={{ overflowWrap: 'anywhere' }}>https://hooks.northwind.io/orders</Text>
         <span role='status'>
-          <Badge size='sm' variant={failing ? 'error' : 'success'}>{failing ? 'Failing' : 'Healthy'}</Badge>
+          <Badge variant={failing ? 'error' : 'success'}>{failing ? 'Failing' : 'Healthy'}</Badge>
         </span>
       </div>
       {failing && (
         <>
-          <Text id='webhook-error' size={2} style={{ color: 'var(--label-secondary)' }}>
+          <Text id='webhook-error' textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>
             Last 12 deliveries returned 503 Service Unavailable. Deliveries are paused until the endpoint responds.
           </Text>
           <Button size='sm' variant='secondary' appearance='ghost' aria-describedby='webhook-error' disabled={retrying} onClick={retry} style={{ justifySelf: 'start', marginBlockStart: 'var(--spacing-4)' }}>
@@ -249,9 +249,9 @@ export default function UnreadCount() {
   return (
     <div style={{ display: 'grid', gap: 'var(--spacing-8)', justifyItems: 'start', width: '100%' }}>
       <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--spacing-4)' }}>
-        <Text size={3} fontWeight={500}>Inbox</Text>
+        <Text textStyle='label-lg'>Inbox</Text>
         {count > 0 && (
-          <Badge size='xs' variant='error' appearance='fill' style={{ fontVariantNumeric: 'tabular-nums' }}>
+          <Badge variant='error' appearance='fill' style={{ fontVariantNumeric: 'tabular-nums' }}>
             <span aria-hidden='true'>{shown}</span>
             <VisuallyHidden>{label}</VisuallyHidden>
           </Badge>
@@ -286,12 +286,11 @@ const tags = [
 export default function LongLabels() {
   return (
     <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: 'var(--spacing-6)', boxSizing: 'border-box', width: '100%', maxWidth: 280, padding: 'var(--spacing-8)', border: '1px solid var(--separator-opaque)', borderRadius: 'var(--radius-4)', background: 'var(--surface-primary)' }}>
-      <Text size={2} style={{ color: 'var(--label-secondary)' }}>Ticket #88412 · tags</Text>
+      <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>Ticket #88412 · tags</Text>
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--spacing-3)' }}>
         {tags.map((tag) => (
           <Badge
             key={tag}
-            size='sm'
             variant='info'
             appearance='outline'
             title={tag}

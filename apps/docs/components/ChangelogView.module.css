@@ -10,7 +10,7 @@
 }
 
 .package {
-    --t-color: var(--site-faint);
+    color: var(--site-faint);
     font-family: var(--site-mono);
     font-size: var(--site-footnote-size);
     line-height: var(--site-footnote-leading);
@@ -60,7 +60,7 @@
 }
 
 .breaking {
-    --t-color: var(--color-red-accent-700);
+    color: var(--color-red-accent-700);
     display: inline-flex;
     align-items: center;
     gap: var(--spacing-2);
@@ -71,7 +71,7 @@
 
 
 .note {
-    --t-color: var(--site-faint);
+    color: var(--site-faint);
     font-size: var(--site-callout-size);
     line-height: var(--site-callout-leading);
 }

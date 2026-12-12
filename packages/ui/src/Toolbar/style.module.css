@@ -11,7 +11,7 @@
 
 .toolbar > hr[data-orientation='vertical'] {
     align-self: stretch;
-    height: auto;
+    block-size: auto;
     margin-inline: var(--spacing-2);
 }
 

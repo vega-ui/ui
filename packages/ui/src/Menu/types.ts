@@ -1,1 +1,1 @@
-export type MenuSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl' | (string & {})
+export type MenuSize = 'sm' | 'md' | 'lg' | (string & {})

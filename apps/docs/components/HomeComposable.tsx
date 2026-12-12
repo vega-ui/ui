@@ -63,7 +63,7 @@ const Tile = ({ label, title, code, snippet, children }: TileProps) => {
           {title}
           <code className={styles.class}>{label}</code>
         </span>
-        <Button size='xs' variant='secondary' appearance='ghost' aria-pressed={showCode} onClick={() => setShowCode(!showCode)}>{code}</Button>
+        <Button size='sm' variant='secondary' appearance='ghost' aria-pressed={showCode} onClick={() => setShowCode(!showCode)}>{code}</Button>
       </figcaption>
       {showCode && (
         <div tabIndex={0} className={styles.code}>

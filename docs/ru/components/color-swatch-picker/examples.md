@@ -92,20 +92,20 @@ export default function AvatarAccentPreview() {
           MH
         </div>
         <div style={{ display: 'grid', gap: 'var(--spacing-1)' }}>
-          <Text size={3} fontWeight={600}>Mira Holt</Text>
-          <Text size={2} style={{ color: 'var(--label-secondary)' }}>Product designer</Text>
+          <Text textStyle='title-sm'>Mira Holt</Text>
+          <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>Product designer</Text>
         </div>
       </div>
       <div style={{ display: 'grid', gap: 'var(--spacing-4)' }}>
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--spacing-4)' }}>
           <Label id={labelId}>Accent color</Label>
-          <Button size='xs' variant='secondary' appearance='ghost' disabled={accent === DEFAULT_ACCENT} onClick={() => setAccent(DEFAULT_ACCENT)}>Reset</Button>
+          <Button size='sm' variant='secondary' appearance='ghost' disabled={accent === DEFAULT_ACCENT} onClick={() => setAccent(DEFAULT_ACCENT)}>Reset</Button>
         </div>
         <ColorSwatchPicker aria-labelledby={labelId} name='accent' size='sm' value={accent} onChangeValue={setAccent}>
           {ACCENTS.map(([color, label]) => <ColorSwatchPickerItem key={color} value={color} aria-label={label} />)}
         </ColorSwatchPicker>
       </div>
-      <Text size={2} aria-live='polite' style={{ color: 'var(--label-secondary)' }}>
+      <Text textStyle='body-sm' aria-live='polite' style={{ color: 'var(--label-secondary)' }}>
         {name} · <code>{accent}</code>
       </Text>
     </div>
@@ -175,7 +175,7 @@ export default function PresetsOfAColorPicker() {
         </div>
         <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--spacing-4)' }}>
           <ColorSwatch size='sm' />
-          <Text size={2} aria-live='polite' style={{ color: 'var(--label-secondary)' }}>
+          <Text textStyle='body-sm' aria-live='polite' style={{ color: 'var(--label-secondary)' }}>
             {preset ?? 'Custom'} · <code>{color}</code>
           </Text>
         </div>
@@ -235,7 +235,7 @@ export default function NewCalendarForm() {
           <Button type='reset' variant='secondary' appearance='ghost'>Reset</Button>
           <Button type='submit'>Create calendar</Button>
         </div>
-        {result && <Text size={2} aria-live='polite' style={{ color: 'var(--label-secondary)', overflowWrap: 'anywhere' }}>Sent: <code>{result}</code></Text>}
+        {result && <Text textStyle='body-sm' aria-live='polite' style={{ color: 'var(--label-secondary)', overflowWrap: 'anywhere' }}>Sent: <code>{result}</code></Text>}
       </div>
     </form>
   );
@@ -280,7 +280,7 @@ export default function FilterByLabelColors() {
         <ColorSwatchPicker multiple aria-labelledby='label-colors' name='label' size='sm' style={{ '--color-swatch-br-ratio': 0.25 } as CSSProperties} value={checked} onChangeValue={setChecked}>
           {LABELS.map(([color, label]) => <ColorSwatchPickerItem key={color} value={color} aria-label={label} />)}
         </ColorSwatchPicker>
-        <Text size={2} aria-live='polite' style={{ color: 'var(--label-secondary)' }}>
+        <Text textStyle='body-sm' aria-live='polite' style={{ color: 'var(--label-secondary)' }}>
           {checked.length > 0 ? checked.map(nameOf).join(', ') : 'All labels'}
         </Text>
       </div>
@@ -289,7 +289,7 @@ export default function FilterByLabelColors() {
           <Button type='button' variant='secondary' appearance='ghost' disabled={checked.length === 0} onClick={() => setChecked([])}>Clear</Button>
           <Button type='submit'>Show tasks</Button>
         </div>
-        {result && <Text size={2} style={{ color: 'var(--label-secondary)', overflowWrap: 'anywhere' }}>Sent: <code>{result}</code></Text>}
+        {result && <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)', overflowWrap: 'anywhere' }}>Sent: <code>{result}</code></Text>}
       </div>
     </form>
   );
@@ -449,7 +449,7 @@ export default function StoredColorInAnotherFormat() {
           {THEME_COLORS.map(([color, name]) => <ColorSwatchPickerItem key={color} value={color} aria-label={name} />)}
         </ColorSwatchPicker>
       </div>
-      <Text size={2} aria-live='polite' style={{ color: 'var(--label-secondary)' }}>
+      <Text textStyle='body-sm' aria-live='polite' style={{ color: 'var(--label-secondary)' }}>
         Stored: <code>{STORED_THEME_COLOR}</code> · Value: <code>{themeColor}</code>
       </Text>
     </div>
@@ -481,7 +481,7 @@ export default function TranslucentHighlightColors() {
 
   return (
     <div style={{ display: 'grid', gap: 'var(--spacing-8)', width: '100%', maxWidth: 360 }}>
-      <Text size={3} style={{ lineHeight: 1.6 }}>
+      <Text textStyle='body' style={{ lineHeight: 1.6 }}>
         The quarterly review moves to <mark style={{ background: highlight, color: 'inherit', borderRadius: 'var(--radius-1)', paddingInline: 'var(--spacing-1)' }}>Thursday, 14 May</mark>, right after the design sync.
       </Text>
       <div style={{ display: 'grid', gap: 'var(--spacing-4)' }}>

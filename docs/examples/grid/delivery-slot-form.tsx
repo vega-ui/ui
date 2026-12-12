@@ -49,7 +49,7 @@ export default function DeliverySlotForm() {
   return (
     <form onSubmit={onSubmit} onReset={onReset} style={{ display: 'grid', gap: 'var(--spacing-12)', width: 'fit-content' }}>
       <div style={{ display: 'grid', gap: 'var(--spacing-3)' }}>
-        <Text id='delivery-slot-label' fontWeight={500}>Delivery window</Text>
+        <Text id='delivery-slot-label' style={{ fontWeight: 500 }}>Delivery window</Text>
         <Grid
           aria-labelledby='delivery-slot-label'
           selection='single'
@@ -79,7 +79,7 @@ export default function DeliverySlotForm() {
         <Button type='reset' variant='secondary' appearance='ghost'>Reset</Button>
         <Button type='submit'>Book delivery</Button>
       </div>
-      {submitted && <Text size={2} style={{ color: 'var(--label-secondary)', contain: 'inline-size' }}>Submitted slot={submitted}</Text>}
+      {submitted && <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)', contain: 'inline-size' }}>Submitted slot={submitted}</Text>}
     </form>
   );
 }

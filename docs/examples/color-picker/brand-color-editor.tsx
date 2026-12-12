@@ -39,7 +39,7 @@ export default function BrandColorEditor() {
             color: readableOn(brand),
           }}
         >
-          <Text size={3} fontWeight={600} style={{ color: 'inherit' }}>Start free trial</Text>
+          <Text textStyle='title-sm' style={{ color: 'inherit' }}>Start free trial</Text>
         </div>
         <ColorArea style={{ width: '100%' }}>
           <ColorAreaThumb />
@@ -54,10 +54,10 @@ export default function BrandColorEditor() {
           </SliderThumb>
         </ColorSlider>
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--spacing-4)' }}>
-          <Text size={2} style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>
+          <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>
             Value: <code>{brand}</code>
           </Text>
-          <Button size='xs' variant='secondary' appearance='ghost' disabled={brand === BRAND} onClick={() => setBrand(BRAND)}>
+          <Button size='sm' variant='secondary' appearance='ghost' disabled={brand === BRAND} onClick={() => setBrand(BRAND)}>
             Reset
           </Button>
         </div>

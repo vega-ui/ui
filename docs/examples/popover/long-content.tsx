@@ -16,8 +16,8 @@ export default function LongContent() {
       </PopoverTrigger>
       <PopoverContent role='dialog' aria-label='Webhook URL'>
         <div style={{ display: 'grid', gap: 'var(--spacing-2)', maxWidth: 'min(320px, calc(100vw - 48px))' }}>
-          <Text size={2} style={{ color: 'var(--label-secondary)' }}>Events are sent to</Text>
-          <Text size={3} style={{ overflowWrap: 'anywhere', fontFamily: 'monospace' }}>{webhook}</Text>
+          <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>Events are sent to</Text>
+          <Text textStyle='body' style={{ overflowWrap: 'anywhere', fontFamily: 'monospace' }}>{webhook}</Text>
         </div>
       </PopoverContent>
     </Popover>

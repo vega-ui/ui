@@ -22,7 +22,7 @@ export default function PriorityTypeahead() {
         <MenuRadioGroup aria-label='Priority' value={priority} onChangeValue={setPriority}>
           {priorities.map((item) => (
             <MenuRadioItem key={item.value} value={item.value} label={item.label}>
-              <Badge size='xs' variant={item.variant} appearance='ghost' aria-hidden='true' style={{ fontVariantNumeric: 'tabular-nums' }}>{item.code}</Badge>
+              <Badge variant={item.variant} appearance='ghost' aria-hidden='true' style={{ fontVariantNumeric: 'tabular-nums' }}>{item.code}</Badge>
               {item.label}
               <MenuItemIndicator style={{ marginInlineStart: 'auto' }}><CheckIcon /></MenuItemIndicator>
             </MenuRadioItem>

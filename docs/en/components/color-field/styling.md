@@ -8,7 +8,7 @@
 
 | Variable | Used By | Purpose |
 | --- | --- | --- |
-| `--button-height` | `ColorFieldTrigger` | Keeps the trigger aligned with the input height. |
+| `--button-size` | `ColorFieldTrigger` | Keeps the trigger aligned with the input height. |
 | `--button-color` | `ColorFieldTrigger` | Trigger icon color. |
 | `--button-background-color` | `ColorFieldTrigger` | Trigger background at rest, transparent. |
 | `--button-background-color-hover` | `ColorFieldTrigger` | Hover background for the trigger. |

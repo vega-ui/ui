@@ -16,14 +16,14 @@ export default function WebhookHealth() {
   return (
     <div style={{ display: 'grid', gap: 'var(--spacing-4)', width: '100%', maxWidth: 520 }}>
       <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--spacing-4)', flexWrap: 'wrap' }}>
-        <Text size={3} fontWeight={500} style={{ overflowWrap: 'anywhere' }}>https://hooks.northwind.io/orders</Text>
+        <Text textStyle='label-lg' style={{ overflowWrap: 'anywhere' }}>https://hooks.northwind.io/orders</Text>
         <span role='status'>
-          <Badge size='sm' variant={failing ? 'error' : 'success'}>{failing ? 'Failing' : 'Healthy'}</Badge>
+          <Badge variant={failing ? 'error' : 'success'}>{failing ? 'Failing' : 'Healthy'}</Badge>
         </span>
       </div>
       {failing && (
         <>
-          <Text id='webhook-error' size={2} style={{ color: 'var(--label-secondary)' }}>
+          <Text id='webhook-error' textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>
             Last 12 deliveries returned 503 Service Unavailable. Deliveries are paused until the endpoint responds.
           </Text>
           <Button size='sm' variant='secondary' appearance='ghost' aria-describedby='webhook-error' disabled={retrying} onClick={retry} style={{ justifySelf: 'start', marginBlockStart: 'var(--spacing-4)' }}>

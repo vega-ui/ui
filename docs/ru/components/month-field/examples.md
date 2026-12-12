@@ -183,13 +183,13 @@ export default function BillingPeriod() {
         </MonthField>
       </div>
       <div role='group' aria-label='Quick months' style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--spacing-3)' }}>
-        <Button size='xs' variant='secondary' appearance='ghost' onClick={() => setMonth(monthStart(0))}>This month</Button>
-        <Button size='xs' variant='secondary' appearance='ghost' onClick={() => setMonth(monthStart(-1))}>Last month</Button>
-        <Button size='xs' variant='secondary' appearance='transparent' onClick={() => setMonth('')}>Clear</Button>
+        <Button size='sm' variant='secondary' appearance='ghost' onClick={() => setMonth(monthStart(0))}>This month</Button>
+        <Button size='sm' variant='secondary' appearance='ghost' onClick={() => setMonth(monthStart(-1))}>Last month</Button>
+        <Button size='sm' variant='secondary' appearance='transparent' onClick={() => setMonth('')}>Clear</Button>
       </div>
       <div style={{ display: 'grid', gap: 'var(--spacing-2)' }}>
         <Text aria-live='polite'>{month ? `Billing period: ${describePeriod(month)}` : 'No complete month'}</Text>
-        <Text size={2} style={{ color: 'var(--label-secondary)' }}>
+        <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>
           Value: {month ? <code>{month}</code> : <code>''</code>}
         </Text>
       </div>
@@ -302,7 +302,7 @@ export default function SubmittingAnIsoMonth() {
         <Button type='reset' variant='secondary' appearance='ghost'>Reset</Button>
         <Button type='submit'>Save</Button>
       </div>
-      {submitted && <Text size={2} style={{ color: 'var(--label-secondary)', overflowWrap: 'anywhere' }}>Sent: <code>{submitted}</code></Text>}
+      {submitted && <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)', overflowWrap: 'anywhere' }}>Sent: <code>{submitted}</code></Text>}
     </form>
   );
 }
@@ -623,7 +623,7 @@ export default function MonthFieldInANonGregorianCalendar() {
           </Popover>
         </MonthField>
       </div>
-      <Text size={2} style={{ color: 'var(--label-secondary)' }}>
+      <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>
         Stored value: {month ? <code>{month}</code> : 'no complete month'}
       </Text>
     </div>

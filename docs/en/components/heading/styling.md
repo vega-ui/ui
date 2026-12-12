@@ -2,17 +2,15 @@
 
 ## Overview
 
-`Heading` is driven by theme typography tokens and a size-specific heading line-height scale.
+`Heading` takes a theme text style: by default the one for its level, or the one in `textStyle`. See [Text styles](../../styling/typography.md#text-styles).
 
 ## Public CSS Variables
 
 | Variable | Used By | Purpose |
 | --- | --- | --- |
-| `--heading-font-family` | root | heading font family |
-| `--heading-font-weight` | root | default heading weight |
-| `--text-color` | root | default heading color |
-| `--text-font-size-1` ... `--text-font-size-11` | size scale | visual size mapping |
-| `--heading-line-height-1` ... `--heading-line-height-11` | size scale | heading line-height mapping |
+| `--heading-font-family` | `title-*`, `heading-*` and `display` styles | heading font family |
+| `--text-color` | inherited from the theme class | default heading color |
+| `--text-<style>-font-size`, `--text-<style>-line-height`, `--text-<style>-font-weight`, `--text-<style>-letter-spacing` | `[data-text-style]` | values of each text style |
 
 ## Part-Level Variables
 
@@ -20,22 +18,20 @@
 
 The root consumes:
 
-- `--heading-font-family`
-- `--heading-font-weight`
-- `--text-color`
-- size-specific font-size and heading line-height tokens
+- the tokens of its style
+- the inherited `color`: `.light` and `.dark` set it to `--text-color`
 
 ## State And Variant Interaction
 
-- `data-size` changes the visual scale
-- `data-font-weight` overrides the default heading weight
-- semantic level is controlled by `as`, not by CSS
+- the default style follows the level: `heading` for `h1`, `heading-sm` for `h2`, `title-lg` for `h3`, `title` for `h4`, `title-sm` for `h5` and `h6`
+- `textStyle` replaces it; the semantic level stays with `as`
+- `font-weight` on the heading overrides the weight of its style
 
 ## Examples
 
 ### Font weight
 
-`fontWeight` overrides the theme default `--heading-font-weight` for one heading while the size and line height stay on the scale.
+A `fontWeight` style overrides the weight of the heading style for one heading while the size and line height stay those of the style.
 
 <!-- example: heading/emphasized-section-title.tsx -->
 ```tsx
@@ -44,10 +40,10 @@ import { Heading } from '@vega-ui/react';
 export default function EmphasizedSectionTitle() {
   return (
     <div style={{ display: 'grid', gap: 'var(--spacing-4)' }}>
-      <Heading as='h3' size={6} fontWeight={400}>Access control</Heading>
-      <Heading as='h3' size={6} fontWeight={500}>Access control</Heading>
-      <Heading as='h3' size={6} fontWeight={700}>Access control</Heading>
-      <Heading as='h3' size={6} fontWeight={900}>Access control</Heading>
+      <Heading as='h3' textStyle='heading-sm' style={{ fontWeight: 400 }}>Access control</Heading>
+      <Heading as='h3' textStyle='heading-sm' style={{ fontWeight: 500 }}>Access control</Heading>
+      <Heading as='h3' textStyle='heading-sm' style={{ fontWeight: 700 }}>Access control</Heading>
+      <Heading as='h3' textStyle='heading-sm' style={{ fontWeight: 900 }}>Access control</Heading>
     </div>
   );
 }
@@ -56,5 +52,5 @@ export default function EmphasizedSectionTitle() {
 
 ## Do Not Override
 
-- using arbitrary font sizes outside the heading scale
+- using arbitrary font sizes outside the text styles
 - relying on color alone to communicate heading hierarchy

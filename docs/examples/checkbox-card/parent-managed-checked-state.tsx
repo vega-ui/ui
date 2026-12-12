@@ -56,7 +56,7 @@ export default function ParentManagedCheckedState() {
           </CheckboxCard>
         ))}
       </div>
-      <Text size={3} fontWeight={600} aria-live='polite' style={{ fontVariantNumeric: 'tabular-nums' }}>Extras total: ${total}/mo</Text>
+      <Text textStyle='title-sm' aria-live='polite' style={{ fontVariantNumeric: 'tabular-nums' }}>Extras total: ${total}/mo</Text>
     </div>
   );
 }

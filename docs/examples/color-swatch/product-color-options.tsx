@@ -25,8 +25,8 @@ export default function ProductColorOptions() {
     <ul style={{ listStyle: 'none', margin: 0, padding: 0, display: 'grid', gap: 'var(--spacing-8)', width: '100%', maxWidth: 320 }}>
       {products.map((product) => (
         <li key={product.name} style={{ display: 'grid', gridTemplateColumns: '1fr auto', alignItems: 'center', gap: 'var(--spacing-3) var(--spacing-8)' }}>
-          <Text size={3} fontWeight={500}>{product.name}</Text>
-          <Text size={3} style={{ fontVariantNumeric: 'tabular-nums' }}>{product.price}</Text>
+          <Text textStyle='label-lg'>{product.name}</Text>
+          <Text textStyle='body' style={{ fontVariantNumeric: 'tabular-nums' }}>{product.price}</Text>
           <div role='group' aria-label={`${product.name} colors`} style={{ display: 'flex', gap: 'var(--spacing-3)' }}>
             {product.colors.map((color) => (
               <ColorSwatch key={color.name} role='img' aria-label={color.name} title={color.name} color={color.value} size='xs' />

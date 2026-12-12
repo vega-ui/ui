@@ -17,13 +17,13 @@ export default function EmptyAndMany() {
   return (
     <Card aria-labelledby='api-keys-title' style={{ width: '100%', maxWidth: 360, gap: 'var(--spacing-6)' }}>
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--spacing-4)' }}>
-        <Heading id='api-keys-title' as='h3' size={3} fontWeight={600} style={{ fontVariantNumeric: 'tabular-nums' }}>API keys ({keys.length})</Heading>
+        <Heading id='api-keys-title' as='h3' textStyle='title-sm' style={{ fontVariantNumeric: 'tabular-nums' }}>API keys ({keys.length})</Heading>
         <Button size='sm' variant='secondary' appearance='ghost' onClick={toggle}>
           {keys.length === 0 ? 'Load 240 keys' : 'Clear'}
         </Button>
       </div>
       {keys.length === 0 && (
-        <Text size={2} style={{ color: 'var(--label-secondary)' }}>No API keys yet. Create one to call the API from your servers.</Text>
+        <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>No API keys yet. Create one to call the API from your servers.</Text>
       )}
       {keys.length > 0 && (
         <ul
@@ -33,7 +33,7 @@ export default function EmptyAndMany() {
         >
           {keys.map((key) => (
             <li key={key} style={{ paddingBlock: 'var(--spacing-2)' }}>
-              <Text size={2} style={{ fontFamily: 'var(--code-font-family)' }}>{key}</Text>
+              <Text textStyle='body-sm' style={{ fontFamily: 'var(--code-font-family)' }}>{key}</Text>
             </li>
           ))}
         </ul>

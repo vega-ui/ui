@@ -98,20 +98,20 @@ export default function CloseWithHandler() {
         </DialogTrigger>
         <DialogContent aria-labelledby={titleId}>
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--spacing-8)' }}>
-            <Heading id={titleId} as='h2' size={4} fontWeight={600}>What’s new in 3.0</Heading>
+            <Heading id={titleId} as='h2' textStyle='title'>What’s new in 3.0</Heading>
             <DialogClose asChild>
               <Button
                 square
                 aria-label='Close'
                 variant='secondary'
                 appearance='ghost'
-                style={{ flexShrink: 0, '--button-height': '24px', '--button-br-ratio': 0.5 } as CSSProperties}
+                style={{ flexShrink: 0, '--button-size': '24px', '--button-br-ratio': 0.5 } as CSSProperties}
               >
                 <Icon size='xs'><XIcon strokeWidth={2.5} /></Icon>
               </Button>
             </DialogClose>
           </div>
-          <Text size={3} style={{ display: 'block', marginBlockStart: 'var(--spacing-4)', color: 'var(--label-secondary)' }}>
+          <Text textStyle='body' style={{ display: 'block', marginBlockStart: 'var(--spacing-4)', color: 'var(--label-secondary)' }}>
             Overlays now use the native dialog and popover elements, and the sheet follows your finger without re-rendering.
           </Text>
           <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 'var(--spacing-4)', marginBlockStart: 'var(--spacing-12)' }}>
@@ -124,7 +124,7 @@ export default function CloseWithHandler() {
           </div>
         </DialogContent>
       </Dialog>
-      <Text size={2} style={{ color: 'var(--label-secondary)', minHeight: '1lh' }}>{reminder}</Text>
+      <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)', minHeight: '1lh' }}>{reminder}</Text>
     </div>
   );
 }

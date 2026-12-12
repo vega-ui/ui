@@ -49,7 +49,7 @@ export default function ControlledValueWithClearAction() {
           Clear
         </Button>
       </div>
-      <Text size={2} style={{ color: 'var(--label-secondary)', marginBlockStart: 'var(--spacing-2)' }}>
+      <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)', marginBlockStart: 'var(--spacing-2)' }}>
         {current ? `First response ${current.response}.` : 'No priority: the ticket waits in the general queue.'}
       </Text>
     </div>

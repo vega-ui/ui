@@ -3,7 +3,7 @@ import { ExternalLinkIcon } from '@vega-ui/icons';
 
 export default function ExternalLinkNewTab() {
   return (
-    <Text size={3}>
+    <Text textStyle='body'>
       Payments are processed by{' '}
       <Link href='https://stripe.com/privacy' target='_blank' rel='noopener noreferrer'>
         Stripe’s privacy policy

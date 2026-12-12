@@ -11,7 +11,7 @@ import { FileTextIcon, XIcon } from '@vega-ui/icons';
 import { formatFileSize } from '@vega-ui/i18n';
 import { CSSProperties, ReactNode } from 'react';
 
-const smallButton = { '--button-height': '24px', '--button-br-ratio': 0.5 } as CSSProperties;
+const smallButton = { '--button-size': '24px', '--button-br-ratio': 0.5 } as CSSProperties;
 
 interface MyAttachmentProps extends AttachmentProps {
   name: string
@@ -26,8 +26,8 @@ export function MyAttachment({ name, size, file, src, actions, ...props }: MyAtt
     <Attachment {...props}>
       <AttachmentThumbnail><AttachmentImage file={file} src={src} alt='' /><Icon><FileTextIcon /></Icon></AttachmentThumbnail>
       <div style={{ display: 'grid', flex: 1, minWidth: 0 }}>
-        <Text size={2} title={name} style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{name}</Text>
-        <Text size={1} style={{ color: 'var(--label-secondary)' }}>{formatFileSize(size, 'en-US')}</Text>
+        <Text textStyle='body-sm' title={name} style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{name}</Text>
+        <Text textStyle='caption' style={{ color: 'var(--label-secondary)' }}>{formatFileSize(size, 'en-US')}</Text>
       </div>
       {actions}
     </Attachment>
@@ -44,8 +44,8 @@ export default function Recipe() {
         name='quarterly-report-final-version.pdf'
         size={184_000}
         actions={(
-          <Button square size='xs' variant='secondary' appearance='ghost' style={smallButton} aria-label='Remove quarterly-report-final-version.pdf'>
-            <Icon size='xs' strokeWidth={2.5}><XIcon /></Icon>
+          <Button square size='sm' variant='secondary' appearance='ghost' style={smallButton} aria-label='Remove quarterly-report-final-version.pdf'>
+            <Icon size='sm' strokeWidth={2.5}><XIcon /></Icon>
           </Button>
         )}
       />

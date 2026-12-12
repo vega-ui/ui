@@ -22,7 +22,7 @@ export default function LargeTeam() {
             </AvatarStackItem>
           ))}
         </AvatarStack>
-        <Text size={2} aria-hidden='true' style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>{rest > 0 ? `+${compact.format(rest)} more` : ''}</Text>
+        <Text textStyle='body-sm' aria-hidden='true' style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>{rest > 0 ? `+${compact.format(rest)} more` : ''}</Text>
       </div>
       <div style={{ display: 'flex', gap: 'var(--spacing-4)', flexWrap: 'wrap' }}>
         {[1, 4, 5, 87, 1248, 2400000].map((value) => (

@@ -30,21 +30,21 @@ export default function RadioChoiceInOverlays() {
 
   return (
     <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--spacing-6)', width: '100%' }}>
-      <Text size={3}>Deploy target: <strong>{environment}</strong></Text>
+      <Text textStyle='body'>Deploy target: <strong>{environment}</strong></Text>
       <Dialog>
         <DialogTrigger asChild>
           <Button variant='secondary' appearance='ghost'>Change</Button>
         </DialogTrigger>
         <DialogContent aria-labelledby='deploy-target-title'>
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--spacing-8)' }}>
-            <Heading id='deploy-target-title' as='h2' size={4} fontWeight={600}>Deploy target</Heading>
+            <Heading id='deploy-target-title' as='h2' textStyle='title'>Deploy target</Heading>
             <DialogClose asChild>
               <Button
                 square
                 aria-label='Close'
                 variant='secondary'
                 appearance='ghost'
-                style={{ flexShrink: 0, '--button-height': '24px', '--button-br-ratio': 0.5 } as CSSProperties}
+                style={{ flexShrink: 0, '--button-size': '24px', '--button-br-ratio': 0.5 } as CSSProperties}
               >
                 <Icon size='xs'><XIcon strokeWidth={2.5} /></Icon>
               </Button>

@@ -8,7 +8,7 @@
 
 | Переменная | Где используется | Назначение |
 | --- | --- | --- |
-| `--button-height` | `ColorFieldTrigger` | Выравнивает триггер по высоте поля. |
+| `--button-size` | `ColorFieldTrigger` | Выравнивает триггер по высоте поля. |
 | `--button-color` | `ColorFieldTrigger` | Цвет иконки триггера. |
 | `--button-background-color` | `ColorFieldTrigger` | Фон триггера в покое, прозрачный. |
 | `--button-background-color-hover` | `ColorFieldTrigger` | Фон триггера при наведении. |

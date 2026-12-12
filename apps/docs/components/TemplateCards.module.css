@@ -57,14 +57,14 @@
 }
 
 .description {
-    --t-color: var(--site-muted);
+    color: var(--site-muted);
     font-size: var(--site-subheadline-size);
     line-height: var(--site-subheadline-leading);
     text-wrap: pretty;
 }
 
 .components {
-    --t-color: var(--site-faint);
+    color: var(--site-faint);
     margin-top: var(--spacing-2);
     font-size: var(--site-footnote-size);
     line-height: var(--site-footnote-leading);

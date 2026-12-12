@@ -6,7 +6,7 @@
 
 ## Кратко
 
-`Text` — базовый примитив основной типографики. Он управляет размером и начертанием и допускает семантическую композицию через `asChild`.
+`Text` — базовый примитив основной типографики. Он применяет стиль текста темы и допускает семантическую композицию через `asChild`.
 
 ## Импорты
 
@@ -17,7 +17,7 @@ import { Text, type TextProps, type TextSize } from '@vega-ui/react';
 ## Экспортируемые типы
 
 - `TextProps`
-- `TextSize = 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11`
+- `TextStyle`
 
 ## Базовое использование
 
@@ -27,7 +27,7 @@ import { Text } from '@vega-ui/react';
 
 export default function BasicUsage() {
   return (
-    <Text asChild size={3}>
+    <Text asChild textStyle='body'>
       <p style={{ maxWidth: '60ch' }}>
         Your trial ends in 5 days. Add a payment method to keep your projects, history and integrations.
       </p>
@@ -63,5 +63,5 @@ export default function BasicUsage() {
 ## Частые ошибки
 
 - Использовать `Text` там, где заголовки документа должны быть семантическими `Heading`.
-- Переопределять начертание и размер вручную вместо дизайн-шкалы.
+- Переопределять начертание и размер вручную вместо стилей текста.
 - Забывать, что в многострочном содержимом сохраняются переносы строк.

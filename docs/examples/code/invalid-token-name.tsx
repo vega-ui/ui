@@ -37,12 +37,12 @@ export default function InvalidTokenName() {
         />
       </TextField>
       <HelperText id='env-variable-hint' invalid={invalid}>
-        Use uppercase letters, digits and underscores, for example <Code size={2}>STRIPE_API_KEY</Code>.
+        Use uppercase letters, digits and underscores, for example <Code textStyle='body-sm'>STRIPE_API_KEY</Code>.
       </HelperText>
       <Button type='submit' style={{ justifySelf: 'end', marginBlockStart: 'var(--spacing-9)' }}>Add variable</Button>
       {added && (
-        <Text size={2} role='status' style={{ color: 'var(--label-secondary)' }}>
-          <Code size={2}>{added}</Code> added to Production.
+        <Text textStyle='body-sm' role='status' style={{ color: 'var(--label-secondary)' }}>
+          <Code textStyle='body-sm'>{added}</Code> added to Production.
         </Text>
       )}
     </form>

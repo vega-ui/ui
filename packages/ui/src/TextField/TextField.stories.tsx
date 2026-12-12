@@ -3,7 +3,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { TextField, TextFieldProps } from './TextField';
 import { TextFieldInput } from './components';
 
-const sizes: TextFieldProps['size'][] = ['xs', 'sm', 'md', 'lg', 'xl'];
+const sizes: TextFieldProps['size'][] = ['sm', 'md', 'lg'];
 
 const meta = {
   title: 'Form/Fields/TextField',

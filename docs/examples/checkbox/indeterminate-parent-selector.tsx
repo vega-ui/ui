@@ -55,7 +55,7 @@ export default function IndeterminateParentSelector() {
           </Checkbox>
         ))}
       </div>
-      <Text size={2} style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>
+      <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>
         {selected.length} of {permissions.length} permissions granted
       </Text>
     </div>

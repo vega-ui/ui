@@ -40,7 +40,7 @@ export default function SupportRequest() {
             <Button type='submit' size='sm'>Send request</Button>
             <Button type='reset' size='sm' variant='secondary' appearance='transparent'>Reset</Button>
           </div>
-          <Text size={1} role='status' style={{ color: 'var(--label-secondary)' }}>{status}</Text>
+          <Text textStyle='caption' role='status' style={{ color: 'var(--label-secondary)' }}>{status}</Text>
         </FileFieldTarget>
       </FileField>
     </form>

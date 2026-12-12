@@ -22,7 +22,7 @@ import { Code, Text } from '@vega-ui/react';
 
 export default function InlineCommandInInstructionalCopy() {
   return (
-    <Text asChild size={3}>
+    <Text asChild textStyle='body'>
       <p style={{ maxWidth: '60ch' }}>
         If the dev server fails to start, delete <Code>node_modules</Code>, run <Code>pnpm install</Code> and try
         again.
@@ -64,8 +64,8 @@ export default function InlineIdentifier() {
     <dl style={{ display: 'grid', gap: 'var(--spacing-8)', width: '100%', margin: 0 }}>
       {variables.map((variable) => (
         <div key={variable.name} style={{ display: 'grid', gap: 'var(--spacing-2)' }}>
-          <dt><Code size={2}>{variable.name}</Code></dt>
-          <Text asChild size={2} style={{ color: 'var(--label-secondary)' }}>
+          <dt><Code textStyle='body-sm'>{variable.name}</Code></dt>
+          <Text asChild textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>
             <dd style={{ margin: 0 }}>{variable.description}</dd>
           </Text>
         </div>
@@ -98,7 +98,7 @@ import { Code, Text } from '@vega-ui/react';
 
 export default function MixedProseAndCode() {
   return (
-    <Text asChild size={3}>
+    <Text asChild textStyle='body'>
       <p style={{ maxWidth: '60ch' }}>
         The form sends the selected plan as <Code>plan_id</Code>. Read it on the server with{' '}
         <Code>formData.get('plan_id')</Code>; an empty value means the user kept the free tier.

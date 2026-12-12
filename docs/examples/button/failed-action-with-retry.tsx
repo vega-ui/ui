@@ -22,7 +22,7 @@ export default function FailedActionWithRetry() {
 
   if (status === 'done') {
     return (
-      <Text role='status' size={3} style={{ width: '100%' }}>
+      <Text role='status' textStyle='body' style={{ width: '100%' }}>
         Calendar synced after {attempts} attempts.
       </Text>
     );

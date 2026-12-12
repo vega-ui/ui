@@ -97,13 +97,13 @@ export default function BrandColorPreview() {
           color: readableOn(brand),
         }}
       >
-        <Text size={3} fontWeight={600} style={{ color: 'inherit' }}>Start free trial</Text>
+        <Text textStyle='title-sm' style={{ color: 'inherit' }}>Start free trial</Text>
       </div>
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--spacing-4)' }}>
-        <Text size={2} aria-live='polite' style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>
+        <Text textStyle='body-sm' aria-live='polite' style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>
           {brand === '' ? 'No complete color' : <>Value: <code>{brand}</code></>}
         </Text>
-        <Button size='xs' variant='secondary' appearance='ghost' disabled={brand === BRAND} onClick={() => setBrand(BRAND)}>
+        <Button size='sm' variant='secondary' appearance='ghost' disabled={brand === BRAND} onClick={() => setBrand(BRAND)}>
           Reset
         </Button>
       </div>
@@ -364,7 +364,7 @@ export default function OpacityInPercent() {
         }}
       >
         <div style={{ position: 'absolute', inset: 0, background: overlay === '' ? 'transparent' : overlay }} />
-        <Text size={4} fontWeight={600} style={{ position: 'relative', color: '#ffffff' }}>Summer collection</Text>
+        <Text textStyle='title' style={{ position: 'relative', color: '#ffffff' }}>Summer collection</Text>
       </div>
       <div style={{ display: 'grid', gap: 'var(--spacing-3)' }}>
         <Label htmlFor='overlay-color'>Image overlay</Label>
@@ -405,7 +405,7 @@ export default function OpacityInPercent() {
             style={{ flexShrink: 0, width: 96 }}
           >
             <NumberFieldInput aria-label='Overlay opacity' style={{ textAlign: 'end', paddingInlineEnd: 'var(--spacing-1)' }} />
-            <Text size={3} aria-hidden style={{ flexShrink: 0, paddingInlineEnd: 'var(--spacing-12)', color: 'var(--label-secondary)' }}>%</Text>
+            <Text textStyle='body' aria-hidden style={{ flexShrink: 0, paddingInlineEnd: 'var(--spacing-12)', color: 'var(--label-secondary)' }}>%</Text>
           </NumberField>
         </div>
       </div>

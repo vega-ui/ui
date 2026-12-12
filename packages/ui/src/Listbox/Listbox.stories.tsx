@@ -20,7 +20,7 @@ const meta = {
   argTypes: {
     size: {
       control: 'radio',
-      options: ['xs', 'sm', 'md', 'lg', 'xl'],
+      options: ['sm', 'md', 'lg'],
     },
     multiple: { control: 'boolean' },
     disabled: { control: 'boolean' },
@@ -43,7 +43,7 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 const states = ['single', 'multiple', 'disabled'] as const;
-const sizes: OptionSize[] = ['xs', 'sm', 'md', 'lg', 'xl'];
+const sizes: OptionSize[] = ['sm', 'md', 'lg'];
 
 export const Playground: Story = {
   parameters: {
@@ -91,7 +91,7 @@ export const LongList: Story = {
     style: { width: 280, maxHeight: 240 },
     children: REGIONS.map((region) => (
       <ListboxGroup key={region.id} aria-labelledby={`listbox-region-${region.id}`}>
-        <Text id={`listbox-region-${region.id}`} size={2} style={{ opacity: 0.7, paddingInline: 'var(--spacing-10)' }}>{region.name}</Text>
+        <Text id={`listbox-region-${region.id}`} textStyle='body-sm' style={{ opacity: 0.7, paddingInline: 'var(--spacing-10)' }}>{region.name}</Text>
         {region.countries.map((country) => <ListboxOption key={country} value={country}>{country}</ListboxOption>)}
       </ListboxGroup>
     )),

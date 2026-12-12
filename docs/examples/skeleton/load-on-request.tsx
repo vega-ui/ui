@@ -41,15 +41,15 @@ export default function LoadOnRequest() {
   return (
     <div style={{ display: 'grid', justifyItems: 'start', gap: 'var(--spacing-8)', width: '100%', maxWidth: 400 }}>
       <Card aria-busy={loading} style={{ width: '100%', gap: 'var(--spacing-4)' }}>
-        <Heading as='h3' size={4} fontWeight={600}>
+        <Heading as='h3' textStyle='title'>
           <Skeleton loading={loading}>{shown.name}</Skeleton>
         </Heading>
-        <Text asChild size={3}>
+        <Text asChild textStyle='body'>
           <p style={{ margin: 0 }}>
             <Skeleton loading={loading}>{shown.description}</Skeleton>
           </p>
         </Text>
-        <Text size={2} style={{ display: 'flex', gap: 'var(--spacing-6)', color: 'var(--label-secondary)' }}>
+        <Text textStyle='body-sm' style={{ display: 'flex', gap: 'var(--spacing-6)', color: 'var(--label-secondary)' }}>
           <Skeleton loading={loading}>{shown.members}</Skeleton>
           <Skeleton loading={loading}>{shown.updated}</Skeleton>
         </Text>

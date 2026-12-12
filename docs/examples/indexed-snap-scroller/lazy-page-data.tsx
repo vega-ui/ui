@@ -37,8 +37,8 @@ function DayPage({ revenue, onNeed }: DayPageProps) {
         background: 'var(--fills-secondary)',
       }}
     >
-      <Text size={2} style={{ color: 'var(--label-secondary)' }}>{dayFormat.format(day)}</Text>
-      <Text size={5} fontWeight={500} style={{ fontVariantNumeric: 'tabular-nums' }}>
+      <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>{dayFormat.format(day)}</Text>
+      <Text textStyle='title-lg' style={{ fontWeight: 500, fontVariantNumeric: 'tabular-nums' }}>
         {value === undefined ? 'Loading…' : moneyFormat.format(value)}
       </Text>
     </IndexedSnapScrollerContent>
@@ -73,7 +73,7 @@ export default function LazyPageData() {
       >
         <DayPage revenue={revenue} onNeed={load} />
       </IndexedSnapScroller>
-      <Text size={2} style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>
+      <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>
         Days loaded: {Object.keys(revenue).length}, window extensions: {extensions}
       </Text>
     </div>

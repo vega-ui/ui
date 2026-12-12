@@ -31,9 +31,9 @@ export const LanguageSwitch = () => {
   };
 
   return (
-    <Select<Locale> variant='inline' size='xs' value={locale} onChangeValue={choose}>
+    <Select<Locale> variant='inline' size='sm' value={locale} onChangeValue={choose}>
       <SelectCombobox aria-label={languages.label} className={styles.trigger}>
-        <Icon size='xs'><Languages /></Icon>
+        <Icon size='sm'><Languages /></Icon>
       </SelectCombobox>
       <SelectListbox>
         {LOCALES.map((value) => (

@@ -95,7 +95,7 @@ export default function SecondsPrecisionRule() {
           </Popover>
         </TimeField>
       </div>
-      <Text size={2} style={{ color: 'var(--label-secondary)' }}>
+      <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>
         Value: {runAt ? <code>{runAt}</code> : 'no complete time'}
       </Text>
     </div>
@@ -143,7 +143,7 @@ export default function BoundTimeWindow() {
           {outsideHours ? 'Outside support hours, 09:00–18:00.' : 'Support works 09:00–18:00. Try 07:15 or 19:40.'}
         </HelperText>
       </div>
-      <Text size={2} style={{ color: 'var(--label-secondary)' }}>
+      <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>
         Value: {callback ? <code>{callback}</code> : 'no complete time'}
       </Text>
     </div>

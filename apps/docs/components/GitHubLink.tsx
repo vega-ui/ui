@@ -7,7 +7,7 @@ export const GitHubLink = ({ className }: { className?: string }) => {
   const t = useDictionary();
 
   return (
-    <Button square asChild size='xs' variant='secondary' appearance='transparent' className={className}>
+    <Button square asChild size='sm' variant='secondary' appearance='transparent' className={className}>
       <a href='https://github.com/vega-ui/ui' aria-label={t.links.github}>
         <Icon size='xs'>
           <svg viewBox='0 0 24 24' fill='currentColor' aria-hidden='true'>

@@ -18,7 +18,7 @@ export const DocPage = ({ title, description, actions, toc, children }: DocPageP
     <article className={styles.article}>
       <header className={styles.header}>
         <div className={styles.headline}>
-          <Heading as='h1' fontWeight={600} className={styles.title}>{title}</Heading>
+          <Heading as='h1' className={styles.title}>{title}</Heading>
           <div className={styles.actions}>
             <CopyPage />
             {actions}

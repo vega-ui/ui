@@ -7,6 +7,8 @@
     --text-color: #FFF;
     --text-color-inverse: #000;
 
+    color: var(--text-color);
+
     --color-error: var(--color-red-accent-500);
 
     /* ============================================

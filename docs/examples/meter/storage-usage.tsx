@@ -10,8 +10,8 @@ export default function StorageUsage() {
   return (
     <div style={{ display: 'grid', gap: 'var(--spacing-3)', width: '100%' }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: 'var(--spacing-8)' }}>
-        <Text id={labelId} size={2} fontWeight={500}>Cloud storage</Text>
-        <Text size={2} style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>{summary}</Text>
+        <Text id={labelId} textStyle='label'>Cloud storage</Text>
+        <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>{summary}</Text>
       </div>
       <Meter value={usedGb} max={limitGb} aria-valuetext={summary} aria-labelledby={labelId}>
         <MeterTrack />

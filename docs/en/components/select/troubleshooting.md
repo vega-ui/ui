@@ -84,7 +84,7 @@ export default function NativeFormParticipation() {
       </div>
       <Button type='submit' style={{ alignSelf: 'flex-end', marginBlockStart: 'var(--spacing-4)' }}>Continue to payment</Button>
       {submitted && (
-        <Text size={2} style={{ color: 'var(--label-secondary)' }}>
+        <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>
           Submitted: {submitted}
         </Text>
       )}
@@ -227,7 +227,7 @@ export default function ControlledValueWithClearAction() {
           Clear
         </Button>
       </div>
-      <Text size={2} style={{ color: 'var(--label-secondary)', marginBlockStart: 'var(--spacing-2)' }}>
+      <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)', marginBlockStart: 'var(--spacing-2)' }}>
         {current ? `First response ${current.response}.` : 'No priority: the ticket waits in the general queue.'}
       </Text>
     </div>

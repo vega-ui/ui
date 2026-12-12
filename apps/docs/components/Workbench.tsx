@@ -169,7 +169,7 @@ export const Workbench = ({ slug, example, code, html }: { slug: string, example
       <div className={styles.bench} onClick={focusSpecimen}>
         <div className={styles.tools}>
           {locales && (
-            <Select size='xs' variant='inline' value={exampleLocale} onChangeValue={changeLocale}>
+            <Select size='sm' variant='inline' value={exampleLocale} onChangeValue={changeLocale}>
               <SelectCombobox aria-label={t.code.exampleLocale}>
                 <SelectValue />
                 <SelectIcon><ChevronDownIcon /></SelectIcon>
@@ -179,7 +179,7 @@ export const Workbench = ({ slug, example, code, html }: { slug: string, example
               </SelectListbox>
             </Select>
           )}
-          <SegmentedControl size='xs' variant='secondary' name={`${codeId}-dir`} aria-label={t.code.direction} value={dir} onChangeValue={setDir}>
+          <SegmentedControl size='sm' variant='secondary' name={`${codeId}-dir`} aria-label={t.code.direction} value={dir} onChangeValue={setDir}>
             <SegmentedControlItem value='ltr'>
               <SegmentedControlItemInput />
               LTR
@@ -190,7 +190,7 @@ export const Workbench = ({ slug, example, code, html }: { slug: string, example
             </SegmentedControlItem>
             <SegmentedControlIndicator />
           </SegmentedControl>
-          <Button square size='xs' variant='secondary' appearance='ghost' aria-label={t.code.reset} onClick={() => setRun(run + 1)}>
+          <Button square size='sm' variant='secondary' appearance='ghost' aria-label={t.code.reset} onClick={() => setRun(run + 1)}>
             <Icon size='xs'><RotateCcw /></Icon>
           </Button>
         </div>
@@ -205,7 +205,7 @@ export const Workbench = ({ slug, example, code, html }: { slug: string, example
               {meta?.sandbox && (
                 <Button
                   square
-                  size='xs'
+                  size='sm'
                   variant='secondary'
                   appearance='transparent'
                   aria-label={t.code.stackblitz}

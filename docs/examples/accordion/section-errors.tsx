@@ -49,7 +49,7 @@ export default function SectionErrors() {
             <AccordionTrigger>
               <span style={{ display: 'flex', gap: 'var(--spacing-4)', alignItems: 'baseline' }}>
                 Payout details
-                {error && <Text size={2} style={{ color: 'var(--color-error)' }}>1 error</Text>}
+                {error && <Text textStyle='body-sm' style={{ color: 'var(--color-error)' }}>1 error</Text>}
               </span>
               <AccordionIcon><ChevronDownIcon /></AccordionIcon>
             </AccordionTrigger>
@@ -73,7 +73,7 @@ export default function SectionErrors() {
       </Accordion>
       <div style={{ display: 'flex', gap: 'var(--spacing-6)', alignItems: 'center' }}>
         <Button onClick={save}>Save payout</Button>
-        <Text size={2} role='status' style={{ color: 'var(--label-secondary)' }}>{saved ? 'Payout account saved.' : ''}</Text>
+        <Text textStyle='body-sm' role='status' style={{ color: 'var(--label-secondary)' }}>{saved ? 'Payout account saved.' : ''}</Text>
       </div>
     </div>
   );

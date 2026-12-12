@@ -18,7 +18,7 @@ export function MyColorArea({ saturationLabel, brightnessLabel, ...props }: MyCo
 export default function Recipe() {
   return (
     <div style={{ display: 'grid', gap: 'var(--spacing-4)', justifyItems: 'start' }}>
-      <Text id='highlight-shade' size={2} fontWeight={600}>Highlight shade</Text>
+      <Text id='highlight-shade' textStyle='label' style={{ fontWeight: 600 }}>Highlight shade</Text>
       <MyColorArea
         role='group'
         aria-labelledby='highlight-shade'

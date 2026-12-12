@@ -42,20 +42,20 @@ export default function SheetWithHeadingAndCloseButton() {
       <SheetContent aria-labelledby={titleId} aria-describedby={descriptionId}>
         <SheetHandle aria-label='Resize sheet' />
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--spacing-8)' }}>
-          <Heading id={titleId} as='h2' size={4} fontWeight={600}>Share Blue Harbor Cafe</Heading>
+          <Heading id={titleId} as='h2' textStyle='title'>Share Blue Harbor Cafe</Heading>
           <SheetClose asChild>
             <Button
               square
               aria-label='Close'
               variant='secondary'
               appearance='ghost'
-              style={{ flexShrink: 0, '--button-height': '24px', '--button-br-ratio': 0.5 } as CSSProperties}
+              style={{ flexShrink: 0, '--button-size': '24px', '--button-br-ratio': 0.5 } as CSSProperties}
             >
               <Icon size='xs'><XIcon strokeWidth={2.5} /></Icon>
             </Button>
           </SheetClose>
         </div>
-        <Text id={descriptionId} size={3} style={{ color: 'var(--label-secondary)' }}>12 Quay Street · Open until 22:00</Text>
+        <Text id={descriptionId} textStyle='body' style={{ color: 'var(--label-secondary)' }}>12 Quay Street · Open until 22:00</Text>
         <div style={{ display: 'grid', gap: 'var(--spacing-4)', marginBlockStart: 'var(--spacing-4)' }}>
           <Button variant='secondary' appearance='ghost' style={{ justifyContent: 'flex-start' }} onClick={copy}>
             <Icon size='sm'><CopyIcon /></Icon>
@@ -74,7 +74,7 @@ export default function SheetWithHeadingAndCloseButton() {
             </a>
           </Button>
         </div>
-        <Text size={2} role='status' style={{ minHeight: '1lh', color: 'var(--label-secondary)' }}>{copied ? 'The link is on your clipboard.' : ''}</Text>
+        <Text textStyle='body-sm' role='status' style={{ minHeight: '1lh', color: 'var(--label-secondary)' }}>{copied ? 'The link is on your clipboard.' : ''}</Text>
       </SheetContent>
     </Sheet>
   );
@@ -117,7 +117,7 @@ export default function ControlledSnapPoint() {
       </SheetTrigger>
       <SheetContent aria-labelledby={titleId} style={{ height: '100%' }}>
         <SheetHandle aria-label='Resize sheet' />
-        <Heading id={titleId} as='h2' size={4} fontWeight={600}>Bus 42 · next in 4 min</Heading>
+        <Heading id={titleId} as='h2' textStyle='title'>Bus 42 · next in 4 min</Heading>
         <div role='group' aria-label='Sheet height' style={{ display: 'flex', gap: 'var(--spacing-4)' }}>
           {snapLabels.map((label, index) => (
             <Button
@@ -135,8 +135,8 @@ export default function ControlledSnapPoint() {
         <ol style={{ display: 'grid', gap: 'var(--spacing-6)', margin: 0, padding: 0, listStyle: 'none', overflow: 'auto', overscrollBehavior: 'contain' }}>
           {stops.map((stop, index) => (
             <li key={stop} style={{ display: 'flex', justifyContent: 'space-between', gap: 'var(--spacing-6)' }}>
-              <Text size={3}>{stop}</Text>
-              <Text size={3} style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>{4 + index * 3} min</Text>
+              <Text textStyle='body'>{stop}</Text>
+              <Text textStyle='body' style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>{4 + index * 3} min</Text>
             </li>
           ))}
         </ol>
@@ -192,14 +192,14 @@ export default function MobileLikePickerSurface() {
       <SheetContent aria-labelledby={titleId}>
         <SheetHandle aria-label='Resize sheet' />
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--spacing-8)' }}>
-          <Heading id={titleId} as='h2' size={4} fontWeight={600}>Delivery time</Heading>
+          <Heading id={titleId} as='h2' textStyle='title'>Delivery time</Heading>
           <SheetClose asChild>
             <Button
               square
               aria-label='Close'
               variant='secondary'
               appearance='ghost'
-              style={{ flexShrink: 0, '--button-height': '24px', '--button-br-ratio': 0.5 } as CSSProperties}
+              style={{ flexShrink: 0, '--button-size': '24px', '--button-br-ratio': 0.5 } as CSSProperties}
             >
               <Icon size='xs'><XIcon strokeWidth={2.5} /></Icon>
             </Button>
@@ -216,7 +216,7 @@ export default function MobileLikePickerSurface() {
               onClick={() => choose(item)}
             >
               <span>{item.label}</span>
-              <Text size={2} style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>{item.detail}</Text>
+              <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>{item.detail}</Text>
             </Button>
           ))}
         </div>
@@ -275,14 +275,14 @@ export default function SheetWithFormContent() {
         <SheetContent aria-labelledby={titleId}>
           <SheetHandle aria-label='Resize sheet' />
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--spacing-8)' }}>
-            <Heading id={titleId} as='h2' size={4} fontWeight={600}>How was your delivery?</Heading>
+            <Heading id={titleId} as='h2' textStyle='title'>How was your delivery?</Heading>
             <SheetClose asChild>
               <Button
                 square
                 aria-label='Close'
                 variant='secondary'
                 appearance='ghost'
-                style={{ flexShrink: 0, '--button-height': '24px', '--button-br-ratio': 0.5 } as CSSProperties}
+                style={{ flexShrink: 0, '--button-size': '24px', '--button-br-ratio': 0.5 } as CSSProperties}
               >
                 <Icon size='xs'><XIcon strokeWidth={2.5} /></Icon>
               </Button>
@@ -303,7 +303,7 @@ export default function SheetWithFormContent() {
           </form>
         </SheetContent>
       </Sheet>
-      <Text size={2} style={{ minHeight: '1lh', textAlign: 'center', overflowWrap: 'anywhere', color: 'var(--label-secondary)' }}>{summary ? `Sent: ${summary}` : ''}</Text>
+      <Text textStyle='body-sm' style={{ minHeight: '1lh', textAlign: 'center', overflowWrap: 'anywhere', color: 'var(--label-secondary)' }}>{summary ? `Sent: ${summary}` : ''}</Text>
     </div>
   );
 }
@@ -348,7 +348,7 @@ export default function LongScrollableSheet() {
       </SheetTrigger>
       <SheetContent aria-labelledby={titleId}>
         <SheetHandle aria-label='Resize sheet' />
-        <Heading id={titleId} as='h2' size={4} fontWeight={600}>Coffee nearby · {places.length} places</Heading>
+        <Heading id={titleId} as='h2' textStyle='title'>Coffee nearby · {places.length} places</Heading>
         <ul
           tabIndex={0}
           aria-labelledby={titleId}
@@ -356,8 +356,8 @@ export default function LongScrollableSheet() {
         >
           {places.map((place) => (
             <li key={place.id} style={{ display: 'grid', gap: 'var(--spacing-1)' }}>
-              <Text size={3} fontWeight={500}>{place.name}</Text>
-              <Text size={2} style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>{place.distance} · ★ {place.rating}</Text>
+              <Text textStyle='label-lg'>{place.name}</Text>
+              <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>{place.distance} · ★ {place.rating}</Text>
             </li>
           ))}
         </ul>
@@ -403,28 +403,28 @@ export default function NestedSheets() {
       <SheetContent aria-labelledby={placeTitleId}>
         <SheetHandle aria-label='Resize sheet' />
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--spacing-8)' }}>
-          <Heading id={placeTitleId} as='h2' size={4} fontWeight={600}>Blue Harbor Cafe</Heading>
+          <Heading id={placeTitleId} as='h2' textStyle='title'>Blue Harbor Cafe</Heading>
           <SheetClose asChild>
             <Button
               square
               aria-label='Close'
               variant='secondary'
               appearance='ghost'
-              style={{ flexShrink: 0, '--button-height': '24px', '--button-br-ratio': 0.5 } as CSSProperties}
+              style={{ flexShrink: 0, '--button-size': '24px', '--button-br-ratio': 0.5 } as CSSProperties}
             >
               <Icon size='xs'><XIcon strokeWidth={2.5} /></Icon>
             </Button>
           </SheetClose>
         </div>
-        <Text size={3}>120 m · Open until 22:00 · ★ 4.8</Text>
-        <Text size={2} style={{ color: 'var(--label-secondary)' }}>{savedTo ? `Saved to ${savedTo}` : 'Not saved yet'}</Text>
+        <Text textStyle='body'>120 m · Open until 22:00 · ★ 4.8</Text>
+        <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>{savedTo ? `Saved to ${savedTo}` : 'Not saved yet'}</Text>
         <Sheet>
           <SheetTrigger asChild>
             <Button variant='secondary' appearance='ghost' style={{ marginBlockStart: 'var(--spacing-6)' }}>Save to list</Button>
           </SheetTrigger>
           <SheetContent aria-labelledby={listTitleId}>
             <SheetHandle aria-label='Resize sheet' />
-            <Heading id={listTitleId} as='h3' size={4} fontWeight={600}>Save to list</Heading>
+            <Heading id={listTitleId} as='h3' textStyle='title'>Save to list</Heading>
             <form method='dialog' style={{ display: 'grid', gap: 'var(--spacing-4)' }}>
               {lists.map((list) => (
                 <Button key={list} type='submit' value={list} variant='secondary' appearance='ghost' style={{ justifyContent: 'flex-start' }} onClick={() => setSavedTo(list)}>{list}</Button>
@@ -509,8 +509,8 @@ export default function FormError() {
       }}
     >
       <div style={{ display: 'grid', minWidth: 0 }}>
-        <Text size={2} style={{ color: 'var(--label-secondary)' }}>{discount > 0 ? `Total · −${discount}%` : 'Total'}</Text>
-        <Text size={4} fontWeight={600} style={{ fontVariantNumeric: 'tabular-nums' }}>${(48 * (100 - discount) / 100).toFixed(2)}</Text>
+        <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>{discount > 0 ? `Total · −${discount}%` : 'Total'}</Text>
+        <Text textStyle='title' style={{ fontVariantNumeric: 'tabular-nums' }}>${(48 * (100 - discount) / 100).toFixed(2)}</Text>
       </div>
       <Sheet open={open} onChangeOpen={changeOpen}>
         <SheetTrigger asChild>
@@ -519,14 +519,14 @@ export default function FormError() {
         <SheetContent aria-labelledby={titleId}>
           <SheetHandle aria-label='Resize sheet' />
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--spacing-8)' }}>
-            <Heading id={titleId} as='h2' size={4} fontWeight={600}>Promo code</Heading>
+            <Heading id={titleId} as='h2' textStyle='title'>Promo code</Heading>
             <SheetClose asChild>
               <Button
                 square
                 aria-label='Close'
                 variant='secondary'
                 appearance='ghost'
-                style={{ flexShrink: 0, '--button-height': '24px', '--button-br-ratio': 0.5 } as CSSProperties}
+                style={{ flexShrink: 0, '--button-size': '24px', '--button-br-ratio': 0.5 } as CSSProperties}
               >
                 <Icon size='xs'><XIcon strokeWidth={2.5} /></Icon>
               </Button>
@@ -603,14 +603,14 @@ export default function DisabledTrigger() {
         }}
       >
         <div style={{ display: 'grid', minWidth: 0 }}>
-          <Text size={3} fontWeight={500}>Flat white</Text>
-          <Text size={2} style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>${price.toFixed(2)}</Text>
+          <Text textStyle='label-lg'>Flat white</Text>
+          <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>${price.toFixed(2)}</Text>
         </div>
         <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--spacing-4)' }}>
           <Button square aria-label='Remove one flat white' size='sm' variant='secondary' appearance='ghost' disabled={empty} onClick={() => setCount(count - 1)}>
             <Icon size='xs'><MinusIcon /></Icon>
           </Button>
-          <Text size={3} aria-live='polite' style={{ minWidth: '2ch', textAlign: 'center', fontVariantNumeric: 'tabular-nums' }}>{count}</Text>
+          <Text textStyle='body' aria-live='polite' style={{ minWidth: '2ch', textAlign: 'center', fontVariantNumeric: 'tabular-nums' }}>{count}</Text>
           <Button square aria-label='Add one flat white' size='sm' variant='secondary' appearance='ghost' onClick={() => setCount(count + 1)}>
             <Icon size='xs'><PlusIcon /></Icon>
           </Button>
@@ -622,8 +622,8 @@ export default function DisabledTrigger() {
         </SheetTrigger>
         <SheetContent aria-labelledby={titleId}>
           <SheetHandle aria-label='Resize sheet' />
-          <Heading id={titleId} as='h2' size={4} fontWeight={600}>Your order</Heading>
-          <Text size={3} style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>{count} × Flat white · ${(count * price).toFixed(2)}</Text>
+          <Heading id={titleId} as='h2' textStyle='title'>Your order</Heading>
+          <Text textStyle='body' style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>{count} × Flat white · ${(count * price).toFixed(2)}</Text>
           <form method='dialog' style={{ display: 'grid', marginBlockStart: 'var(--spacing-6)' }}>
             <Button type='submit' value='pay'>Pay ${(count * price).toFixed(2)}</Button>
           </form>
@@ -678,10 +678,10 @@ export default function SteppedSnapPoints() {
       </SheetTrigger>
       <SheetContent aria-labelledby={titleId} style={{ height: '100%' }}>
         <SheetHandle aria-label='Resize sheet' />
-        <Heading id={titleId} as='h2' size={4} fontWeight={600}>12 min · 950 m</Heading>
-        <Text size={2} style={{ color: 'var(--label-secondary)' }}>Showing {snapLabels[snapPoint]} of the screen</Text>
+        <Heading id={titleId} as='h2' textStyle='title'>12 min · 950 m</Heading>
+        <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>Showing {snapLabels[snapPoint]} of the screen</Text>
         <ol style={{ display: 'grid', gap: 'var(--spacing-6)', margin: 0, paddingInlineStart: 'var(--spacing-10)', overflow: 'auto', overscrollBehavior: 'contain' }}>
-          {steps.map((step) => <li key={step}><Text size={3}>{step}</Text></li>)}
+          {steps.map((step) => <li key={step}><Text textStyle='body'>{step}</Text></li>)}
         </ol>
       </SheetContent>
     </Sheet>
@@ -723,8 +723,8 @@ export default function BlockingStepSheet() {
           aria-describedby={descriptionId}
           onClose={(event) => setAnswer(event.currentTarget.returnValue)}
         >
-          <Heading id={titleId} as='h2' size={4} fontWeight={600}>Allow substitutions?</Heading>
-          <Text id={descriptionId} size={3} style={{ color: 'var(--label-secondary)' }}>
+          <Heading id={titleId} as='h2' textStyle='title'>Allow substitutions?</Heading>
+          <Text id={descriptionId} textStyle='body' style={{ color: 'var(--label-secondary)' }}>
             If an item is out of stock, the store can replace it with a similar one. You can change this later in settings.
           </Text>
           <form method='dialog' style={{ display: 'grid', gap: 'var(--spacing-4)', marginBlockStart: 'var(--spacing-6)' }}>
@@ -733,7 +733,7 @@ export default function BlockingStepSheet() {
           </form>
         </SheetContent>
       </Sheet>
-      <Text size={2} style={{ color: 'var(--label-secondary)', minHeight: '1lh' }}>{answer ? `returnValue: ${answer}` : ''}</Text>
+      <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)', minHeight: '1lh' }}>{answer ? `returnValue: ${answer}` : ''}</Text>
     </div>
   );
 }

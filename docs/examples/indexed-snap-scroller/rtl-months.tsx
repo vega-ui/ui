@@ -27,7 +27,7 @@ function MonthPage() {
         background: 'var(--fills-secondary)',
       }}
     >
-      <Text size={4}>{monthFormat.format(month)}</Text>
+      <Text textStyle='body-lg'>{monthFormat.format(month)}</Text>
     </IndexedSnapScrollerContent>
   );
 }

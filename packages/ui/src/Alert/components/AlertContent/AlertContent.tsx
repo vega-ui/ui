@@ -16,7 +16,7 @@ export type AlertContentProps = TextProps
  */
 export const AlertContent: FC<AlertContentProps> = ({ children, className, ...props }) => {
   return (
-    <Text asChild size={2} className={csx(style.text, className)} {...props}>
+    <Text asChild textStyle='body-sm' className={csx(style.text, className)} {...props}>
       <div>{children}</div>
     </Text>
   )

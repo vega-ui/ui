@@ -8,7 +8,7 @@
 
 | Variable | Used By | Purpose |
 | --- | --- | --- |
-| `--textarea-height` | root | min-height baseline |
+| `--textarea-size` | root | min-height baseline |
 | `--textarea-br-ratio` | root | border-radius ratio |
 | `--fills-tertiary` | root | default surface |
 | `--fills-tertiary-hover` | root | hover surface |

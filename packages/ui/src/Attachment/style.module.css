@@ -3,7 +3,7 @@
     align-items: center;
     gap: var(--spacing-6);
     box-sizing: border-box;
-    min-width: 0;
+    min-inline-size: 0;
     padding: var(--spacing-4);
     border-radius: var(--radius-5);
     background-color: var(--fills-tertiary);

@@ -222,10 +222,10 @@ export const Search = () => {
   return (
     <Dialog open={open} onChangeOpen={setOpen}>
       <DialogTrigger asChild>
-        <Button size='xs' variant='secondary' appearance='transparent' aria-label={t.search.open} aria-keyshortcuts='Meta+K Control+K /' className={styles.trigger}>
+        <Button size='sm' variant='secondary' appearance='transparent' aria-label={t.search.open} aria-keyshortcuts='Meta+K Control+K /' className={styles.trigger}>
           <Icon size='xs'><SearchIcon /></Icon>
           <span className={styles.triggerLabel}>{t.search.open}</span>
-          {shortcut && <Kbd size={1} className={styles.shortcut}>{shortcut}</Kbd>}
+          {shortcut && <Kbd textStyle='caption' className={styles.shortcut}>{shortcut}</Kbd>}
         </Button>
       </DialogTrigger>
       <DialogContent closedBy='any' aria-label={t.search.label} className={styles.dialog}>
@@ -294,9 +294,9 @@ export const Search = () => {
           </div>
         )}
         <div className={styles.footer} aria-hidden='true'>
-          <span><Kbd size={1}>↑</Kbd><Kbd size={1}>↓</Kbd>{t.search.move}</span>
-          <span><Kbd size={1}>↵</Kbd>{t.search.select}</span>
-          <span><Kbd size={1}>esc</Kbd>{t.search.close}</span>
+          <span><Kbd textStyle='caption'>↑</Kbd><Kbd textStyle='caption'>↓</Kbd>{t.search.move}</span>
+          <span><Kbd textStyle='caption'>↵</Kbd>{t.search.select}</span>
+          <span><Kbd textStyle='caption'>esc</Kbd>{t.search.close}</span>
         </div>
       </DialogContent>
     </Dialog>

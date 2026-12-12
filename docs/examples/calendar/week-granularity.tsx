@@ -78,7 +78,7 @@ export default function WeekGranularity() {
           </CalendarYears>
         </CalendarContent>
       </Calendar>
-      <Text size={2} aria-live='polite' style={{ color: 'var(--label-secondary)' }}>
+      <Text textStyle='body-sm' aria-live='polite' style={{ color: 'var(--label-secondary)' }}>
         {week ? <>Timesheet for the week of {dayFormat.format(new Date(week))}: <code>{week}</code></> : 'No week selected'}
       </Text>
     </div>

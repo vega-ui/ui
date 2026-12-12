@@ -19,7 +19,7 @@ export default function SubtleHorizontalDivider() {
               aria-hidden
               style={{ width: 'var(--spacing-18)', height: 'var(--spacing-18)', flexShrink: 0, borderRadius: '50%', background: 'var(--fills-secondary)' }}
             />
-            <Text size={3}>{name}</Text>
+            <Text textStyle='body'>{name}</Text>
           </div>
         </Fragment>
       ))}

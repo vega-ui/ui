@@ -55,7 +55,7 @@ export default function SiblingMenu() {
           </BreadcrumbItem>
         </BreadcrumbList>
       </Breadcrumb>
-      <Text size={2} style={{ color: 'var(--label-secondary)' }}>Showing the {section.toLowerCase()} settings of the workspace.</Text>
+      <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>Showing the {section.toLowerCase()} settings of the workspace.</Text>
     </div>
   );
 }

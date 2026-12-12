@@ -8,7 +8,7 @@
 
 | Переменная | Где используется | Назначение |
 | --- | --- | --- |
-| `--button-height` | элементы | Высота и ширина с `square`; её задаёт `size`. |
+| `--button-size` | элементы | Высота и ширина с `square`; её задаёт `size`. |
 | `--button-color` | элементы | Цвет текста и иконки, с `--button-color-hover` и `--button-color-active`. |
 | `--button-background-color` | элементы | Фон, с `--button-background-color-hover` и `--button-background-color-active`. |
 | `--button-border-color` | элементы | Цвет рамки, с `-hover` и `-active`. |

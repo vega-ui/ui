@@ -21,14 +21,14 @@ export default function HorizontalSectionDivider() {
     <div style={{ display: 'grid', gap: 'var(--spacing-6)', width: '100%' }}>
       {items.map((item) => (
         <div key={item.name} style={{ display: 'flex', justifyContent: 'space-between', gap: 'var(--spacing-8)' }}>
-          <Text size={2} style={{ color: 'var(--label-secondary)' }}>{item.name}</Text>
-          <Text size={2} style={{ fontVariantNumeric: 'tabular-nums' }}>{item.price}</Text>
+          <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>{item.name}</Text>
+          <Text textStyle='body-sm' style={{ fontVariantNumeric: 'tabular-nums' }}>{item.price}</Text>
         </div>
       ))}
       <Separator />
       <div style={{ display: 'flex', justifyContent: 'space-between', gap: 'var(--spacing-8)' }}>
-        <Text size={3} fontWeight={500}>Total</Text>
-        <Text size={3} fontWeight={500} style={{ fontVariantNumeric: 'tabular-nums' }}>$140.50</Text>
+        <Text textStyle='label-lg'>Total</Text>
+        <Text textStyle='label-lg' style={{ fontVariantNumeric: 'tabular-nums' }}>$140.50</Text>
       </div>
     </div>
   );
@@ -91,9 +91,9 @@ export default function ConditionalDivider() {
         <Fragment key={group.status}>
           {index > 0 && <Separator />}
           <section aria-labelledby={`projects-${group.status}`} style={{ display: 'grid', gap: 'var(--spacing-3)' }}>
-            <Heading as='h3' size={2} id={`projects-${group.status}`} style={{ color: 'var(--label-secondary)' }}>{group.title}</Heading>
+            <Heading as='h3' textStyle='label' id={`projects-${group.status}`} style={{ color: 'var(--label-secondary)' }}>{group.title}</Heading>
             {group.items.map((project) => (
-              <Text key={project.name} size={3}>{project.name}</Text>
+              <Text key={project.name} textStyle='body'>{project.name}</Text>
             ))}
           </section>
         </Fragment>
@@ -169,7 +169,7 @@ export default function DividerBetweenFieldGroups() {
           <Button type='reset' variant='secondary' appearance='ghost'>Reset</Button>
           <Button type='submit'>Save</Button>
         </div>
-        {saved && <Text size={2} role='status' style={{ color: 'var(--label-secondary)', overflowWrap: 'anywhere' }}>{saved}</Text>}
+        {saved && <Text textStyle='body-sm' role='status' style={{ color: 'var(--label-secondary)', overflowWrap: 'anywhere' }}>{saved}</Text>}
       </div>
     </form>
   );
@@ -279,14 +279,14 @@ export default function DividerBeforeDestructiveSection() {
   return (
     <div style={{ display: 'grid', gap: 'var(--spacing-12)', width: '100%' }}>
       <div style={{ display: 'grid', gap: 'var(--spacing-2)' }}>
-        <Heading as='h3' size={4}>Workspace name</Heading>
-        <Text size={2} style={{ color: 'var(--label-secondary)' }}>{workspaceName}</Text>
+        <Heading as='h3' textStyle='title'>Workspace name</Heading>
+        <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>{workspaceName}</Text>
       </div>
       <Separator />
       <form onSubmit={onSubmit} aria-labelledby='danger-zone-title' style={{ display: 'grid', gap: 'var(--spacing-8)' }}>
         <div style={{ display: 'grid', gap: 'var(--spacing-2)' }}>
-          <Heading as='h3' size={4} id='danger-zone-title'>Delete workspace</Heading>
-          <Text size={2} style={{ color: 'var(--label-secondary)' }}>All projects, files and billing history are removed permanently.</Text>
+          <Heading as='h3' textStyle='title' id='danger-zone-title'>Delete workspace</Heading>
+          <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>All projects, files and billing history are removed permanently.</Text>
         </div>
         <div style={{ display: 'grid', gap: 'var(--spacing-3)' }}>
           <Label htmlFor='delete-confirmation'>Type {workspaceName} to confirm</Label>
@@ -304,7 +304,7 @@ export default function DividerBeforeDestructiveSection() {
         </div>
         <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--spacing-6)', flexWrap: 'wrap' }}>
           <Button type='submit' style={destructive}>Delete workspace</Button>
-          {deleted && <Text size={2} role='status' style={{ color: 'var(--label-secondary)' }}>Workspace scheduled for deletion.</Text>}
+          {deleted && <Text textStyle='body-sm' role='status' style={{ color: 'var(--label-secondary)' }}>Workspace scheduled for deletion.</Text>}
         </div>
       </form>
     </div>
@@ -355,7 +355,7 @@ export default function MutedSectionBreakInDisabledPanel() {
         </div>
       </Fieldset>
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--spacing-8)' }}>
-        <Text id='smtp-lock-note' size={2} style={{ color: 'var(--label-secondary)' }}>
+        <Text id='smtp-lock-note' textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>
           {locked ? 'Managed by your IT team.' : 'Changes apply to new messages only.'}
         </Text>
         <Button
@@ -398,8 +398,8 @@ export default function ConstrainedVerticalDivider() {
         <div key={stat.label} style={{ display: 'flex', gap: 'var(--spacing-10)' }}>
           {index > 0 && <Separator orientation='vertical' style={{ height: 'auto', alignSelf: 'stretch' }} />}
           <div style={{ display: 'grid', gap: 'var(--spacing-1)' }}>
-            <Text size={2} style={{ color: 'var(--label-secondary)' }}>{stat.label}</Text>
-            <Text size={5} fontWeight={500} style={{ fontVariantNumeric: 'tabular-nums' }}>{stat.value}</Text>
+            <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>{stat.label}</Text>
+            <Text textStyle='title-lg' style={{ fontWeight: 500, fontVariantNumeric: 'tabular-nums' }}>{stat.value}</Text>
           </div>
         </div>
       ))}
@@ -430,8 +430,8 @@ export default function DecorativeDivider() {
         <li key={post.title} style={{ display: 'grid', gap: 'var(--spacing-6)' }}>
           {index > 0 && <Separator aria-hidden />}
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: 'var(--spacing-8)' }}>
-            <Text size={2}>{post.title}</Text>
-            <Text size={2} style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums', flexShrink: 0 }}>{post.date}</Text>
+            <Text textStyle='body-sm'>{post.title}</Text>
+            <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums', flexShrink: 0 }}>{post.date}</Text>
           </div>
         </li>
       ))}

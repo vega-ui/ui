@@ -15,7 +15,7 @@ export default function MeterInsideACard({ locale = 'en-US' }: { locale?: string
 
   return (
     <Card size='sm' style={{ display: 'grid', gap: 'var(--spacing-8)', width: '100%' }}>
-      <Heading as='h3' size={4} fontWeight={600}>Pro plan usage</Heading>
+      <Heading as='h3' textStyle='title'>Pro plan usage</Heading>
       <ul style={{ display: 'grid', gap: 'var(--spacing-8)', margin: 0, padding: 0, listStyle: 'none' }}>
         {usage.map((item) => {
           const labelId = `${prefix}-${item.id}`;
@@ -24,8 +24,8 @@ export default function MeterInsideACard({ locale = 'en-US' }: { locale?: string
           return (
             <li key={item.id} style={{ display: 'grid', gap: 'var(--spacing-3)' }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: 'var(--spacing-8)' }}>
-                <Text id={labelId} size={2}>{item.label}</Text>
-                <Text size={2} style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>{summary}</Text>
+                <Text id={labelId} textStyle='body-sm'>{item.label}</Text>
+                <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>{summary}</Text>
               </div>
               <Meter
                 value={item.used}

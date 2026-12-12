@@ -36,7 +36,7 @@ import { FileTextIcon, PaperclipIcon, RotateCwIcon, XIcon } from '@vega-ui/icons
 import { formatFileSize } from '@vega-ui/i18n';
 import { CSSProperties, useEffect, useRef, useState } from 'react';
 
-const smallButton = { '--button-height': '24px', '--button-br-ratio': 0.5 } as CSSProperties;
+const smallButton = { '--button-size': '24px', '--button-br-ratio': 0.5 } as CSSProperties;
 
 interface Upload {
   id: string
@@ -104,17 +104,17 @@ export default function ChatUploads() {
               <li>
                 <AttachmentThumbnail><AttachmentImage file={upload.file} src={upload.src} alt='' /><Icon><FileTextIcon /></Icon></AttachmentThumbnail>
                 <div style={{ display: 'grid', flex: 1, minWidth: 0 }}>
-                  <Text size={2} title={upload.name} style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{upload.name}</Text>
+                  <Text textStyle='body-sm' title={upload.name} style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{upload.name}</Text>
                   {busy && <Progress size='sm' value={upload.progress} aria-label={`Uploading ${upload.name}`}><ProgressTrack /></Progress>}
-                  {upload.failed && <Text size={1} style={{ color: 'var(--color-error)' }}>Upload failed</Text>}
-                  {!busy && !upload.failed && <Text size={1} style={{ color: 'var(--label-secondary)' }}>{formatFileSize(upload.size, 'en-US')}</Text>}
+                  {upload.failed && <Text textStyle='caption' style={{ color: 'var(--color-error)' }}>Upload failed</Text>}
+                  {!busy && !upload.failed && <Text textStyle='caption' style={{ color: 'var(--label-secondary)' }}>{formatFileSize(upload.size, 'en-US')}</Text>}
                 </div>
                 {upload.failed && (
-                  <Button square size='xs' variant='secondary' appearance='ghost' style={smallButton} aria-label={`Retry ${upload.name}`} onClick={() => retry(upload.id)}>
+                  <Button square size='sm' variant='secondary' appearance='ghost' style={smallButton} aria-label={`Retry ${upload.name}`} onClick={() => retry(upload.id)}>
                     <Icon size='xs' strokeWidth={2.5}><RotateCwIcon /></Icon>
                   </Button>
                 )}
-                <Button square size='xs' variant='secondary' appearance='ghost' style={smallButton} aria-label={`Remove ${upload.name}`} onClick={() => remove(upload.id)}>
+                <Button square size='sm' variant='secondary' appearance='ghost' style={smallButton} aria-label={`Remove ${upload.name}`} onClick={() => remove(upload.id)}>
                   <Icon size='xs' strokeWidth={2.5}><XIcon /></Icon>
                 </Button>
               </li>
@@ -123,7 +123,7 @@ export default function ChatUploads() {
         })}
       </ul>
       <FileField multiple onChangeFiles={add}>
-        <FileFieldTrigger size='xs' variant='primary' appearance='ghost'>
+        <FileFieldTrigger size='sm' variant='primary' appearance='ghost'>
           <FileFieldInput ref={input} />
           <Icon size='xs'><PaperclipIcon /></Icon>
           Attach files
@@ -174,13 +174,13 @@ export default function ChosenFiles() {
   return (
     <FileField accept='image/*,.pdf' multiple onChangeFiles={setFiles} style={{ display: 'grid', gap: 'var(--spacing-6)', width: '100%', maxWidth: 360 }}>
       <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--spacing-4)' }}>
-        <FileFieldTrigger size='xs' variant='primary' appearance='ghost'>
+        <FileFieldTrigger size='sm' variant='primary' appearance='ghost'>
           <FileFieldInput name='documents' />
           Add documents
         </FileFieldTrigger>
-        <FileFieldClear size='xs' variant='secondary' appearance='transparent'>Clear</FileFieldClear>
+        <FileFieldClear size='sm' variant='secondary' appearance='transparent'>Clear</FileFieldClear>
       </div>
-      {files.length === 0 && <Text size={2} style={{ color: 'var(--label-secondary)' }}>Images or PDF, several at once</Text>}
+      {files.length === 0 && <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>Images or PDF, several at once</Text>}
       {files.length > 0 && (
         <ul aria-label='Chosen documents' style={{ display: 'grid', gap: 'var(--spacing-3)', margin: 0, padding: 0, listStyle: 'none' }}>
           {files.map((file, index) => (
@@ -188,8 +188,8 @@ export default function ChosenFiles() {
               <li>
                 <AttachmentThumbnail><AttachmentImage file={file} alt='' /><Icon><FileTextIcon /></Icon></AttachmentThumbnail>
                 <div style={{ display: 'grid', minWidth: 0 }}>
-                  <Text size={2} title={file.name} style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{file.name}</Text>
-                  <Text size={1} style={{ color: 'var(--label-secondary)' }}>{formatFileSize(file.size, 'en-US')}</Text>
+                  <Text textStyle='body-sm' title={file.name} style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{file.name}</Text>
+                  <Text textStyle='caption' style={{ color: 'var(--label-secondary)' }}>{formatFileSize(file.size, 'en-US')}</Text>
                 </div>
               </li>
             </Attachment>
@@ -242,8 +242,8 @@ export default function StoredFiles() {
             <a href={file.thumbnail ?? `data:text/plain,${encodeURIComponent(file.name)}`} download={file.name}>
               <AttachmentThumbnail><AttachmentImage src={file.thumbnail} alt='' /><Icon>{file.icon}</Icon></AttachmentThumbnail>
               <div style={{ display: 'grid', flex: 1, minWidth: 0 }}>
-                <Text size={2} style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{file.name}</Text>
-                <Text size={1} style={{ color: 'var(--label-secondary)' }}>{formatFileSize(file.size, 'en-US')} · {file.uploaded}</Text>
+                <Text textStyle='body-sm' style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{file.name}</Text>
+                <Text textStyle='caption' style={{ color: 'var(--label-secondary)' }}>{formatFileSize(file.size, 'en-US')} · {file.uploaded}</Text>
               </div>
               <Icon size='xs' style={{ color: 'var(--label-secondary)', marginInlineEnd: 'var(--spacing-4)' }}><DownloadIcon /></Icon>
             </a>

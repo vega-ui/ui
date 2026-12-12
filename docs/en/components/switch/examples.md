@@ -23,7 +23,7 @@ export default function SettingsToggle() {
         <div key={setting.id} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--spacing-8)' }}>
           <div style={{ display: 'grid', gap: 'var(--spacing-1)' }}>
             <Label htmlFor={setting.id}>{setting.title}</Label>
-            <Text id={`${setting.id}-description`} size={2} style={{ color: 'var(--label-secondary)' }}>
+            <Text id={`${setting.id}-description`} textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>
               {setting.description}
             </Text>
           </div>
@@ -66,7 +66,7 @@ export default function ParentOwnedSwitchState() {
           <SwitchIndicator />
         </Switch>
       </div>
-      <Text size={2} aria-live='polite' style={{ color: 'var(--label-secondary)' }}>
+      <Text textStyle='body-sm' aria-live='polite' style={{ color: 'var(--label-secondary)' }}>
         {maintenance ? 'Visitors see the maintenance page. Admins can still sign in.' : 'The site is live for everyone.'}
       </Text>
     </div>
@@ -123,7 +123,7 @@ export default function FormDataSubmission() {
           <Button type='submit'>Save</Button>
           <Button type='reset' variant='secondary' appearance='ghost'>Reset</Button>
         </div>
-        <Text size={2} aria-live='polite' style={{ color: 'var(--label-secondary)' }}>{result}</Text>
+        <Text textStyle='body-sm' aria-live='polite' style={{ color: 'var(--label-secondary)' }}>{result}</Text>
       </div>
     </form>
   );
@@ -171,14 +171,14 @@ export default function OverlayToggleList() {
       <SheetContent aria-labelledby='playback-settings-title'>
         <SheetHandle aria-label='Resize sheet' />
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--spacing-8)' }}>
-          <Heading id='playback-settings-title' size={4} fontWeight={600} as='h2'>Playback settings</Heading>
+          <Heading id='playback-settings-title' textStyle='title' as='h2'>Playback settings</Heading>
           <SheetClose asChild>
             <Button
               square
               aria-label='Close'
               variant='secondary'
               appearance='ghost'
-              style={{ flexShrink: 0, '--button-height': '24px', '--button-br-ratio': 0.5 } as CSSProperties}
+              style={{ flexShrink: 0, '--button-size': '24px', '--button-br-ratio': 0.5 } as CSSProperties}
             >
               <Icon size='xs'><XIcon strokeWidth={2.5} /></Icon>
             </Button>
@@ -225,8 +225,8 @@ export default function ClickableRow() {
           style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--spacing-8)', padding: 'var(--spacing-6)', borderBlockStart: index === 0 ? undefined : '1px solid var(--separator-opaque)', cursor: 'pointer' }}
         >
           <span style={{ display: 'grid', gap: 'var(--spacing-1)' }}>
-            <Text id={`${setting.id}-title`} fontWeight={500}>{setting.title}</Text>
-            <Text id={`${setting.id}-description`} size={2} style={{ color: 'var(--label-secondary)' }}>
+            <Text id={`${setting.id}-title`} style={{ fontWeight: 500 }}>{setting.title}</Text>
+            <Text id={`${setting.id}-description`} textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>
               {setting.description}
             </Text>
           </span>
@@ -424,7 +424,7 @@ export default function AsyncToggleWithPending() {
               <SwitchIndicator />
             </Switch>
           </div>
-          <Text id={`${setting.id}-status`} size={2} aria-live='polite' style={{ color: 'var(--label-secondary)', minBlockSize: '1lh' }}>
+          <Text id={`${setting.id}-status`} textStyle='body-sm' aria-live='polite' style={{ color: 'var(--label-secondary)', minBlockSize: '1lh' }}>
             {status[setting.id]}
           </Text>
         </div>

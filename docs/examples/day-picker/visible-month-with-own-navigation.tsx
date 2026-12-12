@@ -29,7 +29,7 @@ export default function VisibleMonthWithOwnNavigation() {
         <Button square aria-label='Previous month' size='sm' variant='secondary' appearance='ghost' onClick={() => showMonth(-1)}>
           <Icon><ChevronLeftIcon /></Icon>
         </Button>
-        <Text fontWeight={600} aria-live='polite'>{monthFormat.format(new Date(focused))}</Text>
+        <Text aria-live='polite' style={{ fontWeight: 600 }}>{monthFormat.format(new Date(focused))}</Text>
         <Button square aria-label='Next month' size='sm' variant='secondary' appearance='ghost' onClick={() => showMonth(1)}>
           <Icon><ChevronRightIcon /></Icon>
         </Button>

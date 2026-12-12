@@ -249,32 +249,32 @@ export default function EventScheduling() {
           <AvatarFallback>MK</AvatarFallback>
         </Avatar>
         <div style={{ display: 'grid', minWidth: 0 }}>
-          <Text size={3} fontWeight={500}>Maya Kovač</Text>
-          <Text size={2} style={{ color: 'var(--label-secondary)' }}>Design lead, Northwind</Text>
+          <Text textStyle='label-lg'>Maya Kovač</Text>
+          <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>Design lead, Northwind</Text>
         </div>
       </div>
       <div style={{ display: 'grid', gap: 'var(--spacing-3)' }}>
-        <Heading id={`${id}-event`} as='h2' size={5} fontWeight={700}>Design review</Heading>
-        <Text size={2} style={{ color: 'var(--label-secondary)' }}>Bring a link to your file. We’ll go through flows, edge cases and next steps.</Text>
+        <Heading id={`${id}-event`} as='h2' textStyle='title-lg'>Design review</Heading>
+        <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>Bring a link to your file. We’ll go through flows, edge cases and next steps.</Text>
       </div>
       <ul style={{ display: 'grid', gap: 'var(--spacing-5)', margin: 0, padding: 0, listStyle: 'none' }}>
         <li style={meta}>
           <Icon size='sm' aria-hidden='true' style={{ flexShrink: 0 }}><ClockIcon /></Icon>
-          <Text size={2} style={{ fontVariantNumeric: 'tabular-nums' }}>{`${length} min`}</Text>
+          <Text textStyle='body-sm' style={{ fontVariantNumeric: 'tabular-nums' }}>{`${length} min`}</Text>
         </li>
         <li style={meta}>
           <Icon size='sm' aria-hidden='true' style={{ flexShrink: 0 }}><VideoIcon /></Icon>
-          <Text size={2}>Google Meet</Text>
+          <Text textStyle='body-sm'>Google Meet</Text>
         </li>
         {step !== 'pick' && (
           <>
             <li style={{ ...meta, color: 'var(--label-primary)' }}>
               <Icon size='sm' aria-hidden='true' style={{ flexShrink: 0 }}><CalendarDaysIcon /></Icon>
-              <Text size={2} fontWeight={500} style={{ fontVariantNumeric: 'tabular-nums' }}>{when}</Text>
+              <Text textStyle='label' style={{ fontVariantNumeric: 'tabular-nums' }}>{when}</Text>
             </li>
             <li style={meta}>
               <Icon size='sm' aria-hidden='true' style={{ flexShrink: 0 }}><GlobeIcon /></Icon>
-              <Text size={2}>{timezoneLabel}</Text>
+              <Text textStyle='body-sm'>{timezoneLabel}</Text>
             </li>
           </>
         )}
@@ -290,27 +290,27 @@ export default function EventScheduling() {
         <header style={{ display: 'grid', gap: 'var(--spacing-4)', justifyItems: 'start' }}>
           <Icon size='lg' aria-hidden='true' style={{ color: 'var(--color-green-accent-700)' }}><CircleCheckIcon /></Icon>
           <div style={{ display: 'grid', gap: 'var(--spacing-2)' }}>
-            <Heading ref={headingRef} tabIndex={-1} as='h1' size={6} fontWeight={700} style={{ outline: 'none' }}>{`You’re scheduled, ${booked.name}`}</Heading>
-            <Text size={3} style={{ color: 'var(--label-secondary)', overflowWrap: 'anywhere' }}>{`An invitation is on its way to ${booked.email}.`}</Text>
+            <Heading ref={headingRef} tabIndex={-1} as='h1' textStyle='heading-sm' style={{ outline: 'none' }}>{`You’re scheduled, ${booked.name}`}</Heading>
+            <Text textStyle='body' style={{ color: 'var(--label-secondary)', overflowWrap: 'anywhere' }}>{`An invitation is on its way to ${booked.email}.`}</Text>
           </div>
         </header>
         {host}
         <div style={{ display: 'grid', gap: 'var(--spacing-4)' }}>
-          <Text id={`${id}-add`} size={3} fontWeight={500}>Add to calendar</Text>
+          <Text id={`${id}-add`} textStyle='label-lg'>Add to calendar</Text>
           <div role='group' aria-labelledby={`${id}-add`} style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--spacing-4)' }}>
-            <Button size='xs' asChild variant='secondary' appearance='ghost'>
+            <Button size='sm' asChild variant='secondary' appearance='ghost'>
               <a href={links.google} target='_blank' rel='noreferrer'>Google Calendar</a>
             </Button>
-            <Button size='xs' asChild variant='secondary' appearance='ghost'>
+            <Button size='sm' asChild variant='secondary' appearance='ghost'>
               <a href={links.outlook} target='_blank' rel='noreferrer'>Outlook</a>
             </Button>
-            <Button size='xs' asChild variant='secondary' appearance='ghost'>
+            <Button size='sm' asChild variant='secondary' appearance='ghost'>
               <a href={links.ics} download='design-review.ics'>Apple Calendar (.ics)</a>
             </Button>
           </div>
         </div>
         <Separator />
-        <Button size='xs' variant='secondary' appearance='ghost' style={{ justifySelf: 'start' }} onClick={startOver}>Schedule another meeting</Button>
+        <Button size='sm' variant='secondary' appearance='ghost' style={{ justifySelf: 'start' }} onClick={startOver}>Schedule another meeting</Button>
       </div>
     );
   }
@@ -321,8 +321,8 @@ export default function EventScheduling() {
         {host}
         <form noValidate aria-labelledby={`${id}-details`} onSubmit={schedule} style={{ display: 'grid', gap: 'var(--spacing-12)', flex: '999 1 360px', minWidth: 0 }}>
           <div style={{ display: 'grid', gap: 'var(--spacing-2)' }}>
-            <Heading ref={headingRef} tabIndex={-1} id={`${id}-details`} as='h1' size={6} fontWeight={700} style={{ outline: 'none' }}>Your details</Heading>
-            <Text size={3} style={{ color: 'var(--label-secondary)' }}>We’ll send the invitation and a reminder an hour before.</Text>
+            <Heading ref={headingRef} tabIndex={-1} id={`${id}-details`} as='h1' textStyle='heading-sm' style={{ outline: 'none' }}>Your details</Heading>
+            <Text textStyle='body' style={{ color: 'var(--label-secondary)' }}>We’ll send the invitation and a reminder an hour before.</Text>
           </div>
           <div style={{ display: 'grid', gap: 'var(--spacing-8)' }}>
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 200px), 1fr))', gap: 'var(--spacing-8)' }}>
@@ -379,8 +379,8 @@ export default function EventScheduling() {
             </div>
           </div>
           <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'flex-end', gap: 'var(--spacing-4)' }}>
-            <Button size='xs' type='button' variant='secondary' appearance='ghost' onClick={() => goTo('pick')}>Back</Button>
-            <Button size='xs' type='submit'>Schedule meeting</Button>
+            <Button size='sm' type='button' variant='secondary' appearance='ghost' onClick={() => goTo('pick')}>Back</Button>
+            <Button size='sm' type='submit'>Schedule meeting</Button>
           </div>
         </form>
       </div>
@@ -390,8 +390,8 @@ export default function EventScheduling() {
   return (
     <div style={{ display: 'grid', gap: 'var(--spacing-16)', width: '100%', maxWidth: 960, marginInline: 'auto' }}>
       <header style={{ display: 'grid', gap: 'var(--spacing-2)' }}>
-        <Heading ref={headingRef} tabIndex={-1} as='h1' size={7} fontWeight={700} style={{ outline: 'none' }}>Book a design review</Heading>
-        <Text size={3} style={{ color: 'var(--label-secondary)' }}>Pick a length, a day and a time that work for you.</Text>
+        <Heading ref={headingRef} tabIndex={-1} as='h1' style={{ outline: 'none' }}>Book a design review</Heading>
+        <Text textStyle='body' style={{ color: 'var(--label-secondary)' }}>Pick a length, a day and a time that work for you.</Text>
       </header>
 
       <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'flex-start', gap: 'var(--spacing-16) var(--spacing-14)' }}>
@@ -470,8 +470,8 @@ export default function EventScheduling() {
             </SegmentedControl>
           </div>
           <div style={{ display: 'grid', gap: 'var(--spacing-1)', marginBlockStart: 'var(--spacing-4)' }}>
-            <Heading id={`${id}-times`} as='h2' size={4} fontWeight={600}>{date === '' ? 'Available times' : dayTitle.format(Date.parse(date))}</Heading>
-            <Text size={2} style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>
+            <Heading id={`${id}-times`} as='h2' textStyle='title'>{date === '' ? 'Available times' : dayTitle.format(Date.parse(date))}</Heading>
+            <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>
               {date === '' ? 'Pick a day to see open times.' : `${slots.length} open ${slots.length === 1 ? 'time' : 'times'}`}
             </Text>
           </div>
@@ -487,7 +487,7 @@ export default function EventScheduling() {
                 <Button
                   key={slot}
                   type='button'
-                  size='xs'
+                  size='sm'
                   variant={time === slot ? 'primary' : 'secondary'}
                   appearance={time === slot ? 'fill' : 'ghost'}
                   aria-pressed={time === slot}
@@ -515,7 +515,7 @@ export default function EventScheduling() {
               </SelectListbox>
             </Select>
           </div>
-          <Button size='xs' style={{ justifySelf: 'end', marginBlockStart: 'var(--spacing-4)' }} onClick={next}>Next</Button>
+          <Button size='sm' style={{ justifySelf: 'end', marginBlockStart: 'var(--spacing-4)' }} onClick={next}>Next</Button>
         </section>
       </div>
     </div>

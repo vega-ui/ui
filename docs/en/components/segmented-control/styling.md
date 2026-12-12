@@ -8,7 +8,7 @@
 
 | Variable | Used By | Purpose |
 | --- | --- | --- |
-| `--segmented-control-height` | `SegmentedControl` | Overall control height. |
+| `--segmented-control-size` | `SegmentedControl` | Overall control height. |
 | `--segmented-control-background-color` | `SegmentedControl` | Track background. |
 | `--segmented-control-br-ratio` | `SegmentedControl` | Radius ratio of the control. |
 | `--segmented-control-background-color-hover` | `SegmentedControl` | Default item background on hover. |
@@ -36,7 +36,7 @@
 <!-- example: segmented-control/examples.css -->
 ```css
 .compactSegments {
-  --segmented-control-height: 32px;
+  --segmented-control-size: 32px;
 }
 ```
 <!-- /example -->

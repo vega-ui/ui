@@ -9,7 +9,7 @@
 | Переменная | Где используется | Назначение |
 | --- | --- | --- |
 | `--fills-secondary` | корень | фон плашки |
-| `--label-secondary` | сопоставление `--t-color` | цвет текста клавиш |
+| `--label-secondary` | `color` | цвет текста клавиш |
 | `--br-ratio` | корень | радиус скругления относительно высоты строки |
 
 ## Переменные частей
@@ -19,7 +19,7 @@
 Корень задаёт:
 
 - `background-color: var(--fills-secondary)`, `padding-inline: .35em` и `border-radius: calc(1lh * var(--br-ratio))`
-- `--t-color: var(--label-secondary)` для цвета текста
+- `color: var(--label-secondary)` для цвета текста
 - `display: inline-flex` с промежутком `0.2em` и `white-space: nowrap`
 
 ### Дочерние `kbd`
@@ -29,13 +29,13 @@
 ## Взаимодействие состояний и вариантов
 
 - У `KbdShortcut` нет вариантов состояния.
-- `size` меняет плашку и клавиши вместе.
+- `textStyle` меняет плашку и клавиши вместе.
 
 ## Примеры
 
 ### Размер внутри окружающего текста
 
-У `KbdShortcut` свой `size`, по умолчанию 3, и размер окружающего текста он не наследует. Передавайте тот же `size`, что у окружающего `Text` или `Heading`.
+Без `textStyle` `KbdShortcut` берёт размер окружающего текста. Передавайте `textStyle`, только чтобы задать другой стиль текста.
 
 <!-- example: kbd-shortcut/sizes.tsx -->
 ```tsx
@@ -44,21 +44,21 @@ import { Heading, Kbd, KbdShortcut, Text } from '@vega-ui/react';
 export default function Sizes() {
   return (
     <div style={{ display: 'grid', gap: 'var(--spacing-6)' }}>
-      <Text size={2}>
+      <Text textStyle='body-sm'>
         Default size inside small text:{' '}
         <KbdShortcut>
           <Kbd>Ctrl</Kbd>+<Kbd>S</Kbd>
         </KbdShortcut>
       </Text>
-      <Text size={2}>
+      <Text textStyle='body-sm'>
         Matched to the text:{' '}
-        <KbdShortcut size={2}>
+        <KbdShortcut textStyle='body-sm'>
           <Kbd>Ctrl</Kbd>+<Kbd>S</Kbd>
         </KbdShortcut>
       </Text>
-      <Heading as='h3' size={6}>
+      <Heading as='h3' textStyle='heading-sm'>
         Save with{' '}
-        <KbdShortcut size={6}>
+        <KbdShortcut textStyle='heading-sm'>
           <Kbd>Ctrl</Kbd>+<Kbd>S</Kbd>
         </KbdShortcut>
       </Heading>

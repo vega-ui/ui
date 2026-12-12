@@ -51,7 +51,7 @@ export default function SubtleHorizontalDivider() {
               aria-hidden
               style={{ width: 'var(--spacing-18)', height: 'var(--spacing-18)', flexShrink: 0, borderRadius: '50%', background: 'var(--fills-secondary)' }}
             />
-            <Text size={3}>{name}</Text>
+            <Text textStyle='body'>{name}</Text>
           </div>
         </Fragment>
       ))}
@@ -72,11 +72,11 @@ import { Separator, Text } from '@vega-ui/react';
 export default function VerticalToolbarDivider() {
   return (
     <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--spacing-4)' }}>
-      <Text size={2} style={{ color: 'var(--label-secondary)' }}>Edited 2 hours ago</Text>
+      <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>Edited 2 hours ago</Text>
       <Separator orientation='vertical' style={{ height: 'var(--spacing-6)' }} />
-      <Text size={2} style={{ color: 'var(--label-secondary)' }}>3 comments</Text>
+      <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>3 comments</Text>
       <Separator orientation='vertical' style={{ height: 'var(--spacing-6)' }} />
-      <Text size={2} style={{ color: 'var(--label-secondary)' }}>Shared with team</Text>
+      <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>Shared with team</Text>
     </div>
   );
 }

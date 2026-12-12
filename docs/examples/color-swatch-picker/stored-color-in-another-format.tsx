@@ -22,7 +22,7 @@ export default function StoredColorInAnotherFormat() {
           {THEME_COLORS.map(([color, name]) => <ColorSwatchPickerItem key={color} value={color} aria-label={name} />)}
         </ColorSwatchPicker>
       </div>
-      <Text size={2} aria-live='polite' style={{ color: 'var(--label-secondary)' }}>
+      <Text textStyle='body-sm' aria-live='polite' style={{ color: 'var(--label-secondary)' }}>
         Stored: <code>{STORED_THEME_COLOR}</code> · Value: <code>{themeColor}</code>
       </Text>
     </div>

@@ -97,7 +97,7 @@ export default function SecondsPrecision() {
           </Popover>
         </DateTimeField>
       </div>
-      <Text size={2} style={{ color: 'var(--label-secondary)' }}>
+      <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>
         Value: {loggedAt ? <code>{loggedAt}</code> : 'no complete date and time'}
       </Text>
     </div>

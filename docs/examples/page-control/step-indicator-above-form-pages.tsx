@@ -45,7 +45,7 @@ export default function StepIndicatorAboveFormPages() {
             />
           ))}
         </PageControl>
-        <Text size={2} style={{ color: 'var(--label-secondary)' }}>Step {step + 1} of {steps.length}: {steps[step]}</Text>
+        <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>Step {step + 1} of {steps.length}: {steps[step]}</Text>
       </div>
 
       <fieldset name='step-0' hidden={step !== 0} style={{ margin: 0, padding: 0, border: 'none' }}>

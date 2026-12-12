@@ -91,7 +91,7 @@ export default function ParentOwnedSelectedSegment() {
         ))}
         <SegmentedControlIndicator />
       </SegmentedControl>
-      <Text size={3} aria-live='polite' style={{ fontVariantNumeric: 'tabular-nums' }}>
+      <Text textStyle='body' aria-live='polite' style={{ fontVariantNumeric: 'tabular-nums' }}>
         {total.toLocaleString('en-US')} visitors in the last {range} days · {average.toLocaleString('en-US')} per day
       </Text>
     </div>
@@ -153,7 +153,7 @@ export default function NativeRadioGroupParticipation() {
           <Button type='submit'>Export report</Button>
           <Button type='reset' variant='secondary' appearance='ghost'>Reset</Button>
         </div>
-        <Text size={2} aria-live='polite' style={{ color: 'var(--label-secondary)' }}>{result}</Text>
+        <Text textStyle='body-sm' aria-live='polite' style={{ color: 'var(--label-secondary)' }}>{result}</Text>
       </div>
     </form>
   );
@@ -203,21 +203,21 @@ export default function ExclusiveSelectorInsideOverlays() {
 
   return (
     <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--spacing-6)', width: '100%' }}>
-      <Text size={3}>Row density: <strong>{density}</strong></Text>
+      <Text textStyle='body'>Row density: <strong>{density}</strong></Text>
       <Dialog>
         <DialogTrigger asChild>
           <Button variant='secondary' appearance='ghost'>Display settings</Button>
         </DialogTrigger>
         <DialogContent aria-labelledby='display-settings-title'>
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--spacing-8)' }}>
-            <Heading id='display-settings-title' as='h2' size={4} fontWeight={600}>Display settings</Heading>
+            <Heading id='display-settings-title' as='h2' textStyle='title'>Display settings</Heading>
             <DialogClose asChild>
               <Button
                 square
                 aria-label='Close'
                 variant='secondary'
                 appearance='ghost'
-                style={{ flexShrink: 0, '--button-height': '24px', '--button-br-ratio': 0.5 } as CSSProperties}
+                style={{ flexShrink: 0, '--button-size': '24px', '--button-br-ratio': 0.5 } as CSSProperties}
               >
                 <Icon size='xs'><XIcon strokeWidth={2.5} /></Icon>
               </Button>

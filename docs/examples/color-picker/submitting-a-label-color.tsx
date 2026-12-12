@@ -45,7 +45,7 @@ export default function SubmittingALabelColor() {
         <div role='group' aria-labelledby='label-color' style={{ display: 'grid', gap: 'var(--spacing-6)' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--spacing-4)' }}>
             <ColorSwatch size='xs' />
-            <Text id='label-color' size={3} fontWeight={500}>Label color</Text>
+            <Text id='label-color' textStyle='label-lg'>Label color</Text>
           </div>
           <ColorSlider channel='hue'>
             <ColorSliderTrack />
@@ -61,7 +61,7 @@ export default function SubmittingALabelColor() {
         <Button type='submit' size='sm'>Create label</Button>
         <Button type='reset' size='sm' variant='secondary' appearance='transparent'>Reset</Button>
       </div>
-      <Text size={2} role='status' style={{ color: 'var(--label-secondary)', minBlockSize: '1lh' }}>
+      <Text textStyle='body-sm' role='status' style={{ color: 'var(--label-secondary)', minBlockSize: '1lh' }}>
         {submitted && <>Submitted: <code>{submitted}</code></>}
       </Text>
     </form>

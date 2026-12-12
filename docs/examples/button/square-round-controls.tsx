@@ -3,7 +3,7 @@ import { Button, Icon } from '@vega-ui/react';
 import { MicIcon, PhoneOffIcon, VideoIcon } from '@vega-ui/icons';
 
 const round = {
-  '--button-height': '48px',
+  '--button-size': '48px',
   '--button-br-ratio': 0.5,
 } as CSSProperties;
 

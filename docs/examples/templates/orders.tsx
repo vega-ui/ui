@@ -122,8 +122,8 @@ export default function Orders() {
   return (
     <div style={{ display: 'grid', gap: 'var(--spacing-12)', width: '100%', maxWidth: 960, marginInline: 'auto' }}>
       <header style={{ display: 'grid', gap: 'var(--spacing-2)' }}>
-        <Heading id={`${id}-title`} as='h1' size={7} fontWeight={700}>Orders</Heading>
-        <Text size={3} style={{ color: 'var(--label-secondary)' }}>Track payments, fulfilment and refunds across your store.</Text>
+        <Heading id={`${id}-title`} as='h1'>Orders</Heading>
+        <Text textStyle='body' style={{ color: 'var(--label-secondary)' }}>Track payments, fulfilment and refunds across your store.</Text>
       </header>
 
       <div role='search' aria-label='Filter orders' style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'flex-end', gap: 'var(--spacing-8)' }}>
@@ -197,10 +197,10 @@ export default function Orders() {
                 <TableData colSpan={5} style={{ textAlign: 'center' }}>
                   <div style={{ display: 'grid', gap: 'var(--spacing-6)', justifyItems: 'center', paddingBlock: 'var(--spacing-16)' }}>
                     <div style={{ display: 'grid', gap: 'var(--spacing-2)', justifyItems: 'center' }}>
-                      <Text size={3} fontWeight={700}>No orders found</Text>
-                      <Text size={2} style={{ color: 'var(--label-secondary)' }}>Try another search or widen the period.</Text>
+                      <Text textStyle='title-sm'>No orders found</Text>
+                      <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>Try another search or widen the period.</Text>
                     </div>
-                    <Button size='xs' variant='secondary' appearance='ghost' onClick={clearFilters}>Clear filters</Button>
+                    <Button size='sm' variant='secondary' appearance='ghost' onClick={clearFilters}>Clear filters</Button>
                   </div>
                 </TableData>
               </TableRow>
@@ -210,13 +210,13 @@ export default function Orders() {
                 <TableData style={{ ...nowrap, fontVariantNumeric: 'tabular-nums' }}>{order.id}</TableData>
                 <TableData>
                   <span style={{ display: 'grid' }}>
-                    <Text size={3} fontWeight={500} style={nowrap}>{order.customer.name}</Text>
-                    <Text size={2} style={{ ...nowrap, color: 'var(--label-secondary)' }}>{order.customer.email}</Text>
+                    <Text textStyle='label-lg' style={{ ...nowrap }}>{order.customer.name}</Text>
+                    <Text textStyle='body-sm' style={{ ...nowrap, color: 'var(--label-secondary)' }}>{order.customer.email}</Text>
                   </span>
                 </TableData>
                 <TableData style={{ ...nowrap, fontVariantNumeric: 'tabular-nums' }}>{date.format(TODAY - order.daysAgo * 86_400_000)}</TableData>
                 <TableData>
-                  <Badge size='sm' variant={statuses[order.status].variant}>{statuses[order.status].label}</Badge>
+                  <Badge variant={statuses[order.status].variant}>{statuses[order.status].label}</Badge>
                 </TableData>
                 <TableData style={{ textAlign: 'end', ...nowrap, fontVariantNumeric: 'tabular-nums' }}>{currency.format(order.total)}</TableData>
               </TableRow>
@@ -226,13 +226,13 @@ export default function Orders() {
       </div>
 
       <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--spacing-8)' }}>
-        <Text size={2} role='status' style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>
+        <Text textStyle='body-sm' role='status' style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>
           {matches.length === 0 ? 'No results' : `Showing ${start + 1}–${start + visible.length} of ${matches.length} orders`}
         </Text>
-        <Pagination aria-label='Orders pages' size='xs'>
+        <Pagination aria-label='Orders pages' size='sm'>
           <PaginationList style={{ flexWrap: 'wrap' }}>
             <PaginationItem>
-              <Button size='xs' variant='secondary' appearance='ghost' disabled={current === 1} onClick={() => setPage(current - 1)}>Previous</Button>
+              <Button size='sm' variant='secondary' appearance='ghost' disabled={current === 1} onClick={() => setPage(current - 1)}>Previous</Button>
             </PaginationItem>
             {pages.map((item) => {
               if (typeof item === 'string') {
@@ -250,7 +250,7 @@ export default function Orders() {
               );
             })}
             <PaginationItem>
-              <Button size='xs' variant='secondary' appearance='ghost' disabled={current === pageCount} onClick={() => setPage(current + 1)}>Next</Button>
+              <Button size='sm' variant='secondary' appearance='ghost' disabled={current === pageCount} onClick={() => setPage(current + 1)}>Next</Button>
             </PaginationItem>
           </PaginationList>
         </Pagination>

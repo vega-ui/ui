@@ -41,7 +41,7 @@
 
 .p,
 .li {
-    --t-color: var(--site-muted);
+    color: var(--site-muted);
     font-size: var(--site-body-size);
     line-height: var(--site-body-leading);
 }
@@ -53,7 +53,6 @@
 }
 
 .code {
-    font-family: var(--site-mono);
     font-size: 0.875em;
 }
 

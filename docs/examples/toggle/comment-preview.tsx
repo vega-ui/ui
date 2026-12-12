@@ -34,7 +34,7 @@ export default function CommentPreview() {
     >
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--spacing-4)' }}>
         <Label htmlFor={fieldId} size='sm'>Comment</Label>
-        <Toggle size='xs' pressed={previewing} onChangePressed={setPreviewing}>
+        <Toggle size='sm' pressed={previewing} onChangePressed={setPreviewing}>
           <Icon size='xs'><EyeIcon /></Icon>
           Preview
         </Toggle>
@@ -50,8 +50,7 @@ export default function CommentPreview() {
         onChange={(event) => setComment(event.currentTarget.value)}
       />
       {previewing && (
-        <Text
-          size={3}
+        <Text textStyle='body'
           style={{
             display: 'block',
             padding: 'var(--spacing-5) var(--spacing-6)',
@@ -65,7 +64,7 @@ export default function CommentPreview() {
         </Text>
       )}
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--spacing-4)' }}>
-        <Text size={2} role='status' style={{ color: 'var(--label-secondary)' }}>
+        <Text textStyle='body-sm' role='status' style={{ color: 'var(--label-secondary)' }}>
           {posted.length === 0 ? 'No comments yet' : `${posted.length} posted`}
         </Text>
         <Button type='submit' size='sm'>Comment</Button>

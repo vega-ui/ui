@@ -29,7 +29,7 @@ export default function Grouped8CharacterCode() {
         <PinFieldSlot index={6} />
         <PinFieldSlot index={7} />
       </PinField>
-      <Text size={2} style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>
+      <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>
         {code.length === 8 ? `Redeem ${code.slice(0, 4)}-${code.slice(4)}` : 'Paste the whole code or type it.'}
       </Text>
     </div>

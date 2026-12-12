@@ -46,7 +46,7 @@ export default function NotificationChannels() {
     <Fieldset appearance='outlined' aria-describedby={`${id}-description`} style={{ width: '100%' }}>
       <FieldsetLegend>Payment failure alerts</FieldsetLegend>
       <FieldsetHeader>
-        <Text id={`${id}-description`} size={2} style={{ color: 'var(--label-secondary)' }}>
+        <Text id={`${id}-description`} textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>
           Sent when a card is declined or an invoice is overdue.
         </Text>
       </FieldsetHeader>
@@ -121,14 +121,14 @@ export default function PrivacySettingsInDialog() {
       </DialogTrigger>
       <DialogContent aria-labelledby={`${id}-title`} style={{ width: 'min(440px, 100%)' }}>
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--spacing-8)' }}>
-          <Heading id={`${id}-title`} as='h2' size={4} fontWeight={600}>Privacy</Heading>
+          <Heading id={`${id}-title`} as='h2' textStyle='title'>Privacy</Heading>
           <DialogClose asChild>
             <Button
               square
               aria-label='Close'
               variant='secondary'
               appearance='ghost'
-              style={{ flexShrink: 0, '--button-height': '24px', '--button-br-ratio': 0.5 } as CSSProperties}
+              style={{ flexShrink: 0, '--button-size': '24px', '--button-br-ratio': 0.5 } as CSSProperties}
             >
               <Icon size='xs'><XIcon strokeWidth={2.5} /></Icon>
             </Button>
@@ -139,7 +139,7 @@ export default function PrivacySettingsInDialog() {
             <FieldsetLegend>Profile visibility</FieldsetLegend>
             {SETTINGS.map((setting) => (
               <div key={setting.name} style={rowStyle}>
-                <Label htmlFor={`${id}-${setting.name}`} fontWeight={400}>{setting.label}</Label>
+                <Label htmlFor={`${id}-${setting.name}`} style={{ fontWeight: 400 }}>{setting.label}</Label>
                 <Switch style={{ flexShrink: 0 }}>
                   <SwitchInput id={`${id}-${setting.name}`} name={setting.name} defaultChecked={setting.checked} />
                   <SwitchIndicator />
@@ -287,8 +287,8 @@ export default function HeaderWithAction() {
     <Fieldset appearance='outlined' style={{ gap: 'var(--spacing-8)', width: '100%' }}>
       <FieldsetLegend>Shipping address</FieldsetLegend>
       <FieldsetHeader style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--spacing-6)' }}>
-        <Text size={2} style={{ flex: 1, minWidth: 0, color: 'var(--label-secondary)' }}>Where should we send the hardware?</Text>
-        <Button type='button' size='xs' variant='secondary' appearance='ghost' onClick={() => setAddress(BILLING)} style={{ flexShrink: 0 }}>
+        <Text textStyle='body-sm' style={{ flex: 1, minWidth: 0, color: 'var(--label-secondary)' }}>Where should we send the hardware?</Text>
+        <Button type='button' size='sm' variant='secondary' appearance='ghost' onClick={() => setAddress(BILLING)} style={{ flexShrink: 0 }}>
           Copy billing address
         </Button>
       </FieldsetHeader>

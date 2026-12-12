@@ -18,12 +18,12 @@ export default function ExpandAll() {
   return (
     <section style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: 'var(--spacing-6)', width: '100%', maxWidth: 360 }}>
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--spacing-4)' }}>
-        <Text id={titleId} size={3} fontWeight={500}>Settings</Text>
+        <Text id={titleId} textStyle='label-lg'>Settings</Text>
         <div style={{ display: 'flex', gap: 'var(--spacing-2)', flexShrink: 0 }}>
-          <Button size='xs' variant='secondary' appearance='ghost' onClick={() => setExpanded(branches)}>
+          <Button size='sm' variant='secondary' appearance='ghost' onClick={() => setExpanded(branches)}>
             Expand all
           </Button>
-          <Button size='xs' variant='secondary' appearance='ghost' onClick={() => setExpanded([])}>
+          <Button size='sm' variant='secondary' appearance='ghost' onClick={() => setExpanded([])}>
             Collapse all
           </Button>
         </div>

@@ -48,7 +48,7 @@ export default function TableRowSelection() {
   return (
     <div style={{ display: 'grid', gap: 'var(--spacing-6)', width: '100%' }}>
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--spacing-6)' }}>
-        <Text size={2} style={{ fontVariantNumeric: 'tabular-nums' }}>{selected.length} selected</Text>
+        <Text textStyle='body-sm' style={{ fontVariantNumeric: 'tabular-nums' }}>{selected.length} selected</Text>
         <Button size='sm' variant='secondary' appearance='ghost' disabled={selected.length === 0}>Download PDF</Button>
       </div>
       <Table style={{ width: '100%', whiteSpace: 'nowrap' }}>

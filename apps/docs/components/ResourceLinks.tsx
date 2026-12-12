@@ -19,7 +19,7 @@ export const ResourceLinks = ({ component }: { component: ComponentEntry }) => {
   return (
     <div className={styles.links}>
       {links.map((link) => (
-        <Button key={link.label} asChild size='xs' variant='secondary' appearance='ghost' className={styles.pill}>
+        <Button key={link.label} asChild size='sm' variant='secondary' appearance='ghost' className={styles.pill}>
           <a href={link.href}>
             <Icon size='xs'>{link.icon}</Icon>
             {link.label}

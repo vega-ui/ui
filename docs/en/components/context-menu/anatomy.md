@@ -137,14 +137,14 @@ export default function FileList() {
                 <Attachment>
                   <AttachmentThumbnail><Icon>{file.icon}</Icon></AttachmentThumbnail>
                   <div style={{ display: 'grid', flex: 1, minWidth: 0 }}>
-                    <Text size={2}>{file.name}</Text>
-                    <Text size={1} role='status' style={{ ...muted, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                    <Text textStyle='body-sm'>{file.name}</Text>
+                    <Text textStyle='caption' role='status' style={{ ...muted, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                       {statuses[file.id] ?? file.meta}
                     </Text>
                   </div>
                   <Menu placement='bottom-end' size='sm'>
                     <MenuTrigger asChild>
-                      <Button square size='xs' aria-label={`Actions for ${file.name}`} variant='secondary' appearance='ghost' style={{ flexShrink: 0 }}>
+                      <Button square size='sm' aria-label={`Actions for ${file.name}`} variant='secondary' appearance='ghost' style={{ flexShrink: 0 }}>
                         <Icon><EllipsisIcon /></Icon>
                       </Button>
                     </MenuTrigger>

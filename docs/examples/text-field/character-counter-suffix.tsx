@@ -21,14 +21,13 @@ export default function CharacterCounterSuffix() {
           onChange={(event) => setTitle(event.currentTarget.value)}
         />
         <Text
-          id={counterId}
-          size={2}
+          id={counterId} textStyle='body-sm'
           style={{ paddingInlineEnd: 'var(--spacing-6)', whiteSpace: 'nowrap', color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}
         >
           {remaining} left
         </Text>
       </TextField>
-      <Text size={2} style={{ color: 'var(--label-secondary)', overflowWrap: 'anywhere' }}>
+      <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)', overflowWrap: 'anywhere' }}>
         Calendar preview: {title.trim() === '' ? 'Untitled meeting' : title.trim()}
       </Text>
     </div>

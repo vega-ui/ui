@@ -7,7 +7,7 @@ export default function AccountMenu() {
   if (signedOut) {
     return (
       <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--spacing-6)' }}>
-        <Text size={2} role='status' style={{ color: 'var(--label-secondary)' }}>You are signed out.</Text>
+        <Text textStyle='body-sm' role='status' style={{ color: 'var(--label-secondary)' }}>You are signed out.</Text>
         <Button size='sm' variant='secondary' appearance='ghost' onClick={() => setSignedOut(false)}>Sign in</Button>
       </div>
     );

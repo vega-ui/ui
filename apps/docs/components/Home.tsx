@@ -50,9 +50,9 @@ export const Home = ({ version, categories, keyboard, keyboardCount, ai, snippet
             <div className={styles.intro}>
               <NextLink href={localize(locale, `/changelog/#v${version.replace(/\./g, '-')}`)} className={styles.announce}>
                 {`v${version} · ${t.home.whatsNew}`}
-                <Icon size='xs'><ChevronRight /></Icon>
+                <Icon size='sm'><ChevronRight /></Icon>
               </NextLink>
-              <Heading as='h1' fontWeight={700} className={styles.title}>Vega UI</Heading>
+              <Heading as='h1' className={styles.title}>Vega UI</Heading>
               <Text className={styles.tagline}>{t.home.tagline}</Text>
               <Text className={styles.lead}>{t.home.lead}</Text>
               <div className={styles.actions}>
@@ -62,7 +62,7 @@ export const Home = ({ version, categories, keyboard, keyboardCount, ai, snippet
                 <Button asChild size='md' appearance='transparent' className={styles.pill}>
                   <NextLink href={localize(locale, '/components/')}>
                     {t.home.browse}
-                    <Icon size='xs'><ChevronRight /></Icon>
+                    <Icon size='sm'><ChevronRight /></Icon>
                   </NextLink>
                 </Button>
               </div>
@@ -74,7 +74,7 @@ export const Home = ({ version, categories, keyboard, keyboardCount, ai, snippet
               {' '}
               <NextLink href={localize(locale, `/templates/${SHOWCASE}/`)} className={styles.captionLink}>
                 {t.home.openTemplate}
-                <Icon size='xs'><ChevronRight /></Icon>
+                <Icon size='sm'><ChevronRight /></Icon>
               </NextLink>
             </figcaption>
           )}

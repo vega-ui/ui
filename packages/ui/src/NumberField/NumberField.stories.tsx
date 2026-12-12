@@ -25,7 +25,7 @@ const meta = {
     min: { control: 'number' },
     max: { control: 'number' },
     step: { control: 'number' },
-    size: { control: 'radio', options: ['xs', 'sm', 'md', 'lg', 'xl'] },
+    size: { control: 'radio', options: ['sm', 'md', 'lg'] },
     disabled: { control: 'boolean' },
   },
   args: {},
@@ -41,7 +41,7 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-const sizes: NumberFieldProps['size'][] = ['xs', 'sm', 'md', 'lg', 'xl'];
+const sizes: NumberFieldProps['size'][] = ['sm', 'md', 'lg'];
 const states = [
   { label: 'default', disabled: false, invalid: false },
   { label: 'disabled', disabled: true, invalid: false },

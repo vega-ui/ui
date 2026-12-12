@@ -12,7 +12,7 @@ export default function ControlledActiveIndex() {
 
   return (
     <div style={{ display: 'grid', gap: 'var(--spacing-8)', justifyItems: 'center', width: '100%' }}>
-      <Text size={3} fontWeight={500} aria-live='polite' style={{ fontVariantNumeric: 'tabular-nums' }}>
+      <Text textStyle='label-lg' aria-live='polite' style={{ fontVariantNumeric: 'tabular-nums' }}>
         {photos[active]} · {active + 1} / {photos.length}
       </Text>
       <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--spacing-8)' }}>

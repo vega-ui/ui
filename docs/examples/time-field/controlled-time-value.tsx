@@ -36,7 +36,7 @@ export default function ShiftHours() {
           <TimeFieldInput id='shift-end' placeholder='hh:mm' aria-invalid={endsBeforeStart} />
         </TimeField>
       </div>
-      <Text size={2} aria-live='polite' style={{ color: 'var(--label-secondary)' }}>
+      <Text textStyle='body-sm' aria-live='polite' style={{ color: 'var(--label-secondary)' }}>
         Length: {describeShift(start, end)}
       </Text>
     </Fieldset>

@@ -51,7 +51,7 @@ const calendarSystems = [
 ];
 
 const locales = ['en-US', 'de-DE', 'ja-JP', 'fr-FR'];
-const sizes: DateTimeFieldProps['size'][] = ['xs', 'sm', 'md', 'lg', 'xl'];
+const sizes: DateTimeFieldProps['size'][] = ['sm', 'md', 'lg'];
 const states = [
   { label: 'default', invalid: false, disabled: false },
   { label: 'invalid', invalid: true, disabled: false },
@@ -156,7 +156,7 @@ const meta = {
   parameters: { layout: 'centered' },
   tags: ['autodocs'],
   argTypes: {
-    size: { control: 'radio', options: ['xs', 'sm', 'md', 'lg', 'xl'] },
+    size: { control: 'radio', options: ['sm', 'md', 'lg'] },
     format: { control: 'text' },
     step: { control: 'number' },
     min: { control: 'text' },

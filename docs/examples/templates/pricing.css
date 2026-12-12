@@ -88,7 +88,7 @@
   padding-block-start: var(--spacing-12);
   background: var(--surface-primary);
   color: var(--label-secondary);
-  font-size: var(--text-font-size-2);
+  font-size: var(--text-body-sm-font-size);
   font-weight: 600;
 }
 

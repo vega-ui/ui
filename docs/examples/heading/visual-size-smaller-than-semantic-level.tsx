@@ -10,9 +10,9 @@ export default function VisualSizeSmallerThanSemanticLevel() {
     <aside aria-label='Sidebar' style={{ display: 'grid', gap: 'var(--spacing-12)', width: '100%', maxWidth: 240 }}>
       {sections.map((section) => (
         <section key={section.title} style={{ display: 'grid', gap: 'var(--spacing-3)' }}>
-          <Heading as='h2' size={2} fontWeight={500} style={{ color: 'var(--label-secondary)' }}>{section.title}</Heading>
+          <Heading as='h2' textStyle='label' style={{ color: 'var(--label-secondary)' }}>{section.title}</Heading>
           {section.items.map((item) => (
-            <Text key={item} size={3}>{item}</Text>
+            <Text key={item} textStyle='body'>{item}</Text>
           ))}
         </section>
       ))}

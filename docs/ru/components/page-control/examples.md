@@ -30,8 +30,8 @@ export default function CarouselIndicators() {
         aria-labelledby={`${prefix}-tab-${active}`}
         style={{ display: 'grid', alignContent: 'start', gap: 'var(--spacing-3)', minHeight: 96, textAlign: 'center' }}
       >
-        <Heading as='h3' size={4} fontWeight={600}>{slide.title}</Heading>
-        <Text size={2} style={{ color: 'var(--label-secondary)' }}>{slide.text}</Text>
+        <Heading as='h3' textStyle='title'>{slide.title}</Heading>
+        <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>{slide.text}</Text>
       </div>
       <PageControl active={active} onChangeActive={setActive} aria-label='Feature tour'>
         {slides.map((item, index) => (
@@ -72,7 +72,7 @@ export default function ControlledActiveIndex() {
 
   return (
     <div style={{ display: 'grid', gap: 'var(--spacing-8)', justifyItems: 'center', width: '100%' }}>
-      <Text size={3} fontWeight={500} aria-live='polite' style={{ fontVariantNumeric: 'tabular-nums' }}>
+      <Text textStyle='label-lg' aria-live='polite' style={{ fontVariantNumeric: 'tabular-nums' }}>
         {photos[active]} · {active + 1} / {photos.length}
       </Text>
       <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--spacing-8)' }}>
@@ -149,7 +149,7 @@ export default function StepIndicatorAboveFormPages() {
             />
           ))}
         </PageControl>
-        <Text size={2} style={{ color: 'var(--label-secondary)' }}>Step {step + 1} of {steps.length}: {steps[step]}</Text>
+        <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>Step {step + 1} of {steps.length}: {steps[step]}</Text>
       </div>
 
       <fieldset name='step-0' hidden={step !== 0} style={{ margin: 0, padding: 0, border: 'none' }}>
@@ -240,20 +240,20 @@ export default function WhatsNewDialog() {
           style={{ display: 'grid', alignContent: 'start', gap: 'var(--spacing-3)', minHeight: 88 }}
         >
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--spacing-8)' }}>
-            <Heading id={`${prefix}-title`} as='h2' size={4} fontWeight={600}>{updates[active].title}</Heading>
+            <Heading id={`${prefix}-title`} as='h2' textStyle='title'>{updates[active].title}</Heading>
             <DialogClose asChild>
               <Button
                 square
                 aria-label='Close'
                 variant='secondary'
                 appearance='ghost'
-                style={{ flexShrink: 0, '--button-height': '24px', '--button-br-ratio': 0.5 } as CSSProperties}
+                style={{ flexShrink: 0, '--button-size': '24px', '--button-br-ratio': 0.5 } as CSSProperties}
               >
                 <Icon size='xs'><XIcon strokeWidth={2.5} /></Icon>
               </Button>
             </DialogClose>
           </div>
-          <Text size={3} style={{ color: 'var(--label-secondary)' }}>{updates[active].text}</Text>
+          <Text textStyle='body' style={{ color: 'var(--label-secondary)' }}>{updates[active].text}</Text>
         </div>
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
           <PageControl active={active} onChangeActive={setActive} aria-label='Updates'>
@@ -303,7 +303,7 @@ export default function TimedProgressIndicators() {
 
   return (
     <div style={{ display: 'grid', gap: 'var(--spacing-8)', justifyItems: 'center', width: '100%' }}>
-      <Text size={4} fontWeight={600} aria-live={paused ? 'polite' : 'off'}>{stories[active]}</Text>
+      <Text textStyle='title' aria-live={paused ? 'polite' : 'off'}>{stories[active]}</Text>
       <PageControl active={active} onChangeActive={setActive} aria-label='Stories'>
         {stories.map((story, index) => {
           if (paused) {
@@ -351,7 +351,7 @@ export default function ManyPagesWindow() {
 
   return (
     <div style={{ display: 'grid', gap: 'var(--spacing-6)', justifyItems: 'center', width: '100%' }}>
-      <Text size={3} fontWeight={500} style={{ fontVariantNumeric: 'tabular-nums' }}>Photo {active + 1} of {total}</Text>
+      <Text textStyle='label-lg' style={{ fontVariantNumeric: 'tabular-nums' }}>Photo {active + 1} of {total}</Text>
       <PageControl active={active} onChangeActive={setActive} aria-label={`Photos, ${total} in total`}>
         {visible.map((index) => (
           <PageControlItem
@@ -361,7 +361,7 @@ export default function ManyPagesWindow() {
           />
         ))}
       </PageControl>
-      <Text size={1} style={{ color: 'var(--label-secondary)' }}>Use the arrow keys to move through all {total} photos.</Text>
+      <Text textStyle='caption' style={{ color: 'var(--label-secondary)' }}>Use the arrow keys to move through all {total} photos.</Text>
     </div>
   );
 }

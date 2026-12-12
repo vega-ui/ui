@@ -41,13 +41,13 @@ export default function HighlightWhileScrolling() {
               opacity: pending === index ? 1 : 0.5,
             }}
           >
-            <Text size={3} fontWeight={500}>{day.date}</Text>
-            <Text size={2} style={{ color: 'var(--label-secondary)' }}>{day.slots} delivery slots left</Text>
+            <Text textStyle='label-lg'>{day.date}</Text>
+            <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>{day.slots} delivery slots left</Text>
           </SnapScrollerContent>
         ))}
       </SnapScroller>
-      <Text size={2} style={{ color: 'var(--label-secondary)' }}>While scrolling: {days[pending].date}</Text>
-      <Text size={2} style={{ color: 'var(--label-secondary)' }}>Settled on: {days[committed].date}</Text>
+      <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>While scrolling: {days[pending].date}</Text>
+      <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>Settled on: {days[committed].date}</Text>
     </div>
   );
 }

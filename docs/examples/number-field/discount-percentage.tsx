@@ -26,10 +26,10 @@ export default function DiscountPercentage({ locale = 'en-US' }: { locale?: stri
       <NumberField min={0} max={100} step={0.5} maximumFractionDigits={1} value={discount} onChangeValue={setDiscount}>
         <NumberFieldDecrementButton square aria-label='Decrease discount by 0.5%'><Icon><MinusIcon /></Icon></NumberFieldDecrementButton>
         <NumberFieldInput id={id} aria-describedby={`${id}-price`} />
-        <Text size={3} aria-hidden style={{ color: 'var(--label-secondary)' }}>%</Text>
+        <Text textStyle='body' aria-hidden style={{ color: 'var(--label-secondary)' }}>%</Text>
         <NumberFieldIncrementButton square aria-label='Increase discount by 0.5%'><Icon><PlusIcon /></Icon></NumberFieldIncrementButton>
       </NumberField>
-      <Text id={`${id}-price`} size={2} style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>
+      <Text id={`${id}-price`} textStyle='body-sm' style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>
         Annual plan: {currency.format(price)} instead of {currency.format(LIST_PRICE)}
       </Text>
     </div>

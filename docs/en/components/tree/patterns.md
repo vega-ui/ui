@@ -76,8 +76,8 @@ export default function DocumentBrowser() {
         ))}
       </Tree>
       <article aria-live='polite' style={{ flex: '2 1 220px', display: 'grid', gap: 'var(--spacing-4)', minWidth: 0 }}>
-        <Heading as='h3' size={4} fontWeight={600}>{opened.title}</Heading>
-        <Text size={2} style={{ color: 'var(--label-secondary)' }}>{opened.summary}</Text>
+        <Heading as='h3' textStyle='title'>{opened.title}</Heading>
+        <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>{opened.summary}</Text>
       </article>
     </div>
   );
@@ -178,7 +178,7 @@ export default function DestinationFolder() {
 
   return (
     <section style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: 'var(--spacing-6)', width: '100%', maxWidth: 360 }}>
-      <Text id={titleId} size={3} fontWeight={500}>Move “Q3 report.pdf” to</Text>
+      <Text id={titleId} textStyle='label-lg'>Move “Q3 report.pdf” to</Text>
       <Tree
         aria-labelledby={titleId}
         size='sm'
@@ -192,10 +192,10 @@ export default function DestinationFolder() {
         {folders.map((folder) => <FolderItem key={folder.value} folder={folder} />)}
       </Tree>
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--spacing-8)' }}>
-        <Text size={2} aria-live='polite' style={{ color: 'var(--label-secondary)', minWidth: 0 }}>
+        <Text textStyle='body-sm' aria-live='polite' style={{ color: 'var(--label-secondary)', minWidth: 0 }}>
           {status()}
         </Text>
-        <Button size='xs' disabled={destination === null} onClick={() => setMoved(destination)} style={{ flexShrink: 0 }}>
+        <Button size='sm' disabled={destination === null} onClick={() => setMoved(destination)} style={{ flexShrink: 0 }}>
           Move here
         </Button>
       </div>
@@ -243,12 +243,12 @@ export default function ExpandAll() {
   return (
     <section style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: 'var(--spacing-6)', width: '100%', maxWidth: 360 }}>
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--spacing-4)' }}>
-        <Text id={titleId} size={3} fontWeight={500}>Settings</Text>
+        <Text id={titleId} textStyle='label-lg'>Settings</Text>
         <div style={{ display: 'flex', gap: 'var(--spacing-2)', flexShrink: 0 }}>
-          <Button size='xs' variant='secondary' appearance='ghost' onClick={() => setExpanded(branches)}>
+          <Button size='sm' variant='secondary' appearance='ghost' onClick={() => setExpanded(branches)}>
             Expand all
           </Button>
-          <Button size='xs' variant='secondary' appearance='ghost' onClick={() => setExpanded([])}>
+          <Button size='sm' variant='secondary' appearance='ghost' onClick={() => setExpanded([])}>
             Collapse all
           </Button>
         </div>
@@ -331,7 +331,7 @@ export default function SidebarNavigation() {
   const link = (href: string, label: string) => (
     <Button
       asChild
-      size='xs'
+      size='sm'
       variant='secondary'
       appearance={href === current ? 'ghost' : 'transparent'}
       style={{ justifyContent: 'flex-start', width: '100%' }}
@@ -347,7 +347,7 @@ export default function SidebarNavigation() {
           <li key={section.title}>
             <Collapsible defaultOpen>
               <CollapsibleTrigger asChild>
-                <Button size='xs' variant='secondary' appearance='transparent' className='sidebarSection' style={{ justifyContent: 'flex-start', width: '100%' }}>
+                <Button size='sm' variant='secondary' appearance='transparent' className='sidebarSection' style={{ justifyContent: 'flex-start', width: '100%' }}>
                   <Icon width='1em' height='1em' className='directionalIcon'><ChevronRightIcon /></Icon>
                   {section.title}
                 </Button>

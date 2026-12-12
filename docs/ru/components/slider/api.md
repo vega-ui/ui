@@ -143,7 +143,7 @@ function ThumbValue() {
         justifyContent: 'center',
       }}
     >
-      <Text size={1} fontWeight={600} style={{ whiteSpace: 'nowrap', fontVariantNumeric: 'tabular-nums' }}>
+      <Text textStyle='label-sm' style={{ fontWeight: 600, whiteSpace: 'nowrap', fontVariantNumeric: 'tabular-nums' }}>
         {value}°C
       </Text>
     </span>
@@ -218,7 +218,7 @@ export default function ControlledBrightness() {
       <div style={{ display: 'grid', gap: 'var(--spacing-3)' }}>
         <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', gap: 'var(--spacing-6)' }}>
           <Label htmlFor='screen-brightness'>Screen brightness</Label>
-          <Text size={3} aria-hidden style={{ fontVariantNumeric: 'tabular-nums' }}>{brightness}%</Text>
+          <Text textStyle='body' aria-hidden style={{ fontVariantNumeric: 'tabular-nums' }}>{brightness}%</Text>
         </div>
         <Slider value={brightness} onChangeValue={setBrightness}>
           <SliderTrack>
@@ -282,7 +282,7 @@ export default function ControlledRange() {
     <div style={{ display: 'grid', gap: 'var(--spacing-6)', width: '100%', maxWidth: 400 }}>
       <Fieldset>
         <FieldsetLegend style={{ marginBlockEnd: 'var(--spacing-5)' }}>Price</FieldsetLegend>
-        <Text size={3} aria-hidden style={{ fontVariantNumeric: 'tabular-nums' }}>{currency.format(price[0])} – {currency.format(price[1])}</Text>
+        <Text textStyle='body' aria-hidden style={{ fontVariantNumeric: 'tabular-nums' }}>{currency.format(price[0])} – {currency.format(price[1])}</Text>
         <Slider min={0} max={600} step={10} minStepsBetweenThumbs={5} value={price} onChangeValue={setPrice}>
           <SliderTrack>
             <SliderRange />
@@ -297,7 +297,7 @@ export default function ControlledRange() {
           </SliderThumb>
         </Slider>
       </Fieldset>
-      <Text size={2} aria-live='polite' style={{ color: 'var(--label-secondary)' }}>
+      <Text textStyle='body-sm' aria-live='polite' style={{ color: 'var(--label-secondary)' }}>
         {matching.length} of {products.length} products{matching.length > 0 ? `: ${matching.map((product) => product.name).join(', ')}` : ''}
       </Text>
     </div>

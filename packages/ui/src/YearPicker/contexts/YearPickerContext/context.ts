@@ -43,7 +43,7 @@ const defaultHandle = createHandle(defaultPicker, defaultPicker.emptyOptions, { 
 export const [YearPickerProvider, useYearPickerInternalContext] = createContext<YearPickerInternalContextData>('YearPickerContext', {
   handle: defaultHandle,
   calendar: gregorianCalendar,
-  size: 'xs',
+  size: 'sm',
   variant: 'secondary',
   locale: 'en-US',
   show() {},

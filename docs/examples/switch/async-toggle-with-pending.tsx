@@ -55,7 +55,7 @@ export default function AsyncToggleWithPending() {
               <SwitchIndicator />
             </Switch>
           </div>
-          <Text id={`${setting.id}-status`} size={2} aria-live='polite' style={{ color: 'var(--label-secondary)', minBlockSize: '1lh' }}>
+          <Text id={`${setting.id}-status`} textStyle='body-sm' aria-live='polite' style={{ color: 'var(--label-secondary)', minBlockSize: '1lh' }}>
             {status[setting.id]}
           </Text>
         </div>

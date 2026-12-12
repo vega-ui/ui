@@ -6,7 +6,7 @@
 
 - `square` makes the button as wide as it is high, with no padding and the icon a third of its height, in every `size` of Button. Replace `<IconButton …>` with `<Button square …>`, `IconButtonProps` with `ButtonProps` and `IconButtonSize` with `ButtonSize`; the default look stays `primary` `fill`.
 - `fullWidth` is removed from `Button` and `CalendarViewButton`, like a native `<button>` has no width attribute: set `style={{ width: '100%' }}` or a class instead.
-- The CSS variables are renamed: `--icon-button-size` is `--button-height` and `--icon-button-br-ratio` is `--button-br-ratio`.
+- The CSS variables are renamed: `--icon-button-size` is `--button-size` and `--icon-button-br-ratio` is `--button-br-ratio`.
 - A square button has no text, so its types require `aria-label` or `aria-labelledby`, or `asChild` with the name on the child element.
 - The parts that rendered an icon button are behavior only now: they render a `Button` with no built-in icon and no forced `square`, so pass the icon as children with `square` and a name, write a text label, or render your own element with `asChild`.
   - `PasswordFieldToggleIconButton` is renamed to `PasswordFieldToggle`; `DateFieldTriggerIconButton`, `DateRangeFieldTriggerIconButton` and `DateTimeFieldTriggerIconButton` to `DateFieldTrigger`, `DateRangeFieldTrigger` and `DateTimeFieldTrigger`, with their `…Props` types.

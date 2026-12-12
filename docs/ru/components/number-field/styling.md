@@ -8,7 +8,7 @@
 
 | Переменная | Где используется | Назначение |
 | --- | --- | --- |
-| `--input-height` | кнопки шага | сохраняет кнопки квадратными относительно поля |
+| `--input-size` | кнопки шага | сохраняет кнопки квадратными относительно поля |
 | `--text-color` | кнопки шага | цвет иконки |
 | `--fills-quaternary-hover` | кнопки шага | состояние наведения |
 | `--fills-quaternary-active` | кнопки шага | активное состояние |
@@ -27,7 +27,7 @@
 
 ### Кнопки
 
-Кнопки увеличения и уменьшения сопоставляют `--button-height` с `--input-height`.
+Кнопки увеличения и уменьшения сопоставляют `--button-size` с `--input-size`.
 
 ### Поле ввода
 
@@ -52,7 +52,7 @@
 
 ### Размеры
 
-`size` на корне задаёт `--input-height`, а кнопки шага следуют за ним; с `square` они остаются квадратными при любом размере.
+`size` на корне задаёт `--input-size`, а кнопки шага следуют за ним; с `square` они остаются квадратными при любом размере.
 
 <!-- example: number-field/stepper-sizes.tsx -->
 ```tsx
@@ -65,7 +65,7 @@ import {
 } from '@vega-ui/react';
 import { MinusIcon, PlusIcon } from '@vega-ui/icons';
 
-const SIZES = ['xs', 'sm', 'md', 'lg', 'xl'] as const;
+const SIZES = ['sm', 'md', 'lg'] as const;
 
 export default function StepperSizes() {
   return (

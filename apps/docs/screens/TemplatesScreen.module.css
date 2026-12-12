@@ -21,7 +21,7 @@
 }
 
 .description {
-    --t-color: var(--site-muted);
+    color: var(--site-muted);
     max-width: 60ch;
     font-size: var(--site-title-3-size);
     line-height: var(--site-title-3-leading);
@@ -62,7 +62,7 @@
 }
 
 .file {
-    --t-color: var(--site-faint);
+    color: var(--site-faint);
     font-family: var(--site-mono);
     font-size: var(--site-footnote-size);
     line-height: var(--site-footnote-leading);

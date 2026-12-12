@@ -26,19 +26,19 @@ export default function PhotoUpload() {
           <AvatarFallback>MC</AvatarFallback>
         </Avatar>
         <div style={{ display: 'grid', justifyItems: 'start', gap: 'var(--spacing-3)', minWidth: 0 }}>
-          <Text size={2} fontWeight={500}>Profile photo</Text>
+          <Text textStyle='label'>Profile photo</Text>
           <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--spacing-2)' }}>
-            <FileFieldTrigger size='xs' variant='secondary' appearance='ghost'>
+            <FileFieldTrigger size='sm' variant='secondary' appearance='ghost'>
               <FileFieldInput name='avatar' />
               {photo ? 'Change photo' : 'Choose photo'}
             </FileFieldTrigger>
-            <FileFieldClear size='xs'>Remove</FileFieldClear>
+            <FileFieldClear size='sm'>Remove</FileFieldClear>
           </div>
         </div>
       </FileField>
       <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 'var(--spacing-4)' }}>
         <Button type='submit' size='sm'>Save photo</Button>
-        <Text size={2} role='status' style={{ color: 'var(--label-secondary)', overflowWrap: 'anywhere' }}>{result}</Text>
+        <Text textStyle='body-sm' role='status' style={{ color: 'var(--label-secondary)', overflowWrap: 'anywhere' }}>{result}</Text>
       </div>
     </form>
   );

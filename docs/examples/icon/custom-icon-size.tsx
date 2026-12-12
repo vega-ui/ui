@@ -9,8 +9,8 @@ export default function CustomIconSize() {
         <InboxIcon />
       </Icon>
       <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--spacing-2)' }}>
-        <Heading as='h3' size={4} fontWeight={600}>Inbox zero</Heading>
-        <Text size={3} style={{ color: 'var(--label-secondary)', textWrap: 'balance' }}>New requests from your team show up here.</Text>
+        <Heading as='h3' textStyle='title'>Inbox zero</Heading>
+        <Text textStyle='body' style={{ color: 'var(--label-secondary)', textWrap: 'balance' }}>New requests from your team show up here.</Text>
       </div>
     </div>
   );

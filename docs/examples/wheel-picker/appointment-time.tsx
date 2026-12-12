@@ -12,7 +12,7 @@ export default function AppointmentTime() {
 
   return (
     <div style={{ display: 'grid', justifyItems: 'center', gap: 'var(--spacing-6)', width: '100%' }}>
-      <Text id='appointment-label' size={3} fontWeight={600}>Dr. Ortiz · Thursday</Text>
+      <Text id='appointment-label' textStyle='title-sm'>Dr. Ortiz · Thursday</Text>
       <WheelPicker aria-labelledby='appointment-label'>
         <WheelPickerColumn aria-label='Time' value={slot} onChangeValue={setSlot} style={{ minInlineSize: '7em' }}>
           {slots.map((value) => (
@@ -20,7 +20,7 @@ export default function AppointmentTime() {
           ))}
         </WheelPickerColumn>
       </WheelPicker>
-      <Text size={2} role='status' style={{ color: 'var(--label-secondary)' }}>
+      <Text textStyle='body-sm' role='status' style={{ color: 'var(--label-secondary)' }}>
         {`Booked times are skipped · ${slot} is free`}
       </Text>
     </div>

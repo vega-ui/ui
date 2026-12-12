@@ -100,7 +100,7 @@ export function MyAvatarStackItem({ src, name, ...props }: MyAvatarStackItemProp
 export default function Recipe() {
   return (
     <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--spacing-6)' }}>
-      <Text size={2} style={{ color: 'var(--label-secondary)' }}>Editors</Text>
+      <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>Editors</Text>
       <AvatarStack size='sm' role='group' aria-label='Document editors'>
         <MyAvatarStackItem src={portrait(210)} name='Maria Chen' />
         <MyAvatarStackItem src={portrait(28)} name='Omar Haddad' />

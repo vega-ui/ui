@@ -194,7 +194,7 @@ export default function PagedYearsWithOwnButtons() {
         <Button square aria-label='Earlier years' size='sm' variant='secondary' appearance='ghost' onClick={() => scrollerRef.current?.prev()}>
           <Icon><ChevronLeftIcon /></Icon>
         </Button>
-        <Text fontWeight={600} aria-live='polite'>{firstYear}–{lastYear}</Text>
+        <Text aria-live='polite' style={{ fontWeight: 600 }}>{firstYear}–{lastYear}</Text>
         <Button square aria-label='Later years' size='sm' variant='secondary' appearance='ghost' onClick={() => scrollerRef.current?.next()}>
           <Icon><ChevronRightIcon /></Icon>
         </Button>

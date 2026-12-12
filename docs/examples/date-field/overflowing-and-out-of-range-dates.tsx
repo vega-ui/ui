@@ -107,7 +107,7 @@ export default function OverflowingAndOutOfRangeDates() {
           {outOfRange ? 'The campaign starts between 10.01.2026 and 31.12.2026.' : 'Between 10.01.2026 and 31.12.2026. Try 31.02.2026 or 05.01.2026.'}
         </HelperText>
       </div>
-      <Text size={2} style={{ color: 'var(--label-secondary)' }}>
+      <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>
         Value: {startDate ? <code>{startDate}</code> : 'no complete date'}
       </Text>
     </div>

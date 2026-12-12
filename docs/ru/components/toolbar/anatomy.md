@@ -116,13 +116,13 @@ export default function TextEditor() {
       }}
     >
       <Toolbar aria-label='Formatting' style={{ padding: 'var(--spacing-3)', borderBlockEnd: '1px solid var(--separator-opaque)' }}>
-        <ToggleGroup aria-label='Text style' size='xs' multiple value={marks} onChangeValue={setMarks}>
+        <ToggleGroup aria-label='Text style' size='sm' multiple value={marks} onChangeValue={setMarks}>
           <ToggleGroupToggle value='bold' square aria-label='Bold'><Icon><BoldIcon /></Icon></ToggleGroupToggle>
           <ToggleGroupToggle value='italic' square aria-label='Italic'><Icon><ItalicIcon /></Icon></ToggleGroupToggle>
           <ToggleGroupToggle value='underline' square aria-label='Underline'><Icon><UnderlineIcon /></Icon></ToggleGroupToggle>
         </ToggleGroup>
         <Separator orientation='vertical' />
-        <ToggleGroup aria-label='Alignment' size='xs' value={alignment} onChangeValue={(value) => setAlignment(value as Alignment)}>
+        <ToggleGroup aria-label='Alignment' size='sm' value={alignment} onChangeValue={(value) => setAlignment(value as Alignment)}>
           <ToggleGroupToggle value='start' square aria-label='Align start'><Icon><TextAlignStartIcon /></Icon></ToggleGroupToggle>
           <ToggleGroupToggle value='center' square aria-label='Align center'><Icon><TextAlignCenterIcon /></Icon></ToggleGroupToggle>
           <ToggleGroupToggle value='end' square aria-label='Align end'><Icon><TextAlignEndIcon /></Icon></ToggleGroupToggle>
@@ -130,7 +130,7 @@ export default function TextEditor() {
         <Menu placement='bottom-end' size='sm'>
           <ToolbarItem asChild>
             <MenuTrigger asChild>
-              <Button square size='xs' variant='secondary' appearance='transparent' aria-label='More formatting' style={{ marginInlineStart: 'auto' }}>
+              <Button square size='sm' variant='secondary' appearance='transparent' aria-label='More formatting' style={{ marginInlineStart: 'auto' }}>
                 <Icon><EllipsisIcon /></Icon>
               </Button>
             </MenuTrigger>
@@ -145,7 +145,7 @@ export default function TextEditor() {
           </MenuContent>
         </Menu>
       </Toolbar>
-      <Text asChild size={3}>
+      <Text asChild textStyle='body'>
         <p style={preview}>Ship the toolbar first, then write its docs and examples.</p>
       </Text>
     </div>

@@ -70,7 +70,7 @@ import '@vega-ui/react/style.css';
 }
 ```
 
-Заголовки следуют `--font-family`. Код использует `--code-font-family`.
+Заголовки следуют `--font-family`. Код использует `--code-font-family`. См. [Типографика](./styling/typography.md).
 
 ## Первый компонент
 

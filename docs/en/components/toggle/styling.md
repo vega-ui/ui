@@ -8,7 +8,7 @@
 
 | Variable | Used By | Purpose |
 | --- | --- | --- |
-| `--button-height` | `Toggle` | Height, and the width with `square`; `size` sets it. |
+| `--button-size` | `Toggle` | Height, and the width with `square`; `size` sets it. |
 | `--button-br-ratio` | `Toggle` | Corner radius as a ratio of the height. |
 | `--button-color` | `Toggle` | Text and icon color, with `--button-color-hover` and `--button-color-active`. |
 | `--button-background-color` | `Toggle` | Background, with `--button-background-color-hover` and `--button-background-color-active`. |

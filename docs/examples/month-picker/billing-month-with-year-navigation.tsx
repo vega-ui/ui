@@ -27,7 +27,7 @@ export default function BillingMonthWithYearNavigation() {
         <Button square aria-label='Previous year' size='sm' variant='secondary' appearance='ghost' onClick={() => showYear(year - 1)}>
           <Icon><ChevronLeftIcon /></Icon>
         </Button>
-        <Text fontWeight={600} aria-live='polite'>{year}</Text>
+        <Text aria-live='polite' style={{ fontWeight: 600 }}>{year}</Text>
         <Button square aria-label='Next year' size='sm' variant='secondary' appearance='ghost' onClick={() => showYear(year + 1)}>
           <Icon><ChevronRightIcon /></Icon>
         </Button>

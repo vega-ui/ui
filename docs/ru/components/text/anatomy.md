@@ -2,7 +2,7 @@
 
 ## Обзор
 
-`Text` — типографский примитив из одной части. Корень владеет всем публичным контрактом размера, начертания и семантической композиции основного текста.
+`Text` — типографский примитив из одной части. Корень отвечает за стиль и семантическую композицию основного текста.
 
 ## Обязательные части
 
@@ -29,9 +29,9 @@ import { Text } from '@vega-ui/react';
 
 export default function ValidCompositionPatterns() {
   return (
-    <Text asChild size={3}>
+    <Text asChild textStyle='body'>
       <p>
-        Order <Text fontWeight={700}>#4821</Text> ships on{' '}
+        Order <Text style={{ fontWeight: 700 }}>#4821</Text> ships on{' '}
         <Text asChild>
           <time dateTime='2026-03-14'>March 14</time>
         </Text>
@@ -49,6 +49,6 @@ export default function ValidCompositionPatterns() {
 
 Визуально это может выглядеть правильно, но теряется семантика заголовка.
 
-### Произвольный CSS вместо шкалы размеров
+### Произвольный CSS вместо стилей текста
 
 Это уводит от общей типографской системы.

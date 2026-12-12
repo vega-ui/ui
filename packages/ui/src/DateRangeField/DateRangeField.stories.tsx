@@ -50,7 +50,7 @@ const defaultRangeSeparator = '\u00A0–\u00A0';
 const getPlaceholder = (format: string, rangeSeparator = defaultRangeSeparator) => `${format.toUpperCase()}${rangeSeparator}${format.toUpperCase()}`;
 
 const locales = ['en-US', 'de-DE', 'ja-JP', 'fr-FR'];
-const sizes: DateRangeFieldProps['size'][] = ['xs', 'sm', 'md', 'lg', 'xl'];
+const sizes: DateRangeFieldProps['size'][] = ['sm', 'md', 'lg'];
 const states = [
   { label: 'default', invalid: false, disabled: false },
   { label: 'invalid', invalid: true, disabled: false },
@@ -130,7 +130,7 @@ const meta = {
   parameters: { layout: 'centered' },
   tags: ['autodocs'],
   argTypes: {
-    size: { control: 'radio', options: ['xs', 'sm', 'md', 'lg', 'xl'] },
+    size: { control: 'radio', options: ['sm', 'md', 'lg'] },
     format: { control: 'text' },
     rangeSeparator: { control: 'text' },
     min: { control: 'text' },

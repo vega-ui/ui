@@ -150,7 +150,7 @@ export default function Onboarding() {
             </AlertContent>
           </AlertMain>
         </Alert>
-        <Button size='xs' variant='secondary' appearance='ghost' style={{ alignSelf: 'flex-start' }} onClick={restart}>Set up another workspace</Button>
+        <Button size='sm' variant='secondary' appearance='ghost' style={{ alignSelf: 'flex-start' }} onClick={restart}>Set up another workspace</Button>
       </Card>
     );
   }
@@ -160,8 +160,8 @@ export default function Onboarding() {
       <form noValidate aria-labelledby={`${id}-heading`} onSubmit={submit}>
         <div style={{ display: 'grid', gap: 'var(--spacing-6)' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', gap: 'var(--spacing-8)' }}>
-            <Text size={2} style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>{`Step ${step + 1} of ${steps.length}`}</Text>
-            <Text size={2} style={{ color: 'var(--label-secondary)' }}>{steps.join(' · ')}</Text>
+            <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>{`Step ${step + 1} of ${steps.length}`}</Text>
+            <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>{steps.join(' · ')}</Text>
           </div>
           <Progress value={step + 1} max={steps.length} aria-valuetext={`Step ${step + 1} of ${steps.length}: ${steps[step]}`} aria-label='Setup progress'>
             <ProgressTrack />
@@ -169,12 +169,12 @@ export default function Onboarding() {
         </div>
 
         <div style={{ display: 'grid', gap: 'var(--spacing-2)' }}>
-          <Heading ref={headingRef} id={`${id}-heading`} tabIndex={-1} as='h1' size={6} fontWeight={700} style={{ outline: 'none' }}>
+          <Heading ref={headingRef} id={`${id}-heading`} tabIndex={-1} as='h1' textStyle='heading-sm' style={{ outline: 'none' }}>
             {step === 0 && 'Create your workspace'}
             {step === 1 && 'Tell us about your team'}
             {step === 2 && 'Check and confirm'}
           </Heading>
-          <Text size={3} style={{ color: 'var(--label-secondary)' }}>
+          <Text textStyle='body' style={{ color: 'var(--label-secondary)' }}>
             {step === 0 && 'This is where your projects, docs and people live.'}
             {step === 1 && 'Invite people now or later from Settings.'}
             {step === 2 && 'You can change all of this later.'}
@@ -202,7 +202,7 @@ export default function Onboarding() {
             <div style={field}>
               <Label htmlFor={`${id}-slug`}>Workspace URL</Label>
               <TextField>
-                <Text size={3} aria-hidden='true' style={{ flexShrink: 0, paddingInlineStart: 'var(--spacing-12)', color: 'var(--label-secondary)' }}>vega.app/</Text>
+                <Text textStyle='body' aria-hidden='true' style={{ flexShrink: 0, paddingInlineStart: 'var(--spacing-12)', color: 'var(--label-secondary)' }}>vega.app/</Text>
                 <TextFieldInput
                   id={`${id}-slug`}
                   name='slug'
@@ -282,8 +282,8 @@ export default function Onboarding() {
                 { term: 'Invitations', value: inviteCount === 0 ? 'None yet' : `${inviteCount} ${inviteCount === 1 ? 'person' : 'people'}` },
               ].map((item) => (
                 <div key={item.term} style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', gap: 'var(--spacing-2) var(--spacing-8)' }}>
-                  <Text asChild size={2} style={{ color: 'var(--label-secondary)' }}><dt>{item.term}</dt></Text>
-                  <Text asChild size={2} fontWeight={500} style={{ margin: 0, overflowWrap: 'anywhere' }}><dd>{item.value}</dd></Text>
+                  <Text asChild textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}><dt>{item.term}</dt></Text>
+                  <Text asChild textStyle='label' style={{ margin: 0, overflowWrap: 'anywhere' }}><dd>{item.value}</dd></Text>
                 </div>
               ))}
             </dl>
@@ -298,8 +298,8 @@ export default function Onboarding() {
         )}
 
         <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'flex-end', gap: 'var(--spacing-4)' }}>
-          {step > 0 && <Button size='xs' type='button' variant='secondary' appearance='ghost' onClick={() => goTo(step - 1)}>Back</Button>}
-          <Button size='xs' type='submit'>{step === steps.length - 1 ? 'Create workspace' : 'Continue'}</Button>
+          {step > 0 && <Button size='sm' type='button' variant='secondary' appearance='ghost' onClick={() => goTo(step - 1)}>Back</Button>}
+          <Button size='sm' type='submit'>{step === steps.length - 1 ? 'Create workspace' : 'Continue'}</Button>
         </div>
       </form>
     </Card>

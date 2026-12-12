@@ -54,7 +54,7 @@ export default function ReadOnly() {
           </Button>
         </ToolbarItem>
       </Toolbar>
-      <Text size={2} style={{ color: 'var(--label-secondary)' }}>
+      <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>
         {editing ? 'You can format the text, comment and share.' : 'View only: comments and sharing stay available.'}
       </Text>
     </div>

@@ -30,7 +30,7 @@ function StatementPage() {
   if (index < firstIndex) {
     return (
       <IndexedSnapScrollerContent style={pageStyle}>
-        <Text size={2} style={{ color: 'var(--label-secondary)' }}>Statements start in {monthFormat.format(accountOpened)}.</Text>
+        <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>Statements start in {monthFormat.format(accountOpened)}.</Text>
       </IndexedSnapScrollerContent>
     );
   }
@@ -38,15 +38,15 @@ function StatementPage() {
   if (index > lastIndex) {
     return (
       <IndexedSnapScrollerContent style={pageStyle}>
-        <Text size={2} style={{ color: 'var(--label-secondary)' }}>The next statement is issued on the 1st.</Text>
+        <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>The next statement is issued on the 1st.</Text>
       </IndexedSnapScrollerContent>
     );
   }
 
   return (
     <IndexedSnapScrollerContent style={pageStyle}>
-      <Text size={3} fontWeight={500}>{monthFormat.format(month)}</Text>
-      <Text size={2} style={{ color: 'var(--label-secondary)' }}>Statement #{index - firstIndex + 1}, PDF, 84 KB</Text>
+      <Text textStyle='label-lg'>{monthFormat.format(month)}</Text>
+      <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>Statement #{index - firstIndex + 1}, PDF, 84 KB</Text>
     </IndexedSnapScrollerContent>
   );
 }
@@ -81,7 +81,7 @@ export default function BoundedStatements() {
       >
         <StatementPage />
       </IndexedSnapScroller>
-      <Text size={2} style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>
+      <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>
         Showing statement {current - firstIndex + 1} of {lastIndex - firstIndex + 1}
       </Text>
     </div>

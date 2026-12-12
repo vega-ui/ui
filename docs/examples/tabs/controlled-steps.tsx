@@ -19,12 +19,12 @@ export default function ControlledSteps() {
         </TabsList>
         {steps.map((item) => (
           <TabsPanel key={item.value} value={item.value}>
-            <Text size={3}>{item.text}</Text>
+            <Text textStyle='body'>{item.text}</Text>
           </TabsPanel>
         ))}
       </Tabs>
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--spacing-8)' }}>
-        <Text size={2} style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>Step {position + 1} of {steps.length}</Text>
+        <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>Step {position + 1} of {steps.length}</Text>
         <div style={{ display: 'flex', gap: 'var(--spacing-4)' }}>
           <Button size='sm' variant='secondary' appearance='ghost' disabled={position === 0} onClick={() => setStep(steps[position - 1].value)}>Back</Button>
           <Button size='sm' disabled={position === steps.length - 1} onClick={() => setStep(steps[position + 1].value)}>Next</Button>

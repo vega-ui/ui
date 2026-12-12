@@ -5,8 +5,8 @@
     --radio-border-color-hover: var(--fills-primary-hover);
     --radio-border-color-active: var(--fills-primary-active);
 
-    height: var(--radio-size);
-    width: var(--radio-size);
+    block-size: var(--radio-size);
+    inline-size: var(--radio-size);
     margin: 0;
     appearance: none;
     border-radius: 50%;

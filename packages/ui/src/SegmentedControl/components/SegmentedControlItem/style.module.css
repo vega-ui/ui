@@ -10,7 +10,7 @@
     align-items: center;
     justify-content: center;
     box-sizing: border-box;
-    min-width: 0;
+    min-inline-size: 0;
     overflow: hidden;
     border-radius: inherit;
     position: relative;
@@ -18,7 +18,7 @@
     white-space: nowrap;
     font-family: var(--font-family);
     font-weight: 500;
-    height: 100%;
+    block-size: 100%;
     cursor: pointer;
     color: var(--item-color);
     background-color: var(--item-background-color);
@@ -28,29 +28,22 @@
                 background-color var(--transition-fast-state-delay) ease-in;
 }
 
-.item:where([data-size='xs']) {
-    font-size: var(--font-size-2);
+.item:where([data-size='sm']) {
+    font-size: var(--control-sm-font-size);
+    line-height: var(--control-sm-line-height);
     --padding-inline: var(--spacing-8);
 }
 
-.item:where([data-size='sm']) {
-    font-size: var(--font-size-2);
-    --padding-inline: var(--spacing-10);
-}
-
 .item:where([data-size='md']) {
-    font-size: var(--font-size-3);
+    font-size: var(--control-md-font-size);
+    line-height: var(--control-md-line-height);
     --padding-inline: var(--spacing-12);
 }
 
 .item:where([data-size='lg']) {
-    font-size: var(--font-size-4);
+    font-size: var(--control-lg-font-size);
+    line-height: var(--control-lg-line-height);
     --padding-inline: var(--spacing-14);
-}
-
-.item:where([data-size='xl']) {
-    font-size: var(--font-size-4);
-    --padding-inline: var(--spacing-16);
 }
 
 .item:where(:has(input[type='radio']:checked)) {

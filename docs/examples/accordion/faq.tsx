@@ -45,7 +45,7 @@ export default function Faq() {
             </AccordionTrigger>
           </AccordionHeader>
           <AccordionContent>
-            <Text size={3}>{item.answer}</Text>
+            <Text textStyle='body'>{item.answer}</Text>
           </AccordionContent>
           {index < questions.length - 1 && <Separator />}
         </AccordionItem>

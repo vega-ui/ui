@@ -7,7 +7,7 @@ import { Icon } from '../Icon';
 import { Popover, PopoverContent, PopoverTrigger } from '../Popover';
 import { WheelPicker, WheelPickerFace } from '../WheelPicker';
 
-const sizes: TimeFieldProps['size'][] = ['xs', 'sm', 'md', 'lg', 'xl'];
+const sizes: TimeFieldProps['size'][] = ['sm', 'md', 'lg'];
 const states = [
   { label: 'default', invalid: false, disabled: false },
   { label: 'invalid', invalid: true, disabled: false },
@@ -26,7 +26,7 @@ const meta = {
   parameters: { layout: 'centered' },
   tags: ['autodocs'],
   argTypes: {
-    size: { control: 'radio', options: ['xs', 'sm', 'md', 'lg', 'xl'] },
+    size: { control: 'radio', options: ['sm', 'md', 'lg'] },
     format: { control: 'radio', options: ['HH:mm', 'HH:mm:ss'] },
     min: { control: 'text' },
     max: { control: 'text' },

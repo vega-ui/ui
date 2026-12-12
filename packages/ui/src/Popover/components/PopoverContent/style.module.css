@@ -2,7 +2,7 @@
     inset: auto;
     margin: 0;
     border: none;
-    color: inherit;
+    color: var(--text-color);
     text-align: start;
     overflow: visible;
     background: color-mix(in srgb, var(--surface-floating-base) var(--surface-floating-veil), transparent);

@@ -53,7 +53,7 @@ export default function MinimalComposition() {
 ## Варианты
 
 - Неконтролируемый через `defaultPressed` или контролируемый через `pressed` и `onChangePressed`
-- Размеры через `size`: `xs`, `sm`, `md`, `lg`, `xl`, как у `Button`
+- Размеры через `size`: `sm`, `md`, `lg`, как у `Button`
 - Отключение через `disabled`
 - Текст, иконка с текстом или одна иконка с `square` и `aria-label`
 - Один вид: `secondary` и `transparent`, пока отжат, цвета `primary` `ghost`, пока нажат; пропов `variant` и `appearance` нет

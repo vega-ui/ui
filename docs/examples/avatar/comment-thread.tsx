@@ -31,12 +31,12 @@ export default function CommentThread() {
             <AvatarFallback>{comment.initials}</AvatarFallback>
           </Avatar>
           <div style={{ display: 'grid', gap: 'var(--spacing-1)', minWidth: 0 }}>
-            <Text size={2} style={{ color: 'var(--label-tertiary)' }}>
-              <Text size={2} fontWeight={500} style={{ color: 'var(--label-primary)' }}>{comment.author}</Text>
+            <Text textStyle='body-sm' style={{ color: 'var(--label-tertiary)' }}>
+              <Text textStyle='label' style={{ color: 'var(--label-primary)' }}>{comment.author}</Text>
               {' · '}
               <time style={{ fontVariantNumeric: 'tabular-nums' }}>{comment.time}</time>
             </Text>
-            <Text size={2} style={{ overflowWrap: 'anywhere' }}>{comment.text}</Text>
+            <Text textStyle='body-sm' style={{ overflowWrap: 'anywhere' }}>{comment.text}</Text>
           </div>
         </li>
       ))}

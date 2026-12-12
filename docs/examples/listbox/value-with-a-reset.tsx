@@ -20,7 +20,7 @@ export default function ValueWithAReset() {
           </ListboxOption>
         ))}
       </Listbox>
-      <Text size={3} style={{ fontFamily: current?.family, minHeight: 'calc(var(--line-height-3) * 2)' }}>
+      <Text textStyle='body' style={{ fontFamily: current?.family, minHeight: 'calc(var(--text-body-line-height) * 2)' }}>
         The quick brown fox jumps over the lazy dog.
       </Text>
       <Button size='sm' variant='secondary' appearance='ghost' style={{ alignSelf: 'flex-end' }} disabled={font === null} onClick={() => setFont(null)}>

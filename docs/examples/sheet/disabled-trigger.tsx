@@ -36,14 +36,14 @@ export default function DisabledTrigger() {
         }}
       >
         <div style={{ display: 'grid', minWidth: 0 }}>
-          <Text size={3} fontWeight={500}>Flat white</Text>
-          <Text size={2} style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>${price.toFixed(2)}</Text>
+          <Text textStyle='label-lg'>Flat white</Text>
+          <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>${price.toFixed(2)}</Text>
         </div>
         <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--spacing-4)' }}>
           <Button square aria-label='Remove one flat white' size='sm' variant='secondary' appearance='ghost' disabled={empty} onClick={() => setCount(count - 1)}>
             <Icon size='xs'><MinusIcon /></Icon>
           </Button>
-          <Text size={3} aria-live='polite' style={{ minWidth: '2ch', textAlign: 'center', fontVariantNumeric: 'tabular-nums' }}>{count}</Text>
+          <Text textStyle='body' aria-live='polite' style={{ minWidth: '2ch', textAlign: 'center', fontVariantNumeric: 'tabular-nums' }}>{count}</Text>
           <Button square aria-label='Add one flat white' size='sm' variant='secondary' appearance='ghost' onClick={() => setCount(count + 1)}>
             <Icon size='xs'><PlusIcon /></Icon>
           </Button>
@@ -55,8 +55,8 @@ export default function DisabledTrigger() {
         </SheetTrigger>
         <SheetContent aria-labelledby={titleId}>
           <SheetHandle aria-label='Resize sheet' />
-          <Heading id={titleId} as='h2' size={4} fontWeight={600}>Your order</Heading>
-          <Text size={3} style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>{count} × Flat white · ${(count * price).toFixed(2)}</Text>
+          <Heading id={titleId} as='h2' textStyle='title'>Your order</Heading>
+          <Text textStyle='body' style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>{count} × Flat white · ${(count * price).toFixed(2)}</Text>
           <form method='dialog' style={{ display: 'grid', marginBlockStart: 'var(--spacing-6)' }}>
             <Button type='submit' value='pay'>Pay ${(count * price).toFixed(2)}</Button>
           </form>

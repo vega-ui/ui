@@ -87,7 +87,7 @@ export const Sidebar = ({ sections }: { sections: SidebarSection[] }) => {
 
   return (
     <div className={styles.sidebar}>
-      <TextField size='xs' className={styles.filter}>
+      <TextField size='sm' className={styles.filter}>
         <Icon size='xs' className={styles.searchIcon}><Search /></Icon>
         <TextFieldInput
           ref={inputRef}
@@ -102,7 +102,7 @@ export const Sidebar = ({ sections }: { sections: SidebarSection[] }) => {
           onKeyDown={onKeyDown}
         />
         {query && (
-          <Button square size='xs' variant='secondary' appearance='ghost' aria-label={t.sidebar.clear} className={styles.clear} onClick={clear}>
+          <Button square size='sm' variant='secondary' appearance='ghost' aria-label={t.sidebar.clear} className={styles.clear} onClick={clear}>
             <Icon size='2xs'><X strokeWidth={2.5} /></Icon>
           </Button>
         )}
@@ -116,7 +116,7 @@ export const Sidebar = ({ sections }: { sections: SidebarSection[] }) => {
             onToggle={(event) => toggle(section.title, event.currentTarget.open)}
           >
             <summary className={styles.summary} onClick={onSummaryClick}>
-              <Text fontWeight={600} className={styles.title}>{section.title}</Text>
+              <Text className={styles.title} style={{ fontWeight: 600 }}>{section.title}</Text>
               <Icon size='2xs' className={styles.chevron}><ChevronDown strokeWidth={2.5} /></Icon>
             </summary>
             <ul className={styles.list}>

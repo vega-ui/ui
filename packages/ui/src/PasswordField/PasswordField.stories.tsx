@@ -27,7 +27,7 @@ const meta = {
   },
   tags: ['autodocs'],
   argTypes: {
-    size: { control: 'radio', options: ['xs', 'sm', 'md', 'lg', 'xl'] },
+    size: { control: 'radio', options: ['sm', 'md', 'lg'] },
     disabled: { control: 'boolean' },
     shown: { control: 'boolean' },
   },
@@ -46,7 +46,7 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-const sizes: PasswordFieldProps['size'][] = ['xs', 'sm', 'md', 'lg', 'xl'];
+const sizes: PasswordFieldProps['size'][] = ['sm', 'md', 'lg'];
 const states = [
   { label: 'default', shown: false, disabled: false, invalid: false },
   { label: 'shown', shown: true, disabled: false, invalid: false },

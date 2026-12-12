@@ -18,7 +18,7 @@ export default function CustomGridRendering() {
     <DayPicker aria-label='Workdays' locale='en-US' defaultFocusedDate={MONTH} style={{ inlineSize: 'fit-content' }}>
       <DayPickerRow row={-1}>
         {WORK_DAYS.map((weekday) => (
-          <Text key={weekday} role='columnheader' size={2} style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--label-tertiary)', minBlockSize: 'var(--spacing-18)' }}>
+          <Text key={weekday} role='columnheader' textStyle='body-sm' style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--label-tertiary)', minBlockSize: 'var(--spacing-18)' }}>
             {weekday}
           </Text>
         ))}

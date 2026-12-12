@@ -87,7 +87,7 @@ export const Markdown = ({ source, slug, headings, highlighted }: MarkdownProps)
     const { id, alias } = headingEntry(node);
 
     return (
-      <Heading as={as} fontWeight={600} id={id} className={styles[as]}>
+      <Heading as={as} id={id} className={styles[as]}>
         {alias && <span id={alias} className={styles.alias} />}
         {children}
       </Heading>
@@ -100,8 +100,8 @@ export const Markdown = ({ source, slug, headings, highlighted }: MarkdownProps)
         remarkPlugins={[remarkGfm]}
         rehypePlugins={[rehypeKbd]}
         components={{
-          kbd: ({ children }) => <Kbd size={1}>{children}</Kbd>,
-          h1: ({ children }) => <Heading as='h2' fontWeight={600} className={styles.h1}>{children}</Heading>,
+          kbd: ({ children }) => <Kbd textStyle='caption'>{children}</Kbd>,
+          h1: ({ children }) => <Heading as='h2' className={styles.h1}>{children}</Heading>,
           h2: ({ node, children }) => renderHeading('h2', node, children),
           h3: ({ node, children }) => renderHeading('h3', node, children),
           h4: ({ node, children }) => renderHeading('h4', node, children),
@@ -119,7 +119,7 @@ export const Markdown = ({ source, slug, headings, highlighted }: MarkdownProps)
           code: ({ node, className, children }) => {
             const language = className?.match(/language-(\w+)/)?.[1];
             const code = String(children).replace(/\n$/, '');
-            if (!language && !code.includes('\n')) return <Code size={2} className={styles.code}>{children}</Code>;
+            if (!language && !code.includes('\n')) return <Code textStyle='body-sm' className={styles.code}>{children}</Code>;
 
             const example = String(node?.data?.meta ?? '').match(/example=(\S+)/)?.[1];
             if (language === 'a11y') return <AccessibilityInspector slug={slug ?? ''} example={example} keys={code} />;

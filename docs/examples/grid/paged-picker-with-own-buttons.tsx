@@ -58,7 +58,7 @@ export default function PagedPickerWithOwnButtons() {
         <Button square aria-label='Previous years' size='sm' variant='secondary' appearance='transparent' onClick={() => scrollerRef.current?.prev()}>
           <Icon><ChevronLeftIcon /></Icon>
         </Button>
-        <Text size={2} aria-live='polite'>{getPageStart(page)}–{getPageStart(page) + perPage - 1}</Text>
+        <Text textStyle='body-sm' aria-live='polite'>{getPageStart(page)}–{getPageStart(page) + perPage - 1}</Text>
         <Button square aria-label='Next years' size='sm' variant='secondary' appearance='transparent' onClick={() => scrollerRef.current?.next()}>
           <Icon><ChevronRightIcon /></Icon>
         </Button>

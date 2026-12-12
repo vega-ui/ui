@@ -40,7 +40,7 @@ export default function ParentOwnedSelectedSegment() {
         ))}
         <SegmentedControlIndicator />
       </SegmentedControl>
-      <Text size={3} aria-live='polite' style={{ fontVariantNumeric: 'tabular-nums' }}>
+      <Text textStyle='body' aria-live='polite' style={{ fontVariantNumeric: 'tabular-nums' }}>
         {total.toLocaleString('en-US')} visitors in the last {range} days · {average.toLocaleString('en-US')} per day
       </Text>
     </div>

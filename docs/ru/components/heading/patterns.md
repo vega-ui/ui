@@ -9,7 +9,7 @@
 Заметки о композиции:
 
 - сначала выберите `as` по структуре документа
-- затем выберите `size` по визуальному ритму
+- затем задайте `textStyle`, только если стиль уровня не подходит визуальному ритму
 
 Компромиссы:
 
@@ -25,15 +25,15 @@ export default function DocumentOutline() {
     <article style={{ display: 'grid', gap: 'var(--spacing-12)', width: '100%', maxWidth: '60ch' }}>
       <div style={{ display: 'grid', gap: 'var(--spacing-3)' }}>
         <Heading as='h1'>Getting started</Heading>
-        <Text size={3} style={{ color: 'var(--label-secondary)' }}>Set up your workspace in three steps.</Text>
+        <Text textStyle='body' style={{ color: 'var(--label-secondary)' }}>Set up your workspace in three steps.</Text>
       </div>
       <div style={{ display: 'grid', gap: 'var(--spacing-3)' }}>
         <Heading as='h2'>Invite your team</Heading>
-        <Text size={3}>Members get access to every public project.</Text>
+        <Text textStyle='body'>Members get access to every public project.</Text>
       </div>
       <div style={{ display: 'grid', gap: 'var(--spacing-3)' }}>
         <Heading as='h3'>Roles and permissions</Heading>
-        <Text size={3}>Admins manage billing; editors can create projects.</Text>
+        <Text textStyle='body'>Admins manage billing; editors can create projects.</Text>
       </div>
     </article>
   );
@@ -50,7 +50,7 @@ export default function DocumentOutline() {
 Заметки о композиции:
 
 - сохраняйте правильный `as`
-- уменьшайте `size`, только если иерархия остаётся понятной
+- выбирайте стиль мельче, только если иерархия остаётся понятной
 
 Компромиссы:
 
@@ -70,11 +70,11 @@ export default function CompactHierarchyInDensePanels() {
   return (
     <Card asChild size='sm' style={{ display: 'grid', gap: 'var(--spacing-6)', width: '100%' }}>
       <section aria-labelledby='api-keys-title'>
-        <Heading as='h3' size={4} id='api-keys-title'>API keys</Heading>
+        <Heading as='h3' textStyle='title' id='api-keys-title'>API keys</Heading>
         {keys.map((key) => (
           <div key={key.name} style={{ display: 'grid', gap: 'var(--spacing-1)' }}>
-            <Heading as='h4' size={3} fontWeight={500}>{key.name}</Heading>
-            <Text size={2} style={{ color: 'var(--label-secondary)' }}>{key.created} · {key.lastUsed}</Text>
+            <Heading as='h4' textStyle='title-sm' style={{ fontWeight: 500 }}>{key.name}</Heading>
+            <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>{key.created} · {key.lastUsed}</Text>
           </div>
         ))}
       </section>
@@ -105,13 +105,12 @@ export default function CompactHierarchyInDensePanels() {
 <!-- example: heading/heading-with-supporting-copy.tsx -->
 ```tsx
 import { Heading, Text } from '@vega-ui/react';
-import type { CSSProperties } from 'react';
 
 export default function HeadingWithSupportingCopy() {
   return (
     <hgroup style={{ display: 'grid', gap: 'var(--spacing-2)', width: '100%', margin: 0 }}>
-      <Heading as='h2' size={6}>Billing contacts</Heading>
-      <Text asChild size={3} style={{ '--t-color': 'var(--label-secondary)' } as CSSProperties}>
+      <Heading as='h2'>Billing contacts</Heading>
+      <Text asChild textStyle='body' style={{ color: 'var(--label-secondary)' }}>
         <p>Invoices and payment reminders are sent to these people.</p>
       </Text>
     </hgroup>

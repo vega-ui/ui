@@ -19,8 +19,8 @@ export default function PhotoDropZone() {
       <FileField accept='image/*' multiple onChangeFiles={change}>
         <FileFieldTarget className='photoTarget' onRejectFiles={setRejected}>
           <Icon size='lg'><ImageUpIcon /></Icon>
-          <Text size={2}>Drop or paste product photos here, or</Text>
-          <FileFieldTrigger size='xs' variant='secondary' appearance='ghost'>
+          <Text textStyle='body-sm'>Drop or paste product photos here, or</Text>
+          <FileFieldTrigger size='sm' variant='secondary' appearance='ghost'>
             <FileFieldInput name='photos' aria-describedby={`${id}-hint`} />
             Browse photos
           </FileFieldTrigger>
@@ -36,8 +36,8 @@ export default function PhotoDropZone() {
               <li>
                 <AttachmentThumbnail><AttachmentImage file={photo} alt='' /><Icon><ImageIcon /></Icon></AttachmentThumbnail>
                 <div style={{ display: 'grid', flex: 1, minWidth: 0 }}>
-                  <Text size={2} style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{photo.name}</Text>
-                  <Text size={1} style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>{formatFileSize(photo.size, 'en-US')}</Text>
+                  <Text textStyle='body-sm' style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{photo.name}</Text>
+                  <Text textStyle='caption' style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>{formatFileSize(photo.size, 'en-US')}</Text>
                 </div>
               </li>
             </Attachment>

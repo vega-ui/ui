@@ -11,7 +11,7 @@ export default function DynamicHelperCopy() {
 
   return (
     <div style={{ display: 'grid', gap: 'var(--spacing-8)', width: '100%' }}>
-      <Text size={3} aria-live='polite' style={{ fontVariantNumeric: 'tabular-nums' }}>
+      <Text textStyle='body' aria-live='polite' style={{ fontVariantNumeric: 'tabular-nums' }}>
         {remaining === 0 ? 'All seats are taken. Upgrade to invite more people.' : `${remaining} ${seatWord} left on the Team plan.`}
       </Text>
       <div style={{ display: 'flex', gap: 'var(--spacing-4)' }}>

@@ -24,7 +24,7 @@ const meta = {
   argTypes: {
     size: {
       control: 'radio',
-      options: ['xs', 'sm', 'md', 'lg', 'xl'],
+      options: ['sm', 'md', 'lg'],
     },
     variant: {
       control: 'radio',
@@ -61,7 +61,7 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 const variants: SegmentedControlProps['variant'][] = ['primary', 'secondary'];
-const sizes: SegmentedControlProps['size'][] = ['xs', 'sm', 'md', 'lg', 'xl'];
+const sizes: SegmentedControlProps['size'][] = ['sm', 'md', 'lg'];
 const states = [
   { state: 'enabled', disabled: false, defaultValue: '1', icons: false },
   { state: 'disabled', disabled: true, defaultValue: undefined, icons: false },

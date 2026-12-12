@@ -73,7 +73,7 @@ export default function PickRequiredError() {
       </HelperText>
       <Button type='submit' style={{ alignSelf: 'flex-end', marginBlockStart: 'var(--spacing-9)' }}>Search flights</Button>
       {booked && (
-        <Text size={2} role='status' style={{ color: 'var(--label-secondary)' }}>
+        <Text textStyle='body-sm' role='status' style={{ color: 'var(--label-secondary)' }}>
           {booked}
         </Text>
       )}

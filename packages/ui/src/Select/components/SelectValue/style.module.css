@@ -1,8 +1,8 @@
 .value {
     display: block;
     pointer-events: none;
-    min-width: 0;
-    max-width: 100%;
+    min-inline-size: 0;
+    max-inline-size: 100%;
     text-overflow: ellipsis;
     overflow: hidden;
     white-space: nowrap;

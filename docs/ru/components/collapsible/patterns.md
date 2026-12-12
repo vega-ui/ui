@@ -78,7 +78,7 @@ export default function AdvancedFilters() {
           </CollapsibleContent>
         </Collapsible>
       </div>
-      <Text size={2} style={{ color: 'var(--label-secondary)' }}>
+      <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>
         {summary}
       </Text>
     </div>
@@ -118,8 +118,8 @@ export default function PriceBreakdown() {
   return (
     <div style={{ display: 'grid', gap: 'var(--spacing-6)', width: '100%', maxWidth: 360 }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: 'var(--spacing-8)' }}>
-        <Text size={3} fontWeight={500}>Total due today</Text>
-        <Text size={3} fontWeight={500} style={{ fontVariantNumeric: 'tabular-nums' }}>$124.24</Text>
+        <Text textStyle='label-lg'>Total due today</Text>
+        <Text textStyle='label-lg' style={{ fontVariantNumeric: 'tabular-nums' }}>$124.24</Text>
       </div>
       <div style={{ display: 'grid' }}>
         <Collapsible>
@@ -130,8 +130,8 @@ export default function PriceBreakdown() {
             <dl style={{ margin: 0, paddingBlockStart: 'var(--spacing-6)', display: 'grid', gridTemplateColumns: '1fr auto', gap: 'var(--spacing-4) var(--spacing-8)' }}>
               {lines.map((line) => (
                 <div key={line.label} style={{ display: 'contents' }}>
-                  <dt><Text size={2} style={{ color: 'var(--label-secondary)' }}>{line.label}</Text></dt>
-                  <dd style={{ margin: 0, textAlign: 'end' }}><Text size={2} style={{ fontVariantNumeric: 'tabular-nums' }}>{line.amount}</Text></dd>
+                  <dt><Text textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>{line.label}</Text></dt>
+                  <dd style={{ margin: 0, textAlign: 'end' }}><Text textStyle='body-sm' style={{ fontVariantNumeric: 'tabular-nums' }}>{line.amount}</Text></dd>
                 </div>
               ))}
             </dl>
@@ -193,20 +193,20 @@ export default function ErrorDetailsDialog() {
       </DialogTrigger>
       <DialogContent aria-labelledby='export-error-title' aria-describedby='export-error-description' style={{ maxWidth: 480 }}>
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--spacing-8)' }}>
-          <Heading id='export-error-title' as='h2' size={4} fontWeight={600}>Export failed</Heading>
+          <Heading id='export-error-title' as='h2' textStyle='title'>Export failed</Heading>
           <DialogClose asChild>
             <Button
               square
               aria-label='Close'
               variant='secondary'
               appearance='ghost'
-              style={{ flexShrink: 0, '--button-height': '24px', '--button-br-ratio': 0.5 } as CSSProperties}
+              style={{ flexShrink: 0, '--button-size': '24px', '--button-br-ratio': 0.5 } as CSSProperties}
             >
               <Icon size='xs'><XIcon strokeWidth={2.5} /></Icon>
             </Button>
           </DialogClose>
         </div>
-        <Text id='export-error-description' size={3} asChild>
+        <Text id='export-error-description' textStyle='body' asChild>
           <p style={{ marginBlock: 'var(--spacing-4) var(--spacing-6)', color: 'var(--label-secondary)' }}>The CSV export of 48 210 rows did not finish. Try again with a shorter date range.</p>
         </Text>
         <Collapsible>

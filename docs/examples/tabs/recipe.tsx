@@ -24,9 +24,9 @@ export function MyTabs({ listLabel, tabs, ...props }: MyTabsProps) {
 }
 
 const productTabs: MyTab[] = [
-  { value: 'description', label: 'Description', content: <Text size={3}>A merino wool sweater with a relaxed fit and ribbed cuffs.</Text> },
-  { value: 'care', label: 'Care', content: <Text size={3}>Machine wash at 30 °C, dry flat, do not tumble dry.</Text> },
-  { value: 'shipping', label: 'Shipping', content: <Text size={3}>Free delivery in 3–5 days, free returns within 30 days.</Text> },
+  { value: 'description', label: 'Description', content: <Text textStyle='body'>A merino wool sweater with a relaxed fit and ribbed cuffs.</Text> },
+  { value: 'care', label: 'Care', content: <Text textStyle='body'>Machine wash at 30 °C, dry flat, do not tumble dry.</Text> },
+  { value: 'shipping', label: 'Shipping', content: <Text textStyle='body'>Free delivery in 3–5 days, free returns within 30 days.</Text> },
 ];
 
 export default function Recipe() {

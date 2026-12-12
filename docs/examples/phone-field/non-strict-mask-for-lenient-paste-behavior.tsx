@@ -36,7 +36,7 @@ export default function NonStrictMaskForLenientPasteBehavior() {
         </PhoneFieldSelect>
         <PhoneFieldInput id={id} autoComplete='tel' />
       </PhoneField>
-      <Text size={2} style={{ color: 'var(--label-secondary)', marginBlockStart: 'var(--spacing-2)' }}>
+      <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)', marginBlockStart: 'var(--spacing-2)' }}>
         Paste +33 6 12 34 56 78 or +81 90-1234-5678: the country switches to match. Detected: {country}
       </Text>
     </div>

@@ -8,19 +8,19 @@ export default function GenericEntities() {
         <Avatar size='sm' variant='secondary' aria-hidden='true'>
           <AvatarIcon><BotIcon /></AvatarIcon>
         </Avatar>
-        <Text size={3}>Release bot merged 3 pull requests</Text>
+        <Text textStyle='body'>Release bot merged 3 pull requests</Text>
       </li>
       <li style={{ display: 'flex', alignItems: 'center', gap: 'var(--spacing-6)' }}>
         <Avatar size='sm' variant='secondary' aria-hidden='true'>
           <AvatarIcon><UsersIcon /></AvatarIcon>
         </Avatar>
-        <Text size={3}>Design team was mentioned in “Q4 roadmap”</Text>
+        <Text textStyle='body'>Design team was mentioned in “Q4 roadmap”</Text>
       </li>
       <li style={{ display: 'flex', alignItems: 'center', gap: 'var(--spacing-6)' }}>
         <Avatar size='sm' variant='secondary' aria-hidden='true'>
           <AvatarIcon><Building2Icon /></AvatarIcon>
         </Avatar>
-        <Text size={3}>Northwind Traders</Text>
+        <Text textStyle='body'>Northwind Traders</Text>
       </li>
     </ul>
   );

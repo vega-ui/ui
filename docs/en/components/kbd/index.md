@@ -26,7 +26,7 @@ import { Kbd, Text } from '@vega-ui/react';
 
 export default function BasicUsage() {
   return (
-    <Text asChild size={3}>
+    <Text asChild textStyle='body'>
       <p>
         Press <Kbd>Esc</Kbd> to close the panel without saving.
       </p>
@@ -38,7 +38,7 @@ export default function BasicUsage() {
 
 ## Variants
 
-- Typography: `size` from 1 to 11, 3 by default, like `Text` and `Code`
+- Typography: `textStyle`, like `Text` and `Code`; without it, the size of the text around
 - Single key: a plate on `--fills-secondary` with secondary text, at least as wide as it is tall
 - Separate plates: `Kbd` side by side, when the individual keys matter, such as a sequence or a keyboard guide
 - One plate for a shortcut: one `Kbd` per key inside [KbdShortcut](../kbd-shortcut/)

@@ -14,7 +14,7 @@
 | `today` | `string` | — | No | Today as a `YYYY-MM-DD` string. Defaults to the date of the device, read after hydration, so the server and the client render the same markup, and follows the device when the day or the time zone changes. |
 | `calendar` | `CalendarSystem` | `gregorianCalendar` | No | Calendar system the months belong to — it defines how many months a year has. Defaults to the Gregorian calendar. |
 | `locale` | `string` | `'en-US'` | No | BCP 47 locale of the month names, e.g. `de-DE`. |
-| `size` | `GridItemSize` | `'xs'` | No | Controls the size of the cells. |
+| `size` | `GridItemSize` | `'sm'` | No | Controls the size of the cells. |
 | `variant` | `GridItemVariant` | `'secondary'` | No | Color of the selected cells. |
 | `disabledDates` | `GridKeys<string>` | — | No | Disabled dates, marked with `aria-disabled`: they cannot be selected, and keyboard navigation skips them like the dates outside `min` and `max`. A cell with its own `disabled` is skipped the same way. Can be a function `(date) => boolean`, an array of `YYYY-MM-DD` dates, or a single date. |
 | `value` | `CalendarValue<SelectionMode>` | — | No | Controlled selection value, shaped by the `selection` mode; all dates are `YYYY-MM-DD` strings: 'single' — a string, `''` when nothing is selected; 'multiple' — an array of strings; 'range' — a `[start, end]` tuple with `start` not after `end`, `''` marks an unset bound. Malformed or non-existent dates are treated as unselected. |
@@ -63,9 +63,9 @@ Also accepts all `<div>` attributes.
 <!-- AUTO-GENERATED:PART_API:MonthPickerCell:start -->
 | Prop | Type | Default | Required | Description |
 | --- | --- | --- | --- | --- |
-| `size` | `GridItemSize` | — | No | Controls the item’s visual size. Defaults to the size of the MonthPicker. |
 | `ref` | `Ref<HTMLDivElement>` | — | No | External ref to the cell root element, merged with the internal registration ref. |
 | `disabled` | `boolean` | — | No | Marks the month as disabled with `aria-disabled`: it cannot be selected, and the keyboard skips it like a date of `disabledDates`. |
+| `size` | `GridItemSize` | — | No | Controls the item’s visual size. Defaults to the size of the MonthPicker. |
 | `variant` | `GridItemVariant` | — | No | Color of the selected item. Defaults to the variant of the MonthPicker. |
 
 Also accepts all `<div>` attributes.

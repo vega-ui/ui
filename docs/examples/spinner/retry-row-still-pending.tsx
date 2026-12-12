@@ -33,7 +33,7 @@ export default function RetryRowStillPending() {
       {status === 'syncing' && (
         <div style={{ display: 'flex', gap: 'var(--spacing-4)', alignItems: 'center' }}>
           <Spinner size={2} aria-labelledby={labelId} />
-          <Text id={labelId} size={2}>{attempt === 1 ? 'Syncing calendar…' : `Retrying (attempt ${attempt})…`}</Text>
+          <Text id={labelId} textStyle='body-sm'>{attempt === 1 ? 'Syncing calendar…' : `Retrying (attempt ${attempt})…`}</Text>
         </div>
       )}
       {status === 'failed' && (

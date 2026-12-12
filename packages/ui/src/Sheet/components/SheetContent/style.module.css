@@ -53,7 +53,7 @@
     inset: auto 0 var(--sheet-keyboard-inset);
     margin: 0 auto;
     border: none;
-    color: inherit;
+    color: var(--text-color);
     overflow: visible;
     width: 100%;
     max-width: 600px;

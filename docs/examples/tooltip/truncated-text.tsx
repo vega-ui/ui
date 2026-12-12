@@ -39,7 +39,7 @@ export default function TruncatedText() {
               </a>
             </TooltipTrigger>
             <TooltipContent>
-              <Text size={2} style={{ display: 'block', maxWidth: 280, overflowWrap: 'anywhere' }}>{file}</Text>
+              <Text textStyle='body-sm' style={{ display: 'block', maxWidth: 280, overflowWrap: 'anywhere' }}>{file}</Text>
             </TooltipContent>
           </Tooltip>
         </li>

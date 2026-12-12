@@ -31,7 +31,7 @@
 ## Взаимодействие состояний и вариантов
 
 - у ячеек дней есть `data-outside-month` (день другого месяца, приглушён, пока не выбран) и `data-empty` (пустая ячейка вокруг месяца, без событий указателя); диапазон или неделя, которые продолжаются в другом месяце, красят полосу через пустые ячейки строки с `data-range="between"`. См. [Стилизация DayPicker](../day-picker/styling.md)
-- корень шириной со своё содержимое, `width: min-content`; растяните его через `width: 100%` на своём классе
+- корень шириной со своё содержимое, `inline-size: min-content`; растяните его через `width: 100%` на своём классе
 - размер меняет ширину содержимого и отступы видов
 - пользовательские шаблоны дней влияют на воспринимаемую плотность сильнее, чем стили корня
 
@@ -85,7 +85,7 @@ import { ChevronLeftIcon, ChevronRightIcon } from '@vega-ui/icons';
 
 export default function DenseEmbeddedCalendar() {
   return (
-    <Calendar size='xs' variant='primary' locale='en-US' defaultValue='2026-11-18'>
+    <Calendar size='sm' variant='primary' locale='en-US' defaultValue='2026-11-18'>
       <CalendarHeader>
         <CalendarPrevButton square aria-label='Previous month'><Icon><ChevronLeftIcon /></Icon></CalendarPrevButton>
         <CalendarHeading>

@@ -1,10 +1,10 @@
+import { TextStyle } from '../../../../Text';
 import { CheckboxCardSize } from '../../../types';
-import { TextSize } from '../../../../Text';
 
-const mapperTextSize: Record<CheckboxCardSize, TextSize> = {
-  'sm': 3,
-  'md': 4,
-  'lg': 5,
-} as const;
+const textStyles: Record<CheckboxCardSize, TextStyle> = {
+  sm: 'title-sm',
+  md: 'title',
+  lg: 'title-lg',
+}
 
-export const sizeMapper = (type: CheckboxCardSize) => mapperTextSize?.[type] ?? 4
+export const sizeMapper = (type: CheckboxCardSize) => textStyles[type] ?? 'title'

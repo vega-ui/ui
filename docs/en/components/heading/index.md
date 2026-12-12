@@ -30,7 +30,7 @@ export default function BasicUsage() {
   return (
     <div style={{ display: 'grid', gap: 'var(--spacing-4)', width: '100%' }}>
       <Heading as='h2'>Workspace settings</Heading>
-      <Text size={3} style={{ color: 'var(--label-secondary)' }}>Manage the name, members and billing of the Acme workspace.</Text>
+      <Text textStyle='body' style={{ color: 'var(--label-secondary)' }}>Manage the name, members and billing of the Acme workspace.</Text>
     </div>
   );
 }
@@ -40,8 +40,7 @@ export default function BasicUsage() {
 ## Variants
 
 - Level: `h1` through `h6`
-- Size: visual scale `1` through `11`
-- Weight: `400`, `500`, `600`, `700`, `900`
+- Text style: the default of the level, or any theme style through `textStyle`
 
 ## Related Docs
 
@@ -57,11 +56,10 @@ export default function BasicUsage() {
 ## Edge Cases
 
 - Visual size and semantic level are independent.
-- Large heading sizes still inherit heading line-height tokens rather than body line-height tokens.
 - `as` should follow document outline, not visual taste alone.
 
 ## Common Mistakes
 
 - Picking heading level by size instead of document structure.
 - Using `Heading` for form labels.
-- Mixing arbitrary custom font sizes with the heading scale.
+- Mixing arbitrary custom font sizes with the text styles.

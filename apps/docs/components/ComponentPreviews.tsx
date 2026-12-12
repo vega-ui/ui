@@ -290,7 +290,7 @@ const ACCENTS = [
   ['#af52de', 'Purple'],
 ] as const;
 
-const CLOSE_STYLE = { flexShrink: 0, '--button-height': '24px', '--button-br-ratio': 0.5 } as CSSProperties;
+const CLOSE_STYLE = { flexShrink: 0, '--button-size': '24px', '--button-br-ratio': 0.5 } as CSSProperties;
 
 const STORAGE = [
   { label: 'Photos', value: 24, color: 'var(--color-blue-500)' },
@@ -311,10 +311,10 @@ const PreviewToast = () => {
 
   return (
     <Toast className={styles.row}>
-      <Text size={2} fontWeight={500} style={{ flex: 1, paddingBlock: 'var(--spacing-2)' }}>{content}</Text>
-      <ToastClose asChild><Button size='xs' variant='primary' appearance='ghost'>Undo</Button></ToastClose>
+      <Text textStyle='label' style={{ flex: 1, paddingBlock: 'var(--spacing-2)' }}>{content}</Text>
+      <ToastClose asChild><Button size='sm' variant='primary' appearance='ghost'>Undo</Button></ToastClose>
       <ToastClose asChild>
-        <Button square size='xs' aria-label='Dismiss' variant='secondary' appearance='ghost' style={CLOSE_STYLE}>
+        <Button square size='sm' aria-label='Dismiss' variant='secondary' appearance='ghost' style={CLOSE_STYLE}>
           <Icon size='xs'><XIcon strokeWidth={2.5} /></Icon>
         </Button>
       </ToastClose>
@@ -362,7 +362,7 @@ export const PREVIEWS: Record<string, Preview> = {
               <AccordionIcon><ChevronDownIcon /></AccordionIcon>
             </AccordionTrigger>
           </AccordionHeader>
-          <AccordionContent><Text size={2} className={styles.secondary}>Orders ship in 2–5 business days.</Text></AccordionContent>
+          <AccordionContent><Text textStyle='body-sm' className={styles.secondary}>Orders ship in 2–5 business days.</Text></AccordionContent>
           <Separator />
         </AccordionItem>
         <AccordionItem value='returns'>
@@ -372,7 +372,7 @@ export const PREVIEWS: Record<string, Preview> = {
               <AccordionIcon><ChevronDownIcon /></AccordionIcon>
             </AccordionTrigger>
           </AccordionHeader>
-          <AccordionContent><Text size={2} className={styles.secondary}>Free returns within 30 days.</Text></AccordionContent>
+          <AccordionContent><Text textStyle='body-sm' className={styles.secondary}>Free returns within 30 days.</Text></AccordionContent>
         </AccordionItem>
       </Accordion>
     ),
@@ -395,7 +395,7 @@ export const PREVIEWS: Record<string, Preview> = {
           </CollapsibleTrigger>
           <CollapsibleContent>
             <div className={styles.disclosureBody}>
-              <Text size={2} className={styles.secondary}>VAT ID, invoice email and legal address.</Text>
+              <Text textStyle='body-sm' className={styles.secondary}>VAT ID, invoice email and legal address.</Text>
             </div>
           </CollapsibleContent>
         </Collapsible>
@@ -411,7 +411,7 @@ export const PREVIEWS: Record<string, Preview> = {
             <CheckboxCheckedIcon><CheckIcon strokeWidth={4} /></CheckboxCheckedIcon>
             <CheckboxIndeterminateIcon><MinusIcon strokeWidth={4} /></CheckboxIndeterminateIcon>
           </CheckboxIndicator>
-          <Text size={3}>Product updates</Text>
+          <Text textStyle='body'>Product updates</Text>
         </Checkbox>
         <Checkbox>
           <CheckboxInput />
@@ -419,7 +419,7 @@ export const PREVIEWS: Record<string, Preview> = {
             <CheckboxCheckedIcon><CheckIcon strokeWidth={4} /></CheckboxCheckedIcon>
             <CheckboxIndeterminateIcon><MinusIcon strokeWidth={4} /></CheckboxIndeterminateIcon>
           </CheckboxIndicator>
-          <Text size={3}>Weekly digest</Text>
+          <Text textStyle='body'>Weekly digest</Text>
         </Checkbox>
       </div>
     ),
@@ -733,7 +733,7 @@ export const PREVIEWS: Record<string, Preview> = {
               <CheckboxCheckedIcon><CheckIcon strokeWidth={4} /></CheckboxCheckedIcon>
               <CheckboxIndeterminateIcon><MinusIcon strokeWidth={4} /></CheckboxIndeterminateIcon>
             </CheckboxIndicator>
-            <Text size={3}>Email</Text>
+            <Text textStyle='body'>Email</Text>
           </Checkbox>
           <Checkbox>
             <CheckboxInput />
@@ -741,7 +741,7 @@ export const PREVIEWS: Record<string, Preview> = {
               <CheckboxCheckedIcon><CheckIcon strokeWidth={4} /></CheckboxCheckedIcon>
               <CheckboxIndeterminateIcon><MinusIcon strokeWidth={4} /></CheckboxIndeterminateIcon>
             </CheckboxIndicator>
-            <Text size={3}>Push notifications</Text>
+            <Text textStyle='body'>Push notifications</Text>
           </Checkbox>
         </div>
       </Fieldset>
@@ -808,9 +808,9 @@ export const PREVIEWS: Record<string, Preview> = {
     node: (
       <FileTarget className={styles.fileTarget} accept='image/*' multiple>
         <Icon size='lg' className={styles.secondary}><UploadIcon /></Icon>
-        <Text size={2} className={styles.secondary}>Drop or paste images here</Text>
+        <Text textStyle='body-sm' className={styles.secondary}>Drop or paste images here</Text>
         <FileField accept='image/*' multiple>
-          <FileFieldTrigger size='xs' variant='secondary' appearance='ghost'>
+          <FileFieldTrigger size='sm' variant='secondary' appearance='ghost'>
             <FileFieldInput name='photos' />
             Browse
           </FileFieldTrigger>
@@ -856,8 +856,8 @@ export const PREVIEWS: Record<string, Preview> = {
   radio: {
     node: (
       <div role='radiogroup' aria-label='Billing period' className={styles.list}>
-        <label className={styles.row}><Radio name='preview-billing' value='monthly' defaultChecked /><Text size={3}>Monthly</Text></label>
-        <label className={styles.row}><Radio name='preview-billing' value='yearly' /><Text size={3}>Yearly</Text></label>
+        <label className={styles.row}><Radio name='preview-billing' value='monthly' defaultChecked /><Text textStyle='body'>Monthly</Text></label>
+        <label className={styles.row}><Radio name='preview-billing' value='yearly' /><Text textStyle='body'>Yearly</Text></label>
       </div>
     ),
   },
@@ -909,7 +909,7 @@ export const PREVIEWS: Record<string, Preview> = {
   switch: {
     node: (
       <div className={styles.setting}>
-        <Text asChild size={3}><label htmlFor='preview-notifications'>Notifications</label></Text>
+        <Text asChild textStyle='body'><label htmlFor='preview-notifications'>Notifications</label></Text>
         <Switch>
           <SwitchInput id='preview-notifications' defaultChecked />
           <SwitchIndicator />
@@ -963,14 +963,14 @@ export const PREVIEWS: Record<string, Preview> = {
         <DialogTrigger asChild><Button variant='secondary' appearance='ghost'>Leave workspace</Button></DialogTrigger>
         <DialogContent aria-labelledby='preview-dialog-title' aria-describedby='preview-dialog-text'>
           <div className={styles.header}>
-            <Heading id='preview-dialog-title' as='h2' size={4} fontWeight={600}>Leave Northwind Studio?</Heading>
+            <Heading id='preview-dialog-title' as='h2' textStyle='title'>Leave Northwind Studio?</Heading>
             <DialogClose asChild>
               <Button square aria-label='Close' variant='secondary' appearance='ghost' style={CLOSE_STYLE}>
                 <Icon size='xs'><XIcon strokeWidth={2.5} /></Icon>
               </Button>
             </DialogClose>
           </div>
-          <Text id='preview-dialog-text' size={3} className={styles.body}>You will lose access to 14 projects until an admin invites you again.</Text>
+          <Text id='preview-dialog-text' textStyle='body' className={styles.body}>You will lose access to 14 projects until an admin invites you again.</Text>
         </DialogContent>
       </Dialog>
     ),
@@ -981,14 +981,14 @@ export const PREVIEWS: Record<string, Preview> = {
         <DrawerTrigger asChild><Button variant='secondary' appearance='ghost'>Team members</Button></DrawerTrigger>
         <DrawerContent aria-labelledby='preview-drawer-title' className={styles.drawer}>
           <div className={styles.header}>
-            <Heading id='preview-drawer-title' as='h2' size={4} fontWeight={600}>Team members</Heading>
+            <Heading id='preview-drawer-title' as='h2' textStyle='title'>Team members</Heading>
             <DrawerClose asChild>
               <Button square aria-label='Close' variant='secondary' appearance='ghost' style={CLOSE_STYLE}>
                 <Icon size='xs'><XIcon strokeWidth={2.5} /></Icon>
               </Button>
             </DrawerClose>
           </div>
-          <Text size={3} className={styles.body}>Manage roles and pending invitations.</Text>
+          <Text textStyle='body' className={styles.body}>Manage roles and pending invitations.</Text>
         </DrawerContent>
       </Drawer>
     ),
@@ -999,8 +999,8 @@ export const PREVIEWS: Record<string, Preview> = {
         <PopoverTrigger asChild><Button variant='secondary' appearance='ghost'>Storage · 82% used</Button></PopoverTrigger>
         <PopoverContent role='dialog' aria-labelledby='preview-popover-title'>
           <div className={styles.popover}>
-            <Heading id='preview-popover-title' as='h2' size={5} fontWeight={600}>16.4 GB of 20 GB used</Heading>
-            <Text size={2} className={styles.secondary}>Old exports are removed after 90 days.</Text>
+            <Heading id='preview-popover-title' as='h2' textStyle='title-lg'>16.4 GB of 20 GB used</Heading>
+            <Text textStyle='body-sm' className={styles.secondary}>Old exports are removed after 90 days.</Text>
           </div>
         </PopoverContent>
       </Popover>
@@ -1070,7 +1070,7 @@ export const PREVIEWS: Record<string, Preview> = {
     node: (
       <ContextMenu>
         <ContextMenuTrigger className={styles.contextArea}>
-          <Text size={2} className={styles.secondary}>Right click here</Text>
+          <Text textStyle='body-sm' className={styles.secondary}>Right click here</Text>
         </ContextMenuTrigger>
         <MenuContent aria-label='Edit'>
           <MenuItem>Cut</MenuItem>
@@ -1089,14 +1089,14 @@ export const PREVIEWS: Record<string, Preview> = {
         <SheetContent aria-labelledby='preview-sheet-title'>
           <SheetHandle aria-label='Resize sheet' />
           <div className={styles.header}>
-            <Heading id='preview-sheet-title' as='h2' size={4} fontWeight={600}>Order summary</Heading>
+            <Heading id='preview-sheet-title' as='h2' textStyle='title'>Order summary</Heading>
             <SheetClose asChild>
               <Button square aria-label='Close' variant='secondary' appearance='ghost' style={CLOSE_STYLE}>
                 <Icon size='xs'><XIcon strokeWidth={2.5} /></Icon>
               </Button>
             </SheetClose>
           </div>
-          <Text size={3} className={styles.secondary}>2 × Flat white, 1 × Almond croissant · $13.40</Text>
+          <Text textStyle='body' className={styles.secondary}>2 × Flat white, 1 × Almond croissant · $13.40</Text>
         </SheetContent>
       </Sheet>
     ),
@@ -1108,7 +1108,7 @@ export const PREVIEWS: Record<string, Preview> = {
           <Button square variant='secondary' appearance='ghost' aria-label='Notifications'><Icon><Bell /></Icon></Button>
         </TooltipTrigger>
         <TooltipContent>
-          <Text size={2}>Notifications</Text>
+          <Text textStyle='body-sm'>Notifications</Text>
         </TooltipContent>
       </Tooltip>
     ),
@@ -1135,7 +1135,7 @@ export const PREVIEWS: Record<string, Preview> = {
                   <Icon width='1em' height='1em' style={{ verticalAlign: '-0.125em' }}><HouseIcon /></Icon>
                 </BreadcrumbLink>
               </TooltipTrigger>
-              <TooltipContent><Text size={2}>Home</Text></TooltipContent>
+              <TooltipContent><Text textStyle='body-sm'>Home</Text></TooltipContent>
             </Tooltip>
           </BreadcrumbItem>
           <BreadcrumbSeparator><Icon className={styles.directional} width='0.5em' height='1em'><ChevronRightIcon viewBox='6 0 12 24' /></Icon></BreadcrumbSeparator>
@@ -1259,9 +1259,9 @@ export const PREVIEWS: Record<string, Preview> = {
           <TabsTab value='activity'>Activity</TabsTab>
           <TabsTab value='settings'>Settings</TabsTab>
         </TabsList>
-        <TabsPanel value='overview'><Text size={2}>12 of 18 launch tasks done</Text></TabsPanel>
-        <TabsPanel value='activity'><Text size={2}>Mira moved a task to review</Text></TabsPanel>
-        <TabsPanel value='settings'><Text size={2}>Visible to the workspace</Text></TabsPanel>
+        <TabsPanel value='overview'><Text textStyle='body-sm'>12 of 18 launch tasks done</Text></TabsPanel>
+        <TabsPanel value='activity'><Text textStyle='body-sm'>Mira moved a task to review</Text></TabsPanel>
+        <TabsPanel value='settings'><Text textStyle='body-sm'>Visible to the workspace</Text></TabsPanel>
       </Tabs>
     ),
   },
@@ -1314,8 +1314,8 @@ export const PREVIEWS: Record<string, Preview> = {
     node: (
       <div className={styles.field}>
         <div className={styles.caption}>
-          <Text id='preview-meter-label' size={2} fontWeight={500}>Cloud storage</Text>
-          <Text size={2} className={styles.value}>36 of 50 GB</Text>
+          <Text id='preview-meter-label' textStyle='label'>Cloud storage</Text>
+          <Text textStyle='body-sm' className={styles.value}>36 of 50 GB</Text>
         </div>
         <Meter value={36} max={50} aria-valuetext='36 GB of 50 GB used' aria-labelledby='preview-meter-label'>
           <MeterTrack />
@@ -1327,8 +1327,8 @@ export const PREVIEWS: Record<string, Preview> = {
     node: (
       <div className={styles.field}>
         <div className={styles.caption}>
-          <Text id='preview-meter-stack-label' size={2} fontWeight={500}>Storage</Text>
-          <Text size={2} className={styles.value}>46 of 64 GB</Text>
+          <Text id='preview-meter-stack-label' textStyle='label'>Storage</Text>
+          <Text textStyle='body-sm' className={styles.value}>46 of 64 GB</Text>
         </div>
         <MeterStack max={64} aria-labelledby='preview-meter-stack-label'>
           {STORAGE.map((item) => (
@@ -1348,8 +1348,8 @@ export const PREVIEWS: Record<string, Preview> = {
     node: (
       <div className={styles.field}>
         <div className={styles.caption}>
-          <Text id='preview-progress-label' size={2} fontWeight={500}>Uploading report.pdf</Text>
-          <Text size={2} className={styles.value}>64%</Text>
+          <Text id='preview-progress-label' textStyle='label'>Uploading report.pdf</Text>
+          <Text textStyle='body-sm' className={styles.value}>64%</Text>
         </div>
         <Progress value={64} aria-labelledby='preview-progress-label'><ProgressTrack /></Progress>
       </div>
@@ -1363,8 +1363,8 @@ export const PREVIEWS: Record<string, Preview> = {
           <Avatar size='md'><AvatarFallback>DW</AvatarFallback></Avatar>
         </Skeleton>
         <div className={styles.list}>
-          <Text size={3} fontWeight={600}><Skeleton>Dana Whitfield</Skeleton></Text>
-          <Text size={2}><Skeleton>Product designer</Skeleton></Text>
+          <Text textStyle='title-sm'><Skeleton>Dana Whitfield</Skeleton></Text>
+          <Text textStyle='body-sm'><Skeleton>Product designer</Skeleton></Text>
         </div>
       </div>
     ),
@@ -1374,10 +1374,10 @@ export const PREVIEWS: Record<string, Preview> = {
       <Attachment className={styles.wide}>
         <AttachmentThumbnail><Icon><FileTextIcon /></Icon></AttachmentThumbnail>
         <div className={styles.attachmentText}>
-          <Text size={2} className={styles.truncate}>quarterly-report.pdf</Text>
-          <Text size={1} className={styles.secondary}>2.4 MB</Text>
+          <Text textStyle='body-sm' className={styles.truncate}>quarterly-report.pdf</Text>
+          <Text textStyle='caption' className={styles.secondary}>2.4 MB</Text>
         </div>
-        <Button size='xs' square variant='secondary' appearance='ghost' aria-label='Remove quarterly-report.pdf' style={CLOSE_STYLE}>
+        <Button size='sm' square variant='secondary' appearance='ghost' aria-label='Remove quarterly-report.pdf' style={CLOSE_STYLE}>
           <Icon size='xs'><XIcon strokeWidth={2.5} /></Icon>
         </Button>
       </Attachment>
@@ -1402,8 +1402,8 @@ export const PREVIEWS: Record<string, Preview> = {
   card: {
     node: (
       <Card aria-labelledby='preview-card-title' className={styles.card}>
-        <Heading id='preview-card-title' as='h2' size={4} fontWeight={600}>Weekly report</Heading>
-        <Text size={2} className={styles.secondary}>Sent every Monday at 9:00 to 4 people.</Text>
+        <Heading id='preview-card-title' as='h2' textStyle='title'>Weekly report</Heading>
+        <Text textStyle='body-sm' className={styles.secondary}>Sent every Monday at 9:00 to 4 people.</Text>
       </Card>
     ),
   },
@@ -1420,19 +1420,19 @@ export const PREVIEWS: Record<string, Preview> = {
   separator: {
     node: (
       <div className={styles.field}>
-        <Text size={3}>Profile</Text>
+        <Text textStyle='body'>Profile</Text>
         <Separator />
-        <Text size={3}>Billing</Text>
+        <Text textStyle='body'>Billing</Text>
         <Separator />
-        <Text size={3}>Security</Text>
+        <Text textStyle='body'>Security</Text>
       </div>
     ),
   },
-  code: { node: <Code size={3}>pnpm add @vega-ui/react</Code> },
-  kbd: { node: <Text size={3}>Press <Kbd>Esc</Kbd> to close</Text> },
-  'kbd-shortcut': { node: <KbdShortcut size={3}><Kbd>Ctrl</Kbd>+<Kbd>K</Kbd></KbdShortcut> },
-  heading: { node: <Heading as='h2' size={6} fontWeight={700}>Aa</Heading> },
-  text: { node: <Text size={3} className={styles.center}>The quick brown fox jumps over the lazy dog.</Text> },
+  code: { node: <Code textStyle='body'>pnpm add @vega-ui/react</Code> },
+  kbd: { node: <Text textStyle='body'>Press <Kbd>Esc</Kbd> to close</Text> },
+  'kbd-shortcut': { node: <KbdShortcut textStyle='body'><Kbd>Ctrl</Kbd>+<Kbd>K</Kbd></KbdShortcut> },
+  heading: { node: <Heading as='h2'>Aa</Heading> },
+  text: { node: <Text textStyle='body' className={styles.center}>The quick brown fox jumps over the lazy dog.</Text> },
   option: {
     node: (
       <div role='listbox' aria-label='Issue status' className={styles.options}>

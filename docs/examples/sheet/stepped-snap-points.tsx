@@ -32,10 +32,10 @@ export default function SteppedSnapPoints() {
       </SheetTrigger>
       <SheetContent aria-labelledby={titleId} style={{ height: '100%' }}>
         <SheetHandle aria-label='Resize sheet' />
-        <Heading id={titleId} as='h2' size={4} fontWeight={600}>12 min · 950 m</Heading>
-        <Text size={2} style={{ color: 'var(--label-secondary)' }}>Showing {snapLabels[snapPoint]} of the screen</Text>
+        <Heading id={titleId} as='h2' textStyle='title'>12 min · 950 m</Heading>
+        <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>Showing {snapLabels[snapPoint]} of the screen</Text>
         <ol style={{ display: 'grid', gap: 'var(--spacing-6)', margin: 0, paddingInlineStart: 'var(--spacing-10)', overflow: 'auto', overscrollBehavior: 'contain' }}>
-          {steps.map((step) => <li key={step}><Text size={3}>{step}</Text></li>)}
+          {steps.map((step) => <li key={step}><Text textStyle='body'>{step}</Text></li>)}
         </ol>
       </SheetContent>
     </Sheet>

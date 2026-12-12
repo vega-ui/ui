@@ -201,7 +201,7 @@ export default function Recipe() {
 - Without selection versus with selection: `multiple` or any of `value`, `defaultValue` and `onChangeValue` makes the items selectable
 - One selected item versus several with `multiple`, where `value` is an array
 - Uncontrolled through `defaultExpanded` and `defaultValue` versus [controlled](../../glossary.md#controlled) through `expanded`, `onChangeExpanded`, `value` and `onChangeValue`
-- Size variants through `size`: `xs`, `sm`, `md`, `lg`, `xl`
+- Size variants through `size`: `sm`, `md`, `lg`
 
 ## Related Docs
 

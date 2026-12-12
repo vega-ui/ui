@@ -19,7 +19,7 @@ export function MyTooltip({ content, children, ...props }: MyTooltipProps) {
     <Tooltip {...props}>
       <TooltipTrigger asChild>{children}</TooltipTrigger>
       <TooltipContent>
-        <Text size={2}>{content}</Text>
+        <Text textStyle='body-sm'>{content}</Text>
       </TooltipContent>
     </Tooltip>
   );

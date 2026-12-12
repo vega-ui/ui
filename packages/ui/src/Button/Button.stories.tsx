@@ -17,7 +17,7 @@ const meta = {
   argTypes: {
     size: {
       control: 'radio',
-      options: ['xs', 'sm', 'md', 'lg', 'xl'],
+      options: ['sm', 'md', 'lg'],
     },
     variant: {
       control: 'radio',
@@ -44,7 +44,7 @@ type Story = StoryObj<typeof meta>;
 
 const variants: ButtonProps['variant'][] = ['primary', 'secondary'];
 const appearances: ButtonProps['appearance'][] = ['fill', 'outline', 'ghost', 'transparent'];
-const sizes: ButtonProps['size'][] = ['xs', 'sm', 'md', 'lg', 'xl'];
+const sizes: ButtonProps['size'][] = ['sm', 'md', 'lg'];
 const rows = variants.flatMap((variant) => appearances.flatMap((appearance) => [false, true].map((disabled) => ({ variant, appearance, disabled }))));
 
 export const Playground: Story = {};

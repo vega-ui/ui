@@ -10,7 +10,7 @@
 }
 
 .title {
-    --t-color: var(--site-faint);
+    color: var(--site-faint);
     font-family: var(--site-mono);
     font-size: var(--site-footnote-size);
     line-height: var(--site-footnote-leading);

@@ -1,1 +1,1 @@
-export * from './getWeekdayTextSize'
+export * from './getWeekdayTextStyle'

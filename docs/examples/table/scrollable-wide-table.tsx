@@ -36,7 +36,7 @@ export default function ScrollableWideTable() {
 
   return (
     <div style={{ display: 'grid', gap: 'var(--spacing-3)', width: '100%' }}>
-      <Text id={captionId} size={2} fontWeight={500}>All orders ({rows.length})</Text>
+      <Text id={captionId} textStyle='label'>All orders ({rows.length})</Text>
       <div role='region' aria-labelledby={captionId} tabIndex={0} style={{ maxHeight: 320, overflow: 'auto', border: '1px solid var(--separator-opaque)', borderRadius: 'var(--radius-4)', background: 'var(--surface-primary)' }}>
         <Table style={{ borderStyle: 'hidden' }}>
           <TableHead>

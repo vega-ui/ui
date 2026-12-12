@@ -21,28 +21,28 @@ export const AppearanceMenu = () => {
   return (
     <Popover placement='bottom-end' open={open} onChangeOpen={setOpen}>
       <PopoverTrigger asChild>
-        <Button square size='xs' variant='secondary' appearance='transparent' aria-label={t.settings.open}>
+        <Button square size='sm' variant='secondary' appearance='transparent' aria-label={t.settings.open}>
           <Icon size='xs'><Palette /></Icon>
         </Button>
       </PopoverTrigger>
       <PopoverContent role='dialog' aria-label={t.settings.open}>
         <div className={styles.panel}>
           <div className={styles.section}>
-            <Text size={2} fontWeight={500}>{t.settings.theme}</Text>
+            <Text textStyle='label'>{t.settings.theme}</Text>
             <ThemeToggle className={styles.theme} />
           </div>
           <div className={styles.section}>
-            <Text size={2} fontWeight={500}>{t.settings.accent}</Text>
+            <Text textStyle='label'>{t.settings.accent}</Text>
             <AccentPicker name='menu-accent' />
           </div>
           <div className={styles.section}>
             <div className={styles.heading}>
-              <Text size={2} fontWeight={500}>{t.settings.radius}</Text>
-              <Text size={2} className={styles.value}>{t.radii[radius]}</Text>
+              <Text textStyle='label'>{t.settings.radius}</Text>
+              <Text textStyle='body-sm' className={styles.value}>{t.radii[radius]}</Text>
             </div>
             <RadiusPicker name='menu-radius' />
           </div>
-          <Button asChild size='xs' variant='secondary' appearance='ghost' className={styles.editor}>
+          <Button asChild size='sm' variant='secondary' appearance='ghost' className={styles.editor}>
             <NextLink href={localize(locale, '/docs/theme/')} onClick={() => setOpen(false)}>
               {t.settings.editor}
               <Icon size='xs' className={styles.chevron}><ChevronRight /></Icon>

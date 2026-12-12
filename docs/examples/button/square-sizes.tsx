@@ -1,7 +1,7 @@
 import { Button, Icon, type ButtonSize } from '@vega-ui/react';
 import { SettingsIcon } from '@vega-ui/icons';
 
-const sizes: ButtonSize[] = ['xs', 'sm', 'md', 'lg', 'xl'];
+const sizes: ButtonSize[] = ['sm', 'md', 'lg'];
 
 export default function SquareSizes() {
   return (

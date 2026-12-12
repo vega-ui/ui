@@ -33,7 +33,7 @@ export default function HueKeptThroughBlack() {
         </ColorSlider>
         <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--spacing-4)' }}>
           <ColorSwatch size='sm' />
-          <Text size={2} style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}><code>{color}</code></Text>
+          <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}><code>{color}</code></Text>
         </div>
       </div>
     </ColorPicker>

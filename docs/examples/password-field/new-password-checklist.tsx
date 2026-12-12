@@ -59,12 +59,12 @@ export default function NewPasswordChecklist() {
               <Icon size='xs' aria-hidden style={{ flexShrink: 0 }}>
                 {ok ? <CheckIcon strokeWidth={2.5} /> : <CircleIcon />}
               </Icon>
-              <Text size={2} style={{ color: 'inherit' }}>{rule.label}</Text>
+              <Text textStyle='body-sm' style={{ color: 'inherit' }}>{rule.label}</Text>
             </li>
           );
         })}
       </ul>
-      <Text size={2} fontWeight={500} role='status' style={{ fontVariantNumeric: 'tabular-nums' }}>
+      <Text textStyle='label' role='status' style={{ fontVariantNumeric: 'tabular-nums' }}>
         {passed} of {RULES.length} requirements met
       </Text>
     </div>

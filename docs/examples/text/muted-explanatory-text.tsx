@@ -1,5 +1,4 @@
 import { Button, Fieldset, FieldsetLegend, Label, Text, TextField, TextFieldInput } from '@vega-ui/react';
-import type { CSSProperties } from 'react';
 
 export default function MutedExplanatoryText() {
   return (
@@ -15,9 +14,8 @@ export default function MutedExplanatoryText() {
         <Button style={{ justifySelf: 'end' }}>Save schedule</Button>
       </Fieldset>
       <Text
-        id='export-locked-note'
-        size={2}
-        style={{ '--t-color': 'var(--label-secondary)' } as CSSProperties}
+        id='export-locked-note' textStyle='body-sm'
+        style={{ color: 'var(--label-secondary)' }}
       >
         Scheduled exports are available on the Business plan.
       </Text>

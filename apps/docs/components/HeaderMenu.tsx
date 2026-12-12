@@ -20,7 +20,7 @@ export const HeaderMenu = ({ className }: { className?: string }) => {
   return (
     <Sheet open={open} onChangeOpen={setOpen}>
       <SheetTrigger asChild>
-        <Button square size='xs' variant='secondary' appearance='transparent' aria-label={t.nav.menu} className={className}>
+        <Button square size='sm' variant='secondary' appearance='transparent' aria-label={t.nav.menu} className={className}>
           <Icon size='xs'><Menu /></Icon>
         </Button>
       </SheetTrigger>

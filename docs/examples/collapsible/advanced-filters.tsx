@@ -58,7 +58,7 @@ export default function AdvancedFilters() {
           </CollapsibleContent>
         </Collapsible>
       </div>
-      <Text size={2} style={{ color: 'var(--label-secondary)' }}>
+      <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>
         {summary}
       </Text>
     </div>

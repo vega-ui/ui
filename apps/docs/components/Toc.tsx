@@ -28,7 +28,7 @@ export const Toc = ({ entries }: { entries: TocEntry[] }) => {
 
   return (
     <nav aria-labelledby='toc-title' className={styles.toc}>
-      <Text id='toc-title' fontWeight={500} className={styles.title}>{t.doc.toc}</Text>
+      <Text id='toc-title' className={styles.title} style={{ fontWeight: 500 }}>{t.doc.toc}</Text>
       <ul className={styles.list}>
         {entries.map((entry) => (
           <li key={entry.id}>

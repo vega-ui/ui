@@ -95,7 +95,7 @@ const topics = [
 ];
 
 const field = { display: 'grid', gap: 'var(--spacing-3)', alignContent: 'start' } as const;
-const closeButton = { flexShrink: 0, '--button-height': '24px', '--button-br-ratio': 0.5 } as CSSProperties;
+const closeButton = { flexShrink: 0, '--button-size': '24px', '--button-br-ratio': 0.5 } as CSSProperties;
 const truncate = { minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' } as const;
 
 interface Screenshot {
@@ -218,8 +218,8 @@ export default function HelpCenter() {
     <div style={{ display: 'grid', gap: 'var(--spacing-16)', width: '100%', maxWidth: 960, marginInline: 'auto' }}>
       <header style={{ display: 'grid', gap: 'var(--spacing-8)' }}>
         <div style={{ display: 'grid', gap: 'var(--spacing-2)' }}>
-          <Heading as='h1' size={7} fontWeight={700}>How can we help?</Heading>
-          <Text size={3} style={{ color: 'var(--label-secondary)' }}>Search the help center or browse a topic.</Text>
+          <Heading as='h1'>How can we help?</Heading>
+          <Text textStyle='body' style={{ color: 'var(--label-secondary)' }}>Search the help center or browse a topic.</Text>
         </div>
         <div role='search' style={{ display: 'grid', gap: 'var(--spacing-3)' }}>
           <TextField size='lg' style={{ paddingInlineStart: 'var(--spacing-8)' }}>
@@ -234,19 +234,19 @@ export default function HelpCenter() {
               onChange={(event) => setQuery(event.currentTarget.value)}
             />
           </TextField>
-          <Text id={`${id}-status`} size={2} role='status' style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>{status}</Text>
+          <Text id={`${id}-status`} textStyle='body-sm' role='status' style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>{status}</Text>
         </div>
       </header>
 
       <section aria-labelledby={`${id}-topics`} style={{ display: 'grid', gap: 'var(--spacing-8)' }}>
-        <Heading id={`${id}-topics`} as='h2' size={4} fontWeight={600}>Popular topics</Heading>
+        <Heading id={`${id}-topics`} as='h2' textStyle='title'>Popular topics</Heading>
         <ul style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 220px), 1fr))', gap: 'var(--spacing-6)', margin: 0, padding: 0, listStyle: 'none' }}>
           {categories.map((item) => (
             <li key={item.value}>
               <button type='button' className='helpCenterTopic' aria-pressed={category === item.value} onClick={() => toggleCategory(item.value)}>
                 <Icon aria-hidden='true'>{item.icon}</Icon>
-                <Text size={3} fontWeight={500}>{item.title}</Text>
-                <Text size={2} style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>{countArticles(item.articles.length)}</Text>
+                <Text textStyle='label-lg'>{item.title}</Text>
+                <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>{countArticles(item.articles.length)}</Text>
               </button>
             </li>
           ))}
@@ -255,21 +255,21 @@ export default function HelpCenter() {
 
       <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'flex-start', gap: 'var(--spacing-16)' }}>
         <section aria-labelledby={`${id}-faq`} style={{ display: 'grid', gap: 'var(--spacing-12)', flex: '999 1 420px', minWidth: 0 }}>
-          <Heading id={`${id}-faq`} as='h2' size={4} fontWeight={600}>Frequently asked questions</Heading>
+          <Heading id={`${id}-faq`} as='h2' textStyle='title'>Frequently asked questions</Heading>
 
           {total === 0 && (
             <div style={{ display: 'grid', gap: 'var(--spacing-6)', justifyItems: 'start', padding: 'var(--spacing-12)', borderRadius: 'var(--radius-4)', background: 'var(--fills-quaternary)' }}>
               <div style={{ display: 'grid', gap: 'var(--spacing-2)' }}>
-                <Text size={3} fontWeight={500} style={{ overflowWrap: 'anywhere' }}>{`No articles match “${query.trim()}”`}</Text>
-                <Text size={2} style={{ color: 'var(--label-secondary)' }}>Check the spelling, try a shorter phrase, or ask our support team below.</Text>
+                <Text textStyle='label-lg' style={{ overflowWrap: 'anywhere' }}>{`No articles match “${query.trim()}”`}</Text>
+                <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>Check the spelling, try a shorter phrase, or ask our support team below.</Text>
               </div>
-              <Button size='xs' variant='secondary' appearance='ghost' onClick={clearSearch}>Clear search</Button>
+              <Button size='sm' variant='secondary' appearance='ghost' onClick={clearSearch}>Clear search</Button>
             </div>
           )}
 
           {results.map((item) => (
             <div key={item.value} style={{ display: 'grid', gap: 'var(--spacing-4)' }}>
-              <Heading as='h3' size={3} fontWeight={600} style={{ color: 'var(--label-secondary)' }}>{item.title}</Heading>
+              <Heading as='h3' textStyle='title-sm' style={{ color: 'var(--label-secondary)' }}>{item.title}</Heading>
               <Accordion>
                 {item.articles.map((article, index) => (
                   <AccordionItem key={article.value} value={article.value}>
@@ -280,7 +280,7 @@ export default function HelpCenter() {
                       </AccordionTrigger>
                     </AccordionHeader>
                     <AccordionContent>
-                      <Text size={3} style={{ color: 'var(--label-secondary)' }}>{article.answer}</Text>
+                      <Text textStyle='body' style={{ color: 'var(--label-secondary)' }}>{article.answer}</Text>
                     </AccordionContent>
                     {index < item.articles.length - 1 && <Separator />}
                   </AccordionItem>
@@ -295,26 +295,26 @@ export default function HelpCenter() {
             <Collapsible>
               <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--spacing-4) var(--spacing-8)' }}>
                 <div style={{ display: 'grid', gap: 'var(--spacing-2)', minWidth: 0 }}>
-                  <Heading id={`${id}-status-title`} as='h2' size={4} fontWeight={600}>System status</Heading>
+                  <Heading id={`${id}-status-title`} as='h2' textStyle='title'>System status</Heading>
                   <span style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 'var(--spacing-4)' }}>
-                    <Badge size='sm' variant='warning'>Partial outage</Badge>
-                    <Text size={2} style={{ color: 'var(--label-secondary)' }}>Updated 4 min ago</Text>
+                    <Badge variant='warning'>Partial outage</Badge>
+                    <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>Updated 4 min ago</Text>
                   </span>
                 </div>
                 <CollapsibleTrigger asChild>
-                  <Button size='xs' variant='secondary' appearance='ghost'>Details</Button>
+                  <Button size='sm' variant='secondary' appearance='ghost'>Details</Button>
                 </CollapsibleTrigger>
               </div>
               <CollapsibleContent>
                 <ul style={{ display: 'grid', gap: 'var(--spacing-6)', margin: 0, paddingBlockStart: 'var(--spacing-18)', paddingInline: 0, listStyle: 'none' }}>
                   {services.map((service) => (
                     <li key={service.name} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--spacing-8)' }}>
-                      <Text size={3}>{service.name}</Text>
-                      <Badge size='sm' variant={service.variant} appearance='ghost'>{service.status}</Badge>
+                      <Text textStyle='body'>{service.name}</Text>
+                      <Badge variant={service.variant} appearance='ghost'>{service.status}</Badge>
                     </li>
                   ))}
                 </ul>
-                <Text size={2} style={{ display: 'block', marginBlockStart: 'var(--spacing-8)', color: 'var(--label-secondary)' }}>
+                <Text textStyle='body-sm' style={{ display: 'block', marginBlockStart: 'var(--spacing-8)', color: 'var(--label-secondary)' }}>
                   Webhook deliveries are delayed by up to 10 minutes. No events are lost.
                 </Text>
               </CollapsibleContent>
@@ -323,8 +323,8 @@ export default function HelpCenter() {
 
           <Card style={{ gap: 'var(--spacing-10)' }} aria-labelledby={`${id}-contact`}>
             <div style={{ display: 'grid', gap: 'var(--spacing-2)' }}>
-              <Heading id={`${id}-contact`} as='h2' size={4} fontWeight={600}>Still need help?</Heading>
-              <Text size={2} style={{ color: 'var(--label-secondary)' }}>Our team replies within one business day.</Text>
+              <Heading id={`${id}-contact`} as='h2' textStyle='title'>Still need help?</Heading>
+              <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>Our team replies within one business day.</Text>
             </div>
 
             {sent !== '' && (
@@ -336,7 +336,7 @@ export default function HelpCenter() {
                     <AlertContent style={{ overflowWrap: 'anywhere' }}>{`We’ll reply to ${sent}. Your ticket number is #48213.`}</AlertContent>
                   </AlertMain>
                 </Alert>
-                <Button size='xs' variant='secondary' appearance='ghost' style={{ justifySelf: 'start' }} onClick={startOver}>Send another message</Button>
+                <Button size='sm' variant='secondary' appearance='ghost' style={{ justifySelf: 'start' }} onClick={startOver}>Send another message</Button>
               </>
             )}
 
@@ -411,10 +411,10 @@ export default function HelpCenter() {
                           <li>
                             <AttachmentThumbnail><AttachmentImage file={file} alt='' /><Icon><ImageIcon /></Icon></AttachmentThumbnail>
                             <div style={{ display: 'grid', flex: 1, minWidth: 0 }}>
-                              <Text size={2} style={truncate}>{file.name}</Text>
-                              <Text size={1} style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>{formatFileSize(file.size, 'en-US')}</Text>
+                              <Text textStyle='body-sm' style={truncate}>{file.name}</Text>
+                              <Text textStyle='caption' style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>{formatFileSize(file.size, 'en-US')}</Text>
                             </div>
-                            <Button type='button' square size='xs' variant='secondary' appearance='ghost' style={closeButton} aria-label={`Remove ${file.name}`} onClick={() => removeScreenshot(screenshotId)}>
+                            <Button type='button' square size='sm' variant='secondary' appearance='ghost' style={closeButton} aria-label={`Remove ${file.name}`} onClick={() => removeScreenshot(screenshotId)}>
                               <Icon size='xs' strokeWidth={2.5}><XIcon /></Icon>
                             </Button>
                           </li>
@@ -423,14 +423,14 @@ export default function HelpCenter() {
                     </ul>
                   )}
                   <FileField accept='image/*' multiple onChangeFiles={attachScreenshots} style={{ justifySelf: 'start' }}>
-                    <FileFieldTrigger size='xs' variant='secondary' appearance='ghost' style={{ gap: 'var(--spacing-2)' }}>
+                    <FileFieldTrigger size='sm' variant='secondary' appearance='ghost' style={{ gap: 'var(--spacing-2)' }}>
                       <FileFieldInput ref={screenshotRef} />
                       <Icon size='xs' aria-hidden='true'><ImagePlusIcon /></Icon>
                       Attach screenshots
                     </FileFieldTrigger>
                   </FileField>
                 </div>
-                <Button size='xs' type='submit' style={{ justifySelf: 'end', marginBlockStart: 'var(--spacing-4)' }}>Send message</Button>
+                <Button size='sm' type='submit' style={{ justifySelf: 'end', marginBlockStart: 'var(--spacing-4)' }}>Send message</Button>
               </form>
             )}
           </Card>

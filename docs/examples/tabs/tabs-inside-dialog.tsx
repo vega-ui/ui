@@ -13,14 +13,14 @@ export default function TabsInsideDialog() {
       </DialogTrigger>
       <DialogContent aria-labelledby={titleId} style={{ width: 'min(440px, 100%)' }}>
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--spacing-8)', marginBlockEnd: 'var(--spacing-8)' }}>
-          <Heading id={titleId} as='h2' size={4} fontWeight={600}>Share “Spring release”</Heading>
+          <Heading id={titleId} as='h2' textStyle='title'>Share “Spring release”</Heading>
           <DialogClose asChild>
             <Button
               square
               aria-label='Close'
               variant='secondary'
               appearance='ghost'
-              style={{ flexShrink: 0, '--button-height': '24px', '--button-br-ratio': 0.5 } as CSSProperties}
+              style={{ flexShrink: 0, '--button-size': '24px', '--button-br-ratio': 0.5 } as CSSProperties}
             >
               <Icon size='xs'><XIcon strokeWidth={2.5} /></Icon>
             </Button>
@@ -40,7 +40,7 @@ export default function TabsInsideDialog() {
             </div>
           </TabsPanel>
           <TabsPanel value='link'>
-            <Text size={3} style={{ color: 'var(--label-secondary)' }}>Anyone with the link can view the project, but not edit it.</Text>
+            <Text textStyle='body' style={{ color: 'var(--label-secondary)' }}>Anyone with the link can view the project, but not edit it.</Text>
           </TabsPanel>
         </Tabs>
         <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 'var(--spacing-4)', marginBlockStart: 'var(--spacing-12)' }}>

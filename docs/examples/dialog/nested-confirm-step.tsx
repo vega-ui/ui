@@ -44,8 +44,8 @@ export default function NestedConfirmStep() {
       }}
     >
       <div style={{ display: 'grid', minWidth: 0 }}>
-        <Text size={3} fontWeight={500}>Grace Hopper</Text>
-        <Text size={2} role='status' style={{ color: 'var(--label-secondary)' }}>
+        <Text textStyle='label-lg'>Grace Hopper</Text>
+        <Text textStyle='body-sm' role='status' style={{ color: 'var(--label-secondary)' }}>
           {removed ? 'Removed from the team' : 'Admin · grace@northwind.dev'}
         </Text>
       </div>
@@ -57,20 +57,20 @@ export default function NestedConfirmStep() {
           </DialogTrigger>
           <DialogContent aria-labelledby={memberTitleId}>
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--spacing-8)' }}>
-              <Heading id={memberTitleId} as='h2' size={4} fontWeight={600}>Grace Hopper</Heading>
+              <Heading id={memberTitleId} as='h2' textStyle='title'>Grace Hopper</Heading>
               <DialogClose asChild>
                 <Button
                   square
                   aria-label='Close'
                   variant='secondary'
                   appearance='ghost'
-                  style={{ flexShrink: 0, '--button-height': '24px', '--button-br-ratio': 0.5 } as CSSProperties}
+                  style={{ flexShrink: 0, '--button-size': '24px', '--button-br-ratio': 0.5 } as CSSProperties}
                 >
                   <Icon size='xs'><XIcon strokeWidth={2.5} /></Icon>
                 </Button>
               </DialogClose>
             </div>
-            <Text size={3} style={{ display: 'block', marginBlockStart: 'var(--spacing-4)', color: 'var(--label-secondary)' }}>
+            <Text textStyle='body' style={{ display: 'block', marginBlockStart: 'var(--spacing-4)', color: 'var(--label-secondary)' }}>
               grace@northwind.dev · Admin since March 2024
             </Text>
             <div style={{ display: 'flex', justifyContent: 'space-between', gap: 'var(--spacing-4)', marginBlockStart: 'var(--spacing-12)' }}>
@@ -79,8 +79,8 @@ export default function NestedConfirmStep() {
                   <Button variant='secondary' appearance='ghost'>Remove from team…</Button>
                 </DialogTrigger>
                 <DialogContent aria-labelledby={confirmTitleId}>
-                  <Heading id={confirmTitleId} as='h2' size={4} fontWeight={600}>Remove Grace Hopper?</Heading>
-                  <Text size={3} style={{ display: 'block', marginBlockStart: 'var(--spacing-4)', color: 'var(--label-secondary)' }}>
+                  <Heading id={confirmTitleId} as='h2' textStyle='title'>Remove Grace Hopper?</Heading>
+                  <Text textStyle='body' style={{ display: 'block', marginBlockStart: 'var(--spacing-4)', color: 'var(--label-secondary)' }}>
                     She loses access to all team projects. Her files stay in the workspace.
                   </Text>
                   <form method='dialog' style={{ display: 'flex', justifyContent: 'flex-end', gap: 'var(--spacing-4)', marginBlockStart: 'var(--spacing-12)' }}>

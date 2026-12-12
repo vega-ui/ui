@@ -241,7 +241,7 @@ export default function CalendarAndTimeWheels() {
           </Popover>
         </DateTimeField>
       </div>
-      <Text size={2} style={{ color: 'var(--label-secondary)' }}>
+      <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>
         Value: {startsAt ? <code>{startsAt}</code> : 'no complete date and time'}
       </Text>
     </div>
@@ -443,7 +443,7 @@ export default function MeetingTimes() {
           </Popover>
         </DateTimeField>
       </div>
-      <Text size={2} aria-live='polite' style={{ color: 'var(--label-secondary)' }}>
+      <Text textStyle='body-sm' aria-live='polite' style={{ color: 'var(--label-secondary)' }}>
         Duration: {describeDuration(start, end)}
       </Text>
     </Fieldset>
@@ -576,11 +576,11 @@ export default function SnoozePresets() {
         </DateTimeField>
       </div>
       <div role='group' aria-label='Snooze presets' style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--spacing-3)' }}>
-        <Button size='xs' variant='secondary' appearance='ghost' onClick={() => setRemindAt(inOneHour())}>In 1 hour</Button>
-        <Button size='xs' variant='secondary' appearance='ghost' onClick={() => setRemindAt(tomorrowMorning())}>Tomorrow 09:00</Button>
-        <Button size='xs' variant='secondary' appearance='transparent' onClick={() => setRemindAt('')}>Clear</Button>
+        <Button size='sm' variant='secondary' appearance='ghost' onClick={() => setRemindAt(inOneHour())}>In 1 hour</Button>
+        <Button size='sm' variant='secondary' appearance='ghost' onClick={() => setRemindAt(tomorrowMorning())}>Tomorrow 09:00</Button>
+        <Button size='sm' variant='secondary' appearance='transparent' onClick={() => setRemindAt('')}>Clear</Button>
       </div>
-      <Text size={2} style={{ color: 'var(--label-secondary)' }}>
+      <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>
         Value: {remindAt ? <code>{remindAt}</code> : 'no complete date and time'}
       </Text>
     </div>
@@ -717,7 +717,7 @@ export default function SchedulePostForm() {
         <Button type='reset' variant='secondary' appearance='ghost'>Reset</Button>
         <Button type='submit'>Schedule</Button>
       </div>
-      {submitted && <Text size={2} style={{ color: 'var(--label-secondary)', overflowWrap: 'anywhere' }}>Sent: <code>{submitted}</code></Text>}
+      {submitted && <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)', overflowWrap: 'anywhere' }}>Sent: <code>{submitted}</code></Text>}
     </form>
   );
 }
@@ -786,21 +786,21 @@ export default function ReschedulingInsideASheet() {
 
   return (
     <div style={{ display: 'grid', gap: 'var(--spacing-6)', justifyItems: 'center', width: '100%' }}>
-      <Text size={2} style={{ color: 'var(--label-secondary)', textAlign: 'center' }}>Appointment: <code>{appointment}</code></Text>
+      <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)', textAlign: 'center' }}>Appointment: <code>{appointment}</code></Text>
       <Sheet onChangeOpen={onChangeOpen}>
         <SheetTrigger asChild>
           <Button>Reschedule</Button>
         </SheetTrigger>
         <SheetContent aria-labelledby='reschedule-title'>
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--spacing-8)' }}>
-            <Heading id='reschedule-title' as='h2' size={4} fontWeight={600}>Reschedule appointment</Heading>
+            <Heading id='reschedule-title' as='h2' textStyle='title'>Reschedule appointment</Heading>
             <SheetClose asChild>
               <Button
                 square
                 aria-label='Close'
                 variant='secondary'
                 appearance='ghost'
-                style={{ flexShrink: 0, '--button-height': '24px', '--button-br-ratio': 0.5 } as CSSProperties}
+                style={{ flexShrink: 0, '--button-size': '24px', '--button-br-ratio': 0.5 } as CSSProperties}
               >
                 <Icon size='xs'><XIcon strokeWidth={2.5} /></Icon>
               </Button>
@@ -1229,7 +1229,7 @@ export default function BusinessHoursWindow() {
           {outsideWindow ? 'We deliver from 01.07.2026, 09:00 to 31.07.2026, 18:00.' : 'From 01.07.2026, 09:00 to 31.07.2026, 18:00. Try 01.07.2026, 08:30 or 25:30.'}
         </HelperText>
       </div>
-      <Text size={2} style={{ color: 'var(--label-secondary)' }}>
+      <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>
         Value: {slot ? <code>{slot}</code> : 'no complete date and time'}
       </Text>
     </div>
@@ -1445,7 +1445,7 @@ export default function SecondsPrecision() {
           </Popover>
         </DateTimeField>
       </div>
-      <Text size={2} style={{ color: 'var(--label-secondary)' }}>
+      <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>
         Value: {loggedAt ? <code>{loggedAt}</code> : 'no complete date and time'}
       </Text>
     </div>

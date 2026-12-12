@@ -70,7 +70,7 @@ Load Montserrat in the app, or set your own stack:
 }
 ```
 
-Headings follow `--font-family`. Code uses `--code-font-family`.
+Headings follow `--font-family`. Code uses `--code-font-family`. See [Typography](./styling/typography.md).
 
 ## First Component
 

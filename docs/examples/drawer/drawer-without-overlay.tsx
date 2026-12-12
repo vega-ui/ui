@@ -29,14 +29,14 @@ export default function DrawerWithoutOverlay() {
       </DrawerTrigger>
       <DrawerContent className='inspectorDrawer' aria-labelledby={titleId} style={{ width: 320, boxShadow: 'var(--surface-shadow)' }}>
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--spacing-8)' }}>
-          <Heading id={titleId} as='h2' size={4} fontWeight={600}>Revenue widget</Heading>
+          <Heading id={titleId} as='h2' textStyle='title'>Revenue widget</Heading>
           <DrawerClose asChild>
             <Button
               square
               aria-label='Close'
               variant='secondary'
               appearance='ghost'
-              style={{ flexShrink: 0, '--button-height': '24px', '--button-br-ratio': 0.5 } as CSSProperties}
+              style={{ flexShrink: 0, '--button-size': '24px', '--button-br-ratio': 0.5 } as CSSProperties}
             >
               <Icon size='xs'><XIcon strokeWidth={2.5} /></Icon>
             </Button>
@@ -45,8 +45,8 @@ export default function DrawerWithoutOverlay() {
         <dl style={{ display: 'grid', gap: 'var(--spacing-8)', margin: 'var(--spacing-8) 0 0' }}>
           {metrics.map((metric) => (
             <div key={metric.label} style={{ display: 'grid', gap: 'var(--spacing-1)' }}>
-              <dt><Text size={2} style={{ color: 'var(--label-secondary)' }}>{metric.label}</Text></dt>
-              <dd style={{ margin: 0 }}><Text size={3}>{metric.value}</Text></dd>
+              <dt><Text textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>{metric.label}</Text></dt>
+              <dd style={{ margin: 0 }}><Text textStyle='body'>{metric.value}</Text></dd>
             </div>
           ))}
         </dl>

@@ -6,7 +6,7 @@ import { WheelPicker, WheelPickerColumn, WheelPickerFace, WheelPickerOption } fr
 const pad = (value: number) => String(value).padStart(2, '0')
 const hours = Array.from({ length: 24 }, (_, hour) => hour)
 const minutes = Array.from({ length: 60 }, (_, minute) => minute)
-const sizes = ['xs', 'sm', 'md', 'lg', 'xl']
+const sizes = ['sm', 'md', 'lg']
 
 const meta = {
   title: 'Form/Selectors/WheelPicker',

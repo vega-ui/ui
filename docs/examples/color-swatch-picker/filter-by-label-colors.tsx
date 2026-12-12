@@ -29,7 +29,7 @@ export default function FilterByLabelColors() {
         <ColorSwatchPicker multiple aria-labelledby='label-colors' name='label' size='sm' style={{ '--color-swatch-br-ratio': 0.25 } as CSSProperties} value={checked} onChangeValue={setChecked}>
           {LABELS.map(([color, label]) => <ColorSwatchPickerItem key={color} value={color} aria-label={label} />)}
         </ColorSwatchPicker>
-        <Text size={2} aria-live='polite' style={{ color: 'var(--label-secondary)' }}>
+        <Text textStyle='body-sm' aria-live='polite' style={{ color: 'var(--label-secondary)' }}>
           {checked.length > 0 ? checked.map(nameOf).join(', ') : 'All labels'}
         </Text>
       </div>
@@ -38,7 +38,7 @@ export default function FilterByLabelColors() {
           <Button type='button' variant='secondary' appearance='ghost' disabled={checked.length === 0} onClick={() => setChecked([])}>Clear</Button>
           <Button type='submit'>Show tasks</Button>
         </div>
-        {result && <Text size={2} style={{ color: 'var(--label-secondary)', overflowWrap: 'anywhere' }}>Sent: <code>{result}</code></Text>}
+        {result && <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)', overflowWrap: 'anywhere' }}>Sent: <code>{result}</code></Text>}
       </div>
     </form>
   );

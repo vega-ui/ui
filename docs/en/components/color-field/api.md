@@ -11,8 +11,8 @@
 | `alpha` | `boolean` | `false` | No | Takes eight digits, the last two the alpha, like the `alpha` attribute of a native color input. Six digits are then opaque. |
 | `disabled` | `boolean` | — | No | Disables the input and the trigger. |
 | `readOnly` | `boolean` | — | No | Makes the input read-only: the color can be selected and copied but not changed, neither typed nor picked. |
-| `size` | `TextFieldSize` | — | No | Visual size of the text field. Affects padding, font size, and overall height. 'sm': Compact input; 'md': Default; 'lg': Spacious layout |
 | `ref` | `Ref<HTMLDivElement>` | — | No | Ref forwarded to wrapper element Useful for programmatic control, focus, or integration. |
+| `size` | `TextFieldSize` | — | No | Visual size of the text field. Affects padding, font size, and overall height. 'sm': Compact input; 'md': Default; 'lg': Spacious layout |
 
 Also accepts all `<div>` attributes.
 <!-- AUTO-GENERATED:ROOT_API:end -->

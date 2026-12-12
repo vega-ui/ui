@@ -8,7 +8,7 @@
 
 | Переменная | Где используется | Назначение |
 | --- | --- | --- |
-| `--segmented-control-height` | `SegmentedControl` | Общая высота контрола. |
+| `--segmented-control-size` | `SegmentedControl` | Общая высота контрола. |
 | `--segmented-control-background-color` | `SegmentedControl` | Фон дорожки. |
 | `--segmented-control-br-ratio` | `SegmentedControl` | Коэффициент радиуса контрола. |
 | `--segmented-control-background-color-hover` | `SegmentedControl` | Фон элемента по умолчанию при наведении. |
@@ -36,7 +36,7 @@
 <!-- example: segmented-control/examples.css -->
 ```css
 .compactSegments {
-  --segmented-control-height: 32px;
+  --segmented-control-size: 32px;
 }
 ```
 <!-- /example -->

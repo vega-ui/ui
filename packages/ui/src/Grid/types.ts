@@ -5,5 +5,5 @@ export interface GridApiRef<Key> {
   focus(key?: Key): void
 }
 
-export type GridItemSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl' | (string & {})
+export type GridItemSize = 'sm' | 'md' | 'lg' | (string & {})
 export type GridItemVariant = 'primary' | 'secondary' | (string & {})

@@ -54,7 +54,7 @@ const meta = {
   argTypes: {
     size: {
       control: 'radio',
-      options: ['xs', 'sm', 'md', 'lg', 'xl'] as TreeProps['size'][],
+      options: ['sm', 'md', 'lg'] as TreeProps['size'][],
     },
     disabled: { control: 'boolean' },
     typeahead: { control: 'boolean' },
@@ -71,7 +71,7 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-const sizes: TreeProps['size'][] = ['xs', 'sm', 'md', 'lg', 'xl'];
+const sizes: TreeProps['size'][] = ['sm', 'md', 'lg'];
 
 export const Playground: Story = {};
 

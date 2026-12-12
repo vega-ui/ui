@@ -53,7 +53,7 @@ export default function MinimalComposition() {
 ## Variants
 
 - Uncontrolled through `defaultPressed`, or controlled through `pressed` and `onChangePressed`
-- Sizes through `size`: `xs`, `sm`, `md`, `lg`, `xl`, as in `Button`
+- Sizes through `size`: `sm`, `md`, `lg`, as in `Button`
 - Disabled through `disabled`
 - Text, an icon and text, or an icon alone with `square` and an `aria-label`
 - One look: `secondary` and `transparent` while released, the colors of `primary` `ghost` while pressed; there is no `variant` or `appearance` prop

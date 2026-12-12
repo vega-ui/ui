@@ -45,7 +45,7 @@ The class of the example: an image preview with a remove button over it.
 }
 
 .attachmentPreview .attachmentPreviewRemove {
-  --button-height: 24px;
+  --button-size: 24px;
   --button-br-ratio: 0.5;
   --button-color: var(--color-white);
   --button-color-hover: var(--color-white);

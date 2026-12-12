@@ -21,7 +21,7 @@ export default function AlphanumericActivationCode() {
         <PinFieldSlot index={3} />
         <PinFieldSlot index={4} />
       </PinField>
-      <Text size={2} style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>
+      <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>
         {code.length === 5 ? `Ready to activate ${code}.` : `${5 - code.length} characters left.`}
       </Text>
     </div>

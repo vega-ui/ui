@@ -98,7 +98,7 @@ export default function VisibleMonthWithOwnNavigation() {
         <Button square aria-label='Previous month' size='sm' variant='secondary' appearance='ghost' onClick={() => showMonth(-1)}>
           <Icon><ChevronLeftIcon /></Icon>
         </Button>
-        <Text fontWeight={600} aria-live='polite'>{monthFormat.format(new Date(focused))}</Text>
+        <Text aria-live='polite' style={{ fontWeight: 600 }}>{monthFormat.format(new Date(focused))}</Text>
         <Button square aria-label='Next month' size='sm' variant='secondary' appearance='ghost' onClick={() => showMonth(1)}>
           <Icon><ChevronRightIcon /></Icon>
         </Button>
@@ -246,7 +246,7 @@ export default function TwoMonthsSideBySide() {
       >
         {months.map((month, index) => (
           <div key={month} role='presentation' style={{ display: 'grid', gap: 'var(--spacing-4)' }}>
-            <Text aria-hidden fontWeight={600} style={{ textAlign: 'center' }}>{monthFormat.format(new Date(month))}</Text>
+            <Text aria-hidden style={{ fontWeight: 600, textAlign: 'center' }}>{monthFormat.format(new Date(month))}</Text>
             <DayPickerLayout aria-label={monthFormat.format(new Date(month))} month={month} offset={index}>
               <DayPickerCell />
             </DayPickerLayout>
@@ -394,7 +394,7 @@ export default function MonthOfAnotherCalendarSystem() {
 
   return (
     <div dir='rtl' lang='fa-IR' style={{ display: 'grid', gap: 'var(--spacing-6)', justifyItems: 'start', width: '100%' }}>
-      <Text fontWeight={600}>{month}</Text>
+      <Text style={{ fontWeight: 600 }}>{month}</Text>
       <DayPicker
         aria-label={month}
         calendar={persianCalendar}

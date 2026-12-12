@@ -16,7 +16,7 @@ export type AlertTitleProps = TextProps
  */
 export const AlertTitle: FC<AlertTitleProps> = ({ children, className, ...props }) => {
   return (
-    <Text className={csx(style.title, className)} fontWeight={500} size={3} asChild {...props}>
+    <Text className={csx(style.title, className)} textStyle='label-lg' asChild {...props}>
       <p>{children}</p>
     </Text>
   )

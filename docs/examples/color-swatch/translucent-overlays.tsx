@@ -15,8 +15,8 @@ export default function TranslucentOverlays() {
         <figure key={overlay.name} style={{ display: 'grid', justifyItems: 'center', gap: 'var(--spacing-3)', margin: 0 }}>
           <ColorSwatch color={overlay.value} size='xl' style={{ '--color-swatch-br-ratio': 0.25 } as CSSProperties} />
           <figcaption style={{ display: 'grid', justifyItems: 'center' }}>
-            <Text size={2} fontWeight={500}>{overlay.name}</Text>
-            <Text size={1} style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>{overlay.value}</Text>
+            <Text textStyle='label'>{overlay.name}</Text>
+            <Text textStyle='caption' style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>{overlay.value}</Text>
           </figcaption>
         </figure>
       ))}

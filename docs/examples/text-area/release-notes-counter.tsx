@@ -22,15 +22,15 @@ export default function ReleaseNotesCounter() {
           aria-describedby={counterId}
           onChange={(event) => setNotes(event.currentTarget.value)}
         />
-        <Text id={counterId} size={2} style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>
+        <Text id={counterId} textStyle='body-sm' style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>
           {notes.length} / {MAX_LENGTH} characters
         </Text>
       </div>
       <div style={{ display: 'grid', gap: 'var(--spacing-4)' }}>
-        <Text size={2} fontWeight={500} style={{ color: 'var(--label-secondary)' }}>Changelog preview</Text>
+        <Text textStyle='label' style={{ color: 'var(--label-secondary)' }}>Changelog preview</Text>
         <ul style={{ display: 'grid', gap: 'var(--spacing-2)', margin: 0, paddingInlineStart: 'var(--spacing-10)' }}>
           {lines.map((line, index) => (
-            <li key={index}><Text size={2} style={{ overflowWrap: 'anywhere' }}>{line}</Text></li>
+            <li key={index}><Text textStyle='body-sm' style={{ overflowWrap: 'anywhere' }}>{line}</Text></li>
           ))}
         </ul>
       </div>

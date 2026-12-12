@@ -32,14 +32,14 @@ export default function MinimalComposition() {
       <Label htmlFor={id}>Product photos</Label>
       <FileTarget className='fileTargetArea' accept='image/*' multiple onAcceptFiles={setPhotos}>
         <Icon size='lg' style={{ color: 'var(--label-secondary)' }}><UploadIcon /></Icon>
-        <Text size={2}>Drop or paste images here, or</Text>
+        <Text textStyle='body-sm'>Drop or paste images here, or</Text>
         <FileField accept='image/*' multiple onChangeFiles={setPhotos}>
-          <FileFieldTrigger size='xs' variant='secondary' appearance='ghost'>
+          <FileFieldTrigger size='sm' variant='secondary' appearance='ghost'>
             <FileFieldInput id={id} />
             Browse
           </FileFieldTrigger>
         </FileField>
-        <Text size={1} style={{ maxWidth: '100%', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', color: 'var(--label-secondary)' }}>
+        <Text textStyle='caption' style={{ maxWidth: '100%', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', color: 'var(--label-secondary)' }}>
           {photos.length === 0 ? 'PNG, JPG or GIF' : photos.map((photo) => photo.name).join(', ')}
         </Text>
       </FileTarget>
@@ -73,7 +73,7 @@ import { formatFileSize } from '@vega-ui/i18n';
 import { CSSProperties, FormEvent, useRef, useState } from 'react';
 import './examples.css';
 
-const smallButton = { '--button-height': '24px', '--button-br-ratio': 0.5 } as CSSProperties;
+const smallButton = { '--button-size': '24px', '--button-br-ratio': 0.5 } as CSSProperties;
 
 interface Draft {
   id: string
@@ -116,7 +116,7 @@ export default function ChatWindow() {
         className='fileTargetChat'
         style={{ display: 'grid', gap: 'var(--spacing-6)', width: '100%', maxWidth: 400, padding: 'var(--spacing-8)', borderRadius: 'var(--radius-6)', backgroundColor: 'var(--fills-tertiary)' }}
       >
-        <Text size={2} style={{ justifySelf: 'start', maxWidth: '80%', padding: 'var(--spacing-4) var(--spacing-6)', borderRadius: 'var(--radius-5)', backgroundColor: 'var(--fills-secondary)' }}>
+        <Text textStyle='body-sm' style={{ justifySelf: 'start', maxWidth: '80%', padding: 'var(--spacing-4) var(--spacing-6)', borderRadius: 'var(--radius-5)', backgroundColor: 'var(--fills-secondary)' }}>
           Could you send me the floor plan and a few photos of the room?
         </Text>
         <form onSubmit={send} style={{ display: 'grid', gap: 'var(--spacing-4)' }}>
@@ -127,10 +127,10 @@ export default function ChatWindow() {
                   <li>
                     <AttachmentThumbnail><AttachmentImage file={file} alt='' /><Icon><FileIcon /></Icon></AttachmentThumbnail>
                     <div style={{ display: 'grid', flex: 1, minWidth: 0 }}>
-                      <Text size={2} style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{file.name}</Text>
-                      <Text size={1} style={{ color: 'var(--label-secondary)' }}>{formatFileSize(file.size, 'en-US')}</Text>
+                      <Text textStyle='body-sm' style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{file.name}</Text>
+                      <Text textStyle='caption' style={{ color: 'var(--label-secondary)' }}>{formatFileSize(file.size, 'en-US')}</Text>
                     </div>
-                    <Button type='button' square size='xs' variant='secondary' appearance='ghost' style={smallButton} aria-label={`Remove ${file.name}`} onClick={() => remove(id)}>
+                    <Button type='button' square size='sm' variant='secondary' appearance='ghost' style={smallButton} aria-label={`Remove ${file.name}`} onClick={() => remove(id)}>
                       <Icon size='xs' strokeWidth={2.5}><XIcon /></Icon>
                     </Button>
                   </li>
@@ -152,7 +152,7 @@ export default function ChatWindow() {
               <Icon><SendIcon /></Icon>
             </Button>
           </div>
-          <Text size={1} role='status' style={{ color: 'var(--label-secondary)' }}>{status}</Text>
+          <Text textStyle='caption' role='status' style={{ color: 'var(--label-secondary)' }}>{status}</Text>
         </form>
         <div className='fileTargetDropHint' aria-hidden='true'>
           <Icon size='lg'><UploadIcon /></Icon>
@@ -198,12 +198,12 @@ export default function ProfilePhoto() {
           <Icon size='lg'><UserIcon /></Icon>
         </AttachmentThumbnail>
         <div style={{ display: 'grid', justifyItems: 'start', gap: 'var(--spacing-3)', minWidth: 0, flex: 1 }}>
-          <Text size={2} fontWeight={500}>Profile photo</Text>
-          <FileFieldTrigger size='xs' variant='secondary' appearance='ghost'>
+          <Text textStyle='label'>Profile photo</Text>
+          <FileFieldTrigger size='sm' variant='secondary' appearance='ghost'>
             <FileFieldInput name='photo' />
             {photo ? 'Change photo' : 'Upload photo'}
           </FileFieldTrigger>
-          <Text size={1} style={{ maxWidth: '100%', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', color: 'var(--label-secondary)' }}>
+          <Text textStyle='caption' style={{ maxWidth: '100%', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', color: 'var(--label-secondary)' }}>
             {photo ? photo.name : 'Drop an image here or paste it'}
           </Text>
         </div>
@@ -273,7 +273,7 @@ export default function SupportRequest() {
             <Button type='submit' size='sm'>Send request</Button>
             <Button type='reset' size='sm' variant='secondary' appearance='transparent'>Reset</Button>
           </div>
-          <Text size={1} role='status' style={{ color: 'var(--label-secondary)' }}>{status}</Text>
+          <Text textStyle='caption' role='status' style={{ color: 'var(--label-secondary)' }}>{status}</Text>
         </FileFieldTarget>
       </FileField>
     </form>

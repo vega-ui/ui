@@ -49,22 +49,22 @@ export default function SyncErrorHint() {
               borderBlockStart: index > 0 ? '1px solid var(--separator-opaque)' : undefined,
             }}
           >
-            <Text size={3} style={{ flex: 1, minWidth: 0, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{integration.name}</Text>
-            {!failing && <Badge variant='success' size='xs'>Synced</Badge>}
+            <Text textStyle='body' style={{ flex: 1, minWidth: 0, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{integration.name}</Text>
+            {!failing && <Badge variant='success'>Synced</Badge>}
             {failing && (
               <>
-                <Badge variant='error' size='xs'>Sync failed</Badge>
+                <Badge variant='error'>Sync failed</Badge>
                 <Tooltip>
                   <TooltipTrigger asChild>
-                    <Button square aria-label={`Why ${integration.name} sync failed`} size='xs' variant='secondary' appearance='ghost'>
+                    <Button square aria-label={`Why ${integration.name} sync failed`} size='sm' variant='secondary' appearance='ghost'>
                       <Icon size='xs'><CircleAlertIcon /></Icon>
                     </Button>
                   </TooltipTrigger>
                   <TooltipContent>
-                    <Text size={2}>{integration.error}</Text>
+                    <Text textStyle='body-sm'>{integration.error}</Text>
                   </TooltipContent>
                 </Tooltip>
-                <Button size='xs' variant='secondary' appearance='ghost' onClick={() => setFixed([...fixed, integration.name])}>Reconnect</Button>
+                <Button size='sm' variant='secondary' appearance='ghost' onClick={() => setFixed([...fixed, integration.name])}>Reconnect</Button>
               </>
             )}
           </li>

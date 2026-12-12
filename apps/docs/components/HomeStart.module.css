@@ -17,7 +17,7 @@
 }
 
 .text {
-    --t-color: var(--site-muted);
+    color: var(--site-muted);
     max-width: 520px;
     font-size: var(--site-body-size);
     line-height: var(--site-body-leading);

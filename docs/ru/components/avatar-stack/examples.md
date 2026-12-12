@@ -29,7 +29,7 @@ export default function Reviewers() {
 
   return (
     <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--spacing-6)' }}>
-      <Text size={2} style={{ color: 'var(--label-secondary)' }}>Reviewers</Text>
+      <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>Reviewers</Text>
       <AvatarStack size='sm' role='group' aria-label={`${reviewers.length} reviewers`}>
         {visible.map((reviewer) => (
           <AvatarStackItem key={reviewer.name} role='img' aria-label={reviewer.name} title={reviewer.name}>
@@ -89,7 +89,7 @@ export default function CallParticipants() {
             ))}
           </AvatarStack>
         )}
-        <Text size={2} role='status' style={{ color: 'var(--label-secondary)' }}>{summary}</Text>
+        <Text textStyle='body-sm' role='status' style={{ color: 'var(--label-secondary)' }}>{summary}</Text>
       </div>
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--spacing-4)' }}>
         <Button size='sm' disabled={count === people.length} onClick={() => setCount(count + 1)}>Someone joins</Button>
@@ -143,7 +143,7 @@ export default function ParticipantsDialog() {
       <DialogContent aria-labelledby='sprint-review-title' style={{ maxWidth: 420 }}>
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--spacing-8)' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--spacing-6)' }}>
-            <Heading id='sprint-review-title' as='h2' size={4} fontWeight={600}>Sprint review</Heading>
+            <Heading id='sprint-review-title' as='h2' textStyle='title'>Sprint review</Heading>
             <AvatarStack size='xs' aria-hidden='true'>
               {attendees.slice(0, 3).map((person) => (
                 <AvatarStackItem key={person.name}>
@@ -158,21 +158,21 @@ export default function ParticipantsDialog() {
               aria-label='Close'
               variant='secondary'
               appearance='ghost'
-              style={{ flexShrink: 0, '--button-height': '24px', '--button-br-ratio': 0.5 } as CSSProperties}
+              style={{ flexShrink: 0, '--button-size': '24px', '--button-br-ratio': 0.5 } as CSSProperties}
             >
               <Icon size='xs'><XIcon strokeWidth={2.5} /></Icon>
             </Button>
           </DialogClose>
         </div>
-        <Text size={2} style={{ color: 'var(--label-secondary)', marginBlockStart: 'var(--spacing-2)' }}>Thursday, 15:00–16:00 · {attendees.length} attendees</Text>
+        <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)', marginBlockStart: 'var(--spacing-2)' }}>Thursday, 15:00–16:00 · {attendees.length} attendees</Text>
         <ul aria-label='Attendees' style={{ listStyle: 'none', margin: 0, marginBlockStart: 'var(--spacing-10)', padding: 0, display: 'grid', gap: 'var(--spacing-6)', maxHeight: 220, overflowY: 'auto' }}>
           {attendees.map((person) => (
             <li key={person.name} style={{ display: 'flex', alignItems: 'center', gap: 'var(--spacing-6)' }}>
               <Avatar size='xs' aria-hidden='true'>
                 <AvatarFallback>{person.initials}</AvatarFallback>
               </Avatar>
-              <Text size={2} fontWeight={500} style={{ flex: 1 }}>{person.name}</Text>
-              <Text size={2} style={{ color: 'var(--label-secondary)' }}>{person.role}</Text>
+              <Text textStyle='label' style={{ flex: 1 }}>{person.name}</Text>
+              <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>{person.role}</Text>
             </li>
           ))}
         </ul>
@@ -251,7 +251,7 @@ export default function LargeTeam() {
             </AvatarStackItem>
           ))}
         </AvatarStack>
-        <Text size={2} aria-hidden='true' style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>{rest > 0 ? `+${compact.format(rest)} more` : ''}</Text>
+        <Text textStyle='body-sm' aria-hidden='true' style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>{rest > 0 ? `+${compact.format(rest)} more` : ''}</Text>
       </div>
       <div style={{ display: 'flex', gap: 'var(--spacing-4)', flexWrap: 'wrap' }}>
         {[1, 4, 5, 87, 1248, 2400000].map((value) => (

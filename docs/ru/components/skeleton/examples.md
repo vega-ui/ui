@@ -18,7 +18,7 @@ export default function ProfileCard() {
 
   return (
     <div style={{ display: 'grid', justifyItems: 'start', gap: 'var(--spacing-8)', width: '100%', maxWidth: 360 }}>
-      <Button size='xs' variant='secondary' appearance='transparent' onClick={() => setLoading(!loading)}>
+      <Button size='sm' variant='secondary' appearance='transparent' onClick={() => setLoading(!loading)}>
         {loading ? 'Show content' : 'Show placeholder'}
       </Button>
       <Card aria-busy={loading} style={{ width: '100%', gap: 'var(--spacing-8)' }}>
@@ -29,15 +29,15 @@ export default function ProfileCard() {
             </Avatar>
           </Skeleton>
           <div style={{ display: 'grid', gap: 'var(--spacing-1)' }}>
-            <Heading as='h3' size={4} fontWeight={600}>
+            <Heading as='h3' textStyle='title'>
               <Skeleton loading={loading}>Dana Whitfield</Skeleton>
             </Heading>
-            <Text size={2} style={{ color: 'var(--label-secondary)' }}>
+            <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>
               <Skeleton loading={loading}>Product designer</Skeleton>
             </Text>
           </div>
         </div>
-        <Text asChild size={3}>
+        <Text asChild textStyle='body'>
           <p style={{ margin: 0 }}>
             <Skeleton loading={loading}>
               Works on the design system and the onboarding flow. Usually answers within a day.
@@ -102,15 +102,15 @@ export default function LoadOnRequest() {
   return (
     <div style={{ display: 'grid', justifyItems: 'start', gap: 'var(--spacing-8)', width: '100%', maxWidth: 400 }}>
       <Card aria-busy={loading} style={{ width: '100%', gap: 'var(--spacing-4)' }}>
-        <Heading as='h3' size={4} fontWeight={600}>
+        <Heading as='h3' textStyle='title'>
           <Skeleton loading={loading}>{shown.name}</Skeleton>
         </Heading>
-        <Text asChild size={3}>
+        <Text asChild textStyle='body'>
           <p style={{ margin: 0 }}>
             <Skeleton loading={loading}>{shown.description}</Skeleton>
           </p>
         </Text>
-        <Text size={2} style={{ display: 'flex', gap: 'var(--spacing-6)', color: 'var(--label-secondary)' }}>
+        <Text textStyle='body-sm' style={{ display: 'flex', gap: 'var(--spacing-6)', color: 'var(--label-secondary)' }}>
           <Skeleton loading={loading}>{shown.members}</Skeleton>
           <Skeleton loading={loading}>{shown.updated}</Skeleton>
         </Text>
@@ -175,7 +175,7 @@ export default function SettingsForm() {
         </Skeleton>
       </div>
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--spacing-8)' }}>
-        <Text size={2} role='status' style={{ color: 'var(--label-secondary)' }}>{saved}</Text>
+        <Text textStyle='body-sm' role='status' style={{ color: 'var(--label-secondary)' }}>{saved}</Text>
         <Skeleton asChild loading={loading}>
           <Button type='submit'>Save changes</Button>
         </Skeleton>
@@ -199,14 +199,14 @@ import { Skeleton, Text } from '@vega-ui/react';
 export default function InlineText() {
   return (
     <div style={{ display: 'grid', gap: 'var(--spacing-8)', width: '100%', maxWidth: 360 }}>
-      <Text asChild size={3}>
+      <Text asChild textStyle='body'>
         <p style={{ margin: 0 }}>
           <Skeleton>
             The release adds offline drafts, faster search across projects and a new export to spreadsheets.
           </Skeleton>
         </p>
       </Text>
-      <Text asChild size={2} style={{ color: 'var(--label-secondary)' }}>
+      <Text asChild textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>
         <p style={{ margin: 0 }}>
           Last edited by <Skeleton>Dana Whitfield</Skeleton> on <Skeleton>March 12</Skeleton>
         </p>

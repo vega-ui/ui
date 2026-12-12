@@ -48,7 +48,7 @@ export default function ReleaseNotes() {
           <ul style={{ margin: 0, paddingInlineStart: 'var(--spacing-10)', display: 'grid', gap: 'var(--spacing-2)' }}>
             {changes.slice(0, visible).map((change) => (
               <li key={change}>
-                <Text size={2}>{change}</Text>
+                <Text textStyle='body-sm'>{change}</Text>
               </li>
             ))}
           </ul>

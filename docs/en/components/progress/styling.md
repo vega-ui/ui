@@ -8,12 +8,12 @@
 
 | Variable | Used By | Purpose |
 | --- | --- | --- |
-| `--progress-height` | `Progress`, `ProgressTrack` | Bar thickness. |
+| `--progress-size` | `Progress`, `ProgressTrack` | Bar thickness. |
 | `--progress-value` | `ProgressTrack` | Current value. |
 | `--progress-max` | `ProgressTrack` | Maximum range. |
 | `--progress-track-color` | `ProgressTrack` | Fill color. |
 | `--progress-br-ratio` | `Progress` | Radius ratio of the bar. |
-| `--progress-track-height` | `ProgressTrack` | Fill thickness, defaults to the bar height. |
+| `--progress-track-size` | `ProgressTrack` | Fill thickness, defaults to the bar height. |
 | `--progress-track-br-ratio` | `ProgressTrack` | Radius ratio of the fill. |
 | `--progress-track-width` | `ProgressTrack` | Fill width of the indeterminate bar. |
 
@@ -33,7 +33,7 @@
 <!-- example: progress/examples.css -->
 ```css
 .compactProgress {
-  --progress-height: 4px;
+  --progress-size: 4px;
 }
 ```
 <!-- /example -->

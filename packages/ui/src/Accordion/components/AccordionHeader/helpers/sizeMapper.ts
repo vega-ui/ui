@@ -1,10 +1,10 @@
-import { TextProps } from '../../../../Text';
+import { TextStyle } from '../../../../Text';
 import { AccordionSize } from '../../../types';
 
-const mapperHeadingSize: Record<AccordionSize, TextProps['size']> = {
-  'sm': 3,
-  'md': 4,
-  'lg': 5,
-} as const;
+const textStyles: Record<AccordionSize, TextStyle> = {
+  sm: 'title-sm',
+  md: 'title',
+  lg: 'title-lg',
+}
 
-export const sizeMapper = (type: AccordionSize) => mapperHeadingSize?.[type] ?? 3
+export const sizeMapper = (type: AccordionSize) => textStyles[type] ?? 'title'

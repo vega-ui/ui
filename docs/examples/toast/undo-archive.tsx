@@ -68,20 +68,20 @@ function ArchivedToast() {
   return (
     <Toast aria-labelledby={titleId} style={{ display: 'flex', alignItems: 'center', gap: 'var(--spacing-4)' }}>
       <div style={{ display: 'grid', flex: 1, minWidth: 0, paddingBlock: 'var(--spacing-2)' }}>
-        <Text id={titleId} size={2} fontWeight={500}>Conversation archived</Text>
-        <Text size={2} style={{ ...muted, ...oneLine }}>{content.subject}</Text>
+        <Text id={titleId} textStyle='label'>Conversation archived</Text>
+        <Text textStyle='body-sm' style={{ ...muted, ...oneLine }}>{content.subject}</Text>
       </div>
       <ToastClose asChild onClick={content.undo}>
-        <Button size='xs' variant='primary' appearance='ghost' style={{ flexShrink: 0 }}>Undo</Button>
+        <Button size='sm' variant='primary' appearance='ghost' style={{ flexShrink: 0 }}>Undo</Button>
       </ToastClose>
       <ToastClose asChild>
         <Button
           square
-          size='xs'
+          size='sm'
           aria-label='Dismiss'
           variant='secondary'
           appearance='ghost'
-          style={{ flexShrink: 0, '--button-height': '24px', '--button-br-ratio': 0.5 } as CSSProperties}
+          style={{ flexShrink: 0, '--button-size': '24px', '--button-br-ratio': 0.5 } as CSSProperties}
         >
           <Icon size='xs'><XIcon strokeWidth={2.5} /></Icon>
         </Button>
@@ -132,10 +132,10 @@ export default function UndoArchive() {
           }}
         >
           <div style={{ display: 'flex', alignItems: 'baseline', gap: 'var(--spacing-3)' }}>
-            <Text size={2} fontWeight={600}>Inbox</Text>
-            <Text size={1} style={{ ...muted, fontVariantNumeric: 'tabular-nums' }}>{inbox.length} of {conversations.length}</Text>
+            <Text textStyle='label' style={{ fontWeight: 600 }}>Inbox</Text>
+            <Text textStyle='caption' style={{ ...muted, fontVariantNumeric: 'tabular-nums' }}>{inbox.length} of {conversations.length}</Text>
           </div>
-          <Button size='xs' {...quiet} disabled={!current} style={{ gap: 'var(--spacing-2)' }} onClick={() => current && archive(current)}>
+          <Button size='sm' {...quiet} disabled={!current} style={{ gap: 'var(--spacing-2)' }} onClick={() => current && archive(current)}>
             <Icon size='xs'><ArchiveIcon /></Icon>
             Archive
           </Button>
@@ -147,29 +147,29 @@ export default function UndoArchive() {
                 <AvatarFallback>{current.initials}</AvatarFallback>
               </Avatar>
               <div style={{ display: 'grid', flex: 1, minWidth: 0 }}>
-                <Text size={2} fontWeight={500} style={oneLine}>{current.from}</Text>
-                <Text size={1} style={{ ...muted, ...oneLine }}>{current.email}</Text>
+                <Text textStyle='label' style={{ ...oneLine }}>{current.from}</Text>
+                <Text textStyle='caption' style={{ ...muted, ...oneLine }}>{current.email}</Text>
               </div>
-              <Text size={1} style={{ ...muted, flexShrink: 0 }}>{current.time}</Text>
+              <Text textStyle='caption' style={{ ...muted, flexShrink: 0 }}>{current.time}</Text>
             </div>
             <div style={{ display: 'grid', gap: 'var(--spacing-2)' }}>
-              <Heading as='h3' size={3} fontWeight={600}>{current.subject}</Heading>
-              <Text size={2} style={muted}>{current.body}</Text>
+              <Heading as='h3' textStyle='title-sm'>{current.subject}</Heading>
+              <Text textStyle='body-sm' style={muted}>{current.body}</Text>
             </div>
           </div>
         ) : (
           <div style={{ display: 'grid', placeItems: 'center', alignContent: 'center', gap: 'var(--spacing-3)', minHeight: 168, padding: 'var(--spacing-8)', textAlign: 'center' }}>
             <Icon size='md' style={{ color: 'var(--label-tertiary)' }}><InboxIcon /></Icon>
             <div style={{ display: 'grid', gap: 'var(--spacing-1)' }}>
-              <Text size={2} fontWeight={500}>You are all caught up</Text>
-              <Text size={1} style={muted}>Archived conversations wait below.</Text>
+              <Text textStyle='label'>You are all caught up</Text>
+              <Text textStyle='caption' style={muted}>Archived conversations wait below.</Text>
             </div>
           </div>
         )}
       </article>
       {archived.length > 0 && (
         <section aria-labelledby={archivedHeadingId} style={{ display: 'grid', gap: 'var(--spacing-3)' }}>
-          <Text id={archivedHeadingId} size={1} fontWeight={500} style={{ ...muted, paddingInline: 'var(--spacing-8)' }}>Archived</Text>
+          <Text id={archivedHeadingId} textStyle='label-sm' style={{ ...muted, paddingInline: 'var(--spacing-8)' }}>Archived</Text>
           <ul style={{ ...card, margin: 0, padding: 0, listStyle: 'none' }}>
             {archived.map((entry, index) => {
               const conversation = conversations.find((item) => item.id === entry.id);
@@ -187,10 +187,10 @@ export default function UndoArchive() {
                   }}
                 >
                   <div style={{ display: 'grid', flex: 1, minWidth: 0 }}>
-                    <Text size={2} fontWeight={500} style={oneLine}>{conversation.subject}</Text>
-                    <Text size={1} style={{ ...muted, ...oneLine }}>{conversation.from}</Text>
+                    <Text textStyle='label' style={{ ...oneLine }}>{conversation.subject}</Text>
+                    <Text textStyle='caption' style={{ ...muted, ...oneLine }}>{conversation.from}</Text>
                   </div>
-                  <Button size='xs' {...quiet} style={{ flexShrink: 0 }} onClick={() => moveToInbox(entry)}>
+                  <Button size='sm' {...quiet} style={{ flexShrink: 0 }} onClick={() => moveToInbox(entry)}>
                     Move to inbox
                   </Button>
                 </li>

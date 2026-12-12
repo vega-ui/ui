@@ -1,13 +1,13 @@
 .badge {
-    --badge-size: var(--spacing-14);
+    --badge-size: 1lh;
     --badge-br-ratio: var(--br-ratio);
-    --badge-font-size: var(--font-size-1);
     --badge-background-color: var(--color-blue-accent-500);
     --badge-border-color: transparent;
     --badge-color: var(--color-white);
     --badge-chroma-ratio: 0.03;
 
     display: inline-flex;
+    vertical-align: top;
     flex-shrink: 0;
     flex-direction: row;
     align-items: center;
@@ -16,42 +16,15 @@
     gap: var(--spacing-8);
     box-sizing: border-box;
     border: 1px solid var(--badge-border-color);
-    font-family: var(--font-family);
 
     background-color: var(--badge-background-color);
     color: var(--badge-color);
-    font-size: var(--badge-font-size);
+    font-size: var(--badge-font-size, min(var(--text-label-font-size), 1em));
 
-    height: var(--badge-size);
-    min-width: var(--badge-size);
+    block-size: var(--badge-size);
+    min-inline-size: var(--badge-size);
     padding-inline: calc(var(--badge-size) / 2.5);
     border-radius: calc(var(--badge-size) * var(--badge-br-ratio));
-}
-
-
-.badge:where([data-size='xs']) {
-    --badge-size: var(--spacing-14);
-    --badge-font-size: var(--font-size-1);
-}
-
-.badge:where([data-size='sm']) {
-    --badge-size: var(--spacing-16);
-    --badge-font-size: var(--font-size-2);
-}
-
-.badge:where([data-size='md']) {
-    --badge-size: var(--spacing-18);
-    --badge-font-size: var(--font-size-3);
-}
-
-.badge:where([data-size='lg']) {
-    --badge-size: var(--spacing-20);
-    --badge-font-size: var(--font-size-4);
-}
-
-.badge:where([data-size='xl']) {
-    --badge-size: var(--spacing-22);
-    --badge-font-size: var(--font-size-5);
 }
 
 /* Info variant */

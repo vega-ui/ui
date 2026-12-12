@@ -11,8 +11,8 @@
     display: flex;
     align-items: center;
     border-radius: var(--switch-size);
-    height: var(--switch-size);
-    width: calc(var(--switch-size) * 2 - var(--switch-padding) * 2);
+    block-size: var(--switch-size);
+    inline-size: calc(var(--switch-size) * 2 - var(--switch-padding) * 2);
     padding: var(--switch-padding);
     outline: 2px solid transparent;
     cursor: pointer;

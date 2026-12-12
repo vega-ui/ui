@@ -1,5 +1,5 @@
 import { Button, Label, Text, TextField, TextFieldInput } from '@vega-ui/react';
-import { useState, type CSSProperties, type FormEvent } from 'react';
+import { useState, type FormEvent } from 'react';
 
 const maxLength = 40;
 
@@ -34,13 +34,12 @@ export default function HelperTextBelowAField() {
           />
         </TextField>
         <div style={{ display: 'flex', justifyContent: 'space-between', gap: 'var(--spacing-6)' }}>
-          <Text id='profile-headline-hint' size={2} style={{ '--t-color': 'var(--label-secondary)' } as CSSProperties}>
+          <Text id='profile-headline-hint' textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>
             Shown under your name in comments.
           </Text>
           <Text
-            id='profile-headline-count'
-            size={2}
-            style={{ '--t-color': 'var(--label-tertiary)', fontVariantNumeric: 'tabular-nums', flexShrink: 0 } as CSSProperties}
+            id='profile-headline-count' textStyle='body-sm'
+            style={{ color: 'var(--label-tertiary)', fontVariantNumeric: 'tabular-nums', flexShrink: 0 }}
           >
             {headline.length}/{maxLength}
           </Text>
@@ -51,7 +50,7 @@ export default function HelperTextBelowAField() {
           <Button type='reset' variant='secondary' appearance='ghost'>Reset</Button>
           <Button type='submit'>Save</Button>
         </div>
-        {saved && <Text size={2} role='status' style={{ '--t-color': 'var(--label-secondary)', overflowWrap: 'anywhere' } as CSSProperties}>{saved}</Text>}
+        {saved && <Text textStyle='body-sm' role='status' style={{ color: 'var(--label-secondary)', overflowWrap: 'anywhere' }}>{saved}</Text>}
       </div>
     </form>
   );

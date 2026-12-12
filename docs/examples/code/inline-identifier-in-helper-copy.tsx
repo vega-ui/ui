@@ -34,13 +34,13 @@ export default function InlineIdentifierInHelperCopy() {
         />
       </TextField>
       <HelperText id='workspace-url'>
-        Your URL will be <Code size={2}>{slug === '' ? '…' : slug}.vega.app</Code>
+        Your URL will be <Code textStyle='body-sm'>{slug === '' ? '…' : slug}.vega.app</Code>
       </HelperText>
       <input type='hidden' name='slug' value={slug} />
       <Button type='submit' disabled={slug === ''} style={{ justifySelf: 'end', marginBlockStart: 'var(--spacing-9)' }}>
         Create workspace
       </Button>
-      {saved && <Text size={2} role='status' style={{ color: 'var(--label-secondary)' }}>{saved}</Text>}
+      {saved && <Text textStyle='body-sm' role='status' style={{ color: 'var(--label-secondary)' }}>{saved}</Text>}
     </form>
   );
 }

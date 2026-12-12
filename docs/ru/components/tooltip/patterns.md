@@ -45,7 +45,7 @@ export default function IconHint() {
             </Button>
           </TooltipTrigger>
           <TooltipContent>
-            <Text size={2}>{action.hint}</Text>
+            <Text textStyle='body-sm'>{action.hint}</Text>
           </TooltipContent>
         </Tooltip>
       ))}
@@ -102,12 +102,12 @@ export default function FieldHelper() {
         <Label htmlFor={fieldId}>VAT number (optional)</Label>
         <Tooltip>
           <TooltipTrigger asChild>
-            <Button square aria-label='About the VAT number' size='xs' variant='secondary' appearance='ghost'>
+            <Button square aria-label='About the VAT number' size='sm' variant='secondary' appearance='ghost'>
               <Icon size='xs'><InfoIcon /></Icon>
             </Button>
           </TooltipTrigger>
           <TooltipContent>
-            <Text size={2}>Printed on invoices for EU business customers</Text>
+            <Text textStyle='body-sm'>Printed on invoices for EU business customers</Text>
           </TooltipContent>
         </Tooltip>
       </div>
@@ -116,7 +116,7 @@ export default function FieldHelper() {
       </TextField>
       <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--spacing-6)', marginBlockStart: 'var(--spacing-9)' }}>
         <Button type='submit' style={{ flexShrink: 0 }}>Save billing details</Button>
-        <Text size={2} role='status' style={{ minWidth: 0, color: 'var(--label-secondary)', overflowWrap: 'anywhere' }}>{saved ? `Saved ${saved}` : ''}</Text>
+        <Text textStyle='body-sm' role='status' style={{ minWidth: 0, color: 'var(--label-secondary)', overflowWrap: 'anywhere' }}>{saved ? `Saved ${saved}` : ''}</Text>
       </div>
     </form>
   );
@@ -177,19 +177,19 @@ export default function DenseDataHint() {
       {metrics.map((metric) => (
         <div key={metric.label} style={{ display: 'grid', gap: 'var(--spacing-1)', minWidth: 0 }}>
           <dt style={{ display: 'flex', alignItems: 'center', gap: 'var(--spacing-1)' }}>
-            <Text size={2} style={{ color: 'var(--label-secondary)' }}>{metric.label}</Text>
+            <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>{metric.label}</Text>
             <Tooltip>
               <TooltipTrigger asChild>
-                <Button square aria-label={`About ${metric.label}`} size='xs' variant='secondary' appearance='ghost'>
+                <Button square aria-label={`About ${metric.label}`} size='sm' variant='secondary' appearance='ghost'>
                   <Icon size='xs'><InfoIcon /></Icon>
                 </Button>
               </TooltipTrigger>
               <TooltipContent>
-                <Text size={2} style={{ display: 'block', maxWidth: 240 }}>{metric.hint}</Text>
+                <Text textStyle='body-sm' style={{ display: 'block', maxWidth: 240 }}>{metric.hint}</Text>
               </TooltipContent>
             </Tooltip>
           </dt>
-          <dd style={{ margin: 0 }}><Text size={6} fontWeight={600} style={{ fontVariantNumeric: 'tabular-nums' }}>{metric.value}</Text></dd>
+          <dd style={{ margin: 0 }}><Text textStyle='heading-sm' style={{ fontVariantNumeric: 'tabular-nums' }}>{metric.value}</Text></dd>
         </div>
       ))}
     </dl>

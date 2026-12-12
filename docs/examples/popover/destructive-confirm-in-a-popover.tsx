@@ -50,13 +50,13 @@ export default function DestructiveConfirmInAPopover() {
           }}
         >
           <div style={{ display: 'grid', gap: 'var(--spacing-1)', minWidth: 0 }}>
-            <Text size={3} fontWeight={500}>{comment.author}</Text>
-            <Text size={3} style={{ color: 'var(--label-secondary)' }}>{comment.text}</Text>
+            <Text textStyle='label-lg'>{comment.author}</Text>
+            <Text textStyle='body' style={{ color: 'var(--label-secondary)' }}>{comment.text}</Text>
           </div>
           <DeleteComment onDelete={() => setComments(comments.filter((item) => item.id !== comment.id))} />
         </div>
       ))}
-      {comments.length === 0 && <Text size={3} style={{ paddingBlock: 'var(--spacing-6)', color: 'var(--label-secondary)' }}>No comments yet.</Text>}
+      {comments.length === 0 && <Text textStyle='body' style={{ paddingBlock: 'var(--spacing-6)', color: 'var(--label-secondary)' }}>No comments yet.</Text>}
     </div>
   );
 }
@@ -71,7 +71,7 @@ function DeleteComment({ onDelete }: { onDelete: () => void }) {
       </PopoverTrigger>
       <PopoverContent role='dialog' aria-labelledby={textId}>
         <div style={{ display: 'grid', gap: 'var(--spacing-8)', maxWidth: 240 }}>
-          <Text id={textId} size={3}>Delete this comment? It cannot be restored.</Text>
+          <Text id={textId} textStyle='body'>Delete this comment? It cannot be restored.</Text>
           <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 'var(--spacing-4)' }}>
             <PopoverClose asChild>
               <Button size='sm' variant='secondary' appearance='ghost' autoFocus>Keep</Button>

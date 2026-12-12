@@ -74,7 +74,7 @@ export default function JobApplication() {
         <Button type='reset' size='sm' variant='secondary' appearance='ghost'>Reset</Button>
         <Button type='submit' size='sm'>Apply</Button>
       </div>
-      <Text size={2} role='status' style={{ color: 'var(--label-secondary)', overflowWrap: 'anywhere' }}>{status}</Text>
+      <Text textStyle='body-sm' role='status' style={{ color: 'var(--label-secondary)', overflowWrap: 'anywhere' }}>{status}</Text>
     </form>
   );
 }
@@ -122,8 +122,8 @@ export default function PhotoDropZone() {
       <FileField accept='image/*' multiple onChangeFiles={change}>
         <FileFieldTarget className='photoTarget' onRejectFiles={setRejected}>
           <Icon size='lg'><ImageUpIcon /></Icon>
-          <Text size={2}>Drop or paste product photos here, or</Text>
-          <FileFieldTrigger size='xs' variant='secondary' appearance='ghost'>
+          <Text textStyle='body-sm'>Drop or paste product photos here, or</Text>
+          <FileFieldTrigger size='sm' variant='secondary' appearance='ghost'>
             <FileFieldInput name='photos' aria-describedby={`${id}-hint`} />
             Browse photos
           </FileFieldTrigger>
@@ -139,8 +139,8 @@ export default function PhotoDropZone() {
               <li>
                 <AttachmentThumbnail><AttachmentImage file={photo} alt='' /><Icon><ImageIcon /></Icon></AttachmentThumbnail>
                 <div style={{ display: 'grid', flex: 1, minWidth: 0 }}>
-                  <Text size={2} style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{photo.name}</Text>
-                  <Text size={1} style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>{formatFileSize(photo.size, 'en-US')}</Text>
+                  <Text textStyle='body-sm' style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{photo.name}</Text>
+                  <Text textStyle='caption' style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>{formatFileSize(photo.size, 'en-US')}</Text>
                 </div>
               </li>
             </Attachment>
@@ -177,7 +177,7 @@ import { FileIcon, PaperclipIcon, SendIcon, XIcon } from '@vega-ui/icons';
 import { formatFileSize } from '@vega-ui/i18n';
 import { CSSProperties, FormEvent, useRef, useState } from 'react';
 
-const smallButton = { '--button-height': '24px', '--button-br-ratio': 0.5 } as CSSProperties;
+const smallButton = { '--button-size': '24px', '--button-br-ratio': 0.5 } as CSSProperties;
 
 interface ChosenFile {
   id: string
@@ -221,10 +221,10 @@ export default function ChatComposer() {
               <li>
                 <AttachmentThumbnail><AttachmentImage file={file} alt='' /><Icon><FileIcon /></Icon></AttachmentThumbnail>
                 <div style={{ display: 'grid', flex: 1, minWidth: 0 }}>
-                  <Text size={2} style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{file.name}</Text>
-                  <Text size={1} style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>{formatFileSize(file.size, 'en-US')}</Text>
+                  <Text textStyle='body-sm' style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{file.name}</Text>
+                  <Text textStyle='caption' style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>{formatFileSize(file.size, 'en-US')}</Text>
                 </div>
-                <Button type='button' square size='xs' variant='secondary' appearance='ghost' style={smallButton} aria-label={`Remove ${file.name}`} onClick={() => remove(id)}>
+                <Button type='button' square size='sm' variant='secondary' appearance='ghost' style={smallButton} aria-label={`Remove ${file.name}`} onClick={() => remove(id)}>
                   <Icon size='xs' strokeWidth={2.5}><XIcon /></Icon>
                 </Button>
               </li>
@@ -246,7 +246,7 @@ export default function ChatComposer() {
           <Icon><SendIcon /></Icon>
         </Button>
       </div>
-      <Text size={1} role='status' style={{ color: 'var(--label-secondary)' }}>{status}</Text>
+      <Text textStyle='caption' role='status' style={{ color: 'var(--label-secondary)' }}>{status}</Text>
     </form>
   );
 }
@@ -296,14 +296,14 @@ export default function ProfilePhoto() {
         <AvatarFallback>JL</AvatarFallback>
       </Avatar>
       <div style={{ display: 'grid', justifyItems: 'start', gap: 'var(--spacing-3)', minWidth: 0, flex: 1 }}>
-        <Text size={2} fontWeight={500}>Profile photo</Text>
+        <Text textStyle='label'>Profile photo</Text>
         <FileField accept='image/*' onChangeFiles={(files) => setPhoto(files[0])}>
-          <FileFieldTrigger size='xs' variant='secondary' appearance='ghost'>
+          <FileFieldTrigger size='sm' variant='secondary' appearance='ghost'>
             <FileFieldInput name='photo' />
             {photo ? 'Change photo' : 'Upload photo'}
           </FileFieldTrigger>
         </FileField>
-        <Text size={1} style={{ color: 'var(--label-secondary)', maxWidth: '100%', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+        <Text textStyle='caption' style={{ color: 'var(--label-secondary)', maxWidth: '100%', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
           {photo ? photo.name : 'JPG, PNG or GIF'}
         </Text>
       </div>

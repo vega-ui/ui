@@ -1,5 +1,5 @@
 .segmentedControl {
-    --segmented-control-height: var(--spacing-21);
+    --segmented-control-size: var(--control-md-size);
     --segmented-control-br-ratio: var(--br-ratio);
 
     --segmented-control-background-color: var(--fills-tertiary);
@@ -16,9 +16,9 @@
     isolation: isolate;
     box-sizing: border-box;
 
-    height: var(--segmented-control-height);
+    block-size: var(--segmented-control-size);
     background-color: var(--segmented-control-background-color);
-    border-radius: calc(var(--segmented-control-height) * var(--segmented-control-br-ratio));
+    border-radius: calc(var(--segmented-control-size) * var(--segmented-control-br-ratio));
 }
 
 .segmentedControl:has(input[type='radio']:checked) {
@@ -29,22 +29,14 @@
     outline: 2px solid var(--focus-color);
 }
 
-.segmentedControl:where([data-size='xs']) {
-    --segmented-control-height: var(--spacing-16);
-}
-
 .segmentedControl:where([data-size='sm']) {
-    --segmented-control-height: var(--spacing-18);
+    --segmented-control-size: var(--control-sm-size);
 }
 
 .segmentedControl:where([data-size='md']) {
-    --segmented-control-height: var(--spacing-21);
+    --segmented-control-size: var(--control-md-size);
 }
 
 .segmentedControl:where([data-size='lg']) {
-    --segmented-control-height: var(--spacing-24);
-}
-
-.segmentedControl:where([data-size='xl']) {
-    --segmented-control-height: var(--spacing-26);
+    --segmented-control-size: var(--control-lg-size);
 }

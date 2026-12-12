@@ -20,7 +20,7 @@ const endpoints = [
 export default function NestedSections() {
   return (
     <section aria-labelledby='api-reference-title' style={{ width: '100%', maxWidth: 560 }}>
-      <Heading id='api-reference-title' as='h2' size={5} fontWeight={600}>API reference</Heading>
+      <Heading id='api-reference-title' as='h2' textStyle='title-lg'>API reference</Heading>
       <Accordion defaultExpanded={['invoices']}>
         <AccordionItem value='invoices'>
           <AccordionHeader as='h3'>
@@ -40,7 +40,7 @@ export default function NestedSections() {
                     </AccordionTrigger>
                   </AccordionHeader>
                   <AccordionContent>
-                    <Text size={2}>{endpoint.body}</Text>
+                    <Text textStyle='body-sm'>{endpoint.body}</Text>
                   </AccordionContent>
                 </AccordionItem>
               ))}
@@ -56,7 +56,7 @@ export default function NestedSections() {
             </AccordionTrigger>
           </AccordionHeader>
           <AccordionContent>
-            <Text size={3}>Create, update and archive the customers that invoices are billed to.</Text>
+            <Text textStyle='body'>Create, update and archive the customers that invoices are billed to.</Text>
           </AccordionContent>
         </AccordionItem>
       </Accordion>

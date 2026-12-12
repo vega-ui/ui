@@ -40,14 +40,14 @@ export default function SelectInsideDialog() {
         </DialogTrigger>
         <DialogContent aria-labelledby={`${id}-title`}>
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--spacing-8)' }}>
-            <Heading id={`${id}-title`} as='h2' size={4} fontWeight={600}>Export Q3 report</Heading>
+            <Heading id={`${id}-title`} as='h2' textStyle='title'>Export Q3 report</Heading>
             <DialogClose asChild>
               <Button
                 square
                 aria-label='Close'
                 variant='secondary'
                 appearance='ghost'
-                style={{ flexShrink: 0, '--button-height': '24px', '--button-br-ratio': 0.5 } as CSSProperties}
+                style={{ flexShrink: 0, '--button-size': '24px', '--button-br-ratio': 0.5 } as CSSProperties}
               >
                 <Icon size='xs'><XIcon strokeWidth={2.5} /></Icon>
               </Button>
@@ -74,7 +74,7 @@ export default function SelectInsideDialog() {
           </form>
         </DialogContent>
       </Dialog>
-      {exported && <Text size={2} role='status' style={{ color: 'var(--label-secondary)' }}>{exported}</Text>}
+      {exported && <Text textStyle='body-sm' role='status' style={{ color: 'var(--label-secondary)' }}>{exported}</Text>}
     </div>
   );
 }

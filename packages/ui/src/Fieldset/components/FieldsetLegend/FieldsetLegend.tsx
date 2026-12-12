@@ -20,7 +20,7 @@ export type FieldsetLegendProps = TextProps
  */
 export const FieldsetLegend: FC<FieldsetLegendProps> = ({ children, className, ...props }) => {
   return (
-    <Text className={csx(style.legend, className)} size={3} fontWeight={500} asChild {...props}>
+    <Text className={csx(style.legend, className)} textStyle='label-lg' asChild {...props}>
       <legend>{children}</legend>
     </Text>
   )

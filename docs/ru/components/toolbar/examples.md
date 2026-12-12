@@ -76,13 +76,13 @@ export default function TextEditor() {
       }}
     >
       <Toolbar aria-label='Formatting' style={{ padding: 'var(--spacing-3)', borderBlockEnd: '1px solid var(--separator-opaque)' }}>
-        <ToggleGroup aria-label='Text style' size='xs' multiple value={marks} onChangeValue={setMarks}>
+        <ToggleGroup aria-label='Text style' size='sm' multiple value={marks} onChangeValue={setMarks}>
           <ToggleGroupToggle value='bold' square aria-label='Bold'><Icon><BoldIcon /></Icon></ToggleGroupToggle>
           <ToggleGroupToggle value='italic' square aria-label='Italic'><Icon><ItalicIcon /></Icon></ToggleGroupToggle>
           <ToggleGroupToggle value='underline' square aria-label='Underline'><Icon><UnderlineIcon /></Icon></ToggleGroupToggle>
         </ToggleGroup>
         <Separator orientation='vertical' />
-        <ToggleGroup aria-label='Alignment' size='xs' value={alignment} onChangeValue={(value) => setAlignment(value as Alignment)}>
+        <ToggleGroup aria-label='Alignment' size='sm' value={alignment} onChangeValue={(value) => setAlignment(value as Alignment)}>
           <ToggleGroupToggle value='start' square aria-label='Align start'><Icon><TextAlignStartIcon /></Icon></ToggleGroupToggle>
           <ToggleGroupToggle value='center' square aria-label='Align center'><Icon><TextAlignCenterIcon /></Icon></ToggleGroupToggle>
           <ToggleGroupToggle value='end' square aria-label='Align end'><Icon><TextAlignEndIcon /></Icon></ToggleGroupToggle>
@@ -90,7 +90,7 @@ export default function TextEditor() {
         <Menu placement='bottom-end' size='sm'>
           <ToolbarItem asChild>
             <MenuTrigger asChild>
-              <Button square size='xs' variant='secondary' appearance='transparent' aria-label='More formatting' style={{ marginInlineStart: 'auto' }}>
+              <Button square size='sm' variant='secondary' appearance='transparent' aria-label='More formatting' style={{ marginInlineStart: 'auto' }}>
                 <Icon><EllipsisIcon /></Icon>
               </Button>
             </MenuTrigger>
@@ -105,7 +105,7 @@ export default function TextEditor() {
           </MenuContent>
         </Menu>
       </Toolbar>
-      <Text asChild size={3}>
+      <Text asChild textStyle='body'>
         <p style={preview}>Ship the toolbar first, then write its docs and examples.</p>
       </Text>
     </div>
@@ -179,7 +179,7 @@ export default function VerticalTools() {
           backgroundSize: 'var(--spacing-10) var(--spacing-10)',
         }}
       >
-        <Text size={2} role='status' style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>
+        <Text textStyle='body-sm' role='status' style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>
           {toolLabel} · {zoom}%
         </Text>
       </div>
@@ -253,7 +253,7 @@ export default function ReadOnly() {
           </Button>
         </ToolbarItem>
       </Toolbar>
-      <Text size={2} style={{ color: 'var(--label-secondary)' }}>
+      <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>
         {editing ? 'You can format the text, comment and share.' : 'View only: comments and sharing stay available.'}
       </Text>
     </div>
@@ -387,12 +387,12 @@ export default function FileBrowser() {
             }}
           >
             <Icon size={view === 'grid' ? 'lg' : 'sm'} style={{ flexShrink: 0, color: 'var(--label-secondary)' }}>{file.icon}</Icon>
-            <Text size={2} style={{ flex: view === 'grid' ? undefined : 1, minWidth: 0, overflowWrap: 'anywhere' }}>{file.name}</Text>
-            {view === 'list' && <Text size={2} style={{ flexShrink: 0, color: 'var(--label-secondary)' }}>{file.edited}</Text>}
+            <Text textStyle='body-sm' style={{ flex: view === 'grid' ? undefined : 1, minWidth: 0, overflowWrap: 'anywhere' }}>{file.name}</Text>
+            {view === 'list' && <Text textStyle='body-sm' style={{ flexShrink: 0, color: 'var(--label-secondary)' }}>{file.edited}</Text>}
           </li>
         ))}
       </ul>
-      <Text size={2} role='status' style={{ color: 'var(--label-secondary)' }}>
+      <Text textStyle='body-sm' role='status' style={{ color: 'var(--label-secondary)' }}>
         {shown.length === 0 ? 'No files match your search' : `${shown.length} of ${files.length} files`}
       </Text>
     </div>

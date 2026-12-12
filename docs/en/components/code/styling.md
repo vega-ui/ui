@@ -10,7 +10,7 @@
 | --- | --- | --- |
 | `--code-font-family` | root | inline code font family |
 | `--fills-secondary` | root | background fill |
-| `--label-secondary` | `--t-color` mapping | code text color |
+| `--label-secondary` | `color` | code text color |
 
 ## Part-Level Variables
 
@@ -20,7 +20,7 @@ The root sets:
 
 - monospace font fallback through `--code-font-family`
 - `background-color: var(--fills-secondary)`
-- `--t-color: var(--label-secondary)` for inherited text color
+- `color: var(--label-secondary)` for the text color
 
 ## State And Variant Interaction
 
@@ -31,7 +31,7 @@ The root sets:
 
 ### Size inside surrounding text
 
-`Code` has its own `size`, 3 by default, and does not inherit the size of the text around it. Pass the same `size` as the surrounding `Text` or `Heading` so the chip matches the line.
+Without `textStyle`, `Code` takes the size of the text around it. Pass `textStyle` only to set another text style.
 
 <!-- example: code/inline-code-token.tsx -->
 ```tsx
@@ -40,14 +40,14 @@ import { Code, Heading, Text } from '@vega-ui/react';
 export default function InlineCodeToken() {
   return (
     <div style={{ display: 'grid', gap: 'var(--spacing-6)' }}>
-      <Text size={2}>
+      <Text textStyle='body-sm'>
         Default size inside small text: <Code>workspace_slug</Code>
       </Text>
-      <Text size={2}>
-        Matched to the text: <Code size={2}>workspace_slug</Code>
+      <Text textStyle='body-sm'>
+        Matched to the text: <Code textStyle='body-sm'>workspace_slug</Code>
       </Text>
-      <Heading as='h3' size={6}>
-        The <Code size={6}>useListbox</Code> hook
+      <Heading as='h3' textStyle='heading-sm'>
+        The <Code textStyle='heading-sm'>useListbox</Code> hook
       </Heading>
     </div>
   );

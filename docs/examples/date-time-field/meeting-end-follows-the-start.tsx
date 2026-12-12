@@ -183,7 +183,7 @@ export default function MeetingTimes() {
           </Popover>
         </DateTimeField>
       </div>
-      <Text size={2} aria-live='polite' style={{ color: 'var(--label-secondary)' }}>
+      <Text textStyle='body-sm' aria-live='polite' style={{ color: 'var(--label-secondary)' }}>
         Duration: {describeDuration(start, end)}
       </Text>
     </Fieldset>

@@ -17,7 +17,7 @@ export const CopyButton = ({ code }: { code: string }) => {
   };
 
   return (
-    <Button square size='xs' appearance='transparent' variant='secondary' onClick={copy} aria-label={copied ? t.code.copied : t.code.copy}>
+    <Button square size='sm' appearance='transparent' variant='secondary' onClick={copy} aria-label={copied ? t.code.copied : t.code.copy}>
       <Icon>{copied ? <Check /> : <Copy />}</Icon>
     </Button>
   );

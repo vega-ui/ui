@@ -8,7 +8,7 @@
 
 | Переменная | Где используется | Назначение |
 | --- | --- | --- |
-| `--button-height` | `Button` | Высота контрола и ширина кнопки с `square`. |
+| `--button-size` | `Button` | Высота контрола и ширина кнопки с `square`. |
 | `--button-br-ratio` | `Button` | Коэффициент скругления углов. |
 | `--button-color` | `ButtonBase` | Текущий цвет текста. |
 | `--button-background-color` | `ButtonBase` | Текущий цвет фона. |
@@ -17,7 +17,7 @@
 
 ## Переменные частей
 
-- `Button`: локальные размер, внутренние отступы и поведение `square`. `[data-square]` задаёт ширину равной `--button-height` и убирает внутренние отступы по горизонтали.
+- `Button`: локальные размер, внутренние отступы и поведение `square`. `[data-square]` задаёт ширину равной `--button-size` и убирает внутренние отступы по горизонтали.
 - `ButtonBase`: общие стили вариантов, оформления, отключённого состояния, наведения, нажатия и фокуса.
 
 ## Взаимодействие состояний и вариантов
@@ -40,7 +40,7 @@ const pill = {
 } as CSSProperties;
 
 const compact = {
-  '--button-height': '32px',
+  '--button-size': '32px',
 } as CSSProperties;
 
 const success = {
@@ -61,7 +61,7 @@ export default function CssVariableOverrides() {
 ```
 <!-- /example -->
 
-`--button-height` и `--button-br-ratio` превращают кнопку с `square` в большую круглую кнопку звонка; вложенная иконка по-прежнему занимает треть высоты. Кнопка завершения звонка переопределяет переменные фона, включая hover и active.
+`--button-size` и `--button-br-ratio` превращают кнопку с `square` в большую круглую кнопку звонка; вложенная иконка по-прежнему занимает треть высоты. Кнопка завершения звонка переопределяет переменные фона, включая hover и active.
 
 <!-- example: button/square-round-controls.tsx -->
 ```tsx
@@ -70,7 +70,7 @@ import { Button, Icon } from '@vega-ui/react';
 import { MicIcon, PhoneOffIcon, VideoIcon } from '@vega-ui/icons';
 
 const round = {
-  '--button-height': '48px',
+  '--button-size': '48px',
   '--button-br-ratio': 0.5,
 } as CSSProperties;
 

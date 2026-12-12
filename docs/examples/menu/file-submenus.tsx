@@ -91,15 +91,15 @@ export default function FileSubmenus() {
       <Icon size='lg' style={muted}><FileTextIcon /></Icon>
       <div style={{ display: 'grid', flex: 1, minWidth: 0 }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--spacing-4)' }}>
-          <Text size={3} fontWeight={500}>Q3 report.pdf</Text>
+          <Text textStyle='label-lg'>Q3 report.pdf</Text>
           {label !== 'none' && (
             <span style={{ display: 'inline-flex', alignItems: 'center', gap: 'var(--spacing-2)' }}>
               <span aria-hidden style={dot(current.color)} />
-              <Text size={1} style={muted}>{current.name}</Text>
+              <Text textStyle='caption' style={muted}>{current.name}</Text>
             </span>
           )}
         </div>
-        <Text size={2} role='status' style={{ ...muted, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{folder} · {status}</Text>
+        <Text textStyle='body-sm' role='status' style={{ ...muted, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{folder} · {status}</Text>
       </div>
       <Menu placement='bottom-end' size='sm'>
         <MenuTrigger asChild>

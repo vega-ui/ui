@@ -22,7 +22,7 @@ export const ComponentsScreen = ({ locale }: { locale: Locale }) => {
     <DocPage title={t.components.title} description={t.components.description} toc={toc}>
       {categories.map((category) => (
         <section key={category.name} className={styles.category} aria-labelledby={toId(category.name)}>
-          <Heading as='h2' id={toId(category.name)} size={5} fontWeight={600} className={styles.heading}>{category.title}</Heading>
+          <Heading as='h2' id={toId(category.name)} textStyle='title-lg' className={styles.heading}>{category.title}</Heading>
           <ComponentGrid locale={locale} components={category.components} />
         </section>
       ))}

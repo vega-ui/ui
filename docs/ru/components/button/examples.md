@@ -35,7 +35,7 @@ import { DownloadIcon } from '@vega-ui/icons';
 export default function Sizes() {
   return (
     <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 'var(--spacing-4)' }}>
-      <Button type='button' size='xs'>
+      <Button type='button' size='sm'>
         <Icon size='2xs'><DownloadIcon /></Icon>
         Export
       </Button>
@@ -51,7 +51,7 @@ export default function Sizes() {
         <Icon size='md'><DownloadIcon /></Icon>
         Export
       </Button>
-      <Button type='button' size='xl'>
+      <Button type='button' size='lg'>
         <Icon size='lg'><DownloadIcon /></Icon>
         Export
       </Button>
@@ -270,7 +270,7 @@ export default function DialogConfirmationActions() {
   if (deleted) {
     return (
       <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--spacing-8)' }}>
-        <Text size={3}>Q3 report.pdf was deleted.</Text>
+        <Text textStyle='body'>Q3 report.pdf was deleted.</Text>
         <Button type='button' size='sm' variant='secondary' appearance='ghost' onClick={() => setDeleted(false)}>
           Undo
         </Button>
@@ -288,20 +288,20 @@ export default function DialogConfirmationActions() {
       </DialogTrigger>
       <DialogContent aria-labelledby='delete-file-title' aria-describedby='delete-file-description'>
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--spacing-8)' }}>
-          <Heading id='delete-file-title' as='h2' size={4} fontWeight={600}>Delete Q3 report.pdf?</Heading>
+          <Heading id='delete-file-title' as='h2' textStyle='title'>Delete Q3 report.pdf?</Heading>
           <DialogClose asChild>
             <Button
               square
               aria-label='Close'
               variant='secondary'
               appearance='ghost'
-              style={{ flexShrink: 0, '--button-height': '24px', '--button-br-ratio': 0.5 } as CSSProperties}
+              style={{ flexShrink: 0, '--button-size': '24px', '--button-br-ratio': 0.5 } as CSSProperties}
             >
               <Icon size='xs'><XIcon strokeWidth={2.5} /></Icon>
             </Button>
           </DialogClose>
         </div>
-        <Text id='delete-file-description' size={3}>
+        <Text id='delete-file-description' textStyle='body'>
           The file is removed for everyone in the workspace. Shared links stop working.
         </Text>
         <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 'var(--spacing-4)', marginBlockStart: 'var(--spacing-12)' }}>
@@ -343,8 +343,8 @@ export default function FullWidthStackedActions() {
       }}
     >
       <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--spacing-3)' }}>
-        <Heading id='upgrade-title' as='h3' size={4} fontWeight={600}>Team plan</Heading>
-        <Text size={3} style={{ color: 'var(--label-secondary)' }}>
+        <Heading id='upgrade-title' as='h3' textStyle='title'>Team plan</Heading>
+        <Text textStyle='body' style={{ color: 'var(--label-secondary)' }}>
           $12 per seat each month. Unlimited projects and shared libraries.
         </Text>
       </div>
@@ -390,7 +390,7 @@ export default function FailedActionWithRetry() {
 
   if (status === 'done') {
     return (
-      <Text role='status' size={3} style={{ width: '100%' }}>
+      <Text role='status' textStyle='body' style={{ width: '100%' }}>
         Calendar synced after {attempts} attempts.
       </Text>
     );
@@ -445,7 +445,7 @@ export default function BlockedPrimaryAction() {
 
   if (deleted) {
     return (
-      <Text role='status' size={3} style={{ width: '100%' }}>
+      <Text role='status' textStyle='body' style={{ width: '100%' }}>
         Workspace acme-design was deleted.
       </Text>
     );

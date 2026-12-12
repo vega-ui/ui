@@ -1,5 +1,5 @@
 .button {
-    --button-height: 0;
+    --button-size: 0;
     --button-br-ratio: var(--br-ratio);
 
     display: flex;
@@ -7,53 +7,42 @@
     justify-content: center;
     flex-direction: row;
     gap: var(--spacing-5);
-    height: var(--button-height);
+    block-size: var(--button-size);
     box-sizing: border-box;
 
     padding-inline: var(--padding-inline);
-    border-radius: calc(var(--button-height) * var(--button-br-ratio));
-}
-
-.button:where([data-size='xs']) {
-    --button-height: var(--spacing-16);
-    --padding-inline: var(--spacing-8);
-
-    font-size: var(--font-size-2);
+    border-radius: calc(var(--button-size) * var(--button-br-ratio));
 }
 
 .button:where([data-size='sm']) {
-    --button-height: var(--spacing-18);
-    --padding-inline: var(--spacing-10);
+    --button-size: var(--control-sm-size);
+    --padding-inline: var(--spacing-8);
 
-    font-size: var(--font-size-2);
+    font-size: var(--control-sm-font-size);
+    line-height: var(--control-sm-line-height);
 }
 
 .button:where([data-size='md']) {
-    --button-height: var(--spacing-21);
+    --button-size: var(--control-md-size);
     --padding-inline: var(--spacing-12);
 
-    font-size: var(--font-size-3);
+    font-size: var(--control-md-font-size);
+    line-height: var(--control-md-line-height);
 }
 
 .button:where([data-size='lg']) {
-    --button-height: var(--spacing-24);
+    --button-size: var(--control-lg-size);
     --padding-inline: var(--spacing-14);
 
-    font-size: var(--font-size-4);
-}
-
-.button:where([data-size='xl']) {
-    --button-height: var(--spacing-26);
-    --padding-inline: var(--spacing-16);
-
-    font-size: var(--font-size-4);
+    font-size: var(--control-lg-font-size);
+    line-height: var(--control-lg-line-height);
 }
 
 .button:where([data-square]) {
     --padding-inline: 0;
-    --icon-size: calc(var(--button-height) / 3);
+    --icon-size: calc(var(--button-size) / 3);
 
     aspect-ratio: 1 / 1;
-    width: var(--button-height);
+    inline-size: var(--button-size);
 }
 

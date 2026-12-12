@@ -31,7 +31,7 @@ export default function ColorPickerInAPopover() {
     <ColorPicker defaultValue='#6366f1'>
       <Popover placement='bottom-start'>
         <PopoverTrigger asChild>
-          <Button size='xs' variant='secondary' appearance='ghost' style={{ gap: 'var(--spacing-3)' }}>
+          <Button size='sm' variant='secondary' appearance='ghost' style={{ gap: 'var(--spacing-3)' }}>
             <ColorSwatch size='xs' />
             Cover color
           </Button>

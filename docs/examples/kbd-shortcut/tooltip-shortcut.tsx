@@ -29,9 +29,9 @@ export default function TooltipShortcut() {
               </Button>
             </TooltipTrigger>
             <TooltipContent>
-              <Text size={2} style={{ display: 'flex', alignItems: 'baseline', gap: 'var(--spacing-4)' }}>
+              <Text textStyle='body-sm' style={{ display: 'flex', alignItems: 'baseline', gap: 'var(--spacing-4)' }}>
                 {action.label}
-                <KbdShortcut size={1} aria-hidden='true'>
+                <KbdShortcut textStyle='caption' aria-hidden='true'>
                   {action.keys.map((key) => <Kbd key={key}>{key}</Kbd>)}
                 </KbdShortcut>
               </Text>
@@ -39,7 +39,7 @@ export default function TooltipShortcut() {
           </Tooltip>
         ))}
       </div>
-      <Text size={2} role='status' style={{ color: 'var(--label-secondary)' }}>
+      <Text textStyle='body-sm' role='status' style={{ color: 'var(--label-secondary)' }}>
         {lastAction === '' ? 'Hover or focus a button to see its shortcut' : `${lastAction} done`}
       </Text>
     </div>

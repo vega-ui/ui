@@ -38,8 +38,8 @@ export default function SimpleCarouselShell() {
           aria-label={`${index + 1} of ${features.length}`}
           style={slideStyle}
         >
-          <Heading as='h3' size={5}>{feature.title}</Heading>
-          <Text size={2} style={{ '--t-color': 'var(--label-secondary)' } as CSSProperties}>
+          <Heading as='h3'>{feature.title}</Heading>
+          <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>
             {feature.description}
           </Text>
         </SnapScrollerContent>

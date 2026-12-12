@@ -39,7 +39,7 @@ export const [CalendarProvider, useCalendarInternalContext] = createContext<Cale
   prev() {},
   next() {},
   selection: 'single',
-  size: 'xs',
+  size: 'sm',
   variant: 'secondary',
   view: 'day',
 })

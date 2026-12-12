@@ -17,7 +17,7 @@ export default function ParentOwnedSwitchState() {
           <SwitchIndicator />
         </Switch>
       </div>
-      <Text size={2} aria-live='polite' style={{ color: 'var(--label-secondary)' }}>
+      <Text textStyle='body-sm' aria-live='polite' style={{ color: 'var(--label-secondary)' }}>
         {maintenance ? 'Visitors see the maintenance page. Admins can still sign in.' : 'The site is live for everyone.'}
       </Text>
     </div>

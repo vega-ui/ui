@@ -33,7 +33,7 @@ export default function HiddenTableHeader() {
                   square
                   style={{ display: 'inline-flex' }}
                   type='button'
-                  size='xs'
+                  size='sm'
                   variant='secondary'
                   appearance='transparent'
                   aria-label={`Edit ${member.name}`}
