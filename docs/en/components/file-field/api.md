@@ -81,8 +81,8 @@ Also accepts all `<button>` attributes.
 | Prop | Type | Default | Required | Description |
 | --- | --- | --- | --- | --- |
 | `disabled` | `boolean` | — | No | Stops taking files: a drag passes over the target, and a paste inside it pastes as usual. Defaults to the `disabled` of the FileField. |
-| `ref` | `Ref<HTMLDivElement>` | — | No | Ref forwarded to the target element. |
 | `asChild` | `boolean` | — | No | Makes its only child the target instead of a `div`. |
+| `ref` | `Ref<HTMLDivElement>` | — | No | Ref forwarded to the target element. |
 | `onAcceptFiles` | `(files: readonly File[]) => void` | — | No | Called with the files dropped or pasted on the target that it accepts. |
 | `onRejectFiles` | `(files: readonly File[]) => void` | — | No | Called with the files dropped or pasted on the target that it does not accept: those `accept` does not match, or all of them when it takes one file and several came. |
 

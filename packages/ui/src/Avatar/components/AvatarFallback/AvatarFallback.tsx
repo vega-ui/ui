@@ -3,7 +3,7 @@ import { Text, TextProps } from '../../../Text';
 import { csx } from '@vega-ui/utils';
 import style from './style.module.css';
 
-export type AvatarFallbackProps = Exclude<TextProps, 'size'>
+export type AvatarFallbackProps = Omit<TextProps, 'size'>
 
 /**
  * The AvatarFallback component provides a backup visual (such as initials) when an image

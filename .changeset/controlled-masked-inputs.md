@@ -11,6 +11,5 @@ The value of the masked fields moves to the root, like `Slider`: the input part 
 - the input parts still fire their own `onChange` and `onInput` on every edit of the text, and `name` still submits the text
 - a form reset restores `defaultValue` unless the field is controlled
 - the increment and decrement buttons of `NumberField` follow changes of `min` and `max`
-- **Breaking for custom parts:** the contexts of these fields expose the shown `text` and `changeText` instead of `setText`, `detectCode` and `changeDate` / `changeTime`
 
 `@vega-ui/utils`: new `formatTemplateRange(calendar, [start, end], template, separator)`, the counterpart of `parseTemplateRange`.

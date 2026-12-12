@@ -1,6 +1,5 @@
 .checkboxCard {
     --card-border-color: var(--border-color);
-    --checkbox-card-background-color: transparent;
 
     position: relative;
     cursor: pointer;

@@ -82,6 +82,8 @@ export function App() {
 }
 ```
 
+Each component also has its own entry point, such as `@vega-ui/react/Button`. Only these first-level paths are public: deeper paths such as `@vega-ui/react/Select/contexts` resolve, but they are internal files and can change in any release.
+
 For Next.js and server rendering, see [Next.js and SSR](./nextjs.md).
 
 ## Common Mistakes

@@ -30,8 +30,8 @@ Also accepts all `<div>` attributes.
 <!-- AUTO-GENERATED:PART_API:IndexedSnapScrollerContent:start -->
 | Prop | Type | Default | Required | Description |
 | --- | --- | --- | --- | --- |
-| `ref` | `Ref<HTMLDivElement>` | — | No | External ref to the item's root element. Merged with the ref that registers the item with the scroller under its `index`. |
 | `asChild` | `boolean` | — | No | Render the content as a child (via `Slot`) instead of a native `<div>`. Keeps attributes/refs bound to the passed child element. |
+| `ref` | `Ref<HTMLDivElement>` | — | No | External ref to the item's root element. Merged with the ref that registers the item with the scroller under its `index`. |
 
 Also accepts all `<div>` attributes.
 <!-- AUTO-GENERATED:PART_API:IndexedSnapScrollerContent:end -->

@@ -15,7 +15,6 @@
 | `--meter-stack-max` | корень и сегменты | расчёт пропорциональной ширины |
 | `--meter-stack-segment-value` | сегмент | доля ширины сегмента |
 | `--meter-stack-segment-color` | сегмент | цвет заливки сегмента |
-| `--meter-stack-segment-br-ratio` | `MeterStackSegment` | Коэффициент радиуса сегмента. |
 
 ## Переменные уровня частей
 

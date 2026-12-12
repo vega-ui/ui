@@ -7,4 +7,3 @@
 - Safari mirrors the horizontal arrows in a right-to-left slider
 - Firefox moves by a hundredth of the range on the arrows with `step='any'` instead of jumping to the end
 - A key the slider steps fires `input` and `change` on the thumb, like the native input, so `onChange` on a thumb and on a form sees it
-- **Breaking for custom parts:** `useSliderContext()` returns `handle` instead of `changeThumb`

@@ -104,8 +104,8 @@ Selectable list item.
 | `label` | `string` | — | No | Plain text of this option, used instead of the text of its content for typeahead and as the text a Combobox writes into its input. |
 | `children` | `ReactNode` | — | No | The content displayed for this option. Can include text, icons, or complex markup. |
 | `size` | `OptionSize` | — | No | Size of the option for visual styling. |
-| `disabled` | `boolean` | — | No | Disables the entire Option. |
 | `ref` | `Ref<HTMLDivElement>` | — | No | Ref forwarded to the root div of the option. |
+| `disabled` | `boolean` | — | No | Disables the entire Option. |
 
 Also accepts all `<div>` attributes.
 <!-- AUTO-GENERATED:PART_API:SelectOption:end -->

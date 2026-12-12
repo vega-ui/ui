@@ -67,6 +67,8 @@ Per-component entry points are available too:
 import { Button } from '@vega-ui/react/Button';
 ```
 
+Only these first-level paths are public. Deeper paths such as `@vega-ui/react/Select/contexts` are internal files and can change in any release.
+
 ## Package Scripts
 
 ```bash

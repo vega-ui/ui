@@ -205,8 +205,8 @@ Also accepts all `<div>` attributes.
 <!-- AUTO-GENERATED:PART_API:CalendarDaysScrollerContent:start -->
 | Prop | Type | Default | Required | Description |
 | --- | --- | --- | --- | --- |
-| `ref` | `Ref<HTMLDivElement>` | — | No | External ref to the item's root element. Merged with the ref that registers the item with the scroller under its `index`. |
 | `asChild` | `boolean` | — | No | Render the content as a child (via `Slot`) instead of a native `<div>`. Keeps attributes/refs bound to the passed child element. |
+| `ref` | `Ref<HTMLDivElement>` | — | No | External ref to the item's root element. Merged with the ref that registers the item with the scroller under its `index`. |
 
 Also accepts all `<div>` attributes.
 <!-- AUTO-GENERATED:PART_API:CalendarDaysScrollerContent:end -->
@@ -219,8 +219,8 @@ Also accepts all `<div>` attributes.
 | `children` | `ReactNode` | — | Yes | Template of a day cell, rendered once for every day of the month. Read the day with `useCalendarDayContext()`; usually `<CalendarDay />`. |
 | `format` | `Intl.DateTimeFormatOptions['day']` | `"numeric"` | No | Format of the day numbers (`Intl.DateTimeFormat` `day`). |
 | `includeOverflowDays` | `boolean` | `false` | No | Whether days of the previous and next months fill the empty cells, as days that are selected like any day and marked with `data-outside-month`. Without them the empty cells have `data-empty`. |
-| `ref` | `Ref<HTMLDivElement>` | — | No | Ref to the row group element. |
 | `asChild` | `boolean` | `false` | No | When `true`, renders the child element instead of a `<div>`, merging the props, for example a `<tbody>`. |
+| `ref` | `Ref<HTMLDivElement>` | — | No | Ref to the row group element. |
 
 Also accepts all `<div>` attributes.
 <!-- AUTO-GENERATED:PART_API:CalendarWeeks:end -->
@@ -231,9 +231,9 @@ Also accepts all `<div>` attributes.
 | Prop | Type | Default | Required | Description |
 | --- | --- | --- | --- | --- |
 | `size` | `GridItemSize` | — | No | Controls the item’s visual size. Defaults to the size of the DayPicker. |
+| `ref` | `Ref<HTMLDivElement>` | — | No | External ref to the cell root element, merged with the internal registration ref. |
 | `disabled` | `boolean` | — | No | Marks the day as disabled with `aria-disabled`: it cannot be selected, and the keyboard skips it like a date of `disabledDates`. |
 | `variant` | `GridItemVariant` | — | No | Color of the selected item. Defaults to the variant of the DayPicker. |
-| `ref` | `Ref<HTMLDivElement>` | — | No | External ref to the cell root element, merged with the internal registration ref. |
 
 Also accepts all `<div>` attributes.
 <!-- AUTO-GENERATED:PART_API:CalendarDay:end -->
@@ -255,8 +255,8 @@ Also accepts all `<div>` attributes.
 | Prop | Type | Default | Required | Description |
 | --- | --- | --- | --- | --- |
 | `children` | `ReactNode` | — | Yes | Template of a month cell, rendered once for every month of the year. Read the month with `useMonthPickerCellContext()`; usually `<MonthPickerCell />`. |
-| `ref` | `Ref<HTMLDivElement>` | — | No | Ref to the row group element. |
 | `asChild` | `boolean` | `false` | No | When `true`, renders the child element instead of a `<div>`, merging the props, for example a `<tbody>`. |
+| `ref` | `Ref<HTMLDivElement>` | — | No | Ref to the row group element. |
 | `format` | `Intl.DateTimeFormatOptions['month']` | `"long"` | No | Month display format (from `Intl.DateTimeFormatOptions`). |
 | `cols` | `number` | `3` | No | Number of columns; rows are added as needed for all months of the year. |
 
@@ -269,9 +269,9 @@ Also accepts all `<div>` attributes.
 | Prop | Type | Default | Required | Description |
 | --- | --- | --- | --- | --- |
 | `size` | `GridItemSize` | — | No | Controls the item’s visual size. Defaults to the size of the MonthPicker. |
+| `ref` | `Ref<HTMLDivElement>` | — | No | External ref to the cell root element, merged with the internal registration ref. |
 | `disabled` | `boolean` | — | No | Marks the month as disabled with `aria-disabled`: it cannot be selected, and the keyboard skips it like a date of `disabledDates`. |
 | `variant` | `GridItemVariant` | — | No | Color of the selected item. Defaults to the variant of the MonthPicker. |
-| `ref` | `Ref<HTMLDivElement>` | — | No | External ref to the cell root element, merged with the internal registration ref. |
 
 Also accepts all `<div>` attributes.
 <!-- AUTO-GENERATED:PART_API:CalendarMonth:end -->
@@ -312,8 +312,8 @@ Also accepts all `<div>` attributes.
 <!-- AUTO-GENERATED:PART_API:CalendarYearsScrollerContent:start -->
 | Prop | Type | Default | Required | Description |
 | --- | --- | --- | --- | --- |
-| `ref` | `Ref<HTMLDivElement>` | — | No | External ref to the item's root element. Merged with the ref that registers the item with the scroller under its `index`. |
 | `asChild` | `boolean` | — | No | Render the content as a child (via `Slot`) instead of a native `<div>`. Keeps attributes/refs bound to the passed child element. |
+| `ref` | `Ref<HTMLDivElement>` | — | No | External ref to the item's root element. Merged with the ref that registers the item with the scroller under its `index`. |
 
 Also accepts all `<div>` attributes.
 <!-- AUTO-GENERATED:PART_API:CalendarYearsScrollerContent:end -->
@@ -324,8 +324,8 @@ Also accepts all `<div>` attributes.
 | Prop | Type | Default | Required | Description |
 | --- | --- | --- | --- | --- |
 | `children` | `ReactNode` | — | Yes | Template of a year cell, rendered once for every year of the page. Read the year with `useYearPickerCellContext()`; usually `<YearPickerCell />`. |
-| `ref` | `Ref<HTMLDivElement>` | — | No | Ref to the row group element. |
 | `asChild` | `boolean` | `false` | No | When `true`, renders the child element instead of a `<div>`, merging the props, for example a `<tbody>`. |
+| `ref` | `Ref<HTMLDivElement>` | — | No | Ref to the row group element. |
 | `format` | `Intl.DateTimeFormatOptions['year']` | `"numeric"` | No | Year display format (from `Intl.DateTimeFormatOptions`). |
 
 Also accepts all `<div>` attributes.
@@ -337,9 +337,9 @@ Also accepts all `<div>` attributes.
 | Prop | Type | Default | Required | Description |
 | --- | --- | --- | --- | --- |
 | `size` | `GridItemSize` | — | No | Controls the item’s visual size. Defaults to the size of the YearPicker. |
+| `ref` | `Ref<HTMLDivElement>` | — | No | External ref to the cell root element, merged with the internal registration ref. |
 | `disabled` | `boolean` | — | No | Marks the year as disabled with `aria-disabled`: it cannot be selected, and the keyboard skips it like a date of `disabledDates`. |
 | `variant` | `GridItemVariant` | — | No | Color of the selected item. Defaults to the variant of the YearPicker. |
-| `ref` | `Ref<HTMLDivElement>` | — | No | External ref to the cell root element, merged with the internal registration ref. |
 
 Also accepts all `<div>` attributes.
 <!-- AUTO-GENERATED:PART_API:CalendarYear:end -->

@@ -159,10 +159,6 @@
     "en": "Ref to the underlying `<span>` or slotted element. Useful for measuring, focusing, or DOM manipulation.",
     "ru": "Ref на нижележащий `<span>` или элемент в слоте. Полезен для измерений, фокуса или работы с DOM."
   },
-  "AvatarFallback.size": {
-    "en": "Visual size of the text, typically mapped to the design system’s type scale.",
-    "ru": "Визуальный размер текста, обычно соответствует типографической шкале дизайн-системы."
-  },
   "AvatarIcon.children": {
     "en": "Icon content. Accepts: icons from `@vega-ui/icons`; custom inline SVG; third-party icon components (e.g. Lucide, Tabler)",
     "ru": "Содержимое иконки. Принимает: иконки из `@vega-ui/icons`; собственный встроенный SVG; компоненты иконок сторонних библиотек (например, Lucide, Tabler)"
