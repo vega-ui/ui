@@ -3,6 +3,5 @@
 }
 
 .icon {
-    flex-shrink: 0;
     margin-block-start: calc((1lh - var(--icon-size)) / 2);
 }

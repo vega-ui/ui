@@ -44,7 +44,6 @@ html.dark dialog.dialog {
 }
 
 .fieldIcon {
-    flex-shrink: 0;
     margin-inline-start: var(--spacing-7);
     color: var(--site-muted);
 }
@@ -96,7 +95,6 @@ html.dark dialog.dialog {
 }
 
 .optionIcon {
-    flex-shrink: 0;
     color: var(--site-faint);
 }
 
@@ -133,7 +131,6 @@ html.dark dialog.dialog {
 }
 
 .optionEnter {
-    flex-shrink: 0;
     color: var(--site-faint);
     opacity: 0;
 }

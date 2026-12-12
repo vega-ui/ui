@@ -1,4 +1,5 @@
 .icon {
+    flex-shrink: 0;
     block-size: var(--icon-size);
     inline-size: var(--icon-size);
 }
