@@ -20,7 +20,7 @@ export interface CalendarWeekdaysProps extends Omit<HTMLAttributes<HTMLDivElemen
 }
 
 /**
- * `CalendarWeekdays` is the row of weekday names above `CalendarWeeks`, in the
+ * `CalendarWeekdays` is the row of weekday names above the day grid, in the
  * locale of the `Calendar` and starting on the first day of its week. Place it
  * inside `CalendarDays` with a `CalendarWeekday` template.
  */

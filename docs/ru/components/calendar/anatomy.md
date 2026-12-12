@@ -41,31 +41,31 @@
 
 ### `CalendarDays`
 
-Вид дней. Его дочерние элементы — `CalendarWeekdays` и `CalendarWeeks` или `CalendarDaysScroller` со страницами `CalendarWeeks`. Пока открыт вид месяцев или лет, он остаётся смонтированным (с `inert`), чтобы календарь сохранял размер.
+Вид дней — `DayPicker`, который берёт состояние из корня. Его дочерние элементы — `CalendarWeekdays` и `DayPickerLayout` или `CalendarDaysScroller` со страницами `DayPickerScrollerLayout`. Пока открыт вид месяцев или лет, он остаётся смонтированным (с `inert`), чтобы календарь сохранял размер.
 
 ### `CalendarWeekdays`
 
 Строка названий дней недели в локали корня, начиная с первого дня её недели. Проп: `format` (`'long' | 'short' | 'narrow'`, по умолчанию `'short'`). Обязательные дочерние элементы — шаблон дня недели, обычно `<CalendarWeekday />`; день недели читается через `useCalendarWeekdayContext()`.
 
-### `CalendarDaysScroller` / `CalendarDaysScrollerContent`
+### `CalendarDaysScroller`
 
-Необязательное переключение месяцев свайпом: скроллер содержит по `CalendarDaysScrollerContent` на месяц, и свайп к месяцу переносит день в фокусе на тот же день этого месяца. Кнопки «назад» и «вперёд» прокручивают его. Проп скроллера: `onChangePeriod`. Без скроллера вид дней показывает только месяц дня в фокусе, и кнопки переключают его сразу.
+Необязательное переключение месяцев свайпом: скроллер содержит по `DayPickerScrollerContent` на месяц, и свайп к месяцу переносит день в фокусе на тот же день этого месяца. Кнопки «назад» и «вперёд» прокручивают его. Проп скроллера: `onChangePeriod`. Без скроллера вид дней показывает только месяц дня в фокусе, и кнопки переключают его сразу.
 
-### `CalendarWeeks`
+### Сетка дней
 
-Сетка дней месяца по неделям: внутри `CalendarDaysScrollerContent` — месяц страницы, прямо в `CalendarDays` — месяц дня в фокусе. Пропсы: `format`, `includeOverflowDays`. Дни других месяцев, которые добавляет `includeOverflowDays`, получают `data-outside-month` и выбираются, как любые дни; без него у пустых ячеек `data-empty`.
+`DayPickerLayout` прямо в `CalendarDays` показывает месяц дня в фокусе, `DayPickerScrollerLayout` внутри `DayPickerScrollerContent` — месяц страницы. Пропсы: `format`, `includeOverflowDays`. Дни других месяцев, которые добавляет `includeOverflowDays`, получают `data-outside-month` и выбираются, как любые дни; без него у пустых ячеек `data-empty`.
 
-### `CalendarMonths` / `CalendarMonthsGrid`
+### `CalendarMonths`
 
-Вид месяцев: месяцы года дня в фокусе, 12 или 13 в зависимости от календарной системы. Смонтирован, пока вид открыт и до конца анимации закрытия. `CalendarMonthsGrid` раскладывает их; пропсы: `cols`, `format`.
+Вид месяцев — `MonthPicker`, который берёт состояние из корня: месяцы года дня в фокусе, 12 или 13 в зависимости от календарной системы. Смонтирован, пока вид открыт и до конца анимации закрытия. `MonthPickerLayout` раскладывает их; пропсы: `cols`, `format`.
 
-### `CalendarYears` / `CalendarYearsScroller` / `CalendarYearsScrollerContent` / `CalendarYearsGrid`
+### `CalendarYears` / `CalendarYearsScroller`
 
-Вид лет: страницы по 12 лет. Смонтирован, пока вид открыт и до конца анимации закрытия. `CalendarYearsGrid` раскладывает страницу (проп: `format`); внутри `CalendarYearsScroller` и `CalendarYearsScrollerContent` страницы листаются свайпом, прямо в `CalendarYears` показывается страница года в фокусе, и кнопки переключают страницы сразу.
+Вид лет — `YearPicker`, который берёт состояние из корня: страницы по 12 лет. Смонтирован, пока вид открыт и до конца анимации закрытия. `YearPickerLayout` прямо в `CalendarYears` показывает страницу года в фокусе, и кнопки переключают страницы сразу; `YearPickerScrollerLayout` внутри `CalendarYearsScroller` и `YearPickerScrollerContent` листает страницы свайпом. Проп обеих раскладок: `format`.
 
-### `CalendarDay` / `CalendarMonth` / `CalendarYear`
+### Шаблоны ячеек
 
-Шаблоны ячеек. Дочерние элементы `CalendarWeeks`, `CalendarMonthsGrid` и `CalendarYearsGrid` обязательны и рендерятся по одному разу на ячейку внутри контекста ячейки; обычно это `<CalendarDay />`, `<CalendarMonth />` или `<CalendarYear />`, которые показывают отформатированную подпись. Ячейка читается через `useCalendarDayContext()`, `useCalendarMonthContext()` или `useCalendarYearContext()`.
+Дочерние элементы раскладок дней, месяцев и лет обязательны и рендерятся по одному разу на ячейку внутри контекста ячейки; обычно это `<DayPickerCell />`, `<MonthPickerCell />` или `<YearPickerCell />`, которые показывают отформатированную подпись. Ячейка читается через `useDayPickerCellContext()`, `useMonthPickerCellContext()` или `useYearPickerCellContext()`.
 
 ## Порядок композиции
 
@@ -85,10 +85,8 @@
 import {
   Calendar,
   CalendarContent,
-  CalendarDay,
   CalendarDays,
   CalendarDaysScroller,
-  CalendarDaysScrollerContent,
   CalendarHeader,
   CalendarHeading,
   CalendarMonthLabel,
@@ -96,8 +94,10 @@ import {
   CalendarPrevButton,
   CalendarWeekday,
   CalendarWeekdays,
-  CalendarWeeks,
   CalendarYearLabel,
+  DayPickerCell,
+  DayPickerScrollerContent,
+  DayPickerScrollerLayout,
   Icon,
   Text,
 } from '@vega-ui/react';
@@ -121,11 +121,11 @@ export default function ValidCompositionPatterns() {
             <CalendarWeekday />
           </CalendarWeekdays>
           <CalendarDaysScroller>
-            <CalendarDaysScrollerContent>
-              <CalendarWeeks>
-                <CalendarDay />
-              </CalendarWeeks>
-            </CalendarDaysScrollerContent>
+            <DayPickerScrollerContent>
+              <DayPickerScrollerLayout>
+                <DayPickerCell />
+              </DayPickerScrollerLayout>
+            </DayPickerScrollerContent>
           </CalendarDaysScroller>
         </CalendarDays>
       </CalendarContent>
@@ -141,9 +141,9 @@ export default function ValidCompositionPatterns() {
 
 Виды и шаблоны ячеек зависят от контекста корня. Если вынести их за пределы `Calendar`, координация ломается.
 
-### Пользовательские шаблоны ячеек без `CalendarDay`
+### Пользовательские шаблоны ячеек без `DayPickerCell`
 
-Шаблон должен рендерить `CalendarDay` (или `CalendarMonth`, `CalendarYear`) в качестве ячейки, а содержимое — внутри него. Без этого сетка теряет состояния выбора, фокуса и отключения.
+Шаблон должен рендерить `DayPickerCell` (или `MonthPickerCell`, `YearPickerCell`) в качестве ячейки, а содержимое — внутри него. Без этого сетка теряет состояния выбора, фокуса и отключения.
 
 ### Виды дней, месяцев и лет как отдельные виджеты
 

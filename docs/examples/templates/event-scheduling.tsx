@@ -5,33 +5,30 @@ import {
   Button,
   Calendar,
   CalendarContent,
-  CalendarDay,
   CalendarDays,
   CalendarDaysScroller,
-  CalendarDaysScrollerContent,
   CalendarHeader,
   CalendarHeading,
-  CalendarMonth,
   CalendarMonthLabel,
   CalendarMonths,
-  CalendarMonthsGrid,
   CalendarNextButton,
   CalendarPrevButton,
   CalendarViewButton,
   CalendarWeekday,
   CalendarWeekdays,
-  CalendarWeeks,
-  CalendarYear,
   CalendarYearLabel,
   CalendarYears,
-  CalendarYearsGrid,
   CalendarYearsScroller,
-  CalendarYearsScrollerContent,
   Card,
+  DayPickerCell,
+  DayPickerScrollerContent,
+  DayPickerScrollerLayout,
   Heading,
   HelperText,
   Icon,
   Label,
+  MonthPickerCell,
+  MonthPickerLayout,
   SegmentedControl,
   SegmentedControlIndicator,
   SegmentedControlItem,
@@ -48,6 +45,9 @@ import {
   TextArea,
   TextField,
   TextFieldInput,
+  YearPickerCell,
+  YearPickerScrollerContent,
+  YearPickerScrollerLayout,
 } from '@vega-ui/react';
 import { CalendarDaysIcon, ChevronDownIcon, ChevronLeftIcon, ChevronRightIcon, CircleCheckIcon, ClockIcon, GlobeIcon, VideoIcon } from '@vega-ui/icons';
 
@@ -423,25 +423,25 @@ export default function EventScheduling() {
                   <CalendarWeekday />
                 </CalendarWeekdays>
                 <CalendarDaysScroller>
-                  <CalendarDaysScrollerContent>
-                    <CalendarWeeks>
-                      <CalendarDay />
-                    </CalendarWeeks>
-                  </CalendarDaysScrollerContent>
+                  <DayPickerScrollerContent>
+                    <DayPickerScrollerLayout>
+                      <DayPickerCell />
+                    </DayPickerScrollerLayout>
+                  </DayPickerScrollerContent>
                 </CalendarDaysScroller>
               </CalendarDays>
               <CalendarMonths>
-                <CalendarMonthsGrid>
-                  <CalendarMonth />
-                </CalendarMonthsGrid>
+                <MonthPickerLayout>
+                  <MonthPickerCell />
+                </MonthPickerLayout>
               </CalendarMonths>
               <CalendarYears>
                 <CalendarYearsScroller>
-                  <CalendarYearsScrollerContent>
-                    <CalendarYearsGrid>
-                      <CalendarYear />
-                    </CalendarYearsGrid>
-                  </CalendarYearsScrollerContent>
+                  <YearPickerScrollerContent>
+                    <YearPickerScrollerLayout>
+                      <YearPickerCell />
+                    </YearPickerScrollerLayout>
+                  </YearPickerScrollerContent>
                 </CalendarYearsScroller>
               </CalendarYears>
             </CalendarContent>

@@ -5,28 +5,20 @@ import {
   Badge,
   Button,
   CalendarContent,
-  CalendarDay,
   CalendarDays,
   CalendarDaysScroller,
-  CalendarDaysScrollerContent,
   CalendarHeader,
   CalendarHeading,
-  CalendarMonth,
   CalendarMonthLabel,
   CalendarMonths,
-  CalendarMonthsGrid,
   CalendarNextButton,
   CalendarPrevButton,
   CalendarViewButton,
   CalendarWeekday,
   CalendarWeekdays,
-  CalendarWeeks,
-  CalendarYear,
   CalendarYearLabel,
   CalendarYears,
-  CalendarYearsGrid,
   CalendarYearsScroller,
-  CalendarYearsScrollerContent,
   Checkbox,
   CheckboxCheckedIcon,
   CheckboxIndicator,
@@ -38,6 +30,9 @@ import {
   DateFieldCalendar,
   DateFieldInput,
   DateFieldTrigger,
+  DayPickerCell,
+  DayPickerScrollerContent,
+  DayPickerScrollerLayout,
   Dialog,
   DialogClose,
   DialogContent,
@@ -48,6 +43,8 @@ import {
   HelperText,
   Icon,
   Label,
+  MonthPickerCell,
+  MonthPickerLayout,
   Popover,
   PopoverContent,
   PopoverTrigger,
@@ -64,6 +61,9 @@ import {
   TextField,
   TextFieldInput,
   VisuallyHidden,
+  YearPickerCell,
+  YearPickerScrollerContent,
+  YearPickerScrollerLayout,
 } from '@vega-ui/react';
 import { CalendarDaysIcon, CalendarIcon, CheckIcon, ChevronDownIcon, ChevronLeftIcon, ChevronRightIcon, ListChecksIcon, PlusIcon, SearchIcon, XIcon } from '@vega-ui/icons';
 import './task-board.css';
@@ -522,25 +522,25 @@ export default function TaskBoard() {
                               <CalendarWeekday />
                             </CalendarWeekdays>
                             <CalendarDaysScroller>
-                              <CalendarDaysScrollerContent>
-                                <CalendarWeeks>
-                                  <CalendarDay />
-                                </CalendarWeeks>
-                              </CalendarDaysScrollerContent>
+                              <DayPickerScrollerContent>
+                                <DayPickerScrollerLayout>
+                                  <DayPickerCell />
+                                </DayPickerScrollerLayout>
+                              </DayPickerScrollerContent>
                             </CalendarDaysScroller>
                           </CalendarDays>
                           <CalendarMonths>
-                            <CalendarMonthsGrid>
-                              <CalendarMonth />
-                            </CalendarMonthsGrid>
+                            <MonthPickerLayout>
+                              <MonthPickerCell />
+                            </MonthPickerLayout>
                           </CalendarMonths>
                           <CalendarYears>
                             <CalendarYearsScroller>
-                              <CalendarYearsScrollerContent>
-                                <CalendarYearsGrid>
-                                  <CalendarYear />
-                                </CalendarYearsGrid>
-                              </CalendarYearsScrollerContent>
+                              <YearPickerScrollerContent>
+                                <YearPickerScrollerLayout>
+                                  <YearPickerCell />
+                                </YearPickerScrollerLayout>
+                              </YearPickerScrollerContent>
                             </CalendarYearsScroller>
                           </CalendarYears>
                         </CalendarContent>

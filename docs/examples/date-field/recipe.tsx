@@ -1,27 +1,27 @@
 import {
   CalendarContent,
-  CalendarDay,
+  DayPickerCell,
   CalendarDays,
   CalendarDaysScroller,
-  CalendarDaysScrollerContent,
+  DayPickerScrollerContent,
   CalendarHeader,
   CalendarHeading,
-  CalendarMonth,
+  MonthPickerCell,
   CalendarMonthLabel,
   CalendarMonths,
-  CalendarMonthsGrid,
+  MonthPickerLayout,
   CalendarNextButton,
   CalendarPrevButton,
   CalendarViewButton,
   CalendarWeekday,
   CalendarWeekdays,
-  CalendarWeeks,
-  CalendarYear,
+  DayPickerScrollerLayout,
+  YearPickerCell,
   CalendarYearLabel,
   CalendarYears,
-  CalendarYearsGrid,
+  YearPickerScrollerLayout,
   CalendarYearsScroller,
-  CalendarYearsScrollerContent,
+  YearPickerScrollerContent,
   DateField,
   DateFieldCalendar,
   DateFieldInput,
@@ -67,25 +67,25 @@ export function MyDateField({ id, name, calendarLabel, previousLabel, nextLabel,
                   <CalendarWeekday />
                 </CalendarWeekdays>
                 <CalendarDaysScroller>
-                  <CalendarDaysScrollerContent>
-                    <CalendarWeeks>
-                      <CalendarDay />
-                    </CalendarWeeks>
-                  </CalendarDaysScrollerContent>
+                  <DayPickerScrollerContent>
+                    <DayPickerScrollerLayout>
+                      <DayPickerCell />
+                    </DayPickerScrollerLayout>
+                  </DayPickerScrollerContent>
                 </CalendarDaysScroller>
               </CalendarDays>
               <CalendarMonths>
-                <CalendarMonthsGrid>
-                  <CalendarMonth />
-                </CalendarMonthsGrid>
+                <MonthPickerLayout>
+                  <MonthPickerCell />
+                </MonthPickerLayout>
               </CalendarMonths>
               <CalendarYears>
                 <CalendarYearsScroller>
-                  <CalendarYearsScrollerContent>
-                    <CalendarYearsGrid>
-                      <CalendarYear />
-                    </CalendarYearsGrid>
-                  </CalendarYearsScrollerContent>
+                  <YearPickerScrollerContent>
+                    <YearPickerScrollerLayout>
+                      <YearPickerCell />
+                    </YearPickerScrollerLayout>
+                  </YearPickerScrollerContent>
                 </CalendarYearsScroller>
               </CalendarYears>
             </CalendarContent>

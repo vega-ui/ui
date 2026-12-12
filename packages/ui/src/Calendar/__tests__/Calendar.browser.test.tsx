@@ -13,41 +13,35 @@ import {
   CalendarHeader,
   CalendarHeading,
   CalendarMonths,
-  CalendarMonthsGrid,
   CalendarNextButton,
   CalendarPrevButton,
   CalendarViewButton,
   CalendarYears,
   CalendarYearsScroller,
-  CalendarYearsScrollerContent,
-  CalendarYearsGrid,
   CalendarMonthLabel,
   CalendarYearLabel,
-  CalendarDay,
-  type CalendarDayProps,
-  CalendarMonth,
-  CalendarYear,
-  CalendarWeekdays, CalendarWeekday,
-  CalendarWeeks,
+  CalendarWeekdays,
+  CalendarWeekday,
   CalendarDaysScroller,
-  CalendarDaysScrollerContent,
 } from '../components';
-import { DayPickerItem, DayPickerRow, DayPickerRowGroup } from '../../DayPicker';
-import { useCalendarContext, useCalendarDayContext, useCalendarMonthContext, useCalendarYearContext } from '../contexts';
+import { DayPickerCell, type DayPickerCellProps, DayPickerItem, DayPickerLayout, DayPickerRow, DayPickerRowGroup, DayPickerScrollerContent, DayPickerScrollerLayout, useDayPickerCellContext } from '../../DayPicker';
+import { useCalendarContext } from '../contexts';
 import { createCalendarSystem, formatCalendarDate, gregorianCalendar, type CalendarSystem } from '@vega-ui/i18n';
+import { MonthPickerLayout, MonthPickerCell, useMonthPickerCellContext } from '../../MonthPicker';
+import { YearPickerScrollerContent, YearPickerLayout, YearPickerScrollerLayout, YearPickerCell, useYearPickerCellContext } from '../../YearPicker';
 
 afterEach(cleanup);
 
 const MonthLabel = () => <span data-testid='month-label'>Month</span>;
 const YearLabel = () => <span data-testid='year-label'>Year</span>;
 
-const LabeledDay = ({ children }: CalendarDayProps) => {
-  const { date } = useCalendarDayContext();
+const LabeledDay = ({ children }: DayPickerCellProps) => {
+  const { date } = useDayPickerCellContext();
   const { locale, calendar } = useCalendarContext();
 
-  if (date === undefined) return <CalendarDay />;
+  if (date === undefined) return <DayPickerCell />;
 
-  return <CalendarDay aria-label={formatCalendarDate(calendar, date, locale, { dateStyle: 'full' })}>{children}</CalendarDay>;
+  return <DayPickerCell aria-label={formatCalendarDate(calendar, date, locale, { dateStyle: 'full' })}>{children}</DayPickerCell>;
 };
 
 const CalendarTest = (props: ComponentProps<typeof Calendar>) => {
@@ -78,25 +72,25 @@ const CalendarTest = (props: ComponentProps<typeof Calendar>) => {
                 <CalendarWeekday />
               </CalendarWeekdays>
               <CalendarDaysScroller>
-                <CalendarDaysScrollerContent>
-                  <CalendarWeeks>
+                <DayPickerScrollerContent>
+                  <DayPickerScrollerLayout>
                     <LabeledDay />
-                  </CalendarWeeks>
-                </CalendarDaysScrollerContent>
+                  </DayPickerScrollerLayout>
+                </DayPickerScrollerContent>
               </CalendarDaysScroller>
             </CalendarDays>
             <CalendarMonths data-testid='month-picker'>
-              <CalendarMonthsGrid>
-                <CalendarMonth />
-              </CalendarMonthsGrid>
+              <MonthPickerLayout>
+                <MonthPickerCell />
+              </MonthPickerLayout>
             </CalendarMonths>
             <CalendarYears data-testid='year-picker'>
               <CalendarYearsScroller>
-                <CalendarYearsScrollerContent>
-                  <CalendarYearsGrid>
-                    <CalendarYear />
-                  </CalendarYearsGrid>
-                </CalendarYearsScrollerContent>
+                <YearPickerScrollerContent>
+                  <YearPickerScrollerLayout>
+                    <YearPickerCell />
+                  </YearPickerScrollerLayout>
+                </YearPickerScrollerContent>
               </CalendarYearsScroller>
             </CalendarYears>
           </CalendarContent>
@@ -310,9 +304,9 @@ describe('Calendar', () => {
             <Pick />
             <CalendarContent data-testid='content'>
               <CalendarDays data-testid='day-picker'>
-                <CalendarWeeks>
+                <DayPickerLayout>
                   <LabeledDay />
-                </CalendarWeeks>
+                </DayPickerLayout>
               </CalendarDays>
             </CalendarContent>
           </Calendar>
@@ -404,7 +398,7 @@ describe('Calendar', () => {
             onChangeValue(next);
           };
         
-          return <Calendar selection='range' value={value} defaultFocusedDate='2026-01-01' onChangeValue={change}><CalendarContent><CalendarDays data-testid='day-picker'><CalendarDaysScroller><CalendarDaysScrollerContent><CalendarWeeks><LabeledDay /></CalendarWeeks></CalendarDaysScrollerContent></CalendarDaysScroller></CalendarDays></CalendarContent></Calendar>;
+          return <Calendar selection='range' value={value} defaultFocusedDate='2026-01-01' onChangeValue={change}><CalendarContent><CalendarDays data-testid='day-picker'><CalendarDaysScroller><DayPickerScrollerContent><DayPickerScrollerLayout><LabeledDay /></DayPickerScrollerLayout></DayPickerScrollerContent></CalendarDaysScroller></CalendarDays></CalendarContent></Calendar>;
         };
       
         const onChangeValue = vi.fn();
@@ -496,11 +490,11 @@ describe('Calendar', () => {
                   <CalendarWeekday />
                 </CalendarWeekdays>
                 <CalendarDaysScroller>
-                  <CalendarDaysScrollerContent>
-                    <CalendarWeeks>
+                  <DayPickerScrollerContent>
+                    <DayPickerScrollerLayout>
                       <LabeledDay />
-                    </CalendarWeeks>
-                  </CalendarDaysScrollerContent>
+                    </DayPickerScrollerLayout>
+                  </DayPickerScrollerContent>
                 </CalendarDaysScroller>
               </CalendarDays>
             </CalendarContent>
@@ -582,11 +576,11 @@ describe('Calendar', () => {
                 <CalendarWeekday />
               </CalendarWeekdays>
               <CalendarDaysScroller>
-                <CalendarDaysScrollerContent>
-                  <CalendarWeeks>
+                <DayPickerScrollerContent>
+                  <DayPickerScrollerLayout>
                     <LabeledDay />
-                  </CalendarWeeks>
-                </CalendarDaysScrollerContent>
+                  </DayPickerScrollerLayout>
+                </DayPickerScrollerContent>
               </CalendarDaysScroller>
             </CalendarDays>
           </CalendarContent>
@@ -671,7 +665,7 @@ describe('Calendar', () => {
 
     describe('cell templates', () => {
       const PricedDay = () => {
-        const { date, label, fields } = useCalendarDayContext();
+        const { date, label, fields } = useDayPickerCellContext();
       
         return (
           <LabeledDay>
@@ -682,13 +676,13 @@ describe('Calendar', () => {
       };
     
       const ShortMonth = () => {
-        const { label } = useCalendarMonthContext();
-        return <CalendarMonth>{label.slice(0, 3)}</CalendarMonth>;
+        const { label } = useMonthPickerCellContext();
+        return <MonthPickerCell>{label.slice(0, 3)}</MonthPickerCell>;
       };
     
       const MarkedYear = () => {
-        const { label } = useCalendarYearContext();
-        return <CalendarYear>{`* ${label}`}</CalendarYear>;
+        const { label } = useYearPickerCellContext();
+        return <YearPickerCell>{`* ${label}`}</YearPickerCell>;
       };
     
       it('renders a custom day template for every day and keeps selection working', async () => {
@@ -701,11 +695,11 @@ describe('Calendar', () => {
                   <CalendarWeekday />
                 </CalendarWeekdays>
                 <CalendarDaysScroller>
-                  <CalendarDaysScrollerContent>
-                    <CalendarWeeks>
+                  <DayPickerScrollerContent>
+                    <DayPickerScrollerLayout>
                       <PricedDay />
-                    </CalendarWeeks>
-                  </CalendarDaysScrollerContent>
+                    </DayPickerScrollerLayout>
+                  </DayPickerScrollerContent>
                 </CalendarDaysScroller>
               </CalendarDays>
             </CalendarContent>
@@ -725,17 +719,17 @@ describe('Calendar', () => {
           <CalendarTest defaultFocusedDate='2026-03-01' defaultView='month' locale='en-US'>
             <CalendarContent data-testid='content'>
               <CalendarMonths data-testid='month-picker'>
-                <CalendarMonthsGrid>
+                <MonthPickerLayout>
                   <ShortMonth />
-                </CalendarMonthsGrid>
+                </MonthPickerLayout>
               </CalendarMonths>
               <CalendarYears data-testid='year-picker'>
                 <CalendarYearsScroller>
-                  <CalendarYearsScrollerContent>
-                    <CalendarYearsGrid>
+                  <YearPickerScrollerContent>
+                    <YearPickerScrollerLayout>
                       <MarkedYear />
-                    </CalendarYearsGrid>
-                  </CalendarYearsScrollerContent>
+                    </YearPickerScrollerLayout>
+                  </YearPickerScrollerContent>
                 </CalendarYearsScroller>
               </CalendarYears>
             </CalendarContent>
@@ -749,11 +743,11 @@ describe('Calendar', () => {
             <CalendarContent data-testid='content'>
               <CalendarYears data-testid='year-picker'>
                 <CalendarYearsScroller>
-                  <CalendarYearsScrollerContent>
-                    <CalendarYearsGrid>
+                  <YearPickerScrollerContent>
+                    <YearPickerScrollerLayout>
                       <MarkedYear />
-                    </CalendarYearsGrid>
-                  </CalendarYearsScrollerContent>
+                    </YearPickerScrollerLayout>
+                  </YearPickerScrollerContent>
                 </CalendarYearsScroller>
               </CalendarYears>
             </CalendarContent>
@@ -778,14 +772,14 @@ describe('Calendar', () => {
           </CalendarHeader>
           <CalendarContent data-testid='content'>
             <CalendarDays data-testid='day-picker'>
-              <CalendarWeeks>
+              <DayPickerLayout>
                 <LabeledDay />
-              </CalendarWeeks>
+              </DayPickerLayout>
             </CalendarDays>
             <CalendarYears data-testid='year-picker'>
-              <CalendarYearsGrid>
-                <CalendarYear />
-              </CalendarYearsGrid>
+              <YearPickerLayout>
+                <YearPickerCell />
+              </YearPickerLayout>
             </CalendarYears>
           </CalendarContent>
         </CalendarTest>
@@ -888,11 +882,11 @@ describe('Calendar', () => {
           <CalendarContent data-testid='content'>
             <CalendarDays data-testid='day-picker'>
               <CalendarDaysScroller>
-                <CalendarDaysScrollerContent>
-                  <CalendarWeeks>
+                <DayPickerScrollerContent>
+                  <DayPickerScrollerLayout>
                     <LabeledDay />
-                  </CalendarWeeks>
-                </CalendarDaysScrollerContent>
+                  </DayPickerScrollerLayout>
+                </DayPickerScrollerContent>
               </CalendarDaysScroller>
             </CalendarDays>
           </CalendarContent>
@@ -1009,11 +1003,11 @@ describe('Calendar', () => {
                     <CalendarWeekday />
                   </CalendarWeekdays>
                   <CalendarDaysScroller>
-                    <CalendarDaysScrollerContent>
-                      <CalendarWeeks>
+                    <DayPickerScrollerContent>
+                      <DayPickerScrollerLayout>
                         <LabeledDay />
-                      </CalendarWeeks>
-                    </CalendarDaysScrollerContent>
+                      </DayPickerScrollerLayout>
+                    </DayPickerScrollerContent>
                   </CalendarDaysScroller>
                 </CalendarDays>
               </CalendarContent>
@@ -1070,20 +1064,20 @@ describe('Calendar', () => {
                   <CalendarWeekday />
                 </CalendarWeekdays>
                 <CalendarDaysScroller>
-                  <CalendarDaysScrollerContent>
-                    <CalendarWeeks>
+                  <DayPickerScrollerContent>
+                    <DayPickerScrollerLayout>
                       <LabeledDay />
-                    </CalendarWeeks>
-                  </CalendarDaysScrollerContent>
+                    </DayPickerScrollerLayout>
+                  </DayPickerScrollerContent>
                 </CalendarDaysScroller>
               </CalendarDays>
               <CalendarYears data-testid='year-picker'>
                 <CalendarYearsScroller>
-                  <CalendarYearsScrollerContent>
-                    <CalendarYearsGrid>
-                      <CalendarYear />
-                    </CalendarYearsGrid>
-                  </CalendarYearsScrollerContent>
+                  <YearPickerScrollerContent>
+                    <YearPickerScrollerLayout>
+                      <YearPickerCell />
+                    </YearPickerScrollerLayout>
+                  </YearPickerScrollerContent>
                 </CalendarYearsScroller>
               </CalendarYears>
             </CalendarContent>
@@ -1193,11 +1187,11 @@ describe('Calendar', () => {
                     <CalendarWeekday />
                   </CalendarWeekdays>
                   <CalendarDaysScroller>
-                    <CalendarDaysScrollerContent>
-                      <CalendarWeeks>
+                    <DayPickerScrollerContent>
+                      <DayPickerScrollerLayout>
                         <LabeledDay />
-                      </CalendarWeeks>
-                    </CalendarDaysScrollerContent>
+                      </DayPickerScrollerLayout>
+                    </DayPickerScrollerContent>
                   </CalendarDaysScroller>
                 </CalendarDays>
               </CalendarContent>
@@ -1216,9 +1210,9 @@ describe('Calendar', () => {
             <CalendarTest defaultValue='2026-03-15' defaultView='month'>
               <CalendarContent>
                 <CalendarMonths aria-label='Months of 2026'>
-                  <CalendarMonthsGrid>
-                    <CalendarMonth />
-                  </CalendarMonthsGrid>
+                  <MonthPickerLayout>
+                    <MonthPickerCell />
+                  </MonthPickerLayout>
                 </CalendarMonths>
               </CalendarContent>
             </CalendarTest>
@@ -1233,11 +1227,11 @@ describe('Calendar', () => {
               <CalendarContent>
                 <CalendarYears aria-label='Years'>
                   <CalendarYearsScroller>
-                    <CalendarYearsScrollerContent>
-                      <CalendarYearsGrid>
-                        <CalendarYear />
-                      </CalendarYearsGrid>
-                    </CalendarYearsScrollerContent>
+                    <YearPickerScrollerContent>
+                      <YearPickerScrollerLayout>
+                        <YearPickerCell />
+                      </YearPickerScrollerLayout>
+                    </YearPickerScrollerContent>
                   </CalendarYearsScroller>
                 </CalendarYears>
               </CalendarContent>
@@ -1387,11 +1381,11 @@ describe('Calendar', () => {
           <CalendarContent data-testid='content'>
             <CalendarDays data-testid='day-picker'>
               <CalendarDaysScroller>
-                <CalendarDaysScrollerContent>
-                  <CalendarWeeks>
+                <DayPickerScrollerContent>
+                  <DayPickerScrollerLayout>
                     <LabeledDay />
-                  </CalendarWeeks>
-                </CalendarDaysScrollerContent>
+                  </DayPickerScrollerLayout>
+                </DayPickerScrollerContent>
               </CalendarDaysScroller>
             </CalendarDays>
           </CalendarContent>
@@ -1420,11 +1414,11 @@ describe('Calendar', () => {
             <CalendarContent>
               <CalendarDays>
                 <CalendarDaysScroller>
-                  <CalendarDaysScrollerContent>
-                    <CalendarWeeks>
+                  <DayPickerScrollerContent>
+                    <DayPickerScrollerLayout>
                       <LabeledDay />
-                    </CalendarWeeks>
-                  </CalendarDaysScrollerContent>
+                    </DayPickerScrollerLayout>
+                  </DayPickerScrollerContent>
                 </CalendarDaysScroller>
               </CalendarDays>
             </CalendarContent>
@@ -1510,7 +1504,7 @@ describe('Calendar', () => {
     let commits = 0;
 
     const CountedDay = () => {
-      const { date } = useCalendarDayContext();
+      const { date } = useDayPickerCellContext();
 
       return (
         <Profiler id={`day:${date}`} onRender={(id) => renders.set(id, (renders.get(id) ?? 0) + 1)}>
@@ -1521,13 +1515,13 @@ describe('Calendar', () => {
 
     const CountedMonth = () => (
       <Profiler id='month' onRender={(id) => renders.set(id, (renders.get(id) ?? 0) + 1)}>
-        <CalendarMonth />
+        <MonthPickerCell />
       </Profiler>
     );
 
     const CountedYear = () => (
       <Profiler id='year' onRender={(id) => renders.set(id, (renders.get(id) ?? 0) + 1)}>
-        <CalendarYear />
+        <YearPickerCell />
       </Profiler>
     );
 
@@ -1540,25 +1534,25 @@ describe('Calendar', () => {
         <CalendarContent data-testid='content'>
           <CalendarDays data-testid='day-picker'>
             <CalendarDaysScroller>
-              <CalendarDaysScrollerContent>
-                <CalendarWeeks>
+              <DayPickerScrollerContent>
+                <DayPickerScrollerLayout>
                   <CountedDay />
-                </CalendarWeeks>
-              </CalendarDaysScrollerContent>
+                </DayPickerScrollerLayout>
+              </DayPickerScrollerContent>
             </CalendarDaysScroller>
           </CalendarDays>
           <CalendarMonths>
-            <CalendarMonthsGrid>
+            <MonthPickerLayout>
               <CountedMonth />
-            </CalendarMonthsGrid>
+            </MonthPickerLayout>
           </CalendarMonths>
           <CalendarYears>
             <CalendarYearsScroller>
-              <CalendarYearsScrollerContent>
-                <CalendarYearsGrid>
+              <YearPickerScrollerContent>
+                <YearPickerScrollerLayout>
                   <CountedYear />
-                </CalendarYearsGrid>
-              </CalendarYearsScrollerContent>
+                </YearPickerScrollerLayout>
+              </YearPickerScrollerContent>
             </CalendarYearsScroller>
           </CalendarYears>
         </CalendarContent>

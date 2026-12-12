@@ -2,10 +2,8 @@ import { createCalendarSystem } from '@vega-ui/i18n';
 import {
   Calendar,
   CalendarContent,
-  CalendarDay,
   CalendarDays,
   CalendarDaysScroller,
-  CalendarDaysScrollerContent,
   CalendarHeader,
   CalendarHeading,
   CalendarMonthLabel,
@@ -13,8 +11,10 @@ import {
   CalendarPrevButton,
   CalendarWeekday,
   CalendarWeekdays,
-  CalendarWeeks,
   CalendarYearLabel,
+  DayPickerCell,
+  DayPickerScrollerContent,
+  DayPickerScrollerLayout,
   Icon,
   Text,
 } from '@vega-ui/react';
@@ -43,11 +43,11 @@ export default function OneDateInTwoCalendars() {
                 <CalendarWeekday />
               </CalendarWeekdays>
               <CalendarDaysScroller>
-                <CalendarDaysScrollerContent>
-                  <CalendarWeeks>
-                    <CalendarDay />
-                  </CalendarWeeks>
-                </CalendarDaysScrollerContent>
+                <DayPickerScrollerContent>
+                  <DayPickerScrollerLayout>
+                    <DayPickerCell />
+                  </DayPickerScrollerLayout>
+                </DayPickerScrollerContent>
               </CalendarDaysScroller>
             </CalendarDays>
           </CalendarContent>
@@ -66,11 +66,11 @@ export default function OneDateInTwoCalendars() {
                 <CalendarWeekday />
               </CalendarWeekdays>
               <CalendarDaysScroller>
-                <CalendarDaysScrollerContent>
-                  <CalendarWeeks>
-                    <CalendarDay />
-                  </CalendarWeeks>
-                </CalendarDaysScrollerContent>
+                <DayPickerScrollerContent>
+                  <DayPickerScrollerLayout>
+                    <DayPickerCell />
+                  </DayPickerScrollerLayout>
+                </DayPickerScrollerContent>
               </CalendarDaysScroller>
             </CalendarDays>
           </CalendarContent>

@@ -403,22 +403,6 @@
     "en": "Controlled visible view: 'day' — the base view: the days of the visible month (`CalendarDays`),. or the months of the visible year with `granularity=\"month\"` 'month' — the months of the visible year (`CalendarMonths`); 'year' — pages of years (`CalendarYears`)",
     "ru": "Контролируемый видимый вид: 'day' — базовый вид: дни видимого месяца (`CalendarDays`) или месяцы видимого года при `granularity=\"month\"`; 'month' — месяцы видимого года (`CalendarMonths`); 'year' — страницы годов (`CalendarYears`)"
   },
-  "CalendarDay.disabled": {
-    "en": "Marks the day as disabled with `aria-disabled`: it cannot be selected, and the keyboard skips it like a date of `disabledDates`.",
-    "ru": "Помечает день как отключённый атрибутом `aria-disabled`: его нельзя выбрать, и клавиатура пропускает его, как дату из `disabledDates`."
-  },
-  "CalendarDay.ref": {
-    "en": "External ref to the cell root element, merged with the internal registration ref.",
-    "ru": "Внешний ref на корневой элемент ячейки, объединяется с внутренним ref регистрации."
-  },
-  "CalendarDay.size": {
-    "en": "Controls the item’s visual size. Defaults to the size of the DayPicker.",
-    "ru": "Управляет визуальным размером элемента. По умолчанию — размер DayPicker."
-  },
-  "CalendarDay.variant": {
-    "en": "Color of the selected item. Defaults to the variant of the DayPicker.",
-    "ru": "Цвет выбранного элемента. По умолчанию — вариант DayPicker."
-  },
   "CalendarDaysScroller.defaultIndex": {
     "en": "Initial index of the item to snap to on mount.",
     "ru": "Начальный индекс элемента, к которому выполняется привязка при монтировании."
@@ -463,61 +447,21 @@
     "en": "Starting index used to generate the initial sequence of pages. Acts as the logical origin for the sliding index window.",
     "ru": "Начальный индекс для генерации исходной последовательности страниц. Служит логической точкой отсчёта для скользящего окна индексов."
   },
-  "CalendarDaysScrollerContent.asChild": {
-    "en": "Render the content as a child (via `Slot`) instead of a native `<div>`. Keeps attributes/refs bound to the passed child element.",
-    "ru": "Рендерит содержимое как дочерний элемент (через `Slot`) вместо нативного `<div>`. Атрибуты и ref остаются привязанными к переданному дочернему элементу."
-  },
-  "CalendarDaysScrollerContent.ref": {
-    "en": "External ref to the item's root element. Merged with the ref that registers the item with the scroller under its `index`.",
-    "ru": "Внешний ref на корневой элемент элемента. Объединяется с ref, который регистрирует элемент в прокрутке под его `index`."
-  },
   "CalendarHeading.as": {
     "en": "The heading tag to render, so the calendar fits the outline of the page, like `as` of `Heading`.",
     "ru": "Тег заголовка, чтобы календарь вписывался в структуру заголовков страницы, как `as` у `Heading`."
-  },
-  "CalendarMonth.disabled": {
-    "en": "Marks the month as disabled with `aria-disabled`: it cannot be selected, and the keyboard skips it like a date of `disabledDates`.",
-    "ru": "Помечает месяц как отключённый атрибутом `aria-disabled`: его нельзя выбрать, и клавиатура пропускает его, как дату из `disabledDates`."
-  },
-  "CalendarMonth.ref": {
-    "en": "External ref to the cell root element, merged with the internal registration ref.",
-    "ru": "Внешний ref на корневой элемент ячейки, объединяется с внутренним ref регистрации."
-  },
-  "CalendarMonth.size": {
-    "en": "Controls the item’s visual size. Defaults to the size of the MonthPicker.",
-    "ru": "Управляет визуальным размером элемента. По умолчанию — размер MonthPicker."
-  },
-  "CalendarMonth.variant": {
-    "en": "Color of the selected item. Defaults to the variant of the MonthPicker.",
-    "ru": "Цвет выбранного элемента. По умолчанию — вариант MonthPicker."
   },
   "CalendarMonthLabel.format": {
     "en": "Month display format (from `Intl.DateTimeFormatOptions`). Defines how the month name should appear. Possible values: \"long\" → January (default); \"short\" → Jan; \"narrow\" → J",
     "ru": "Формат отображения месяца (из `Intl.DateTimeFormatOptions`). Определяет, как выглядит название месяца. Возможные значения: \"long\" → January (по умолчанию); \"short\" → Jan; \"narrow\" → J"
   },
   "CalendarMonths.children": {
-    "en": "Content of the month grid, usually `CalendarMonthsGrid`.",
-    "ru": "Содержимое сетки месяцев, обычно `CalendarMonthsGrid`."
+    "en": "Content of the month grid, usually `MonthPickerLayout`.",
+    "ru": "Содержимое сетки месяцев, обычно `MonthPickerLayout`."
   },
   "CalendarMonths.ref": {
     "en": "Ref to the month grid element.",
     "ru": "Ref на элемент сетки месяцев."
-  },
-  "CalendarMonthsGrid.asChild": {
-    "en": "When `true`, renders the child element instead of a `<div>`, merging the props, for example a `<tbody>`.",
-    "ru": "Если `true`, отрисовывает дочерний элемент вместо `<div>` и объединяет с ним пропсы, например `<tbody>`."
-  },
-  "CalendarMonthsGrid.children": {
-    "en": "Template of a month cell, rendered once for every month of the year. Read the month with `useMonthPickerCellContext()`; usually `<MonthPickerCell />`.",
-    "ru": "Шаблон ячейки месяца, рендерится один раз для каждого месяца года. Месяц читается через `useMonthPickerCellContext()`; обычно `<MonthPickerCell />`."
-  },
-  "CalendarMonthsGrid.cols": {
-    "en": "Number of columns; rows are added as needed for all months of the year.",
-    "ru": "Количество столбцов; строки добавляются по мере необходимости, чтобы вместить все месяцы года."
-  },
-  "CalendarMonthsGrid.format": {
-    "en": "Month display format (from `Intl.DateTimeFormatOptions`).",
-    "ru": "Формат отображения месяца (из `Intl.DateTimeFormatOptions`)."
   },
   "CalendarNextButton.appearance": {
     "en": "Adjusts the button's structural appearance (background, border, etc.).",
@@ -651,61 +595,17 @@
     "en": "Format of the weekday names (`Intl.DateTimeFormat` `weekday`).",
     "ru": "Формат названий дней недели (`Intl.DateTimeFormat` `weekday`)."
   },
-  "CalendarWeeks.asChild": {
-    "en": "When `true`, renders the child element instead of a `<div>`, merging the props, for example a `<tbody>`.",
-    "ru": "Если `true`, отрисовывает дочерний элемент вместо `<div>` и объединяет с ним пропсы, например `<tbody>`."
-  },
-  "CalendarWeeks.children": {
-    "en": "Template of a day cell, rendered once for every day of the month. Read the day with `useCalendarDayContext()`; usually `<CalendarDay />`.",
-    "ru": "Шаблон ячейки дня, рендерится по одному разу на каждый день месяца. День читается через `useCalendarDayContext()`; обычно это `<CalendarDay />`."
-  },
-  "CalendarWeeks.format": {
-    "en": "Format of the day numbers (`Intl.DateTimeFormat` `day`).",
-    "ru": "Формат номеров дней (`Intl.DateTimeFormat` `day`)."
-  },
-  "CalendarWeeks.includeOverflowDays": {
-    "en": "Whether days of the previous and next months fill the empty cells, as days that are selected like any day and marked with `data-outside-month`. Without them the empty cells have `data-empty`.",
-    "ru": "Заполняют ли дни предыдущего и следующего месяцев пустые ячейки — как дни, которые выбираются, как любые дни, и помечены `data-outside-month`. Без них у пустых ячеек `data-empty`."
-  },
-  "CalendarYear.disabled": {
-    "en": "Marks the year as disabled with `aria-disabled`: it cannot be selected, and the keyboard skips it like a date of `disabledDates`.",
-    "ru": "Помечает год как отключённый атрибутом `aria-disabled`: его нельзя выбрать, и клавиатура пропускает его, как дату из `disabledDates`."
-  },
-  "CalendarYear.ref": {
-    "en": "External ref to the cell root element, merged with the internal registration ref.",
-    "ru": "Внешний ref на корневой элемент ячейки, объединяется с внутренним ref регистрации."
-  },
-  "CalendarYear.size": {
-    "en": "Controls the item’s visual size. Defaults to the size of the YearPicker.",
-    "ru": "Управляет визуальным размером элемента. По умолчанию — размер YearPicker."
-  },
-  "CalendarYear.variant": {
-    "en": "Color of the selected item. Defaults to the variant of the YearPicker.",
-    "ru": "Цвет выбранного элемента. По умолчанию — вариант YearPicker."
-  },
   "CalendarYearLabel.format": {
     "en": "Format of the displayed year (from `Intl.DateTimeFormatOptions`). Possible values: \"numeric\" → 2026; \"2-digit\" → 26",
     "ru": "Формат отображаемого года (из `Intl.DateTimeFormatOptions`). Возможные значения: \"numeric\" → 2026; \"2-digit\" → 26"
   },
   "CalendarYears.children": {
-    "en": "Content of the year grid: `CalendarYearsGrid`, or `CalendarYearsScroller` with pages of it.",
-    "ru": "Содержимое сетки лет: `CalendarYearsGrid` или `CalendarYearsScroller` с её страницами."
+    "en": "Content of the year grid: `YearPickerLayout`, or `CalendarYearsScroller` with pages of `YearPickerScrollerLayout`.",
+    "ru": "Содержимое сетки лет: `YearPickerLayout` или `CalendarYearsScroller` со страницами `YearPickerScrollerLayout`."
   },
   "CalendarYears.ref": {
     "en": "Ref to the year grid element.",
     "ru": "Ref на элемент сетки годов."
-  },
-  "CalendarYearsGrid.asChild": {
-    "en": "When `true`, renders the child element instead of a `<div>`, merging the props, for example a `<tbody>`.",
-    "ru": "Если `true`, отрисовывает дочерний элемент вместо `<div>` и объединяет с ним пропсы, например `<tbody>`."
-  },
-  "CalendarYearsGrid.children": {
-    "en": "Template of a year cell, rendered once for every year of the page. Read the year with `useYearPickerCellContext()`; usually `<YearPickerCell />`.",
-    "ru": "Шаблон ячейки года, рендерится один раз для каждого года страницы. Год читается через `useYearPickerCellContext()`; обычно `<YearPickerCell />`."
-  },
-  "CalendarYearsGrid.format": {
-    "en": "Year display format (from `Intl.DateTimeFormatOptions`).",
-    "ru": "Формат отображения года (из `Intl.DateTimeFormatOptions`)."
   },
   "CalendarYearsScroller.defaultIndex": {
     "en": "Initial index of the item to snap to on mount.",
@@ -750,14 +650,6 @@
   "CalendarYearsScroller.start": {
     "en": "Starting index used to generate the initial sequence of pages. Acts as the logical origin for the sliding index window.",
     "ru": "Начальный индекс для генерации исходной последовательности страниц. Служит логической точкой отсчёта для скользящего окна индексов."
-  },
-  "CalendarYearsScrollerContent.asChild": {
-    "en": "Render the content as a child (via `Slot`) instead of a native `<div>`. Keeps attributes/refs bound to the passed child element.",
-    "ru": "Рендерит содержимое как дочерний элемент (через `Slot`) вместо нативного `<div>`. Атрибуты и ref остаются привязанными к переданному дочернему элементу."
-  },
-  "CalendarYearsScrollerContent.ref": {
-    "en": "External ref to the item's root element. Merged with the ref that registers the item with the scroller under its `index`.",
-    "ru": "Внешний ref на корневой элемент элемента. Объединяется с ref, который регистрирует элемент в прокрутке под его `index`."
   },
   "Card.appearance": {
     "en": "Defines the visual style of the card's surface. Controls background and border visibility.",
@@ -5262,18 +5154,6 @@
   "DayPickerItem.outsideMonth": {
     "en": "Marks the day as a day of another month, shown to fill the rows of the month, with `data-outside-month`. A click selects it like any day and moves the focus to it in its own month; the keyboard and the tab stop never land on it, so a day shown in two months is reached in the month it belongs to.",
     "ru": "Помечает день как день другого месяца, показанный, чтобы заполнить строки месяца, атрибутом `data-outside-month`. Щелчок выбирает его, как любой день, и переносит на него фокус в его собственном месяце; клавиатура и точка табуляции на него никогда не попадают, поэтому день, показанный в двух месяцах, достижим в том месяце, которому принадлежит."
-  },
-  "CalendarMonthsGrid.ref": {
-    "en": "Ref to the row group element.",
-    "ru": "Ref на элемент группы строк."
-  },
-  "CalendarWeeks.ref": {
-    "en": "Ref to the row group element.",
-    "ru": "Ref на элемент группы строк."
-  },
-  "CalendarYearsGrid.ref": {
-    "en": "Ref to the row group element.",
-    "ru": "Ref на элемент группы строк."
   },
   "DayPickerLayout.ref": {
     "en": "Ref to the row group element.",

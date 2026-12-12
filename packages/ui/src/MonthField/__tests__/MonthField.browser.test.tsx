@@ -10,19 +10,16 @@ import {
   CalendarContent,
   CalendarHeader,
   CalendarHeading,
-  CalendarMonth,
   CalendarMonths,
-  CalendarMonthsGrid,
   CalendarNextButton,
   CalendarPrevButton,
   CalendarViewButton,
-  CalendarYear,
   CalendarYearLabel,
   CalendarYears,
-  CalendarYearsGrid,
   CalendarYearsScroller,
-  CalendarYearsScrollerContent,
 } from '../../Calendar';
+import { MonthPickerCell, MonthPickerLayout } from '../../MonthPicker';
+import { YearPickerCell, YearPickerScrollerLayout, YearPickerScrollerContent } from '../../YearPicker';
 
 afterEach(cleanup);
 
@@ -51,17 +48,17 @@ const MonthFieldTest: FC<Partial<MonthFieldProps>> = (props) => (
             </CalendarHeader>
             <CalendarContent>
               <CalendarMonths>
-                <CalendarMonthsGrid>
-                  <CalendarMonth />
-                </CalendarMonthsGrid>
+                <MonthPickerLayout>
+                  <MonthPickerCell />
+                </MonthPickerLayout>
               </CalendarMonths>
               <CalendarYears>
                 <CalendarYearsScroller>
-                  <CalendarYearsScrollerContent>
-                    <CalendarYearsGrid>
-                      <CalendarYear />
-                    </CalendarYearsGrid>
-                  </CalendarYearsScrollerContent>
+                  <YearPickerScrollerContent>
+                    <YearPickerScrollerLayout>
+                      <YearPickerCell />
+                    </YearPickerScrollerLayout>
+                  </YearPickerScrollerContent>
                 </CalendarYearsScroller>
               </CalendarYears>
             </CalendarContent>

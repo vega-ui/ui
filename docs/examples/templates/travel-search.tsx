@@ -3,28 +3,20 @@ import {
   Badge,
   Button,
   CalendarContent,
-  CalendarDay,
   CalendarDays,
   CalendarDaysScroller,
-  CalendarDaysScrollerContent,
   CalendarHeader,
   CalendarHeading,
-  CalendarMonth,
   CalendarMonthLabel,
   CalendarMonths,
-  CalendarMonthsGrid,
   CalendarNextButton,
   CalendarPrevButton,
   CalendarViewButton,
   CalendarWeekday,
   CalendarWeekdays,
-  CalendarWeeks,
-  CalendarYear,
   CalendarYearLabel,
   CalendarYears,
-  CalendarYearsGrid,
   CalendarYearsScroller,
-  CalendarYearsScrollerContent,
   Card,
   Checkbox,
   CheckboxCheckedIcon,
@@ -34,12 +26,17 @@ import {
   DateRangeFieldCalendar,
   DateRangeFieldInput,
   DateRangeFieldTrigger,
+  DayPickerCell,
+  DayPickerScrollerContent,
+  DayPickerScrollerLayout,
   Fieldset,
   FieldsetLegend,
   Heading,
   HelperText,
   Icon,
   Label,
+  MonthPickerCell,
+  MonthPickerLayout,
   NumberField,
   NumberFieldDecrementButton,
   NumberFieldIncrementButton,
@@ -73,6 +70,9 @@ import {
   TextField,
   TextFieldInput,
   VisuallyHidden,
+  YearPickerCell,
+  YearPickerScrollerContent,
+  YearPickerScrollerLayout,
 } from '@vega-ui/react';
 import { ArrowRightIcon, CalendarIcon, CheckIcon, ChevronDownIcon, ChevronLeftIcon, ChevronRightIcon, MapPinIcon, MinusIcon, PlaneIcon, PlusIcon, SlidersHorizontalIcon, UsersIcon, XIcon } from '@vega-ui/icons';
 import './travel-search.css';
@@ -539,25 +539,25 @@ export default function TravelSearch() {
                             <CalendarWeekday />
                           </CalendarWeekdays>
                           <CalendarDaysScroller>
-                            <CalendarDaysScrollerContent>
-                              <CalendarWeeks>
-                                <CalendarDay />
-                              </CalendarWeeks>
-                            </CalendarDaysScrollerContent>
+                            <DayPickerScrollerContent>
+                              <DayPickerScrollerLayout>
+                                <DayPickerCell />
+                              </DayPickerScrollerLayout>
+                            </DayPickerScrollerContent>
                           </CalendarDaysScroller>
                         </CalendarDays>
                         <CalendarMonths>
-                          <CalendarMonthsGrid>
-                            <CalendarMonth />
-                          </CalendarMonthsGrid>
+                          <MonthPickerLayout>
+                            <MonthPickerCell />
+                          </MonthPickerLayout>
                         </CalendarMonths>
                         <CalendarYears>
                           <CalendarYearsScroller>
-                            <CalendarYearsScrollerContent>
-                              <CalendarYearsGrid>
-                                <CalendarYear />
-                              </CalendarYearsGrid>
-                            </CalendarYearsScrollerContent>
+                            <YearPickerScrollerContent>
+                              <YearPickerScrollerLayout>
+                                <YearPickerCell />
+                              </YearPickerScrollerLayout>
+                            </YearPickerScrollerContent>
                           </CalendarYearsScroller>
                         </CalendarYears>
                       </CalendarContent>

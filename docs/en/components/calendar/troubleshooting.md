@@ -27,16 +27,16 @@ Users can still navigate to or interact with dates that should be unavailable.
 
 ### Likely Cause
 
-A custom day template renders its own element instead of `CalendarDay`, so the disabled state and the keyboard skipping of disabled days are lost, and days of other months lose their `data-outside-month` mark and reach the keyboard.
+A custom day template renders its own element instead of `DayPickerCell`, so the disabled state and the keyboard skipping of disabled days are lost, and days of other months lose their `data-outside-month` mark and reach the keyboard.
 
 ### How To Verify
 
-- compare the custom template with a plain `<CalendarDay />`
+- compare the custom template with a plain `<DayPickerCell />`
 - test both pointer and keyboard interaction
 
 ### Fix
 
-- render the custom content inside `CalendarDay`, which keeps the disabled state and the keyboard skipping
+- render the custom content inside `DayPickerCell`, which keeps the disabled state and the keyboard skipping
 
 ## Custom Calendar Content Breaks Navigation
 

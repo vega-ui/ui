@@ -1,32 +1,32 @@
 import {
   Calendar,
   CalendarContent,
-  CalendarDay,
   CalendarDays,
   CalendarDaysScroller,
-  CalendarDaysScrollerContent,
   CalendarHeader,
   CalendarHeading,
-  CalendarMonth,
   CalendarMonthLabel,
   CalendarMonths,
-  CalendarMonthsGrid,
   CalendarNextButton,
   CalendarPrevButton,
   CalendarViewButton,
   CalendarWeekday,
   CalendarWeekdays,
-  CalendarWeeks,
-  CalendarYear,
   CalendarYearLabel,
   CalendarYears,
-  CalendarYearsGrid,
   CalendarYearsScroller,
-  CalendarYearsScrollerContent,
+  DayPickerCell,
+  DayPickerScrollerContent,
+  DayPickerScrollerLayout,
   Icon,
-  useCalendarMonthContext,
+  MonthPickerCell,
+  MonthPickerLayout,
+  YearPickerCell,
+  YearPickerScrollerContent,
+  YearPickerScrollerLayout,
   useCalendarWeekdayContext,
-  useCalendarYearContext,
+  useMonthPickerCellContext,
+  useYearPickerCellContext,
 } from '@vega-ui/react';
 import { ChevronLeftIcon, ChevronRightIcon } from '@vega-ui/icons';
 
@@ -47,21 +47,21 @@ function Weekday() {
 }
 
 function QuarterMonth() {
-  const { label, fields } = useCalendarMonthContext();
+  const { label, fields } = useMonthPickerCellContext();
 
-  if (!fields) return <CalendarMonth />;
+  if (!fields) return <MonthPickerCell />;
 
   const quarter = Math.ceil(fields.month / 3);
 
-  return <CalendarMonth aria-label={`${label}, quarter ${quarter}`}>{label} · Q{quarter}</CalendarMonth>;
+  return <MonthPickerCell aria-label={`${label}, quarter ${quarter}`}>{label} · Q{quarter}</MonthPickerCell>;
 }
 
 function LeapYear() {
-  const { label, fields } = useCalendarYearContext();
+  const { label, fields } = useYearPickerCellContext();
 
-  if (!fields || !isLeapYear(fields.year)) return <CalendarYear />;
+  if (!fields || !isLeapYear(fields.year)) return <YearPickerCell />;
 
-  return <CalendarYear aria-label={`${label}, leap year`} style={{ fontWeight: 700 }}>{label}*</CalendarYear>;
+  return <YearPickerCell aria-label={`${label}, leap year`} style={{ fontWeight: 700 }}>{label}*</YearPickerCell>;
 }
 
 export default function WeekdayMonthYearTemplates() {
@@ -81,25 +81,25 @@ export default function WeekdayMonthYearTemplates() {
             <Weekday />
           </CalendarWeekdays>
           <CalendarDaysScroller>
-            <CalendarDaysScrollerContent>
-              <CalendarWeeks>
-                <CalendarDay />
-              </CalendarWeeks>
-            </CalendarDaysScrollerContent>
+            <DayPickerScrollerContent>
+              <DayPickerScrollerLayout>
+                <DayPickerCell />
+              </DayPickerScrollerLayout>
+            </DayPickerScrollerContent>
           </CalendarDaysScroller>
         </CalendarDays>
         <CalendarMonths aria-label='Months'>
-          <CalendarMonthsGrid format='short'>
+          <MonthPickerLayout format='short'>
             <QuarterMonth />
-          </CalendarMonthsGrid>
+          </MonthPickerLayout>
         </CalendarMonths>
         <CalendarYears aria-label='Years'>
           <CalendarYearsScroller>
-            <CalendarYearsScrollerContent>
-              <CalendarYearsGrid>
+            <YearPickerScrollerContent>
+              <YearPickerScrollerLayout>
                 <LeapYear />
-              </CalendarYearsGrid>
-            </CalendarYearsScrollerContent>
+              </YearPickerScrollerLayout>
+            </YearPickerScrollerContent>
           </CalendarYearsScroller>
         </CalendarYears>
       </CalendarContent>

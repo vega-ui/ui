@@ -41,31 +41,31 @@ Main content wrapper for the views.
 
 ### `CalendarDays`
 
-Day view. Its children are `CalendarWeekdays` and `CalendarWeeks`, or `CalendarDaysScroller` with pages of `CalendarWeeks`. It stays mounted (inert) while the month or year view is open, so the calendar keeps its size.
+Day view, a `DayPicker` that takes its state from the root. Its children are `CalendarWeekdays` and `DayPickerLayout`, or `CalendarDaysScroller` with pages of `DayPickerScrollerLayout`. It stays mounted (inert) while the month or year view is open, so the calendar keeps its size.
 
 ### `CalendarWeekdays`
 
 Row of weekday names in the locale of the root, starting on the first day of its week. Prop: `format` (`'long' | 'short' | 'narrow'`, default `'short'`). Its required children are the template of a weekday, usually `<CalendarWeekday />`; read the weekday with `useCalendarWeekdayContext()`.
 
-### `CalendarDaysScroller` / `CalendarDaysScrollerContent`
+### `CalendarDaysScroller`
 
-Optional swiping between months: the scroller holds a `CalendarDaysScrollerContent` per month, and swiping to a month moves the focused day to the same day there. The previous and next buttons scroll it. Prop of the scroller: `onChangePeriod`. Without the scroller the days show only the month of the focused day and the buttons switch it at once.
+Optional swiping between months: the scroller holds a `DayPickerScrollerContent` per month, and swiping to a month moves the focused day to the same day there. The previous and next buttons scroll it. Prop of the scroller: `onChangePeriod`. Without the scroller the days show only the month of the focused day and the buttons switch it at once.
 
-### `CalendarWeeks`
+### Day grid
 
-Day grid of a month, week by week: inside `CalendarDaysScrollerContent` the month of the page, right in `CalendarDays` the month of the focused day. Props: `format`, `includeOverflowDays`. The days of other months that `includeOverflowDays` adds have `data-outside-month` and are selected like any day; without it the empty cells have `data-empty`.
+`DayPickerLayout` right in `CalendarDays` shows the month of the focused day; `DayPickerScrollerLayout` inside `DayPickerScrollerContent` shows the month of the page. Props: `format`, `includeOverflowDays`. The days of other months that `includeOverflowDays` adds have `data-outside-month` and are selected like any day; without it the empty cells have `data-empty`.
 
-### `CalendarMonths` / `CalendarMonthsGrid`
+### `CalendarMonths`
 
-Month view: the months of the year of the focused day, 12 or 13 depending on the calendar system. Mounted while the view is open and until its exit transition ends. `CalendarMonthsGrid` lays them out; props: `cols`, `format`.
+Month view, a `MonthPicker` that takes its state from the root: the months of the year of the focused day, 12 or 13 depending on the calendar system. Mounted while the view is open and until its exit transition ends. `MonthPickerLayout` lays them out; props: `cols`, `format`.
 
-### `CalendarYears` / `CalendarYearsScroller` / `CalendarYearsScrollerContent` / `CalendarYearsGrid`
+### `CalendarYears` / `CalendarYearsScroller`
 
-Year view: pages of 12 years. Mounted while the view is open and until its exit transition ends. `CalendarYearsGrid` lays out a page (prop: `format`); inside `CalendarYearsScroller` and `CalendarYearsScrollerContent` the pages are swipeable, right in `CalendarYears` it shows the page of the focused year and the buttons switch pages at once.
+Year view, a `YearPicker` that takes its state from the root: pages of 12 years. Mounted while the view is open and until its exit transition ends. `YearPickerLayout` right in `CalendarYears` shows the page of the focused year and the buttons switch pages at once; `YearPickerScrollerLayout` inside `CalendarYearsScroller` and `YearPickerScrollerContent` makes the pages swipeable. Prop of both layouts: `format`.
 
-### `CalendarDay` / `CalendarMonth` / `CalendarYear`
+### Cell templates
 
-Cell templates. Children of `CalendarWeeks`, `CalendarMonthsGrid`, and `CalendarYearsGrid` are required and rendered once per cell inside a cell context; usually `<CalendarDay />`, `<CalendarMonth />`, or `<CalendarYear />`, which shows the formatted label. Read the cell with `useCalendarDayContext()`, `useCalendarMonthContext()`, or `useCalendarYearContext()`.
+Children of the day, month, and year layouts are required and rendered once per cell inside a cell context; usually `<DayPickerCell />`, `<MonthPickerCell />`, or `<YearPickerCell />`, which shows the formatted label. Read the cell with `useDayPickerCellContext()`, `useMonthPickerCellContext()`, or `useYearPickerCellContext()`.
 
 ## Composition Order
 
@@ -85,10 +85,8 @@ The month and year views are optional. A day-only calendar keeps `CalendarDays` 
 import {
   Calendar,
   CalendarContent,
-  CalendarDay,
   CalendarDays,
   CalendarDaysScroller,
-  CalendarDaysScrollerContent,
   CalendarHeader,
   CalendarHeading,
   CalendarMonthLabel,
@@ -96,8 +94,10 @@ import {
   CalendarPrevButton,
   CalendarWeekday,
   CalendarWeekdays,
-  CalendarWeeks,
   CalendarYearLabel,
+  DayPickerCell,
+  DayPickerScrollerContent,
+  DayPickerScrollerLayout,
   Icon,
   Text,
 } from '@vega-ui/react';
@@ -121,11 +121,11 @@ export default function ValidCompositionPatterns() {
             <CalendarWeekday />
           </CalendarWeekdays>
           <CalendarDaysScroller>
-            <CalendarDaysScrollerContent>
-              <CalendarWeeks>
-                <CalendarDay />
-              </CalendarWeeks>
-            </CalendarDaysScrollerContent>
+            <DayPickerScrollerContent>
+              <DayPickerScrollerLayout>
+                <DayPickerCell />
+              </DayPickerScrollerLayout>
+            </DayPickerScrollerContent>
           </CalendarDaysScroller>
         </CalendarDays>
       </CalendarContent>
@@ -141,9 +141,9 @@ export default function ValidCompositionPatterns() {
 
 The views and cell templates rely on root context. Moving them outside `Calendar` breaks coordination.
 
-### Custom cell templates without `CalendarDay`
+### Custom cell templates without `DayPickerCell`
 
-A template must render `CalendarDay` (or `CalendarMonth`, `CalendarYear`) as the cell; content goes inside it. Without it the grid loses selection, focus, and disabled states.
+A template must render `DayPickerCell` (or `MonthPickerCell`, `YearPickerCell`) as the cell; content goes inside it. Without it the grid loses selection, focus, and disabled states.
 
 ### Treating day, month, and year views as isolated widgets
 

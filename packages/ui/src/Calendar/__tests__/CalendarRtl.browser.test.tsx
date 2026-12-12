@@ -12,31 +12,28 @@ import {
   CalendarPrevButton,
   CalendarViewButton,
   CalendarHeading,
-  CalendarWeekdays, CalendarWeekday,
-  CalendarDay,
-  CalendarWeeks,
+  CalendarWeekdays,
+  CalendarWeekday,
   CalendarDaysScroller,
-  CalendarDaysScrollerContent,
-  CalendarYear,
   CalendarYears,
   CalendarYearsScroller,
-  CalendarYearsScrollerContent,
-  CalendarYearsGrid,
 } from '../components';
-import { useCalendarContext, useCalendarDayContext } from '../contexts';
+import { useCalendarContext } from '../contexts';
 import { formatCalendarDate, gregorianCalendar } from '@vega-ui/i18n';
+import { DayPickerCell, DayPickerScrollerLayout, DayPickerScrollerContent, useDayPickerCellContext } from '../../DayPicker';
+import { YearPickerCell, YearPickerScrollerContent, YearPickerScrollerLayout } from '../../YearPicker';
 
 afterEach(cleanup);
 
 const LOCALE = 'ar-EG';
 
 const LabeledDay = () => {
-  const { date } = useCalendarDayContext();
+  const { date } = useDayPickerCellContext();
   const { locale, calendar } = useCalendarContext();
 
-  if (date === undefined) return <CalendarDay />;
+  if (date === undefined) return <DayPickerCell />;
 
-  return <CalendarDay aria-label={formatCalendarDate(calendar, date, locale, { dateStyle: 'full' })} />;
+  return <DayPickerCell aria-label={formatCalendarDate(calendar, date, locale, { dateStyle: 'full' })} />;
 };
 
 const nextFrame = () => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
@@ -57,20 +54,20 @@ const RtlCalendar = (props: ComponentProps<typeof Calendar>) => (
             <CalendarWeekday />
           </CalendarWeekdays>
           <CalendarDaysScroller>
-            <CalendarDaysScrollerContent>
-              <CalendarWeeks>
+            <DayPickerScrollerContent>
+              <DayPickerScrollerLayout>
                 <LabeledDay />
-              </CalendarWeeks>
-            </CalendarDaysScrollerContent>
+              </DayPickerScrollerLayout>
+            </DayPickerScrollerContent>
           </CalendarDaysScroller>
         </CalendarDays>
         <CalendarYears data-testid='year-picker'>
           <CalendarYearsScroller>
-            <CalendarYearsScrollerContent>
-              <CalendarYearsGrid>
-                <CalendarYear />
-              </CalendarYearsGrid>
-            </CalendarYearsScrollerContent>
+            <YearPickerScrollerContent>
+              <YearPickerScrollerLayout>
+                <YearPickerCell />
+              </YearPickerScrollerLayout>
+            </YearPickerScrollerContent>
           </CalendarYearsScroller>
         </CalendarYears>
       </CalendarContent>

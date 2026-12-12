@@ -14,8 +14,8 @@ export interface CalendarYearsProps extends Omit<HTMLAttributes<HTMLDivElement>,
   ref?: Ref<HTMLDivElement>
 
   /**
-   * Content of the year grid: `CalendarYearsGrid`, or `CalendarYearsScroller`
-   * with pages of it.
+   * Content of the year grid: `YearPickerLayout`, or `CalendarYearsScroller`
+   * with pages of `YearPickerScrollerLayout`.
    */
   children: ReactNode
 }
