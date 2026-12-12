@@ -2,13 +2,20 @@ import { describe, expect, it } from 'vitest';
 import { getMeterState } from '../getMeterState';
 
 describe('getMeterState', () => {
-  it('has no state without optimum', () => {
+  it('has no state without optimum, low and high', () => {
     expect(getMeterState({ value: 50, min: 0, max: 100 })).toBeNull();
   });
 
-  it('is good inside the optimum region and bad outside it', () => {
+  it('is good inside the optimum region and suboptimal on either side of it, like a native meter', () => {
     expect(getMeterState({ value: 50, min: 0, max: 100, low: 30, high: 70, optimum: 50 })).toBe('good');
-    expect(getMeterState({ value: 80, min: 0, max: 100, low: 30, high: 70, optimum: 50 })).toBe('bad');
+    expect(getMeterState({ value: 80, min: 0, max: 100, low: 30, high: 70, optimum: 50 })).toBe('warn');
+    expect(getMeterState({ value: 20, min: 0, max: 100, low: 30, high: 70, optimum: 50 })).toBe('warn');
+  });
+
+  it('takes the middle of the range as the optimum when only low or high is given, like a native meter', () => {
+    expect(getMeterState({ value: 50, min: 0, max: 100, low: 30, high: 70 })).toBe('good');
+    expect(getMeterState({ value: 10, min: 0, max: 100, low: 30 })).toBe('warn');
+    expect(getMeterState({ value: 90, min: 0, max: 100, high: 70 })).toBe('warn');
   });
 
   it('grades from good to bad away from a low optimum', () => {

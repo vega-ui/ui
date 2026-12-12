@@ -2492,12 +2492,12 @@
     "ru": "Ref, передаваемый элементу триггера."
   },
   "Meter.high": {
-    "en": "The upper threshold for suboptimal values. If the value is above this, it may be considered \"bad\" (if optimum is low).",
-    "ru": "Верхний порог неоптимальных значений. Значение выше него может считаться «плохим» (если optimum низкий)."
+    "en": "The lower bound of the high region, like the `high` of a native `<meter>`.",
+    "ru": "Нижняя граница верхней области, как `high` нативного `<meter>`."
   },
   "Meter.low": {
-    "en": "The lower threshold for suboptimal values. If the value is below this, it may be considered \"bad\".",
-    "ru": "Нижний порог неоптимальных значений. Значение ниже него может считаться «плохим»."
+    "en": "The upper bound of the low region, like the `low` of a native `<meter>`.",
+    "ru": "Верхняя граница нижней области, как `low` нативного `<meter>`."
   },
   "Meter.max": {
     "en": "Maximum possible value of the meter. Default is 1.",
@@ -2508,8 +2508,8 @@
     "ru": "Минимально возможное значение индикатора. По умолчанию 0."
   },
   "Meter.optimum": {
-    "en": "The \"optimal\" value for the meter. Used to determine which region (low, high, optimum) is preferred.",
-    "ru": "«Оптимальное» значение индикатора. Определяет, какая область (low, high, optimum) предпочтительна."
+    "en": "The optimal value, like the `optimum` of a native `<meter>`: the region of `low` and `high` it falls in is good, the next one warn and the far one bad; with an optimum between `low` and `high` both sides are warn. Without it, the middle of `min` and `max` once `low` or `high` is given; a meter with none of the three has no state.",
+    "ru": "Оптимальное значение, как `optimum` нативного `<meter>`: область `low` и `high`, в которую оно попадает, — good, соседняя — warn, дальняя — bad; при оптимуме между `low` и `high` обе стороны — warn. Без него берётся середина между `min` и `max`, если задан `low` или `high`; у индикатора без всех трёх нет состояния."
   },
   "Meter.size": {
     "en": "Visual size of the meter component. Typically maps to predefined size tokens in a design system.",

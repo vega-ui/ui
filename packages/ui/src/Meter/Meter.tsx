@@ -36,20 +36,23 @@ export interface MeterProps extends HTMLAttributes<HTMLDivElement> {
   value?: number
 
   /**
-   * The "optimal" value for the meter.
-   * Used to determine which region (low, high, optimum) is preferred.
+   * The optimal value, like the `optimum` of a native `<meter>`: the region
+   * of `low` and `high` it falls in is good, the next one warn and the far
+   * one bad; with an optimum between `low` and `high` both sides are warn.
+   * Without it, the middle of `min` and `max` once `low` or `high` is
+   * given; a meter with none of the three has no state.
    */
   optimum?: number
 
   /**
-   * The lower threshold for suboptimal values.
-   * If the value is below this, it may be considered "bad".
+   * The upper bound of the low region, like the `low` of a native
+   * `<meter>`.
    */
   low?: number
 
   /**
-   * The upper threshold for suboptimal values.
-   * If the value is above this, it may be considered "bad" (if optimum is low).
+   * The lower bound of the high region, like the `high` of a native
+   * `<meter>`.
    */
   high?: number
 }

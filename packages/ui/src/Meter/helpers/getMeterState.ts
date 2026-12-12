@@ -4,8 +4,8 @@ export function getMeterState({
   value: rawValue,
   min: rawMin,
   max: rawMax,
-  low: rawLow = rawMin,
-  high: rawHigh = rawMax,
+  low: rawLow,
+  high: rawHigh,
   optimum: rawOptimum,
 }: {
   value: number
@@ -15,7 +15,7 @@ export function getMeterState({
   high?: number
   optimum?: number
 }): MeterState | null {
-  if (rawOptimum == null) return null
+  if (rawOptimum == null && rawLow == null && rawHigh == null) return null
 
   const min = rawMin ?? 0
   const max = rawMax !== undefined && rawMax >= min ? rawMax : min
@@ -37,7 +37,7 @@ export function getMeterState({
   else if (optimum > max) optimum = max
 
   if (optimum >= low && optimum <= high) {
-    if (value < low || value > high) return 'bad'
+    if (value < low || value > high) return 'warn'
     return 'good'
   }
 
