@@ -1,5 +1,6 @@
 import { FC } from 'react';
 import { Text, TextProps } from '../../../Text';
+import { csx } from '@vega-ui/utils';
 import style from './style.module.css';
 
 export type AlertTitleProps = TextProps
@@ -13,9 +14,9 @@ export type AlertTitleProps = TextProps
  * consistent typography, with a predefined font weight and
  * size to establish visual prominence within the Alert.
  */
-export const AlertTitle: FC<AlertTitleProps> = ({ children, ...props }) => {
+export const AlertTitle: FC<AlertTitleProps> = ({ children, className, ...props }) => {
   return (
-    <Text className={style.title} fontWeight={500} size={3} asChild {...props}>
+    <Text className={csx(style.title, className)} fontWeight={500} size={3} asChild {...props}>
       <p>{children}</p>
     </Text>
   )

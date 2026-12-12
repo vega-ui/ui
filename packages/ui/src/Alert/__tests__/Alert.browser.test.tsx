@@ -49,6 +49,15 @@ describe('Alert', () => {
     });
   });
   
+  describe('Edge Cases', () => {
+    it('adds the className of the title to its own', () => {
+      const plain = render(<AlertTitle data-testid='plain'>Title</AlertTitle>).getByTestId('plain');
+      const styled = render(<AlertTitle data-testid='styled' className='mine'>Title</AlertTitle>).getByTestId('styled');
+
+      expect([...styled.classList]).toEqual([...plain.classList, 'mine']);
+    });
+  });
+
   describe('Accessibility', () => {
     describe('aria', () => {
       it('is not a live region by default', async () => {
