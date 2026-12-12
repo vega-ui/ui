@@ -392,13 +392,15 @@ export const PREVIEWS: Record<string, Preview> = {
   'button-base': { node: <ButtonBase type='button' variant='secondary' appearance='ghost' className={styles.base}>Reset filters</ButtonBase> },
   collapsible: {
     node: (
-      <div className={styles.stack}>
+      <div className={styles.disclosure}>
         <Collapsible defaultOpen>
           <CollapsibleTrigger asChild>
             <Button size='sm' variant='secondary' appearance='ghost' className={styles.start}>Billing details</Button>
           </CollapsibleTrigger>
           <CollapsibleContent>
-            <Text size={2} className={styles.secondary}>VAT ID, invoice email and legal address.</Text>
+            <div className={styles.disclosureBody}>
+              <Text size={2} className={styles.secondary}>VAT ID, invoice email and legal address.</Text>
+            </div>
           </CollapsibleContent>
         </Collapsible>
       </div>

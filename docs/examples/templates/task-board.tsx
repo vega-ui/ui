@@ -386,7 +386,7 @@ export default function TaskBoard() {
       const open = expanded.includes(status);
 
       return (
-        <section key={status} className='tb-column' aria-labelledby={headingId}>
+        <section key={status} className='tb-column' aria-labelledby={headingId} style={{ gap: 0 }}>
           <Collapsible
             open={open}
             onChangeOpen={(value) => setExpanded(value ? [...expanded, status] : expanded.filter((item) => item !== status))}
@@ -399,7 +399,7 @@ export default function TaskBoard() {
               </CollapsibleTrigger>
             </h2>
             <CollapsibleContent>
-              <div style={{ paddingBlockStart: 'var(--spacing-4)' }}>{list}</div>
+              <div style={{ paddingBlockStart: 'var(--spacing-8)' }}>{list}</div>
             </CollapsibleContent>
           </Collapsible>
         </section>

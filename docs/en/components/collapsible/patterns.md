@@ -48,34 +48,36 @@ export default function AdvancedFilters() {
 
   return (
     <div style={{ display: 'grid', gap: 'var(--spacing-6)', width: '100%', maxWidth: 420 }}>
-      <Collapsible open={open} onChangeOpen={setOpen}>
-        <div style={{ display: 'flex', gap: 'var(--spacing-4)', alignItems: 'center' }}>
-          <CollapsibleTrigger asChild>
-            <Button size='sm' variant='secondary' appearance='ghost'>
-              {open ? 'Hide advanced filters' : 'Show advanced filters'}
-            </Button>
-          </CollapsibleTrigger>
-          {activeCount > 0 && (
-            <Button size='sm' variant='secondary' appearance='ghost' onClick={clear}>Clear</Button>
-          )}
-        </div>
-        <CollapsibleContent>
-          <div style={{ display: 'grid', gap: 'var(--spacing-8)' }}>
-            <div style={{ display: 'grid', gap: 'var(--spacing-3)' }}>
-              <Label htmlFor='filter-owner'>Owner</Label>
-              <TextField>
-                <TextFieldInput id='filter-owner' value={owner} onChange={(event) => setOwner(event.target.value)} />
-              </TextField>
-            </div>
-            <div style={{ display: 'grid', gap: 'var(--spacing-3)' }}>
-              <Label htmlFor='filter-tag'>Tag</Label>
-              <TextField>
-                <TextFieldInput id='filter-tag' value={tag} onChange={(event) => setTag(event.target.value)} />
-              </TextField>
-            </div>
+      <div style={{ display: 'grid' }}>
+        <Collapsible open={open} onChangeOpen={setOpen}>
+          <div style={{ display: 'flex', gap: 'var(--spacing-4)', alignItems: 'center' }}>
+            <CollapsibleTrigger asChild>
+              <Button size='sm' variant='secondary' appearance='ghost'>
+                {open ? 'Hide advanced filters' : 'Show advanced filters'}
+              </Button>
+            </CollapsibleTrigger>
+            {activeCount > 0 && (
+              <Button size='sm' variant='secondary' appearance='ghost' onClick={clear}>Clear</Button>
+            )}
           </div>
-        </CollapsibleContent>
-      </Collapsible>
+          <CollapsibleContent>
+            <div style={{ display: 'grid', gap: 'var(--spacing-8)', paddingBlockStart: 'var(--spacing-6)' }}>
+              <div style={{ display: 'grid', gap: 'var(--spacing-3)' }}>
+                <Label htmlFor='filter-owner'>Owner</Label>
+                <TextField>
+                  <TextFieldInput id='filter-owner' value={owner} onChange={(event) => setOwner(event.target.value)} />
+                </TextField>
+              </div>
+              <div style={{ display: 'grid', gap: 'var(--spacing-3)' }}>
+                <Label htmlFor='filter-tag'>Tag</Label>
+                <TextField>
+                  <TextFieldInput id='filter-tag' value={tag} onChange={(event) => setTag(event.target.value)} />
+                </TextField>
+              </div>
+            </div>
+          </CollapsibleContent>
+        </Collapsible>
+      </div>
       <Text size={2} style={{ color: 'var(--label-secondary)' }}>
         {summary}
       </Text>
@@ -119,21 +121,23 @@ export default function PriceBreakdown() {
         <Text size={3} fontWeight={500}>Total due today</Text>
         <Text size={3} fontWeight={500} style={{ fontVariantNumeric: 'tabular-nums' }}>$124.24</Text>
       </div>
-      <Collapsible>
-        <CollapsibleTrigger asChild>
-          <Button size='sm' variant='secondary' appearance='ghost' style={{ justifySelf: 'start' }}>Price breakdown</Button>
-        </CollapsibleTrigger>
-        <CollapsibleContent>
-          <dl style={{ margin: 0, display: 'grid', gridTemplateColumns: '1fr auto', gap: 'var(--spacing-4) var(--spacing-8)' }}>
-            {lines.map((line) => (
-              <div key={line.label} style={{ display: 'contents' }}>
-                <dt><Text size={2} style={{ color: 'var(--label-secondary)' }}>{line.label}</Text></dt>
-                <dd style={{ margin: 0, textAlign: 'end' }}><Text size={2} style={{ fontVariantNumeric: 'tabular-nums' }}>{line.amount}</Text></dd>
-              </div>
-            ))}
-          </dl>
-        </CollapsibleContent>
-      </Collapsible>
+      <div style={{ display: 'grid' }}>
+        <Collapsible>
+          <CollapsibleTrigger asChild>
+            <Button size='sm' variant='secondary' appearance='ghost' style={{ justifySelf: 'start' }}>Price breakdown</Button>
+          </CollapsibleTrigger>
+          <CollapsibleContent>
+            <dl style={{ margin: 0, paddingBlockStart: 'var(--spacing-6)', display: 'grid', gridTemplateColumns: '1fr auto', gap: 'var(--spacing-4) var(--spacing-8)' }}>
+              {lines.map((line) => (
+                <div key={line.label} style={{ display: 'contents' }}>
+                  <dt><Text size={2} style={{ color: 'var(--label-secondary)' }}>{line.label}</Text></dt>
+                  <dd style={{ margin: 0, textAlign: 'end' }}><Text size={2} style={{ fontVariantNumeric: 'tabular-nums' }}>{line.amount}</Text></dd>
+                </div>
+              ))}
+            </dl>
+          </CollapsibleContent>
+        </Collapsible>
+      </div>
     </div>
   );
 }

@@ -20,7 +20,7 @@ export default function LiveLog() {
   }, [hidden]);
 
   return (
-    <div style={{ display: 'grid', gap: 'var(--spacing-6)', width: '100%', maxWidth: 480 }}>
+    <div style={{ display: 'grid', width: '100%', maxWidth: 480 }}>
       <Collapsible onChangeHidden={setHidden}>
         <div style={{ display: 'flex', gap: 'var(--spacing-6)', alignItems: 'center' }}>
           <CollapsibleTrigger asChild>
@@ -31,7 +31,7 @@ export default function LiveLog() {
           </Text>
         </div>
         <CollapsibleContent>
-          <pre aria-label='Request log' tabIndex={0} style={{ margin: 0, height: 160, overflow: 'auto', fontSize: 'var(--font-size-1)', lineHeight: 1.6, fontVariantNumeric: 'tabular-nums', padding: 'var(--spacing-6)', borderRadius: 'var(--radius-3)', background: 'var(--fills-tertiary)', color: 'var(--label-secondary)' }}>
+          <pre aria-label='Request log' tabIndex={0} style={{ margin: 0, marginBlockStart: 'var(--spacing-6)', height: 160, overflow: 'auto', fontSize: 'var(--font-size-1)', lineHeight: 1.6, fontVariantNumeric: 'tabular-nums', padding: 'var(--spacing-6)', borderRadius: 'var(--radius-3)', background: 'var(--fills-tertiary)', color: 'var(--label-secondary)' }}>
             {lines.join('\n')}
           </pre>
         </CollapsibleContent>

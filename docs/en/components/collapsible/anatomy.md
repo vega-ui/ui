@@ -48,21 +48,23 @@ export default function PriceBreakdown() {
         <Text size={3} fontWeight={500}>Total due today</Text>
         <Text size={3} fontWeight={500} style={{ fontVariantNumeric: 'tabular-nums' }}>$124.24</Text>
       </div>
-      <Collapsible>
-        <CollapsibleTrigger asChild>
-          <Button size='sm' variant='secondary' appearance='ghost' style={{ justifySelf: 'start' }}>Price breakdown</Button>
-        </CollapsibleTrigger>
-        <CollapsibleContent>
-          <dl style={{ margin: 0, display: 'grid', gridTemplateColumns: '1fr auto', gap: 'var(--spacing-4) var(--spacing-8)' }}>
-            {lines.map((line) => (
-              <div key={line.label} style={{ display: 'contents' }}>
-                <dt><Text size={2} style={{ color: 'var(--label-secondary)' }}>{line.label}</Text></dt>
-                <dd style={{ margin: 0, textAlign: 'end' }}><Text size={2} style={{ fontVariantNumeric: 'tabular-nums' }}>{line.amount}</Text></dd>
-              </div>
-            ))}
-          </dl>
-        </CollapsibleContent>
-      </Collapsible>
+      <div style={{ display: 'grid' }}>
+        <Collapsible>
+          <CollapsibleTrigger asChild>
+            <Button size='sm' variant='secondary' appearance='ghost' style={{ justifySelf: 'start' }}>Price breakdown</Button>
+          </CollapsibleTrigger>
+          <CollapsibleContent>
+            <dl style={{ margin: 0, paddingBlockStart: 'var(--spacing-6)', display: 'grid', gridTemplateColumns: '1fr auto', gap: 'var(--spacing-4) var(--spacing-8)' }}>
+              {lines.map((line) => (
+                <div key={line.label} style={{ display: 'contents' }}>
+                  <dt><Text size={2} style={{ color: 'var(--label-secondary)' }}>{line.label}</Text></dt>
+                  <dd style={{ margin: 0, textAlign: 'end' }}><Text size={2} style={{ fontVariantNumeric: 'tabular-nums' }}>{line.amount}</Text></dd>
+                </div>
+              ))}
+            </dl>
+          </CollapsibleContent>
+        </Collapsible>
+      </div>
     </div>
   );
 }
