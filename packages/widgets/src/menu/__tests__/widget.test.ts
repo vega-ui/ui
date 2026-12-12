@@ -221,7 +221,7 @@ describe('Critical User Paths', () => {
     widget.send(browser.contextMenu, { part: TRIGGER, point: { x: 40, y: 60 } })
     expect(widget.answer).toBe('handled')
     expect(widget.actions).toEqual([act.cancelTimer(HOLDING), act.showPopover(ANCHOR), act.showPopover(CONTENT), act.focus('copy')])
-    expect(contextMenuWidget.output.anchor.live.render(contextMenuWidget.output.anchor.live.select(widget.state))).toEqual({ '--context-menu-x': '40px', '--context-menu-y': '60px' })
+    expect(contextMenuWidget.output.anchor.live.render(contextMenuWidget.output.anchor.live.select(widget.state, undefined as never))).toEqual({ '--context-menu-x': '40px', '--context-menu-y': '60px' })
 
     widget.observe({ shown: true }).send(browser.contextMenu, { key: 'copy', part: CONTENT, point: { x: 50, y: 70 } })
     expect(widget.answer).toBe('handled')

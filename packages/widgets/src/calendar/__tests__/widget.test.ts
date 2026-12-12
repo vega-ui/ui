@@ -16,6 +16,7 @@ const options = (overrides: Partial<CalendarOptions> = {}): CalendarOptions => (
   autoFocus: undefined,
   disabled: false,
   yearsPerPage: 12,
+  granularity: 'day',
   selection: 'single',
   ...overrides,
 })

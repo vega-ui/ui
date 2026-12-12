@@ -205,7 +205,7 @@ describe('Edge Cases', () => {
   })
 
   it('does not complete a deletion, a list that only filters, or text no option starts with', () => {
-    const deleted = simulate(comboboxWidget, both).send(text.edit, { part: INPUT, edit: { type: 'deleteContentBackward', data: null } }).send(text.change, typedChar('ch'))
+    const deleted = simulate(comboboxWidget, both).send(text.edit, { part: INPUT, edit: { type: 'deleteContentBackward', data: '' } }).send(text.change, typedChar('ch'))
     expect(deleted.state.active).toBeNull()
 
     const listed = simulate(comboboxWidget, base).send(text.edit, inserted).send(text.change, typedChar('ch'))
