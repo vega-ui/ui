@@ -117,7 +117,7 @@ export default function Recipe() {
 
 ## Optional Parts
 
-- None. The line under the selected tab is drawn by `TabsList` in CSS.
+- None. The pill behind the selected tab is drawn by `TabsList` in CSS.
 
 ## Composition Order
 

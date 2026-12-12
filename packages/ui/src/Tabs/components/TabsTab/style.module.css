@@ -1,4 +1,6 @@
 .tab {
+    --padding-inline: var(--spacing-12);
+
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -7,9 +9,9 @@
     box-sizing: border-box;
     block-size: var(--tabs-tab-size, var(--control-md-size));
     margin: 0;
-    padding: 0;
+    padding: 0 var(--padding-inline);
     border: none;
-    border-radius: var(--radius-1);
+    border-radius: calc(var(--tabs-tab-size, var(--control-md-size)) * var(--br-ratio));
     background-color: transparent;
     font-family: var(--font-family);
     font-size: var(--control-md-font-size);
@@ -21,20 +23,9 @@
     transition: color var(--duration-spring) var(--ease-smooth);
 }
 
-.tab::after {
-    content: '';
-    position: absolute;
-    pointer-events: none;
-    inset-inline: 0;
-    bottom: 0;
-    height: 2px;
-    border-radius: 2px;
-    background-color: transparent;
-    transition: background-color var(--transition-fast-state-delay) ease;
-}
-
 .tab:where([data-size='sm']) {
     --tabs-tab-size: var(--control-sm-size);
+    --padding-inline: var(--spacing-8);
 
     font-size: var(--control-sm-font-size);
     line-height: var(--control-sm-line-height);
@@ -42,6 +33,7 @@
 
 .tab:where([data-size='lg']) {
     --tabs-tab-size: var(--control-lg-size);
+    --padding-inline: var(--spacing-14);
 
     font-size: var(--control-lg-font-size);
     line-height: var(--control-lg-line-height);
@@ -49,28 +41,15 @@
 
 :where([aria-orientation='vertical']) > .tab {
     justify-content: flex-start;
-    padding-inline: var(--spacing-10);
-}
-
-:where([aria-orientation='vertical']) > .tab::after {
-    inset-inline: -1px auto;
-    top: var(--spacing-3);
-    bottom: var(--spacing-3);
-    width: 2px;
-    height: auto;
 }
 
 .tab:where([aria-selected='true']) {
     anchor-name: --tabs-selected;
-    color: var(--label-primary);
+    color: var(--tabs-selected-color);
 }
 
-.tab:where(:not(:disabled)):hover {
+.tab:where(:not(:disabled, [aria-selected='true'])):hover {
     color: var(--label-primary);
-}
-
-.tab:where(:not(:disabled, [aria-selected='true'])):hover::after {
-    background-color: var(--fills-secondary);
 }
 
 .tab:focus-visible {
@@ -81,17 +60,4 @@
 .tab:disabled {
     cursor: not-allowed;
     opacity: var(--disabled-opacity);
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .tab:where([aria-selected='true'])::after {
-        background-color: var(--tabs-indicator-color, var(--label-primary));
-        animation: lineIn var(--transition-state-delay) ease;
-    }
-}
-
-@keyframes lineIn {
-    from {
-        opacity: 0;
-    }
 }

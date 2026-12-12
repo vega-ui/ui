@@ -12,7 +12,7 @@
 | `activation` | `TabsActivation` | `'automatic'` | No | `automatic` shows a tab as soon as the arrow keys move to it; `manual` only moves the focus, and Enter or Space shows the focused tab. A click shows the clicked tab in both. |
 | `orientation` | `TabsOrientation` | `'horizontal'` | No | Direction of the tab list: the arrow keys follow it. |
 | `size` | `TabsSize` | `'md'` | No | Size of the tabs. |
-| `variant` | `TabsVariant` | `'secondary'` | No | Color of the line under the selected tab. |
+| `variant` | `TabsVariant` | `'secondary'` | No | Color of the pill behind the selected tab. |
 | `ref` | `Ref<HTMLDivElement>` | — | No | Ref forwarded to the root `<div>` element. |
 
 Also accepts all `<div>` attributes.

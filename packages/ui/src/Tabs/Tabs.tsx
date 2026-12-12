@@ -39,7 +39,7 @@ export interface TabsProps extends Omit<HTMLAttributes<HTMLDivElement>, 'default
   size?: TabsSize
 
   /**
-   * Color of the line under the selected tab.
+   * Color of the pill behind the selected tab.
    */
   variant?: TabsVariant
 
