@@ -8,7 +8,7 @@
 
 | Variable | Used By | Purpose |
 | --- | --- | --- |
-| `--input-height` | wrapper and children | shared field height |
+| `--input-size` | wrapper and children | shared field height |
 | `--input-br-ratio` | wrapper | border-radius ratio |
 | `--fills-tertiary` | wrapper | default field surface |
 | `--fills-tertiary-hover` | wrapper | hover surface |
@@ -20,7 +20,7 @@
 
 ### Root
 
-The wrapper defines `--input-height` by size and applies surface, focus, error, and disabled states.
+The wrapper defines `--input-size` by size and applies surface, focus, error, and disabled states.
 
 ### Input
 
@@ -28,7 +28,7 @@ The wrapper defines `--input-height` by size and applies surface, focus, error, 
 
 ## State And Variant Interaction
 
-- size sets `--input-height` and input typography
+- size sets `--input-size` and input typography
 - wrapper hover is driven by `:has(input:hover)`
 - focus is driven by `:has(input:focus-visible)`
 - error is driven by `:has(input:is([aria-invalid='true'], :user-invalid, [data-user-edited]:invalid))`
@@ -38,13 +38,13 @@ The wrapper defines `--input-height` by size and applies surface, focus, error, 
 
 ### Field sizes
 
-Each `size` sets `--input-height` and the input typography. Match the size of an adjacent `Button` so the row lines up.
+Each `size` sets `--input-size` and the input typography. Match the size of an adjacent `Button` so the row lines up.
 
 <!-- example: text-field/field-sizes.tsx -->
 ```tsx
 import { Button, TextField, TextFieldInput } from '@vega-ui/react';
 
-const SIZES = ['xs', 'sm', 'md', 'lg', 'xl'] as const;
+const SIZES = ['sm', 'md', 'lg'] as const;
 
 export default function FieldSizes() {
   return (

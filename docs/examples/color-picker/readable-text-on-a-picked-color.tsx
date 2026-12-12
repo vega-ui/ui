@@ -40,7 +40,7 @@ export default function ReadableTextOnAPickedColor() {
             color: readableOn(color),
           }}
         >
-          <Text size={2} fontWeight={600} style={{ color: 'inherit' }}>Design review</Text>
+          <Text textStyle='label' style={{ fontWeight: 600, color: 'inherit' }}>Design review</Text>
         </div>
         <ColorSwatchPicker name='label-color' aria-label='Label color' size='sm'>
           {presets.map((preset) => (

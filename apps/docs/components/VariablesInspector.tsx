@@ -62,7 +62,7 @@ const VariableValue = ({ name, value, resolved, placeholder, pickLabel, onChange
   );
 };
 
-const renderInline = (text: string) => text.split('`').map((part, index) => index % 2 === 1 ? <Code key={index} size={2}>{part}</Code> : part);
+const renderInline = (text: string) => text.split('`').map((part, index) => index % 2 === 1 ? <Code key={index} textStyle='body-sm'>{part}</Code> : part);
 
 export const VariablesInspector = ({ slug, variables }: { slug: string, variables: string }) => {
   const rows = useMemo<VariableRow[]>(() => JSON.parse(variables), [variables]);
@@ -173,7 +173,7 @@ export const VariablesInspector = ({ slug, variables }: { slug: string, variable
       {preview && states.length > 1 && (
         <div className={styles.toolbar}>
           <SegmentedControl
-            size='xs'
+            size='sm'
             name={`${scope}-state`}
             aria-label={t.state}
             value={state}
@@ -225,7 +225,7 @@ export const VariablesInspector = ({ slug, variables }: { slug: string, variable
               >
                 <td className={styles.name}>
                   <button type='button' className={styles.variable} onClick={() => navigator.clipboard.writeText(row.name)}>
-                    <Code size={2}>{row.name}</Code>
+                    <Code textStyle='body-sm'>{row.name}</Code>
                   </button>
                   <span className={styles.purpose}>{renderInline(row.purpose)}</span>
                   {row.usedBy && <span className={styles.used}>{renderInline(row.usedBy)}</span>}
@@ -268,8 +268,8 @@ export const VariablesInspector = ({ slug, variables }: { slug: string, variable
           <p className={styles.hint}>{t.hint}</p>
           {changed.length > 0 && (
             <div className={styles.actions}>
-              <Button size='xs' variant='secondary' appearance='ghost' onClick={() => setEdits({})}>{t.reset}</Button>
-              <Button size='xs' variant='secondary' appearance='ghost' onClick={() => navigator.clipboard.writeText(declarations)}>{t.copy}</Button>
+              <Button size='sm' variant='secondary' appearance='ghost' onClick={() => setEdits({})}>{t.reset}</Button>
+              <Button size='sm' variant='secondary' appearance='ghost' onClick={() => navigator.clipboard.writeText(declarations)}>{t.copy}</Button>
             </div>
           )}
         </div>

@@ -99,7 +99,7 @@ export function MyAvatar({ src, name, ...props }: MyAvatarProps) {
 export default function Recipe() {
   return (
     <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--spacing-6)' }}>
-      <Text size={2} style={{ color: 'var(--label-secondary)' }}>Shared with</Text>
+      <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>Shared with</Text>
       <div style={{ display: 'flex', gap: 'var(--spacing-3)' }}>
         <MyAvatar size='sm' src={portrait(210)} name='Maria Chen' />
         <MyAvatar size='sm' name='Omar Haddad' />

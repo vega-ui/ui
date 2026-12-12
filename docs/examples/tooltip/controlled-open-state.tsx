@@ -32,10 +32,10 @@ export default function ControlledOpenState() {
           <Button variant='secondary' appearance='ghost'>Save draft</Button>
         </TooltipTrigger>
         <TooltipContent>
-          <Text size={2}>Drafts are saved automatically every minute</Text>
+          <Text textStyle='body-sm'>Drafts are saved automatically every minute</Text>
         </TooltipContent>
       </Tooltip>
-      <Text size={2} style={{ color: 'var(--label-secondary)' }}>
+      <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>
         Hover or focus requests: {open ? 'open' : 'closed'} · shown: {pinned || open ? 'yes' : 'no'}
       </Text>
     </div>

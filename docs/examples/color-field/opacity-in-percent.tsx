@@ -48,7 +48,7 @@ export default function OpacityInPercent() {
         }}
       >
         <div style={{ position: 'absolute', inset: 0, background: overlay === '' ? 'transparent' : overlay }} />
-        <Text size={4} fontWeight={600} style={{ position: 'relative', color: '#ffffff' }}>Summer collection</Text>
+        <Text textStyle='title' style={{ position: 'relative', color: '#ffffff' }}>Summer collection</Text>
       </div>
       <div style={{ display: 'grid', gap: 'var(--spacing-3)' }}>
         <Label htmlFor='overlay-color'>Image overlay</Label>
@@ -89,7 +89,7 @@ export default function OpacityInPercent() {
             style={{ flexShrink: 0, width: 96 }}
           >
             <NumberFieldInput aria-label='Overlay opacity' style={{ textAlign: 'end', paddingInlineEnd: 'var(--spacing-1)' }} />
-            <Text size={3} aria-hidden style={{ flexShrink: 0, paddingInlineEnd: 'var(--spacing-12)', color: 'var(--label-secondary)' }}>%</Text>
+            <Text textStyle='body' aria-hidden style={{ flexShrink: 0, paddingInlineEnd: 'var(--spacing-12)', color: 'var(--label-secondary)' }}>%</Text>
           </NumberField>
         </div>
       </div>

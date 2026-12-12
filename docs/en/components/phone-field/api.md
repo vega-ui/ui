@@ -17,8 +17,8 @@
 | `strictMask` | `boolean` | `true` | No | If true, enforces the phone number mask strictly — only valid characters in the correct positions are allowed, and the calling code stays in front of the number. |
 | `numbering` | `PhoneNumbering` | `phoneNumbering` | No | Phone numbering plan the field reads, checks and formats numbers with. Defaults to `phoneNumbering` of `@vega-ui/i18n` on libphonenumber; another engine can be passed as an object of the same interface. |
 | `disabled` | `boolean` | — | No | Disables the field like a native `disabled` input: the input and the country select are disabled, and the number is not submitted. |
-| `size` | `TextFieldSize` | — | No | Visual size of the text field. Affects padding, font size, and overall height. 'sm': Compact input; 'md': Default; 'lg': Spacious layout |
 | `ref` | `Ref<HTMLDivElement>` | — | No | Ref forwarded to wrapper element Useful for programmatic control, focus, or integration. |
+| `size` | `TextFieldSize` | — | No | Visual size of the text field. Affects padding, font size, and overall height. 'sm': Compact input; 'md': Default; 'lg': Spacious layout |
 
 Also accepts all `<div>` attributes.
 <!-- AUTO-GENERATED:ROOT_API:end -->
@@ -44,10 +44,10 @@ A `Select` bound to the field country: its value is the PhoneField `country`, pi
 <!-- AUTO-GENERATED:PART_API:PhoneFieldSelect:start -->
 | Prop | Type | Default | Required | Description |
 | --- | --- | --- | --- | --- |
-| `size` | `SelectSize` | — | No | Visual size of the select control. |
 | `ref` | `Ref<HTMLDivElement>` | — | No | Ref to the root element. |
 | `disabled` | `boolean` | — | No | Whether the select is disabled. Prevents interaction and applies a disabled style. |
 | `readOnly` | `boolean` | — | No | If true, the select cannot be changed but remains focusable. |
+| `size` | `SelectSize` | — | No | Visual size of the select control. |
 | `variant` | `SelectVariant` | — | No | Visual style variant for the select control. |
 | `onChangeValue` | `(value: ListboxValue<Value, Multiple>) => void` | — | No | Callback fired when the selection changes. |
 | `open` | `boolean` | — | No | Controls the open state of the Select dropdown. When provided, the Select becomes a controlled component and relies on this value to determine whether the listbox is open or closed. |

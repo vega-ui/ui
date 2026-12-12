@@ -64,7 +64,7 @@ export default function PromoCode() {
           </CollapsibleContent>
         </Collapsible>
       </div>
-      <Text size={2} role='status' style={{ color: 'var(--label-secondary)' }}>{discount > 0 ? `${discount}% discount applied` : ''}</Text>
+      <Text textStyle='body-sm' role='status' style={{ color: 'var(--label-secondary)' }}>{discount > 0 ? `${discount}% discount applied` : ''}</Text>
     </div>
   );
 }

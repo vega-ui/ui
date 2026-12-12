@@ -25,8 +25,8 @@ function ForecastDay() {
         background: index === 0 ? 'var(--fills-primary)' : 'var(--fills-secondary)',
       }}
     >
-      <Text size={2} style={{ color: 'var(--label-secondary)' }}>{index === 0 ? 'Today' : dayFormat.format(day)}</Text>
-      <Text size={5} fontWeight={500} style={{ fontVariantNumeric: 'tabular-nums' }}>{temperature}°</Text>
+      <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>{index === 0 ? 'Today' : dayFormat.format(day)}</Text>
+      <Text textStyle='title-lg' style={{ fontWeight: 500, fontVariantNumeric: 'tabular-nums' }}>{temperature}°</Text>
     </IndexedSnapScrollerContent>
   );
 }

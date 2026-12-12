@@ -33,7 +33,7 @@ export default function InvalidNumberState() {
       {invalid && <HelperText id={errorId} invalid>Enter all 10 digits of the US number.</HelperText>}
       <Button type='submit' style={{ alignSelf: 'flex-end', marginBlockStart: 'var(--spacing-9)' }}>Send a code</Button>
       {saved && (
-        <Text size={2} role='status' style={{ color: 'var(--label-secondary)', marginBlockStart: 'var(--spacing-4)' }}>
+        <Text textStyle='body-sm' role='status' style={{ color: 'var(--label-secondary)', marginBlockStart: 'var(--spacing-4)' }}>
           A code was sent to {phone}.
         </Text>
       )}

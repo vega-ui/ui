@@ -8,7 +8,7 @@
 
 | Variable | Used By | Purpose |
 | --- | --- | --- |
-| `--tree-item-height` | `Tree` | Minimum height of a row; `size` sets it. Also sets the corner radius of the row. |
+| `--tree-item-size` | `Tree` | Minimum height of a row; `size` sets it. Also sets the corner radius of the row. |
 | `--tree-indent` | `Tree` | Indent added per level. |
 | `--tree-trigger-size` | `Tree` | Size of the trigger box, `1em` by default. Rows of items without children start after this space, so labels line up. |
 | `--tree-level` | `TreeItem` | Level of the item, 1 for the top items; set inline by the tree and read by the row for its indent. |
@@ -30,7 +30,7 @@ The size variables are declared on `Tree`, so set them on the tree with a `class
 
 ## State And Variant Interaction
 
-- `size` sets `data-size` on `Tree`: `xs`, `sm`, `md` (the default), `lg` or `xl` change the row height and the font size of every row. A size of your own, such as `size='dense'`, keeps the `md` values until you set `--tree-item-height`, `--tree-indent` and `font-size` for `[data-size='dense']`.
+- `size` sets `data-size` on `Tree`: `sm`, `md` (the default) or `lg` change the row height and the font size of every row. A size of your own, such as `size='dense'`, keeps the `md` values until you set `--tree-item-size`, `--tree-indent` and `font-size` for `[data-size='dense']`.
 - `[data-selected]` on the row: a neutral `--fills-secondary` background, with `--fills-secondary-hover` under the pointer. The text color stays the same.
 - `[data-expanded]` on the row marks an open item with children; on the group it is the open state that the height and opacity animation follows.
 - `[data-expanded]` on the trigger turns it by 90°, by −90° in right-to-left. In right-to-left the trigger also mirrors the `<svg>` inside it, so a chevron that points to the inline end needs no mirroring of its own.
@@ -44,7 +44,7 @@ The size variables are declared on `Tree`, so set them on the tree with a `class
 <!-- example: tree/styling-examples.css -->
 ```css
 .compactTree {
-  --tree-item-height: var(--spacing-14);
+  --tree-item-size: var(--spacing-14);
   --tree-indent: var(--spacing-8);
 }
 

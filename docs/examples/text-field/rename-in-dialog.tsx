@@ -26,21 +26,21 @@ export default function RenameInDialog() {
 
   return (
     <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--spacing-6)', width: '100%' }}>
-      <Text size={3} fontWeight={500} style={{ flex: 1, minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{name}</Text>
+      <Text textStyle='label-lg' style={{ flex: 1, minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{name}</Text>
       <Dialog>
         <DialogTrigger asChild>
           <Button size='sm' variant='secondary' appearance='ghost'>Rename</Button>
         </DialogTrigger>
         <DialogContent aria-labelledby={`${id}-title`} style={{ width: 'min(400px, 100%)' }}>
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--spacing-8)' }}>
-            <Heading id={`${id}-title`} as='h2' size={4} fontWeight={600}>Rename project</Heading>
+            <Heading id={`${id}-title`} as='h2' textStyle='title'>Rename project</Heading>
             <DialogClose asChild>
               <Button
                 square
                 aria-label='Close'
                 variant='secondary'
                 appearance='ghost'
-                style={{ flexShrink: 0, '--button-height': '24px', '--button-br-ratio': 0.5 } as CSSProperties}
+                style={{ flexShrink: 0, '--button-size': '24px', '--button-br-ratio': 0.5 } as CSSProperties}
               >
                 <Icon size='xs'><XIcon strokeWidth={2.5} /></Icon>
               </Button>

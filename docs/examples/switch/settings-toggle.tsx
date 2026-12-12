@@ -13,7 +13,7 @@ export default function SettingsToggle() {
         <div key={setting.id} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--spacing-8)' }}>
           <div style={{ display: 'grid', gap: 'var(--spacing-1)' }}>
             <Label htmlFor={setting.id}>{setting.title}</Label>
-            <Text id={`${setting.id}-description`} size={2} style={{ color: 'var(--label-secondary)' }}>
+            <Text id={`${setting.id}-description`} textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>
               {setting.description}
             </Text>
           </div>

@@ -30,8 +30,8 @@ export default function HueAndOpacityOfAHighlight() {
         <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--spacing-6)' }}>
           <ColorSwatch style={squareSwatch} size='lg' />
           <div style={{ display: 'grid', gap: 'var(--spacing-1)' }}>
-            <Text fontWeight={600}>Highlight</Text>
-            <Text size={2} style={{ color: 'var(--label-secondary)' }}>Marks search matches in documents.</Text>
+            <Text style={{ fontWeight: 600 }}>Highlight</Text>
+            <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>Marks search matches in documents.</Text>
           </div>
         </div>
         <div style={{ display: 'grid', gap: 'var(--spacing-4)' }}>
@@ -109,13 +109,13 @@ export default function OverlayOpacity() {
       >
         <div style={{ position: 'absolute', inset: 0, background: scrim }} />
         <div style={{ position: 'relative', padding: 'var(--spacing-4) var(--spacing-8)', borderRadius: 'var(--radius-3)', background: 'var(--background-color)' }}>
-          <Text size={2} fontWeight={600}>Dialog</Text>
+          <Text textStyle='label' style={{ fontWeight: 600 }}>Dialog</Text>
         </div>
       </div>
       <div style={{ display: 'grid', gap: 'var(--spacing-3)' }}>
         <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', gap: 'var(--spacing-6)' }}>
           <Label htmlFor='overlay-opacity'>Overlay opacity</Label>
-          <Text size={3} aria-hidden style={{ fontVariantNumeric: 'tabular-nums' }}>{opacity}%</Text>
+          <Text textStyle='body' aria-hidden style={{ fontVariantNumeric: 'tabular-nums' }}>{opacity}%</Text>
         </div>
         <ColorSlider channel='alpha' alpha value={scrim} onChangeValue={setScrim}>
           <ColorSliderTrack />
@@ -127,7 +127,7 @@ export default function OverlayOpacity() {
       </div>
       <div role='group' aria-label='Overlay presets' style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--spacing-3)' }}>
         {PRESETS.map((preset) => (
-          <Button key={preset.label} size='xs' variant='secondary' appearance='ghost' onClick={() => setScrim(preset.value)}>{preset.label}</Button>
+          <Button key={preset.label} size='sm' variant='secondary' appearance='ghost' onClick={() => setScrim(preset.value)}>{preset.label}</Button>
         ))}
       </div>
     </div>
@@ -214,7 +214,7 @@ export default function HueAndOpacityInAForm() {
         <Button type='reset' variant='secondary' appearance='ghost'>Reset</Button>
         <Button type='submit'>Save</Button>
       </div>
-      {submitted && <Text size={2} style={{ color: 'var(--label-secondary)', overflowWrap: 'anywhere' }}>Sent: <code>{submitted}</code></Text>}
+      {submitted && <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)', overflowWrap: 'anywhere' }}>Sent: <code>{submitted}</code></Text>}
     </form>
   );
 }
@@ -337,7 +337,7 @@ export default function WideGamutHue() {
       <div style={{ display: 'grid', gap: 'var(--spacing-8)', width: '100%', maxWidth: 320 }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--spacing-6)' }}>
           <ColorSwatch style={squareSwatch} size='lg' />
-          <Text size={2} style={{ color: 'var(--label-secondary)', overflowWrap: 'anywhere' }}><code>{color}</code></Text>
+          <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)', overflowWrap: 'anywhere' }}><code>{color}</code></Text>
         </div>
         <ColorSlider channel='hue'>
           <ColorSliderTrack />

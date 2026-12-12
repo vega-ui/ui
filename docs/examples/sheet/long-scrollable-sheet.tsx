@@ -28,7 +28,7 @@ export default function LongScrollableSheet() {
       </SheetTrigger>
       <SheetContent aria-labelledby={titleId}>
         <SheetHandle aria-label='Resize sheet' />
-        <Heading id={titleId} as='h2' size={4} fontWeight={600}>Coffee nearby · {places.length} places</Heading>
+        <Heading id={titleId} as='h2' textStyle='title'>Coffee nearby · {places.length} places</Heading>
         <ul
           tabIndex={0}
           aria-labelledby={titleId}
@@ -36,8 +36,8 @@ export default function LongScrollableSheet() {
         >
           {places.map((place) => (
             <li key={place.id} style={{ display: 'grid', gap: 'var(--spacing-1)' }}>
-              <Text size={3} fontWeight={500}>{place.name}</Text>
-              <Text size={2} style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>{place.distance} · ★ {place.rating}</Text>
+              <Text textStyle='label-lg'>{place.name}</Text>
+              <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>{place.distance} · ★ {place.rating}</Text>
             </li>
           ))}
         </ul>

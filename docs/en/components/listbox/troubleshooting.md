@@ -48,7 +48,7 @@ export default function ListboxInForm() {
       onReset={onReset}
       style={{ display: 'flex', flexDirection: 'column', gap: 'var(--spacing-3)', width: '100%', maxWidth: 320 }}
     >
-      <Text id={labelId} size={3} fontWeight={500}>Notify me about new orders by</Text>
+      <Text id={labelId} textStyle='label-lg'>Notify me about new orders by</Text>
       <Listbox aria-labelledby={labelId} multiple value={channels} onChangeValue={setChannels} style={{ border: '1px solid var(--separator-opaque)' }}>
         <ListboxHiddenSelect name='channel' />
         <ListboxOption value='email'>Email</ListboxOption>
@@ -61,7 +61,7 @@ export default function ListboxInForm() {
         <Button type='submit'>Save</Button>
       </div>
       {submitted && (
-        <Text size={2} role='status' style={{ color: 'var(--label-secondary)', marginBlockStart: 'var(--spacing-4)' }}>
+        <Text textStyle='body-sm' role='status' style={{ color: 'var(--label-secondary)', marginBlockStart: 'var(--spacing-4)' }}>
           Saved channels: {submitted}
         </Text>
       )}
@@ -223,7 +223,7 @@ export default function ValueWithAReset() {
           </ListboxOption>
         ))}
       </Listbox>
-      <Text size={3} style={{ fontFamily: current?.family, minHeight: 'calc(var(--line-height-3) * 2)' }}>
+      <Text textStyle='body' style={{ fontFamily: current?.family, minHeight: 'calc(var(--text-body-line-height) * 2)' }}>
         The quick brown fox jumps over the lazy dog.
       </Text>
       <Button size='sm' variant='secondary' appearance='ghost' style={{ alignSelf: 'flex-end' }} disabled={font === null} onClick={() => setFont(null)}>
@@ -320,7 +320,7 @@ export default function ManyOptions() {
           </ListboxOption>
         ))}
       </Listbox>
-      <Text size={2} style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>{build === null ? 'No build selected.' : `Build ${build} will be deployed to staging.`}</Text>
+      <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>{build === null ? 'No build selected.' : `Build ${build} will be deployed to staging.`}</Text>
     </div>
   );
 }

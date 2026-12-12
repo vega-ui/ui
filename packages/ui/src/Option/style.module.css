@@ -1,5 +1,5 @@
 .option {
-    --option-height: var(--spacing-21);
+    --option-size: var(--control-md-size);
     --option-br-ratio: var(--br-ratio);
 
     --option-color: var(--text-color);
@@ -16,43 +16,29 @@
     box-sizing: border-box;
     color: var(--option-color);
     background-color: var(--option-background-color);
-    min-height: var(--option-height);
-    border-radius: calc(var(--option-height) * var(--option-br-ratio));
-}
-
-.option:where([data-size='xs']) {
-    --option-height: var(--spacing-16);
-
-    font-size: var(--text-font-size-2);
-    line-height: var(--line-height-2);
+    min-block-size: var(--option-size);
+    border-radius: calc(var(--option-size) * var(--option-br-ratio));
 }
 
 .option:where([data-size='sm']) {
-    --option-height: var(--spacing-18);
+    --option-size: var(--control-sm-size);
 
-    font-size: var(--text-font-size-2);
-    line-height: var(--line-height-2);
+    font-size: var(--control-sm-font-size);
+    line-height: var(--control-sm-line-height);
 }
 
 .option:where([data-size='md']) {
-    --option-height: var(--spacing-21);
+    --option-size: var(--control-md-size);
 
-    font-size: var(--text-font-size-3);
-    line-height: var(--line-height-3);
+    font-size: var(--control-md-font-size);
+    line-height: var(--control-md-line-height);
 }
 
 .option:where([data-size='lg']) {
-    --option-height: var(--spacing-24);
+    --option-size: var(--control-lg-size);
 
-    font-size: var(--text-font-size-4);
-    line-height: var(--line-height-4);
-}
-
-.option:where([data-size='xl']) {
-    --option-height: var(--spacing-26);
-
-    font-size: var(--text-font-size-4);
-    line-height: var(--line-height-4);
+    font-size: var(--control-lg-font-size);
+    line-height: var(--control-lg-line-height);
 }
 
 .option:where([aria-selected='true']) {

@@ -66,7 +66,7 @@ export interface DayPickerProps<SelectionMode extends GridSelection = 'single'> 
   /**
    * Controls the size of the cells.
    *
-   * @default 'xs'
+   * @default 'sm'
    */
   size?: GridItemSize
 
@@ -137,7 +137,7 @@ export interface DayPickerProps<SelectionMode extends GridSelection = 'single'> 
  */
 export const DayPicker = <SelectionMode extends GridSelection = 'single'>({
   children,
-  size = 'xs',
+  size = 'sm',
   variant = 'secondary',
   selection = 'single' as SelectionMode,
   calendar = gregorianCalendar,

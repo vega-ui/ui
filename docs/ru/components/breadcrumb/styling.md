@@ -20,7 +20,7 @@
 
 ### `Breadcrumb`
 
-`<nav>` задаёт шрифт, а `font-size` — по `size` через `data-size`: от `--font-size-1` для `xs` до `--font-size-5` для `xl`.
+`<nav>` задаёт шрифт, а размер текста — по `size` через `data-size`: стиль `caption` для `xs`, `body-sm` для `sm`, `body` для `md` и `body-lg` для `lg` и `xl`, только размер и межстрочный интервал.
 
 ### `BreadcrumbList`
 

@@ -50,18 +50,18 @@ export default function ControlledOpenState() {
         </PopoverTrigger>
         <PopoverContent role='dialog' aria-labelledby={titleId}>
           <div style={{ display: 'grid', gap: 'var(--spacing-8)', width: 280 }}>
-            <Heading id={titleId} as='h3' size={5} fontWeight={600}>Notifications</Heading>
+            <Heading id={titleId} as='h3'>Notifications</Heading>
             {notifications.map((item) => (
               <div key={item.id} style={{ display: 'grid', gap: 'var(--spacing-1)' }}>
-                <Text size={3}>{item.text}</Text>
-                <Text size={2} style={{ color: 'var(--label-secondary)' }}>{item.time}</Text>
+                <Text textStyle='body'>{item.text}</Text>
+                <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>{item.time}</Text>
               </div>
             ))}
           </div>
         </PopoverContent>
       </Popover>
-      {unread > 0 && <Badge variant='info' size='sm'>{unread} new</Badge>}
-      <Text size={2} style={{ marginInlineStart: 'auto', color: 'var(--label-secondary)' }}>Popover is {open ? 'open' : 'closed'}</Text>
+      {unread > 0 && <Badge variant='info'>{unread} new</Badge>}
+      <Text textStyle='body-sm' style={{ marginInlineStart: 'auto', color: 'var(--label-secondary)' }}>Popover is {open ? 'open' : 'closed'}</Text>
     </div>
   );
 }

@@ -3,13 +3,13 @@ import { FC, HTMLAttributes, Ref } from 'react';
 import { csx } from '@vega-ui/utils';
 import style from './style.module.css'
 import { Slot } from '../Slot';
-import { TextSize } from './types';
+import { TextStyle } from './types';
 
 export interface TextProps extends HTMLAttributes<HTMLSpanElement> {
   /**
-   * Visual size of the text, typically mapped to the design system’s type scale.
+   * Text style from the theme: font size, line height, weight and letter spacing. Without it, the text inherits them from its parent.
    */
-  size?: TextSize
+  textStyle?: TextStyle
 
   /**
    * If true, renders the text as a child component using `Slot`.
@@ -17,17 +17,6 @@ export interface TextProps extends HTMLAttributes<HTMLSpanElement> {
    */
   asChild?: boolean
 
-  /**
-   * Font weight applied to the text.
-   * Common values:
-   *
-   * - 400: Regular
-   * - 500: Medium
-   * - 600: Semi-bold
-   * - 700: Bold
-   * - 900: Extra bold
-   */
-  fontWeight?: 400 | 500 | 600 | 700 | 900
 
   /**
    * Ref to the underlying `<span>` or slotted element.
@@ -40,8 +29,7 @@ export interface TextProps extends HTMLAttributes<HTMLSpanElement> {
 export const Text: FC<TextProps> = ({
   asChild,
   className,
-  size = 3,
-  fontWeight,
+  textStyle,
   children,
   ref,
   ...props
@@ -49,7 +37,7 @@ export const Text: FC<TextProps> = ({
   const Element = asChild ? Slot : 'span';
 
   return (
-    <Element className={csx(style.text, className)} data-font-weight={fontWeight} data-size={size} {...props} ref={ref}>
+    <Element className={csx(style.text, className)} data-text-style={textStyle} {...props} ref={ref}>
       {children}
     </Element>
   );

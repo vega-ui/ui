@@ -9,7 +9,7 @@
 | Variable | Used By | Purpose |
 | --- | --- | --- |
 | `--fills-secondary` | root | plate background |
-| `--label-secondary` | `--t-color` mapping | key text color |
+| `--label-secondary` | `color` | key text color |
 | `--br-ratio` | root | corner radius relative to the line height |
 
 ## Part-Level Variables
@@ -19,7 +19,7 @@
 The root sets:
 
 - `background-color: var(--fills-secondary)`, `padding-inline: .35em` and `border-radius: calc(1lh * var(--br-ratio))`
-- `--t-color: var(--label-secondary)` for the text color
+- `color: var(--label-secondary)` for the text color
 - `display: inline-flex` with a `0.2em` gap and `white-space: nowrap`
 
 ### `kbd` children
@@ -29,13 +29,13 @@ The `Kbd` inside lose their background, padding, radius and minimum width, and t
 ## State And Variant Interaction
 
 - `KbdShortcut` has no state variants.
-- `size` changes the plate and the keys together.
+- `textStyle` changes the plate and the keys together.
 
 ## Examples
 
 ### Size inside surrounding text
 
-`KbdShortcut` has its own `size`, 3 by default, and does not inherit the size of the text around it. Pass the same `size` as the surrounding `Text` or `Heading`.
+Without `textStyle`, `KbdShortcut` takes the size of the text around it. Pass `textStyle` only to set another text style.
 
 <!-- example: kbd-shortcut/sizes.tsx -->
 ```tsx
@@ -44,21 +44,21 @@ import { Heading, Kbd, KbdShortcut, Text } from '@vega-ui/react';
 export default function Sizes() {
   return (
     <div style={{ display: 'grid', gap: 'var(--spacing-6)' }}>
-      <Text size={2}>
+      <Text textStyle='body-sm'>
         Default size inside small text:{' '}
         <KbdShortcut>
           <Kbd>Ctrl</Kbd>+<Kbd>S</Kbd>
         </KbdShortcut>
       </Text>
-      <Text size={2}>
+      <Text textStyle='body-sm'>
         Matched to the text:{' '}
-        <KbdShortcut size={2}>
+        <KbdShortcut textStyle='body-sm'>
           <Kbd>Ctrl</Kbd>+<Kbd>S</Kbd>
         </KbdShortcut>
       </Text>
-      <Heading as='h3' size={6}>
+      <Heading as='h3' textStyle='heading-sm'>
         Save with{' '}
-        <KbdShortcut size={6}>
+        <KbdShortcut textStyle='heading-sm'>
           <Kbd>Ctrl</Kbd>+<Kbd>S</Kbd>
         </KbdShortcut>
       </Heading>

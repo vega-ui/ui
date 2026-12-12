@@ -1,5 +1,5 @@
 import { Button, Heading, Label, Text, TextField, TextFieldInput } from '@vega-ui/react';
-import { useEffect, useRef, useState, type CSSProperties, type FormEvent } from 'react';
+import { useEffect, useRef, useState, type FormEvent } from 'react';
 
 interface FieldError {
   id: string
@@ -50,11 +50,11 @@ export default function ErrorSummaryHeading() {
             border: '1px solid var(--color-error)',
           }}
         >
-          <Heading as='h2' size={4} ref={summaryHeading} tabIndex={-1}>
+          <Heading as='h2' textStyle='title' ref={summaryHeading} tabIndex={-1}>
             There {errors.length === 1 ? 'is 1 problem' : `are ${errors.length} problems`} with your request
           </Heading>
           {errors.map((error) => (
-            <Text key={error.id} asChild size={2} style={{ '--t-color': 'var(--color-error)' } as CSSProperties}>
+            <Text key={error.id} asChild textStyle='body-sm' style={{ color: 'var(--color-error)' }}>
               <a href={`#${error.id}`}>{error.message}</a>
             </Text>
           ))}
@@ -80,7 +80,7 @@ export default function ErrorSummaryHeading() {
       </div>
       <div style={{ display: 'grid', gap: 'var(--spacing-6)', marginBlockStart: 'var(--spacing-4)' }}>
         <Button type='submit' style={{ justifySelf: 'end' }}>Request demo</Button>
-        {sent && <Text size={2} role='status' style={{ color: 'var(--label-secondary)' }}>Thanks, we will reply within one business day.</Text>}
+        {sent && <Text textStyle='body-sm' role='status' style={{ color: 'var(--label-secondary)' }}>Thanks, we will reply within one business day.</Text>}
       </div>
     </form>
   );

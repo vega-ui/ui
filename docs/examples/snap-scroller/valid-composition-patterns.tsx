@@ -23,7 +23,7 @@ export default function ValidCompositionPatterns() {
         <SnapScrollerContent key={room} index={index} asChild>
           <figure style={figureStyle}>
             <div role='img' aria-label={`${room} photo`} style={photoStyle} />
-            <Text asChild size={2} style={{ color: 'var(--label-secondary)' }}>
+            <Text asChild textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>
               <figcaption>{room}</figcaption>
             </Text>
           </figure>

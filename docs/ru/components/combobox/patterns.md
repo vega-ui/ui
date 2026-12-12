@@ -119,10 +119,10 @@ export default function ControlledValueAndText() {
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--spacing-4)' }}>
         <Label htmlFor={id}>Assignee</Label>
         <div style={{ display: 'flex', gap: 'var(--spacing-2)' }}>
-          <Button size='xs' variant='secondary' appearance='ghost' disabled={assignee === CURRENT_USER} onClick={() => assign(CURRENT_USER)}>
+          <Button size='sm' variant='secondary' appearance='ghost' disabled={assignee === CURRENT_USER} onClick={() => assign(CURRENT_USER)}>
             Assign to me
           </Button>
-          <Button size='xs' variant='secondary' appearance='ghost' disabled={assignee === null && query === ''} onClick={() => assign(null)}>
+          <Button size='sm' variant='secondary' appearance='ghost' disabled={assignee === null && query === ''} onClick={() => assign(null)}>
             Clear
           </Button>
         </div>
@@ -138,7 +138,7 @@ export default function ControlledValueAndText() {
           {matches.map((member) => <ListboxOption key={member.id} value={member.id}>{member.name}</ListboxOption>)}
         </ComboboxListbox>
       </Combobox>
-      <Text size={2} style={{ color: 'var(--label-secondary)' }}>
+      <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>
         {assignee === null ? 'Unassigned: pick someone from the list.' : `Assigned to ${nameOf(assignee)}.`}
       </Text>
     </div>
@@ -376,7 +376,7 @@ export default function PickRequiredError() {
       </HelperText>
       <Button type='submit' style={{ alignSelf: 'flex-end', marginBlockStart: 'var(--spacing-9)' }}>Search flights</Button>
       {booked && (
-        <Text size={2} role='status' style={{ color: 'var(--label-secondary)' }}>
+        <Text textStyle='body-sm' role='status' style={{ color: 'var(--label-secondary)' }}>
           {booked}
         </Text>
       )}
@@ -460,7 +460,7 @@ export default function NativeFormParticipation() {
       <input type='hidden' name='countryCode' value={countryCode ?? ''} />
       <Button type='submit' style={{ alignSelf: 'flex-end', marginBlockStart: 'var(--spacing-9)' }}>Continue</Button>
       {submitted && (
-        <Text size={2} role='status' style={{ color: 'var(--label-secondary)' }}>
+        <Text textStyle='body-sm' role='status' style={{ color: 'var(--label-secondary)' }}>
           Submitted: {submitted}
         </Text>
       )}
@@ -545,14 +545,14 @@ export default function ComboboxInsideDialog() {
         </DialogTrigger>
         <DialogContent aria-labelledby={`${id}-title`}>
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--spacing-8)' }}>
-            <Heading id={`${id}-title`} as='h2' size={4} fontWeight={600}>Request a review</Heading>
+            <Heading id={`${id}-title`} as='h2' textStyle='title'>Request a review</Heading>
             <DialogClose asChild>
               <Button
                 square
                 aria-label='Close'
                 variant='secondary'
                 appearance='ghost'
-                style={{ flexShrink: 0, '--button-height': '24px', '--button-br-ratio': 0.5 } as CSSProperties}
+                style={{ flexShrink: 0, '--button-size': '24px', '--button-br-ratio': 0.5 } as CSSProperties}
               >
                 <Icon size='xs'><XIcon strokeWidth={2.5} /></Icon>
               </Button>
@@ -580,7 +580,7 @@ export default function ComboboxInsideDialog() {
           </form>
         </DialogContent>
       </Dialog>
-      {requested && <Text size={2} role='status' style={{ color: 'var(--label-secondary)' }}>{requested}</Text>}
+      {requested && <Text textStyle='body-sm' role='status' style={{ color: 'var(--label-secondary)' }}>{requested}</Text>}
     </div>
   );
 }

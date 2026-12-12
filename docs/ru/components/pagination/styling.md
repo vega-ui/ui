@@ -8,7 +8,7 @@
 
 | Переменная | Где используется | Назначение |
 | --- | --- | --- |
-| `--pagination-link-size` | `Pagination`, `PaginationItem` | сторона ссылки для `size` у `Pagination` и минимальная ширина каждого элемента |
+| `--pagination-item-size` | `Pagination`, `PaginationItem` | сторона ссылки для `size` у `Pagination` и минимальная ширина каждого элемента |
 | `--pagination-font-size` | `Pagination`, `PaginationItem` | размер шрифта ссылки для `size` у `Pagination` |
 | `--pagination-color` | `Pagination`, `PaginationItem` | цвет текста ссылки для `variant` у `Pagination` |
 | `--spacing-2` | `PaginationList` | промежуток между элементами |
@@ -19,7 +19,7 @@
 
 ### `Pagination`
 
-`<nav>` сам ничего не стилизует. Для своих `size` и `variant` через `data-size` и `data-variant` он задаёт `--pagination-link-size`, `--pagination-font-size` и `--pagination-color` — сторону, размер шрифта и цвет ссылки, поэтому содержимое рядом со списком сохраняет свой вид. Задайте ему стили раскладки, если в нём есть что-то кроме списка, например `Text` со статусом рядом с `PaginationList`.
+`<nav>` сам ничего не стилизует. Для своих `size` и `variant` через `data-size` и `data-variant` он задаёт `--pagination-item-size`, `--pagination-font-size` и `--pagination-color` — сторону, размер шрифта и цвет ссылки, поэтому содержимое рядом со списком сохраняет свой вид. Задайте ему стили раскладки, если в нём есть что-то кроме списка, например `Text` со статусом рядом с `PaginationList`.
 
 ### `PaginationList`
 
@@ -73,7 +73,7 @@ export default function SecondaryPaginationText() {
           </PaginationLink>
         </PaginationItem>
         <PaginationItem>
-          <Text size={3} fontWeight={500} aria-live='polite' style={{ paddingInline: 'var(--spacing-8)', color: 'var(--color-secondary-500)', whiteSpace: 'nowrap' }}>
+          <Text textStyle='label-lg' aria-live='polite' style={{ paddingInline: 'var(--spacing-8)', color: 'var(--color-secondary-500)', whiteSpace: 'nowrap' }}>
             Page {page} of {total}
           </Text>
         </PaginationItem>

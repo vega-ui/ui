@@ -144,7 +144,7 @@ export default function CompactInternalNote() {
     >
       <ul style={{ display: 'grid', gap: 'var(--spacing-4)', margin: 0, padding: 0, listStyle: 'none' }}>
         {notes.map((note) => (
-          <li key={note.id}><Text size={2} style={{ overflowWrap: 'anywhere' }}>{note.text}</Text></li>
+          <li key={note.id}><Text textStyle='body-sm' style={{ overflowWrap: 'anywhere' }}>{note.text}</Text></li>
         ))}
       </ul>
       <form onSubmit={onSubmit} style={{ display: 'grid', gap: 'var(--spacing-3)' }}>

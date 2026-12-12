@@ -4,7 +4,6 @@ import {
   Text,
   useIndexedSnapScrollerContext,
 } from '@vega-ui/react';
-import type { CSSProperties } from 'react';
 
 const today = new Date();
 const daysSinceMonday = (today.getDay() + 6) % 7;
@@ -39,10 +38,10 @@ function WeekPage() {
               background: isToday ? 'var(--fills-secondary)' : undefined,
             }}
           >
-            <Text size={1} style={{ '--t-color': 'var(--label-secondary)' } as CSSProperties}>
+            <Text textStyle='caption' style={{ color: 'var(--label-secondary)' }}>
               {weekdayFormat.format(day)}
             </Text>
-            <Text size={3} fontWeight={isToday ? 700 : 400}>{day.getDate()}</Text>
+            <Text textStyle='body' style={{ fontWeight: isToday ? 700 : 400 }}>{day.getDate()}</Text>
           </div>
         );
       })}

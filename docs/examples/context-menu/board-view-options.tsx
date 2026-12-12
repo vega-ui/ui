@@ -54,7 +54,7 @@ function ViewItems({ showGrid, snap, zoom, setShowGrid, setSnap, setZoom }: View
       </MenuCheckboxItem>
       <Separator />
       <MenuRadioGroup aria-labelledby={zoomHeadingId} value={zoom} onChangeValue={setZoom}>
-        <Text id={zoomHeadingId} size={2} fontWeight={500} style={groupHeading}>Zoom</Text>
+        <Text id={zoomHeadingId} textStyle='label' style={{ ...groupHeading }}>Zoom</Text>
         {zooms.map((value) => (
           <MenuRadioItem key={value} value={value}>
             <MenuItemIndicator><CheckIcon /></MenuItemIndicator>
@@ -78,7 +78,7 @@ export default function BoardViewOptions() {
   return (
     <div style={{ display: 'grid', gap: 'var(--spacing-4)', boxSizing: 'border-box', width: '100%', maxWidth: 480 }}>
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--spacing-8)' }}>
-        <Text size={2} style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>{summary}</Text>
+        <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>{summary}</Text>
         <Menu placement='bottom-end' size='sm'>
           <MenuTrigger asChild>
             <Button size='sm' variant='secondary' appearance='ghost' style={{ flexShrink: 0 }}>View</Button>
@@ -119,7 +119,7 @@ export default function BoardViewOptions() {
                   transition: 'inset-inline-start var(--transition-state-delay), inset-block-start var(--transition-state-delay)',
                 }}
               >
-                <Text size={2} fontWeight={500}>{note.text}</Text>
+                <Text textStyle='label'>{note.text}</Text>
               </div>
             ))}
           </div>

@@ -7,7 +7,7 @@ import {
 } from '@vega-ui/react';
 import { MinusIcon, PlusIcon } from '@vega-ui/icons';
 
-const SIZES = ['xs', 'sm', 'md', 'lg', 'xl'] as const;
+const SIZES = ['sm', 'md', 'lg'] as const;
 
 export default function StepperSizes() {
   return (

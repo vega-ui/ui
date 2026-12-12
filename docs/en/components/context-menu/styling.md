@@ -8,7 +8,7 @@
 
 | Variable | Used By | Purpose |
 | --- | --- | --- |
-| `--menu-item-height` | `MenuContent`, items | Minimum height of an item; `size` sets it on the content. The corner radius of the items and of the content follows it. |
+| `--menu-item-size` | `MenuContent`, items | Minimum height of an item; `size` sets it on the content. The corner radius of the items and of the content follows it. |
 | `--menu-max-height` | `MenuContent` | Maximum height of the menu before its items scroll; 320px when not set. |
 | `--surface-floating-base` | `MenuContent` | Menu surface color, glass over the content beneath. |
 | `--surface-floating-veil` | `MenuContent` | How much of the surface color the glass keeps, `80%`; `100%` with `prefers-reduced-transparency: reduce`; see [floating surfaces](../../styling/themes.md#floating-surfaces). |
@@ -42,7 +42,7 @@ Pass `className='fileRow'` to `ContextMenuTrigger` to mark the row whose menu is
 }
 
 .boardMenu[role='menu'] {
-  --menu-item-height: 28px;
+  --menu-item-size: 28px;
   --menu-max-height: 240px;
 }
 ```

@@ -108,7 +108,7 @@ export default function ReversedAndOutOfRangeDates() {
           {outOfRange ? 'The campaign runs within 2026.' : 'Within 2026. Try 15.01.2026 - 10.01.2026 or 20.12.2025 - 31.02.2026.'}
         </HelperText>
       </div>
-      <Text size={2} style={{ color: 'var(--label-secondary)' }}>
+      <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>
         Value: <code>{JSON.stringify(campaign)}</code>
       </Text>
     </div>

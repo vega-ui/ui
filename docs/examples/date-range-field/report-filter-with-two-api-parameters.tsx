@@ -125,7 +125,7 @@ export default function ReportFilter() {
         <Button type='reset' variant='secondary' appearance='ghost'>Reset</Button>
         <Button type='submit'>Apply</Button>
       </div>
-      {query && <Text size={2} style={{ color: 'var(--label-secondary)', overflowWrap: 'anywhere' }}>Request: <code>/api/reports?{query}</code></Text>}
+      {query && <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)', overflowWrap: 'anywhere' }}>Request: <code>/api/reports?{query}</code></Text>}
     </form>
   );
 }

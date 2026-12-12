@@ -40,7 +40,7 @@ export default function BasicUsage() {
 
 ## Variants
 
-- Size: `xs`, `sm`, `md`, `lg`, `xl`
+- Size: `sm`, `md`, `lg`
 - State: selected, active, disabled
 - Content: plain label or richer icon/text row
 

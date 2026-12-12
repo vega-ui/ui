@@ -19,12 +19,12 @@ export default function RowActions() {
     <Attachment style={{ width: '100%', maxWidth: 420 }}>
       <AttachmentThumbnail><Icon><FileTextIcon /></Icon></AttachmentThumbnail>
       <div style={{ display: 'grid', flex: 1, minWidth: 0 }}>
-        <Text size={2}>Q3 report.pdf</Text>
-        <Text size={1} role='status' style={{ color: 'var(--label-secondary)' }}>{status}</Text>
+        <Text textStyle='body-sm'>Q3 report.pdf</Text>
+        <Text textStyle='caption' role='status' style={{ color: 'var(--label-secondary)' }}>{status}</Text>
       </div>
       <Menu placement='bottom-end' size='sm'>
         <MenuTrigger asChild>
-          <Button square size='xs' aria-label='Actions for Q3 report.pdf' variant='secondary' appearance='ghost' style={{ flexShrink: 0 }}>
+          <Button square size='sm' aria-label='Actions for Q3 report.pdf' variant='secondary' appearance='ghost' style={{ flexShrink: 0 }}>
             <Icon><EllipsisIcon /></Icon>
           </Button>
         </MenuTrigger>
@@ -57,7 +57,7 @@ export default function AccountMenu() {
   if (signedOut) {
     return (
       <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--spacing-6)' }}>
-        <Text size={2} role='status' style={{ color: 'var(--label-secondary)' }}>You are signed out.</Text>
+        <Text textStyle='body-sm' role='status' style={{ color: 'var(--label-secondary)' }}>You are signed out.</Text>
         <Button size='sm' variant='secondary' appearance='ghost' onClick={() => setSignedOut(false)}>Sign in</Button>
       </div>
     );
@@ -133,7 +133,7 @@ export default function ViewOptions() {
 
   return (
     <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--spacing-8)', width: '100%', maxWidth: 480 }}>
-      <Text size={2} style={{ color: 'var(--label-secondary)' }}>{summary}</Text>
+      <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>{summary}</Text>
       <Menu placement='bottom-end'>
         <MenuTrigger asChild>
           <Button size='sm' variant='secondary' appearance='ghost' style={{ flexShrink: 0 }}>View</Button>
@@ -149,7 +149,7 @@ export default function ViewOptions() {
           </MenuCheckboxItem>
           <Separator />
           <MenuRadioGroup aria-labelledby={sortHeadingId} value={sort} onChangeValue={setSort}>
-            <Text id={sortHeadingId} size={2} fontWeight={500} style={groupHeading}>Sort by</Text>
+            <Text id={sortHeadingId} textStyle='label' style={{ ...groupHeading }}>Sort by</Text>
             {sorts.map((item) => (
               <MenuRadioItem key={item.value} value={item.value}>
                 <MenuItemIndicator><CheckIcon /></MenuItemIndicator>
@@ -200,12 +200,12 @@ export default function FileListOpenState() {
           <li>
             <AttachmentThumbnail><Icon><FileIcon /></Icon></AttachmentThumbnail>
             <div style={{ display: 'grid', flex: 1, minWidth: 0 }}>
-              <Text size={2}>{file.name}</Text>
-              <Text size={1} style={{ color: 'var(--label-secondary)' }}>{file.meta}</Text>
+              <Text textStyle='body-sm'>{file.name}</Text>
+              <Text textStyle='caption' style={{ color: 'var(--label-secondary)' }}>{file.meta}</Text>
             </div>
             <Menu placement='bottom-end' size='sm' open={openFile === file.id} onChangeOpen={(open) => changeOpen(file.id, open)}>
               <MenuTrigger asChild>
-                <Button square size='xs' aria-label={`Actions for ${file.name}`} variant='secondary' appearance='ghost' style={{ flexShrink: 0 }}>
+                <Button square size='sm' aria-label={`Actions for ${file.name}`} variant='secondary' appearance='ghost' style={{ flexShrink: 0 }}>
                   <Icon><EllipsisIcon /></Icon>
                 </Button>
               </MenuTrigger>
@@ -253,14 +253,14 @@ export default function CreateMenuGroups() {
       </MenuTrigger>
       <MenuContent>
         <MenuGroup aria-labelledby={documentsId}>
-          <Text id={documentsId} size={2} fontWeight={500} style={groupHeading}>Documents</Text>
+          <Text id={documentsId} textStyle='label' style={{ ...groupHeading }}>Documents</Text>
           <MenuItem>Document</MenuItem>
           <MenuItem>Spreadsheet</MenuItem>
           <MenuItem>Presentation</MenuItem>
         </MenuGroup>
         <Separator />
         <MenuGroup aria-labelledby={workspaceId}>
-          <Text id={workspaceId} size={2} fontWeight={500} style={groupHeading}>Workspace</Text>
+          <Text id={workspaceId} textStyle='label' style={{ ...groupHeading }}>Workspace</Text>
           <MenuItem>Project</MenuItem>
           <MenuItem>Team</MenuItem>
         </MenuGroup>
@@ -370,15 +370,15 @@ export default function FileSubmenus() {
       <Icon size='lg' style={muted}><FileTextIcon /></Icon>
       <div style={{ display: 'grid', flex: 1, minWidth: 0 }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--spacing-4)' }}>
-          <Text size={3} fontWeight={500}>Q3 report.pdf</Text>
+          <Text textStyle='label-lg'>Q3 report.pdf</Text>
           {label !== 'none' && (
             <span style={{ display: 'inline-flex', alignItems: 'center', gap: 'var(--spacing-2)' }}>
               <span aria-hidden style={dot(current.color)} />
-              <Text size={1} style={muted}>{current.name}</Text>
+              <Text textStyle='caption' style={muted}>{current.name}</Text>
             </span>
           )}
         </div>
-        <Text size={2} role='status' style={{ ...muted, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{folder} · {status}</Text>
+        <Text textStyle='body-sm' role='status' style={{ ...muted, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{folder} · {status}</Text>
       </div>
       <Menu placement='bottom-end' size='sm'>
         <MenuTrigger asChild>
@@ -465,7 +465,7 @@ export default function PlanLimitedExport() {
         <Separator />
         <MenuItem disabled>
           Publish to web
-          <Badge size='xs' variant='info' appearance='ghost' style={{ marginInlineStart: 'auto' }}>Business plan</Badge>
+          <Badge variant='info' appearance='ghost' style={{ marginInlineStart: 'auto' }}>Business plan</Badge>
         </MenuItem>
       </MenuContent>
     </Menu>
@@ -543,7 +543,7 @@ export default function PriorityTypeahead() {
         <MenuRadioGroup aria-label='Priority' value={priority} onChangeValue={setPriority}>
           {priorities.map((item) => (
             <MenuRadioItem key={item.value} value={item.value} label={item.label}>
-              <Badge size='xs' variant={item.variant} appearance='ghost' aria-hidden='true' style={{ fontVariantNumeric: 'tabular-nums' }}>{item.code}</Badge>
+              <Badge variant={item.variant} appearance='ghost' aria-hidden='true' style={{ fontVariantNumeric: 'tabular-nums' }}>{item.code}</Badge>
               {item.label}
               <MenuItemIndicator style={{ marginInlineStart: 'auto' }}><CheckIcon /></MenuItemIndicator>
             </MenuRadioItem>

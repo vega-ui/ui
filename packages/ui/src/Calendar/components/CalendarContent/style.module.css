@@ -5,22 +5,14 @@
     padding: var(--spacing-2);
 }
 
-.content:where([data-size='xs']) {
-    min-width: calc(7 * var(--spacing-18) + 4px);
-}
-
 .content:where([data-size='sm']) {
-    min-width: calc(7 * var(--spacing-21) + 4px);
+    min-inline-size: calc(7 * (var(--control-sm-size) + var(--spacing-2)) + 4px);
 }
 
 .content:where([data-size='md']) {
-    min-width: calc(7 * var(--spacing-24) + 4px);
+    min-inline-size: calc(7 * (var(--control-md-size) + var(--spacing-3)) + 4px);
 }
 
 .content:where([data-size='lg']) {
-    min-width: calc(7 * var(--spacing-27) + 4px);
-}
-
-.content:where([data-size='xl']) {
-    min-width: calc(7 * var(--spacing-30) + 4px);
+    min-inline-size: calc(7 * (var(--control-lg-size) + var(--spacing-3)) + 4px);
 }

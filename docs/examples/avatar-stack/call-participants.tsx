@@ -30,7 +30,7 @@ export default function CallParticipants() {
             ))}
           </AvatarStack>
         )}
-        <Text size={2} role='status' style={{ color: 'var(--label-secondary)' }}>{summary}</Text>
+        <Text textStyle='body-sm' role='status' style={{ color: 'var(--label-secondary)' }}>{summary}</Text>
       </div>
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--spacing-4)' }}>
         <Button size='sm' disabled={count === people.length} onClick={() => setCount(count + 1)}>Someone joins</Button>

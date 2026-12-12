@@ -26,14 +26,14 @@ export function MyDialog({ trigger, title, closeLabel, children, ...props }: MyD
       <DialogTrigger asChild>{trigger}</DialogTrigger>
       <DialogContent aria-labelledby={titleId}>
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--spacing-8)' }}>
-          <Heading id={titleId} as='h2' size={4} fontWeight={600}>{title}</Heading>
+          <Heading id={titleId} as='h2' textStyle='title'>{title}</Heading>
           <DialogClose asChild>
             <Button
               square
               aria-label={closeLabel}
               variant='secondary'
               appearance='ghost'
-              style={{ flexShrink: 0, '--button-height': '24px', '--button-br-ratio': 0.5 } as CSSProperties}
+              style={{ flexShrink: 0, '--button-size': '24px', '--button-br-ratio': 0.5 } as CSSProperties}
             >
               <Icon size='xs'><XIcon strokeWidth={2.5} /></Icon>
             </Button>
@@ -52,7 +52,7 @@ export default function Recipe() {
       title='Remove Maria Chen?'
       closeLabel='Close'
     >
-      <Text size={3} style={{ display: 'block', marginBlockStart: 'var(--spacing-4)', color: 'var(--label-secondary)' }}>
+      <Text textStyle='body' style={{ display: 'block', marginBlockStart: 'var(--spacing-4)', color: 'var(--label-secondary)' }}>
         She will lose access to the Design workspace and its 6 projects.
       </Text>
       <form method='dialog' style={{ display: 'flex', justifyContent: 'flex-end', gap: 'var(--spacing-4)', marginBlockStart: 'var(--spacing-12)' }}>

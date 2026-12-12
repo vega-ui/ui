@@ -8,7 +8,7 @@
 
 | Variable | Used By | Purpose |
 | --- | --- | --- |
-| `--menu-item-height` | `MenuContent`, items | Minimum height of an item; `size` sets it on the content. The corner radius of the items and of the content follows it. |
+| `--menu-item-size` | `MenuContent`, items | Minimum height of an item; `size` sets it on the content. The corner radius of the items and of the content follows it. |
 | `--menu-max-height` | `MenuContent` | Maximum height of the menu before its items scroll; 320px when not set. |
 | `--surface-floating-base` | `MenuContent` | Menu surface color, glass over the content beneath. |
 | `--surface-floating-veil` | `MenuContent` | How much of the surface color the glass keeps, `80%`; `100%` with `prefers-reduced-transparency: reduce`; see [floating surfaces](../../styling/themes.md#floating-surfaces). |
@@ -22,7 +22,7 @@
 ## Part-Level Variables
 
 - `MenuContent`: flex column with a small gap and padding, `width: max-content` with a minimum width, the secondary surface, the surface shadow, the scroll when it is taller than `--menu-max-height`, and the space around a `Separator` inside it.
-- `MenuItem`, `MenuCheckboxItem`, `MenuRadioItem`: flex row with a gap between the indicator, the label and anything after it, height from `--menu-item-height`, inline padding, font size by `data-size`, no wrapping, start-aligned text and no underline, so a link item looks like the others.
+- `MenuItem`, `MenuCheckboxItem`, `MenuRadioItem`: flex row with a gap between the indicator, the label and anything after it, height from `--menu-item-size`, inline padding, font size by `data-size`, no wrapping, start-aligned text and no underline, so a link item looks like the others.
 - `MenuGroup`, `MenuRadioGroup`: a column with the same gap as the menu.
 - `MenuItemIndicator`: does not shrink, takes the primary label color, and is `visibility: hidden` unless its item is checked, so it keeps its space.
 
@@ -32,7 +32,7 @@
 - `:active` uses `--menu-item-background-color-active`, except on a disabled item.
 - `[aria-disabled="true"]` keeps the item colors and dims it with `opacity: var(--disabled-opacity)`, with a `not-allowed` cursor and a neutral focus background.
 - `[aria-checked="true"]` marks a checked checkbox or radio item and shows its `MenuItemIndicator`.
-- `size` sets `data-size` on the content and the items: `xs`, `sm`, `md`, `lg` or `xl`, with a smaller or larger item height and font size.
+- `size` sets `data-size` on the content and the items: `sm`, `md` or `lg`, with a smaller or larger item height and font size.
 - `placement` sets `data-side` (`top`, `right`, `bottom` or `left`) and `data-align` (`start`, `center` or `end`) on the content; they choose the `position-area` and the side the menu scales from.
 - `[aria-expanded="true"]` marks the trigger while the menu is shown, a submenu trigger too; style an open trigger with it.
 - `:popover-open` on the content is true while the menu is shown.
@@ -44,7 +44,7 @@ Pass `className='denseMenu'` to `MenuContent` for shorter items and a lower menu
 <!-- example: menu/styling-examples.css -->
 ```css
 .denseMenu[role='menu'] {
-  --menu-item-height: 28px;
+  --menu-item-size: 28px;
   --menu-max-height: 240px;
 }
 

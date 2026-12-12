@@ -27,7 +27,7 @@ export default function TwoMonthsSideBySide() {
       >
         {months.map((month, index) => (
           <div key={month} role='presentation' style={{ display: 'grid', gap: 'var(--spacing-4)' }}>
-            <Text aria-hidden fontWeight={600} style={{ textAlign: 'center' }}>{monthFormat.format(new Date(month))}</Text>
+            <Text aria-hidden style={{ fontWeight: 600, textAlign: 'center' }}>{monthFormat.format(new Date(month))}</Text>
             <DayPickerLayout aria-label={monthFormat.format(new Date(month))} month={month} offset={index}>
               <DayPickerCell />
             </DayPickerLayout>

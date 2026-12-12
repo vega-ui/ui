@@ -65,8 +65,8 @@ export default function ThemeAccentPicker() {
         <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--spacing-6)' }}>
           <ColorSwatch size='lg' />
           <div style={{ display: 'grid', gap: 'var(--spacing-1)' }}>
-            <Heading id='accent-title' as='h3' size={4} fontWeight={600}>Accent color</Heading>
-            <Text size={2} style={{ color: 'var(--label-secondary)' }}>Buttons, links and selection</Text>
+            <Heading id='accent-title' as='h3' textStyle='title'>Accent color</Heading>
+            <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>Buttons, links and selection</Text>
           </div>
         </div>
         <ColorSwatchPicker name='accent-preset' aria-label='Preset accents' size='sm'>
@@ -154,7 +154,7 @@ export default function BrandColorEditor() {
             color: readableOn(brand),
           }}
         >
-          <Text size={3} fontWeight={600} style={{ color: 'inherit' }}>Start free trial</Text>
+          <Text textStyle='title-sm' style={{ color: 'inherit' }}>Start free trial</Text>
         </div>
         <ColorArea style={{ width: '100%' }}>
           <ColorAreaThumb />
@@ -169,10 +169,10 @@ export default function BrandColorEditor() {
           </SliderThumb>
         </ColorSlider>
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--spacing-4)' }}>
-          <Text size={2} style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>
+          <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>
             Value: <code>{brand}</code>
           </Text>
-          <Button size='xs' variant='secondary' appearance='ghost' disabled={brand === BRAND} onClick={() => setBrand(BRAND)}>
+          <Button size='sm' variant='secondary' appearance='ghost' disabled={brand === BRAND} onClick={() => setBrand(BRAND)}>
             Reset
           </Button>
         </div>
@@ -235,7 +235,7 @@ export default function ColorPickerInAPopover() {
     <ColorPicker defaultValue='#6366f1'>
       <Popover placement='bottom-start'>
         <PopoverTrigger asChild>
-          <Button size='xs' variant='secondary' appearance='ghost' style={{ gap: 'var(--spacing-3)' }}>
+          <Button size='sm' variant='secondary' appearance='ghost' style={{ gap: 'var(--spacing-3)' }}>
             <ColorSwatch size='xs' />
             Cover color
           </Button>
@@ -324,7 +324,7 @@ export default function TranslucentOverlayColor() {
         }}
       >
         <div style={{ position: 'absolute', inset: 0, background: scrim }} />
-        <Text size={4} fontWeight={600} style={{ position: 'relative', color: '#ffffff' }}>Summer collection</Text>
+        <Text textStyle='title' style={{ position: 'relative', color: '#ffffff' }}>Summer collection</Text>
       </div>
       <ColorPicker alpha value={scrim} onChangeValue={setScrim}>
         <div style={{ display: 'grid', gap: 'var(--spacing-8)' }}>
@@ -344,7 +344,7 @@ export default function TranslucentOverlayColor() {
           ))}
         </div>
       </ColorPicker>
-      <Text size={2} style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>
+      <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>
         Scrim: <code>{scrim}</code>
       </Text>
     </div>
@@ -362,7 +362,7 @@ When to use:
 
 Composition notes:
 
-- Keep the color in state with `value` and `onChangeValue`, and put a `Button` of your own next to the hue slider: `square`, `size='xs'`, `variant='secondary'` with `appearance='transparent'`, an icon as children and an `aria-label`.
+- Keep the color in state with `value` and `onChangeValue`, and put a `Button` of your own next to the hue slider: `square`, `size='sm'`, `variant='secondary'` with `appearance='transparent'`, an icon as children and an `aria-label`.
 - On click, call the browser's `EyeDropper`: `new EyeDropper().open()` resolves with `result.sRGBHex`, which you set as the value. Escape rejects the promise; ignore it.
 - `EyeDropper` is not in the TypeScript DOM library yet: type it locally.
 - Detect it with `useSyncExternalStore` and a server snapshot of `false`, so the server and the hydrating client render the same, and disable the button where `'EyeDropper' in window` is false: Firefox and Safari.
@@ -432,7 +432,7 @@ export default function PickFromTheScreen() {
           </ColorSlider>
           <Button
             square
-            size='xs'
+            size='sm'
             variant='secondary'
             appearance='transparent'
             disabled={!supported}
@@ -442,7 +442,7 @@ export default function PickFromTheScreen() {
             <Icon><PipetteIcon /></Icon>
           </Button>
         </div>
-        <Text size={2} style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>
+        <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>
           Value: <code>{color}</code>
         </Text>
       </div>
@@ -514,7 +514,7 @@ export default function ReadableTextOnAPickedColor() {
             color: readableOn(color),
           }}
         >
-          <Text size={2} fontWeight={600} style={{ color: 'inherit' }}>Design review</Text>
+          <Text textStyle='label' style={{ fontWeight: 600, color: 'inherit' }}>Design review</Text>
         </div>
         <ColorSwatchPicker name='label-color' aria-label='Label color' size='sm'>
           {presets.map((preset) => (

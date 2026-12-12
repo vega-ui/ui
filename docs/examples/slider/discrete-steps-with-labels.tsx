@@ -38,7 +38,7 @@ export default function DiscreteStepsWithLabels() {
               justifyContent: 'center',
             }}
           >
-            <Text size={1} style={{ whiteSpace: 'nowrap', color: index === plan ? 'var(--label-primary)' : 'var(--label-secondary)' }}>
+            <Text textStyle='caption' style={{ whiteSpace: 'nowrap', color: index === plan ? 'var(--label-primary)' : 'var(--label-secondary)' }}>
               {label}
             </Text>
           </div>

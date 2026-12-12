@@ -1,8 +1,8 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Code } from './Code';
-import { TextSize } from '../Text';
+import { TextStyle } from '../Text';
 
-const sizes: TextSize[] = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11];
+const textStyles: TextStyle[] = ['caption', 'body-sm', 'body', 'body-lg', 'label-sm', 'label', 'label-lg', 'title-sm', 'title', 'title-lg', 'heading-sm', 'heading', 'heading-lg', 'display'];
 
 const meta = {
   title: 'Typography/Code',
@@ -16,9 +16,9 @@ const meta = {
   },
   tags: ['autodocs'],
   argTypes: {
-    size: {
+    textStyle: {
       control: 'select',
-      options: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11],
+      options: textStyles,
     },
   },
   args: {
@@ -34,8 +34,8 @@ export const Playground: Story = {};
 export const Matrix: Story = {
   render: () => (
     <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: 12 }}>
-      {sizes.map((size) => (
-        <Code key={size} size={size}>{`sudo apt-get update / ${size}`}</Code>
+      {textStyles.map((textStyle) => (
+        <Code key={textStyle} textStyle={textStyle}>{`sudo apt-get update / ${textStyle}`}</Code>
       ))}
     </div>
   ),

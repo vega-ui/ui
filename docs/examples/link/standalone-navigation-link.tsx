@@ -11,7 +11,7 @@ const invoices = [
 export default function StandaloneNavigationLink() {
   return (
     <section aria-labelledby='recent-invoices' style={{ display: 'flex', flexDirection: 'column', gap: 'var(--spacing-8)', width: '100%' }}>
-      <Heading id='recent-invoices' as='h3' size={4} fontWeight={600}>Recent invoices</Heading>
+      <Heading id='recent-invoices' as='h3' textStyle='title'>Recent invoices</Heading>
       <ul style={{ margin: 0, padding: 0, listStyle: 'none' }}>
         {invoices.map((invoice) => (
           <li

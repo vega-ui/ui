@@ -55,8 +55,8 @@ export default function MemberList() {
             <AvatarFallback>{member.initials}</AvatarFallback>
           </Avatar>
           <div style={{ display: 'grid', minWidth: 0 }}>
-            <Text size={2} fontWeight={500}>{member.name}</Text>
-            <Text size={1} style={{ color: 'var(--label-secondary)' }}>
+            <Text textStyle='label'>{member.name}</Text>
+            <Text textStyle='caption' style={{ color: 'var(--label-secondary)' }}>
               {member.active ? member.email : 'Deactivated'}
             </Text>
           </div>

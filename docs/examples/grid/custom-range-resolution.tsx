@@ -60,7 +60,7 @@ export default function CustomRangeResolution() {
           ))}
         </GridRowGroup>
       </Grid>
-      <Text size={2} style={{ color: 'var(--label-secondary)', contain: 'inline-size' }}>{describeSprint(sprint)}</Text>
+      <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)', contain: 'inline-size' }}>{describeSprint(sprint)}</Text>
     </div>
   );
 }

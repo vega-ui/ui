@@ -14,7 +14,7 @@ export default function DisabledOptions() {
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--spacing-3)', width: '100%', maxWidth: 280 }}>
-      <Text id={id} size={3} fontWeight={500}>Size</Text>
+      <Text id={id} textStyle='label-lg'>Size</Text>
       <Listbox aria-labelledby={id} defaultValue='m' style={{ border: '1px solid var(--separator-opaque)' }}>
         {sizes.map((size) => (
           <ListboxOption key={size.value} value={size.value} disabled={size.stock === 0}>

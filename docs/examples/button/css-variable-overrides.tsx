@@ -6,7 +6,7 @@ const pill = {
 } as CSSProperties;
 
 const compact = {
-  '--button-height': '32px',
+  '--button-size': '32px',
 } as CSSProperties;
 
 const success = {

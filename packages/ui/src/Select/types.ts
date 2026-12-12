@@ -1,2 +1,2 @@
-export type SelectSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl' | (string & {})
+export type SelectSize = 'sm' | 'md' | 'lg' | (string & {})
 export type SelectVariant = 'inline' | 'field' | (string & {})

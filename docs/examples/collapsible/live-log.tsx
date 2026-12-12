@@ -26,7 +26,7 @@ export default function LiveLog() {
           <CollapsibleTrigger asChild>
             <Button size='sm' variant='secondary' appearance='ghost'>Request log</Button>
           </CollapsibleTrigger>
-          <Text size={2} style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>
+          <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>
             {hidden ? `Paused · ${lines.length} lines` : `Streaming · ${lines.length} lines`}
           </Text>
         </div>

@@ -72,7 +72,7 @@ export default function DestinationFolder() {
 
   return (
     <section style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: 'var(--spacing-6)', width: '100%', maxWidth: 360 }}>
-      <Text id={titleId} size={3} fontWeight={500}>Move “Q3 report.pdf” to</Text>
+      <Text id={titleId} textStyle='label-lg'>Move “Q3 report.pdf” to</Text>
       <Tree
         aria-labelledby={titleId}
         size='sm'
@@ -86,10 +86,10 @@ export default function DestinationFolder() {
         {folders.map((folder) => <FolderItem key={folder.value} folder={folder} />)}
       </Tree>
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--spacing-8)' }}>
-        <Text size={2} aria-live='polite' style={{ color: 'var(--label-secondary)', minWidth: 0 }}>
+        <Text textStyle='body-sm' aria-live='polite' style={{ color: 'var(--label-secondary)', minWidth: 0 }}>
           {status()}
         </Text>
-        <Button size='xs' disabled={destination === null} onClick={() => setMoved(destination)} style={{ flexShrink: 0 }}>
+        <Button size='sm' disabled={destination === null} onClick={() => setMoved(destination)} style={{ flexShrink: 0 }}>
           Move here
         </Button>
       </div>

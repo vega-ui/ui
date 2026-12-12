@@ -105,7 +105,7 @@ export default function StayNights() {
           {nights > 0 ? `${nights} ${nights === 1 ? 'night' : 'nights'} · €${nights * NIGHTLY_RATE}` : 'Choose check-in and check-out.'}
         </HelperText>
       </div>
-      <Text size={2} style={{ color: 'var(--label-secondary)' }}>
+      <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>
         Value: <code>{JSON.stringify(stay)}</code>
       </Text>
     </div>

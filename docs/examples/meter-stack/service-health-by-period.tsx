@@ -37,8 +37,8 @@ export default function ServiceHealthByPeriod() {
       </div>
       <div style={{ display: 'grid', gap: 'var(--spacing-3)' }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: 'var(--spacing-8)' }}>
-          <Text id={titleId} size={2} fontWeight={500}>Checkout API</Text>
-          <Text size={2} style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>{uptime}% healthy</Text>
+          <Text id={titleId} textStyle='label'>Checkout API</Text>
+          <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>{uptime}% healthy</Text>
         </div>
         <MeterStack max={total} aria-labelledby={titleId}>
           <MeterStackSegment
@@ -60,7 +60,7 @@ export default function ServiceHealthByPeriod() {
             style={{ '--meter-stack-segment-color': 'var(--color-red-500)' } as CSSProperties}
           />
         </MeterStack>
-        <Text size={2} style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>
+        <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>
           Degraded {degraded} min · Outage {outage} min
         </Text>
       </div>

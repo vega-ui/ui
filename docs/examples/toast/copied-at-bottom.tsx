@@ -21,7 +21,7 @@ function CopiedToast() {
 
   return (
     <Toast style={{ paddingBlock: 'var(--spacing-5)', paddingInlineEnd: 'var(--spacing-8)' }}>
-      <Text size={2} fontWeight={500}>{content}</Text>
+      <Text textStyle='label'>{content}</Text>
     </Toast>
   );
 }
@@ -41,17 +41,17 @@ export default function CopiedAtBottom() {
   return (
     <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: 'var(--spacing-6)', boxSizing: 'border-box', width: '100%', maxWidth: 420 }}>
       <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: 'var(--spacing-2)' }}>
-        <Text size={2} fontWeight={500}>Link</Text>
+        <Text textStyle='label'>Link</Text>
         <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--spacing-4)' }}>
-          <Text size={2} style={{ ...field, flex: 1, minWidth: 0 }}>{link}</Text>
-          <Button size='xs' variant='secondary' appearance='ghost' onClick={() => copy(link, 'Link copied')}>Copy</Button>
+          <Text textStyle='body-sm' style={{ ...field, flex: 1, minWidth: 0 }}>{link}</Text>
+          <Button size='sm' variant='secondary' appearance='ghost' onClick={() => copy(link, 'Link copied')}>Copy</Button>
         </div>
       </div>
       <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: 'var(--spacing-2)' }}>
-        <Text size={2} fontWeight={500}>Embed code</Text>
+        <Text textStyle='label'>Embed code</Text>
         <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--spacing-4)' }}>
-          <Text size={2} style={{ ...field, flex: 1, minWidth: 0 }}>{embed}</Text>
-          <Button size='xs' variant='secondary' appearance='ghost' onClick={() => copy(embed, 'Embed code copied')}>Copy</Button>
+          <Text textStyle='body-sm' style={{ ...field, flex: 1, minWidth: 0 }}>{embed}</Text>
+          <Button size='sm' variant='secondary' appearance='ghost' onClick={() => copy(embed, 'Embed code copied')}>Copy</Button>
         </div>
       </div>
       <ToastRegion queue={copyToasts} aria-label='Notifications' placement='bottom' limit={1}>

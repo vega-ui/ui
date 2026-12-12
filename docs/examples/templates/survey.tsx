@@ -191,8 +191,8 @@ export default function Survey() {
     return (
       <Card className='survey' style={{ gap: 'var(--spacing-10)', width: '100%', maxWidth: 600, marginInline: 'auto' }}>
         <div style={{ display: 'grid', gap: 'var(--spacing-2)' }}>
-          <Heading ref={headingRef} tabIndex={-1} as='h1' size={6} fontWeight={700} style={{ outline: 'none' }}>Thank you for your feedback</Heading>
-          <Text size={3} style={secondary}>Every answer is read by the product team. We share what we change in the monthly changelog.</Text>
+          <Heading ref={headingRef} tabIndex={-1} as='h1' textStyle='heading-sm' style={{ outline: 'none' }}>Thank you for your feedback</Heading>
+          <Text textStyle='body' style={secondary}>Every answer is read by the product team. We share what we change in the monthly changelog.</Text>
         </div>
         {answers.email.trim() !== '' && (
           <Alert variant='success'>
@@ -203,7 +203,7 @@ export default function Survey() {
             </AlertMain>
           </Alert>
         )}
-        <Button size='xs' variant='secondary' appearance='ghost' style={{ justifySelf: 'start' }} onClick={restart}>Start a new response</Button>
+        <Button size='sm' variant='secondary' appearance='ghost' style={{ justifySelf: 'start' }} onClick={restart}>Start a new response</Button>
       </Card>
     );
   }
@@ -213,8 +213,8 @@ export default function Survey() {
       <form noValidate aria-labelledby={`${id}-heading`} onSubmit={submit}>
         <div style={{ display: 'grid', gap: 'var(--spacing-6)' }}>
           <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', gap: 'var(--spacing-2) var(--spacing-8)' }}>
-            <Text size={2} style={{ ...secondary, fontVariantNumeric: 'tabular-nums' }}>{`Step ${step + 1} of ${steps.length}`}</Text>
-            <Text size={2} style={secondary}>About 2 minutes</Text>
+            <Text textStyle='body-sm' style={{ ...secondary, fontVariantNumeric: 'tabular-nums' }}>{`Step ${step + 1} of ${steps.length}`}</Text>
+            <Text textStyle='body-sm' style={secondary}>About 2 minutes</Text>
           </div>
           <Progress value={step + 1} max={steps.length} aria-valuetext={`Step ${step + 1} of ${steps.length}: ${steps[step]}`} aria-label='Survey progress'>
             <ProgressTrack />
@@ -222,13 +222,13 @@ export default function Survey() {
         </div>
 
         <div style={{ display: 'grid', gap: 'var(--spacing-2)' }}>
-          <Heading ref={headingRef} id={`${id}-heading`} tabIndex={-1} as='h1' size={6} fontWeight={700} style={{ outline: 'none' }}>
+          <Heading ref={headingRef} id={`${id}-heading`} tabIndex={-1} as='h1' textStyle='heading-sm' style={{ outline: 'none' }}>
             {step === 0 && 'How are we doing?'}
             {step === 1 && 'How you use Fieldnote'}
             {step === 2 && 'Anything else?'}
             {step === 3 && 'Review your answers'}
           </Heading>
-          <Text size={3} style={secondary}>
+          <Text textStyle='body' style={secondary}>
             {step === 0 && 'Your answers help us decide what to build next.'}
             {step === 1 && 'So we can compare feedback across teams.'}
             {step === 2 && 'Both questions are optional.'}
@@ -241,7 +241,7 @@ export default function Survey() {
             <div style={field}>
               <Label id={`${id}-score-label`}>How likely are you to recommend Fieldnote to a colleague?</Label>
               <SegmentedControl
-                size='xs'
+                size='sm'
                 name='score'
                 value={answers.score}
                 aria-labelledby={`${id}-score-label`}
@@ -258,8 +258,8 @@ export default function Survey() {
                 <SegmentedControlIndicator />
               </SegmentedControl>
               <div id={`${id}-score-scale`} className='surveyScale'>
-                <Text size={1} style={secondary}>0 – Not at all likely</Text>
-                <Text size={1} style={secondary}>10 – Extremely likely</Text>
+                <Text textStyle='caption' style={secondary}>0 – Not at all likely</Text>
+                <Text textStyle='caption' style={secondary}>10 – Extremely likely</Text>
               </div>
               {errors.score && <HelperText id={`${id}-score-error`} invalid>{errors.score}</HelperText>}
             </div>
@@ -267,7 +267,7 @@ export default function Survey() {
             <div style={{ ...field, gap: 'var(--spacing-5)' }}>
               <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'baseline', justifyContent: 'space-between', gap: 'var(--spacing-2) var(--spacing-8)' }}>
                 <Label id={`${id}-rating-label`}>How satisfied are you with search?</Label>
-                <Text size={2} fontWeight={500} aria-hidden='true' style={{ color: 'var(--color-primary-500)' }}>{satisfaction[answers.rating - 1]}</Text>
+                <Text textStyle='label' aria-hidden='true' style={{ color: 'var(--color-primary-500)' }}>{satisfaction[answers.rating - 1]}</Text>
               </div>
               <Slider min={1} max={5} value={answers.rating} onChangeValue={(value) => change('rating', value)}>
                 <SliderTrack>
@@ -279,8 +279,8 @@ export default function Survey() {
                 </SliderThumb>
               </Slider>
               <div aria-hidden='true' className='surveyScale'>
-                <Text size={1} style={secondary}>Very dissatisfied</Text>
-                <Text size={1} style={secondary}>Very satisfied</Text>
+                <Text textStyle='caption' style={secondary}>Very dissatisfied</Text>
+                <Text textStyle='caption' style={secondary}>Very satisfied</Text>
               </div>
             </div>
           </div>
@@ -423,18 +423,18 @@ export default function Survey() {
             {review.map((item) => (
               <div key={item.term} className='surveyReviewRow'>
                 <div style={{ display: 'grid', gap: 'var(--spacing-1)', minWidth: 0 }}>
-                  <Text asChild size={2} style={secondary}><dt>{item.term}</dt></Text>
-                  <Text asChild size={3} fontWeight={500} style={{ margin: 0, overflowWrap: 'anywhere', fontVariantNumeric: 'tabular-nums' }}><dd>{item.value}</dd></Text>
+                  <Text asChild textStyle='body-sm' style={secondary}><dt>{item.term}</dt></Text>
+                  <Text asChild textStyle='label-lg' style={{ margin: 0, overflowWrap: 'anywhere', fontVariantNumeric: 'tabular-nums' }}><dd>{item.value}</dd></Text>
                 </div>
-                <Button size='xs' type='button' variant='secondary' appearance='ghost' aria-label={`Edit ${item.term.toLowerCase()}`} onClick={() => goTo(item.step)}>Edit</Button>
+                <Button size='sm' type='button' variant='secondary' appearance='ghost' aria-label={`Edit ${item.term.toLowerCase()}`} onClick={() => goTo(item.step)}>Edit</Button>
               </div>
             ))}
           </dl>
         )}
 
         <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'flex-end', gap: 'var(--spacing-4)' }}>
-          {step > 0 && <Button size='xs' type='button' variant='secondary' appearance='ghost' onClick={() => goTo(step - 1)}>Back</Button>}
-          <Button size='xs' type='submit'>{step === steps.length - 1 ? 'Send feedback' : 'Continue'}</Button>
+          {step > 0 && <Button size='sm' type='button' variant='secondary' appearance='ghost' onClick={() => goTo(step - 1)}>Back</Button>}
+          <Button size='sm' type='submit'>{step === steps.length - 1 ? 'Send feedback' : 'Continue'}</Button>
         </div>
       </form>
     </Card>

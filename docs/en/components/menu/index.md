@@ -162,7 +162,7 @@ export default function Recipe() {
 
 - Uncontrolled through `defaultOpen` versus [controlled](../../glossary.md#controlled) through `open` and `onChangeOpen`
 - Placement through `placement`: a side (`top`, `right`, `bottom`, `left`) with an optional `-start` or `-end`; `bottom-start` by default
-- Size variants through `size`: `xs`, `sm`, `md`, `lg`, `xl`
+- Size variants through `size`: `sm`, `md`, `lg`
 - Plain items that run an action, checkbox items, radio groups and link items with `asChild`
 - Submenus through `MenuSubmenu` and `MenuSubmenuTrigger`, nested to any depth
 

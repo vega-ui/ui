@@ -80,7 +80,7 @@ export default function RouterLinks() {
           ))}
         </BreadcrumbList>
       </Breadcrumb>
-      <Text size={2} style={{ color: 'var(--label-secondary)' }}>Current route: {pathname}</Text>
+      <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>Current route: {pathname}</Text>
     </div>
   );
 }
@@ -153,7 +153,7 @@ export default function HiddenLevelsMenu() {
                 <Icon width='1em' height='1em' style={{ verticalAlign: '-0.125em' }}><HouseIcon /></Icon>
               </BreadcrumbLink>
             </TooltipTrigger>
-            <TooltipContent><Text size={2}>Home</Text></TooltipContent>
+            <TooltipContent><Text textStyle='body-sm'>Home</Text></TooltipContent>
           </Tooltip>
         </BreadcrumbItem>
         {separator}
@@ -165,7 +165,7 @@ export default function HiddenLevelsMenu() {
                 aria-label='Hidden levels'
                 variant='secondary'
                 appearance='transparent'
-                style={{ '--button-height': '24px' } as CSSProperties}
+                style={{ '--button-size': '24px' } as CSSProperties}
               >
                 …
               </Button>
@@ -240,7 +240,7 @@ function Trail() {
                   <Icon width='1em' height='1em' style={{ verticalAlign: '-0.125em' }}><HouseIcon /></Icon>
                 </BreadcrumbLink>
               </TooltipTrigger>
-              <TooltipContent><Text size={2}>Home</Text></TooltipContent>
+              <TooltipContent><Text textStyle='body-sm'>Home</Text></TooltipContent>
             </Tooltip>
           </BreadcrumbItem>
           {separator}
@@ -268,11 +268,11 @@ export default function ParentLinkOnPhone() {
   return (
     <div style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--spacing-12)', width: '100%' }}>
       <div style={{ display: 'grid', gap: 'var(--spacing-4)', flex: '1 1 380px' }}>
-        <Text size={1} style={{ color: 'var(--label-tertiary)' }}>Wide container</Text>
+        <Text textStyle='caption' style={{ color: 'var(--label-tertiary)' }}>Wide container</Text>
         <Trail />
       </div>
       <div style={{ display: 'grid', gap: 'var(--spacing-4)', flex: '0 1 280px' }}>
-        <Text size={1} style={{ color: 'var(--label-tertiary)' }}>Phone width</Text>
+        <Text textStyle='caption' style={{ color: 'var(--label-tertiary)' }}>Phone width</Text>
         <Trail />
       </div>
     </div>
@@ -356,7 +356,7 @@ export default function SiblingMenu() {
           </BreadcrumbItem>
         </BreadcrumbList>
       </Breadcrumb>
-      <Text size={2} style={{ color: 'var(--label-secondary)' }}>Showing the {section.toLowerCase()} settings of the workspace.</Text>
+      <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>Showing the {section.toLowerCase()} settings of the workspace.</Text>
     </div>
   );
 }

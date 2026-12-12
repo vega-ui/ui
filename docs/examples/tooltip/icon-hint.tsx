@@ -25,7 +25,7 @@ export default function IconHint() {
             </Button>
           </TooltipTrigger>
           <TooltipContent>
-            <Text size={2}>{action.hint}</Text>
+            <Text textStyle='body-sm'>{action.hint}</Text>
           </TooltipContent>
         </Tooltip>
       ))}

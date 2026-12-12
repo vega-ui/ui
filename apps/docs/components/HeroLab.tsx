@@ -71,7 +71,7 @@ export const HeroLab = ({ intro, caption, template }: HeroLabProps) => {
           ))}
         </div>
         <span className={styles.divider} />
-        <SegmentedControl size='xs' variant='secondary' name={`${id}-scheme`} aria-label={lab.scheme} value={scheme} onChangeValue={setScheme}>
+        <SegmentedControl size='sm' variant='secondary' name={`${id}-scheme`} aria-label={lab.scheme} value={scheme} onChangeValue={setScheme}>
           <SegmentedControlItem value='light'>
             <SegmentedControlItemInput aria-label={lab.light} />
             <Icon size='xs'><Sun /></Icon>
@@ -96,7 +96,7 @@ export const HeroLab = ({ intro, caption, template }: HeroLabProps) => {
           </Slider>
         </div>
         <span className={styles.divider} />
-        <SegmentedControl size='xs' variant='secondary' name={`${id}-dir`} aria-label={lab.direction} value={dir} onChangeValue={setDir}>
+        <SegmentedControl size='sm' variant='secondary' name={`${id}-dir`} aria-label={lab.direction} value={dir} onChangeValue={setDir}>
           <SegmentedControlItem value='ltr'>
             <SegmentedControlItemInput />
             LTR

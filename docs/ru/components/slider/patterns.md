@@ -38,7 +38,7 @@ export default function ControlledBrightness() {
       <div style={{ display: 'grid', gap: 'var(--spacing-3)' }}>
         <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', gap: 'var(--spacing-6)' }}>
           <Label htmlFor='screen-brightness'>Screen brightness</Label>
-          <Text size={3} aria-hidden style={{ fontVariantNumeric: 'tabular-nums' }}>{brightness}%</Text>
+          <Text textStyle='body' aria-hidden style={{ fontVariantNumeric: 'tabular-nums' }}>{brightness}%</Text>
         </div>
         <Slider value={brightness} onChangeValue={setBrightness}>
           <SliderTrack>
@@ -118,7 +118,7 @@ export default function ControlledRange() {
     <div style={{ display: 'grid', gap: 'var(--spacing-6)', width: '100%', maxWidth: 400 }}>
       <Fieldset>
         <FieldsetLegend style={{ marginBlockEnd: 'var(--spacing-5)' }}>Price</FieldsetLegend>
-        <Text size={3} aria-hidden style={{ fontVariantNumeric: 'tabular-nums' }}>{currency.format(price[0])} – {currency.format(price[1])}</Text>
+        <Text textStyle='body' aria-hidden style={{ fontVariantNumeric: 'tabular-nums' }}>{currency.format(price[0])} – {currency.format(price[1])}</Text>
         <Slider min={0} max={600} step={10} minStepsBetweenThumbs={5} value={price} onChangeValue={setPrice}>
           <SliderTrack>
             <SliderRange />
@@ -133,7 +133,7 @@ export default function ControlledRange() {
           </SliderThumb>
         </Slider>
       </Fieldset>
-      <Text size={2} aria-live='polite' style={{ color: 'var(--label-secondary)' }}>
+      <Text textStyle='body-sm' aria-live='polite' style={{ color: 'var(--label-secondary)' }}>
         {matching.length} of {products.length} products{matching.length > 0 ? `: ${matching.map((product) => product.name).join(', ')}` : ''}
       </Text>
     </div>
@@ -186,9 +186,9 @@ export default function VerticalSlider() {
             <SliderThumbIndicator />
           </SliderThumb>
         </Slider>
-        <Text size={1} fontWeight={600} style={{ fontVariantNumeric: 'tabular-nums' }}>{level}%</Text>
+        <Text textStyle='label-sm' style={{ fontWeight: 600, fontVariantNumeric: 'tabular-nums' }}>{level}%</Text>
       </div>
-      <Text size={2} style={{ maxWidth: 220, color: 'var(--label-secondary)' }}>
+      <Text textStyle='body-sm' style={{ maxWidth: 220, color: 'var(--label-secondary)' }}>
         A vertical slider needs an explicit height. Arrow Up and Arrow Right raise the value, Page Up and Page Down jump by a tenth.
       </Text>
     </div>
@@ -248,18 +248,14 @@ export default function ValueLabelOnThumb() {
               justifyContent: 'center',
             }}
           >
-            <Text
-              size={1}
-              fontWeight={600}
-              style={{
-                paddingBlock: 'var(--spacing-1)',
+            <Text textStyle='label-sm'
+              style={{ fontWeight: 600, paddingBlock: 'var(--spacing-1)',
                 paddingInline: 'var(--spacing-3)',
                 borderRadius: 'var(--radius-2)',
                 color: 'var(--color-white)',
                 background: 'var(--color-primary-500)',
                 fontVariantNumeric: 'tabular-nums',
-                whiteSpace: 'nowrap',
-              }}
+                whiteSpace: 'nowrap', }}
             >
               {volume}
             </Text>
@@ -330,7 +326,7 @@ export default function DiscreteStepsWithLabels() {
               justifyContent: 'center',
             }}
           >
-            <Text size={1} style={{ whiteSpace: 'nowrap', color: index === plan ? 'var(--label-primary)' : 'var(--label-secondary)' }}>
+            <Text textStyle='caption' style={{ whiteSpace: 'nowrap', color: index === plan ? 'var(--label-primary)' : 'var(--label-secondary)' }}>
               {label}
             </Text>
           </div>

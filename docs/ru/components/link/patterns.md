@@ -22,7 +22,7 @@ import { Link, Text } from '@vega-ui/react';
 
 export default function BasicUsage() {
   return (
-    <Text size={3} style={{ width: '100%' }}>
+    <Text textStyle='body' style={{ width: '100%' }}>
       Exports include every invoice from the selected period. Read how we calculate{' '}
       <Link href='/docs/billing/taxes'>VAT for EU customers</Link>{' '}
       before sharing the file with your accountant.
@@ -63,7 +63,7 @@ const invoices = [
 export default function StandaloneNavigationLink() {
   return (
     <section aria-labelledby='recent-invoices' style={{ display: 'flex', flexDirection: 'column', gap: 'var(--spacing-8)', width: '100%' }}>
-      <Heading id='recent-invoices' as='h3' size={4} fontWeight={600}>Recent invoices</Heading>
+      <Heading id='recent-invoices' as='h3' textStyle='title'>Recent invoices</Heading>
       <ul style={{ margin: 0, padding: 0, listStyle: 'none' }}>
         {invoices.map((invoice) => (
           <li

@@ -83,7 +83,7 @@
 
 ### Симптом
 
-`--tree-item-background-color` или `--tree-item-color`, заданные на `Tree` классом или инлайн-стилем, ни на что не влияют, хотя `--tree-indent` и `--tree-item-height`, заданные так же, работают.
+`--tree-item-background-color` или `--tree-item-color`, заданные на `Tree` классом или инлайн-стилем, ни на что не влияют, хотя `--tree-indent` и `--tree-item-size`, заданные так же, работают.
 
 ### Вероятная причина
 

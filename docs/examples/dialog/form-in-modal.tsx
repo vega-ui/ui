@@ -43,8 +43,8 @@ export default function FormInModal() {
       }}
     >
       <div style={{ display: 'grid', minWidth: 0 }}>
-        <Text size={3} fontWeight={500} style={{ overflowWrap: 'anywhere' }}>{project.name}</Text>
-        <Text size={2} style={{ color: 'var(--label-secondary)', overflowWrap: 'anywhere' }}>vega.app/{project.slug}</Text>
+        <Text textStyle='label-lg' style={{ overflowWrap: 'anywhere' }}>{project.name}</Text>
+        <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)', overflowWrap: 'anywhere' }}>vega.app/{project.slug}</Text>
       </div>
       <Dialog>
         <DialogTrigger asChild>
@@ -52,14 +52,14 @@ export default function FormInModal() {
         </DialogTrigger>
         <DialogContent aria-labelledby={titleId}>
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--spacing-8)' }}>
-            <Heading id={titleId} as='h2' size={4} fontWeight={600}>Rename project</Heading>
+            <Heading id={titleId} as='h2' textStyle='title'>Rename project</Heading>
             <DialogClose asChild>
               <Button
                 square
                 aria-label='Close'
                 variant='secondary'
                 appearance='ghost'
-                style={{ flexShrink: 0, '--button-height': '24px', '--button-br-ratio': 0.5 } as CSSProperties}
+                style={{ flexShrink: 0, '--button-size': '24px', '--button-br-ratio': 0.5 } as CSSProperties}
               >
                 <Icon size='xs'><XIcon strokeWidth={2.5} /></Icon>
               </Button>

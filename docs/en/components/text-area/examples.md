@@ -65,15 +65,15 @@ export default function ReleaseNotesCounter() {
           aria-describedby={counterId}
           onChange={(event) => setNotes(event.currentTarget.value)}
         />
-        <Text id={counterId} size={2} style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>
+        <Text id={counterId} textStyle='body-sm' style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>
           {notes.length} / {MAX_LENGTH} characters
         </Text>
       </div>
       <div style={{ display: 'grid', gap: 'var(--spacing-4)' }}>
-        <Text size={2} fontWeight={500} style={{ color: 'var(--label-secondary)' }}>Changelog preview</Text>
+        <Text textStyle='label' style={{ color: 'var(--label-secondary)' }}>Changelog preview</Text>
         <ul style={{ display: 'grid', gap: 'var(--spacing-2)', margin: 0, paddingInlineStart: 'var(--spacing-10)' }}>
           {lines.map((line, index) => (
-            <li key={index}><Text size={2} style={{ overflowWrap: 'anywhere' }}>{line}</Text></li>
+            <li key={index}><Text textStyle='body-sm' style={{ overflowWrap: 'anywhere' }}>{line}</Text></li>
           ))}
         </ul>
       </div>
@@ -131,7 +131,7 @@ export default function SupportRequestForm() {
       </div>
       <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--spacing-6)' }}>
         <Button type='submit'>Send request</Button>
-        <Text size={2} role='status' style={{ color: 'var(--label-secondary)' }}>{sent}</Text>
+        <Text textStyle='body-sm' role='status' style={{ color: 'var(--label-secondary)' }}>{sent}</Text>
       </div>
     </form>
   );
@@ -181,14 +181,14 @@ export default function FeedbackInDialog() {
         </DialogTrigger>
         <DialogContent aria-labelledby={`${id}-title`} style={{ width: 'min(480px, 100%)' }}>
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--spacing-8)' }}>
-            <Heading id={`${id}-title`} as='h2' size={4} fontWeight={600}>Send feedback</Heading>
+            <Heading id={`${id}-title`} as='h2' textStyle='title'>Send feedback</Heading>
             <DialogClose asChild>
               <Button
                 square
                 aria-label='Close'
                 variant='secondary'
                 appearance='ghost'
-                style={{ flexShrink: 0, '--button-height': '24px', '--button-br-ratio': 0.5 } as CSSProperties}
+                style={{ flexShrink: 0, '--button-size': '24px', '--button-br-ratio': 0.5 } as CSSProperties}
               >
                 <Icon size='xs'><XIcon strokeWidth={2.5} /></Icon>
               </Button>
@@ -209,7 +209,7 @@ export default function FeedbackInDialog() {
           </form>
         </DialogContent>
       </Dialog>
-      <Text size={2} role='status' style={{ color: 'var(--label-secondary)', textAlign: 'center' }}>{status}</Text>
+      <Text textStyle='body-sm' role='status' style={{ color: 'var(--label-secondary)', textAlign: 'center' }}>{status}</Text>
     </div>
   );
 }
@@ -261,7 +261,7 @@ export default function CompactInternalNote() {
     >
       <ul style={{ display: 'grid', gap: 'var(--spacing-4)', margin: 0, padding: 0, listStyle: 'none' }}>
         {notes.map((note) => (
-          <li key={note.id}><Text size={2} style={{ overflowWrap: 'anywhere' }}>{note.text}</Text></li>
+          <li key={note.id}><Text textStyle='body-sm' style={{ overflowWrap: 'anywhere' }}>{note.text}</Text></li>
         ))}
       </ul>
       <form onSubmit={onSubmit} style={{ display: 'grid', gap: 'var(--spacing-3)' }}>
@@ -364,7 +364,7 @@ export default function DisabledWhileSending() {
         </div>
         <Button type='submit' style={{ justifySelf: 'start' }}>{sending ? 'Posting…' : 'Post comment'}</Button>
       </Fieldset>
-      <Text size={2} role='status' style={{ color: 'var(--label-secondary)' }}>
+      <Text textStyle='body-sm' role='status' style={{ color: 'var(--label-secondary)' }}>
         {comments.length === 1 ? '1 comment posted' : `${comments.length} comments posted`}
       </Text>
     </form>

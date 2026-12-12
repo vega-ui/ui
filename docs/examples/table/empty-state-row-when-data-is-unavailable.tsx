@@ -47,7 +47,7 @@ export default function EmptyStateRowWhenDataIsUnavailable() {
               <TableRow>
                 <TableData colSpan={columns.length} style={{ textAlign: 'center' }}>
                   <div style={{ display: 'grid', gap: 'var(--spacing-6)', justifyItems: 'center', paddingBlock: 'var(--spacing-8)' }}>
-                    <Text size={2} style={{ color: 'var(--label-secondary)' }}>No customers match “{query}”.</Text>
+                    <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>No customers match “{query}”.</Text>
                     <Button size='sm' variant='secondary' appearance='ghost' onClick={() => setQuery('')}>Clear search</Button>
                   </div>
                 </TableData>

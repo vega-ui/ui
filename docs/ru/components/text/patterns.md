@@ -19,7 +19,7 @@
 <!-- example: text/helper-text-below-a-field.tsx -->
 ```tsx
 import { Button, Label, Text, TextField, TextFieldInput } from '@vega-ui/react';
-import { useState, type CSSProperties, type FormEvent } from 'react';
+import { useState, type FormEvent } from 'react';
 
 const maxLength = 40;
 
@@ -54,13 +54,12 @@ export default function HelperTextBelowAField() {
           />
         </TextField>
         <div style={{ display: 'flex', justifyContent: 'space-between', gap: 'var(--spacing-6)' }}>
-          <Text id='profile-headline-hint' size={2} style={{ '--t-color': 'var(--label-secondary)' } as CSSProperties}>
+          <Text id='profile-headline-hint' textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>
             Shown under your name in comments.
           </Text>
           <Text
-            id='profile-headline-count'
-            size={2}
-            style={{ '--t-color': 'var(--label-tertiary)', fontVariantNumeric: 'tabular-nums', flexShrink: 0 } as CSSProperties}
+            id='profile-headline-count' textStyle='body-sm'
+            style={{ color: 'var(--label-tertiary)', fontVariantNumeric: 'tabular-nums', flexShrink: 0 }}
           >
             {headline.length}/{maxLength}
           </Text>
@@ -71,7 +70,7 @@ export default function HelperTextBelowAField() {
           <Button type='reset' variant='secondary' appearance='ghost'>Reset</Button>
           <Button type='submit'>Save</Button>
         </div>
-        {saved && <Text size={2} role='status' style={{ '--t-color': 'var(--label-secondary)', overflowWrap: 'anywhere' } as CSSProperties}>{saved}</Text>}
+        {saved && <Text textStyle='body-sm' role='status' style={{ color: 'var(--label-secondary)', overflowWrap: 'anywhere' }}>{saved}</Text>}
       </div>
     </form>
   );
@@ -98,7 +97,7 @@ export default function HelperTextBelowAField() {
 <!-- example: text/status-copy.tsx -->
 ```tsx
 import { Button, Text } from '@vega-ui/react';
-import { useEffect, useState, type CSSProperties } from 'react';
+import { useEffect, useState } from 'react';
 
 const relative = new Intl.RelativeTimeFormat('en-US', { numeric: 'auto' });
 
@@ -121,7 +120,7 @@ export default function StatusCopy() {
 
   return (
     <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--spacing-6)', width: '100%' }}>
-      <Text size={2} style={{ '--t-color': 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' } as CSSProperties}>
+      <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>
         Last synced{' '}
         <time dateTime={new Date(lastSync).toISOString()}>{relative.format(minutes, 'minute')}</time>
       </Text>
@@ -158,8 +157,8 @@ const description = 'Soft merino wool sweater with a relaxed fit,\nribbed cuffs 
 export default function MultilineContent() {
   return (
     <div style={{ display: 'grid', gap: 'var(--spacing-8)', width: '100%' }}>
-      <Text size={3} style={{ whiteSpace: 'pre-line' }}>{address}</Text>
-      <Text size={3}>{description}</Text>
+      <Text textStyle='body' style={{ whiteSpace: 'pre-line' }}>{address}</Text>
+      <Text textStyle='body'>{description}</Text>
     </div>
   );
 }

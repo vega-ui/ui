@@ -15,7 +15,7 @@
     box-sizing: border-box;
     margin: var(--outer-space);
     border: none;
-    color: inherit;
+    color: var(--text-color);
     background: var(--surface-primary);
     border-radius: var(--radius-6);
     padding: clamp(var(--spacing-10), 5vw, var(--spacing-16));

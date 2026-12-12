@@ -201,7 +201,7 @@ export default function Recipe() {
 - Без выбора или с выбором: `multiple` или любой из `value`, `defaultValue` и `onChangeValue` делает элементы выбираемыми
 - Один выбранный элемент или несколько с `multiple`, где `value` — массив
 - Неконтролируемый через `defaultExpanded` и `defaultValue` или [контролируемый](../../glossary.md#контролируемый-controlled) через `expanded`, `onChangeExpanded`, `value` и `onChangeValue`
-- Размеры через `size`: `xs`, `sm`, `md`, `lg`, `xl`
+- Размеры через `size`: `sm`, `md`, `lg`
 
 ## Связанные документы
 

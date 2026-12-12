@@ -12,7 +12,7 @@ const shortcuts = [
 export default function ShortcutsList() {
   return (
     <section aria-labelledby='editor-shortcuts-title' style={{ display: 'grid', gap: 'var(--spacing-6)', width: '100%', maxWidth: 400 }}>
-      <Heading as='h3' size={4} fontWeight={600} id='editor-shortcuts-title'>Editor shortcuts</Heading>
+      <Heading as='h3' textStyle='title' id='editor-shortcuts-title'>Editor shortcuts</Heading>
       <dl style={{ display: 'grid', margin: 0 }}>
         {shortcuts.map((shortcut, index) => (
           <div
@@ -26,11 +26,11 @@ export default function ShortcutsList() {
               borderBlockStart: index === 0 ? 'none' : '1px solid var(--separator-opaque)',
             }}
           >
-            <Text asChild size={3}>
+            <Text asChild textStyle='body'>
               <dt>{shortcut.command}</dt>
             </Text>
             <dd style={{ margin: 0 }}>
-              <KbdShortcut size={2}>
+              <KbdShortcut textStyle='body-sm'>
                 {shortcut.keys.map((key, keyIndex) => (
                   <Fragment key={key}>
                     {keyIndex > 0 && '+'}

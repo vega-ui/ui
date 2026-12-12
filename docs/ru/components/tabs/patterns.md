@@ -29,13 +29,13 @@ export default function MinimalComposition() {
         <TabsTab value='settings'>Settings</TabsTab>
       </TabsList>
       <TabsPanel value='overview'>
-        <Text size={3}>Spring release: 12 of 18 launch tasks are done.</Text>
+        <Text textStyle='body'>Spring release: 12 of 18 launch tasks are done.</Text>
       </TabsPanel>
       <TabsPanel value='activity'>
-        <Text size={3}>Mira moved “Pricing page” to review two hours ago.</Text>
+        <Text textStyle='body'>Mira moved “Pricing page” to review two hours ago.</Text>
       </TabsPanel>
       <TabsPanel value='settings'>
-        <Text size={3}>The project is visible to everyone in the workspace.</Text>
+        <Text textStyle='body'>The project is visible to everyone in the workspace.</Text>
       </TabsPanel>
     </Tabs>
   );
@@ -122,7 +122,7 @@ export default function AccountSettingsForm() {
         </TabsPanel>
       </Tabs>
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--spacing-8)' }}>
-        <Text size={2} role='status' style={{ color: 'var(--label-secondary)' }}>{saved}</Text>
+        <Text textStyle='body-sm' role='status' style={{ color: 'var(--label-secondary)' }}>{saved}</Text>
         <Button type='submit'>Save changes</Button>
       </div>
     </form>
@@ -220,14 +220,14 @@ export default function TabsInsideDialog() {
       </DialogTrigger>
       <DialogContent aria-labelledby={titleId} style={{ width: 'min(440px, 100%)' }}>
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--spacing-8)', marginBlockEnd: 'var(--spacing-8)' }}>
-          <Heading id={titleId} as='h2' size={4} fontWeight={600}>Share “Spring release”</Heading>
+          <Heading id={titleId} as='h2' textStyle='title'>Share “Spring release”</Heading>
           <DialogClose asChild>
             <Button
               square
               aria-label='Close'
               variant='secondary'
               appearance='ghost'
-              style={{ flexShrink: 0, '--button-height': '24px', '--button-br-ratio': 0.5 } as CSSProperties}
+              style={{ flexShrink: 0, '--button-size': '24px', '--button-br-ratio': 0.5 } as CSSProperties}
             >
               <Icon size='xs'><XIcon strokeWidth={2.5} /></Icon>
             </Button>
@@ -247,7 +247,7 @@ export default function TabsInsideDialog() {
             </div>
           </TabsPanel>
           <TabsPanel value='link'>
-            <Text size={3} style={{ color: 'var(--label-secondary)' }}>Anyone with the link can view the project, but not edit it.</Text>
+            <Text textStyle='body' style={{ color: 'var(--label-secondary)' }}>Anyone with the link can view the project, but not edit it.</Text>
           </TabsPanel>
         </Tabs>
         <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 'var(--spacing-4)', marginBlockStart: 'var(--spacing-12)' }}>

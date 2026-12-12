@@ -175,7 +175,7 @@ const recent: Command[] = recentIds
   .filter((command) => command !== undefined)
   .map((command) => ({ ...command, id: `recent-${command.id}`, group: 'Recent', icon: <ClockIcon /> }));
 
-const closeButton = { flexShrink: 0, '--button-height': '24px', '--button-br-ratio': 0.5 } as CSSProperties;
+const closeButton = { flexShrink: 0, '--button-size': '24px', '--button-br-ratio': 0.5 } as CSSProperties;
 const secondary = { color: 'var(--label-secondary)' } as const;
 
 const matchLabel = (label: string, query: string) => {
@@ -231,7 +231,7 @@ const Shortcut = ({ keys, isMac }: { keys: string[], isMac: boolean }) => {
 
   if (keys[0] === '⌘') {
     return (
-      <KbdShortcut size={1} aria-hidden='true'>
+      <KbdShortcut textStyle='caption' aria-hidden='true'>
         {labels.map((label) => <Kbd key={label}>{label}</Kbd>)}
       </KbdShortcut>
     );
@@ -239,7 +239,7 @@ const Shortcut = ({ keys, isMac }: { keys: string[], isMac: boolean }) => {
 
   return (
     <span className='paletteKeys' aria-hidden='true'>
-      {labels.map((label) => <Kbd key={label} size={1}>{label}</Kbd>)}
+      {labels.map((label) => <Kbd key={label} textStyle='caption'>{label}</Kbd>)}
     </span>
   );
 };
@@ -373,12 +373,12 @@ export default function CommandPalette() {
       <header className='paletteTopBar'>
         <span style={{ display: 'flex', alignItems: 'center', gap: 'var(--spacing-4)', minWidth: 0 }}>
           <span aria-hidden='true' className='paletteLogo'>A</span>
-          <Text size={3} fontWeight={600} className='paletteBrand'>Acme</Text>
+          <Text textStyle='title-sm' className='paletteBrand'>Acme</Text>
         </span>
         <button type='button' className='paletteTrigger' aria-keyshortcuts='Meta+K Control+K' onClick={() => changeOpen(true)}>
           <Icon size='xs' aria-hidden='true'><SearchIcon /></Icon>
           <span className='paletteTriggerLabel'>Search or jump to…</span>
-          <Kbd size={1} className='paletteKbd' aria-hidden='true'>{shortcut}</Kbd>
+          <Kbd textStyle='caption' className='paletteKbd' aria-hidden='true'>{shortcut}</Kbd>
         </button>
         <Avatar size='sm' role='img' aria-label='Dana Whitfield'>
           <AvatarFallback>DW</AvatarFallback>
@@ -416,7 +416,7 @@ export default function CommandPalette() {
                   <AlertTitle>{notice.title}</AlertTitle>
                   <AlertContent>{notice.text}</AlertContent>
                 </AlertMain>
-                <Button square size='xs' aria-label='Dismiss' variant='secondary' appearance='ghost' style={{ ...closeButton, alignSelf: 'flex-start' }} onClick={() => setNotice(null)}>
+                <Button square size='sm' aria-label='Dismiss' variant='secondary' appearance='ghost' style={{ ...closeButton, alignSelf: 'flex-start' }} onClick={() => setNotice(null)}>
                   <Icon size='xs'><XIcon strokeWidth={2.5} /></Icon>
                 </Button>
               </Alert>
@@ -424,20 +424,20 @@ export default function CommandPalette() {
           </div>
           <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'flex-start', justifyContent: 'space-between', gap: 'var(--spacing-4) var(--spacing-8)' }}>
             <div style={{ display: 'grid', gap: 'var(--spacing-2)', minWidth: 0 }}>
-              <Heading id={`${id}-page`} as='h1' size={6} fontWeight={700}>{current.title}</Heading>
-              <Text size={3} style={secondary}>{current.description}</Text>
+              <Heading id={`${id}-page`} as='h1' textStyle='heading-sm'>{current.title}</Heading>
+              <Text textStyle='body' style={secondary}>{current.description}</Text>
             </div>
-            <Badge size='sm' variant='info' appearance='outline'>{`Theme: ${theme[0].toUpperCase()}${theme.slice(1)}`}</Badge>
+            <Badge variant='info' appearance='outline'>{`Theme: ${theme[0].toUpperCase()}${theme.slice(1)}`}</Badge>
           </div>
           <ul className='paletteRows'>
             {current.rows.map((row) => (
               <li key={row.title} className='paletteRow'>
-                <Text size={3} fontWeight={500} style={{ minWidth: 0, overflowWrap: 'anywhere' }}>{row.title}</Text>
-                <Text size={2} style={secondary}>{row.meta}</Text>
+                <Text textStyle='label-lg' style={{ minWidth: 0, overflowWrap: 'anywhere' }}>{row.title}</Text>
+                <Text textStyle='body-sm' style={secondary}>{row.meta}</Text>
               </li>
             ))}
           </ul>
-          <Text size={2} style={{ color: 'var(--label-tertiary)' }}>
+          <Text textStyle='body-sm' style={{ color: 'var(--label-tertiary)' }}>
             {`Press ${shortcut} anywhere in this app to search pages, run actions or change settings.`}
           </Text>
         </section>
@@ -447,11 +447,11 @@ export default function CommandPalette() {
         <DialogContent ref={dialogRef} aria-label='Command palette' className='paletteDialog'>
           <div className='paletteSearch'>
             {nested && (
-              <Button square size='xs' aria-label='Back to all commands' variant='secondary' appearance='ghost' onClick={() => setNested(false)}>
+              <Button square size='sm' aria-label='Back to all commands' variant='secondary' appearance='ghost' onClick={() => setNested(false)}>
                 <Icon size='xs' className='paletteBack'><ChevronLeftIcon /></Icon>
               </Button>
             )}
-            {nested && <Badge size='sm' variant='info' appearance='outline' style={{ flexShrink: 0 }}>Theme</Badge>}
+            {nested && <Badge variant='info' appearance='outline' style={{ flexShrink: 0 }}>Theme</Badge>}
             <TextField size='sm' className='paletteField'>
               {!nested && <Icon size='xs' aria-hidden='true' style={{ flexShrink: 0, marginInlineStart: 'var(--spacing-6)', color: 'var(--label-secondary)' }}><SearchIcon /></Icon>}
               <TextFieldInput
@@ -472,7 +472,7 @@ export default function CommandPalette() {
               />
             </TextField>
             <DialogClose asChild>
-              <Button square size='xs' aria-label='Close' variant='secondary' appearance='ghost' style={closeButton}>
+              <Button square size='sm' aria-label='Close' variant='secondary' appearance='ghost' style={closeButton}>
                 <Icon size='xs'><XIcon strokeWidth={2.5} /></Icon>
               </Button>
             </DialogClose>
@@ -486,7 +486,7 @@ export default function CommandPalette() {
 
               return (
                 <div key={group} role='group' aria-labelledby={`${id}-${group}`} className='paletteGroup'>
-                  <Text id={`${id}-${group}`} size={1} fontWeight={600} className='paletteGroupLabel'>{group}</Text>
+                  <Text id={`${id}-${group}`} textStyle='label-sm' className='paletteGroupLabel' style={{ fontWeight: 600 }}>{group}</Text>
                   {items.map((match) => {
                     const index = ordered.indexOf(match);
                     const { command } = match;
@@ -499,15 +499,15 @@ export default function CommandPalette() {
                         size='sm'
                         active={index === active}
                         className='paletteOption'
-                        style={{ '--option-height': 'var(--spacing-24)' } as CSSProperties}
+                        style={{ '--option-size': 'var(--spacing-24)' } as CSSProperties}
                         onMouseDown={(event) => event.preventDefault()}
                         onPointerMove={() => setActive(index)}
                         onClick={() => run(command)}
                       >
                         <Icon size='sm' aria-hidden='true' className='paletteOptionIcon'>{command.icon}</Icon>
                         <span style={{ display: 'grid', flex: 1, minWidth: 0 }}>
-                          <Text size={3} className='paletteOptionLabel'><Highlight text={command.label} indices={match.indices} /></Text>
-                          <Text size={1} className='paletteOptionDescription'>{command.description}</Text>
+                          <Text textStyle='body' className='paletteOptionLabel'><Highlight text={command.label} indices={match.indices} /></Text>
+                          <Text textStyle='caption' className='paletteOptionDescription'>{command.description}</Text>
                         </span>
                         {selected && (
                           <>
@@ -524,18 +524,18 @@ export default function CommandPalette() {
             })}
             {ordered.length === 0 && (
               <div role='status' className='paletteEmpty'>
-                <Text size={3} fontWeight={500} style={{ overflowWrap: 'anywhere' }}>{`No results for “${query.trim()}”`}</Text>
-                <Text size={2} style={secondary}>Try a page name like “issues”, or an action like “invite”.</Text>
+                <Text textStyle='label-lg' style={{ overflowWrap: 'anywhere' }}>{`No results for “${query.trim()}”`}</Text>
+                <Text textStyle='body-sm' style={secondary}>Try a page name like “issues”, or an action like “invite”.</Text>
               </div>
             )}
           </div>
 
           <div id={`${id}-hint`} className='paletteFooter'>
-            <span><Kbd size={1}>↑</Kbd> <Kbd size={1}>↓</Kbd> to move</span>
-            <span><Kbd size={1}>↵</Kbd> to run</span>
+            <span><Kbd textStyle='caption'>↑</Kbd> <Kbd textStyle='caption'>↓</Kbd> to move</span>
+            <span><Kbd textStyle='caption'>↵</Kbd> to run</span>
             {nested
-              ? <span><Kbd size={1}>⌫</Kbd> to go back</span>
-              : <span><Kbd size={1}>esc</Kbd> to close</span>}
+              ? <span><Kbd textStyle='caption'>⌫</Kbd> to go back</span>
+              : <span><Kbd textStyle='caption'>esc</Kbd> to close</span>}
           </div>
         </DialogContent>
       </Dialog>

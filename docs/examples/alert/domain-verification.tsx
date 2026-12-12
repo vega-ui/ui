@@ -23,13 +23,13 @@ export default function DomainVerification() {
       <AlertMain style={{ minWidth: 0, gap: 'var(--spacing-4)' }}>
         <AlertTitle style={{ overflowWrap: 'anywhere' }}>Verify northwind-logistics-international.example.com</AlertTitle>
         <AlertContent>Add this TXT record at your DNS provider. Changes can take up to 48 hours to apply.</AlertContent>
-        <Text size={1} asChild>
+        <Text textStyle='caption' asChild>
           <code style={{ display: 'block', fontFamily: 'var(--code-font-family)', wordBreak: 'break-all', padding: 'var(--spacing-4) var(--spacing-6)', borderRadius: 'var(--radius-2)', background: 'var(--fills-tertiary)', color: 'var(--label-primary)' }}>{record}</code>
         </Text>
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--spacing-4)', alignItems: 'center', marginBlockStart: 'var(--spacing-2)' }}>
           <Button size='sm' onClick={copy}>Copy record</Button>
           <Button size='sm' variant='secondary' appearance='ghost' onClick={check}>Check again</Button>
-          <Text size={2} role='status' style={{ color: 'var(--label-secondary)' }}>{message}</Text>
+          <Text textStyle='body-sm' role='status' style={{ color: 'var(--label-secondary)' }}>{message}</Text>
         </div>
       </AlertMain>
     </Alert>

@@ -1,5 +1,5 @@
-.fallback[data-size] {
+.fallback {
     font-size: calc(var(--avatar-size) * 0.4);
     line-height: 1;
-    color: inherit;
+    font-weight: 500;
 }

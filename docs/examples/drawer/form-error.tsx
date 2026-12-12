@@ -71,8 +71,8 @@ export default function FormError() {
       }}
     >
       <div style={{ display: 'grid', minWidth: 0 }}>
-        <Text size={2} style={{ color: 'var(--label-secondary)' }}>Payout account</Text>
-        <Text size={3} fontWeight={500} style={{ fontVariantNumeric: 'tabular-nums', overflowWrap: 'anywhere' }}>{payout}</Text>
+        <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>Payout account</Text>
+        <Text textStyle='label-lg' style={{ fontVariantNumeric: 'tabular-nums', overflowWrap: 'anywhere' }}>{payout}</Text>
       </div>
       <Drawer open={open} onChangeOpen={changeOpen}>
         <DrawerTrigger asChild>
@@ -80,14 +80,14 @@ export default function FormError() {
         </DrawerTrigger>
         <DrawerContent aria-labelledby={titleId} style={{ width: 420 }}>
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--spacing-8)' }}>
-            <Heading id={titleId} as='h2' size={4} fontWeight={600}>Payout account</Heading>
+            <Heading id={titleId} as='h2' textStyle='title'>Payout account</Heading>
             <DrawerClose asChild>
               <Button
                 square
                 aria-label='Close'
                 variant='secondary'
                 appearance='ghost'
-                style={{ flexShrink: 0, '--button-height': '24px', '--button-br-ratio': 0.5 } as CSSProperties}
+                style={{ flexShrink: 0, '--button-size': '24px', '--button-br-ratio': 0.5 } as CSSProperties}
               >
                 <Icon size='xs'><XIcon strokeWidth={2.5} /></Icon>
               </Button>

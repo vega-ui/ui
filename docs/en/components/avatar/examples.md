@@ -29,8 +29,8 @@ export default function MemberList() {
             <AvatarFallback>{member.initials}</AvatarFallback>
           </Avatar>
           <div style={{ display: 'grid', minWidth: 0 }}>
-            <Text size={2} fontWeight={500}>{member.name}</Text>
-            <Text size={1} style={{ color: 'var(--label-secondary)' }}>
+            <Text textStyle='label'>{member.name}</Text>
+            <Text textStyle='caption' style={{ color: 'var(--label-secondary)' }}>
               {member.active ? member.email : 'Deactivated'}
             </Text>
           </div>
@@ -58,19 +58,19 @@ export default function GenericEntities() {
         <Avatar size='sm' variant='secondary' aria-hidden='true'>
           <AvatarIcon><BotIcon /></AvatarIcon>
         </Avatar>
-        <Text size={3}>Release bot merged 3 pull requests</Text>
+        <Text textStyle='body'>Release bot merged 3 pull requests</Text>
       </li>
       <li style={{ display: 'flex', alignItems: 'center', gap: 'var(--spacing-6)' }}>
         <Avatar size='sm' variant='secondary' aria-hidden='true'>
           <AvatarIcon><UsersIcon /></AvatarIcon>
         </Avatar>
-        <Text size={3}>Design team was mentioned in “Q4 roadmap”</Text>
+        <Text textStyle='body'>Design team was mentioned in “Q4 roadmap”</Text>
       </li>
       <li style={{ display: 'flex', alignItems: 'center', gap: 'var(--spacing-6)' }}>
         <Avatar size='sm' variant='secondary' aria-hidden='true'>
           <AvatarIcon><Building2Icon /></AvatarIcon>
         </Avatar>
-        <Text size={3}>Northwind Traders</Text>
+        <Text textStyle='body'>Northwind Traders</Text>
       </li>
     </ul>
   );
@@ -114,19 +114,19 @@ export default function PhotoUpload() {
           <AvatarFallback>MC</AvatarFallback>
         </Avatar>
         <div style={{ display: 'grid', justifyItems: 'start', gap: 'var(--spacing-3)', minWidth: 0 }}>
-          <Text size={2} fontWeight={500}>Profile photo</Text>
+          <Text textStyle='label'>Profile photo</Text>
           <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--spacing-2)' }}>
-            <FileFieldTrigger size='xs' variant='secondary' appearance='ghost'>
+            <FileFieldTrigger size='sm' variant='secondary' appearance='ghost'>
               <FileFieldInput name='avatar' />
               {photo ? 'Change photo' : 'Choose photo'}
             </FileFieldTrigger>
-            <FileFieldClear size='xs'>Remove</FileFieldClear>
+            <FileFieldClear size='sm'>Remove</FileFieldClear>
           </div>
         </div>
       </FileField>
       <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 'var(--spacing-4)' }}>
         <Button type='submit' size='sm'>Save photo</Button>
-        <Text size={2} role='status' style={{ color: 'var(--label-secondary)', overflowWrap: 'anywhere' }}>{result}</Text>
+        <Text textStyle='body-sm' role='status' style={{ color: 'var(--label-secondary)', overflowWrap: 'anywhere' }}>{result}</Text>
       </div>
     </form>
   );
@@ -175,12 +175,12 @@ export default function CommentThread() {
             <AvatarFallback>{comment.initials}</AvatarFallback>
           </Avatar>
           <div style={{ display: 'grid', gap: 'var(--spacing-1)', minWidth: 0 }}>
-            <Text size={2} style={{ color: 'var(--label-tertiary)' }}>
-              <Text size={2} fontWeight={500} style={{ color: 'var(--label-primary)' }}>{comment.author}</Text>
+            <Text textStyle='body-sm' style={{ color: 'var(--label-tertiary)' }}>
+              <Text textStyle='label' style={{ color: 'var(--label-primary)' }}>{comment.author}</Text>
               {' · '}
               <time style={{ fontVariantNumeric: 'tabular-nums' }}>{comment.time}</time>
             </Text>
-            <Text size={2} style={{ overflowWrap: 'anywhere' }}>{comment.text}</Text>
+            <Text textStyle='body-sm' style={{ overflowWrap: 'anywhere' }}>{comment.text}</Text>
           </div>
         </li>
       ))}
@@ -221,7 +221,7 @@ export default function ImageFallbacks() {
             <AvatarImage src={item.src} fallbackSrc={item.fallbackSrc} alt='' />
             <AvatarFallback>{item.initials}</AvatarFallback>
           </Avatar>
-          <figcaption><Text size={1} style={{ color: 'var(--label-secondary)' }}>{item.label}</Text></figcaption>
+          <figcaption><Text textStyle='caption' style={{ color: 'var(--label-secondary)' }}>{item.label}</Text></figcaption>
         </figure>
       ))}
     </div>
@@ -272,7 +272,7 @@ export default function Initials() {
               {initials === '' && <AvatarIcon><UserIcon /></AvatarIcon>}
               {initials !== '' && <AvatarFallback>{initials}</AvatarFallback>}
             </Avatar>
-            <Text size={3} style={{ minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{label}</Text>
+            <Text textStyle='body' style={{ minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{label}</Text>
           </li>
         );
       })}

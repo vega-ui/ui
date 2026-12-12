@@ -46,7 +46,7 @@ export default function IndeterminateProgress() {
   return (
     <div style={{ display: 'grid', gap: 'var(--spacing-12)', width: '100%' }}>
       <div style={{ display: 'grid', gap: 'var(--spacing-3)' }}>
-        <Text id={labelId} size={2} style={{ fontVariantNumeric: 'tabular-nums' }}>{status}</Text>
+        <Text id={labelId} textStyle='body-sm' style={{ fontVariantNumeric: 'tabular-nums' }}>{status}</Text>
         <Progress
           value={preparing ? undefined : imported}
           max={preparing ? undefined : Math.max(total, 1)}

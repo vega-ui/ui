@@ -10,7 +10,7 @@
 
 | Переменная | Где используется | Назначение |
 | --- | --- | --- |
-| `--button-height` | элементы `Button`, `Toggle` и `ToggleGroupToggle` | Высота элемента и ширина элемента с `square`; её задаёт `size`. |
+| `--button-size` | элементы `Button`, `Toggle` и `ToggleGroupToggle` | Высота элемента и ширина элемента с `square`; её задаёт `size`. |
 | `--button-color` | элементы | Цвет текста и иконки, с `-hover` и `-active`. |
 | `--button-background-color` | элементы | Фон, с `-hover` и `-active`. |
 | `--button-border-color` | элементы | Цвет рамки, с `-hover` и `-active`. |

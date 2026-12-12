@@ -221,7 +221,7 @@ export default function StayNights() {
           {nights > 0 ? `${nights} ${nights === 1 ? 'night' : 'nights'} · €${nights * NIGHTLY_RATE}` : 'Choose check-in and check-out.'}
         </HelperText>
       </div>
-      <Text size={2} style={{ color: 'var(--label-secondary)' }}>
+      <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>
         Value: <code>{JSON.stringify(stay)}</code>
       </Text>
     </div>
@@ -354,10 +354,10 @@ export default function PresetRanges() {
         </DateRangeField>
       </div>
       <div role='group' aria-label='Quick periods' style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--spacing-3)' }}>
-        <Button size='xs' variant='secondary' appearance='ghost' onClick={() => setPeriod(lastDays(7))}>7 days</Button>
-        <Button size='xs' variant='secondary' appearance='ghost' onClick={() => setPeriod(lastDays(30))}>30 days</Button>
-        <Button size='xs' variant='secondary' appearance='ghost' onClick={() => setPeriod(thisMonth())}>This month</Button>
-        <Button size='xs' variant='secondary' appearance='transparent' onClick={() => setPeriod(['', ''])}>Clear</Button>
+        <Button size='sm' variant='secondary' appearance='ghost' onClick={() => setPeriod(lastDays(7))}>7 days</Button>
+        <Button size='sm' variant='secondary' appearance='ghost' onClick={() => setPeriod(lastDays(30))}>30 days</Button>
+        <Button size='sm' variant='secondary' appearance='ghost' onClick={() => setPeriod(thisMonth())}>This month</Button>
+        <Button size='sm' variant='secondary' appearance='transparent' onClick={() => setPeriod(['', ''])}>Clear</Button>
       </div>
     </div>
   );
@@ -500,7 +500,7 @@ export default function ReportFilter() {
         <Button type='reset' variant='secondary' appearance='ghost'>Reset</Button>
         <Button type='submit'>Apply</Button>
       </div>
-      {query && <Text size={2} style={{ color: 'var(--label-secondary)', overflowWrap: 'anywhere' }}>Request: <code>/api/reports?{query}</code></Text>}
+      {query && <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)', overflowWrap: 'anywhere' }}>Request: <code>/api/reports?{query}</code></Text>}
     </form>
   );
 }
@@ -578,14 +578,14 @@ export default function RangeInAFilterDrawer() {
         </DrawerTrigger>
         <DrawerContent aria-labelledby='order-filters-title' style={{ width: 360 }}>
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--spacing-8)' }}>
-            <Heading id='order-filters-title' as='h2' size={4} fontWeight={600}>Order filters</Heading>
+            <Heading id='order-filters-title' as='h2' textStyle='title'>Order filters</Heading>
             <DrawerClose asChild>
               <Button
                 square
                 aria-label='Close'
                 variant='secondary'
                 appearance='ghost'
-                style={{ flexShrink: 0, '--button-height': '24px', '--button-br-ratio': 0.5 } as CSSProperties}
+                style={{ flexShrink: 0, '--button-size': '24px', '--button-br-ratio': 0.5 } as CSSProperties}
               >
                 <Icon size='xs'><XIcon strokeWidth={2.5} /></Icon>
               </Button>
@@ -653,7 +653,7 @@ export default function RangeInAFilterDrawer() {
           </form>
         </DrawerContent>
       </Drawer>
-      <Text size={2} style={{ color: 'var(--label-secondary)', textAlign: 'center' }}>
+      <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)', textAlign: 'center' }}>
         {describeFilter(applied)}
       </Text>
     </div>
@@ -1018,7 +1018,7 @@ export default function ReversedAndOutOfRangeDates() {
           {outOfRange ? 'The campaign runs within 2026.' : 'Within 2026. Try 15.01.2026 - 10.01.2026 or 20.12.2025 - 31.02.2026.'}
         </HelperText>
       </div>
-      <Text size={2} style={{ color: 'var(--label-secondary)' }}>
+      <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>
         Value: <code>{JSON.stringify(campaign)}</code>
       </Text>
     </div>

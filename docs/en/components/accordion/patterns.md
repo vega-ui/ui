@@ -65,7 +65,7 @@ export default function Faq() {
             </AccordionTrigger>
           </AccordionHeader>
           <AccordionContent>
-            <Text size={3}>{item.answer}</Text>
+            <Text textStyle='body'>{item.answer}</Text>
           </AccordionContent>
           {index < questions.length - 1 && <Separator />}
         </AccordionItem>
@@ -245,14 +245,14 @@ export default function HelpDrawer() {
       </DrawerTrigger>
       <DrawerContent aria-labelledby='billing-help-title' style={{ height: '100%', boxShadow: 'var(--surface-shadow)' }}>
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--spacing-8)' }}>
-          <Heading id='billing-help-title' as='h2' size={4} fontWeight={600}>Billing help</Heading>
+          <Heading id='billing-help-title' as='h2' textStyle='title'>Billing help</Heading>
           <DrawerClose asChild>
             <Button
               square
               aria-label='Close'
               variant='secondary'
               appearance='ghost'
-              style={{ flexShrink: 0, '--button-height': '24px', '--button-br-ratio': 0.5 } as CSSProperties}
+              style={{ flexShrink: 0, '--button-size': '24px', '--button-br-ratio': 0.5 } as CSSProperties}
             >
               <Icon size='xs'><XIcon strokeWidth={2.5} /></Icon>
             </Button>
@@ -269,7 +269,7 @@ export default function HelpDrawer() {
                   </AccordionTrigger>
                 </AccordionHeader>
                 <AccordionContent>
-                  <Text size={2}>{topic.body}</Text>
+                  <Text textStyle='body-sm'>{topic.body}</Text>
                 </AccordionContent>
                 {index < topics.length - 1 && <Separator />}
               </AccordionItem>

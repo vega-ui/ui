@@ -13,7 +13,7 @@ export const NotFound = () => (
       return (
         <section key={locale} lang={locale} className={`site-frame ${styles.page}`} data-locale={locale}>
           <Text className={styles.code}>404</Text>
-          <Heading as='h1' fontWeight={600} className={styles.title}>{t.title}</Heading>
+          <Heading as='h1' className={styles.title}>{t.title}</Heading>
           <Text className={styles.text}>{t.text}</Text>
           <Text className={styles.hint}>{t.hint}</Text>
           <div className={styles.actions}>

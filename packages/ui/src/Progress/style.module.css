@@ -1,12 +1,12 @@
 .progress {
-    --progress-height: var(--spacing-2);
+    --progress-size: var(--spacing-2);
     --progress-br-ratio: 1;
     --progress-value: 0;
     --progress-max: 0;
 
     width: 100%;
-    height: var(--progress-height);
-    border-radius: calc(var(--progress-height) * var(--progress-br-ratio));
+    height: var(--progress-size);
+    border-radius: calc(var(--progress-size) * var(--progress-br-ratio));
 
     background-color: var(--fills-secondary);
     overflow-x: clip;
@@ -28,15 +28,15 @@
 }
 
 .progress:where([data-size='sm']) {
-    --progress-height: var(--spacing-2);
+    --progress-size: var(--spacing-2);
 }
 
 .progress:where([data-size='md']) {
-    --progress-height: var(--spacing-4);
+    --progress-size: var(--spacing-4);
 }
 
 .progress:where([data-size='lg']) {
-    --progress-height: var(--spacing-6);
+    --progress-size: var(--spacing-6);
 }
 
 @keyframes progressTrackIndeterminate {

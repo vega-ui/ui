@@ -31,14 +31,14 @@ export default function ScrollableContentDialog() {
       </DialogTrigger>
       <DialogContent aria-labelledby={titleId}>
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--spacing-8)' }}>
-          <Heading id={titleId} as='h2' size={4} fontWeight={600}>Activity log</Heading>
+          <Heading id={titleId} as='h2' textStyle='title'>Activity log</Heading>
           <DialogClose asChild>
             <Button
               square
               aria-label='Close'
               variant='secondary'
               appearance='ghost'
-              style={{ flexShrink: 0, '--button-height': '24px', '--button-br-ratio': 0.5 } as CSSProperties}
+              style={{ flexShrink: 0, '--button-size': '24px', '--button-br-ratio': 0.5 } as CSSProperties}
             >
               <Icon size='xs'><XIcon strokeWidth={2.5} /></Icon>
             </Button>
@@ -62,8 +62,8 @@ export default function ScrollableContentDialog() {
         >
           {events.map((event) => (
             <li key={event.id} style={{ display: 'flex', alignItems: 'baseline', gap: 'var(--spacing-6)' }}>
-              <Text size={2} style={{ flexShrink: 0, minWidth: '5ch', color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>{event.time}</Text>
-              <Text size={3}>{event.text}</Text>
+              <Text textStyle='body-sm' style={{ flexShrink: 0, minWidth: '5ch', color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>{event.time}</Text>
+              <Text textStyle='body'>{event.text}</Text>
             </li>
           ))}
         </ol>

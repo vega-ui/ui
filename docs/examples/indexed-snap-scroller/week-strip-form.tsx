@@ -45,7 +45,7 @@ function WeekPage({ selected, onSelect }: WeekPageProps) {
 
         return (
           <div key={value} style={{ display: 'grid', justifyItems: 'center', gap: 'var(--spacing-2)' }}>
-            <Text size={1} aria-hidden style={{ color: 'var(--label-secondary)' }}>{weekdayFormat.format(day)}</Text>
+            <Text textStyle='caption' aria-hidden style={{ color: 'var(--label-secondary)' }}>{weekdayFormat.format(day)}</Text>
             <Button
               type='button'
               size='sm'
@@ -100,7 +100,7 @@ export default function WeekStripForm() {
   return (
     <form onSubmit={onSubmit} onReset={onReset} style={{ display: 'grid', gap: 'var(--spacing-8)', width: '100%' }}>
       <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--spacing-2)' }}>
-        <Text id='delivery-day-label' size={3} fontWeight={500} style={{ flex: 1 }}>Delivery day</Text>
+        <Text id='delivery-day-label' textStyle='label-lg' style={{ flex: 1 }}>Delivery day</Text>
         <Button square aria-label='Previous week' variant='secondary' appearance='ghost' onClick={() => api.current?.prev()}>
           <Icon><ChevronLeftIcon /></Icon>
         </Button>
@@ -124,7 +124,7 @@ export default function WeekStripForm() {
           <Button type='reset' variant='secondary' appearance='ghost'>Reset</Button>
           <Button type='submit'>Book delivery</Button>
         </div>
-        {result && <Text size={2} role='status' style={{ color: 'var(--label-secondary)' }}>{result}</Text>}
+        {result && <Text textStyle='body-sm' role='status' style={{ color: 'var(--label-secondary)' }}>{result}</Text>}
       </div>
     </form>
   );

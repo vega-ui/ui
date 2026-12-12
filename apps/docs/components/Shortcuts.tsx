@@ -7,7 +7,7 @@ import { isPageShortcut } from '@/lib/shortcuts';
 import { useDictionary } from './LocaleProvider';
 import styles from './Shortcuts.module.css';
 
-const CLOSE_STYLE = { flexShrink: 0, '--button-height': '24px', '--button-br-ratio': 0.5 } as CSSProperties;
+const CLOSE_STYLE = { flexShrink: 0, '--button-size': '24px', '--button-br-ratio': 0.5 } as CSSProperties;
 
 const subscribe = () => () => {};
 
@@ -58,7 +58,7 @@ export const Shortcuts = () => {
                 {row.keys.map((combo, index) => (
                   <span key={combo.join()} className={styles.combo}>
                     {index > 0 && <span className={styles.or}>{t.or}</span>}
-                    {combo.map((key) => <Kbd key={key} size={1}>{key}</Kbd>)}
+                    {combo.map((key) => <Kbd key={key} textStyle='caption'>{key}</Kbd>)}
                   </span>
                 ))}
               </dd>

@@ -13,13 +13,13 @@ export default function PlanLimitedTab() {
           <TabsTab value='audit' disabled aria-describedby={reasonId}>Audit log</TabsTab>
         </TabsList>
         <TabsPanel value='members'>
-          <Text size={3}>8 members, 2 pending invitations.</Text>
+          <Text textStyle='body'>8 members, 2 pending invitations.</Text>
         </TabsPanel>
         <TabsPanel value='roles'>
-          <Text size={3}>Admins manage billing; members create projects.</Text>
+          <Text textStyle='body'>Admins manage billing; members create projects.</Text>
         </TabsPanel>
         <TabsPanel value='audit'>
-          <Text size={3}>Sign-ins and permission changes for the last 12 months.</Text>
+          <Text textStyle='body'>Sign-ins and permission changes for the last 12 months.</Text>
         </TabsPanel>
       </Tabs>
       <HelperText id={reasonId}>The audit log is available on the Business plan.</HelperText>

@@ -10,7 +10,7 @@ const snippet = `{
 export default function MultilineSnippet() {
   return (
     <pre style={{ margin: 0, width: '100%', overflowX: 'auto' }}>
-      <Code size={2} style={{ display: 'block', padding: 'var(--spacing-6)', whiteSpace: 'pre' }}>
+      <Code textStyle='body-sm' style={{ display: 'block', padding: 'var(--spacing-6)', whiteSpace: 'pre' }}>
         {snippet}
       </Code>
     </pre>

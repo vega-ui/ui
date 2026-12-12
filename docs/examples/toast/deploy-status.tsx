@@ -67,11 +67,11 @@ function DeployToast() {
     <Toast aria-labelledby={titleId} style={{ display: 'flex', alignItems: 'center', gap: 'var(--spacing-4)' }}>
       <ToneIcon tone={content.tone} />
       <div style={{ display: 'grid', flex: 1, minWidth: 0, paddingBlock: 'var(--spacing-2)' }}>
-        <Text id={titleId} size={2} fontWeight={500}>{content.title}</Text>
-        {content.description && <Text size={2} style={muted}>{content.description}</Text>}
+        <Text id={titleId} textStyle='label'>{content.title}</Text>
+        {content.description && <Text textStyle='body-sm' style={muted}>{content.description}</Text>}
         {content.action && (
           <ToastClose asChild onClick={content.action.onAction}>
-            <Button size='xs' variant='primary' appearance='ghost' style={{ justifySelf: 'start', marginBlockStart: 'var(--spacing-4)' }}>
+            <Button size='sm' variant='primary' appearance='ghost' style={{ justifySelf: 'start', marginBlockStart: 'var(--spacing-4)' }}>
               {content.action.label}
             </Button>
           </ToastClose>
@@ -80,11 +80,11 @@ function DeployToast() {
       <ToastClose asChild>
         <Button
           square
-          size='xs'
+          size='sm'
           aria-label='Dismiss'
           variant='secondary'
           appearance='ghost'
-          style={{ flexShrink: 0, alignSelf: 'flex-start', marginBlock: 'var(--spacing-2)', '--button-height': '24px', '--button-br-ratio': 0.5 } as CSSProperties}
+          style={{ flexShrink: 0, alignSelf: 'flex-start', marginBlock: 'var(--spacing-2)', '--button-size': '24px', '--button-br-ratio': 0.5 } as CSSProperties}
         >
           <Icon size='xs'><XIcon strokeWidth={2.5} /></Icon>
         </Button>
@@ -169,10 +169,10 @@ export default function DeployStatus() {
           }}
         >
           <div style={{ display: 'grid', minWidth: 0 }}>
-            <Text size={2} fontWeight={600}>Production</Text>
-            <Text size={1} style={{ ...muted, ...oneLine }}>vega-docs.app · main</Text>
+            <Text textStyle='label' style={{ fontWeight: 600 }}>Production</Text>
+            <Text textStyle='caption' style={{ ...muted, ...oneLine }}>vega-docs.app · main</Text>
           </div>
-          <Button size='xs' disabled={building} style={{ flexShrink: 0, gap: 'var(--spacing-2)' }} onClick={deploy}>
+          <Button size='sm' disabled={building} style={{ flexShrink: 0, gap: 'var(--spacing-2)' }} onClick={deploy}>
             <Icon size='xs'><RocketIcon /></Icon>
             Deploy
           </Button>
@@ -191,15 +191,15 @@ export default function DeployStatus() {
             >
               <Icon size='sm' aria-hidden='true' style={{ flexShrink: 0, color: 'var(--label-tertiary)' }}><GitCommitHorizontalIcon /></Icon>
               <div style={{ display: 'grid', flex: 1, minWidth: 0 }}>
-                <Text size={2} fontWeight={500} style={oneLine}>{deployment.message}</Text>
-                <Text size={1} style={{ ...muted, ...oneLine }}>
+                <Text textStyle='label' style={{ ...oneLine }}>{deployment.message}</Text>
+                <Text textStyle='caption' style={{ ...muted, ...oneLine }}>
                   <span style={mono}>{deployment.commit}</span> · {deployment.time}
                 </Text>
               </div>
               {deployment.status === 'failed' && (
                 <Button
                   square
-                  size='xs'
+                  size='sm'
                   variant='secondary'
                   appearance='transparent'
                   aria-label={`Retry ${deployment.commit}`}
@@ -209,7 +209,7 @@ export default function DeployStatus() {
                   <Icon size='sm'><RotateCwIcon /></Icon>
                 </Button>
               )}
-              <Badge size='sm' variant={badges[deployment.status].variant} style={{ flexShrink: 0 }}>{badges[deployment.status].label}</Badge>
+              <Badge variant={badges[deployment.status].variant} style={{ flexShrink: 0 }}>{badges[deployment.status].label}</Badge>
             </li>
           ))}
         </ul>

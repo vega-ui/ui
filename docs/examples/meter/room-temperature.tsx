@@ -24,8 +24,8 @@ export default function RoomTemperature() {
         return (
           <li key={room.id} style={{ display: 'grid', gap: 'var(--spacing-3)' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: 'var(--spacing-8)' }}>
-              <Text id={labelId} size={2}>{room.name}</Text>
-              <Text size={2} style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>{room.celsius} °C · {verdict}</Text>
+              <Text id={labelId} textStyle='body-sm'>{room.name}</Text>
+              <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>{room.celsius} °C · {verdict}</Text>
             </div>
             <Meter
               value={room.celsius}

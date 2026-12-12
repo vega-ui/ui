@@ -6,7 +6,7 @@ import { Text, TextProps } from '../Text';
 import { sizeMapper } from './helpers';
 import { HelperTextSize } from './types';
 
-export interface HelperTextProps extends Omit<TextProps, 'size'> {
+export interface HelperTextProps extends Omit<TextProps, 'textStyle'> {
   /**
    * Visual size of the helper text.
    * Adjusts font size and spacing relative to form element size.
@@ -26,7 +26,7 @@ export const HelperText: FC<HelperTextProps> = ({ className, size = 'md', invali
       asChild
       className={csx(style.helperText, className)}
       data-invalid={invalid || undefined}
-      size={sizeMapper(size)}
+      textStyle={sizeMapper(size)}
       {...props}
     >
       <p>{children}</p>

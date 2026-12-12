@@ -19,14 +19,14 @@ export default function CreateMenuGroups() {
       </MenuTrigger>
       <MenuContent>
         <MenuGroup aria-labelledby={documentsId}>
-          <Text id={documentsId} size={2} fontWeight={500} style={groupHeading}>Documents</Text>
+          <Text id={documentsId} textStyle='label' style={{ ...groupHeading }}>Documents</Text>
           <MenuItem>Document</MenuItem>
           <MenuItem>Spreadsheet</MenuItem>
           <MenuItem>Presentation</MenuItem>
         </MenuGroup>
         <Separator />
         <MenuGroup aria-labelledby={workspaceId}>
-          <Text id={workspaceId} size={2} fontWeight={500} style={groupHeading}>Workspace</Text>
+          <Text id={workspaceId} textStyle='label' style={{ ...groupHeading }}>Workspace</Text>
           <MenuItem>Project</MenuItem>
           <MenuItem>Team</MenuItem>
         </MenuGroup>

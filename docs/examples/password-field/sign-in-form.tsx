@@ -45,7 +45,7 @@ export default function SignInForm() {
         </PasswordField>
       </div>
       <Button type='submit' style={{ marginBlockStart: 'var(--spacing-4)' }}>Sign in</Button>
-      <Text size={2} role='status' style={{ color: 'var(--label-secondary)', overflowWrap: 'anywhere' }}>{status}</Text>
+      <Text textStyle='body-sm' role='status' style={{ color: 'var(--label-secondary)', overflowWrap: 'anywhere' }}>{status}</Text>
     </form>
   );
 }

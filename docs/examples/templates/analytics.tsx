@@ -106,8 +106,8 @@ export default function Analytics() {
     <div style={{ display: 'grid', gap: 'var(--spacing-12)', width: '100%', maxWidth: 960, marginInline: 'auto' }}>
       <header style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'flex-end', justifyContent: 'space-between', gap: 'var(--spacing-8) var(--spacing-12)' }}>
         <div style={{ display: 'grid', gap: 'var(--spacing-2)', flex: '1 1 320px' }}>
-          <Heading as='h1' size={7} fontWeight={700}>Analytics</Heading>
-          <Text size={3} style={{ color: 'var(--label-secondary)' }}>Traffic and sign-ups for northwind.io.</Text>
+          <Heading as='h1'>Analytics</Heading>
+          <Text textStyle='body' style={{ color: 'var(--label-secondary)' }}>Traffic and sign-ups for northwind.io.</Text>
         </div>
         <SegmentedControl
           name={`${id}-period`}
@@ -133,14 +133,14 @@ export default function Analytics() {
           return (
             <Card key={kpi.id} asChild style={{ ...card, gap: 'var(--spacing-3)' }}>
               <li>
-                <Text size={2} fontWeight={500} style={{ color: 'var(--label-secondary)' }}>{kpi.title}</Text>
-                <Text size={7} fontWeight={700} style={nowrap}>{kpi.value}</Text>
+                <Text textStyle='label' style={{ color: 'var(--label-secondary)' }}>{kpi.title}</Text>
+                <Text textStyle='heading' style={{ ...nowrap }}>{kpi.value}</Text>
                 <span style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 'var(--spacing-2) var(--spacing-4)' }}>
-                  <Badge size='sm' variant={up ? 'success' : 'error'} style={{ gap: 'var(--spacing-1)', ...tabular }}>
+                  <Badge variant={up ? 'success' : 'error'} style={{ gap: 'var(--spacing-1)', ...tabular }}>
                     <Icon size='xs' aria-hidden='true'>{up ? <ArrowUpIcon strokeWidth={2.5} /> : <ArrowDownIcon strokeWidth={2.5} />}</Icon>
                     {signedPercent.format(delta)}
                   </Badge>
-                  <Text size={2} style={{ color: 'var(--label-secondary)' }}>{`vs previous ${label}`}</Text>
+                  <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>{`vs previous ${label}`}</Text>
                 </span>
               </li>
             </Card>
@@ -151,8 +151,8 @@ export default function Analytics() {
       <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'stretch', gap: 'var(--spacing-8)' }}>
         <Card style={{ ...card, flex: '999 1 420px' }} aria-labelledby={`${id}-sources`}>
           <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'baseline', justifyContent: 'space-between', gap: 'var(--spacing-2) var(--spacing-8)' }}>
-            <Heading id={`${id}-sources`} as='h2' size={4} fontWeight={600}>Traffic sources</Heading>
-            <Text size={2} style={{ color: 'var(--label-secondary)', ...tabular }}>{`${number.format(trafficTotal)} visitors`}</Text>
+            <Heading id={`${id}-sources`} as='h2' textStyle='title'>Traffic sources</Heading>
+            <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)', ...tabular }}>{`${number.format(trafficTotal)} visitors`}</Text>
           </div>
           <MeterStack max={trafficTotal} aria-labelledby={`${id}-sources`} size='lg'>
             {traffic.map((source) => (
@@ -169,8 +169,8 @@ export default function Analytics() {
             {traffic.map((source) => (
               <li key={source.id} style={{ display: 'flex', alignItems: 'center', gap: 'var(--spacing-4)' }}>
                 <span aria-hidden='true' style={{ flexShrink: 0, width: 8, height: 8, borderRadius: '50%', background: source.color }} />
-                <Text size={2}>{source.label}</Text>
-                <Text size={2} style={{ marginInlineStart: 'auto', color: 'var(--label-secondary)', ...tabular }}>{percent.format(source.visitors / trafficTotal)}</Text>
+                <Text textStyle='body-sm'>{source.label}</Text>
+                <Text textStyle='body-sm' style={{ marginInlineStart: 'auto', color: 'var(--label-secondary)', ...tabular }}>{percent.format(source.visitors / trafficTotal)}</Text>
               </li>
             ))}
           </ul>
@@ -178,14 +178,14 @@ export default function Analytics() {
 
         <Card style={{ ...card, flex: '1 1 260px', justifyContent: 'space-between' }} aria-labelledby={`${id}-conversion`}>
           <div style={{ display: 'grid', gap: 'var(--spacing-1)' }}>
-            <Heading id={`${id}-conversion`} as='h2' size={4} fontWeight={600}>Conversion</Heading>
-            <Text size={2} style={{ color: 'var(--label-secondary)' }}>Visitors who started a trial.</Text>
+            <Heading id={`${id}-conversion`} as='h2' textStyle='title'>Conversion</Heading>
+            <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>Visitors who started a trial.</Text>
           </div>
-          <Text size={7} fontWeight={700} style={nowrap}>{percent.format(conversion)}</Text>
+          <Text textStyle='heading' style={{ ...nowrap }}>{percent.format(conversion)}</Text>
           <div style={{ display: 'grid', gap: 'var(--spacing-3)' }}>
             <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'baseline', justifyContent: 'space-between', gap: 'var(--spacing-2) var(--spacing-8)' }}>
-              <Text id={`${id}-goal`} size={2} fontWeight={500}>Trial goal</Text>
-              <Text size={2} style={{ color: 'var(--label-secondary)', ...tabular }}>{`${number.format(data.signups[0])} of ${number.format(data.goal)}`}</Text>
+              <Text id={`${id}-goal`} textStyle='label'>Trial goal</Text>
+              <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)', ...tabular }}>{`${number.format(data.signups[0])} of ${number.format(data.goal)}`}</Text>
             </div>
             <Progress
               value={Math.round(goalShare * 100)}
@@ -202,13 +202,13 @@ export default function Analytics() {
       <Card style={card} aria-labelledby={`${id}-activity`}>
         <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'baseline', justifyContent: 'space-between', gap: 'var(--spacing-4) var(--spacing-8)' }}>
           <div style={{ display: 'grid', gap: 'var(--spacing-1)' }}>
-            <Heading id={`${id}-activity`} as='h2' size={4} fontWeight={600}>Activity by weekday and hour</Heading>
-            <Text size={2} style={{ color: 'var(--label-secondary)' }}>Average visitors per two-hour window, in UTC.</Text>
+            <Heading id={`${id}-activity`} as='h2' textStyle='title'>Activity by weekday and hour</Heading>
+            <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>Average visitors per two-hour window, in UTC.</Text>
           </div>
           <span aria-hidden='true' style={{ display: 'flex', alignItems: 'center', gap: 'var(--spacing-2)' }}>
-            <Text size={1} style={{ color: 'var(--label-secondary)', marginInlineEnd: 'var(--spacing-2)' }}>Less</Text>
+            <Text textStyle='caption' style={{ color: 'var(--label-secondary)', marginInlineEnd: 'var(--spacing-2)' }}>Less</Text>
             {levels.map((level) => <span key={level} className='analyticsSwatch' style={{ '--level': `${level}%` } as CSSProperties} />)}
-            <Text size={1} style={{ color: 'var(--label-secondary)', marginInlineStart: 'var(--spacing-2)' }}>More</Text>
+            <Text textStyle='caption' style={{ color: 'var(--label-secondary)', marginInlineStart: 'var(--spacing-2)' }}>More</Text>
           </span>
         </div>
         <Grid aria-labelledby={`${id}-activity`} defaultActive='1:1' className='analyticsHeatmap'>
@@ -242,7 +242,7 @@ export default function Analytics() {
       </Card>
 
       <section aria-labelledby={`${id}-pages`} style={{ display: 'grid', gap: 'var(--spacing-8)' }}>
-        <Heading id={`${id}-pages`} as='h2' size={4} fontWeight={600}>Top pages</Heading>
+        <Heading id={`${id}-pages`} as='h2' textStyle='title'>Top pages</Heading>
         <div
           role='region'
           aria-labelledby={`${id}-pages`}

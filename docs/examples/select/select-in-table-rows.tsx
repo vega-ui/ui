@@ -43,8 +43,8 @@ export default function SelectInTableRows() {
           <TableRow key={member.id}>
             <TableData>
               <div style={{ display: 'flex', flexDirection: 'column' }}>
-                <Text size={3}>{member.name}</Text>
-                <Text size={2} style={{ color: 'var(--label-secondary)' }}>{member.email}</Text>
+                <Text textStyle='body'>{member.name}</Text>
+                <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>{member.email}</Text>
               </div>
             </TableData>
             <TableData>

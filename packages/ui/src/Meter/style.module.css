@@ -1,5 +1,5 @@
 .meter {
-    --meter-height: var(--spacing-2);
+    --meter-size: var(--spacing-2);
     --meter-br-ratio: 1;
     --meter-value: 0;
     --meter-min: 0;
@@ -10,23 +10,23 @@
     --meter-track-even-less-good-color: var(--color-red-500);
 
     width: 100%;
-    height: var(--meter-height);
-    border-radius: calc(var(--meter-height) * var(--meter-br-ratio));
+    height: var(--meter-size);
+    border-radius: calc(var(--meter-size) * var(--meter-br-ratio));
 
     background-color: var(--fills-secondary);
     overflow-x: clip;
 }
 
 .meter:where([data-size='sm']) {
-    --meter-height: var(--spacing-2);
+    --meter-size: var(--spacing-2);
 }
 
 .meter:where([data-size='md']) {
-    --meter-height: var(--spacing-4);
+    --meter-size: var(--spacing-4);
 }
 
 .meter:where([data-size='lg']) {
-    --meter-height: var(--spacing-6);
+    --meter-size: var(--spacing-6);
 }
 
 .meter:where([data-variant='primary']) {

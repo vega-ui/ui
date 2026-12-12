@@ -40,7 +40,7 @@ interface Removed {
 const accessToasts = createToastQueue<Removed>();
 
 const muted: CSSProperties = { color: 'var(--label-secondary)' };
-const closeStyle = { flexShrink: 0, '--button-height': '24px', '--button-br-ratio': 0.5 } as CSSProperties;
+const closeStyle = { flexShrink: 0, '--button-size': '24px', '--button-br-ratio': 0.5 } as CSSProperties;
 
 const initialsOf = (name: string) => name.split(/\s+/).map((part) => part[0]).join('').slice(0, 2).toUpperCase();
 
@@ -51,14 +51,14 @@ function RemovedToast() {
   return (
     <Toast aria-labelledby={titleId} style={{ display: 'flex', alignItems: 'center', gap: 'var(--spacing-4)' }}>
       <div style={{ display: 'grid', flex: 1, minWidth: 0, paddingBlock: 'var(--spacing-2)' }}>
-        <Text id={titleId} size={2} fontWeight={500}>{content.name} removed</Text>
-        <Text size={2} style={muted}>No longer has access</Text>
+        <Text id={titleId} textStyle='label'>{content.name} removed</Text>
+        <Text textStyle='body-sm' style={muted}>No longer has access</Text>
       </div>
       <ToastClose asChild onClick={content.undo}>
-        <Button size='xs' variant='primary' appearance='ghost' style={{ flexShrink: 0 }}>Undo</Button>
+        <Button size='sm' variant='primary' appearance='ghost' style={{ flexShrink: 0 }}>Undo</Button>
       </ToastClose>
       <ToastClose asChild>
-        <Button square size='xs' aria-label='Dismiss' variant='secondary' appearance='ghost' style={closeStyle}>
+        <Button square size='sm' aria-label='Dismiss' variant='secondary' appearance='ghost' style={closeStyle}>
           <Icon size='xs'><XIcon strokeWidth={2.5} /></Icon>
         </Button>
       </ToastClose>
@@ -97,11 +97,11 @@ export default function ToastsOverDialog() {
     <>
       <Dialog>
         <DialogTrigger asChild>
-          <Button size='xs' variant='secondary' appearance='ghost'>Share</Button>
+          <Button size='sm' variant='secondary' appearance='ghost'>Share</Button>
         </DialogTrigger>
         <DialogContent aria-labelledby={`${id}-title`} style={{ width: 'min(420px, 100%)' }}>
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--spacing-8)' }}>
-            <Heading id={`${id}-title`} as='h2' size={4} fontWeight={600}>Share Launch plan</Heading>
+            <Heading id={`${id}-title`} as='h2' textStyle='title'>Share Launch plan</Heading>
             <DialogClose asChild>
               <Button square aria-label='Close' variant='secondary' appearance='ghost' style={closeStyle}>
                 <Icon size='xs'><XIcon strokeWidth={2.5} /></Icon>
@@ -117,7 +117,7 @@ export default function ToastsOverDialog() {
               <Button type='submit' size='sm'>Invite</Button>
             </div>
           </form>
-          <Text id={`${id}-access`} size={2} fontWeight={500} style={{ ...muted, display: 'block', marginBlock: 'var(--spacing-12) var(--spacing-4)' }}>
+          <Text id={`${id}-access`} textStyle='label' style={{ ...muted, display: 'block', marginBlock: 'var(--spacing-12) var(--spacing-4)' }}>
             People with access
           </Text>
           <ul aria-labelledby={`${id}-access`} style={{ display: 'grid', gap: 'var(--spacing-6)', margin: 0, padding: 0, listStyle: 'none' }}>
@@ -127,15 +127,15 @@ export default function ToastsOverDialog() {
                   <AvatarFallback>{initialsOf(person.name)}</AvatarFallback>
                 </Avatar>
                 <div style={{ display: 'grid', flex: 1, minWidth: 0 }}>
-                  <Text size={2} fontWeight={500}>{person.name}</Text>
-                  <Text size={2} style={{ ...muted, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{person.email}</Text>
+                  <Text textStyle='label'>{person.name}</Text>
+                  <Text textStyle='body-sm' style={{ ...muted, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{person.email}</Text>
                 </div>
                 <Button
                   ref={(node) => {
                     if (node) removeButtons.current.set(person.email, node);
                     else removeButtons.current.delete(person.email);
                   }}
-                  size='xs'
+                  size='sm'
                   variant='secondary'
                   appearance='ghost'
                   aria-label={`Remove ${person.name}`}

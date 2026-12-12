@@ -61,15 +61,15 @@ export const Playground: Story = {
         <style>{targetStyle}</style>
         <FileTarget {...args} className='story-file-target' onAcceptFiles={setAccepted} onRejectFiles={setRejected}>
           <Icon size='lg'><UploadIcon /></Icon>
-          <Text size={2}>Drop or paste files here</Text>
+          <Text textStyle='body-sm'>Drop or paste files here</Text>
           <FileField accept={args.accept} multiple={args.multiple} onChangeFiles={setAccepted} disabled={args.disabled}>
             <FileFieldTrigger size='sm' variant='secondary' appearance='ghost'>
               <FileFieldInput />
               Browse
             </FileFieldTrigger>
           </FileField>
-          {accepted.length > 0 && <Text size={2}>Accepted: {accepted.map((file) => file.name).join(', ')}</Text>}
-          {rejected.length > 0 && <Text size={2} style={{ color: 'var(--color-error)' }}>Rejected: {rejected.map((file) => file.name).join(', ')}</Text>}
+          {accepted.length > 0 && <Text textStyle='body-sm'>Accepted: {accepted.map((file) => file.name).join(', ')}</Text>}
+          {rejected.length > 0 && <Text textStyle='body-sm' style={{ color: 'var(--color-error)' }}>Rejected: {rejected.map((file) => file.name).join(', ')}</Text>}
         </FileTarget>
       </>
     )

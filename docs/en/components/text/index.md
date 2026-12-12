@@ -6,7 +6,7 @@
 
 ## Summary
 
-`Text` is the base body-typography primitive. It controls size and weight while allowing semantic composition through `asChild`.
+`Text` is the base body-typography primitive. It applies a theme text style while allowing semantic composition through `asChild`.
 
 ## Imports
 
@@ -17,7 +17,7 @@ import { Text, type TextProps, type TextSize } from '@vega-ui/react';
 ## Exported Types
 
 - `TextProps`
-- `TextSize = 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11`
+- `TextStyle`
 
 ## Basic Usage
 
@@ -27,7 +27,7 @@ import { Text } from '@vega-ui/react';
 
 export default function BasicUsage() {
   return (
-    <Text asChild size={3}>
+    <Text asChild textStyle='body'>
       <p style={{ maxWidth: '60ch' }}>
         Your trial ends in 5 days. Add a payment method to keep your projects, history and integrations.
       </p>
@@ -63,5 +63,5 @@ export default function BasicUsage() {
 ## Common Mistakes
 
 - Using `Text` where document headings should be semantic `Heading`.
-- Overriding weight and size ad hoc instead of using the design scale.
+- Overriding weight and size ad hoc instead of using the text styles.
 - Forgetting that multiline content will preserve line breaks.

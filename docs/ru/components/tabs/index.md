@@ -49,13 +49,13 @@ export default function MinimalComposition() {
         <TabsTab value='settings'>Settings</TabsTab>
       </TabsList>
       <TabsPanel value='overview'>
-        <Text size={3}>Spring release: 12 of 18 launch tasks are done.</Text>
+        <Text textStyle='body'>Spring release: 12 of 18 launch tasks are done.</Text>
       </TabsPanel>
       <TabsPanel value='activity'>
-        <Text size={3}>Mira moved “Pricing page” to review two hours ago.</Text>
+        <Text textStyle='body'>Mira moved “Pricing page” to review two hours ago.</Text>
       </TabsPanel>
       <TabsPanel value='settings'>
-        <Text size={3}>The project is visible to everyone in the workspace.</Text>
+        <Text textStyle='body'>The project is visible to everyone in the workspace.</Text>
       </TabsPanel>
     </Tabs>
   );
@@ -95,9 +95,9 @@ export function MyTabs({ listLabel, tabs, ...props }: MyTabsProps) {
 }
 
 const productTabs: MyTab[] = [
-  { value: 'description', label: 'Description', content: <Text size={3}>A merino wool sweater with a relaxed fit and ribbed cuffs.</Text> },
-  { value: 'care', label: 'Care', content: <Text size={3}>Machine wash at 30 °C, dry flat, do not tumble dry.</Text> },
-  { value: 'shipping', label: 'Shipping', content: <Text size={3}>Free delivery in 3–5 days, free returns within 30 days.</Text> },
+  { value: 'description', label: 'Description', content: <Text textStyle='body'>A merino wool sweater with a relaxed fit and ribbed cuffs.</Text> },
+  { value: 'care', label: 'Care', content: <Text textStyle='body'>Machine wash at 30 °C, dry flat, do not tumble dry.</Text> },
+  { value: 'shipping', label: 'Shipping', content: <Text textStyle='body'>Free delivery in 3–5 days, free returns within 30 days.</Text> },
 ];
 
 export default function Recipe() {

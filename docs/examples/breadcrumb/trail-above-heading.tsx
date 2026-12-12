@@ -34,7 +34,7 @@ export default function TrailAboveHeading() {
                   <Icon width='1em' height='1em' style={{ verticalAlign: '-0.125em' }}><HouseIcon /></Icon>
                 </BreadcrumbLink>
               </TooltipTrigger>
-              <TooltipContent><Text size={2}>Home</Text></TooltipContent>
+              <TooltipContent><Text textStyle='body-sm'>Home</Text></TooltipContent>
             </Tooltip>
           </BreadcrumbItem>
           {separator}
@@ -46,8 +46,8 @@ export default function TrailAboveHeading() {
         </BreadcrumbList>
       </Breadcrumb>
       <div style={{ display: 'grid', gap: 'var(--spacing-2)' }}>
-        <Heading as='h2' size={5} fontWeight={600}>Tasks</Heading>
-        <Text size={2} style={{ color: 'var(--label-secondary)' }}>12 of 18 tasks are done</Text>
+        <Heading as='h2' textStyle='title-lg'>Tasks</Heading>
+        <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>12 of 18 tasks are done</Text>
       </div>
     </div>
   );

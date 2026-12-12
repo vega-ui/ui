@@ -1,12 +1,12 @@
 .track {
     --meter-track-br-ratio: 1;
-    --meter-track-height: var(--meter-height);
+    --meter-track-size: var(--meter-size);
 
     width: calc((clamp(var(--meter-min), var(--meter-value), var(--meter-max)) - var(--meter-min)) / (var(--meter-max) - var(--meter-min)) * 100%);
 
-    height: var(--meter-track-height);
+    height: var(--meter-track-size);
     background-color: var(--meter-track-color, var(--color-primary-500));
-    border-radius: calc(var(--meter-track-height) * var(--meter-track-br-ratio));
+    border-radius: calc(var(--meter-track-size) * var(--meter-track-br-ratio));
 
     transition: width var(--transition-state-delay) ease,
                 background-color var(--transition-state-delay) ease;

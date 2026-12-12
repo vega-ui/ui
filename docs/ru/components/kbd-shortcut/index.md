@@ -26,10 +26,10 @@ import { Kbd, KbdShortcut, Text } from '@vega-ui/react';
 
 export default function BasicUsage() {
   return (
-    <Text asChild size={2}>
+    <Text asChild textStyle='body-sm'>
       <p>
         Show all commands with{' '}
-        <KbdShortcut size={2}>
+        <KbdShortcut textStyle='body-sm'>
           <Kbd>Ctrl</Kbd>+<Kbd>Shift</Kbd>+<Kbd>P</Kbd>
         </KbdShortcut>
         .
@@ -42,7 +42,7 @@ export default function BasicUsage() {
 
 ## Варианты
 
-- Типографика: `size` от 1 до 11, по умолчанию 3, применяется к клавишам внутри
+- Типографика: `textStyle`, применяется к клавишам внутри; без него — размер окружающего текста
 - Разделители: текст вроде `+` между `Kbd` или без разделителей
 
 ## Связанные документы
@@ -60,7 +60,7 @@ export default function BasicUsage() {
 ## Пограничные случаи
 
 - Сочетание никогда не переносится: длинное сочетание в узкой колонке выходит за её край.
-- `size` у `KbdShortcut` задаёт размер всех клавиш внутри, а размеры `Kbd` не учитываются.
+- Стиль текста `KbdShortcut` задаёт размер всех клавиш внутри, а стили `Kbd` не учитываются.
 - `KbdShortcut` ничего не делает при нажатии клавиш. Обрабатывайте сочетание в приложении и указывайте его в `aria-keyshortcuts` контрола, который оно запускает.
 
 ## Типичные ошибки

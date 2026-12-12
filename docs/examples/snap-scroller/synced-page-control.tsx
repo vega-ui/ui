@@ -40,8 +40,8 @@ export default function SyncedPageControl() {
       >
         {plans.map((plan, index) => (
           <SnapScrollerContent key={plan.name} index={index} style={slideStyle}>
-            <Heading as='h3' size={5}>{plan.name}</Heading>
-            <Text size={2} style={{ color: 'var(--label-secondary)' }}>{plan.detail}</Text>
+            <Heading as='h3'>{plan.name}</Heading>
+            <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>{plan.detail}</Text>
           </SnapScrollerContent>
         ))}
       </SnapScroller>
@@ -54,7 +54,7 @@ export default function SyncedPageControl() {
           <PageControlItem key={plan.name} index={index} aria-label={plan.name} />
         ))}
       </PageControl>
-      <Text size={2} aria-live='polite' style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>
+      <Text textStyle='body-sm' aria-live='polite' style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>
         {plans[active].name}: {plans[active].price} per month
       </Text>
     </div>

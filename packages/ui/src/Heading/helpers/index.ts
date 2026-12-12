@@ -1,1 +1,1 @@
-export { sizeMapper } from './sizeMapper'
+export { getDefaultTextStyle } from './getDefaultTextStyle'

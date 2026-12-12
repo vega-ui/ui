@@ -29,7 +29,7 @@ export default function DisabledWhileSending() {
         </div>
         <Button type='submit' style={{ justifySelf: 'start' }}>{sending ? 'Posting…' : 'Post comment'}</Button>
       </Fieldset>
-      <Text size={2} role='status' style={{ color: 'var(--label-secondary)' }}>
+      <Text textStyle='body-sm' role='status' style={{ color: 'var(--label-secondary)' }}>
         {comments.length === 1 ? '1 comment posted' : `${comments.length} comments posted`}
       </Text>
     </form>

@@ -17,7 +17,7 @@ export default function ControlledValueWithClearAction() {
           Clear
         </Button>
       </div>
-      <Text size={2} style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums', marginBlockStart: 'var(--spacing-2)' }}>
+      <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums', marginBlockStart: 'var(--spacing-2)' }}>
         {digits.length === 11 ? `Stored as ${phone}` : 'Enter all 10 digits of the number.'}
       </Text>
     </div>

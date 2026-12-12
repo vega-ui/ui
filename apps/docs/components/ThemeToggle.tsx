@@ -20,7 +20,7 @@ export const ThemeToggle = ({ className }: { className?: string }) => {
   useEffect(() => setMounted(true), []);
 
   return (
-    <SegmentedControl size='xs' variant='secondary' name='site-theme' aria-label={t.theme.label} className={className} value={mounted ? theme : 'system'} onChangeValue={setTheme}>
+    <SegmentedControl size='sm' variant='secondary' name='site-theme' aria-label={t.theme.label} className={className} value={mounted ? theme : 'system'} onChangeValue={setTheme}>
       {OPTIONS.map((option) => (
         <SegmentedControlItem key={option.value} value={option.value}>
           <SegmentedControlItemInput aria-label={t.theme[option.value]} />

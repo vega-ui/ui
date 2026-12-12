@@ -33,14 +33,14 @@ export default function NestedDrawers() {
       </DrawerTrigger>
       <DrawerContent aria-labelledby={orderTitleId} style={{ width: 420 }}>
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--spacing-8)' }}>
-          <Heading id={orderTitleId} as='h2' size={4} fontWeight={600}>Order #10482</Heading>
+          <Heading id={orderTitleId} as='h2' textStyle='title'>Order #10482</Heading>
           <DrawerClose asChild>
             <Button
               square
               aria-label='Close'
               variant='secondary'
               appearance='ghost'
-              style={{ flexShrink: 0, '--button-height': '24px', '--button-br-ratio': 0.5 } as CSSProperties}
+              style={{ flexShrink: 0, '--button-size': '24px', '--button-br-ratio': 0.5 } as CSSProperties}
             >
               <Icon size='xs'><XIcon strokeWidth={2.5} /></Icon>
             </Button>
@@ -48,8 +48,8 @@ export default function NestedDrawers() {
         </div>
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--spacing-6)', marginBlockStart: 'var(--spacing-8)' }}>
           <div style={{ display: 'grid', gap: 'var(--spacing-1)', minWidth: 0 }}>
-            <Text size={2} style={{ color: 'var(--label-secondary)' }}>Ship to</Text>
-            <Text size={3}>{address.street}, {address.city}</Text>
+            <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>Ship to</Text>
+            <Text textStyle='body'>{address.street}, {address.city}</Text>
           </div>
           <Drawer>
             <DrawerTrigger asChild>
@@ -57,14 +57,14 @@ export default function NestedDrawers() {
             </DrawerTrigger>
             <DrawerContent aria-labelledby={addressTitleId} style={{ width: 360 }}>
               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--spacing-8)' }}>
-                <Heading id={addressTitleId} as='h3' size={4} fontWeight={600}>Shipping address</Heading>
+                <Heading id={addressTitleId} as='h3' textStyle='title'>Shipping address</Heading>
                 <DrawerClose asChild>
                   <Button
                     square
                     aria-label='Close'
                     variant='secondary'
                     appearance='ghost'
-                    style={{ flexShrink: 0, '--button-height': '24px', '--button-br-ratio': 0.5 } as CSSProperties}
+                    style={{ flexShrink: 0, '--button-size': '24px', '--button-br-ratio': 0.5 } as CSSProperties}
                   >
                     <Icon size='xs'><XIcon strokeWidth={2.5} /></Icon>
                   </Button>

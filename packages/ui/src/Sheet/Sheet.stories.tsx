@@ -70,20 +70,20 @@ export const Playground: Story = {
         </SheetTrigger>
         <SheetContent {...contentProps} style={style} aria-labelledby='share-title'>
           <SheetHandle aria-label='Resize sheet' />
-          <Heading id='share-title' size={4} fontWeight={600} as='h2'>Share</Heading>
+          <Heading id='share-title' textStyle='title' as='h2'>Share</Heading>
           <SheetClose asChild>
             <Button
               square
               aria-label='Close'
               variant='secondary'
               appearance='ghost'
-              style={{ position: 'absolute', insetBlockStart: 16, insetInlineEnd: 'calc(16px + var(--sheet-inset, var(--spacing-8)))', '--button-height': '24px', '--button-br-ratio': 0.5 } as CSSProperties}
+              style={{ position: 'absolute', insetBlockStart: 16, insetInlineEnd: 'calc(16px + var(--sheet-inset, var(--spacing-8)))', '--button-size': '24px', '--button-br-ratio': 0.5 } as CSSProperties}
             >
               <Icon size='xs'><XIcon strokeWidth={2.5} /></Icon>
             </Button>
           </SheetClose>
           <form method='dialog' style={{ display: 'grid', gap: 8 }}>
-            <Text size={3}>Send Coffee place 1 to a friend or save it for later.</Text>
+            <Text textStyle='body'>Send Coffee place 1 to a friend or save it for later.</Text>
             <Button type='submit'>Copy link</Button>
             <Button type='submit' variant='secondary'>Save to list</Button>
           </form>
@@ -115,12 +115,12 @@ export const LongContent: Story = {
         </SheetTrigger>
         <SheetContent {...contentProps} style={style} aria-label='Nearby'>
           <SheetHandle aria-label='Resize sheet' />
-          <Heading size={4} fontWeight={600} as='h2'>Nearby</Heading>
+          <Heading textStyle='title' as='h2'>Nearby</Heading>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 16, overflow: 'auto', overscrollBehavior: 'contain' }}>
             {PLACES.map(({ name, details }) => (
               <div key={name}>
-                <Text size={3} fontWeight={500}>{name}</Text>
-                <Text asChild size={3}><p style={{ margin: 0 }}>{details}</p></Text>
+                <Text textStyle='label-lg'>{name}</Text>
+                <Text asChild textStyle='body'><p style={{ margin: 0 }}>{details}</p></Text>
               </div>
             ))}
           </div>

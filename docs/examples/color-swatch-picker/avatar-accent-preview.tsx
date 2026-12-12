@@ -41,20 +41,20 @@ export default function AvatarAccentPreview() {
           MH
         </div>
         <div style={{ display: 'grid', gap: 'var(--spacing-1)' }}>
-          <Text size={3} fontWeight={600}>Mira Holt</Text>
-          <Text size={2} style={{ color: 'var(--label-secondary)' }}>Product designer</Text>
+          <Text textStyle='title-sm'>Mira Holt</Text>
+          <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>Product designer</Text>
         </div>
       </div>
       <div style={{ display: 'grid', gap: 'var(--spacing-4)' }}>
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--spacing-4)' }}>
           <Label id={labelId}>Accent color</Label>
-          <Button size='xs' variant='secondary' appearance='ghost' disabled={accent === DEFAULT_ACCENT} onClick={() => setAccent(DEFAULT_ACCENT)}>Reset</Button>
+          <Button size='sm' variant='secondary' appearance='ghost' disabled={accent === DEFAULT_ACCENT} onClick={() => setAccent(DEFAULT_ACCENT)}>Reset</Button>
         </div>
         <ColorSwatchPicker aria-labelledby={labelId} name='accent' size='sm' value={accent} onChangeValue={setAccent}>
           {ACCENTS.map(([color, label]) => <ColorSwatchPickerItem key={color} value={color} aria-label={label} />)}
         </ColorSwatchPicker>
       </div>
-      <Text size={2} aria-live='polite' style={{ color: 'var(--label-secondary)' }}>
+      <Text textStyle='body-sm' aria-live='polite' style={{ color: 'var(--label-secondary)' }}>
         {name} · <code>{accent}</code>
       </Text>
     </div>

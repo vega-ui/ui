@@ -172,7 +172,7 @@ export default function ControlledValueWithClearAction() {
           Clear
         </Button>
       </div>
-      <Text size={2} style={{ color: 'var(--label-secondary)', marginBlockStart: 'var(--spacing-2)' }}>
+      <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)', marginBlockStart: 'var(--spacing-2)' }}>
         {current ? `First response ${current.response}.` : 'No priority: the ticket waits in the general queue.'}
       </Text>
     </div>
@@ -233,14 +233,14 @@ export default function ControlledOpenState() {
       </Select>
       {reviewer === null && (
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--spacing-4)', marginBlockStart: 'var(--spacing-2)' }}>
-          <Text size={2} style={{ color: 'var(--label-secondary)' }}>Needs one review.</Text>
+          <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>Needs one review.</Text>
           <Button size='sm' variant='secondary' appearance='ghost' onClick={chooseReviewer} style={{ flexShrink: 0 }}>
             Choose reviewer
           </Button>
         </div>
       )}
       {open && (
-        <Text size={2} style={{ color: 'var(--label-secondary)' }}>
+        <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>
           Arrow keys move through the list, Enter picks, Escape closes.
         </Text>
       )}
@@ -320,7 +320,7 @@ export default function NativeFormParticipation() {
       </div>
       <Button type='submit' style={{ alignSelf: 'flex-end', marginBlockStart: 'var(--spacing-4)' }}>Continue to payment</Button>
       {submitted && (
-        <Text size={2} style={{ color: 'var(--label-secondary)' }}>
+        <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>
           Submitted: {submitted}
         </Text>
       )}
@@ -353,7 +353,7 @@ import { ChevronDownIcon } from '@vega-ui/icons';
 export default function InlineVariantInsideSentenceLikeUi() {
   return (
     <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--spacing-2)', flexWrap: 'wrap', width: '100%' }}>
-      <Text size={3}>Email me a digest</Text>
+      <Text textStyle='body'>Email me a digest</Text>
       <Select variant='inline' defaultValue='weekly'>
         <SelectHiddenSelect name='digest' />
         <SelectCombobox aria-label='Summary frequency'>
@@ -421,14 +421,14 @@ export default function SelectInsideDialog() {
         </DialogTrigger>
         <DialogContent aria-labelledby={`${id}-title`}>
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--spacing-8)' }}>
-            <Heading id={`${id}-title`} as='h2' size={4} fontWeight={600}>Export Q3 report</Heading>
+            <Heading id={`${id}-title`} as='h2' textStyle='title'>Export Q3 report</Heading>
             <DialogClose asChild>
               <Button
                 square
                 aria-label='Close'
                 variant='secondary'
                 appearance='ghost'
-                style={{ flexShrink: 0, '--button-height': '24px', '--button-br-ratio': 0.5 } as CSSProperties}
+                style={{ flexShrink: 0, '--button-size': '24px', '--button-br-ratio': 0.5 } as CSSProperties}
               >
                 <Icon size='xs'><XIcon strokeWidth={2.5} /></Icon>
               </Button>
@@ -455,7 +455,7 @@ export default function SelectInsideDialog() {
           </form>
         </DialogContent>
       </Dialog>
-      {exported && <Text size={2} role='status' style={{ color: 'var(--label-secondary)' }}>{exported}</Text>}
+      {exported && <Text textStyle='body-sm' role='status' style={{ color: 'var(--label-secondary)' }}>{exported}</Text>}
     </div>
   );
 }
@@ -513,8 +513,8 @@ export default function SelectInTableRows() {
           <TableRow key={member.id}>
             <TableData>
               <div style={{ display: 'flex', flexDirection: 'column' }}>
-                <Text size={3}>{member.name}</Text>
-                <Text size={2} style={{ color: 'var(--label-secondary)' }}>{member.email}</Text>
+                <Text textStyle='body'>{member.name}</Text>
+                <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>{member.email}</Text>
               </div>
             </TableData>
             <TableData>
@@ -626,7 +626,7 @@ export default function SelectRequiredError() {
         Cancel subscription
       </Button>
       {sent && (
-        <Text size={2} role='status' style={{ color: 'var(--label-secondary)', marginBlockStart: 'var(--spacing-4)' }}>
+        <Text textStyle='body-sm' role='status' style={{ color: 'var(--label-secondary)', marginBlockStart: 'var(--spacing-4)' }}>
           Your subscription ends on the last day of the billing period.
         </Text>
       )}
@@ -909,7 +909,7 @@ export default function AsyncOptions() {
           {loading && (
             <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--spacing-6)', padding: 'var(--spacing-6)' }}>
               <Spinner size={2} aria-label='Loading projects' />
-              <Text size={2}>Loading projects…</Text>
+              <Text textStyle='body-sm'>Loading projects…</Text>
             </div>
           )}
           {projects?.map((item) => (

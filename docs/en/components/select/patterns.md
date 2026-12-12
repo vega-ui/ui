@@ -71,7 +71,7 @@ export default function ControlledValueWithClearAction() {
           Clear
         </Button>
       </div>
-      <Text size={2} style={{ color: 'var(--label-secondary)', marginBlockStart: 'var(--spacing-2)' }}>
+      <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)', marginBlockStart: 'var(--spacing-2)' }}>
         {current ? `First response ${current.response}.` : 'No priority: the ticket waits in the general queue.'}
       </Text>
     </div>
@@ -142,14 +142,14 @@ export default function SelectInsideDialog() {
         </DialogTrigger>
         <DialogContent aria-labelledby={`${id}-title`}>
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--spacing-8)' }}>
-            <Heading id={`${id}-title`} as='h2' size={4} fontWeight={600}>Export Q3 report</Heading>
+            <Heading id={`${id}-title`} as='h2' textStyle='title'>Export Q3 report</Heading>
             <DialogClose asChild>
               <Button
                 square
                 aria-label='Close'
                 variant='secondary'
                 appearance='ghost'
-                style={{ flexShrink: 0, '--button-height': '24px', '--button-br-ratio': 0.5 } as CSSProperties}
+                style={{ flexShrink: 0, '--button-size': '24px', '--button-br-ratio': 0.5 } as CSSProperties}
               >
                 <Icon size='xs'><XIcon strokeWidth={2.5} /></Icon>
               </Button>
@@ -176,7 +176,7 @@ export default function SelectInsideDialog() {
           </form>
         </DialogContent>
       </Dialog>
-      {exported && <Text size={2} role='status' style={{ color: 'var(--label-secondary)' }}>{exported}</Text>}
+      {exported && <Text textStyle='body-sm' role='status' style={{ color: 'var(--label-secondary)' }}>{exported}</Text>}
     </div>
   );
 }
@@ -219,7 +219,7 @@ import { ChevronDownIcon } from '@vega-ui/icons';
 export default function InlineVariantInsideSentenceLikeUi() {
   return (
     <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--spacing-2)', flexWrap: 'wrap', width: '100%' }}>
-      <Text size={3}>Email me a digest</Text>
+      <Text textStyle='body'>Email me a digest</Text>
       <Select variant='inline' defaultValue='weekly'>
         <SelectHiddenSelect name='digest' />
         <SelectCombobox aria-label='Summary frequency'>
@@ -304,10 +304,10 @@ export default function RichOptionContent() {
               style={{ height: 'auto', paddingBlock: 'var(--spacing-6)' }}
             >
               <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--spacing-1)' }}>
-                <Text size={3} fontWeight={500}>
+                <Text textStyle='label-lg'>
                   {item.name} · {item.price}
                 </Text>
-                <Text size={2} style={{ opacity: 0.75 }}>{item.description}</Text>
+                <Text textStyle='body-sm' style={{ opacity: 0.75 }}>{item.description}</Text>
               </div>
             </SelectOption>
           ))}
@@ -400,7 +400,7 @@ export default function NativeFormParticipation() {
       </div>
       <Button type='submit' style={{ alignSelf: 'flex-end', marginBlockStart: 'var(--spacing-4)' }}>Continue to payment</Button>
       {submitted && (
-        <Text size={2} style={{ color: 'var(--label-secondary)' }}>
+        <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>
           Submitted: {submitted}
         </Text>
       )}

@@ -1,5 +1,5 @@
 .item {
-    --grid-item-size: var(--spacing-18);
+    --grid-item-size: var(--control-sm-size);
     --grid-item-br-ratio: var(--br-ratio);
 
     --grid-item-color: var(--text-color);
@@ -17,13 +17,14 @@
     --grid-item-range-background-color-active: var(--fills-tertiary-active);
 
     position: relative;
-    font-size: var(--font-size-2);
+    font-size: var(--control-md-font-size);
+    line-height: var(--control-md-line-height);
     font-family: var(--font-family);
     color: var(--grid-item-color);
     background-color: var(--grid-item-background-color);
     box-sizing: border-box;
-    height: var(--grid-item-size);
-    min-width: var(--grid-item-size);
+    block-size: var(--grid-item-size);
+    min-inline-size: var(--grid-item-size);
     padding-inline: var(--spacing-3);
     cursor: pointer;
     border-radius: calc(var(--grid-item-size) * var(--grid-item-br-ratio));
@@ -31,29 +32,22 @@
 
 /* sizes */
 
-.item:where([data-size='xs']) {
-    --grid-item-size: var(--spacing-16);
-    font-size: var(--font-size-2);
-}
-
 .item:where([data-size='sm']) {
-    --grid-item-size: var(--spacing-18);
-    font-size: var(--font-size-2);
+    --grid-item-size: var(--control-sm-size);
+    font-size: var(--control-sm-font-size);
+    line-height: var(--control-sm-line-height);
 }
 
 .item:where([data-size='md']) {
-    --grid-item-size: var(--spacing-21);
-    font-size: var(--font-size-3);
+    --grid-item-size: var(--control-md-size);
+    font-size: var(--control-md-font-size);
+    line-height: var(--control-md-line-height);
 }
 
 .item:where([data-size='lg']) {
-    --grid-item-size: var(--spacing-24);
-    font-size: var(--font-size-4);
-}
-
-.item:where([data-size='xl']) {
-    --grid-item-size: var(--spacing-26);
-    font-size: var(--font-size-4);
+    --grid-item-size: var(--control-lg-size);
+    font-size: var(--control-lg-font-size);
+    line-height: var(--control-lg-line-height);
 }
 
 /* variants */

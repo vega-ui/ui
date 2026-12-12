@@ -13,10 +13,10 @@ export default function FreeShapes() {
     <Card aria-busy='true' style={{ width: '100%', maxWidth: 360, gap: 'var(--spacing-6)' }}>
       <Skeleton style={cover} />
       <div style={{ display: 'grid', gap: 'var(--spacing-1)' }}>
-        <Heading as='h3' size={4} fontWeight={600}>
+        <Heading as='h3' textStyle='title'>
           <Skeleton>Quarterly report</Skeleton>
         </Heading>
-        <Text size={2} style={{ color: 'var(--label-secondary)' }}>
+        <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>
           <Skeleton>12 pages · PDF</Skeleton>
         </Text>
       </div>

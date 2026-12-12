@@ -12,7 +12,7 @@ export default function MonthOfAnotherCalendarSystem() {
 
   return (
     <div dir='rtl' lang='fa-IR' style={{ display: 'grid', gap: 'var(--spacing-6)', justifyItems: 'start', width: '100%' }}>
-      <Text fontWeight={600}>{month}</Text>
+      <Text style={{ fontWeight: 600 }}>{month}</Text>
       <DayPicker
         aria-label={month}
         calendar={persianCalendar}

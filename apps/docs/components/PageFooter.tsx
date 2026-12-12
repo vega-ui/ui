@@ -52,17 +52,17 @@ export const PageFooter = ({ locale, path, parts = [] }: PageFooterProps) => {
   return (
     <footer className={styles.footer}>
       {parts.length > 1 ? (
-        <Text size={2}>
+        <Text textStyle='body-sm'>
           {t.editParts}
           {parts.map((part, index) => <Fragment key={part.path}>{index > 0 ? ' · ' : ' '}<Link href={`${EDIT_URL}${part.path}`}>{part.label}</Link></Fragment>)}
         </Text>
       ) : (
-        <Text size={2}>
+        <Text textStyle='body-sm'>
           <Link href={`${EDIT_URL}${path}`}>{t.edit}</Link>
         </Text>
       )}
       {updated && (
-        <Text size={2} className={styles.updated}>
+        <Text textStyle='body-sm' className={styles.updated}>
           {before}
           <time dateTime={updated}>{new Intl.DateTimeFormat(locale, { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(updated))}</time>
           {after}

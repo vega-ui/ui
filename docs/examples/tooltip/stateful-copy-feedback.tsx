@@ -42,7 +42,7 @@ export default function StatefulCopyFeedback() {
         borderRadius: 'var(--radius-5)',
       }}
     >
-      <Text size={3} style={{ flex: 1, minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', fontFamily: 'monospace' }}>{inviteLink}</Text>
+      <Text textStyle='body' style={{ flex: 1, minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', fontFamily: 'monospace' }}>{inviteLink}</Text>
       <Tooltip delayOpen={0} open={open} onChangeOpen={changeOpen}>
         <TooltipTrigger asChild>
           <Button square aria-label='Copy invite link' variant='secondary' appearance='ghost' style={{ flexShrink: 0 }} onClick={copy}>
@@ -50,7 +50,7 @@ export default function StatefulCopyFeedback() {
           </Button>
         </TooltipTrigger>
         <TooltipContent>
-          <Text size={2}>{copied ? 'Copied' : 'Copy invite link'}</Text>
+          <Text textStyle='body-sm'>{copied ? 'Copied' : 'Copy invite link'}</Text>
         </TooltipContent>
       </Tooltip>
     </div>

@@ -8,7 +8,7 @@
 
 | Variable | Used By | Purpose |
 | --- | --- | --- |
-| `--option-height` | root | row height |
+| `--option-size` | root | row height |
 | `--option-br-ratio` | root | radius ratio |
 | `--option-color` | root | text color |
 | `--option-background-color` | root | default background |

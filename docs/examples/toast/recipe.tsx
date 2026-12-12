@@ -25,7 +25,7 @@ export interface Notice {
 export const notices = createToastQueue<Notice>();
 
 const muted: CSSProperties = { color: 'var(--label-secondary)' };
-const closeStyle = { flexShrink: 0, '--button-height': '24px', '--button-br-ratio': 0.5 } as CSSProperties;
+const closeStyle = { flexShrink: 0, '--button-size': '24px', '--button-br-ratio': 0.5 } as CSSProperties;
 const topCorner: CSSProperties = { alignSelf: 'flex-start', marginBlock: 'var(--spacing-2)' };
 
 const tones: Record<Exclude<Tone, 'loading'>, { icon: ReactElement, color: string }> = {
@@ -61,7 +61,7 @@ function MyToast({ dismissLabel }: { dismissLabel: string }) {
   const action = content.action && (
     <ToastClose asChild onClick={content.action.onAction}>
       <Button
-        size='xs'
+        size='sm'
         variant='primary'
         appearance='ghost'
         style={{ flexShrink: 0, justifySelf: 'start', marginBlockStart: content.description ? 'var(--spacing-4)' : undefined }}
@@ -75,15 +75,15 @@ function MyToast({ dismissLabel }: { dismissLabel: string }) {
     <Toast aria-labelledby={titleId} style={{ display: 'flex', alignItems: 'center', gap: 'var(--spacing-4)' }}>
       {content.tone && <ToneIcon tone={content.tone} large={Boolean(content.description)} />}
       <div style={{ display: 'grid', flex: 1, minWidth: 0, paddingBlock: 'var(--spacing-2)' }}>
-        <Text id={titleId} size={2} fontWeight={500}>{content.title}</Text>
-        {content.description && <Text size={2} style={muted}>{content.description}</Text>}
+        <Text id={titleId} textStyle='label'>{content.title}</Text>
+        {content.description && <Text textStyle='body-sm' style={muted}>{content.description}</Text>}
         {content.description && action}
       </div>
       {!content.description && action}
       <ToastClose asChild>
         <Button
           square
-          size='xs'
+          size='sm'
           aria-label={dismissLabel}
           variant='secondary'
           appearance='ghost'
@@ -153,15 +153,15 @@ export default function Recipe() {
       >
         <Icon size='lg' style={muted}><FileTextIcon /></Icon>
         <div style={{ display: 'grid', flex: 1, minWidth: 0 }}>
-          <Text size={3} fontWeight={500}>Launch plan</Text>
-          <Text size={2} style={muted}>{trashed ? 'In Trash' : 'Edited 5 min ago'}</Text>
+          <Text textStyle='label-lg'>Launch plan</Text>
+          <Text textStyle='body-sm' style={muted}>{trashed ? 'In Trash' : 'Edited 5 min ago'}</Text>
         </div>
         {trashed ? (
-          <Button size='xs' variant='secondary' appearance='ghost' onClick={() => setTrashed(false)}>Restore</Button>
+          <Button size='sm' variant='secondary' appearance='ghost' onClick={() => setTrashed(false)}>Restore</Button>
         ) : (
           <div style={{ display: 'flex', gap: 'var(--spacing-2)' }}>
-            <Button size='xs' variant='secondary' appearance='ghost' onClick={moveToTrash}>Move to Trash</Button>
-            <Button size='xs' onClick={publish}>Publish</Button>
+            <Button size='sm' variant='secondary' appearance='ghost' onClick={moveToTrash}>Move to Trash</Button>
+            <Button size='sm' onClick={publish}>Publish</Button>
           </div>
         )}
       </div>

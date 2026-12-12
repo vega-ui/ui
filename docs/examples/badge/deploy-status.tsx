@@ -29,9 +29,9 @@ export default function DeployStatus() {
   return (
     <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--spacing-6)', width: '100%' }}>
       <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--spacing-4)', flex: 1, minWidth: 0 }}>
-        <Text size={3} fontWeight={500}>checkout-service</Text>
+        <Text textStyle='label-lg'>checkout-service</Text>
         <span role='status'>
-          <Badge size='sm' variant={stages[stage].variant} appearance={stage === 'live' ? 'fill' : 'ghost'}>
+          <Badge variant={stages[stage].variant} appearance={stage === 'live' ? 'fill' : 'ghost'}>
             {stages[stage].label}
           </Badge>
         </span>

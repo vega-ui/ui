@@ -16,8 +16,8 @@ export default function OfflineFolders() {
   return (
     <section style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: 'var(--spacing-6)', width: '100%', maxWidth: 360 }}>
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--spacing-8)' }}>
-        <Text id={titleId} size={3} fontWeight={500}>Available offline</Text>
-        <Button size='xs' variant='secondary' appearance='ghost' onClick={() => setSelected([])}>
+        <Text id={titleId} textStyle='label-lg'>Available offline</Text>
+        <Button size='sm' variant='secondary' appearance='ghost' onClick={() => setSelected([])}>
           Clear
         </Button>
       </div>
@@ -38,7 +38,7 @@ export default function OfflineFolders() {
         </TreeItem>
         <TreeItem value='releases'><TreeItemLabel>Releases</TreeItemLabel></TreeItem>
       </Tree>
-      <Text size={2} aria-live='polite' style={{ color: 'var(--label-secondary)' }}>
+      <Text textStyle='body-sm' aria-live='polite' style={{ color: 'var(--label-secondary)' }}>
         {selected.length === 1 ? '1 folder will sync' : `${selected.length} folders will sync`}
       </Text>
     </section>

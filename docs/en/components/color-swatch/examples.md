@@ -25,8 +25,8 @@ export default function BasicUsage() {
       {palette.map((color) => (
         <li key={color.token} style={{ display: 'flex', alignItems: 'center', gap: 'var(--spacing-6)' }}>
           <ColorSwatch color={`var(${color.token})`} size='sm' style={{ '--color-swatch-br-ratio': 0.25 } as CSSProperties} />
-          <Text size={3} fontWeight={500}>{color.name}</Text>
-          <Text size={2} style={{ marginInlineStart: 'auto', color: 'var(--label-secondary)' }}>
+          <Text textStyle='label-lg'>{color.name}</Text>
+          <Text textStyle='body-sm' style={{ marginInlineStart: 'auto', color: 'var(--label-secondary)' }}>
             <code>{color.token}</code>
           </Text>
         </li>
@@ -62,8 +62,8 @@ export default function TranslucentOverlays() {
         <figure key={overlay.name} style={{ display: 'grid', justifyItems: 'center', gap: 'var(--spacing-3)', margin: 0 }}>
           <ColorSwatch color={overlay.value} size='xl' style={{ '--color-swatch-br-ratio': 0.25 } as CSSProperties} />
           <figcaption style={{ display: 'grid', justifyItems: 'center' }}>
-            <Text size={2} fontWeight={500}>{overlay.name}</Text>
-            <Text size={1} style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>{overlay.value}</Text>
+            <Text textStyle='label'>{overlay.name}</Text>
+            <Text textStyle='caption' style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>{overlay.value}</Text>
           </figcaption>
         </figure>
       ))}
@@ -135,8 +135,8 @@ export default function ProductColorOptions() {
     <ul style={{ listStyle: 'none', margin: 0, padding: 0, display: 'grid', gap: 'var(--spacing-8)', width: '100%', maxWidth: 320 }}>
       {products.map((product) => (
         <li key={product.name} style={{ display: 'grid', gridTemplateColumns: '1fr auto', alignItems: 'center', gap: 'var(--spacing-3) var(--spacing-8)' }}>
-          <Text size={3} fontWeight={500}>{product.name}</Text>
-          <Text size={3} style={{ fontVariantNumeric: 'tabular-nums' }}>{product.price}</Text>
+          <Text textStyle='label-lg'>{product.name}</Text>
+          <Text textStyle='body' style={{ fontVariantNumeric: 'tabular-nums' }}>{product.price}</Text>
           <div role='group' aria-label={`${product.name} colors`} style={{ display: 'flex', gap: 'var(--spacing-3)' }}>
             {product.colors.map((color) => (
               <ColorSwatch key={color.name} role='img' aria-label={color.name} title={color.name} color={color.value} size='xs' />

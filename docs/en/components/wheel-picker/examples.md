@@ -44,7 +44,7 @@ export default function Timer() {
         background: 'var(--surface-primary)',
       }}
     >
-      <Text id='timer-title' size={3} fontWeight={600} style={{ justifySelf: 'start' }}>Focus timer</Text>
+      <Text id='timer-title' textStyle='title-sm' style={{ justifySelf: 'start' }}>Focus timer</Text>
       <WheelPicker aria-labelledby='timer-title'>
         <WheelPickerColumn aria-label='Hours' value={hour} onChangeValue={setHour}>
           {hours.map((value) => <WheelPickerOption key={value} value={value}><WheelPickerFace>{value}</WheelPickerFace></WheelPickerOption>)}
@@ -60,8 +60,8 @@ export default function Timer() {
         <span aria-hidden='true' style={unit}>s</span>
       </WheelPicker>
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--spacing-6)', width: '100%' }}>
-        <Text size={2} role='status' style={{ color: 'var(--label-secondary)' }}>{summaryOf(hour, minute, second)}</Text>
-        <Button size='xs' disabled={empty}>Start</Button>
+        <Text textStyle='body-sm' role='status' style={{ color: 'var(--label-secondary)' }}>{summaryOf(hour, minute, second)}</Text>
+        <Button size='sm' disabled={empty}>Start</Button>
       </div>
     </section>
   );
@@ -92,7 +92,7 @@ export default function RepeatReminder() {
 
   return (
     <div style={{ display: 'grid', justifyItems: 'center', gap: 'var(--spacing-6)', width: '100%' }}>
-      <Text id='repeat-label' size={3} fontWeight={600}>Water the plants</Text>
+      <Text id='repeat-label' textStyle='title-sm'>Water the plants</Text>
       <WheelPicker aria-labelledby='repeat-label'>
         <span style={{ alignSelf: 'center', paddingInlineEnd: 'var(--spacing-4)' }}>Every</span>
         <WheelPickerColumn aria-label='Amount' value={amount} onChangeValue={setAmount}>
@@ -102,7 +102,7 @@ export default function RepeatReminder() {
           {units.map((value) => <WheelPickerOption key={value} value={value}><WheelPickerFace>{value + plural}</WheelPickerFace></WheelPickerOption>)}
         </WheelPickerColumn>
       </WheelPicker>
-      <Text size={2} role='status' style={{ color: 'var(--label-secondary)' }}>
+      <Text textStyle='body-sm' role='status' style={{ color: 'var(--label-secondary)' }}>
         {amount === 1 ? `Reminds you every ${unit}` : `Reminds you every ${amount} ${unit}s`}
       </Text>
     </div>
@@ -149,8 +149,8 @@ export default function AlarmForm() {
       </WheelPicker>
       <input type='hidden' name='hour' value={hour} />
       <input type='hidden' name='minute' value={minute} />
-      <Button type='submit' size='xs'>Save alarm</Button>
-      <Text size={2} role='status' style={{ color: 'var(--label-secondary)', minHeight: '1lh' }}>{saved}</Text>
+      <Button type='submit' size='sm'>Save alarm</Button>
+      <Text textStyle='body-sm' role='status' style={{ color: 'var(--label-secondary)', minHeight: '1lh' }}>{saved}</Text>
     </form>
   );
 }
@@ -188,7 +188,7 @@ export default function DeliverySlot() {
 
   return (
     <div style={{ display: 'grid', justifyItems: 'center', gap: 'var(--spacing-3)', width: '100%' }}>
-      <Text id='delivery-label' size={2} style={{ color: 'var(--label-secondary)' }}>Delivery</Text>
+      <Text id='delivery-label' textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>Delivery</Text>
       <Popover placement='bottom'>
         <PopoverTrigger asChild>
           <Button variant='secondary' appearance='ghost' aria-describedby='delivery-label'>
@@ -237,7 +237,7 @@ export default function AppointmentTime() {
 
   return (
     <div style={{ display: 'grid', justifyItems: 'center', gap: 'var(--spacing-6)', width: '100%' }}>
-      <Text id='appointment-label' size={3} fontWeight={600}>Dr. Ortiz · Thursday</Text>
+      <Text id='appointment-label' textStyle='title-sm'>Dr. Ortiz · Thursday</Text>
       <WheelPicker aria-labelledby='appointment-label'>
         <WheelPickerColumn aria-label='Time' value={slot} onChangeValue={setSlot} style={{ minInlineSize: '7em' }}>
           {slots.map((value) => (
@@ -245,7 +245,7 @@ export default function AppointmentTime() {
           ))}
         </WheelPickerColumn>
       </WheelPicker>
-      <Text size={2} role='status' style={{ color: 'var(--label-secondary)' }}>
+      <Text textStyle='body-sm' role='status' style={{ color: 'var(--label-secondary)' }}>
         {`Booked times are skipped · ${slot} is free`}
       </Text>
     </div>
@@ -288,7 +288,7 @@ export default function BirthDate() {
 
   return (
     <div style={{ display: 'grid', justifyItems: 'center', gap: 'var(--spacing-6)', width: '100%' }}>
-      <Text id='birth-date-label' size={3} fontWeight={600}>Date of birth</Text>
+      <Text id='birth-date-label' textStyle='title-sm'>Date of birth</Text>
       <WheelPicker aria-labelledby='birth-date-label'>
         <WheelPickerColumn aria-label='Month' loop value={month} onChangeValue={changeMonth} style={{ minInlineSize: '7.5em' }}>
           {monthNames.map((name, index) => <WheelPickerOption key={name} value={index}><WheelPickerFace>{name}</WheelPickerFace></WheelPickerOption>)}
@@ -300,7 +300,7 @@ export default function BirthDate() {
           {years.map((value) => <WheelPickerOption key={value} value={value}><WheelPickerFace>{value}</WheelPickerFace></WheelPickerOption>)}
         </WheelPickerColumn>
       </WheelPicker>
-      <Text size={2} role='status' style={{ color: 'var(--label-secondary)' }}>
+      <Text textStyle='body-sm' role='status' style={{ color: 'var(--label-secondary)' }}>
         {`${monthNames[month]} ${day}, ${year}`}
       </Text>
     </div>

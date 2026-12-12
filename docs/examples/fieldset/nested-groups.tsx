@@ -29,7 +29,7 @@ export default function NestedGroups() {
       <Fieldset>
         <FieldsetLegend>Delivery window</FieldsetLegend>
         {WINDOWS.map((window) => (
-          <Label key={window.value} fontWeight={400} style={{ display: 'flex', alignItems: 'center', gap: 'var(--spacing-4)' }}>
+          <Label key={window.value} style={{ fontWeight: 400, display: 'flex', alignItems: 'center', gap: 'var(--spacing-4)' }}>
             <Radio name='window' value={window.value} defaultChecked={window.value === 'morning'} />
             {window.label}
           </Label>

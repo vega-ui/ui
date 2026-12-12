@@ -97,7 +97,7 @@ export default function SelectedStateFromParent() {
           </Option>
         ))}
       </div>
-      <Text size={2} style={{ color: 'var(--label-secondary)' }}>Status: {current?.label}</Text>
+      <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>Status: {current?.label}</Text>
     </div>
   );
 }
@@ -199,12 +199,12 @@ export default function OptionInCustomSelectorList() {
           </Option>
         ))}
         {matches.length === 0 && (
-          <Text size={2} style={{ padding: 'var(--spacing-4)', color: 'var(--label-secondary)' }}>Nobody matches “{query}”.</Text>
+          <Text textStyle='body-sm' style={{ padding: 'var(--spacing-4)', color: 'var(--label-secondary)' }}>Nobody matches “{query}”.</Text>
         )}
       </div>
       <Button type='submit' style={{ alignSelf: 'flex-end', marginBlockStart: 'var(--spacing-9)' }}>Assign</Button>
       {submitted && (
-        <Text size={2} role='status' style={{ color: 'var(--label-secondary)', marginBlockStart: 'var(--spacing-4)' }}>
+        <Text textStyle='body-sm' role='status' style={{ color: 'var(--label-secondary)', marginBlockStart: 'var(--spacing-4)' }}>
           Assigned to {submitted}.
         </Text>
       )}
@@ -261,8 +261,8 @@ export default function RichOptionContent() {
             <action.icon />
           </Icon>
           <span style={{ display: 'flex', flexDirection: 'column' }}>
-            <Text size={3}>{action.label}</Text>
-            <Text size={2} style={{ opacity: 0.75 }}>{action.hint}</Text>
+            <Text textStyle='body'>{action.label}</Text>
+            <Text textStyle='body-sm' style={{ opacity: 0.75 }}>{action.hint}</Text>
           </span>
         </Option>
       ))}

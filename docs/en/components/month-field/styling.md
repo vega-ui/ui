@@ -8,7 +8,7 @@
 
 | Variable | Used By | Purpose |
 | --- | --- | --- |
-| `--button-height` | `MonthFieldTrigger` | Keeps the trigger aligned with the input height. |
+| `--button-size` | `MonthFieldTrigger` | Keeps the trigger aligned with the input height. |
 | `--button-color` | `MonthFieldTrigger` | Trigger icon color. |
 | `--button-background-color-hover` | `MonthFieldTrigger` | Hover background for the trigger. |
 | `--button-color-hover` | `MonthFieldTrigger` | Trigger icon color on hover. |

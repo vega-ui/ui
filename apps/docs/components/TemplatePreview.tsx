@@ -24,7 +24,7 @@ export const TemplatePreview = ({ name }: { name: string }) => {
   return (
     <div role='group' aria-label={t.preview} className={styles.preview}>
       <div className={styles.toolbar}>
-        <SegmentedControl size='xs' variant='secondary' name={`${name}-theme`} aria-label={t.theme} value={theme} onChangeValue={setTheme}>
+        <SegmentedControl size='sm' variant='secondary' name={`${name}-theme`} aria-label={t.theme} value={theme} onChangeValue={setTheme}>
           <SegmentedControlItem value='light'>
             <SegmentedControlItemInput aria-label={t.light} />
             <Icon size='xs'><Sun /></Icon>
@@ -35,7 +35,7 @@ export const TemplatePreview = ({ name }: { name: string }) => {
           </SegmentedControlItem>
           <SegmentedControlIndicator />
         </SegmentedControl>
-        <SegmentedControl size='xs' variant='secondary' className={styles.viewports} name={`${name}-viewport`} aria-label={t.viewport} value={viewport} onChangeValue={setViewport}>
+        <SegmentedControl size='sm' variant='secondary' className={styles.viewports} name={`${name}-viewport`} aria-label={t.viewport} value={viewport} onChangeValue={setViewport}>
           <SegmentedControlItem value='desktop'>
             <SegmentedControlItemInput aria-label={t.desktop} />
             <Icon size='xs'><Monitor /></Icon>
@@ -50,7 +50,7 @@ export const TemplatePreview = ({ name }: { name: string }) => {
           </SegmentedControlItem>
           <SegmentedControlIndicator />
         </SegmentedControl>
-        <SegmentedControl size='xs' variant='secondary' name={`${name}-dir`} aria-label={t.direction} value={dir} onChangeValue={setDir}>
+        <SegmentedControl size='sm' variant='secondary' name={`${name}-dir`} aria-label={t.direction} value={dir} onChangeValue={setDir}>
           <SegmentedControlItem value='ltr'>
             <SegmentedControlItemInput />
             LTR
@@ -61,7 +61,7 @@ export const TemplatePreview = ({ name }: { name: string }) => {
           </SegmentedControlItem>
           <SegmentedControlIndicator />
         </SegmentedControl>
-        <Button square size='xs' variant='secondary' appearance='ghost' aria-label={t.reset} onClick={() => setRun(run + 1)}>
+        <Button square size='sm' variant='secondary' appearance='ghost' aria-label={t.reset} onClick={() => setRun(run + 1)}>
           <Icon size='xs'><RotateCcw /></Icon>
         </Button>
       </div>

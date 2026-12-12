@@ -71,7 +71,7 @@ export default function MinimalComposition() {
 - Uncontrolled through `defaultValue`, or controlled through `value` and `onChangeValue`, per column
 - Looped through `loop`, or bounded, where the wheel stops at the first and the last option
 - Visible rows through `rows` on `WheelPicker`, 5 by default; use an odd number
-- Size through `size` on `WheelPicker`, `xs` to `xl` and `md` by default: the rows and the text follow the height and the text of the fields of the same size
+- Size through `size` on `WheelPicker`, `sm`, `md` or `lg` and `md` by default: the rows and the text follow the height and the text of the fields of the same size
 - Disabled options through `disabled` on `WheelPickerOption`, skipped by the wheel and the keys
 - Read-only and disabled columns through `readOnly` and `disabled` on `WheelPickerColumn`
 

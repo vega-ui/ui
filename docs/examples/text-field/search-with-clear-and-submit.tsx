@@ -43,14 +43,14 @@ export default function SearchWithClearAndSubmit() {
             variant='secondary'
             appearance='ghost'
             onClick={clear}
-            style={{ '--button-height': '24px', '--button-br-ratio': 0.5, flexShrink: 0 } as CSSProperties}
+            style={{ '--button-size': '24px', '--button-br-ratio': 0.5, flexShrink: 0 } as CSSProperties}
           >
             <Icon size='xs'><XIcon strokeWidth={2.5} /></Icon>
           </Button>
         )}
         <Button type='submit' size='sm' style={{ flexShrink: 0, marginInlineStart: 'var(--spacing-2)', marginInlineEnd: 'var(--spacing-3)' }}>Search</Button>
       </TextField>
-      <Text size={2} role='status' style={{ color: 'var(--label-secondary)', overflowWrap: 'anywhere' }}>
+      <Text textStyle='body-sm' role='status' style={{ color: 'var(--label-secondary)', overflowWrap: 'anywhere' }}>
         {searched === '' ? 'Showing all invoices' : `Results for “${searched}”`}
       </Text>
     </form>

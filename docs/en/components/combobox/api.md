@@ -99,7 +99,7 @@ The icon of `ComboboxTrigger`. It draws no icon of its own: pass one as its chil
 Also accepts all HTML attributes.
 <!-- AUTO-GENERATED:PART_API:ComboboxIcon:end -->
 
-- Sized by the surrounding `TextField`: `xs` and `sm` fields get an `xs` icon, `md` gets `sm`, `lg` and `xl` get `md`
+- Sized by the surrounding `TextField`: `sm` fields get an `xs` icon, `md` gets `sm`, `lg` gets `md`
 - Turns upside down while `ComboboxTrigger`, its parent, has `aria-expanded="true"`; style the turn with `[aria-expanded='true'] > .myIcon`
 
 ## `ListboxOption`

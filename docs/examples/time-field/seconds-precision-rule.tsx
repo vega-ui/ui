@@ -41,7 +41,7 @@ export default function SecondsPrecisionRule() {
           </Popover>
         </TimeField>
       </div>
-      <Text size={2} style={{ color: 'var(--label-secondary)' }}>
+      <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>
         Value: {runAt ? <code>{runAt}</code> : 'no complete time'}
       </Text>
     </div>

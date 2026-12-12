@@ -34,7 +34,7 @@ export default function LongNames() {
                   <Icon width='1em' height='1em' style={{ verticalAlign: '-0.125em' }}><HouseIcon /></Icon>
                 </BreadcrumbLink>
               </TooltipTrigger>
-              <TooltipContent><Text size={2}>Home</Text></TooltipContent>
+              <TooltipContent><Text textStyle='body-sm'>Home</Text></TooltipContent>
             </Tooltip>
           </BreadcrumbItem>
           {separator}
@@ -43,7 +43,7 @@ export default function LongNames() {
           <BreadcrumbItem><BreadcrumbLink href='#report' current>{report}</BreadcrumbLink></BreadcrumbItem>
         </BreadcrumbList>
       </Breadcrumb>
-      <Heading as='h2' size={4} fontWeight={600}>{report}</Heading>
+      <Heading as='h2' textStyle='title'>{report}</Heading>
     </div>
   );
 }

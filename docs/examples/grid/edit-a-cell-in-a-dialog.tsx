@@ -86,7 +86,7 @@ export default function EditACellInADialog() {
       <Dialog open={editing !== null} onChangeOpen={onChangeOpen}>
         <DialogContent aria-labelledby='edit-shift-title'>
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--spacing-8)' }}>
-            <Heading id='edit-shift-title' as='h2' size={4} fontWeight={600}>
+            <Heading id='edit-shift-title' as='h2' textStyle='title'>
               {person?.name}, {day}
             </Heading>
             <DialogClose asChild>
@@ -95,7 +95,7 @@ export default function EditACellInADialog() {
                 aria-label='Close'
                 variant='secondary'
                 appearance='ghost'
-                style={{ '--button-height': '24px', '--button-br-ratio': 0.5 } as CSSProperties}
+                style={{ '--button-size': '24px', '--button-br-ratio': 0.5 } as CSSProperties}
               >
                 <Icon size='xs'><XIcon strokeWidth={2.5} /></Icon>
               </Button>

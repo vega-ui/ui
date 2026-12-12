@@ -148,7 +148,7 @@ export default function Checkout() {
             <AlertContent>{`We sent the receipt to ${placed}. You will get a tracking link when it ships.`}</AlertContent>
           </AlertMain>
         </Alert>
-        <Button size='xs' variant='secondary' appearance='ghost' style={{ justifySelf: 'start' }} onClick={() => setPlaced('')}>Back to checkout</Button>
+        <Button size='sm' variant='secondary' appearance='ghost' style={{ justifySelf: 'start' }} onClick={() => setPlaced('')}>Back to checkout</Button>
       </div>
     );
   }
@@ -162,8 +162,8 @@ export default function Checkout() {
     >
       <div style={{ display: 'grid', gap: 'var(--spacing-16)', flex: '999 1 420px', minWidth: 0 }}>
         <header style={{ display: 'grid', gap: 'var(--spacing-2)' }}>
-          <Heading id={`${id}-title`} as='h1' size={7} fontWeight={700}>Checkout</Heading>
-          <Text size={3} style={{ color: 'var(--label-secondary)' }}>Free returns within 30 days.</Text>
+          <Heading id={`${id}-title`} as='h1'>Checkout</Heading>
+          <Text textStyle='body' style={{ color: 'var(--label-secondary)' }}>Free returns within 30 days.</Text>
         </header>
 
         <Fieldset style={{ gap: 'var(--spacing-8)' }}>
@@ -338,10 +338,10 @@ export default function Checkout() {
                 style={{ flexShrink: 0 }}
               />
               <span style={{ display: 'grid', gap: 'var(--spacing-1)', minWidth: 0 }}>
-                <Text size={3} fontWeight={500}>{option.title}</Text>
-                <Text id={`${id}-${option.value}-eta`} size={2} style={{ color: 'var(--label-secondary)' }}>{option.eta}</Text>
+                <Text textStyle='label-lg'>{option.title}</Text>
+                <Text id={`${id}-${option.value}-eta`} textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>{option.eta}</Text>
               </span>
-              <Text size={3} fontWeight={500} style={{ ...amount, marginInlineStart: 'auto' }}>
+              <Text textStyle='label-lg' style={{ ...amount, marginInlineStart: 'auto' }}>
                 {option.price === 0 ? 'Free' : currency.format(option.price)}
               </Text>
             </label>
@@ -350,15 +350,15 @@ export default function Checkout() {
       </div>
 
       <Card style={{ gap: 'var(--spacing-10)', flex: '1 1 300px', minWidth: 0 }} aria-labelledby={`${id}-summary`}>
-        <Heading id={`${id}-summary`} as='h2' size={4} fontWeight={600}>Order summary</Heading>
+        <Heading id={`${id}-summary`} as='h2' textStyle='title'>Order summary</Heading>
         <Table style={{ width: '100%', borderStyle: 'hidden' }}>
           <TableBody>
             {items.map((item) => (
               <TableRow key={item.name}>
                 <TableHeading scope='row' style={{ fontWeight: 400 }}>
                   <span style={{ display: 'grid', gap: 'var(--spacing-1)' }}>
-                    <Text size={2} fontWeight={500}>{item.name}</Text>
-                    <Text size={2} style={{ color: 'var(--label-secondary)' }}>{`${item.variant} · Qty ${item.quantity}`}</Text>
+                    <Text textStyle='label'>{item.name}</Text>
+                    <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>{`${item.variant} · Qty ${item.quantity}`}</Text>
                   </span>
                 </TableHeading>
                 <TableData style={{ ...amount, textAlign: 'end' }}>{currency.format(item.quantity * item.price)}</TableData>
@@ -385,7 +385,7 @@ export default function Checkout() {
           </TableFoot>
         </Table>
         <Button type='submit' size='sm' style={{ width: '100%' }}>{`Pay ${currency.format(total)}`}</Button>
-        <Text size={2} style={{ color: 'var(--label-secondary)', textAlign: 'center' }}>You won’t be charged until the order ships.</Text>
+        <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)', textAlign: 'center' }}>You won’t be charged until the order ships.</Text>
       </Card>
     </form>
   );

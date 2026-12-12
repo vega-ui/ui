@@ -23,13 +23,13 @@ const circle = {
 export default function CustomColors() {
   return (
     <div style={{ display: 'grid', gridTemplateColumns: 'auto 1fr', alignItems: 'center', gap: 'var(--spacing-8) var(--spacing-10)' }}>
-      <Text size={2} style={{ color: 'var(--label-secondary)' }}>Default</Text>
+      <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>Default</Text>
       <Skeleton style={{ width: 200, height: 16 }} />
-      <Text size={2} style={{ color: 'var(--label-secondary)' }}>Softer</Text>
+      <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>Softer</Text>
       <Skeleton style={softer} />
-      <Text size={2} style={{ color: 'var(--label-secondary)' }}>Pill</Text>
+      <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>Pill</Text>
       <Skeleton style={pill} />
-      <Text size={2} style={{ color: 'var(--label-secondary)' }}>Circle</Text>
+      <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>Circle</Text>
       <Skeleton style={circle} />
     </div>
   );

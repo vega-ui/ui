@@ -18,7 +18,7 @@ const meta = {
   argTypes: {
     size: {
       control: 'radio',
-      options: ['xs', 'sm', 'md', 'lg', 'xl'],
+      options: ['sm', 'md', 'lg'],
     },
   },
   args: {
@@ -35,7 +35,7 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-const sizes = ['xs', 'sm', 'md', 'lg', 'xl'] as const;
+const sizes = ['sm', 'md', 'lg'] as const;
 
 export const Playground: Story = {};
 

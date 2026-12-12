@@ -44,8 +44,8 @@ export default function SizeLimit() {
               <li>
                 <AttachmentThumbnail><AttachmentImage file={file} alt='' /><Icon><ImageIcon /></Icon></AttachmentThumbnail>
                 <div style={{ display: 'grid', flex: 1, minWidth: 0 }}>
-                  <Text size={2} style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{file.name}</Text>
-                  <Text size={1} style={{ color: file.size > LIMIT ? 'var(--color-error)' : 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>
+                  <Text textStyle='body-sm' style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{file.name}</Text>
+                  <Text textStyle='caption' style={{ color: file.size > LIMIT ? 'var(--color-error)' : 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>
                     {formatFileSize(file.size, 'en-US')}
                   </Text>
                 </div>

@@ -50,8 +50,8 @@ export default function CartLineItems() {
       {items.map((item) => (
         <div key={item.sku} style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr) 132px', alignItems: 'center', gap: 'var(--spacing-6)' }}>
           <div style={{ display: 'grid', gap: 'var(--spacing-1)', minWidth: 0 }}>
-            <Text size={3} style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{item.name}</Text>
-            <Text size={2} style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>{currency.format(item.price)}</Text>
+            <Text textStyle='body' style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{item.name}</Text>
+            <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>{currency.format(item.price)}</Text>
           </div>
           <NumberField size='sm' min={0} max={20} value={item.quantity} onChangeValue={(quantity) => changeQuantity(item.sku, quantity)}>
             <NumberFieldDecrementButton square aria-label={`Remove one ${item.name}`}><Icon><MinusIcon /></Icon></NumberFieldDecrementButton>
@@ -70,8 +70,8 @@ export default function CartLineItems() {
           borderBlockStart: '1px solid var(--separator-opaque)',
         }}
       >
-        <Text size={3} style={{ color: 'var(--label-secondary)' }}>Subtotal</Text>
-        <Text size={3} fontWeight={600} style={{ fontVariantNumeric: 'tabular-nums' }}>{currency.format(total)}</Text>
+        <Text textStyle='body' style={{ color: 'var(--label-secondary)' }}>Subtotal</Text>
+        <Text textStyle='title-sm' style={{ fontVariantNumeric: 'tabular-nums' }}>{currency.format(total)}</Text>
       </div>
     </div>
   );

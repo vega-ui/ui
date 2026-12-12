@@ -101,7 +101,7 @@ export default function VisibleMonthWithOwnNavigation() {
         <Button square aria-label='Previous month' size='sm' variant='secondary' appearance='ghost' onClick={() => showMonth(-1)}>
           <Icon><ChevronLeftIcon /></Icon>
         </Button>
-        <Text fontWeight={600} aria-live='polite'>{monthFormat.format(new Date(focused))}</Text>
+        <Text aria-live='polite' style={{ fontWeight: 600 }}>{monthFormat.format(new Date(focused))}</Text>
         <Button square aria-label='Next month' size='sm' variant='secondary' appearance='ghost' onClick={() => showMonth(1)}>
           <Icon><ChevronRightIcon /></Icon>
         </Button>
@@ -168,7 +168,7 @@ export default function CustomGridRendering() {
     <DayPicker aria-label='Workdays' locale='en-US' defaultFocusedDate={MONTH} style={{ inlineSize: 'fit-content' }}>
       <DayPickerRow row={-1}>
         {WORK_DAYS.map((weekday) => (
-          <Text key={weekday} role='columnheader' size={2} style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--label-tertiary)', minBlockSize: 'var(--spacing-18)' }}>
+          <Text key={weekday} role='columnheader' textStyle='body-sm' style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--label-tertiary)', minBlockSize: 'var(--spacing-18)' }}>
             {weekday}
           </Text>
         ))}

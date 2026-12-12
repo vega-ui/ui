@@ -1,3 +1,5 @@
 @import "@vega-ui/tokens-core";
 @import "light.css";
 @import "dark.css";
+@import "typography.css";
+@import "controls.css";

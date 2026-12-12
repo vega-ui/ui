@@ -1,12 +1,10 @@
-import { TextProps } from '../../Text';
+import { TextStyle } from '../../Text';
 import { HelperTextSize } from '../types';
 
-const mapperTextSize: Record<HelperTextSize, TextProps['size']> = {
-  'sm': 1,
-  'md': 2,
-  'lg': 3,
-} as const;
-
-export const sizeMapper = (type: HelperTextSize) => {
-  return mapperTextSize?.[type] ?? 2
+const textStyles: Record<HelperTextSize, TextStyle> = {
+  sm: 'caption',
+  md: 'body-sm',
+  lg: 'body',
 }
+
+export const sizeMapper = (type: HelperTextSize) => textStyles[type] ?? 'body-sm'

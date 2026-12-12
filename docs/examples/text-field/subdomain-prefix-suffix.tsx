@@ -20,7 +20,7 @@ export default function SubdomainPrefixSuffix() {
     <div style={{ display: 'grid', gap: 'var(--spacing-3)', width: '100%' }}>
       <Label htmlFor={id}>Workspace address</Label>
       <TextField>
-        <Text size={3} aria-hidden style={{ ...affixStyle, paddingInlineStart: 'var(--spacing-6)' }}>https://</Text>
+        <Text textStyle='body' aria-hidden style={{ ...affixStyle, paddingInlineStart: 'var(--spacing-6)' }}>https://</Text>
         <TextFieldInput
           id={id}
           name='subdomain'
@@ -30,7 +30,7 @@ export default function SubdomainPrefixSuffix() {
           onChange={(event) => onChange(event.currentTarget.value)}
           style={{ minWidth: 0, paddingInline: 'var(--spacing-1)' }}
         />
-        <Text size={3} aria-hidden style={{ ...affixStyle, paddingInlineEnd: 'var(--spacing-6)' }}>.vega.app</Text>
+        <Text textStyle='body' aria-hidden style={{ ...affixStyle, paddingInlineEnd: 'var(--spacing-6)' }}>.vega.app</Text>
       </TextField>
       <HelperText id={hintId} style={{ overflowWrap: 'anywhere' }}>
         Lowercase letters, digits and hyphens. Full address: https://{subdomain === '' ? '…' : subdomain}.vega.app

@@ -20,7 +20,7 @@ export const AccordionHeader: FC<AccordionHeaderProps> = ({ children, ...props }
   const { size } = useAccordionItemContext()
   
   return (
-    <Heading as='h3' size={sizeMapper(size)} {...props}>
+    <Heading as='h3' textStyle={sizeMapper(size)} {...props}>
       {children}
     </Heading>
   )

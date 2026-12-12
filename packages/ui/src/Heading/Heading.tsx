@@ -2,8 +2,9 @@ import { ElementType, FC, HTMLAttributes, Ref } from 'react';
 
 import style from './style.module.css'
 import { csx } from '@vega-ui/utils';
-import { sizeMapper } from './helpers';
-import { HeadingAs, HeadingSize } from './types';
+import { getDefaultTextStyle } from './helpers';
+import { HeadingAs } from './types';
+import { TextStyle } from '../Text';
 
 export interface HeadingProps extends HTMLAttributes<HTMLHeadingElement> {
   /**
@@ -13,22 +14,11 @@ export interface HeadingProps extends HTMLAttributes<HTMLHeadingElement> {
   as?: HeadingAs
 
   /**
-   * Visual size of the heading, independent of the `as` tag.
-   * Typically mapped to a design system's type scale.
-   * Accepts values from 1 (smallest) to 11 (largest).
+   * Text style from the theme, independent of the `as` tag.
+   * Defaults by level: `heading` for h1, `heading-sm` for h2, `title-lg` for h3, `title` for h4, `title-sm` for h5 and h6.
    */
-  size?: HeadingSize
+  textStyle?: TextStyle
 
-  /**
-   * Font weight of the heading text.
-   *
-   * - 400: Regular
-   * - 500: Medium
-   * - 600: Semi-bold
-   * - 700: Bold
-   * - 900: Extra bold
-   */
-  fontWeight?: 400 | 500 | 600 | 700 | 900
 
   /**
    * Ref to the native HTML heading element.
@@ -37,17 +27,15 @@ export interface HeadingProps extends HTMLAttributes<HTMLHeadingElement> {
   ref?: Ref<HTMLHeadingElement>
 }
 
-/** The Heading component renders a semantic HTML heading (h1–h6) with customizable visual size and font weight, enabling flexible typography while preserving document structure */
-export const Heading: FC<HeadingProps> = ({ as, className, size, fontWeight, children, ref, ...props }) => {
-  const Element: ElementType = as || 'h1';
-  const headingSize = size ?? sizeMapper(Element);
+/** The Heading component renders a semantic HTML heading (h1–h6) with a text style from the theme, enabling flexible typography while preserving document structure */
+export const Heading: FC<HeadingProps> = ({ as = 'h1', className, textStyle, children, ref, ...props }) => {
+  const Element: ElementType = as;
 
   return (
     <Element
       ref={ref}
       className={csx(style.heading, className)}
-      data-font-weight={fontWeight}
-      data-size={headingSize}
+      data-text-style={textStyle ?? getDefaultTextStyle(as)}
       {...props}>
       {children}
     </Element>

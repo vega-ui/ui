@@ -180,7 +180,7 @@ Typical composition:
 - Uncontrolled default active cell versus controlled active cell
 - Selection: none (default), `single`, `multiple`, `range`
 - Constraints: disabled cells, `min`, `max`, custom comparators
-- `GridItem` size: `xs`, `sm`, `md`, `lg`, `xl`; variant: `primary`, `secondary`
+- `GridItem` size: `sm`, `md`, `lg`; variant: `primary`, `secondary`
 - Layout: static grid or scroller-based paging
 
 ## Related Docs

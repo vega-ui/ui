@@ -32,9 +32,9 @@ export default function BasicUsage() {
     <ul style={{ listStyle: 'none', margin: 0, padding: 0, display: 'grid', gap: 'var(--spacing-6)', width: '100%', maxWidth: 420 }}>
       {releases.map((release) => (
         <li key={release.version} style={{ display: 'flex', alignItems: 'center', gap: 'var(--spacing-4)' }}>
-          <Text size={3} fontWeight={500}>{release.version}</Text>
-          <Badge size='sm' variant={release.variant}>{release.status}</Badge>
-          <Text size={2} style={{ marginInlineStart: 'auto', color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums', whiteSpace: 'nowrap' }}>{release.date}</Text>
+          <Text textStyle='label-lg'>{release.version}</Text>
+          <Badge variant={release.variant}>{release.status}</Badge>
+          <Text textStyle='body-sm' style={{ marginInlineStart: 'auto', color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums', whiteSpace: 'nowrap' }}>{release.date}</Text>
         </li>
       ))}
     </ul>
@@ -68,17 +68,17 @@ export default function HeadingFlags() {
     <div style={{ display: 'grid', gap: 'var(--spacing-10)', width: '100%', maxWidth: 520 }}>
       <div style={{ display: 'grid', gap: 'var(--spacing-2)' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--spacing-4)' }}>
-          <Heading as='h3' size={4} fontWeight={600}>Usage-based billing</Heading>
-          <Badge size='xs' variant='info' appearance='outline'>Beta</Badge>
+          <Heading as='h3' textStyle='title'>Usage-based billing</Heading>
+          <Badge variant='info' appearance='outline'>Beta</Badge>
         </div>
-        <Text size={2} style={{ color: 'var(--label-secondary)' }}>Charge customers for API calls, seats or storage.</Text>
+        <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>Charge customers for API calls, seats or storage.</Text>
       </div>
       <div style={{ display: 'grid', gap: 'var(--spacing-2)' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--spacing-4)' }}>
-          <Heading as='h3' size={4} fontWeight={600}>Audit log export</Heading>
-          <Badge size='xs' variant='warning' appearance='surface'>Enterprise</Badge>
+          <Heading as='h3' textStyle='title'>Audit log export</Heading>
+          <Badge variant='warning' appearance='surface'>Enterprise</Badge>
         </div>
-        <Text size={2} style={{ color: 'var(--label-secondary)' }}>Stream every admin action to your SIEM.</Text>
+        <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>Stream every admin action to your SIEM.</Text>
       </div>
     </div>
   );
@@ -121,9 +121,9 @@ export default function UnreadCount() {
   return (
     <div style={{ display: 'grid', gap: 'var(--spacing-8)', justifyItems: 'start', width: '100%' }}>
       <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--spacing-4)' }}>
-        <Text size={3} fontWeight={500}>Inbox</Text>
+        <Text textStyle='label-lg'>Inbox</Text>
         {count > 0 && (
-          <Badge size='xs' variant='error' appearance='fill' style={{ fontVariantNumeric: 'tabular-nums' }}>
+          <Badge variant='error' appearance='fill' style={{ fontVariantNumeric: 'tabular-nums' }}>
             <span aria-hidden='true'>{shown}</span>
             <VisuallyHidden>{label}</VisuallyHidden>
           </Badge>

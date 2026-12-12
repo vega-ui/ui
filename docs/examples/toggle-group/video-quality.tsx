@@ -15,8 +15,8 @@ export default function VideoQuality() {
 
   return (
     <div style={{ display: 'grid', gap: 'var(--spacing-4)', boxSizing: 'border-box', width: '100%', maxWidth: 360 }}>
-      <Text id={labelId} size={3} fontWeight={500}>Video quality</Text>
-      <ToggleGroup aria-labelledby={labelId} aria-describedby={hintId} size='xs' value={quality} onChangeValue={setQuality}>
+      <Text id={labelId} textStyle='label-lg'>Video quality</Text>
+      <ToggleGroup aria-labelledby={labelId} aria-describedby={hintId} size='sm' value={quality} onChangeValue={setQuality}>
         {qualities.map((item) => (
           <ToggleGroupToggle key={item.value} value={item.value} disabled={item.pro}>{item.label}</ToggleGroupToggle>
         ))}

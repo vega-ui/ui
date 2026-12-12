@@ -55,7 +55,7 @@ export default function VerticalTools() {
           backgroundSize: 'var(--spacing-10) var(--spacing-10)',
         }}
       >
-        <Text size={2} role='status' style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>
+        <Text textStyle='body-sm' role='status' style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>
           {toolLabel} · {zoom}%
         </Text>
       </div>

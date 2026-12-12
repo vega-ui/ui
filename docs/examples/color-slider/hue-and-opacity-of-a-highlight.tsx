@@ -20,8 +20,8 @@ export default function HueAndOpacityOfAHighlight() {
         <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--spacing-6)' }}>
           <ColorSwatch style={squareSwatch} size='lg' />
           <div style={{ display: 'grid', gap: 'var(--spacing-1)' }}>
-            <Text fontWeight={600}>Highlight</Text>
-            <Text size={2} style={{ color: 'var(--label-secondary)' }}>Marks search matches in documents.</Text>
+            <Text style={{ fontWeight: 600 }}>Highlight</Text>
+            <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>Marks search matches in documents.</Text>
           </div>
         </div>
         <div style={{ display: 'grid', gap: 'var(--spacing-4)' }}>

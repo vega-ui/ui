@@ -51,10 +51,8 @@ export default function GroupedOptions() {
           {matches.map((region) => (
             <ListboxGroup key={region.name} aria-labelledby={`${id}-${region.name}`}>
               <Text
-                id={`${id}-${region.name}`}
-                size={2}
-                fontWeight={600}
-                style={{ paddingInline: 'var(--spacing-10)', paddingBlockStart: 'var(--spacing-4)', color: 'var(--label-secondary)' }}
+                id={`${id}-${region.name}`} textStyle='label'
+                style={{ fontWeight: 600, paddingInline: 'var(--spacing-10)', paddingBlockStart: 'var(--spacing-4)', color: 'var(--label-secondary)' }}
               >
                 {region.name}
               </Text>

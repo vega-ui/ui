@@ -6,7 +6,7 @@
     position-visibility: always;
     min-width: anchor-size(width);
     border: none;
-    color: inherit;
+    color: var(--text-color);
     display: flex;
     flex-direction: column;
     gap: var(--spacing-3);

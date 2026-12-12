@@ -10,7 +10,7 @@
 }
 
 .travelSubmit {
-  margin-block-start: calc(var(--line-height-3) + var(--spacing-3));
+  margin-block-start: calc(var(--text-body-line-height) + var(--spacing-3));
 }
 
 .travelPicker {

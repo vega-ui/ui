@@ -8,12 +8,12 @@
 
 | Переменная | Где используется | Назначение |
 | --- | --- | --- |
-| `--meter-height` | `Meter`, `MeterTrack` | Толщина полосы. |
+| `--meter-size` | `Meter`, `MeterTrack` | Толщина полосы. |
 | `--meter-value` | `MeterTrack` | Текущее значение. |
 | `--meter-max` | `MeterTrack` | Максимум диапазона. |
 | `--meter-track-color` | `MeterTrack` | Текущий цвет заполнения. |
 | `--meter-br-ratio` | `Meter` | Коэффициент радиуса полосы. |
-| `--meter-track-height` | `MeterTrack` | Толщина заполнения, по умолчанию равна высоте полосы. |
+| `--meter-track-size` | `MeterTrack` | Толщина заполнения, по умолчанию равна высоте полосы. |
 | `--meter-track-br-ratio` | `MeterTrack` | Коэффициент радиуса заполнения. |
 | `--meter-track-even-less-good-color` | `Meter` | Цвет заполнения, когда значение в худшем диапазоне. |
 
@@ -33,7 +33,7 @@
 <!-- example: meter/examples.css -->
 ```css
 .compactMeter {
-  --meter-height: 4px;
+  --meter-size: 4px;
 }
 ```
 <!-- /example -->

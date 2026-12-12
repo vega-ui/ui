@@ -8,7 +8,7 @@
 
 | Variable | Used By | Purpose |
 | --- | --- | --- |
-| `--button-height` | `Button` | Control height, and the width of a `square` button. |
+| `--button-size` | `Button` | Control height, and the width of a `square` button. |
 | `--button-br-ratio` | `Button` | Border-radius ratio. |
 | `--button-color` | `ButtonBase` | Current text color. |
 | `--button-background-color` | `ButtonBase` | Current background color. |
@@ -17,7 +17,7 @@
 
 ## Part-Level Variables
 
-- `Button`: local size, padding and `square` behavior. `[data-square]` sets the width to `--button-height` and removes the inline padding.
+- `Button`: local size, padding and `square` behavior. `[data-square]` sets the width to `--button-size` and removes the inline padding.
 - `ButtonBase`: shared variant, appearance, disabled, hover, active, and focus styling.
 
 ## State And Variant Interaction
@@ -40,7 +40,7 @@ const pill = {
 } as CSSProperties;
 
 const compact = {
-  '--button-height': '32px',
+  '--button-size': '32px',
 } as CSSProperties;
 
 const success = {
@@ -61,7 +61,7 @@ export default function CssVariableOverrides() {
 ```
 <!-- /example -->
 
-`--button-height` and `--button-br-ratio` turn a `square` button into a large round call control; the nested icon still follows at a third of the height. The hang-up button overrides the background variables, including hover and active.
+`--button-size` and `--button-br-ratio` turn a `square` button into a large round call control; the nested icon still follows at a third of the height. The hang-up button overrides the background variables, including hover and active.
 
 <!-- example: button/square-round-controls.tsx -->
 ```tsx
@@ -70,7 +70,7 @@ import { Button, Icon } from '@vega-ui/react';
 import { MicIcon, PhoneOffIcon, VideoIcon } from '@vega-ui/icons';
 
 const round = {
-  '--button-height': '48px',
+  '--button-size': '48px',
   '--button-br-ratio': 0.5,
 } as CSSProperties;
 

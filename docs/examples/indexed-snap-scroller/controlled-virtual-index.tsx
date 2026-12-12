@@ -42,8 +42,8 @@ function MonthPage() {
         background: 'var(--fills-secondary)',
       }}
     >
-      <Text size={3} fontWeight={500}>{monthFormat.format(month)}</Text>
-      <Text size={2} style={{ color: 'var(--label-secondary)' }}>
+      <Text textStyle='label-lg'>{monthFormat.format(month)}</Text>
+      <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>
         {daysInMonth} days, {countWorkingDays(month.getFullYear(), month.getMonth())} working days
       </Text>
     </IndexedSnapScrollerContent>
@@ -80,7 +80,7 @@ export default function ControlledVirtualIndex() {
       >
         <MonthPage />
       </IndexedSnapScroller>
-      <Text size={2} aria-live='polite' style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>
+      <Text textStyle='body-sm' aria-live='polite' style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>
         index = {index}
       </Text>
     </div>

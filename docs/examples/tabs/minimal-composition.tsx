@@ -9,13 +9,13 @@ export default function MinimalComposition() {
         <TabsTab value='settings'>Settings</TabsTab>
       </TabsList>
       <TabsPanel value='overview'>
-        <Text size={3}>Spring release: 12 of 18 launch tasks are done.</Text>
+        <Text textStyle='body'>Spring release: 12 of 18 launch tasks are done.</Text>
       </TabsPanel>
       <TabsPanel value='activity'>
-        <Text size={3}>Mira moved “Pricing page” to review two hours ago.</Text>
+        <Text textStyle='body'>Mira moved “Pricing page” to review two hours ago.</Text>
       </TabsPanel>
       <TabsPanel value='settings'>
-        <Text size={3}>The project is visible to everyone in the workspace.</Text>
+        <Text textStyle='body'>The project is visible to everyone in the workspace.</Text>
       </TabsPanel>
     </Tabs>
   );

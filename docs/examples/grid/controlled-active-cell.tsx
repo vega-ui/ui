@@ -46,7 +46,7 @@ export default function ControlledActiveCell() {
           ))}
         </GridRowGroup>
       </Grid>
-      <Text size={2} style={{ color: 'var(--label-secondary)' }}>
+      <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>
         {person.name} · {days[col]}: {person.shifts[col]}
       </Text>
       <div style={{ display: 'flex', gap: 'var(--spacing-4)' }}>

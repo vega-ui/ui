@@ -54,14 +54,14 @@ export default function ComboboxInsideDialog() {
         </DialogTrigger>
         <DialogContent aria-labelledby={`${id}-title`}>
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--spacing-8)' }}>
-            <Heading id={`${id}-title`} as='h2' size={4} fontWeight={600}>Request a review</Heading>
+            <Heading id={`${id}-title`} as='h2' textStyle='title'>Request a review</Heading>
             <DialogClose asChild>
               <Button
                 square
                 aria-label='Close'
                 variant='secondary'
                 appearance='ghost'
-                style={{ flexShrink: 0, '--button-height': '24px', '--button-br-ratio': 0.5 } as CSSProperties}
+                style={{ flexShrink: 0, '--button-size': '24px', '--button-br-ratio': 0.5 } as CSSProperties}
               >
                 <Icon size='xs'><XIcon strokeWidth={2.5} /></Icon>
               </Button>
@@ -89,7 +89,7 @@ export default function ComboboxInsideDialog() {
           </form>
         </DialogContent>
       </Dialog>
-      {requested && <Text size={2} role='status' style={{ color: 'var(--label-secondary)' }}>{requested}</Text>}
+      {requested && <Text textStyle='body-sm' role='status' style={{ color: 'var(--label-secondary)' }}>{requested}</Text>}
     </div>
   );
 }

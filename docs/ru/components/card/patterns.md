@@ -34,8 +34,8 @@ export default function SettingsFormCard() {
     <Card asChild style={{ width: '100%', maxWidth: 420, gap: 'var(--spacing-12)' }}>
       <form aria-labelledby='workspace-card-title' onSubmit={submit} onReset={() => setSaved('')}>
         <div style={{ display: 'grid', gap: 'var(--spacing-2)' }}>
-          <Heading id='workspace-card-title' as='h3' size={4} fontWeight={600}>Workspace</Heading>
-          <Text size={2} style={{ color: 'var(--label-secondary)' }}>Shown in invitations and in the browser tab.</Text>
+          <Heading id='workspace-card-title' as='h3' textStyle='title'>Workspace</Heading>
+          <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>Shown in invitations and in the browser tab.</Text>
         </div>
         <div style={{ display: 'grid', gap: 'var(--spacing-8)' }}>
           <div style={{ display: 'grid', gap: 'var(--spacing-3)' }}>
@@ -54,7 +54,7 @@ export default function SettingsFormCard() {
         <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 'var(--spacing-4)' }}>
           <Button type='submit' size='sm'>Save</Button>
           <Button type='reset' size='sm' variant='secondary' appearance='ghost'>Reset</Button>
-          <Text size={2} role='status' style={{ color: 'var(--label-secondary)', overflowWrap: 'anywhere' }}>{saved}</Text>
+          <Text textStyle='body-sm' role='status' style={{ color: 'var(--label-secondary)', overflowWrap: 'anywhere' }}>{saved}</Text>
         </div>
       </form>
     </Card>
@@ -103,12 +103,12 @@ export default function MetricsCard() {
 
   return (
     <Card aria-labelledby='revenue-title' aria-busy={loading} style={{ width: '100%', maxWidth: 300, gap: 'var(--spacing-2)' }}>
-      <Heading id='revenue-title' as='h3' size={2} fontWeight={500} style={{ color: 'var(--label-secondary)' }}>Revenue this month</Heading>
+      <Heading id='revenue-title' as='h3' textStyle='label' style={{ color: 'var(--label-secondary)' }}>Revenue this month</Heading>
       <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--spacing-4)', minHeight: 36 }}>
-        <Text size={7} fontWeight={500} style={{ fontVariantNumeric: 'tabular-nums' }}>{formatter.format(revenue)}</Text>
+        <Text textStyle='heading' style={{ fontWeight: 500, fontVariantNumeric: 'tabular-nums' }}>{formatter.format(revenue)}</Text>
         {loading && <Spinner size={3} aria-label='Refreshing revenue' />}
       </div>
-      <Text size={2} style={{ color: 'var(--label-tertiary)', fontVariantNumeric: 'tabular-nums' }}>Updated at {updatedAt}</Text>
+      <Text textStyle='body-sm' style={{ color: 'var(--label-tertiary)', fontVariantNumeric: 'tabular-nums' }}>Updated at {updatedAt}</Text>
       <Button size='sm' variant='secondary' appearance='ghost' disabled={loading} onClick={refresh} style={{ marginBlockStart: 'var(--spacing-6)', alignSelf: 'flex-start' }}>Refresh</Button>
     </Card>
   );
@@ -151,8 +151,8 @@ export default function LinkCards() {
           <li key={destination.href} style={{ display: 'grid' }}>
             <Card asChild size='sm' className='linkCard'>
               <a href={destination.href} style={{ color: 'inherit', textDecoration: 'none', gap: 'var(--spacing-2)' }}>
-                <Heading as='h3' size={3} fontWeight={600}>{destination.title}</Heading>
-                <Text size={2} style={{ color: 'var(--label-secondary)' }}>{destination.description}</Text>
+                <Heading as='h3' textStyle='title-sm'>{destination.title}</Heading>
+                <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>{destination.description}</Text>
               </a>
             </Card>
           </li>

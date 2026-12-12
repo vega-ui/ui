@@ -62,8 +62,8 @@ function MonthPage() {
         background: 'var(--fills-secondary)',
       }}
     >
-      <Text size={3} fontWeight={500}>{monthFormat.format(month)}</Text>
-      <Text size={2} style={{ color: 'var(--label-secondary)' }}>
+      <Text textStyle='label-lg'>{monthFormat.format(month)}</Text>
+      <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>
         {daysInMonth} days, {countWorkingDays(month.getFullYear(), month.getMonth())} working days
       </Text>
     </IndexedSnapScrollerContent>
@@ -100,7 +100,7 @@ export default function ControlledVirtualIndex() {
       >
         <MonthPage />
       </IndexedSnapScroller>
-      <Text size={2} aria-live='polite' style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>
+      <Text textStyle='body-sm' aria-live='polite' style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>
         index = {index}
       </Text>
     </div>
@@ -166,8 +166,8 @@ function DayPage({ revenue, onNeed }: DayPageProps) {
         background: 'var(--fills-secondary)',
       }}
     >
-      <Text size={2} style={{ color: 'var(--label-secondary)' }}>{dayFormat.format(day)}</Text>
-      <Text size={5} fontWeight={500} style={{ fontVariantNumeric: 'tabular-nums' }}>
+      <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>{dayFormat.format(day)}</Text>
+      <Text textStyle='title-lg' style={{ fontWeight: 500, fontVariantNumeric: 'tabular-nums' }}>
         {value === undefined ? 'Loading…' : moneyFormat.format(value)}
       </Text>
     </IndexedSnapScrollerContent>
@@ -202,7 +202,7 @@ export default function LazyPageData() {
       >
         <DayPage revenue={revenue} onNeed={load} />
       </IndexedSnapScroller>
-      <Text size={2} style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>
+      <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>
         Days loaded: {Object.keys(revenue).length}, window extensions: {extensions}
       </Text>
     </div>
@@ -235,7 +235,6 @@ import {
   Text,
   useIndexedSnapScrollerContext,
 } from '@vega-ui/react';
-import type { CSSProperties } from 'react';
 
 const today = new Date();
 const daysSinceMonday = (today.getDay() + 6) % 7;
@@ -270,10 +269,10 @@ function WeekPage() {
               background: isToday ? 'var(--fills-secondary)' : undefined,
             }}
           >
-            <Text size={1} style={{ '--t-color': 'var(--label-secondary)' } as CSSProperties}>
+            <Text textStyle='caption' style={{ color: 'var(--label-secondary)' }}>
               {weekdayFormat.format(day)}
             </Text>
-            <Text size={3} fontWeight={isToday ? 700 : 400}>{day.getDate()}</Text>
+            <Text textStyle='body' style={{ fontWeight: isToday ? 700 : 400 }}>{day.getDate()}</Text>
           </div>
         );
       })}

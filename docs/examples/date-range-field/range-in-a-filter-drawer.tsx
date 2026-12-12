@@ -61,14 +61,14 @@ export default function RangeInAFilterDrawer() {
         </DrawerTrigger>
         <DrawerContent aria-labelledby='order-filters-title' style={{ width: 360 }}>
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--spacing-8)' }}>
-            <Heading id='order-filters-title' as='h2' size={4} fontWeight={600}>Order filters</Heading>
+            <Heading id='order-filters-title' as='h2' textStyle='title'>Order filters</Heading>
             <DrawerClose asChild>
               <Button
                 square
                 aria-label='Close'
                 variant='secondary'
                 appearance='ghost'
-                style={{ flexShrink: 0, '--button-height': '24px', '--button-br-ratio': 0.5 } as CSSProperties}
+                style={{ flexShrink: 0, '--button-size': '24px', '--button-br-ratio': 0.5 } as CSSProperties}
               >
                 <Icon size='xs'><XIcon strokeWidth={2.5} /></Icon>
               </Button>
@@ -136,7 +136,7 @@ export default function RangeInAFilterDrawer() {
           </form>
         </DrawerContent>
       </Drawer>
-      <Text size={2} style={{ color: 'var(--label-secondary)', textAlign: 'center' }}>
+      <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)', textAlign: 'center' }}>
         {describeFilter(applied)}
       </Text>
     </div>

@@ -26,7 +26,7 @@ export default function FieldsetSectionTitle() {
       onReset={() => setSaved('')}
       style={{ display: 'grid', gap: 'var(--spacing-12)', width: '100%' }}
     >
-      <Heading as='h2' size={6} id='billing-form-title'>Billing details</Heading>
+      <Heading as='h2' id='billing-form-title'>Billing details</Heading>
       <Fieldset style={{ display: 'grid', gap: 'var(--spacing-3)' }}>
         <FieldsetLegend>Company</FieldsetLegend>
         <Label htmlFor='billing-company-name'>Legal name</Label>
@@ -46,7 +46,7 @@ export default function FieldsetSectionTitle() {
           <Button type='reset' variant='secondary' appearance='ghost'>Reset</Button>
           <Button type='submit'>Save</Button>
         </div>
-        {saved && <Text size={2} role='status' style={{ color: 'var(--label-secondary)', overflowWrap: 'anywhere' }}>{saved}</Text>}
+        {saved && <Text textStyle='body-sm' role='status' style={{ color: 'var(--label-secondary)', overflowWrap: 'anywhere' }}>{saved}</Text>}
       </div>
     </form>
   );

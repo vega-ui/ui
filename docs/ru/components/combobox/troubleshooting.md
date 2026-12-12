@@ -74,10 +74,10 @@ export default function ControlledValueAndText() {
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--spacing-4)' }}>
         <Label htmlFor={id}>Assignee</Label>
         <div style={{ display: 'flex', gap: 'var(--spacing-2)' }}>
-          <Button size='xs' variant='secondary' appearance='ghost' disabled={assignee === CURRENT_USER} onClick={() => assign(CURRENT_USER)}>
+          <Button size='sm' variant='secondary' appearance='ghost' disabled={assignee === CURRENT_USER} onClick={() => assign(CURRENT_USER)}>
             Assign to me
           </Button>
-          <Button size='xs' variant='secondary' appearance='ghost' disabled={assignee === null && query === ''} onClick={() => assign(null)}>
+          <Button size='sm' variant='secondary' appearance='ghost' disabled={assignee === null && query === ''} onClick={() => assign(null)}>
             Clear
           </Button>
         </div>
@@ -93,7 +93,7 @@ export default function ControlledValueAndText() {
           {matches.map((member) => <ListboxOption key={member.id} value={member.id}>{member.name}</ListboxOption>)}
         </ComboboxListbox>
       </Combobox>
-      <Text size={2} style={{ color: 'var(--label-secondary)' }}>
+      <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>
         {assignee === null ? 'Unassigned: pick someone from the list.' : `Assigned to ${nameOf(assignee)}.`}
       </Text>
     </div>
@@ -217,7 +217,7 @@ export default function PickRequiredError() {
       </HelperText>
       <Button type='submit' style={{ alignSelf: 'flex-end', marginBlockStart: 'var(--spacing-9)' }}>Search flights</Button>
       {booked && (
-        <Text size={2} role='status' style={{ color: 'var(--label-secondary)' }}>
+        <Text textStyle='body-sm' role='status' style={{ color: 'var(--label-secondary)' }}>
           {booked}
         </Text>
       )}

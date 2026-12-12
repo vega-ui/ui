@@ -12,7 +12,7 @@ import { Kbd, Text } from '@vega-ui/react';
 
 export default function SiblingKeys() {
   return (
-    <Text asChild size={3}>
+    <Text asChild textStyle='body'>
       <p style={{ maxWidth: '60ch' }}>
         Press <Kbd>Ctrl</Kbd> <Kbd>K</Kbd> to open the command menu, or <Kbd>G</Kbd> then <Kbd>P</Kbd> to go to
         your projects.
@@ -42,7 +42,7 @@ export default function PlatformLabel() {
   }, []);
 
   return (
-    <Text asChild size={3}>
+    <Text asChild textStyle='body'>
       <p>
         Press{' '}
         <Kbd>
@@ -105,14 +105,14 @@ export default function SendOnEnter() {
         onKeyDown={onKeyDown}
       />
       <HelperText id='project-message-hint'>
-        Press <Kbd size={2}>Enter</Kbd> to send,{' '}
-        <KbdShortcut size={2}>
+        Press <Kbd textStyle='body-sm'>Enter</Kbd> to send,{' '}
+        <KbdShortcut textStyle='body-sm'>
           <Kbd>Shift</Kbd>+<Kbd>Enter</Kbd>
         </KbdShortcut>{' '}
         for a new line.
       </HelperText>
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--spacing-8)', marginBlockStart: 'var(--spacing-6)' }}>
-        <Text size={2} role='status' style={{ color: 'var(--label-secondary)' }}>
+        <Text textStyle='body-sm' role='status' style={{ color: 'var(--label-secondary)' }}>
           {sent === 0 ? '' : `${sent} sent`}
         </Text>
         <Button type='submit'>Send</Button>

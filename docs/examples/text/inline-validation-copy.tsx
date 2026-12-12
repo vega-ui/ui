@@ -1,5 +1,5 @@
 import { Button, Label, Text, TextField, TextFieldInput } from '@vega-ui/react';
-import { useState, type CSSProperties, type FormEvent } from 'react';
+import { useState, type FormEvent } from 'react';
 
 const validCodes = ['SPRING20', 'WELCOME10'];
 
@@ -39,11 +39,11 @@ export default function InlineValidationCopy() {
         <Button type='submit' variant='secondary' appearance='ghost'>Apply</Button>
       </div>
       {error && (
-        <Text id='coupon-code-error' size={2} style={{ '--t-color': 'var(--color-error)' } as CSSProperties}>
+        <Text id='coupon-code-error' textStyle='body-sm' style={{ color: 'var(--color-error)' }}>
           {error}
         </Text>
       )}
-      {applied && <Text size={2} role='status' style={{ '--t-color': 'var(--color-green-accent-600)' } as CSSProperties}>{applied}</Text>}
+      {applied && <Text textStyle='body-sm' role='status' style={{ color: 'var(--color-green-accent-600)' }}>{applied}</Text>}
     </form>
   );
 }

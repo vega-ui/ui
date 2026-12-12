@@ -35,7 +35,7 @@ export default function OptionsWithDescriptions() {
             />
             <div style={{ display: 'grid', gap: 'var(--spacing-1)' }}>
               <label htmlFor={`sharing-${policy.value}`}>{policy.label}</label>
-              <Text id={`sharing-${policy.value}-description`} size={2} style={{ color: 'var(--label-secondary)' }}>
+              <Text id={`sharing-${policy.value}-description`} textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>
                 {policy.description}
               </Text>
             </div>

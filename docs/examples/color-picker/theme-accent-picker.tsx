@@ -44,8 +44,8 @@ export default function ThemeAccentPicker() {
         <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--spacing-6)' }}>
           <ColorSwatch size='lg' />
           <div style={{ display: 'grid', gap: 'var(--spacing-1)' }}>
-            <Heading id='accent-title' as='h3' size={4} fontWeight={600}>Accent color</Heading>
-            <Text size={2} style={{ color: 'var(--label-secondary)' }}>Buttons, links and selection</Text>
+            <Heading id='accent-title' as='h3' textStyle='title'>Accent color</Heading>
+            <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>Buttons, links and selection</Text>
           </div>
         </div>
         <ColorSwatchPicker name='accent-preset' aria-label='Preset accents' size='sm'>

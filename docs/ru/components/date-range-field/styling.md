@@ -8,7 +8,7 @@
 
 | Переменная | Где используется | Назначение |
 | --- | --- | --- |
-| `--button-height` | `DateRangeFieldTrigger` | Выравнивает триггер по высоте поля ввода. |
+| `--button-size` | `DateRangeFieldTrigger` | Выравнивает триггер по высоте поля ввода. |
 | `--button-color` | `DateRangeFieldTrigger` | Цвет иконки триггера. |
 | `--button-background-color-hover` | `DateRangeFieldTrigger` | Фон триггера при наведении. |
 | `--button-color-hover` | `DateRangeFieldTrigger` | Цвет иконки кнопки при наведении. |
@@ -52,7 +52,7 @@
 <!-- example: date-range-field/styling-examples.css -->
 ```css
 .compactRangeTrigger {
-  --button-height: 32px;
+  --button-size: 32px;
 }
 ```
 <!-- /example -->

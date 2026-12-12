@@ -66,14 +66,13 @@ export default function CharacterCounterSuffix() {
           onChange={(event) => setTitle(event.currentTarget.value)}
         />
         <Text
-          id={counterId}
-          size={2}
+          id={counterId} textStyle='body-sm'
           style={{ paddingInlineEnd: 'var(--spacing-6)', whiteSpace: 'nowrap', color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}
         >
           {remaining} left
         </Text>
       </TextField>
-      <Text size={2} style={{ color: 'var(--label-secondary)', overflowWrap: 'anywhere' }}>
+      <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)', overflowWrap: 'anywhere' }}>
         Calendar preview: {title.trim() === '' ? 'Untitled meeting' : title.trim()}
       </Text>
     </div>
@@ -125,7 +124,7 @@ export default function ProfileFormSubmit() {
         <Button type='submit'>Save profile</Button>
         <Button type='reset' variant='secondary' appearance='ghost'>Reset</Button>
       </div>
-      <Text size={2} role='status' style={{ color: 'var(--label-secondary)', overflowWrap: 'anywhere' }}>{saved === '' ? '' : `Saved: ${saved}`}</Text>
+      <Text textStyle='body-sm' role='status' style={{ color: 'var(--label-secondary)', overflowWrap: 'anywhere' }}>{saved === '' ? '' : `Saved: ${saved}`}</Text>
     </form>
   );
 }
@@ -183,14 +182,14 @@ export default function SearchWithClearAndSubmit() {
             variant='secondary'
             appearance='ghost'
             onClick={clear}
-            style={{ '--button-height': '24px', '--button-br-ratio': 0.5, flexShrink: 0 } as CSSProperties}
+            style={{ '--button-size': '24px', '--button-br-ratio': 0.5, flexShrink: 0 } as CSSProperties}
           >
             <Icon size='xs'><XIcon strokeWidth={2.5} /></Icon>
           </Button>
         )}
         <Button type='submit' size='sm' style={{ flexShrink: 0, marginInlineStart: 'var(--spacing-2)', marginInlineEnd: 'var(--spacing-3)' }}>Search</Button>
       </TextField>
-      <Text size={2} role='status' style={{ color: 'var(--label-secondary)', overflowWrap: 'anywhere' }}>
+      <Text textStyle='body-sm' role='status' style={{ color: 'var(--label-secondary)', overflowWrap: 'anywhere' }}>
         {searched === '' ? 'Showing all invoices' : `Results for “${searched}”`}
       </Text>
     </form>
@@ -235,21 +234,21 @@ export default function RenameInDialog() {
 
   return (
     <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--spacing-6)', width: '100%' }}>
-      <Text size={3} fontWeight={500} style={{ flex: 1, minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{name}</Text>
+      <Text textStyle='label-lg' style={{ flex: 1, minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{name}</Text>
       <Dialog>
         <DialogTrigger asChild>
           <Button size='sm' variant='secondary' appearance='ghost'>Rename</Button>
         </DialogTrigger>
         <DialogContent aria-labelledby={`${id}-title`} style={{ width: 'min(400px, 100%)' }}>
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--spacing-8)' }}>
-            <Heading id={`${id}-title`} as='h2' size={4} fontWeight={600}>Rename project</Heading>
+            <Heading id={`${id}-title`} as='h2' textStyle='title'>Rename project</Heading>
             <DialogClose asChild>
               <Button
                 square
                 aria-label='Close'
                 variant='secondary'
                 appearance='ghost'
-                style={{ flexShrink: 0, '--button-height': '24px', '--button-br-ratio': 0.5 } as CSSProperties}
+                style={{ flexShrink: 0, '--button-size': '24px', '--button-br-ratio': 0.5 } as CSSProperties}
               >
                 <Icon size='xs'><XIcon strokeWidth={2.5} /></Icon>
               </Button>
@@ -388,7 +387,7 @@ export default function ReadOnlyAndDisabled() {
         <HelperText id={`${id}-billing-hint`}>Disabled: only the account owner can change it. Not submitted.</HelperText>
       </div>
       <Button type='submit' style={{ justifySelf: 'start', marginBlockStart: 'var(--spacing-4)' }}>Submit</Button>
-      <Text size={2} role='status' style={{ color: 'var(--label-secondary)' }}>{submitted === '' ? '' : `Submitted fields: ${submitted}`}</Text>
+      <Text textStyle='body-sm' role='status' style={{ color: 'var(--label-secondary)' }}>{submitted === '' ? '' : `Submitted fields: ${submitted}`}</Text>
     </form>
   );
 }
@@ -494,7 +493,7 @@ export default function SubdomainPrefixSuffix() {
     <div style={{ display: 'grid', gap: 'var(--spacing-3)', width: '100%' }}>
       <Label htmlFor={id}>Workspace address</Label>
       <TextField>
-        <Text size={3} aria-hidden style={{ ...affixStyle, paddingInlineStart: 'var(--spacing-6)' }}>https://</Text>
+        <Text textStyle='body' aria-hidden style={{ ...affixStyle, paddingInlineStart: 'var(--spacing-6)' }}>https://</Text>
         <TextFieldInput
           id={id}
           name='subdomain'
@@ -504,7 +503,7 @@ export default function SubdomainPrefixSuffix() {
           onChange={(event) => onChange(event.currentTarget.value)}
           style={{ minWidth: 0, paddingInline: 'var(--spacing-1)' }}
         />
-        <Text size={3} aria-hidden style={{ ...affixStyle, paddingInlineEnd: 'var(--spacing-6)' }}>.vega.app</Text>
+        <Text textStyle='body' aria-hidden style={{ ...affixStyle, paddingInlineEnd: 'var(--spacing-6)' }}>.vega.app</Text>
       </TextField>
       <HelperText id={hintId} style={{ overflowWrap: 'anywhere' }}>
         Lowercase letters, digits and hyphens. Full address: https://{subdomain === '' ? '…' : subdomain}.vega.app

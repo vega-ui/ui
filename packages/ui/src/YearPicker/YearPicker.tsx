@@ -67,7 +67,7 @@ export interface YearPickerProps<SelectionMode extends GridSelection = 'single'>
   /**
    * Controls the size of the cells.
    *
-   * @default 'xs'
+   * @default 'sm'
    */
   size?: GridItemSize
 
@@ -133,7 +133,7 @@ export const YearPicker = <SelectionMode extends GridSelection = 'single'>({
   children,
   calendar = gregorianCalendar,
   locale = 'en-US',
-  size = 'xs',
+  size = 'sm',
   variant = 'secondary',
   selection = 'single' as SelectionMode,
   today: _today,

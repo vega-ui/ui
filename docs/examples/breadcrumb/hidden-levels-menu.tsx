@@ -45,7 +45,7 @@ export default function HiddenLevelsMenu() {
                 <Icon width='1em' height='1em' style={{ verticalAlign: '-0.125em' }}><HouseIcon /></Icon>
               </BreadcrumbLink>
             </TooltipTrigger>
-            <TooltipContent><Text size={2}>Home</Text></TooltipContent>
+            <TooltipContent><Text textStyle='body-sm'>Home</Text></TooltipContent>
           </Tooltip>
         </BreadcrumbItem>
         {separator}
@@ -57,7 +57,7 @@ export default function HiddenLevelsMenu() {
                 aria-label='Hidden levels'
                 variant='secondary'
                 appearance='transparent'
-                style={{ '--button-height': '24px' } as CSSProperties}
+                style={{ '--button-size': '24px' } as CSSProperties}
               >
                 …
               </Button>

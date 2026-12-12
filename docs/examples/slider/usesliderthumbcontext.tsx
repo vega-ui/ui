@@ -23,7 +23,7 @@ function ThumbValue() {
         justifyContent: 'center',
       }}
     >
-      <Text size={1} fontWeight={600} style={{ whiteSpace: 'nowrap', fontVariantNumeric: 'tabular-nums' }}>
+      <Text textStyle='label-sm' style={{ fontWeight: 600, whiteSpace: 'nowrap', fontVariantNumeric: 'tabular-nums' }}>
         {value}°C
       </Text>
     </span>

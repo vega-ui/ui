@@ -38,7 +38,7 @@ export default function VerticalGroupNegativeRange() {
               <SliderThumbIndicator />
             </SliderThumb>
           </Slider>
-          <Text size={1} fontWeight={600}>{band}</Text>
+          <Text textStyle='label-sm' style={{ fontWeight: 600 }}>{band}</Text>
         </div>
       ))}
     </div>

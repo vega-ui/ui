@@ -3,7 +3,7 @@ import { Text, TextProps } from '../../../Text';
 import { csx } from '@vega-ui/utils';
 import style from './style.module.css';
 
-export type AvatarFallbackProps = Omit<TextProps, 'size'>
+export type AvatarFallbackProps = Omit<TextProps, 'textStyle'>
 
 /**
  * The AvatarFallback component provides a backup visual (such as initials) when an image
@@ -12,6 +12,6 @@ export type AvatarFallbackProps = Omit<TextProps, 'size'>
  * */
 export const AvatarFallback: FC<PropsWithChildren<AvatarFallbackProps>> = ({ children, className, ...props }) => {
   return (
-    <Text className={csx(style.fallback, className)} fontWeight={500} {...props}>{children}</Text>
+    <Text className={csx(style.fallback, className)} {...props}>{children}</Text>
   )
 }

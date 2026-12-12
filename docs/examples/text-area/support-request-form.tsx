@@ -38,7 +38,7 @@ export default function SupportRequestForm() {
       </div>
       <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--spacing-6)' }}>
         <Button type='submit'>Send request</Button>
-        <Text size={2} role='status' style={{ color: 'var(--label-secondary)' }}>{sent}</Text>
+        <Text textStyle='body-sm' role='status' style={{ color: 'var(--label-secondary)' }}>{sent}</Text>
       </div>
     </form>
   );

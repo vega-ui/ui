@@ -42,7 +42,7 @@ export default function ViewOptions() {
 
   return (
     <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--spacing-8)', width: '100%', maxWidth: 480 }}>
-      <Text size={2} style={{ color: 'var(--label-secondary)' }}>{summary}</Text>
+      <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>{summary}</Text>
       <Menu placement='bottom-end'>
         <MenuTrigger asChild>
           <Button size='sm' variant='secondary' appearance='ghost' style={{ flexShrink: 0 }}>View</Button>
@@ -58,7 +58,7 @@ export default function ViewOptions() {
           </MenuCheckboxItem>
           <Separator />
           <MenuRadioGroup aria-labelledby={sortHeadingId} value={sort} onChangeValue={setSort}>
-            <Text id={sortHeadingId} size={2} fontWeight={500} style={groupHeading}>Sort by</Text>
+            <Text id={sortHeadingId} textStyle='label' style={{ ...groupHeading }}>Sort by</Text>
             {sorts.map((item) => (
               <MenuRadioItem key={item.value} value={item.value}>
                 <MenuItemIndicator><CheckIcon /></MenuItemIndicator>

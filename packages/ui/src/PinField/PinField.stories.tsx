@@ -27,7 +27,7 @@ const meta = {
   argTypes: {
     size: {
       control: 'radio',
-      options: ['xs', 'sm', 'md', 'lg', 'xl'],
+      options: ['sm', 'md', 'lg'],
     },
     maxLength: { control: { type: 'number', min: 1, max: 12 } },
     placeholder: { control: 'text' },
@@ -50,7 +50,7 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-const sizes: PinFieldProps['size'][] = ['xs', 'sm', 'md', 'lg', 'xl'];
+const sizes: PinFieldProps['size'][] = ['sm', 'md', 'lg'];
 const states = [
   { label: 'default', disabled: false, invalid: false },
   { label: 'disabled', disabled: true, invalid: false },

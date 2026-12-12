@@ -27,12 +27,12 @@ export default function FieldHelper() {
         <Label htmlFor={fieldId}>VAT number (optional)</Label>
         <Tooltip>
           <TooltipTrigger asChild>
-            <Button square aria-label='About the VAT number' size='xs' variant='secondary' appearance='ghost'>
+            <Button square aria-label='About the VAT number' size='sm' variant='secondary' appearance='ghost'>
               <Icon size='xs'><InfoIcon /></Icon>
             </Button>
           </TooltipTrigger>
           <TooltipContent>
-            <Text size={2}>Printed on invoices for EU business customers</Text>
+            <Text textStyle='body-sm'>Printed on invoices for EU business customers</Text>
           </TooltipContent>
         </Tooltip>
       </div>
@@ -41,7 +41,7 @@ export default function FieldHelper() {
       </TextField>
       <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--spacing-6)', marginBlockStart: 'var(--spacing-9)' }}>
         <Button type='submit' style={{ flexShrink: 0 }}>Save billing details</Button>
-        <Text size={2} role='status' style={{ minWidth: 0, color: 'var(--label-secondary)', overflowWrap: 'anywhere' }}>{saved ? `Saved ${saved}` : ''}</Text>
+        <Text textStyle='body-sm' role='status' style={{ minWidth: 0, color: 'var(--label-secondary)', overflowWrap: 'anywhere' }}>{saved ? `Saved ${saved}` : ''}</Text>
       </div>
     </form>
   );

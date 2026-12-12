@@ -140,7 +140,7 @@ export default function SignIn() {
             <AlertContent>{`Welcome back. Signed in as ${email}.`}</AlertContent>
           </AlertMain>
         </Alert>
-        <Button size='xs' variant='secondary' appearance='ghost' style={{ alignSelf: 'flex-start' }} onClick={restart}>Sign out</Button>
+        <Button size='sm' variant='secondary' appearance='ghost' style={{ alignSelf: 'flex-start' }} onClick={restart}>Sign out</Button>
       </Card>
     );
   }
@@ -151,8 +151,8 @@ export default function SignIn() {
         <Card asChild style={card}>
           <form noValidate aria-labelledby={`${id}-code-title`} onSubmit={verify}>
             <div style={{ display: 'grid', gap: 'var(--spacing-2)' }}>
-              <Heading id={`${id}-code-title`} as='h1' size={6} fontWeight={700}>Two-factor authentication</Heading>
-              <Text size={3} style={{ color: 'var(--label-secondary)', overflowWrap: 'anywhere' }}>
+              <Heading id={`${id}-code-title`} as='h1' textStyle='heading-sm'>Two-factor authentication</Heading>
+              <Text textStyle='body' style={{ color: 'var(--label-secondary)', overflowWrap: 'anywhere' }}>
                 {`Enter the 6-digit code from your authenticator app for ${maskEmail(email)}.`}
               </Text>
             </div>
@@ -177,16 +177,16 @@ export default function SignIn() {
               Don’t ask again on this device for 30 days
             </Checkbox>
             <div style={{ display: 'grid', gap: 'var(--spacing-4)' }}>
-              <Button size='xs' type='submit' style={{ width: '100%' }}>Verify</Button>
-              <Button size='xs' type='button' variant='secondary' appearance='ghost' disabled={cooldown > 0} onClick={resend} style={{ width: '100%' }}>
+              <Button size='sm' type='submit' style={{ width: '100%' }}>Verify</Button>
+              <Button size='sm' type='button' variant='secondary' appearance='ghost' disabled={cooldown > 0} onClick={resend} style={{ width: '100%' }}>
                 <span style={{ fontVariantNumeric: 'tabular-nums' }}>{cooldown > 0 ? `Send a new code in ${cooldown}s` : 'Send a new code'}</span>
               </Button>
             </div>
           </form>
         </Card>
         <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', alignItems: 'center', gap: 'var(--spacing-4)' }}>
-          <Button size='xs' variant='secondary' appearance='ghost' onClick={restart}>Use another account</Button>
-          <Text size={2} style={{ color: 'var(--label-tertiary)' }}>{`Demo code: ${DEMO_CODE}`}</Text>
+          <Button size='sm' variant='secondary' appearance='ghost' onClick={restart}>Use another account</Button>
+          <Text textStyle='body-sm' style={{ color: 'var(--label-tertiary)' }}>{`Demo code: ${DEMO_CODE}`}</Text>
         </div>
       </div>
     );
@@ -197,8 +197,8 @@ export default function SignIn() {
       <Card asChild style={card}>
         <form noValidate aria-labelledby={`${id}-title`} onSubmit={signIn}>
           <div style={{ display: 'grid', gap: 'var(--spacing-2)' }}>
-            <Heading id={`${id}-title`} as='h1' size={6} fontWeight={700}>Sign in to Northwind</Heading>
-            <Text size={3} style={{ color: 'var(--label-secondary)' }}>Welcome back. Use your work email.</Text>
+            <Heading id={`${id}-title`} as='h1' textStyle='heading-sm'>Sign in to Northwind</Heading>
+            <Text textStyle='body' style={{ color: 'var(--label-secondary)' }}>Welcome back. Use your work email.</Text>
           </div>
 
           {errors.form && (
@@ -247,10 +247,10 @@ export default function SignIn() {
             </div>
           </div>
 
-          <Button size='xs' type='submit' style={{ width: '100%' }}>Sign in</Button>
+          <Button size='sm' type='submit' style={{ width: '100%' }}>Sign in</Button>
         </form>
       </Card>
-      <Text size={2} style={{ textAlign: 'center', color: 'var(--label-tertiary)' }}>{`Demo password: ${DEMO_PASSWORD}`}</Text>
+      <Text textStyle='body-sm' style={{ textAlign: 'center', color: 'var(--label-tertiary)' }}>{`Demo password: ${DEMO_PASSWORD}`}</Text>
     </div>
   );
 }

@@ -6,7 +6,7 @@ export default function RightToLeftArea() {
       <div dir='rtl' lang='ar' role='group' aria-labelledby='rtl-accent' style={{ display: 'grid', gap: 'var(--spacing-6)', justifyItems: 'start' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--spacing-4)' }}>
           <ColorSwatch size='xs' />
-          <Text id='rtl-accent' size={2} fontWeight={600}>لون التمييز</Text>
+          <Text id='rtl-accent' textStyle='label' style={{ fontWeight: 600 }}>لون التمييز</Text>
         </div>
         <ColorArea>
           <ColorAreaThumb />

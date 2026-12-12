@@ -10,7 +10,7 @@
 | --- | --- | --- |
 | `--code-font-family` | корень | семейство шрифтов встроенного кода |
 | `--fills-secondary` | корень | заливка фона |
-| `--label-secondary` | сопоставление `--t-color` | цвет текста кода |
+| `--label-secondary` | `color` | цвет текста кода |
 
 ## Переменные частей
 
@@ -20,18 +20,18 @@
 
 - запасной моноширинный шрифт через `--code-font-family`
 - `background-color: var(--fills-secondary)`
-- `--t-color: var(--label-secondary)` для наследуемого цвета текста
+- `color: var(--label-secondary)` для цвета текста
 
 ## Взаимодействие состояний и вариантов
 
 - `Code` не определяет собственных вариантов состояния.
-- Внешний вид меняется в основном за счёт наследуемых размеров `Text` и глобальных токенов темы.
+- Внешний вид меняется в основном за счёт стилей текста `Text` и глобальных токенов темы.
 
 ## Примеры
 
 ### Размер внутри окружающего текста
 
-У `Code` свой `size`, по умолчанию 3, и размер окружающего текста он не наследует. Передавайте тот же `size`, что у окружающего `Text` или `Heading`, чтобы плашка совпадала со строкой.
+Без `textStyle` `Code` берёт размер окружающего текста. Передавайте `textStyle`, только чтобы задать другой стиль текста.
 
 <!-- example: code/inline-code-token.tsx -->
 ```tsx
@@ -40,14 +40,14 @@ import { Code, Heading, Text } from '@vega-ui/react';
 export default function InlineCodeToken() {
   return (
     <div style={{ display: 'grid', gap: 'var(--spacing-6)' }}>
-      <Text size={2}>
+      <Text textStyle='body-sm'>
         Default size inside small text: <Code>workspace_slug</Code>
       </Text>
-      <Text size={2}>
-        Matched to the text: <Code size={2}>workspace_slug</Code>
+      <Text textStyle='body-sm'>
+        Matched to the text: <Code textStyle='body-sm'>workspace_slug</Code>
       </Text>
-      <Heading as='h3' size={6}>
-        The <Code size={6}>useListbox</Code> hook
+      <Heading as='h3' textStyle='heading-sm'>
+        The <Code textStyle='heading-sm'>useListbox</Code> hook
       </Heading>
     </div>
   );

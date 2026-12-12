@@ -192,22 +192,22 @@ export default function Availability() {
   return (
     <form noValidate aria-labelledby={`${id}-title`} onSubmit={save} style={{ display: 'grid', gap: 'var(--spacing-16)', width: '100%', maxWidth: 960, marginInline: 'auto' }}>
       <header style={{ display: 'grid', gap: 'var(--spacing-2)' }}>
-        <Heading id={`${id}-title`} as='h1' size={7} fontWeight={700}>Availability</Heading>
-        <Text size={3} style={{ color: 'var(--label-secondary)' }}>Pick the hours people can book with you each week.</Text>
+        <Heading id={`${id}-title`} as='h1'>Availability</Heading>
+        <Text textStyle='body' style={{ color: 'var(--label-secondary)' }}>Pick the hours people can book with you each week.</Text>
       </header>
 
       <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'flex-start', gap: 'var(--spacing-16)' }}>
         <Card style={{ gap: 'var(--spacing-10)', flex: '999 1 480px', minWidth: 0 }} aria-labelledby={`${id}-weekly`}>
           <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--spacing-4) var(--spacing-8)' }}>
             <div style={{ display: 'grid', gap: 'var(--spacing-1)' }}>
-              <Heading id={`${id}-weekly`} as='h2' size={4} fontWeight={600}>Weekly hours</Heading>
-              <Text id={`${id}-summary`} size={2} role='status' style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>
+              <Heading id={`${id}-weekly`} as='h2' textStyle='title'>Weekly hours</Heading>
+              <Text id={`${id}-summary`} textStyle='body-sm' role='status' style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>
                 {slots.length === 0 ? 'No hours selected' : describeHours(slots)}
               </Text>
             </div>
             <div role='group' aria-label='Presets' style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--spacing-4)' }}>
               {presets.map((preset) => (
-                <Button key={preset.label} type='button' size='xs' variant='secondary' appearance='ghost' onClick={() => changeSlots(preset.slots)}>
+                <Button key={preset.label} type='button' size='sm' variant='secondary' appearance='ghost' onClick={() => changeSlots(preset.slots)}>
                   {preset.label}
                 </Button>
               ))}
@@ -249,11 +249,11 @@ export default function Availability() {
           </div>
 
           <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 'var(--spacing-4) var(--spacing-10)' }}>
-            <Text size={2} style={{ ...legend, color: 'var(--label-secondary)' }}>
+            <Text textStyle='body-sm' style={{ ...legend, color: 'var(--label-secondary)' }}>
               <span className='availabilityLegend' style={{ background: 'var(--color-primary-500)' }} />
               Available
             </Text>
-            <Text size={2} style={{ ...legend, color: 'var(--label-secondary)' }}>
+            <Text textStyle='body-sm' style={{ ...legend, color: 'var(--label-secondary)' }}>
               <span className='availabilityLegend availabilityBusy' />
               Busy in Google Calendar
             </Text>
@@ -283,8 +283,8 @@ export default function Availability() {
 
           <Card style={{ gap: 'var(--spacing-8)' }} aria-labelledby={`${id}-exceptions`}>
             <div style={{ display: 'grid', gap: 'var(--spacing-1)' }}>
-              <Heading id={`${id}-exceptions`} as='h2' size={4} fontWeight={600}>Date exceptions</Heading>
-              <Text size={2} style={{ color: 'var(--label-secondary)' }}>Days that differ from your weekly hours.</Text>
+              <Heading id={`${id}-exceptions`} as='h2' textStyle='title'>Date exceptions</Heading>
+              <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>Days that differ from your weekly hours.</Text>
             </div>
 
             {exceptions.length > 0 && (
@@ -298,7 +298,7 @@ export default function Availability() {
                       {index > 0 && <Separator style={{ marginBlockEnd: 'var(--spacing-4)' }} />}
                       <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--spacing-4)' }}>
                         <DateField
-                          size='xs'
+                          size='sm'
                           format='MM/dd/yyyy'
                           min='2026-11-01'
                           value={item.date}
@@ -358,7 +358,7 @@ export default function Availability() {
                             </PopoverContent>
                           </Popover>
                         </DateField>
-                        <Button square size='xs' type='button' variant='secondary' appearance='ghost' aria-label={`Remove ${name}`} onClick={() => removeException(item.key)} style={{ flexShrink: 0 }}>
+                        <Button square size='sm' type='button' variant='secondary' appearance='ghost' aria-label={`Remove ${name}`} onClick={() => removeException(item.key)} style={{ flexShrink: 0 }}>
                           <Icon size='xs'><Trash2Icon /></Icon>
                         </Button>
                       </div>
@@ -366,7 +366,7 @@ export default function Availability() {
                       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--spacing-8)' }}>
                         <div style={{ display: 'grid', gap: 'var(--spacing-1)', minWidth: 0 }}>
                           <Label htmlFor={`${id}-unavailable-${item.key}`}>Unavailable all day</Label>
-                          <Text id={`${id}-unavailable-${item.key}-hint`} size={2} style={{ color: 'var(--label-secondary)' }}>
+                          <Text id={`${id}-unavailable-${item.key}-hint`} textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>
                             {item.unavailable ? 'No one can book this day.' : 'Weekly hours apply.'}
                           </Text>
                         </div>
@@ -386,7 +386,7 @@ export default function Availability() {
               </ul>
             )}
 
-            <Button size='xs' type='button' variant='secondary' appearance='ghost' onClick={addException} style={{ alignSelf: 'flex-start', gap: 'var(--spacing-3)' }}>
+            <Button size='sm' type='button' variant='secondary' appearance='ghost' onClick={addException} style={{ alignSelf: 'flex-start', gap: 'var(--spacing-3)' }}>
               <Icon size='xs' aria-hidden='true'><PlusIcon /></Icon>
               Add a date
             </Button>
@@ -405,7 +405,7 @@ export default function Availability() {
           </Alert>
         )}
         <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'flex-end', gap: 'var(--spacing-4)' }}>
-          <Button size='xs' type='submit'>Save availability</Button>
+          <Button size='sm' type='submit'>Save availability</Button>
         </div>
       </div>
     </form>

@@ -38,14 +38,14 @@ export default function ShortFormFlow() {
         </DrawerTrigger>
         <DrawerContent aria-labelledby={titleId} style={{ width: 420 }}>
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--spacing-8)' }}>
-            <Heading id={titleId} as='h2' size={4} fontWeight={600}>Invite members</Heading>
+            <Heading id={titleId} as='h2' textStyle='title'>Invite members</Heading>
             <DrawerClose asChild>
               <Button
                 square
                 aria-label='Close'
                 variant='secondary'
                 appearance='ghost'
-                style={{ flexShrink: 0, '--button-height': '24px', '--button-br-ratio': 0.5 } as CSSProperties}
+                style={{ flexShrink: 0, '--button-size': '24px', '--button-br-ratio': 0.5 } as CSSProperties}
               >
                 <Icon size='xs'><XIcon strokeWidth={2.5} /></Icon>
               </Button>
@@ -81,7 +81,7 @@ export default function ShortFormFlow() {
           </form>
         </DrawerContent>
       </Drawer>
-      <Text size={2} style={{ minHeight: '1lh', textAlign: 'center', overflowWrap: 'anywhere', color: 'var(--label-secondary)' }}>
+      <Text textStyle='body-sm' style={{ minHeight: '1lh', textAlign: 'center', overflowWrap: 'anywhere', color: 'var(--label-secondary)' }}>
         {invited.length > 0 ? `Pending invites: ${invited.join(', ')}` : ''}
       </Text>
     </div>

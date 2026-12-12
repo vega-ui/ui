@@ -31,7 +31,7 @@ export default function OrderTotal({ locale = 'en-US' }: { locale?: string }) {
           <NumberFieldIncrementButton square aria-label='Increase quantity'><Icon><PlusIcon /></Icon></NumberFieldIncrementButton>
         </NumberField>
       </div>
-      <Text size={3} fontWeight={500} role='status' style={{ fontVariantNumeric: 'tabular-nums' }}>
+      <Text textStyle='label-lg' role='status' style={{ fontVariantNumeric: 'tabular-nums' }}>
         Total: {empty ? '—' : currency.format(quantity * UNIT_PRICE)}
       </Text>
       <div style={{ display: 'flex', gap: 'var(--spacing-4)' }}>

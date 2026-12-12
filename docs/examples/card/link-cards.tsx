@@ -15,8 +15,8 @@ export default function LinkCards() {
           <li key={destination.href} style={{ display: 'grid' }}>
             <Card asChild size='sm' className='linkCard'>
               <a href={destination.href} style={{ color: 'inherit', textDecoration: 'none', gap: 'var(--spacing-2)' }}>
-                <Heading as='h3' size={3} fontWeight={600}>{destination.title}</Heading>
-                <Text size={2} style={{ color: 'var(--label-secondary)' }}>{destination.description}</Text>
+                <Heading as='h3' textStyle='title-sm'>{destination.title}</Heading>
+                <Text textStyle='body-sm' style={{ color: 'var(--label-secondary)' }}>{destination.description}</Text>
               </a>
             </Card>
           </li>

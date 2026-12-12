@@ -40,7 +40,7 @@ const meta = {
   },
   tags: ['autodocs'],
   argTypes: {
-    size: { control: 'radio', options: ['xs', 'sm', 'md', 'lg', 'xl'] },
+    size: { control: 'radio', options: ['sm', 'md', 'lg'] },
     variant: { control: 'radio', options: ['field', 'inline'] },
     disabled: { control: 'boolean' },
     readOnly: { control: 'boolean' },
@@ -59,7 +59,7 @@ type Story = StoryObj<SelectStoryProps>;
 
 const variants: SelectVariant[] = ['field', 'inline'];
 const states = ['default', 'disabled', 'readOnly', 'invalid'] as const;
-const sizes: SelectSize[] = ['xs', 'sm', 'md', 'lg', 'xl'];
+const sizes: SelectSize[] = ['sm', 'md', 'lg'];
 const rows = variants.flatMap((variant) => states.map((state) => ({ variant, state })));
 
 export const Playground: Story = {

@@ -114,6 +114,7 @@
   margin: 0;
   padding: 0;
   border: 0;
+  font: inherit;
   border-radius: 50%;
   background: none;
   box-shadow: 0 0 0 2px var(--background-color);

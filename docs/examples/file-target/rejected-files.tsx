@@ -21,8 +21,8 @@ export default function RejectedFiles() {
       <FileField accept='.pdf' onChangeFiles={() => setRejected([])}>
         <FileFieldTarget className='fileTargetArea' onRejectFiles={setRejected}>
           <Icon size='lg' style={{ color: 'var(--label-secondary)' }}><FileTextIcon /></Icon>
-          <Text size={2}>Drop the PDF here, or</Text>
-          <FileFieldTrigger size='xs' variant='secondary' appearance='ghost'>
+          <Text textStyle='body-sm'>Drop the PDF here, or</Text>
+          <FileFieldTrigger size='sm' variant='secondary' appearance='ghost'>
             <FileFieldInput id={id} name='contract' aria-describedby={`${id}-hint`} />
             Choose file
           </FileFieldTrigger>

@@ -33,7 +33,7 @@ export default function OneDateInTwoCalendars() {
           <CalendarHeader>
             <CalendarPrevButton square aria-label='Previous month'><Icon><ChevronLeftIcon /></Icon></CalendarPrevButton>
             <CalendarHeading>
-              <Text fontWeight={600}><CalendarMonthLabel /> <CalendarYearLabel /></Text>
+              <Text style={{ fontWeight: 600 }}><CalendarMonthLabel /> <CalendarYearLabel /></Text>
             </CalendarHeading>
             <CalendarNextButton square aria-label='Next month'><Icon><ChevronRightIcon /></Icon></CalendarNextButton>
           </CalendarHeader>
@@ -56,7 +56,7 @@ export default function OneDateInTwoCalendars() {
           <CalendarHeader>
             <CalendarPrevButton square aria-label='الشهر السابق'><Icon><ChevronLeftIcon /></Icon></CalendarPrevButton>
             <CalendarHeading>
-              <Text fontWeight={600}><CalendarMonthLabel /> <CalendarYearLabel /></Text>
+              <Text style={{ fontWeight: 600 }}><CalendarMonthLabel /> <CalendarYearLabel /></Text>
             </CalendarHeading>
             <CalendarNextButton square aria-label='الشهر التالي'><Icon><ChevronRightIcon /></Icon></CalendarNextButton>
           </CalendarHeader>

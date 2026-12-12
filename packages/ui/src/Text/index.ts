@@ -1,2 +1,2 @@
 export { Text, type TextProps } from './Text'
-export type { TextSize } from './types'
+export type { TextStyle, TextStyles } from './types'
