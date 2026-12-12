@@ -1,5 +1,48 @@
 # @vega-ui/tokens-core
 
+## 3.0.0
+
+### Major Changes
+
+- d5e1774: - **Breaking:** `--default-font-family` is renamed to `--font-family`, next to `--font-size-*` and `--line-height-*`. Set `--font-family` on `:root` to change the font of every component.
+  - **Breaking:** removes tokens that no component reads, so overriding them changed nothing: `--z-index-overlay`, `--z-index-above`, `--transition-slow-state-delay`, `--default-font-size`, `--default-font-style`, `--default-font-weight`, `--default-line-height`, `--heading-font-size-adjust`, `--heading-font-style` and `--heading-letter-spacing`. Use your own values where your CSS reads them.
+
+### Minor Changes
+
+- 1064f43: BREAKING: components get their own layout defaults, so the common workarounds are no longer needed.
+
+  - **Roundness.** New `--br-ratio` token in `@vega-ui/tokens-core` (default `0.333`). `Button`, the fields, `TextArea`, `PinField`, `Checkbox`, `Option`, `Select`, `SegmentedControl`, `GridItem` and `Badge` read their `--*-br-ratio` from it, and `Code` takes its radius as its line height times it, so one value makes them all square, rounder or pill-shaped. It works on a nested element too. Update `@vega-ui/tokens-core` with `@vega-ui/react`.
+  - **`Badge` radius variable.** `--badge-border-radius-ratio` is renamed to `--badge-br-ratio`, like on the other components.
+  - **`Fieldset`.** The browser margin is reset. A transparent `Fieldset` puts `var(--spacing-6)` under its legend, which the flex `gap` does not reach.
+  - **`FieldsetLegend` size.** The legend uses the `Label` text size instead of a larger one.
+  - **`Checkbox` layout.** The root is an `inline-flex` row with centered items and a `var(--spacing-4)` gap, so the box no longer sits on its own line above the text. `CheckboxIndicator` does not shrink.
+  - **`SegmentedControl`.** Segments share the width equally and can shrink in a narrow container instead of overflowing it. A disabled segment is dimmed with `--disabled-opacity`, like a disabled `Option`.
+  - **`Pagination`.** The list has no browser margin or padding, and the gap between items is `var(--spacing-2)` instead of `var(--spacing-6)`.
+  - **`TextArea` size.** The sizes match `TextField`: one row is 36, 42 and 48px tall for `sm`, `md` and `lg`, like a `Button` of the same size.
+  - **`Calendar` width.** `CalendarContent` no longer reports the width of all its scrolled pages, so a calendar in a flex row or a shrink-to-fit container is as wide as one month instead of several.
+  - **Picker items.** `GridItem` has `var(--spacing-3)` inline padding inside its minimum width, so month and year labels no longer touch.
+  - **`Table`.** A `TableHeading` inside `TableHead` draws the line under the row itself, so the line stays with sticky headings.
+  - **`AvatarFallback`.** Its font size no longer uses `!important`, so `style` can override it.
+  - **Selected `Option`.** Inside a selected option `--label-secondary` and `--label-tertiary` follow `--option-color`, so secondary text stays readable on the selected fill.
+  - **`Code` wrapping.** Long tokens wrap with `overflow-wrap: anywhere`.
+  - **`Avatar`.** The avatar does not shrink in a flex row.
+  - **`MeterStack`.** The root has `role="group"`. Name it with `aria-label` or `aria-labelledby`.
+  - **`Switch`.** `--switch-indicator-transition-delay` applies again.
+
+- 15fa842: A disabled control keeps its own look and is dimmed, instead of turning into the same gray plate that looked like an enabled secondary ghost button or a filled field.
+
+  - `@vega-ui/tokens-core` adds `--disabled-opacity` (`0.6`). Every disabled control and item reads it: AccordionTrigger, Button in every variant and appearance, Toggle, ToggleGroupToggle, TextField, TextArea, Select, Checkbox, CheckboxCard, Radio, Switch, Slider and its thumbs, SegmentedControl, TabsTab, Option, MenuItem, TreeItemLabel, GridItem, PinFieldSlot, FileFieldValue, WheelPicker columns and options, ColorArea, ColorSlider and ColorSwatchPickerItem. A checked Checkbox, an on Switch and a pressed Toggle stay recognizable while disabled. Set the variable on `:root`, a class or a parent to change the strength.
+  - A button with `aria-disabled` stays focusable and returns to full opacity while it shows the focus ring, so the ring is not dimmed.
+  - A disabled TextField, CheckboxCard, Slider or WheelPicker column sets `--disabled-opacity: 1` inside, so a disabled part in it, such as a password toggle, is not dimmed twice.
+  - Hover no longer changes the background of a disabled TextField, TextArea, Select, PinField slot or CheckboxCard.
+  - **Breaking:** `@vega-ui/theme-core` removes `--disable-text-color`, `--disable-background-color`, `--disable-label-text-color` and `--disable-border-color`. Use `opacity: var(--disabled-opacity)` for a custom disabled style, or `--label-tertiary` for muted text.
+
+- 399fd0d: Add motion tokens: `--ease-smooth` (critically damped), `--ease-spring` (a light overshoot), and `--ease-exit` easings, with `--duration-spring` and `--duration-exit`.
+
+### Patch Changes
+
+- 9752981: Remove `@font-face` rules for Montserrat that had no `src` and were ignored by browsers; the app loads the font itself
+
 ## 2.5.0
 
 ## 2.4.0

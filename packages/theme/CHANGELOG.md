@@ -1,5 +1,45 @@
 # @vega-ui/theme-core
 
+## 3.0.0
+
+### Major Changes
+
+- 15fa842: A disabled control keeps its own look and is dimmed, instead of turning into the same gray plate that looked like an enabled secondary ghost button or a filled field.
+
+  - `@vega-ui/tokens-core` adds `--disabled-opacity` (`0.6`). Every disabled control and item reads it: AccordionTrigger, Button in every variant and appearance, Toggle, ToggleGroupToggle, TextField, TextArea, Select, Checkbox, CheckboxCard, Radio, Switch, Slider and its thumbs, SegmentedControl, TabsTab, Option, MenuItem, TreeItemLabel, GridItem, PinFieldSlot, FileFieldValue, WheelPicker columns and options, ColorArea, ColorSlider and ColorSwatchPickerItem. A checked Checkbox, an on Switch and a pressed Toggle stay recognizable while disabled. Set the variable on `:root`, a class or a parent to change the strength.
+  - A button with `aria-disabled` stays focusable and returns to full opacity while it shows the focus ring, so the ring is not dimmed.
+  - A disabled TextField, CheckboxCard, Slider or WheelPicker column sets `--disabled-opacity: 1` inside, so a disabled part in it, such as a password toggle, is not dimmed twice.
+  - Hover no longer changes the background of a disabled TextField, TextArea, Select, PinField slot or CheckboxCard.
+  - **Breaking:** `@vega-ui/theme-core` removes `--disable-text-color`, `--disable-background-color`, `--disable-label-text-color` and `--disable-border-color`. Use `opacity: var(--disabled-opacity)` for a custom disabled style, or `--label-tertiary` for muted text.
+
+- 3e998c5: `--text-color-inverce` is renamed to `--text-color-inverse`.
+
+  Breaking: themes that set `--text-color-inverce` must set `--text-color-inverse` instead.
+
+### Minor Changes
+
+- 2cca41b: The floating surfaces are glass: `PopoverContent`, `MenuContent`, `SelectListbox`, `ComboboxListbox`, `TooltipContent` and `Toast` take the new `--surface-floating-base` (the popover moves to it from `--surface-primary`, the others from `--surface-secondary`), veiled to `--surface-floating-veil` (80%), and blur the content beneath with `--surface-floating-backdrop` (`blur(16px)`). All three are new theme tokens. In the light theme the base is `--surface-secondary`; in the dark theme it is solved from `--fills-tertiary` over `--background-color`, so over the page the glass has the color of a text field. With `prefers-reduced-transparency: reduce` the veil is 100%, the blur is off and the dark base is the field color itself. `DialogContent`, `DrawerContent` and `SheetContent` stay opaque. In the dark theme `--surface-shadow` is a light hairline edge with a soft shadow, so overlays keep a visible edge on dark pages; the light theme shadow is unchanged.
+- 9dcbb8e: New `Toast`, `ToastRegion` and `ToastClose`, with `createToastQueue` and `useToastContext`.
+
+  - `createToastQueue<Content>()` makes a queue you keep in a module of your own, with no provider: `add(content, { timeout })` shows a toast from anywhere, React or not, and returns its key, `close(key)` closes it. A toast without `timeout` stays until it is closed.
+  - `ToastRegion` shows the toasts of a queue as a named `role="region"` live region in the top layer, mounted before the first toast so the screen reader reads every one. It renders its children once per toast as a template that reads the toast with `useToastContext()`, shows the `limit` newest toasts (3 by default) and keeps the older ones waiting. `placement` puts them at the top or the bottom edge, at the start, centered or at the end (`top-end` by default), always centered on a narrow screen. Over an open modal `<dialog>`, `Dialog`, `Drawer` and `Sheet` included, the region moves into the dialog, so the toasts stay above it and the user can still press them.
+  - The timers pause while the pointer or the focus is on the toasts, while the window has no focus and while the tab is hidden, and run on with the time they had left.
+  - The toasts stack as a deck that expands while the pointer or the focus is on it. A swipe in one of the `swipeDirections` (by default toward the edge the toasts sit at and the nearer side edge, which follows a right-to-left page) closes a toast once it goes far or fast enough, and resists and springs back the other way; Escape closes the focused toast, and the focus moves to the next one, or back to where it was before the toasts once the last one closes.
+  - `Toast` is one toast, `role="status"` by default; pass `role="alert"` for an urgent one and name it with `aria-labelledby`. `ToastClose` closes its toast after your `onClick`, unless it calls `preventDefault`, and takes your own button with `asChild`, like an Undo that also dismisses.
+  - The styles move with springs and fall back to a fade with reduced motion. `--toast-inset`, `--toast-gap`, `--toast-peek`, `--toast-br-ratio`, `--toast-radius` and `--toast-shadow` on the region tune the look. The state is in `data-expanded` on the region and `data-index`, `data-front`, `data-status`, `data-swiping`, `data-swipe-direction` with `--toast-index`, `--toast-offset`, `--toast-height`, `--toast-front-height`, `--toast-swipe-x`, `--toast-swipe-y` and `--toast-release-duration` on each toast.
+  - `@vega-ui/widgets/toast` is the framework-free queue and widget behind them.
+  - `@vega-ui/core` adds `act.restoreFocus()`, which focuses again the element that had the focus before it entered the widget, `act.pauseTimer(name)` and `act.resumeTimer(name)`, which keep the time a timer has left, `act.awaitAnimationsAt(key)`, which answers `browser.animationEnd` with the `key` once the animations of an item have finished, `browser.inactive` and `browser.active` when the window loses or regains the focus or the tab is hidden or shown, and `stayOnTop(container, popover)`, which keeps a popover above the other top layer elements and moves its container into the topmost modal dialog and back.
+
+### Patch Changes
+
+- f04bcd0: Import `@vega-ui/tokens-core` once in the entry instead of in both `light.css` and `dark.css`
+- Updated dependencies [1064f43]
+- Updated dependencies [15fa842]
+- Updated dependencies [9752981]
+- Updated dependencies [399fd0d]
+- Updated dependencies [d5e1774]
+  - @vega-ui/tokens-core@3.0.0
+
 ## 2.5.0
 
 ### Patch Changes
