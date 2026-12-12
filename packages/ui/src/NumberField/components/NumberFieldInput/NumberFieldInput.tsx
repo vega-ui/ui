@@ -7,7 +7,7 @@ import { csx } from '@vega-ui/utils';
 import { useNumberFieldInternalContext } from '../../contexts';
 import { defaultTextOf, numberFieldWidget } from '@vega-ui/widgets/number-field';
 
-export type NumberFieldInputProps = Omit<TextFieldInputProps, 'value' | 'defaultValue'>
+export type NumberFieldInputProps = Omit<TextFieldInputProps, 'value' | 'defaultValue' | 'maxLength' | 'minLength'>
 
 /**
  * `NumberFieldInput` is the low-level input component used inside `NumberField`.

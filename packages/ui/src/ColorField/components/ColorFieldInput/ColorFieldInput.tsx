@@ -8,7 +8,7 @@ import { TextFieldInput, TextFieldInputProps } from '../../../TextField';
 import { useColorFieldContext } from '../../contexts';
 import { colorFieldWidget, defaultTextOf } from '@vega-ui/widgets/color-field';
 
-export type ColorFieldInputProps = Omit<TextFieldInputProps, 'value' | 'defaultValue'>
+export type ColorFieldInputProps = Omit<TextFieldInputProps, 'value' | 'defaultValue' | 'maxLength' | 'minLength'>
 
 /**
  * ColorFieldInput is the native text input of a `ColorField`, where the hex

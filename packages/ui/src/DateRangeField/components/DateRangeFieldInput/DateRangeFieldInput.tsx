@@ -6,7 +6,7 @@ import { TextFieldInput, TextFieldInputProps } from '../../../TextField';
 import { useDateRangeFieldContext } from '../../contexts';
 import { defaultTextOf, dateRangeFieldWidget } from '@vega-ui/widgets/date-range-field';
 
-export type DateRangeFieldInputProps = Omit<TextFieldInputProps, 'value' | 'defaultValue'>
+export type DateRangeFieldInputProps = Omit<TextFieldInputProps, 'value' | 'defaultValue' | 'maxLength' | 'minLength'>
 
 /**
  * DateRangeFieldInput — the text input component for DateRangeField that
