@@ -18,6 +18,7 @@
 <!-- AUTO-GENERATED:KEYBOARD:end -->
 
 - Standard text editing still happens through the native input.
+- On a touch screen the input asks for a number keyboard: `inputMode='decimal'`, with the decimal separator, while `maximumFractionDigits` is above 0, and `inputMode='numeric'` for whole numbers. Neither has a minus key on an iPhone, so for negative numbers pass `inputMode='text'` to `NumberFieldInput`.
 
 ## Focus Behavior
 

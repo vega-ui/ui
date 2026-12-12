@@ -121,9 +121,10 @@ export const numberFieldWidget = defineWidget({
 
   output: {
     root: numberFieldShape.part(
-      (state) => [state.touched, state.value, hasMin(state) ? state.options.min : undefined, hasMax(state) ? state.options.max : undefined] as const,
-      ([touched, value, min, max]) => ({
+      (state) => [state.touched, state.value, hasMin(state) ? state.options.min : undefined, hasMax(state) ? state.options.max : undefined, state.options.maximumFractionDigits > 0] as const,
+      ([touched, value, min, max, fractional]) => ({
         role: 'spinbutton',
+        inputMode: fractional ? 'decimal' : 'numeric',
         'aria-valuenow': Number.isFinite(value) ? value : undefined,
         'aria-valuemin': min,
         'aria-valuemax': max,
