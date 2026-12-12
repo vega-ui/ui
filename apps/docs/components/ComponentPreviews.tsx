@@ -1332,7 +1332,7 @@ export const PREVIEWS: Record<string, Preview> = {
           <Text id='preview-meter-stack-label' size={2} fontWeight={500}>Storage</Text>
           <Text size={2} className={styles.value}>46 of 64 GB</Text>
         </div>
-        <MeterStack value={46} max={64} aria-labelledby='preview-meter-stack-label'>
+        <MeterStack max={64} aria-labelledby='preview-meter-stack-label'>
           {STORAGE.map((item) => (
             <MeterStackSegment
               key={item.label}

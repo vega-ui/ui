@@ -11,7 +11,6 @@
 | `--meter-stack-height` | корень | высота дорожки |
 | `--meter-stack-br-ratio` | корень | коэффициент радиуса дорожки |
 | `--meter-stack-gap-ratio` | корень | промежуток между сегментами |
-| `--meter-stack-value` | корень | текущее итоговое значение |
 | `--meter-stack-min` | корень и сегменты | расчёт пропорциональной ширины |
 | `--meter-stack-max` | корень и сегменты | расчёт пропорциональной ширины |
 | `--meter-stack-segment-value` | сегмент | доля ширины сегмента |
@@ -45,7 +44,7 @@ import { CSSProperties } from 'react';
 
 export default function CustomBlueScale() {
   return (
-    <MeterStack value={0.85} max={1} aria-label='Traffic by region' size='lg'>
+    <MeterStack max={1} aria-label='Traffic by region' size='lg'>
       <MeterStackSegment value={0.4} aria-label='Europe' style={{ '--meter-stack-segment-color': 'var(--color-blue-accent-700)' } as CSSProperties} />
       <MeterStackSegment value={0.3} aria-label='North America' style={{ '--meter-stack-segment-color': 'var(--color-blue-accent-500)' } as CSSProperties} />
       <MeterStackSegment value={0.15} aria-label='Asia' style={{ '--meter-stack-segment-color': 'var(--color-blue-accent-300)' } as CSSProperties} />

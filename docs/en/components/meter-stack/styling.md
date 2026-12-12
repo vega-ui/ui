@@ -11,7 +11,6 @@
 | `--meter-stack-height` | root | track height |
 | `--meter-stack-br-ratio` | root | track radius ratio |
 | `--meter-stack-gap-ratio` | root | gap between segments |
-| `--meter-stack-value` | root | current aggregate value |
 | `--meter-stack-min` | root and segments | proportional width calculations |
 | `--meter-stack-max` | root and segments | proportional width calculations |
 | `--meter-stack-segment-value` | segment | segment width share |
@@ -45,7 +44,7 @@ import { CSSProperties } from 'react';
 
 export default function CustomBlueScale() {
   return (
-    <MeterStack value={0.85} max={1} aria-label='Traffic by region' size='lg'>
+    <MeterStack max={1} aria-label='Traffic by region' size='lg'>
       <MeterStackSegment value={0.4} aria-label='Europe' style={{ '--meter-stack-segment-color': 'var(--color-blue-accent-700)' } as CSSProperties} />
       <MeterStackSegment value={0.3} aria-label='North America' style={{ '--meter-stack-segment-color': 'var(--color-blue-accent-500)' } as CSSProperties} />
       <MeterStackSegment value={0.15} aria-label='Asia' style={{ '--meter-stack-segment-color': 'var(--color-blue-accent-300)' } as CSSProperties} />

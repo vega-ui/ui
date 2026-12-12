@@ -23,12 +23,6 @@ export interface MeterStackProps extends HTMLAttributes<HTMLDivElement> {
    * Default is 0.
    */
   min?: number
-
-  /**
-   * The current numeric value displayed by the meter.
-   * Required. Clamped between `min` and `max`.
-   */
-  value: number
 }
 
 /** MeterStack is a composite UI component used to display a meter segmented into parts, where each part represents a portion of the total. */
@@ -36,13 +30,12 @@ export const MeterStack: FC<MeterStackProps> = ({
   className,
   size = 'md',
   children,
-  value,
   max = 1,
   min = 0,
   style: cssStyles,
   ...props
 }) => {
-  const meterStyle = { ...cssStyles, '--meter-stack-value': value, '--meter-stack-min': min, '--meter-stack-max': max };
+  const meterStyle = { ...cssStyles, '--meter-stack-min': min, '--meter-stack-max': max };
 
   return (
     <MeterStackProvider min={min} max={max}>

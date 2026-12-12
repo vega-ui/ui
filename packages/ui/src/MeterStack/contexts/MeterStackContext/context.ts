@@ -7,7 +7,7 @@ export interface MeterStackContextState {
   max: number
 }
 
-export const [MeterStackProvider, useMeterStackContext] = createContext<MeterStackContextState>('ProgressContext', {
+export const [MeterStackProvider, useMeterStackContext] = createContext<MeterStackContextState>('MeterStackContext', {
   min: 0,
   max: 1,
 })
