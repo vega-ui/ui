@@ -30,12 +30,13 @@ export const NumberFieldIncrementButton: FC<NumberFieldIncrementProps & ButtonSh
 }) => {
   const { handle, disabled: _disabled, isMax, size } = useNumberFieldInternalContext()
   const readOnly = useSnapshot(handle, (state) => state.readOnly)
+  const inputDisabled = useSnapshot(handle, (state) => state.disabled)
   const mergedRef = useMergeRefs([handle.rootAt(INCREMENT), ref])
 
   return (
     <Button
       type={type}
-      disabled={(disabled ?? _disabled) || isMax || readOnly}
+      disabled={(disabled ?? _disabled) || isMax || readOnly || inputDisabled}
       size={size}
       variant='secondary'
       appearance='transparent'

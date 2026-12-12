@@ -211,6 +211,19 @@ describe('NumberField', () => {
       await expect.element(getDecrement(r)).toBeDisabled();
     });
 
+    it('disables the buttons of a disabled input, like a native number input', async () => {
+      const r = render(
+        <NumberField defaultValue={5}>
+          <NumberFieldDecrementButton square aria-label='Decrease' data-testid={TESTID_DECREMENT} />
+          <NumberFieldInput data-testid={TESTID_INPUT} disabled />
+          <NumberFieldIncrementButton square aria-label='Increase' data-testid={TESTID_INCREMENT} />
+        </NumberField>,
+      );
+
+      await expect.element(getIncrement(r)).toBeDisabled();
+      await expect.element(getDecrement(r)).toBeDisabled();
+    });
+
     it('does not submit the surrounding form on step button click', async () => {
       const onSubmit = vi.fn();
       const r = render(

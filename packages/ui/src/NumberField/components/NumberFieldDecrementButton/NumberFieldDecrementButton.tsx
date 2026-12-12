@@ -30,12 +30,13 @@ export const NumberFieldDecrementButton: FC<NumberFieldDecrementProps & ButtonSh
 }) => {
   const { handle, disabled: _disabled, isMin, size } = useNumberFieldInternalContext()
   const readOnly = useSnapshot(handle, (state) => state.readOnly)
+  const inputDisabled = useSnapshot(handle, (state) => state.disabled)
   const mergedRef = useMergeRefs([handle.rootAt(DECREMENT), ref])
 
   return (
     <Button
       type={type}
-      disabled={(disabled ?? _disabled) || isMin || readOnly}
+      disabled={(disabled ?? _disabled) || isMin || readOnly || inputDisabled}
       variant='secondary'
       appearance='transparent'
       size={size}

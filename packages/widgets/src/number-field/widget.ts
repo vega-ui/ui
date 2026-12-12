@@ -17,7 +17,7 @@ export const numberFieldShape = state({
   },
   owns: { value: controlled(NaN) },
   internal: { text: internal(''), pending: internal(undefined as PendingText | undefined), committed: internal(''), touched: internal(false) },
-  observes: { readOnly: matching(ROOT, '[readonly]'), inputFocused: matching(ROOT, ':focus') },
+  observes: { readOnly: matching(ROOT, '[readonly]'), disabled: matching(ROOT, ':disabled'), inputFocused: matching(ROOT, ':focus') },
   parts: [ROOT, INCREMENT, DECREMENT],
 })
 
@@ -76,7 +76,7 @@ const directionOf = (state: NumberFieldSnapshot, input: Input): 1 | -1 | undefin
 const onStepper = (input: Input) => input.part === INCREMENT || input.part === DECREMENT
 
 const targetOf = (state: NumberFieldSnapshot, input: Input) => {
-  if (state.readOnly) return undefined
+  if (state.readOnly || state.disabled) return undefined
   if (onStepper(input) && !input.is(pointer.press)) return undefined
   if (input.is(nav.first)) return hasMin(state) ? state.options.min : undefined
   if (input.is(nav.last)) return hasMax(state) ? state.options.max : undefined
