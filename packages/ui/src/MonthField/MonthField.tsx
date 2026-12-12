@@ -1,5 +1,5 @@
 import { FC } from 'react';
-import { useWidget, widgetEnvironment } from '../internals/widget';
+import { useWidget } from '../internals/widget';
 import { TextField, TextFieldProps } from '../TextField';
 import { MonthFieldProvider } from './contexts';
 import { CalendarSystem, gregorianCalendar } from '@vega-ui/i18n';
@@ -114,7 +114,7 @@ export const MonthField: FC<MonthFieldProps> = ({
   const today = useToday(_today)
   const min = parseISODate(_min) ? _min : undefined
   const max = parseISODate(_max) ? _max : undefined
-  const handle = useWidget(dateFieldWidget, { type: 'month', format, calendar, today, min, max, disabledDates: undefined, value, defaultValue, onChangeValue }, widgetEnvironment)
+  const handle = useWidget(dateFieldWidget, { type: 'month', format, calendar, today, min, max, disabledDates: undefined, value, defaultValue, onChangeValue })
 
   return (
     <MonthFieldProvider

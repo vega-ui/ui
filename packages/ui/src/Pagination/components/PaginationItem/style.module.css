@@ -4,7 +4,7 @@
     justify-content: center;
     min-inline-size: var(--pagination-link-size);
     list-style-type: none;
-    font-family: var(--default-font-family);
+    font-family: var(--font-family);
     font-size: var(--pagination-font-size);
     font-weight: 500;
     color: var(--pagination-color);

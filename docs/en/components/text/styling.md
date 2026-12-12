@@ -9,7 +9,7 @@
 | Variable | Used By | Purpose |
 | --- | --- | --- |
 | `--t-color` | root | local text-color override |
-| `--default-font-family` | root | body font family |
+| `--font-family` | root | body font family |
 | `--text-color` | root fallback | default readable text color |
 | `--text-font-size-1` ... `--text-font-size-11` | size scale | body size mapping |
 | `--line-height-1` ... `--line-height-11` | size scale | body line-height mapping |
@@ -21,7 +21,7 @@
 The root consumes:
 
 - `--t-color`, falling back to `--text-color`
-- `--default-font-family`
+- `--font-family`
 - size-specific font-size and line-height tokens
 
 ## State And Variant Interaction

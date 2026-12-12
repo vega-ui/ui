@@ -43,8 +43,6 @@ export const between = <Key>(collection: Collection<Key>, from: Key, to: Key): K
   return collection.order.slice(Math.min(start, end), Math.max(start, end) + 1).filter((key) => !collection.disabled.has(key))
 }
 
-export const selectable = <Key>(collection: Collection<Key>): Key[] => collection.order.filter((key) => !collection.disabled.has(key))
-
 export const findByLabel = <Key>(collection: Collection<Key>, text: string, from: Key | null, inclusive = false): Key | null => {
   const needle = text.toLowerCase()
   const start = has(collection, from) ? collection.index.get(from)! + (inclusive ? 0 : 1) : 0

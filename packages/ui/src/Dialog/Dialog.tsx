@@ -1,7 +1,7 @@
 'use client';
 
 import { FC, ReactNode } from 'react';
-import { useWidget, widgetEnvironment } from '../internals/widget';
+import { useWidget } from '../internals/widget';
 import { DialogProvider } from './contexts';
 import { modalDialogWidget } from '@vega-ui/widgets/modal-dialog';
 
@@ -37,7 +37,7 @@ export const Dialog: FC<DialogProps> = ({
   defaultOpen = false,
   children,
 }) => {
-  const handle = useWidget(modalDialogWidget, { open: controlledOpen, defaultOpen, onChangeOpen }, widgetEnvironment)
+  const handle = useWidget(modalDialogWidget, { open: controlledOpen, defaultOpen, onChangeOpen })
 
   return (
     <DialogProvider handle={handle}>

@@ -1,6 +1,6 @@
 import { controlled, defineWidget, keep, listening, pointer, state } from '@vega-ui/core'
 
-export const toggleShape = state({
+const toggleShape = state({
   options: {},
   owns: { pressed: controlled(false) },
 })

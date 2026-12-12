@@ -1,6 +1,6 @@
 import { FC, HTMLAttributes, PropsWithChildren, Ref } from 'react';
 import { useMergeRefs } from '@vega-ui/hooks';
-import { useOutput, useSnapshot, useWidget, widgetEnvironment } from '../internals/widget';
+import { useOutput, useSnapshot, useWidget } from '../internals/widget';
 import { csx } from '@vega-ui/utils';
 import { PageControlProvider } from './contexts';
 import { activeOf, PageControlEntry, pageControlWidget } from '@vega-ui/widgets/page-control';
@@ -53,7 +53,7 @@ export const PageControl: FC<PropsWithChildren<PageControlProps>> = ({
     onChangeActive: (index: number | null) => {
       if (index !== null) onChangeActive?.(index)
     },
-  }), widgetEnvironment)
+  }))
   const attrs = useOutput(handle, pageControlWidget.output.root)
   const rootRef = useMergeRefs([handle.root, ref])
   const current = useSnapshot(handle, activeOf)

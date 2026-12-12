@@ -449,7 +449,7 @@ export const contextMenuWidget = defineWidget({
   },
 })
 
-export const menuCheckboxShape = state({
+const menuCheckboxShape = state({
   options: {},
   owns: { checked: controlled(false) },
 })

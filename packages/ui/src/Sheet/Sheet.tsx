@@ -1,7 +1,7 @@
 'use client';
 
 import { FC, ReactNode } from 'react';
-import { useWidget, widgetEnvironment } from '../internals/widget';
+import { useWidget } from '../internals/widget';
 import { SheetProvider } from './contexts';
 import { sheetWidget } from '@vega-ui/widgets/sheet';
 
@@ -82,7 +82,7 @@ export const Sheet: FC<SheetProps> = ({
     activeSnapPoint: controlledActiveSnapPoint,
     defaultActiveSnapPoint: defaultSnapPoint,
     onChangeActiveSnapPoint: onChangeActiveSnapPoint as ((index: number | undefined) => void) | undefined,
-  }, widgetEnvironment)
+  })
 
   return (
     <SheetProvider handle={handle}>

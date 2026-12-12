@@ -2,7 +2,7 @@
 
 import { FC, HTMLAttributes, Ref } from 'react';
 import { useMergeRefs } from '@vega-ui/hooks';
-import { useOutput, useWidget, widgetEnvironment } from '../internals/widget';
+import { useOutput, useWidget } from '../internals/widget';
 import { Slot } from '../Slot';
 import { fileTargetWidget } from '@vega-ui/widgets/file-target';
 
@@ -69,7 +69,7 @@ export const FileTarget: FC<FileTargetProps> = ({ accept, multiple, disabled, on
     disabled: disabled ?? false,
     onAcceptFiles,
     onRejectFiles,
-  }, widgetEnvironment)
+  })
   const attrs = useOutput(handle, fileTargetWidget.output.root)
   const mergedRef = useMergeRefs([handle.root, ref])
   const Element = asChild ? Slot : 'div'

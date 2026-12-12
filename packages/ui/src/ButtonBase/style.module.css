@@ -14,7 +14,7 @@
     outline: none;
     cursor: pointer;
     -webkit-tap-highlight-color: transparent;
-    font-family: var(--default-font-family);
+    font-family: var(--font-family);
     text-decoration: none;
     font-weight: 500;
     transition: background-color var(--transition-fast-state-delay) ease-in-out,

@@ -12,7 +12,7 @@
 |---|---|
 | `@vega-ui/core` | Конвейер: состояние, входы, шаги, действия, вывод, экземпляр виджета, DOM-адаптер `connect`, фрагменты, `simulate` в `@vega-ui/core/test` |
 | `@vega-ui/widgets` | Виджеты компонентов, по точке входа на папку: `@vega-ui/widgets/listbox`, `@vega-ui/widgets/select`. Папка, общая для нескольких виджетов, как `mask` или `drag`, — сегмент, и она закрыта в `exports` |
-| `packages/ui/src/internals/widget` | React-адаптер: `useWidget`, `useOutput`, `useItem`, `usePart`, `useSnapshot` и диагностика |
+| `packages/ui/src/internals/widget` | React-адаптер: `useWidget`, `useOutput`, `useItem`, `usePart` и `useSnapshot` |
 
 ## Конвейер
 
@@ -346,7 +346,7 @@ widget.subscribe(listener)
 - `id` обязателен и приходит от фреймворка, как `useId` в React, поэтому сервер и клиент рендерят одинаковые id элементов.
 - Каждый dispatch — транзакция. Шаг, инвариант, селектор или коллекция, бросившие исключение, оставляют состояние как было, отбрасывают действия и сообщают в `onError`; `render` сохраняет последние отрисованные атрибуты.
 - Изменившееся собственное значение вызывает свой `onChangeX` один раз и держит новое значение до следующего `setOptions` с ответом родителя. Сам `setOptions` никогда не вызывает `onChangeX`: родитель задаёт опции во время рендера.
-- `onDispatch` получает каждую транзакцию как `{ input, answer, actions, before, after }` — трассу виджета. В пакете ui эти хуки идут через `diagnostics` в `internals/widget`; сама библиотека никогда не пишет в консоль.
+- `onDispatch` получает каждую транзакцию как `{ input, answer, actions, before, after }` — трассу виджета. Сама библиотека никогда не пишет в консоль.
 
 ### DOM-адаптер
 

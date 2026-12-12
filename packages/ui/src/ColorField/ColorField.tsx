@@ -2,7 +2,7 @@
 
 import { FC } from 'react';
 import { createInput } from '@vega-ui/core';
-import { useSnapshot, useWidget, widgetEnvironment } from '../internals/widget';
+import { useSnapshot, useWidget } from '../internals/widget';
 import { TextField, TextFieldProps } from '../TextField';
 import { ColorPickerProvider } from '../ColorPicker/contexts';
 import { colorWidget } from '@vega-ui/widgets/color';
@@ -71,7 +71,7 @@ export const ColorField: FC<ColorFieldProps> = ({
   children,
   ...props
 }) => {
-  const handle = useWidget(colorFieldWidget, { alpha, value, defaultValue, onChangeValue }, widgetEnvironment)
+  const handle = useWidget(colorFieldWidget, { alpha, value, defaultValue, onChangeValue })
   const current = useSnapshot(handle, colorFieldValueOf)
 
   const pick = (picked: string) => {
@@ -82,7 +82,7 @@ export const ColorField: FC<ColorFieldProps> = ({
     handle.send(createInput(COMMIT_PREVIEWED_COLOR))
   }
 
-  const color = useWidget(colorWidget, { alpha, colorSpace: 'limited-srgb', value: current, onChangeValue: pick, onCommitValue: commit }, widgetEnvironment)
+  const color = useWidget(colorWidget, { alpha, colorSpace: 'limited-srgb', value: current, onChangeValue: pick, onCommitValue: commit })
 
   return (
     <ColorFieldProvider handle={handle} disabled={disabled} readOnly={readOnly}>

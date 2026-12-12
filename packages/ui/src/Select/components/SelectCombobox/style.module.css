@@ -9,7 +9,7 @@
     user-select: none;
     cursor: pointer;
     border: none;
-    font-family: var(--default-font-family);
+    font-family: var(--font-family);
     box-sizing: border-box;
     height: var(--select-size);
     padding-inline: var(--spacing-10);

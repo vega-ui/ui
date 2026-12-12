@@ -2,7 +2,7 @@
 
 import { FC, InputHTMLAttributes, Ref } from 'react';
 import { useMergeRefs } from '@vega-ui/hooks';
-import { useWidget, widgetEnvironment } from '../../../internals/widget';
+import { useWidget } from '../../../internals/widget';
 import { VisuallyHidden } from '../../../VisuallyHidden';
 import { checkboxWidget, INPUT } from '@vega-ui/widgets/checkbox';
 
@@ -40,7 +40,7 @@ export interface CheckboxInputProps extends InputHTMLAttributes<HTMLInputElement
  */
 
 export const CheckboxInput: FC<CheckboxInputProps> = ({ ref, indeterminate, ...props }) => {
-  const handle = useWidget(checkboxWidget, { indeterminate }, widgetEnvironment)
+  const handle = useWidget(checkboxWidget, { indeterminate })
   const mergedRef = useMergeRefs([handle.rootAt(INPUT, checkboxWidget.output.input), ref])
 
   return (

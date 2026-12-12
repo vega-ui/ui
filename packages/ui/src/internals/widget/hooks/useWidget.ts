@@ -30,7 +30,7 @@ import { mergeProps } from '@vega-ui/utils'
 
 type Props = Record<string, unknown>
 
-export interface Listeners {
+interface Listeners {
   onKeyDown(event: KeyboardEvent): void
   onClick(event: MouseEvent): void
   onContextMenu(event: MouseEvent): void
@@ -88,16 +88,16 @@ const PROPS: Record<PropEvent, keyof Listeners> = {
   paste: 'onPaste',
 }
 
-export interface UseWidgetOptions<WidgetShape extends AnyShape, Data> extends Omit<WidgetEnvironment, 'id' | 'onError'> {
+interface UseWidgetOptions<WidgetShape extends AnyShape, Data> extends Omit<WidgetEnvironment, 'id' | 'onError'> {
   readonly elements?: ElementRegistry<KeyOf<WidgetShape>, Data>
   readonly onError?: (error: unknown, source?: Input | Action) => void
 }
 
-export interface HandleOptions<WidgetShape extends AnyShape, Data> extends UseWidgetOptions<WidgetShape, Data> {
+interface HandleOptions<WidgetShape extends AnyShape, Data> extends UseWidgetOptions<WidgetShape, Data> {
   readonly id: string
 }
 
-export type WidgetOptions<WidgetShape extends AnyShape, Data> = OptionsOf<WidgetShape> | ((entries: readonly Entry<KeyOf<WidgetShape>, Data>[]) => OptionsOf<WidgetShape>)
+type WidgetOptions<WidgetShape extends AnyShape, Data> = OptionsOf<WidgetShape> | ((entries: readonly Entry<KeyOf<WidgetShape>, Data>[]) => OptionsOf<WidgetShape>)
 
 export interface WidgetHandle<WidgetShape extends AnyShape, Data = undefined> {
   readonly instance: WidgetInstance<WidgetShape>

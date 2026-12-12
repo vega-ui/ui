@@ -12,7 +12,7 @@ The component inherits the `Text` token model, including:
 
 | Variable | Used By | Purpose |
 | --- | --- | --- |
-| `--default-font-family` | `Text` foundation | base label font family |
+| `--font-family` | `Text` foundation | base label font family |
 | `--text-color` | inherited text color | readable label color |
 | `--text-font-size-*` | size scale | label size mapping |
 | `--line-height-*` | size scale | label line-height mapping |

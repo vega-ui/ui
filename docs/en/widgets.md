@@ -12,7 +12,7 @@ The widget is plain TypeScript with no React and no DOM. It runs and is tested i
 |---|---|
 | `@vega-ui/core` | The pipeline: state, inputs, steps, actions, output, the widget instance, the DOM adapter `connect`, the fragments, `simulate` in `@vega-ui/core/test` |
 | `@vega-ui/widgets` | The widgets of the components, one entry point per folder: `@vega-ui/widgets/listbox`, `@vega-ui/widgets/select`. A folder shared by several widgets, like `mask` or `drag`, is a segment and is closed in `exports` |
-| `packages/ui/src/internals/widget` | The React adapter: `useWidget`, `useOutput`, `useItem`, `usePart`, `useSnapshot` and the diagnostics |
+| `packages/ui/src/internals/widget` | The React adapter: `useWidget`, `useOutput`, `useItem`, `usePart` and `useSnapshot` |
 
 ## The Pipeline
 
@@ -346,7 +346,7 @@ widget.subscribe(listener)
 - `id` is required and comes from the framework, like `useId` in React, so the server and the client render the same element ids.
 - Every dispatch is a transaction. A step, an invariant, a selector or the collection that throws leaves the state as it was, drops the actions and reports to `onError`; `render` keeps the attributes it rendered last.
 - A changed owned value calls its `onChangeX` once and keeps the new value until the next `setOptions` brings the parent's answer. `setOptions` itself never calls `onChangeX`: the parent sets options while it renders.
-- `onDispatch` receives every transaction as `{ input, answer, actions, before, after }`, the trace of the widget. In the ui package these hooks go through `diagnostics` in `internals/widget`; the library itself never writes to the console.
+- `onDispatch` receives every transaction as `{ input, answer, actions, before, after }`, the trace of the widget. The library itself never writes to the console.
 
 ### The DOM Adapter
 

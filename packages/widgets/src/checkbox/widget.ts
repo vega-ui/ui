@@ -2,7 +2,7 @@ import { defineWidget, state } from '@vega-ui/core'
 
 export const INPUT = 'input'
 
-export const checkboxShape = state({
+const checkboxShape = state({
   options: { indeterminate: undefined as boolean | undefined },
   owns: {},
   parts: [INPUT],

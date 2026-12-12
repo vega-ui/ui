@@ -3,7 +3,7 @@ import { ButtonHTMLAttributes, FC, Ref } from 'react';
 import { useMergeRefs } from '@vega-ui/hooks';
 import { csx } from '@vega-ui/utils';
 import { menuCheckboxWidget } from '@vega-ui/widgets/menu';
-import { useOutput, useWidget, widgetEnvironment } from '../../../internals/widget';
+import { useOutput, useWidget } from '../../../internals/widget';
 import { useMenuItem } from '../../hooks';
 import style from '../MenuItem/style.module.css'
 
@@ -59,7 +59,7 @@ export const MenuCheckboxItem: FC<MenuCheckboxItemProps> = ({
   ...props
 }) => {
   const { handle, size, register, attrs, onClick } = useMenuItem('checkbox', disabled, label, _onClick, { keepOpen })
-  const check = useWidget(menuCheckboxWidget, { checked, defaultChecked, onChangeChecked }, widgetEnvironment)
+  const check = useWidget(menuCheckboxWidget, { checked, defaultChecked, onChangeChecked })
   const checkAttrs = useOutput(check, menuCheckboxWidget.output.item)
   const itemRef = useMergeRefs([check.root, register, ref])
 

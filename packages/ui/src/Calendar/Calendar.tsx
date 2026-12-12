@@ -1,7 +1,7 @@
 import { HTMLAttributes, useId, useMemo, useState } from 'react';
 import { createInput } from '@vega-ui/core';
 import { useEventCallback } from '@vega-ui/hooks';
-import { useSnapshot, useWidget, widgetEnvironment } from '../internals/widget';
+import { useSnapshot, useWidget } from '../internals/widget';
 import { parseISODate, sanitizeISODates, createKeyMatcher, csx } from '@vega-ui/utils';
 import { CalendarSystem, getCalendarMonthStart, getCalendarYearStart, gregorianCalendar } from '@vega-ui/i18n';
 import { DayPickerProps } from '../DayPicker';
@@ -257,7 +257,7 @@ export const Calendar = <SelectionMode extends CalendarSelection = 'single'>({
     onChangeFocusedDate: (date: string | undefined) => {
       if (date !== undefined) onChangeFocusedDate?.(date)
     },
-  }, widgetEnvironment)
+  })
 
   const view = useSnapshot(handle, widget.viewOf)
   const focused = useSnapshot(handle, widget.focusedOf)

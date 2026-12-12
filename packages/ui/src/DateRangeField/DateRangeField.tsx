@@ -1,5 +1,5 @@
 import { FC } from 'react';
-import { useWidget, widgetEnvironment } from '../internals/widget';
+import { useWidget } from '../internals/widget';
 import { TextField, TextFieldProps } from '../TextField';
 import { DateRangeFieldProvider } from './contexts';
 import { CalendarDatesDisabled } from '../Calendar';
@@ -154,7 +154,7 @@ export const DateRangeField: FC<DateRangeFieldProps> = ({
     value,
     defaultValue,
     onChangeValue,
-  }, widgetEnvironment)
+  })
 
   return (
     <DateRangeFieldProvider

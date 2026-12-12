@@ -66,11 +66,11 @@ import '@vega-ui/react/style.css';
 
 ```css
 :root {
-  --default-font-family: Inter, system-ui, sans-serif;
+  --font-family: Inter, system-ui, sans-serif;
 }
 ```
 
-Заголовки следуют `--default-font-family`. Код использует `--code-font-family`.
+Заголовки следуют `--font-family`. Код использует `--code-font-family`.
 
 ## Первый компонент
 

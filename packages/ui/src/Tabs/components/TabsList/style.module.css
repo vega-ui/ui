@@ -54,12 +54,6 @@
     height: calc(anchor-size(height) - var(--spacing-6));
 }
 
-@supports not (anchor-name: --tabs-selected) {
-    .list::after {
-        display: none;
-    }
-}
-
 @media (prefers-reduced-motion: reduce) {
     .list::after {
         display: none;

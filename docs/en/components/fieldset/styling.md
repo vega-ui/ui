@@ -13,7 +13,6 @@ The component primarily consumes shared system tokens:
 | Variable | Used By | Purpose |
 | --- | --- | --- |
 | `--border-color` | `Fieldset` | outlined group border |
-| `--label-secondary` | `Fieldset` descendant `.sublegend` | muted supporting legend text |
 | `--radius-4` | `Fieldset` | base border radius |
 | `--radius-5` | `Fieldset[data-appearance='outlined']` | outlined appearance radius |
 | `--spacing-6` | root and transparent legend | vertical spacing between grouped elements and below the legend |
@@ -27,7 +26,7 @@ The component primarily consumes shared system tokens:
 
 ### Header
 
-`FieldsetHeader` is a flex column with bottom spacing before grouped controls.
+`FieldsetHeader` renders a plain `<header>` without styles of its own.
 
 ### Legend
 

@@ -28,7 +28,7 @@
     display: inline-flex;
     justify-content: center;
     gap: var(--spacing-2);
-    font-family: var(--default-font-family);
+    font-family: var(--font-family);
     font-size: var(--text-font-size-3);
     font-variant-numeric: tabular-nums;
     color: var(--text-color);

@@ -6,7 +6,7 @@ import { useMergeRefs } from '@vega-ui/hooks';
 import { ListboxEntry, ListboxValue } from '@vega-ui/widgets/listbox';
 import { ComboboxAutocomplete, comboboxWidget } from '@vega-ui/widgets/combobox';
 import styles from './style.module.css';
-import { useWidget, widgetEnvironment } from '../internals/widget';
+import { useWidget } from '../internals/widget';
 import { anchorNameOf } from '../internals/anchor';
 import { ListboxProvider } from '../Listbox/contexts';
 import { ComboboxProvider } from './contexts';
@@ -108,7 +108,7 @@ export const Combobox = <Value extends string | number>({
     open,
     defaultOpen,
     onChangeOpen,
-  }), widgetEnvironment)
+  }))
   const mergedRef = useMergeRefs([handle.root, ref])
   const anchorName = anchorNameOf(useId())
 

@@ -12,7 +12,7 @@
     transition: outline-color var(--transition-state-delay) ease,
                 background-color var(--transition-state-delay) ease;
     will-change: outline-color;
-    font-family: var(--default-font-family);
+    font-family: var(--font-family);
     background-color: var(--fills-tertiary);
     color: var(--text-color);
     cursor: text;

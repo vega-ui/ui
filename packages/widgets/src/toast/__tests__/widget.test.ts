@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest'
-import { act, browser, createInput, focus, key, lifecycle, measure, pointer, timer } from '@vega-ui/core'
+import { act, browser, focus, key, lifecycle, measure, pointer, timer } from '@vega-ui/core'
 import { simulate } from '@vega-ui/core/test'
 import { QueuedToast } from '../queue'
-import { CLOSE, CLOSE_TOAST, renderedOf, toastRegionWidget } from '../widget'
+import { CLOSE, renderedOf, toastRegionWidget } from '../widget'
 
 type ToastRegionOptions = Parameters<typeof simulate<typeof toastRegionWidget.shape>>[1]
 
@@ -78,7 +78,7 @@ describe('Critical User Paths', () => {
   it('closes the toast of a close button and the focused toast on Escape', () => {
     const region = simulateRegion()
 
-    region.send(createInput(CLOSE_TOAST, { key: 'b' }))
+    region.send(pointer.press, { key: 'b', part: CLOSE })
     expect(region.actions).toContainEqual(act.emit('close', 'b'))
 
     region.send(key.escape, { key: 'a' })
@@ -183,7 +183,7 @@ describe('Edge Cases', () => {
   it('keeps a closed toast rendered in its place until its exit animation ends, and its place until the page removes it', () => {
     const region = simulateRegion()
 
-    region.send(createInput(CLOSE_TOAST, { key: 'b' }))
+    region.send(pointer.press, { key: 'b', part: CLOSE })
     region.setOptions(options({ toasts: toastsOf('c', 'a') }))
     expect(renderedOf(region.state).map((entry) => entry.toast.key)).toEqual(['c', 'b', 'a'])
     expect(liveOf(region, 'b')).toMatchObject({ 'data-status': 'close', 'data-index': '1' })
@@ -222,21 +222,21 @@ describe('Edge Cases', () => {
   it('moves the focus into the next toast when the focused one closes', () => {
     const region = simulateRegion()
 
-    region.send(focus.enter, { key: 'b' }).send(createInput(CLOSE_TOAST, { key: 'b' }))
+    region.send(focus.enter, { key: 'b' }).send(pointer.press, { key: 'b', part: CLOSE })
     expect(region.actions).toContainEqual(act.focusInside('a', 'first'))
   })
 
   it('gives the focus back to where it was before the toasts once the last focused toast closes', () => {
     const region = simulateRegion({ toasts: toastsOf('a') })
 
-    region.send(focus.enter, { key: 'a' }).send(createInput(CLOSE_TOAST, { key: 'a' }))
+    region.send(focus.enter, { key: 'a' }).send(pointer.press, { key: 'a', part: CLOSE })
     expect(region.actions).toContainEqual(act.restoreFocus())
   })
 
   it('stacks new toasts after the last focused toast closed with nowhere to give the focus back', () => {
     const region = simulateRegion({ toasts: toastsOf('a') })
 
-    region.send(focus.enter, { key: 'a' }).send(createInput(CLOSE_TOAST, { key: 'a' }))
+    region.send(focus.enter, { key: 'a' }).send(pointer.press, { key: 'a', part: CLOSE })
     region.setOptions(options({ toasts: toastsOf('b') }))
 
     expect(toastRegionWidget.output.root.render(toastRegionWidget.output.root.select(region.state, undefined as never))).toMatchObject({ 'data-expanded': undefined })
@@ -276,7 +276,7 @@ describe('Performance', () => {
   it('forgets the size of a toast once it is gone', () => {
     const region = simulateRegion().send(measure.done, sized('c', 'b', 'a'))
 
-    region.send(createInput(CLOSE_TOAST, { key: 'b' }))
+    region.send(pointer.press, { key: 'b', part: CLOSE })
     region.send(browser.animationEnd, { key: 'b' })
     region.setOptions(options({ toasts: toastsOf('c', 'a') }))
 

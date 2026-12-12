@@ -39,11 +39,7 @@
     --line-height-10: 3.5rem;
     --line-height-11: 5rem;
 
-    --default-font-family: Montserrat, Arial, sans-serif;
-    --default-font-size: var(--font-size-3);
-    --default-font-style: normal;
-    --default-font-weight: 400;
-    --default-line-height: 1.5;
+    --font-family: Montserrat, Arial, sans-serif;
 
     /* Text */
 
@@ -64,11 +60,8 @@
 
     /* Heading */
 
-    --heading-font-family: var(--default-font-family);
-    --heading-font-size-adjust: 1;
-    --heading-font-style: normal;
+    --heading-font-family: var(--font-family);
     --heading-font-weight: 500;
-    --heading-letter-spacing: 0em;
 
     --heading-line-height-1: 1.25rem;
     --heading-line-height-2: 1.5rem;

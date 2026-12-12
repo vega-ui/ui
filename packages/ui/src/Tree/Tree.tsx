@@ -4,7 +4,7 @@ import { HTMLAttributes, Ref } from 'react';
 import { csx } from '@vega-ui/utils';
 import { useMergeRefs } from '@vega-ui/hooks';
 import { TreeEntry, TreeSelected, TreeSelection, treeWidget } from '@vega-ui/widgets/tree';
-import { useOutput, useWidget, widgetEnvironment } from '../internals/widget';
+import { useOutput, useWidget } from '../internals/widget';
 import { TreeProvider } from './contexts';
 import { TreeSize, TreeValue } from './types';
 import style from './style.module.css';
@@ -103,7 +103,7 @@ export const Tree = <Multiple extends boolean = false>({
     value,
     defaultValue,
     onChangeValue: onChangeValue as ((value: TreeSelected) => void) | undefined,
-  }), widgetEnvironment)
+  }))
   const attrs = useOutput(handle, treeWidget.output.root)
   const rootRef = useMergeRefs([handle.root, ref])
 

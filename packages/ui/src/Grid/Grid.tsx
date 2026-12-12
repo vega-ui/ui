@@ -1,7 +1,7 @@
 import { HTMLAttributes, PropsWithChildren, Ref, useImperativeHandle, useState } from 'react';
 import { createInput } from '@vega-ui/core';
 import { useMergeRefs } from '@vega-ui/hooks';
-import { useOutput, useWidget, widgetEnvironment } from '../internals/widget';
+import { useOutput, useWidget } from '../internals/widget';
 import { csx } from '@vega-ui/utils';
 import {
   GridKey,
@@ -205,7 +205,7 @@ export const Grid = <Key extends GridKey = GridKey, SelectionMode extends GridSe
     value,
     defaultValue,
     onChangeValue: onChangeValue as ((value: GridValue<Key>) => void) | undefined,
-  }), widgetEnvironment)
+  }))
 
   useImperativeHandle(apiRef, () => ({ focus: (key?: Key) => void handle.send(createInput(FOCUS, { key })) }), [handle])
 

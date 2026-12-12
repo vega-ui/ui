@@ -1,5 +1,5 @@
 import { FC } from 'react';
-import { useWidget, widgetEnvironment } from '../internals/widget';
+import { useWidget } from '../internals/widget';
 import { TextField, TextFieldProps } from '../TextField';
 import { TimeFieldProvider } from './contexts';
 import { timeFieldWidget } from '@vega-ui/widgets/time-field';
@@ -99,7 +99,7 @@ export const TimeField: FC<TimeFieldProps> = ({
   onChangeValue,
   ...props
 }) => {
-  const handle = useWidget(timeFieldWidget, { format, min, max, step, value, defaultValue, onChangeValue }, widgetEnvironment)
+  const handle = useWidget(timeFieldWidget, { format, min, max, step, value, defaultValue, onChangeValue })
 
   return (
     <TimeFieldProvider handle={handle} disabled={disabled} readOnly={readOnly}>

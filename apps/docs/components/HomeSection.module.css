@@ -124,7 +124,7 @@
 
 .readoutLabel {
     color: var(--site-muted);
-    font-family: var(--default-font-family);
+    font-family: var(--font-family);
     font-size: var(--site-footnote-size);
     line-height: var(--site-footnote-leading);
     font-weight: 600;

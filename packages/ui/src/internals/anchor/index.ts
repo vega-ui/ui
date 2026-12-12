@@ -1,1 +1,1 @@
-export { anchorNameOf, type Placement, type Side } from './lib/placement'
+export { anchorNameOf, type Placement } from './lib/placement'

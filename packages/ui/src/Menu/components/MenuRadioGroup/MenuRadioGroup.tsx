@@ -3,7 +3,7 @@ import { FC, HTMLAttributes, Ref } from 'react';
 import { useMergeRefs } from '@vega-ui/hooks';
 import { csx } from '@vega-ui/utils';
 import { MenuRadioEntry, menuRadioGroupWidget } from '@vega-ui/widgets/menu';
-import { useOutput, useWidget, widgetEnvironment } from '../../../internals/widget';
+import { useOutput, useWidget } from '../../../internals/widget';
 import { MenuRadioGroupProvider } from '../../contexts';
 import style from '../MenuGroup/style.module.css'
 
@@ -45,7 +45,7 @@ export const MenuRadioGroup: FC<MenuRadioGroupProps> = ({
     onChangeValue: (next: string | null) => {
       if (next !== null) onChangeValue?.(next)
     },
-  }), widgetEnvironment)
+  }))
   const attrs = useOutput(handle, menuRadioGroupWidget.output.group)
   const groupRef = useMergeRefs([handle.root, ref])
 

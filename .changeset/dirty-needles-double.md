@@ -10,7 +10,6 @@ The component no longer mirrors the value in React state and no longer measures 
 - programmatic selection (`input.checked = true`, `form.reset()`) moves the indicator without any events
 - the indicator follows layout changes (resize, font loading, label changes) without JS
 - several controls on one page keep independent indicators
-- without anchor positioning support the checked segment paints its own background instead of the sliding indicator
 - Firefox moves the indicator without the slide animation
 
 Breaking:

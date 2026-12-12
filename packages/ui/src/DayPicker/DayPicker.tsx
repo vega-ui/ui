@@ -1,7 +1,7 @@
 import { PropsWithChildren, Ref, useCallback, useImperativeHandle, useMemo, useState } from 'react';
 import { createInput } from '@vega-ui/core';
 import { useMergeRefs } from '@vega-ui/hooks';
-import { useOutput, useWidget, useSnapshot, widgetEnvironment } from '../internals/widget';
+import { useOutput, useWidget, useSnapshot } from '../internals/widget';
 import { csx, parseISODate } from '@vega-ui/utils';
 import { addISODays, CalendarSystem, DAYS_IN_WEEK, getCalendarMonthStart, getFirstDayOfWeek, getISOWeekStart, gregorianCalendar } from '@vega-ui/i18n';
 import { GridKeys, GridItemSize, GridItemVariant, GridProps, GridApiRef, GridSelection } from '../Grid';
@@ -201,7 +201,7 @@ export const DayPicker = <SelectionMode extends GridSelection = 'single'>({
     weekStartsOn,
     today,
     autoFocus,
-  }), widgetEnvironment)
+  }))
 
   useImperativeHandle(apiRef, () => ({ focus: (date?: string) => void handle.send(createInput(FOCUS, { key: date })) }), [handle])
 

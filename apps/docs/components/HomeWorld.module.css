@@ -15,7 +15,7 @@
 
 .shown {
     color: var(--site-text);
-    font-family: var(--default-font-family);
+    font-family: var(--font-family);
     text-align: end;
 }
 

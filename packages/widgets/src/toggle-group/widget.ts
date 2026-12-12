@@ -29,7 +29,7 @@ const pressedValues = (state: ToggleGroupSnapshot): readonly string[] => {
   return []
 }
 
-export const isPressed = (state: ToggleGroupSnapshot, key: string) => pressedValues(state).includes(key)
+const isPressed = (state: ToggleGroupSnapshot, key: string) => pressedValues(state).includes(key)
 
 const tabStopOf = (state: ToggleGroupSnapshot) => {
   if (state.active !== null && collection.isNavigable(state.collection, state.active)) return state.active

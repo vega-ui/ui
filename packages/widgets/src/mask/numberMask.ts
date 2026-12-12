@@ -49,7 +49,7 @@ const joined = ({ minus, integer, separator, fraction }: NumberParts) => `${minu
 /**
  * Reads the number a masked text shows, `NaN` when it shows none.
  */
-export const parseMaskedNumber = (value: string) => {
+const parseMaskedNumber = (value: string) => {
   const unmasked = value.replace(/\.(?!\d)/g, '').replace(/[^\d.]/g, '')
   if (!unmasked) return NaN
 

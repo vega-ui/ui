@@ -66,11 +66,11 @@ Load Montserrat in the app, or set your own stack:
 
 ```css
 :root {
-  --default-font-family: Inter, system-ui, sans-serif;
+  --font-family: Inter, system-ui, sans-serif;
 }
 ```
 
-Headings follow `--default-font-family`. Code uses `--code-font-family`.
+Headings follow `--font-family`. Code uses `--code-font-family`.
 
 ## First Component
 

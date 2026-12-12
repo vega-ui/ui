@@ -23,7 +23,7 @@ const IndexedSnapScrollerContent: FC<IndexedSnapScrollerContentProps> = ({ style
         borderRadius: 12,
         fontSize: 24,
         color: 'var(--color-blue-accent-700)',
-        fontFamily: 'var(--default-font-family)',
+        fontFamily: 'var(--font-family)',
         ...style,
       }}
     >

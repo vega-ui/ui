@@ -1,6 +1,6 @@
 'use client';
 import { FC, ReactNode } from 'react';
-import { useWidget, widgetEnvironment } from '../internals/widget';
+import { useWidget } from '../internals/widget';
 import { CollapsibleProvider } from './contexts';
 import { collapsibleWidget } from '@vega-ui/widgets/collapsible';
 
@@ -43,7 +43,7 @@ export const Collapsible: FC<CollapsibleProps> = ({
   onChangeHidden,
   children
 }) => {
-  const handle = useWidget(collapsibleWidget, { open, defaultOpen, onChangeOpen, onChangeHidden }, widgetEnvironment)
+  const handle = useWidget(collapsibleWidget, { open, defaultOpen, onChangeOpen, onChangeHidden })
 
   return (
     <CollapsibleProvider handle={handle}>

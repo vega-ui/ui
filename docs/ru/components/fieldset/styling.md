@@ -13,7 +13,6 @@
 | Переменная | Где используется | Назначение |
 | --- | --- | --- |
 | `--border-color` | `Fieldset` | рамка группы в варианте outlined |
-| `--label-secondary` | потомок `.sublegend` внутри `Fieldset` | приглушённый вспомогательный текст legend |
 | `--radius-4` | `Fieldset` | базовый радиус скругления |
 | `--radius-5` | `Fieldset[data-appearance='outlined']` | радиус для внешнего вида outlined |
 | `--spacing-6` | корень и legend без рамки | вертикальный отступ между элементами группы и под legend |
@@ -27,7 +26,7 @@
 
 ### Заголовок
 
-`FieldsetHeader` — flex-колонка с нижним отступом перед сгруппированными элементами.
+`FieldsetHeader` рендерит обычный `<header>` без своих стилей.
 
 ### Legend
 

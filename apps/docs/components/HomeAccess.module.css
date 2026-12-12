@@ -30,7 +30,7 @@
 
 .speech {
     color: var(--site-text);
-    font-family: var(--default-font-family);
+    font-family: var(--font-family);
     font-size: var(--site-headline-size);
     line-height: var(--site-headline-leading);
     font-weight: 600;
@@ -39,7 +39,7 @@
 
 .hint {
     color: var(--site-faint);
-    font-family: var(--default-font-family);
+    font-family: var(--font-family);
 }
 
 @keyframes speech {

@@ -1,7 +1,7 @@
 'use client';
 
 import { FC, ReactNode } from 'react';
-import { useWidget, widgetEnvironment } from '../internals/widget';
+import { useWidget } from '../internals/widget';
 import { DrawerProvider } from './contexts';
 import { DrawerPosition } from './types';
 import { drawerWidget } from '@vega-ui/widgets/drawer';
@@ -45,7 +45,7 @@ export const Drawer: FC<DrawerProps> = ({
   onChangeOpen,
   children,
 }) => {
-  const handle = useWidget(drawerWidget, { position, open: controlledOpen, defaultOpen, onChangeOpen }, widgetEnvironment)
+  const handle = useWidget(drawerWidget, { position, open: controlledOpen, defaultOpen, onChangeOpen })
 
   return (
     <DrawerProvider handle={handle} position={position}>
