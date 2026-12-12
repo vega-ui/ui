@@ -20,7 +20,7 @@ There are no dedicated `--breadcrumb-*` public variables. The links take their c
 
 ### `Breadcrumb`
 
-The `<nav>` sets the font, and the text size from `size` through `data-size`: the `caption` style for `xs`, `body-sm` for `sm`, `body` for `md` and `body-lg` for `lg` and `xl`, size and line height only.
+The `<nav>` sets the font, and the text size from `size` through `data-size`: the `--control-<size>-font-size` and `--control-<size>-line-height` tokens of the theme, the same text as the controls of that size, so a trail next to a button or a field lines up with its text.
 
 ### `BreadcrumbList`
 
@@ -64,7 +64,7 @@ import './examples.css';
 
 export default function CustomSeparator() {
   return (
-    <Breadcrumb aria-label='Breadcrumb' size='xs' className='breadcrumbStrongCurrent'>
+    <Breadcrumb aria-label='Breadcrumb' size='sm' className='breadcrumbStrongCurrent'>
       <BreadcrumbList>
         <BreadcrumbItem><BreadcrumbLink href='#settings'>Settings</BreadcrumbLink></BreadcrumbItem>
         <BreadcrumbSeparator>/</BreadcrumbSeparator>

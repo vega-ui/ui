@@ -203,7 +203,7 @@ export default function Recipe() {
 
 ## Variants
 
-- Size: `xs`, `sm`, `md`, `lg` or `xl`, `md` by default; it sets the text size, and a separator glyph sized in `em` follows it
+- Size: `sm`, `md` or `lg`, `md` by default; it sets the text size, and a separator glyph sized in `em` follows it
 - First level: text, or an icon with its own `aria-label` and a `Tooltip`
 - Current page: `current` on `BreadcrumbLink` sets `aria-current='page'` and keeps the link without an underline on hover
 - Separator: any glyph you pass, such as a chevron icon or `/`

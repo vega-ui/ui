@@ -27,7 +27,7 @@ const meta = {
   argTypes: {
     size: {
       control: 'radio',
-      options: ['xs', 'sm', 'md', 'lg', 'xl'] as BreadcrumbProps['size'][],
+      options: ['sm', 'md', 'lg'] as BreadcrumbProps['size'][],
     },
   },
   args: {
@@ -49,7 +49,7 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-const sizes: BreadcrumbProps['size'][] = ['xs', 'sm', 'md', 'lg', 'xl'];
+const sizes: BreadcrumbProps['size'][] = ['sm', 'md', 'lg'];
 
 export const Playground: Story = {};
 

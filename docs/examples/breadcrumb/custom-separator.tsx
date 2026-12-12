@@ -9,7 +9,7 @@ import './examples.css';
 
 export default function CustomSeparator() {
   return (
-    <Breadcrumb aria-label='Breadcrumb' size='xs' className='breadcrumbStrongCurrent'>
+    <Breadcrumb aria-label='Breadcrumb' size='sm' className='breadcrumbStrongCurrent'>
       <BreadcrumbList>
         <BreadcrumbItem><BreadcrumbLink href='#settings'>Settings</BreadcrumbLink></BreadcrumbItem>
         <BreadcrumbSeparator>/</BreadcrumbSeparator>

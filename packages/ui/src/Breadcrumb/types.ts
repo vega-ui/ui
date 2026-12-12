@@ -1,1 +1,1 @@
-export type BreadcrumbSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl'
+export type BreadcrumbSize = 'sm' | 'md' | 'lg'

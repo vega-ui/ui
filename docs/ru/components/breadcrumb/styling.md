@@ -20,7 +20,7 @@
 
 ### `Breadcrumb`
 
-`<nav>` задаёт шрифт, а размер текста — по `size` через `data-size`: стиль `caption` для `xs`, `body-sm` для `sm`, `body` для `md` и `body-lg` для `lg` и `xl`, только размер и межстрочный интервал.
+`<nav>` задаёт шрифт, а размер текста — по `size` через `data-size`: токены темы `--control-<size>-font-size` и `--control-<size>-line-height`, тот же текст, что у контролов этого размера, поэтому крошки рядом с кнопкой или полем совпадают с ними по тексту.
 
 ### `BreadcrumbList`
 
@@ -64,7 +64,7 @@ import './examples.css';
 
 export default function CustomSeparator() {
   return (
-    <Breadcrumb aria-label='Breadcrumb' size='xs' className='breadcrumbStrongCurrent'>
+    <Breadcrumb aria-label='Breadcrumb' size='sm' className='breadcrumbStrongCurrent'>
       <BreadcrumbList>
         <BreadcrumbItem><BreadcrumbLink href='#settings'>Settings</BreadcrumbLink></BreadcrumbItem>
         <BreadcrumbSeparator>/</BreadcrumbSeparator>

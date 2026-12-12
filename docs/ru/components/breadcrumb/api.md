@@ -74,7 +74,7 @@
 - `BreadcrumbItemProps`
 - `BreadcrumbLinkProps`
 - `BreadcrumbSeparatorProps`
-- `BreadcrumbSize`: `'xs' | 'sm' | 'md' | 'lg' | 'xl'`
+- `BreadcrumbSize`: `'sm' | 'md' | 'lg'`
 
 ## Модель состояния
 
