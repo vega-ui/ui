@@ -46,18 +46,18 @@ export const layout = 'wide';
 export default function PlanComparisonTable() {
   return (
     <div role='region' aria-label='Compare plans' tabIndex={0} style={{ width: '100%', overflowX: 'auto', border: '1px solid var(--separator-opaque)', borderRadius: 'var(--radius-4)', background: 'var(--surface-primary)' }}>
-      <Table dataAlign='center' style={{ width: '100%', borderStyle: 'hidden' }}>
+      <Table style={{ textAlign: 'center', width: '100%', borderStyle: 'hidden' }}>
         <TableCaption>Compare plans</TableCaption>
         <TableHead>
           <TableRow>
-            <TableHeading scope='col' dataAlign='start'>Feature</TableHeading>
+            <TableHeading scope='col' style={{ textAlign: 'start' }}>Feature</TableHeading>
             {plans.map((plan) => <TableHeading key={plan} scope='col'>{plan}</TableHeading>)}
           </TableRow>
         </TableHead>
         <TableBody>
           {features.map((feature) => (
             <TableRow key={feature.name}>
-              <TableHeading scope='row' dataAlign='start' style={{ fontWeight: 400, whiteSpace: 'nowrap' }}>{feature.name}</TableHeading>
+              <TableHeading scope='row' style={{ textAlign: 'start', fontWeight: 400, whiteSpace: 'nowrap' }}>{feature.name}</TableHeading>
               {feature.values.map((value, index) => {
                 if (typeof value === 'string') {
                   return <TableData key={plans[index]}>{value}</TableData>;
@@ -127,7 +127,7 @@ export default function SummaryTableWithFooterTotals() {
           <TableRow>
             <TableHeading scope='col'>Item</TableHeading>
             <TableHeading scope='col'>Qty</TableHeading>
-            <TableHeading scope='col'>Amount</TableHeading>
+            <TableHeading scope='col' style={{ textAlign: 'end' }}>Amount</TableHeading>
           </TableRow>
         </TableHead>
         <TableBody>
@@ -135,22 +135,22 @@ export default function SummaryTableWithFooterTotals() {
             <TableRow key={line.item}>
               <TableData>{line.item}</TableData>
               <TableData>{line.quantity}</TableData>
-              <TableData style={{ fontVariantNumeric: 'tabular-nums' }}>{currency.format(line.quantity * line.unitPrice)}</TableData>
+              <TableData style={{ textAlign: 'end', fontVariantNumeric: 'tabular-nums' }}>{currency.format(line.quantity * line.unitPrice)}</TableData>
             </TableRow>
           ))}
         </TableBody>
         <TableFoot>
           <TableRow>
-            <TableHeading scope='row' colSpan={2} dataAlign='start' style={{ fontWeight: 400 }}>Subtotal</TableHeading>
-            <TableData style={{ fontVariantNumeric: 'tabular-nums' }}>{currency.format(subtotal)}</TableData>
+            <TableHeading scope='row' colSpan={2} style={{ fontWeight: 400 }}>Subtotal</TableHeading>
+            <TableData style={{ textAlign: 'end', fontVariantNumeric: 'tabular-nums' }}>{currency.format(subtotal)}</TableData>
           </TableRow>
           <TableRow>
-            <TableHeading scope='row' colSpan={2} dataAlign='start' style={{ fontWeight: 400 }}>VAT 20%</TableHeading>
-            <TableData style={{ fontVariantNumeric: 'tabular-nums' }}>{currency.format(tax)}</TableData>
+            <TableHeading scope='row' colSpan={2} style={{ fontWeight: 400 }}>VAT 20%</TableHeading>
+            <TableData style={{ textAlign: 'end', fontVariantNumeric: 'tabular-nums' }}>{currency.format(tax)}</TableData>
           </TableRow>
           <TableRow>
-            <TableHeading scope='row' colSpan={2} dataAlign='start'>Total due</TableHeading>
-            <TableData style={{ fontWeight: 600, fontVariantNumeric: 'tabular-nums' }}>{currency.format(subtotal + tax)}</TableData>
+            <TableHeading scope='row' colSpan={2}>Total due</TableHeading>
+            <TableData style={{ textAlign: 'end', fontWeight: 600, fontVariantNumeric: 'tabular-nums' }}>{currency.format(subtotal + tax)}</TableData>
           </TableRow>
         </TableFoot>
       </Table>
@@ -231,7 +231,7 @@ export default function BillingTableInsideADialog() {
               <TableRow>
                 <TableHeading scope='col' style={{ position: 'sticky', insetBlockStart: 0, background: 'var(--surface-primary)' }}>Date</TableHeading>
                 <TableHeading scope='col' style={{ position: 'sticky', insetBlockStart: 0, background: 'var(--surface-primary)' }}>Description</TableHeading>
-                <TableHeading scope='col' style={{ position: 'sticky', insetBlockStart: 0, background: 'var(--surface-primary)' }}>Amount</TableHeading>
+                <TableHeading scope='col' style={{ position: 'sticky', insetBlockStart: 0, background: 'var(--surface-primary)', textAlign: 'end' }}>Amount</TableHeading>
               </TableRow>
             </TableHead>
             <TableBody>
@@ -239,7 +239,7 @@ export default function BillingTableInsideADialog() {
                 <TableRow key={charge.date}>
                   <TableData>{charge.date}</TableData>
                   <TableData>{charge.description}</TableData>
-                  <TableData style={{ fontVariantNumeric: 'tabular-nums' }}>${charge.amount}.00</TableData>
+                  <TableData style={{ textAlign: 'end', fontVariantNumeric: 'tabular-nums' }}>${charge.amount}.00</TableData>
                 </TableRow>
               ))}
             </TableBody>

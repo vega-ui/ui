@@ -526,28 +526,28 @@ export default function Billing() {
           <Table style={{ width: '100%', borderStyle: 'hidden' }}>
             <TableHead>
               <TableRow>
-                <TableHeading scope='col' dataAlign='start'>Date</TableHeading>
-                <TableHeading scope='col' dataAlign='start'>Invoice</TableHeading>
-                <TableHeading scope='col' dataAlign='start'>Status</TableHeading>
-                <TableHeading scope='col' dataAlign='end'>Amount</TableHeading>
-                <TableHeading scope='col' dataAlign='end'>File</TableHeading>
+                <TableHeading scope='col'>Date</TableHeading>
+                <TableHeading scope='col'>Invoice</TableHeading>
+                <TableHeading scope='col'>Status</TableHeading>
+                <TableHeading scope='col' style={{ textAlign: 'end' }}>Amount</TableHeading>
+                <TableHeading scope='col' style={{ textAlign: 'end' }}>File</TableHeading>
               </TableRow>
             </TableHead>
             <TableBody>
               {invoices.map((invoice) => (
                 <TableRow key={invoice.id}>
-                  <TableData dataAlign='start' style={{ ...nowrap, fontVariantNumeric: 'tabular-nums' }}>{invoice.date}</TableData>
-                  <TableData dataAlign='start'>
+                  <TableData style={{ ...nowrap, fontVariantNumeric: 'tabular-nums' }}>{invoice.date}</TableData>
+                  <TableData>
                     <span style={{ display: 'grid' }}>
                       <Text size={3} fontWeight={500} style={{ ...nowrap, fontVariantNumeric: 'tabular-nums' }}>{invoice.id}</Text>
                       <Text size={2} style={{ ...nowrap, color: 'var(--label-secondary)' }}>{invoice.description}</Text>
                     </span>
                   </TableData>
-                  <TableData dataAlign='start'>
+                  <TableData>
                     <Badge size='sm' variant={statuses[invoice.status].variant}>{statuses[invoice.status].label}</Badge>
                   </TableData>
-                  <TableData dataAlign='end' style={amount}>{currency.format(invoice.amount)}</TableData>
-                  <TableData dataAlign='end'>
+                  <TableData style={{ ...amount, textAlign: 'end' }}>{currency.format(invoice.amount)}</TableData>
+                  <TableData style={{ textAlign: 'end' }}>
                     <Link
                       href={`data:text/plain;charset=utf-8,${encodeURIComponent(`Northwind\n${invoice.id}\n${invoice.date}\n${invoice.description}\n${currency.format(invoice.amount)}\n`)}`}
                       download={`${invoice.id}.txt`}

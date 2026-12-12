@@ -347,7 +347,7 @@ export default function TableRowSelection() {
         <Text size={2} style={{ fontVariantNumeric: 'tabular-nums' }}>{selected.length} selected</Text>
         <Button size='sm' variant='secondary' appearance='ghost' disabled={selected.length === 0}>Download PDF</Button>
       </div>
-      <Table dataAlign='start' style={{ width: '100%', whiteSpace: 'nowrap' }}>
+      <Table style={{ width: '100%', whiteSpace: 'nowrap' }}>
         <TableHead>
           <TableRow>
             <TableHeading style={{ width: 40 }}>
@@ -361,7 +361,7 @@ export default function TableRowSelection() {
             </TableHeading>
             <TableHeading>Invoice</TableHeading>
             <TableHeading>Customer</TableHeading>
-            <TableHeading dataAlign='end'>Amount</TableHeading>
+            <TableHeading style={{ textAlign: 'end' }}>Amount</TableHeading>
           </TableRow>
         </TableHead>
         <TableBody>
@@ -378,7 +378,7 @@ export default function TableRowSelection() {
               </TableData>
               <TableData>{invoice.id}</TableData>
               <TableData>{invoice.customer}</TableData>
-              <TableData dataAlign='end' style={{ fontVariantNumeric: 'tabular-nums' }}>{invoice.amount}</TableData>
+              <TableData style={{ textAlign: 'end', fontVariantNumeric: 'tabular-nums' }}>{invoice.amount}</TableData>
             </TableRow>
           ))}
         </TableBody>

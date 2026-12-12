@@ -48,7 +48,7 @@ Heading and data cells do not line up or numeric values feel visually inconsiste
 
 ### Likely Cause
 
-`dataAlign` and the padding of the edge cells do not match the intended content model.
+The `text-align` of the cells and the padding of the edge cells do not match the intended content model.
 
 ### How To Verify
 
@@ -57,5 +57,5 @@ Heading and data cells do not line up or numeric values feel visually inconsiste
 
 ### Fix
 
-- Use one consistent `dataAlign` strategy for the table.
+- Set `text-align` per column on both its heading and its data cells, for example `end` for amounts, or once on the `Table` for every cell.
 - Remove the edge padding only when the surrounding layout already provides the needed spacing.

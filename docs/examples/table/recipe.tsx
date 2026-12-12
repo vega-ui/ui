@@ -73,14 +73,14 @@ export default function Recipe() {
         <TableHead>
           <TableRow>
             <MyTableSortHeading aria-sort={sortOf('customer')} onSort={() => sortBy('customer')}>Customer</MyTableSortHeading>
-            <MyTableSortHeading aria-sort={sortOf('amount')} onSort={() => sortBy('amount')}>Amount</MyTableSortHeading>
+            <MyTableSortHeading aria-sort={sortOf('amount')} onSort={() => sortBy('amount')} style={{ textAlign: 'end' }}>Amount</MyTableSortHeading>
           </TableRow>
         </TableHead>
         <TableBody>
           {sorted.map((invoice) => (
             <TableRow key={invoice.id}>
               <TableData>{invoice.customer}</TableData>
-              <TableData style={{ whiteSpace: 'nowrap', fontVariantNumeric: 'tabular-nums' }}>{currency.format(invoice.amount)}</TableData>
+              <TableData style={{ textAlign: 'end', whiteSpace: 'nowrap', fontVariantNumeric: 'tabular-nums' }}>{currency.format(invoice.amount)}</TableData>
             </TableRow>
           ))}
         </TableBody>

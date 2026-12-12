@@ -1,27 +1,3 @@
 .data {
     padding: var(--spacing-6);
 }
-
-.data:where([data-align='start']) {
-    text-align: start;
-}
-
-.data:where([data-align='center']) {
-    text-align: center;
-}
-
-.data:where([data-align='end']) {
-    text-align: end;
-}
-
-.data:where([data-align='between']) {
-    text-align: start;
-}
-
-.data:where([data-align='between']):first-child {
-    text-align: start;
-}
-
-.data:where([data-align='between']):last-child {
-    text-align: end;
-}

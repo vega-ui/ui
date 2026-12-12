@@ -294,17 +294,17 @@ export default function TeamMembers() {
           <Table style={{ width: '100%', borderStyle: 'hidden' }}>
             <TableHead>
               <TableRow>
-                <TableHeading scope='col' dataAlign='start'>Member</TableHeading>
-                <TableHeading scope='col' dataAlign='start'>Role</TableHeading>
-                <TableHeading scope='col' dataAlign='start'>Status</TableHeading>
-                <TableHeading scope='col' dataAlign='start'>Last active</TableHeading>
-                <TableHeading scope='col' dataAlign='end'><VisuallyHidden>Actions</VisuallyHidden></TableHeading>
+                <TableHeading scope='col'>Member</TableHeading>
+                <TableHeading scope='col'>Role</TableHeading>
+                <TableHeading scope='col'>Status</TableHeading>
+                <TableHeading scope='col'>Last active</TableHeading>
+                <TableHeading scope='col' style={{ textAlign: 'end' }}><VisuallyHidden>Actions</VisuallyHidden></TableHeading>
               </TableRow>
             </TableHead>
             <TableBody>
               {members.map((member) => (
                 <TableRow key={member.id}>
-                  <TableData dataAlign='start'>
+                  <TableData>
                     <span style={{ display: 'flex', alignItems: 'center', gap: 'var(--spacing-6)' }}>
                       <Avatar size='md' aria-hidden='true'>
                         <AvatarFallback>{getInitials(member.name)}</AvatarFallback>
@@ -315,7 +315,7 @@ export default function TeamMembers() {
                       </span>
                     </span>
                   </TableData>
-                  <TableData dataAlign='start'>
+                  <TableData>
                     {member.role === 'owner'
                       ? <Text size={3} style={{ ...nowrap, paddingInline: 'var(--spacing-6)' }}>Owner</Text>
                       : (
@@ -330,11 +330,11 @@ export default function TeamMembers() {
                           </Select>
                         )}
                   </TableData>
-                  <TableData dataAlign='start'>
+                  <TableData>
                     <Badge size='sm' variant='success'>Active</Badge>
                   </TableData>
-                  <TableData dataAlign='start' style={{ ...nowrap, color: 'var(--label-secondary)' }}>{member.lastActive}</TableData>
-                  <TableData dataAlign='end'>
+                  <TableData style={{ ...nowrap, color: 'var(--label-secondary)' }}>{member.lastActive}</TableData>
+                  <TableData style={{ textAlign: 'end' }}>
                     {member.role !== 'owner' && (
                       <Button size='xs' variant='secondary' appearance='ghost' aria-label={`Remove ${member.name}`} onClick={() => askRemove(member)}>Remove</Button>
                     )}

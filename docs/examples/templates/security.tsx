@@ -585,16 +585,16 @@ export default function Security() {
           <Table style={{ width: '100%', borderStyle: 'hidden' }}>
             <TableHead>
               <TableRow>
-                <TableHeading scope='col' dataAlign='start'>Device</TableHeading>
-                <TableHeading scope='col' dataAlign='start' className='sc-wide'>Location</TableHeading>
-                <TableHeading scope='col' dataAlign='start' className='sc-wide'>Last active</TableHeading>
-                <TableHeading scope='col' dataAlign='end'><VisuallyHidden>Actions</VisuallyHidden></TableHeading>
+                <TableHeading scope='col'>Device</TableHeading>
+                <TableHeading scope='col' className='sc-wide'>Location</TableHeading>
+                <TableHeading scope='col' className='sc-wide'>Last active</TableHeading>
+                <TableHeading scope='col' style={{ textAlign: 'end' }}><VisuallyHidden>Actions</VisuallyHidden></TableHeading>
               </TableRow>
             </TableHead>
             <TableBody>
               {sessions.map((session) => (
                 <TableRow key={session.id}>
-                  <TableData dataAlign='start' style={{ width: '100%', maxWidth: 0 }}>
+                  <TableData style={{ width: '100%', maxWidth: 0 }}>
                     <span style={{ display: 'flex', alignItems: 'center', gap: 'var(--spacing-6)', minWidth: 0 }}>
                       <span className='sc-tile'><Icon size='sm' aria-hidden='true'>{deviceIcons[session.kind]}</Icon></span>
                       <span style={{ display: 'grid', gap: 'var(--spacing-1)', minWidth: 0 }}>
@@ -606,9 +606,9 @@ export default function Security() {
                       </span>
                     </span>
                   </TableData>
-                  <TableData dataAlign='start' className='sc-wide' style={{ whiteSpace: 'nowrap', ...muted }}>{session.location}</TableData>
-                  <TableData dataAlign='start' className='sc-wide' style={{ whiteSpace: 'nowrap', ...muted }}>{session.active}</TableData>
-                  <TableData dataAlign='end'>
+                  <TableData className='sc-wide' style={{ whiteSpace: 'nowrap', ...muted }}>{session.location}</TableData>
+                  <TableData className='sc-wide' style={{ whiteSpace: 'nowrap', ...muted }}>{session.active}</TableData>
+                  <TableData style={{ textAlign: 'end' }}>
                     {!session.current && (
                       <Button size='xs' type='button' {...ghost} aria-label={`Sign out ${session.device}`} onClick={() => signOut(session)} style={{ whiteSpace: 'nowrap' }}>
                         Sign out

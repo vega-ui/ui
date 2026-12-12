@@ -399,7 +399,7 @@ export default function FileManager() {
   };
 
   const sortHeading = (key: SortKey, label: string, align: 'start' | 'end', className?: string) => (
-    <TableHeading scope='col' dataAlign={align} className={className} aria-sort={sort.key === key ? sort.direction : undefined}>
+    <TableHeading scope='col' className={className} aria-sort={sort.key === key ? sort.direction : undefined} style={{ textAlign: align }}>
       <Button size='xs' type='button' {...quiet} className='fm-sort' data-active={(sort.key === key) || undefined} onClick={() => sortBy(key)}>
         {label}
         <Icon size='xs' aria-hidden='true' className='fm-sort-icon'>{sortIcon(key)}</Icon>
@@ -652,7 +652,7 @@ export default function FileManager() {
                 <Table style={{ width: '100%', borderStyle: 'hidden' }}>
                   <TableHead>
                     <TableRow>
-                      <TableHeading scope='col' dataAlign='start' style={{ width: 32 }}>
+                      <TableHeading scope='col' style={{ width: 32 }}>
                         <Checkbox size='sm'>
                           <CheckboxInput aria-label='Select all items' checked={allSelected} indeterminate={someSelected} disabled={visible.length === 0} onChange={toggleAll} />
                           <CheckboxIndicator>
@@ -662,17 +662,17 @@ export default function FileManager() {
                         </Checkbox>
                       </TableHeading>
                       {sortHeading('name', 'Name', 'start')}
-                      <TableHeading scope='col' dataAlign='start' className='fm-owner'>Owner</TableHeading>
+                      <TableHeading scope='col' className='fm-owner'>Owner</TableHeading>
                       {sortHeading('modified', 'Modified', 'start', 'fm-modified')}
                       {sortHeading('size', 'Size', 'end', 'fm-size')}
-                      <TableHeading scope='col' dataAlign='end'><VisuallyHidden>Actions</VisuallyHidden></TableHeading>
+                      <TableHeading scope='col' style={{ textAlign: 'end' }}><VisuallyHidden>Actions</VisuallyHidden></TableHeading>
                     </TableRow>
                   </TableHead>
                   <TableBody>
                     {visible.map((item) => (
                       <TableRow key={item.id} data-selected={chosen.includes(item.id) || undefined} className='fm-row'>
-                        <TableData dataAlign='start'>{selectBox(item)}</TableData>
-                        <TableData dataAlign='start' style={{ width: '100%', maxWidth: 0 }}>
+                        <TableData>{selectBox(item)}</TableData>
+                        <TableData style={{ width: '100%', maxWidth: 0 }}>
                           <span style={{ display: 'flex', alignItems: 'center', gap: 'var(--spacing-5)', minWidth: 0 }}>
                             {typeIcon(item, 'sm')}
                             <span style={{ display: 'grid', minWidth: 0 }}>
@@ -681,10 +681,10 @@ export default function FileManager() {
                             </span>
                           </span>
                         </TableData>
-                        <TableData dataAlign='start' className='fm-owner'>{owner(item)}</TableData>
-                        <TableData dataAlign='start' className='fm-modified' style={{ ...tabular, color: 'var(--label-secondary)' }}>{formatModified(item.modified)}</TableData>
-                        <TableData dataAlign='end' className='fm-size' style={{ ...tabular, color: 'var(--label-secondary)' }}>{formatSize(sizeOf(item))}</TableData>
-                        <TableData dataAlign='end'>{itemActions(item)}</TableData>
+                        <TableData className='fm-owner'>{owner(item)}</TableData>
+                        <TableData className='fm-modified' style={{ ...tabular, color: 'var(--label-secondary)' }}>{formatModified(item.modified)}</TableData>
+                        <TableData className='fm-size' style={{ textAlign: 'end', ...tabular, color: 'var(--label-secondary)' }}>{formatSize(sizeOf(item))}</TableData>
+                        <TableData style={{ textAlign: 'end' }}>{itemActions(item)}</TableData>
                       </TableRow>
                     ))}
                   </TableBody>

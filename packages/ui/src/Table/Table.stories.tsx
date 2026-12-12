@@ -25,12 +25,6 @@ const meta = {
     layout: 'padded',
   },
   tags: ['autodocs'],
-  argTypes: {
-    dataAlign: {
-      control: 'radio',
-      options: ['start', 'center', 'end', 'between'],
-    },
-  },
   args: {
     children: [
       <TableCaption key='caption'>iPhone lineup</TableCaption>,

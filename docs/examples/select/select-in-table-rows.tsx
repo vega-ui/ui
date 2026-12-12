@@ -31,7 +31,7 @@ export default function SelectInTableRows() {
   };
 
   return (
-    <Table style={{ width: '100%' }} dataAlign='start'>
+    <Table style={{ width: '100%' }}>
       <TableHead>
         <TableRow>
           <TableHeading>Member</TableHeading>

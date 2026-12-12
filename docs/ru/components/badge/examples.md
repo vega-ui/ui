@@ -146,12 +146,12 @@ const invoices = [
 export default function InvoicesTable() {
   return (
     <div style={{ width: '100%', overflowX: 'auto' }}>
-      <Table aria-label='Recent invoices' style={{ width: '100%' }} dataAlign='start'>
+      <Table aria-label='Recent invoices' style={{ width: '100%' }}>
         <TableHead>
           <TableRow>
             <TableHeading><Text size={2} style={{ color: 'var(--label-secondary)' }}>Customer</Text></TableHeading>
-            <TableHeading dataAlign='end'><Text size={2} style={{ color: 'var(--label-secondary)' }}>Amount</Text></TableHeading>
-            <TableHeading dataAlign='end'><Text size={2} style={{ color: 'var(--label-secondary)' }}>Status</Text></TableHeading>
+            <TableHeading style={{ textAlign: 'end' }}><Text size={2} style={{ color: 'var(--label-secondary)' }}>Amount</Text></TableHeading>
+            <TableHeading style={{ textAlign: 'end' }}><Text size={2} style={{ color: 'var(--label-secondary)' }}>Status</Text></TableHeading>
           </TableRow>
         </TableHead>
         <TableBody>
@@ -161,10 +161,10 @@ export default function InvoicesTable() {
                 <Text size={2} fontWeight={500} asChild><div>{invoice.customer}</div></Text>
                 <Text size={1} style={{ color: 'var(--label-secondary)' }}>{invoice.id}</Text>
               </TableData>
-              <TableData dataAlign='end'>
+              <TableData style={{ textAlign: 'end' }}>
                 <Text size={2} style={{ fontVariantNumeric: 'tabular-nums', whiteSpace: 'nowrap' }}>{invoice.amount}</Text>
               </TableData>
-              <TableData dataAlign='end'>
+              <TableData style={{ textAlign: 'end' }}>
                 <Badge size='sm' variant={statusVariant[invoice.status]}>{invoice.status}</Badge>
               </TableData>
             </TableRow>

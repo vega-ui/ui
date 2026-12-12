@@ -1,5 +1,6 @@
 .heading {
     padding: var(--spacing-6);
+    text-align: inherit;
 }
 
 thead > tr > .heading {
@@ -14,28 +15,4 @@ thead > tr > .heading::after {
     inset-block-end: 0;
     block-size: 1px;
     background-color: var(--border-color);
-}
-
-.heading:where([data-align='start']) {
-    text-align: start;
-}
-
-.heading:where([data-align='center']) {
-    text-align: center;
-}
-
-.heading:where([data-align='end']) {
-    text-align: end;
-}
-
-.heading:where([data-align='between']) {
-    text-align: start;
-}
-
-.heading:where([data-align='between']):first-child {
-    text-align: start;
-}
-
-.heading:where([data-align='between']):last-child {
-    text-align: end;
 }

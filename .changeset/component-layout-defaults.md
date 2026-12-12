@@ -15,7 +15,7 @@ BREAKING: components get their own layout defaults, so the common workarounds ar
 - **`TextArea` size.** The sizes match `TextField`: one row is 36, 42 and 48px tall for `sm`, `md` and `lg`, like a `Button` of the same size.
 - **`Calendar` width.** `CalendarContent` no longer reports the width of all its scrolled pages, so a calendar in a flex row or a shrink-to-fit container is as wide as one month instead of several.
 - **Picker items.** `GridItem` has `var(--spacing-3)` inline padding inside its minimum width, so month and year labels no longer touch.
-- **`Table`.** The default `dataAlign="between"` aligns the middle columns to the start instead of centering them. A `TableHeading` inside `TableHead` draws the line under the row itself, so the line stays with sticky headings.
+- **`Table`.** A `TableHeading` inside `TableHead` draws the line under the row itself, so the line stays with sticky headings.
 - **`AvatarFallback`.** Its font size no longer uses `!important`, so `style` can override it.
 - **Selected `Option`.** Inside a selected option `--label-secondary` and `--label-tertiary` follow `--option-color`, so secondary text stays readable on the selected fill.
 - **`Code` wrapping.** Long tokens wrap with `overflow-wrap: anywhere`.

@@ -70,7 +70,7 @@ export default function SortableColumns() {
               }
 
               return (
-                <TableHeading key={column.key} scope='col' aria-sort={active ? direction : undefined}>
+                <TableHeading key={column.key} scope='col' aria-sort={active ? direction : undefined} style={column.key === 'amount' ? { textAlign: 'end' } : undefined}>
                   <Button size='sm' variant='secondary' appearance='transparent' style={{ font: 'inherit' }} onClick={() => sortBy(column.key)}>
                     {column.label}
                     <Icon size='xs' aria-hidden='true'>{icon}</Icon>
@@ -86,7 +86,7 @@ export default function SortableColumns() {
               <TableData style={{ whiteSpace: 'nowrap' }}>{invoice.id}</TableData>
               <TableData style={{ whiteSpace: 'nowrap' }}>{invoice.customer}</TableData>
               <TableData style={{ whiteSpace: 'nowrap' }}>{date.format(new Date(invoice.issued))}</TableData>
-              <TableData style={{ whiteSpace: 'nowrap', fontVariantNumeric: 'tabular-nums' }}>{currency.format(invoice.amount)}</TableData>
+              <TableData style={{ textAlign: 'end', whiteSpace: 'nowrap', fontVariantNumeric: 'tabular-nums' }}>{currency.format(invoice.amount)}</TableData>
             </TableRow>
           ))}
         </TableBody>

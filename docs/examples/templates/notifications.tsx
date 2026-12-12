@@ -336,14 +336,14 @@ export default function Notifications() {
             <Table style={{ width: '100%', borderStyle: 'hidden' }}>
               <TableHead>
                 <TableRow>
-                  <TableHeading scope='col' dataAlign='start' style={{ fontSize: 'var(--font-size-2)' }}>Event</TableHeading>
-                  {channels.map((channel) => <TableHeading key={channel.key} scope='col' dataAlign='center' style={{ width: 1, whiteSpace: 'nowrap', fontSize: 'var(--font-size-2)' }}>{channel.label}</TableHeading>)}
+                  <TableHeading scope='col' style={{ fontSize: 'var(--font-size-2)' }}>Event</TableHeading>
+                  {channels.map((channel) => <TableHeading key={channel.key} scope='col' style={{ textAlign: 'center', width: 1, whiteSpace: 'nowrap', fontSize: 'var(--font-size-2)' }}>{channel.label}</TableHeading>)}
                 </TableRow>
               </TableHead>
               <TableBody>
                 {events.map((row) => (
                   <TableRow key={row.key}>
-                    <TableHeading scope='row' dataAlign='start' style={{ fontWeight: 400 }}>
+                    <TableHeading scope='row' style={{ fontWeight: 400 }}>
                       <span style={{ display: 'grid', gap: 'var(--spacing-1)', minWidth: 0 }}>
                         <Text size={3} fontWeight={500}>{row.label}</Text>
                         <Text size={2} className='nt-description'>{row.description}</Text>
@@ -353,7 +353,7 @@ export default function Notifications() {
                       const available = !row.only || row.only.includes(channel.key);
 
                       return (
-                        <TableData key={channel.key} dataAlign='center'>
+                        <TableData key={channel.key} style={{ textAlign: 'center' }}>
                           {!available && <Text size={2} aria-label='Not available' style={{ color: 'var(--label-quaternary)' }}>—</Text>}
                           {available && (
                             <Checkbox>

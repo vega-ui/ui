@@ -154,14 +154,14 @@ export default function Recipe() {
         <TableHead>
           <TableRow>
             <MyTableSortHeading aria-sort={sortOf('customer')} onSort={() => sortBy('customer')}>Customer</MyTableSortHeading>
-            <MyTableSortHeading aria-sort={sortOf('amount')} onSort={() => sortBy('amount')}>Amount</MyTableSortHeading>
+            <MyTableSortHeading aria-sort={sortOf('amount')} onSort={() => sortBy('amount')} style={{ textAlign: 'end' }}>Amount</MyTableSortHeading>
           </TableRow>
         </TableHead>
         <TableBody>
           {sorted.map((invoice) => (
             <TableRow key={invoice.id}>
               <TableData>{invoice.customer}</TableData>
-              <TableData style={{ whiteSpace: 'nowrap', fontVariantNumeric: 'tabular-nums' }}>{currency.format(invoice.amount)}</TableData>
+              <TableData style={{ textAlign: 'end', whiteSpace: 'nowrap', fontVariantNumeric: 'tabular-nums' }}>{currency.format(invoice.amount)}</TableData>
             </TableRow>
           ))}
         </TableBody>
@@ -198,7 +198,7 @@ export default function Recipe() {
 
 ## Variants
 
-- Data alignment through `dataAlign`
+- Alignment through the inherited `text-align`
 - Native shrink-to-fit width, or `width: 100%` and `height: 100%` from your class
 - Padded or flush edges: every cell has `--spacing-6` padding, and your class can remove it at the first and last cells
 

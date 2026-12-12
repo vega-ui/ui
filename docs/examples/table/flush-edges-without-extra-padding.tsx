@@ -31,7 +31,7 @@ export default function FlushEdgesWithoutExtraPadding() {
             {details.map(([label, value]) => (
               <TableRow key={label}>
                 <TableData>{label}</TableData>
-                <TableData>{value}</TableData>
+                <TableData style={{ textAlign: 'end' }}>{value}</TableData>
               </TableRow>
             ))}
           </TableBody>

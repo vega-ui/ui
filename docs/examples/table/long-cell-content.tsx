@@ -28,7 +28,7 @@ export default function LongCellContent() {
           <TableRow>
             <TableHeading scope='col'>File</TableHeading>
             <TableHeading scope='col'>Owner</TableHeading>
-            <TableHeading scope='col'>Size</TableHeading>
+            <TableHeading scope='col' style={{ textAlign: 'end' }}>Size</TableHeading>
           </TableRow>
         </TableHead>
         <TableBody>
@@ -38,7 +38,7 @@ export default function LongCellContent() {
               <TableData title={file.owner} style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                 {file.owner}
               </TableData>
-              <TableData style={{ whiteSpace: 'nowrap' }}>{file.size}</TableData>
+              <TableData style={{ textAlign: 'end', whiteSpace: 'nowrap' }}>{file.size}</TableData>
             </TableRow>
           ))}
         </TableBody>

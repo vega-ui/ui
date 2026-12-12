@@ -184,17 +184,17 @@ export default function Orders() {
         <Table style={{ width: '100%', borderStyle: 'hidden' }}>
           <TableHead>
             <TableRow>
-              <TableHeading scope='col' dataAlign='start'>Order</TableHeading>
-              <TableHeading scope='col' dataAlign='start'>Customer</TableHeading>
-              <TableHeading scope='col' dataAlign='start'>Date</TableHeading>
-              <TableHeading scope='col' dataAlign='start'>Status</TableHeading>
-              <TableHeading scope='col' dataAlign='end'>Total</TableHeading>
+              <TableHeading scope='col'>Order</TableHeading>
+              <TableHeading scope='col'>Customer</TableHeading>
+              <TableHeading scope='col'>Date</TableHeading>
+              <TableHeading scope='col'>Status</TableHeading>
+              <TableHeading scope='col' style={{ textAlign: 'end' }}>Total</TableHeading>
             </TableRow>
           </TableHead>
           <TableBody>
             {visible.length === 0 && (
               <TableRow>
-                <TableData colSpan={5} dataAlign='center'>
+                <TableData colSpan={5} style={{ textAlign: 'center' }}>
                   <div style={{ display: 'grid', gap: 'var(--spacing-6)', justifyItems: 'center', paddingBlock: 'var(--spacing-16)' }}>
                     <div style={{ display: 'grid', gap: 'var(--spacing-2)', justifyItems: 'center' }}>
                       <Text size={3} fontWeight={700}>No orders found</Text>
@@ -207,18 +207,18 @@ export default function Orders() {
             )}
             {visible.map((order) => (
               <TableRow key={order.id}>
-                <TableData dataAlign='start' style={{ ...nowrap, fontVariantNumeric: 'tabular-nums' }}>{order.id}</TableData>
-                <TableData dataAlign='start'>
+                <TableData style={{ ...nowrap, fontVariantNumeric: 'tabular-nums' }}>{order.id}</TableData>
+                <TableData>
                   <span style={{ display: 'grid' }}>
                     <Text size={3} fontWeight={500} style={nowrap}>{order.customer.name}</Text>
                     <Text size={2} style={{ ...nowrap, color: 'var(--label-secondary)' }}>{order.customer.email}</Text>
                   </span>
                 </TableData>
-                <TableData dataAlign='start' style={{ ...nowrap, fontVariantNumeric: 'tabular-nums' }}>{date.format(TODAY - order.daysAgo * 86_400_000)}</TableData>
-                <TableData dataAlign='start'>
+                <TableData style={{ ...nowrap, fontVariantNumeric: 'tabular-nums' }}>{date.format(TODAY - order.daysAgo * 86_400_000)}</TableData>
+                <TableData>
                   <Badge size='sm' variant={statuses[order.status].variant}>{statuses[order.status].label}</Badge>
                 </TableData>
-                <TableData dataAlign='end' style={{ ...nowrap, fontVariantNumeric: 'tabular-nums' }}>{currency.format(order.total)}</TableData>
+                <TableData style={{ textAlign: 'end', ...nowrap, fontVariantNumeric: 'tabular-nums' }}>{currency.format(order.total)}</TableData>
               </TableRow>
             ))}
           </TableBody>

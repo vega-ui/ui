@@ -51,7 +51,7 @@ export default function BillingTableInsideADialog() {
               <TableRow>
                 <TableHeading scope='col' style={{ position: 'sticky', insetBlockStart: 0, background: 'var(--surface-primary)' }}>Date</TableHeading>
                 <TableHeading scope='col' style={{ position: 'sticky', insetBlockStart: 0, background: 'var(--surface-primary)' }}>Description</TableHeading>
-                <TableHeading scope='col' style={{ position: 'sticky', insetBlockStart: 0, background: 'var(--surface-primary)' }}>Amount</TableHeading>
+                <TableHeading scope='col' style={{ position: 'sticky', insetBlockStart: 0, background: 'var(--surface-primary)', textAlign: 'end' }}>Amount</TableHeading>
               </TableRow>
             </TableHead>
             <TableBody>
@@ -59,7 +59,7 @@ export default function BillingTableInsideADialog() {
                 <TableRow key={charge.date}>
                   <TableData>{charge.date}</TableData>
                   <TableData>{charge.description}</TableData>
-                  <TableData style={{ fontVariantNumeric: 'tabular-nums' }}>${charge.amount}.00</TableData>
+                  <TableData style={{ textAlign: 'end', fontVariantNumeric: 'tabular-nums' }}>${charge.amount}.00</TableData>
                 </TableRow>
               ))}
             </TableBody>
