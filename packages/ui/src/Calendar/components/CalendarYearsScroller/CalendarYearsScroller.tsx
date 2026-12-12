@@ -8,7 +8,7 @@ export type CalendarYearsScrollerProps = Omit<YearPickerScrollerProps, 'apiRef'>
 
 /**
  * `CalendarYearsScroller` makes the pages of `CalendarYears` swipeable: it
- * holds a page of years per `CalendarYearsScrollerContent`. The previous and next
+ * holds a page of years per `YearPickerScrollerContent`. The previous and next
  * buttons scroll it. Without it the years show only the page of the
  * focused year.
  */

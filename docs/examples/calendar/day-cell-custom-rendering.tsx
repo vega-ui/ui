@@ -1,30 +1,30 @@
 import {
   Calendar,
   CalendarContent,
-  CalendarDay,
   CalendarDays,
   CalendarDaysScroller,
-  CalendarDaysScrollerContent,
   CalendarHeader,
   CalendarHeading,
-  CalendarMonth,
   CalendarMonthLabel,
   CalendarMonths,
-  CalendarMonthsGrid,
   CalendarNextButton,
   CalendarPrevButton,
   CalendarViewButton,
   CalendarWeekday,
   CalendarWeekdays,
-  CalendarWeeks,
-  CalendarYear,
   CalendarYearLabel,
   CalendarYears,
-  CalendarYearsGrid,
   CalendarYearsScroller,
-  CalendarYearsScrollerContent,
+  DayPickerCell,
+  DayPickerScrollerContent,
+  DayPickerScrollerLayout,
   Icon,
-  useCalendarDayContext,
+  MonthPickerCell,
+  MonthPickerLayout,
+  YearPickerCell,
+  YearPickerScrollerContent,
+  YearPickerScrollerLayout,
+  useDayPickerCellContext,
 } from '@vega-ui/react';
 import { ChevronLeftIcon, ChevronRightIcon } from '@vega-ui/icons';
 
@@ -48,16 +48,16 @@ function hasNoFare(date: string) {
 }
 
 function FareDay() {
-  const { date, label } = useCalendarDayContext();
+  const { date, label } = useDayPickerCellContext();
   const fare = date === undefined ? undefined : fares[date];
 
-  if (fare === undefined) return <CalendarDay />;
+  if (fare === undefined) return <DayPickerCell />;
 
   return (
-    <CalendarDay style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', lineHeight: 1.1 }}>
+    <DayPickerCell style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', lineHeight: 1.1 }}>
       <span>{label}</span>
       <small style={{ fontSize: '0.7em', color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>{price.format(fare)}</small>
-    </CalendarDay>
+    </DayPickerCell>
   );
 }
 
@@ -78,25 +78,25 @@ export default function DayCellCustomRendering() {
             <CalendarWeekday />
           </CalendarWeekdays>
           <CalendarDaysScroller>
-            <CalendarDaysScrollerContent>
-              <CalendarWeeks>
+            <DayPickerScrollerContent>
+              <DayPickerScrollerLayout>
                 <FareDay />
-              </CalendarWeeks>
-            </CalendarDaysScrollerContent>
+              </DayPickerScrollerLayout>
+            </DayPickerScrollerContent>
           </CalendarDaysScroller>
         </CalendarDays>
         <CalendarMonths>
-          <CalendarMonthsGrid>
-            <CalendarMonth />
-          </CalendarMonthsGrid>
+          <MonthPickerLayout>
+            <MonthPickerCell />
+          </MonthPickerLayout>
         </CalendarMonths>
         <CalendarYears>
           <CalendarYearsScroller>
-            <CalendarYearsScrollerContent>
-              <CalendarYearsGrid>
-                <CalendarYear />
-              </CalendarYearsGrid>
-            </CalendarYearsScrollerContent>
+            <YearPickerScrollerContent>
+              <YearPickerScrollerLayout>
+                <YearPickerCell />
+              </YearPickerScrollerLayout>
+            </YearPickerScrollerContent>
           </CalendarYearsScroller>
         </CalendarYears>
       </CalendarContent>

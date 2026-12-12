@@ -67,7 +67,7 @@ export function PricingLink() {
 ```tsx
 'use client';
 
-import { Calendar, CalendarDay, CalendarDays, CalendarHeader, CalendarHeading, CalendarWeekday, CalendarWeekdays, CalendarWeeks, CalendarDaysScroller, CalendarDaysScrollerContent } from '@vega-ui/react';
+import { Calendar, DayPickerCell, CalendarDays, CalendarHeader, CalendarHeading, CalendarWeekday, CalendarWeekdays, DayPickerScrollerLayout, CalendarDaysScroller, DayPickerScrollerContent } from '@vega-ui/react';
 
 export function BookingCalendar({ locale, today }: { locale: string, today: string }) {
   return (
@@ -80,11 +80,11 @@ export function BookingCalendar({ locale, today }: { locale: string, today: stri
           <CalendarWeekday />
         </CalendarWeekdays>
         <CalendarDaysScroller>
-          <CalendarDaysScrollerContent>
-            <CalendarWeeks>
-              <CalendarDay />
-            </CalendarWeeks>
-          </CalendarDaysScrollerContent>
+          <DayPickerScrollerContent>
+            <DayPickerScrollerLayout>
+              <DayPickerCell />
+            </DayPickerScrollerLayout>
+          </DayPickerScrollerContent>
         </CalendarDaysScroller>
       </CalendarDays>
     </Calendar>

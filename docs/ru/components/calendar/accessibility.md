@@ -4,19 +4,19 @@
 
 Поставьте в шапку `CalendarHeading`: это `<h2>` с показанным месяцем, и `CalendarDays` получает `aria-labelledby` на него, поэтому сетка дней объявляется вместе с месяцем. У заголовка `aria-live="polite"`, так что скринридеры объявляют новый месяц после «Назад», «Вперёд» или перехода по клавиатуре. Чтобы назвать сетку по назначению («Дата получения»), передайте `CalendarDays` свой `aria-label` или `aria-labelledby` — ваше значение важнее.
 
-Ячейка дня называется своим числом; месяц и день недели добавляют имя сетки и столбец дня недели. Чтобы каждая ячейка объявляла полную дату, отрисуйте вместо `CalendarDay` внутри `CalendarWeeks` шаблон дня со своим `aria-label`, объявленный вне рендера:
+Ячейка дня называется своим числом; месяц и день недели добавляют имя сетки и столбец дня недели. Чтобы каждая ячейка объявляла полную дату, отрисуйте вместо `DayPickerCell` внутри раскладки дней шаблон дня со своим `aria-label`, объявленный вне рендера:
 
 ```tsx
-import { CalendarDay, useCalendarContext, useCalendarDayContext } from '@vega-ui/react';
+import { DayPickerCell, useCalendarContext, useDayPickerCellContext } from '@vega-ui/react';
 import { formatCalendarDate } from '@vega-ui/i18n';
 
 function NamedDay() {
-  const { date } = useCalendarDayContext();
+  const { date } = useDayPickerCellContext();
   const { calendar, locale } = useCalendarContext();
 
-  if (date === undefined) return <CalendarDay />;
+  if (date === undefined) return <DayPickerCell />;
 
-  return <CalendarDay aria-label={formatCalendarDate(calendar, date, locale, { dateStyle: 'full' })} />;
+  return <DayPickerCell aria-label={formatCalendarDate(calendar, date, locale, { dateStyle: 'full' })} />;
 }
 ```
 
@@ -48,7 +48,7 @@ function NamedDay() {
 - «Назад» и «Вперёд» оставляют фокус на кнопке, а день в фокусе переходит на тот же день другого месяца
 - при открытии вида месяцев или лет фокус переходит на его точку табуляции; выбор месяца или года, а также Escape возвращают к дням и переводят фокус на точку табуляции дней
 - закрытые виды месяцев и лет не смонтированы, а на время анимации закрытия получают `inert`, а вид дней, пока они открыты, получает `inert`, поэтому скрытые ячейки недостижимы
-- пользовательские шаблоны дня должны рендерить `CalendarDay`, чтобы сохранить видимые состояния фокуса
+- пользовательские шаблоны дня должны рендерить `DayPickerCell`, чтобы сохранить видимые состояния фокуса
 
 ## Справа налево
 

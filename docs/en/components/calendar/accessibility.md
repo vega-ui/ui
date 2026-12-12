@@ -4,19 +4,19 @@
 
 Put a `CalendarHeading` in the header: it is an `<h2>` with the shown month, and `CalendarDays` gets `aria-labelledby` pointing to it, so the day grid is announced with its month. It is `aria-live="polite"`, so screen readers announce the new month after Previous, Next or a month jump. To name the grid by its purpose instead ("Pickup date"), pass `aria-label` or `aria-labelledby` to `CalendarDays`; your value wins.
 
-A day cell is named by its number; the grid name and the weekday column add the month and the day of the week. To announce the full date on every cell, render a day template with its own `aria-label` in place of `CalendarDay` inside `CalendarWeeks`, defined outside of render:
+A day cell is named by its number; the grid name and the weekday column add the month and the day of the week. To announce the full date on every cell, render a day template with its own `aria-label` in place of `DayPickerCell` inside the day layout, defined outside of render:
 
 ```tsx
-import { CalendarDay, useCalendarContext, useCalendarDayContext } from '@vega-ui/react';
+import { DayPickerCell, useCalendarContext, useDayPickerCellContext } from '@vega-ui/react';
 import { formatCalendarDate } from '@vega-ui/i18n';
 
 function NamedDay() {
-  const { date } = useCalendarDayContext();
+  const { date } = useDayPickerCellContext();
   const { calendar, locale } = useCalendarContext();
 
-  if (date === undefined) return <CalendarDay />;
+  if (date === undefined) return <DayPickerCell />;
 
-  return <CalendarDay aria-label={formatCalendarDate(calendar, date, locale, { dateStyle: 'full' })} />;
+  return <DayPickerCell aria-label={formatCalendarDate(calendar, date, locale, { dateStyle: 'full' })} />;
 }
 ```
 
@@ -48,7 +48,7 @@ function NamedDay() {
 - Previous and Next keep the focus on the button while the focused day moves to the same day of the other month
 - opening the month or year view focuses its tab stop; picking a month or a year, or Escape, returns to the days and focuses the day tab stop
 - the month and year views are not mounted while closed and are inert while they close, and the day view is inert while they are open, so hidden cells are never reachable
-- custom day templates should render `CalendarDay` to preserve visible focus states
+- custom day templates should render `DayPickerCell` to preserve visible focus states
 
 ## Right-To-Left
 

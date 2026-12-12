@@ -8,7 +8,7 @@ export type CalendarDaysProps = Omit<HTMLAttributes<HTMLDivElement>, 'defaultVal
 
 /**
  * `CalendarDays` is the day view of `Calendar`, in the locale and calendar
- * system of the `Calendar`. Place `CalendarWeekdays` and `CalendarWeeks` in it.
+ * system of the `Calendar`. Place `CalendarWeekdays` and a `DayPickerLayout` in it.
  * Its state (focused day, selection, disabled dates) comes from the `Calendar`.
  * It is named by `CalendarHeading` when the calendar has one.
  *

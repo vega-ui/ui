@@ -1,25 +1,25 @@
 import {
   Calendar,
   CalendarContent,
-  CalendarDay,
   CalendarDays,
   CalendarHeader,
   CalendarHeading,
-  CalendarMonth,
   CalendarMonthLabel,
   CalendarMonths,
-  CalendarMonthsGrid,
   CalendarNextButton,
   CalendarPrevButton,
   CalendarViewButton,
   CalendarWeekday,
   CalendarWeekdays,
-  CalendarWeeks,
-  CalendarYear,
   CalendarYearLabel,
   CalendarYears,
-  CalendarYearsGrid,
+  DayPickerCell,
+  DayPickerLayout,
   Icon,
+  MonthPickerCell,
+  MonthPickerLayout,
+  YearPickerCell,
+  YearPickerLayout,
 } from '@vega-ui/react';
 import { ChevronLeftIcon, ChevronRightIcon } from '@vega-ui/icons';
 
@@ -39,19 +39,19 @@ export default function PagingWithButtonsOnly() {
           <CalendarWeekdays>
             <CalendarWeekday />
           </CalendarWeekdays>
-          <CalendarWeeks>
-            <CalendarDay />
-          </CalendarWeeks>
+          <DayPickerLayout>
+            <DayPickerCell />
+          </DayPickerLayout>
         </CalendarDays>
         <CalendarMonths aria-label='Months'>
-          <CalendarMonthsGrid>
-            <CalendarMonth />
-          </CalendarMonthsGrid>
+          <MonthPickerLayout>
+            <MonthPickerCell />
+          </MonthPickerLayout>
         </CalendarMonths>
         <CalendarYears aria-label='Years'>
-          <CalendarYearsGrid>
-            <CalendarYear />
-          </CalendarYearsGrid>
+          <YearPickerLayout>
+            <YearPickerCell />
+          </YearPickerLayout>
         </CalendarYears>
       </CalendarContent>
     </Calendar>

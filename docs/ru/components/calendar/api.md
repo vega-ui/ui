@@ -36,12 +36,11 @@
 
 ## API дочерних частей
 
-Публичные дочерние части делятся на четыре группы:
+Публичные дочерние части делятся на три группы:
 
 - части заголовка и навигации
 - кнопки переключения видов
 - виды
-- шаблоны ячеек
 
 | Часть | Примечания |
 | --- | --- |
@@ -50,21 +49,19 @@
 | `CalendarHeading` | `<h2 aria-live="polite">` (другой уровень через `as`), который даёт имя сетке дней (`CalendarDays` получает `aria-labelledby` на него). Обычно оборачивает кнопки `CalendarViewButton`; без дочерних элементов показывает месяц и год. |
 | `CalendarViewButton` | Переключает этот вид, `aria-pressed`, пока он показан. |
 | `CalendarMonthLabel`, `CalendarYearLabel` | Месяц и год дня в фокусе в локали корня. |
-| `CalendarDays` | Вид дней; содержит `CalendarWeekdays` и `CalendarWeeks` или `CalendarDaysScroller` со страницами `CalendarWeeks`. Смонтирован всегда (пока открыт другой вид — с `inert`), чтобы сохранять размер. |
+| `CalendarDays` | Вид дней; содержит `CalendarWeekdays` и `DayPickerLayout` или `CalendarDaysScroller` со страницами `DayPickerScrollerLayout`. Смонтирован всегда (пока открыт другой вид — с `inert`), чтобы сохранять размер. |
 | `CalendarWeekdays` | Названия дней недели в локали корня. |
-| `CalendarDaysScroller`, `CalendarDaysScrollerContent` | Необязательное переключение месяцев свайпом, по странице на месяц; свайп к месяцу переносит день в фокусе на тот же день этого месяца. `onChangePeriod(month)` сообщает о месяце, прокрученном в область видимости. |
-| `CalendarWeeks` | Сетка дней месяца своей страницы, а вне скроллера — месяца дня в фокусе. |
+| `CalendarDaysScroller` | Необязательное переключение месяцев свайпом, по `DayPickerScrollerContent` на месяц; свайп к месяцу переносит день в фокусе на тот же день этого месяца. `onChangePeriod(month)` сообщает о месяце, прокрученном в область видимости. |
 | `CalendarMonths` | Месяцы года дня в фокусе; смонтирован, пока открыт вид месяцев и до конца анимации закрытия. |
-| `CalendarMonthsGrid` | Сетка месяцев, по `cols` в ряду. |
 | `CalendarYears` | Страницы по 12 лет; смонтирован, пока открыт вид годов и до конца анимации закрытия. |
-| `CalendarYearsScroller`, `CalendarYearsScrollerContent` | Необязательное переключение страниц лет свайпом. |
-| `CalendarYearsGrid` | Сетка лет своей страницы, а вне скроллера — страницы года в фокусе. |
+| `CalendarYearsScroller` | Необязательное переключение страниц лет свайпом, по `YearPickerScrollerContent` на страницу. |
 | `CalendarWeekday` | Шаблон дня недели; без дочерних элементов показывает название дня недели. |
-| `CalendarDay`, `CalendarMonth`, `CalendarYear` | Шаблоны ячеек; без дочерних элементов показывают отформатированную подпись. |
+
+Сетки и ячейки — это части пикеров: `DayPickerLayout` (или `DayPickerScrollerLayout` в скроллере) с `DayPickerCell`, `MonthPickerLayout` с `MonthPickerCell`, `YearPickerLayout` (или `YearPickerScrollerLayout` в скроллере) с `YearPickerCell`. Их пропсы описаны на страницах DayPicker, MonthPicker и YearPicker.
 
 Виды принимают только HTML-атрибуты и параметры отображения. День в фокусе, выбор, отключённые даты, локаль, календарная система, размер и вариант берутся из корня `Calendar`.
 
-Дочерние элементы `CalendarWeekdays`, `CalendarWeeks`, `CalendarMonthsGrid` и `CalendarYearsGrid` — это шаблон, который рендерится по одному разу на день недели или ячейку. Они обязательны, обычно это `<CalendarWeekday />`, `<CalendarDay />`, `<CalendarMonth />` или `<CalendarYear />`.
+Дочерние элементы `CalendarWeekdays` и раскладок пикеров — это шаблон, который рендерится по одному разу на день недели или ячейку. Они обязательны, обычно это `<CalendarWeekday />`, `<DayPickerCell />`, `<MonthPickerCell />` или `<YearPickerCell />`.
 
 Дочерние части следует рассматривать как одну согласованную систему, а не как отдельные виджеты.
 
@@ -200,81 +197,16 @@
 Также принимает все атрибуты `<div>`.
 <!-- AUTO-GENERATED:PART_API:CalendarDaysScroller:end -->
 
-### `CalendarDaysScrollerContent`
-
-<!-- AUTO-GENERATED:PART_API:CalendarDaysScrollerContent:start -->
-| Проп | Тип | По умолчанию | Обязательный | Описание |
-| --- | --- | --- | --- | --- |
-| `asChild` | `boolean` | — | Нет | Рендерит содержимое как дочерний элемент (через `Slot`) вместо нативного `<div>`. Атрибуты и ref остаются привязанными к переданному дочернему элементу. |
-| `ref` | `Ref<HTMLDivElement>` | — | Нет | Внешний ref на корневой элемент элемента. Объединяется с ref, который регистрирует элемент в прокрутке под его `index`. |
-
-Также принимает все атрибуты `<div>`.
-<!-- AUTO-GENERATED:PART_API:CalendarDaysScrollerContent:end -->
-
-### `CalendarWeeks`
-
-<!-- AUTO-GENERATED:PART_API:CalendarWeeks:start -->
-| Проп | Тип | По умолчанию | Обязательный | Описание |
-| --- | --- | --- | --- | --- |
-| `children` | `ReactNode` | — | Да | Шаблон ячейки дня, рендерится по одному разу на каждый день месяца. День читается через `useCalendarDayContext()`; обычно это `<CalendarDay />`. |
-| `format` | `Intl.DateTimeFormatOptions['day']` | `"numeric"` | Нет | Формат номеров дней (`Intl.DateTimeFormat` `day`). |
-| `includeOverflowDays` | `boolean` | `false` | Нет | Заполняют ли дни предыдущего и следующего месяцев пустые ячейки — как дни, которые выбираются, как любые дни, и помечены `data-outside-month`. Без них у пустых ячеек `data-empty`. |
-| `asChild` | `boolean` | `false` | Нет | Если `true`, отрисовывает дочерний элемент вместо `<div>` и объединяет с ним пропсы, например `<tbody>`. |
-| `ref` | `Ref<HTMLDivElement>` | — | Нет | Ref на элемент группы строк. |
-
-Также принимает все атрибуты `<div>`.
-<!-- AUTO-GENERATED:PART_API:CalendarWeeks:end -->
-
-### `CalendarDay`
-
-<!-- AUTO-GENERATED:PART_API:CalendarDay:start -->
-| Проп | Тип | По умолчанию | Обязательный | Описание |
-| --- | --- | --- | --- | --- |
-| `size` | `GridItemSize` | — | Нет | Управляет визуальным размером элемента. По умолчанию — размер DayPicker. |
-| `ref` | `Ref<HTMLDivElement>` | — | Нет | Внешний ref на корневой элемент ячейки, объединяется с внутренним ref регистрации. |
-| `disabled` | `boolean` | — | Нет | Помечает день как отключённый атрибутом `aria-disabled`: его нельзя выбрать, и клавиатура пропускает его, как дату из `disabledDates`. |
-| `variant` | `GridItemVariant` | — | Нет | Цвет выбранного элемента. По умолчанию — вариант DayPicker. |
-
-Также принимает все атрибуты `<div>`.
-<!-- AUTO-GENERATED:PART_API:CalendarDay:end -->
-
 ### `CalendarMonths`
 
 <!-- AUTO-GENERATED:PART_API:CalendarMonths:start -->
 | Проп | Тип | По умолчанию | Обязательный | Описание |
 | --- | --- | --- | --- | --- |
 | `ref` | `Ref<HTMLDivElement>` | — | Нет | Ref на элемент сетки месяцев. |
-| `children` | `ReactNode` | — | Да | Содержимое сетки месяцев, обычно `CalendarMonthsGrid`. |
+| `children` | `ReactNode` | — | Да | Содержимое сетки месяцев, обычно `MonthPickerLayout`. |
 
 Также принимает все атрибуты `<div>`.
 <!-- AUTO-GENERATED:PART_API:CalendarMonths:end -->
-
-### `CalendarMonthsGrid`
-
-<!-- AUTO-GENERATED:PART_API:CalendarMonthsGrid:start -->
-| Проп | Тип | По умолчанию | Обязательный | Описание |
-| --- | --- | --- | --- | --- |
-| `children` | `ReactNode` | — | Да | Шаблон ячейки месяца, рендерится один раз для каждого месяца года. Месяц читается через `useMonthPickerCellContext()`; обычно `<MonthPickerCell />`. |
-| `asChild` | `boolean` | `false` | Нет | Если `true`, отрисовывает дочерний элемент вместо `<div>` и объединяет с ним пропсы, например `<tbody>`. |
-| `ref` | `Ref<HTMLDivElement>` | — | Нет | Ref на элемент группы строк. |
-| `format` | `Intl.DateTimeFormatOptions['month']` | `"long"` | Нет | Формат отображения месяца (из `Intl.DateTimeFormatOptions`). |
-| `cols` | `number` | `3` | Нет | Количество столбцов; строки добавляются по мере необходимости, чтобы вместить все месяцы года. |
-
-Также принимает все атрибуты `<div>`.
-<!-- AUTO-GENERATED:PART_API:CalendarMonthsGrid:end -->
-
-### `CalendarMonth`
-
-<!-- AUTO-GENERATED:PART_API:CalendarMonth:start -->
-| Проп | Тип | По умолчанию | Обязательный | Описание |
-| --- | --- | --- | --- | --- |
-| `size` | `GridItemSize` | — | Нет | Управляет визуальным размером элемента. По умолчанию — размер MonthPicker. |
-| `ref` | `Ref<HTMLDivElement>` | — | Нет | Внешний ref на корневой элемент ячейки, объединяется с внутренним ref регистрации. |
-| `disabled` | `boolean` | — | Нет | Помечает месяц как отключённый атрибутом `aria-disabled`: его нельзя выбрать, и клавиатура пропускает его, как дату из `disabledDates`. |
-| `variant` | `GridItemVariant` | — | Нет | Цвет выбранного элемента. По умолчанию — вариант MonthPicker. |
-
-Также принимает все атрибуты `<div>`.
-<!-- AUTO-GENERATED:PART_API:CalendarMonth:end -->
 
 ### `CalendarYears`
 
@@ -282,7 +214,7 @@
 | Проп | Тип | По умолчанию | Обязательный | Описание |
 | --- | --- | --- | --- | --- |
 | `ref` | `Ref<HTMLDivElement>` | — | Нет | Ref на элемент сетки годов. |
-| `children` | `ReactNode` | — | Да | Содержимое сетки лет: `CalendarYearsGrid` или `CalendarYearsScroller` с её страницами. |
+| `children` | `ReactNode` | — | Да | Содержимое сетки лет: `YearPickerLayout` или `CalendarYearsScroller` со страницами `YearPickerScrollerLayout`. |
 
 Также принимает все атрибуты `<div>`.
 <!-- AUTO-GENERATED:PART_API:CalendarYears:end -->
@@ -306,43 +238,6 @@
 
 Также принимает все атрибуты `<div>`.
 <!-- AUTO-GENERATED:PART_API:CalendarYearsScroller:end -->
-
-### `CalendarYearsScrollerContent`
-
-<!-- AUTO-GENERATED:PART_API:CalendarYearsScrollerContent:start -->
-| Проп | Тип | По умолчанию | Обязательный | Описание |
-| --- | --- | --- | --- | --- |
-| `asChild` | `boolean` | — | Нет | Рендерит содержимое как дочерний элемент (через `Slot`) вместо нативного `<div>`. Атрибуты и ref остаются привязанными к переданному дочернему элементу. |
-| `ref` | `Ref<HTMLDivElement>` | — | Нет | Внешний ref на корневой элемент элемента. Объединяется с ref, который регистрирует элемент в прокрутке под его `index`. |
-
-Также принимает все атрибуты `<div>`.
-<!-- AUTO-GENERATED:PART_API:CalendarYearsScrollerContent:end -->
-
-### `CalendarYearsGrid`
-
-<!-- AUTO-GENERATED:PART_API:CalendarYearsGrid:start -->
-| Проп | Тип | По умолчанию | Обязательный | Описание |
-| --- | --- | --- | --- | --- |
-| `children` | `ReactNode` | — | Да | Шаблон ячейки года, рендерится один раз для каждого года страницы. Год читается через `useYearPickerCellContext()`; обычно `<YearPickerCell />`. |
-| `asChild` | `boolean` | `false` | Нет | Если `true`, отрисовывает дочерний элемент вместо `<div>` и объединяет с ним пропсы, например `<tbody>`. |
-| `ref` | `Ref<HTMLDivElement>` | — | Нет | Ref на элемент группы строк. |
-| `format` | `Intl.DateTimeFormatOptions['year']` | `"numeric"` | Нет | Формат отображения года (из `Intl.DateTimeFormatOptions`). |
-
-Также принимает все атрибуты `<div>`.
-<!-- AUTO-GENERATED:PART_API:CalendarYearsGrid:end -->
-
-### `CalendarYear`
-
-<!-- AUTO-GENERATED:PART_API:CalendarYear:start -->
-| Проп | Тип | По умолчанию | Обязательный | Описание |
-| --- | --- | --- | --- | --- |
-| `size` | `GridItemSize` | — | Нет | Управляет визуальным размером элемента. По умолчанию — размер YearPicker. |
-| `ref` | `Ref<HTMLDivElement>` | — | Нет | Внешний ref на корневой элемент ячейки, объединяется с внутренним ref регистрации. |
-| `disabled` | `boolean` | — | Нет | Помечает год как отключённый атрибутом `aria-disabled`: его нельзя выбрать, и клавиатура пропускает его, как дату из `disabledDates`. |
-| `variant` | `GridItemVariant` | — | Нет | Цвет выбранного элемента. По умолчанию — вариант YearPicker. |
-
-Также принимает все атрибуты `<div>`.
-<!-- AUTO-GENERATED:PART_API:CalendarYear:end -->
 
 ### `CalendarHeading`
 
@@ -387,9 +282,9 @@
 | `weekday` | `number` | День недели как в `Date#getDay()`: `0` — воскресенье, `6` — суббота. |
 | `label` | `string` | Название дня недели в локали корня. |
 
-### `useCalendarDayContext`
+### `useDayPickerCellContext`
 
-День из окружающего шаблона `CalendarWeeks`:
+День из окружающего шаблона раскладки дней, из `DayPicker`:
 
 | Поле | Тип | Примечания |
 | --- | --- | --- |
@@ -398,9 +293,9 @@
 | `label` | `string` | Отформатированный номер дня в локали и календарной системе. |
 | `inMonth` | `boolean` | Принадлежит ли день отрендеренному месяцу. |
 
-### `useCalendarMonthContext` / `useCalendarYearContext`
+### `useMonthPickerCellContext` / `useYearPickerCellContext`
 
-Месяц или год из окружающего шаблона `CalendarMonthsGrid` / `CalendarYearsGrid`: `date` (первый день месяца или года, ISO), `fields` и `label`.
+Месяц или год из окружающего шаблона раскладки месяцев или лет, из `MonthPicker` и `YearPicker`: `date` (первый день месяца или года, ISO), `fields` и `label`.
 
 Берите номер дня, месяца или года из `label` или `fields`, а не из ISO-строки `date`: в негригорианских календарях они различаются.
 
@@ -426,7 +321,7 @@
 - `onChangeFocusedDate` сообщает день в фокусе, а не начало месяца: **Next** с `2026-01-15` сообщает `2026-02-15`.
 - `granularity` задаёт, что выбирается. При `'day'`, по умолчанию, выбирается день, а виды месяцев и годов только переключают период. При `'month'` выбор в `CalendarMonths` выбирает месяц как `YYYY-MM-DD` его первого дня: месяцы становятся базовым видом вместо дней, смонтированы всегда и стоят в потоке, кнопки «назад» и «вперёд» листают годы, `CalendarViewButton view='year'` открывает годы, выбор года или <kbd>Escape</kbd> возвращают к месяцам, а `CalendarViewButton view='month'` отключена. `view='day'` всегда означает базовый вид: дни, а при гранулярности месяца — месяцы. Поэтому `defaultView` в обоих режимах остаётся `'day'`, `onChangeView` сообщает `'day'`, когда календарь возвращается к базовому виду, а смена `granularity` во время работы показывает новый базовый вид, не меняя `view`. На этом построен `MonthField`; см. [MonthField](../month-field/).
 - При `granularity='week'` базовым видом остаются дни, а выбор выбирает строку выбранного дня: `value` хранит `YYYY-MM-DD` первого дня недели, который зависит от `locale`, все дни недели выбраны и помечены `data-range`, а `disabledDates` проверяется по первому дню каждой недели. Стрелки по-прежнему двигают фокус по дням, а `selection='multiple'` и `'range'` работают с целыми неделями. Недели, в которые попадают `min` и `max`, можно выбрать целиком, поэтому неделя `min` может начинаться раньше него.
-- С `includeOverflowDays` у `CalendarWeeks` дни других месяцев — выбираемые дни с `data-outside-month`: щелчок показывает их месяц, а клавиатура и точка табуляции остаются на днях месяца. Без него у пустых ячеек `data-empty` и нет ни `aria-selected`, ни `aria-disabled`, а диапазон или неделя, которые продолжаются в другом месяце, тянут полосу `data-range="between"` через пустые ячейки строки; диапазон, который заканчивается в последний день месяца, по-прежнему заканчивается на нём.
+- С `includeOverflowDays` у раскладки дней дни других месяцев — выбираемые дни с `data-outside-month`: щелчок показывает их месяц, а клавиатура и точка табуляции остаются на днях месяца. Без него у пустых ячеек `data-empty` и нет ни `aria-selected`, ни `aria-disabled`, а диапазон или неделя, которые продолжаются в другом месяце, тянут полосу `data-range="between"` через пустые ячейки строки; диапазон, который заканчивается в последний день месяца, по-прежнему заканчивается на нём.
 - При `granularity='month'` `disabledDates` проверяется по ключу месяца — `YYYY-MM-DD` его первого дня, как в `MonthPicker`: отключённый день `'2026-03-01'` отключает весь март. Чтобы отключить месяцы, передайте их первые дни или предикат по первым дням.
 - Смонтирован только открытый вид: `CalendarMonths` и `CalendarYears` рендерятся, пока открыт их вид, и с `inert` до конца анимации закрытия, и при открытии вида фокус переходит на его точку Tab. Выбор месяца или года, а также Escape возвращают к дням и переводят фокус на точку Tab дней.
 - `locale` и `calendar` — пропсы корня, которые читает каждая часть; по умолчанию `"en-US"` и григорианский календарь. `lang` ставится на корень, только когда `locale` передан.

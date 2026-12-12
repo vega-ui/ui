@@ -4,20 +4,20 @@ import {
   CalendarContent,
   CalendarHeader,
   CalendarHeading,
-  CalendarMonth,
   CalendarMonths,
-  CalendarMonthsGrid,
   CalendarNextButton,
   CalendarPrevButton,
   CalendarViewButton,
-  CalendarYear,
   CalendarYearLabel,
   CalendarYears,
-  CalendarYearsGrid,
   CalendarYearsScroller,
-  CalendarYearsScrollerContent,
   Icon,
+  MonthPickerCell,
+  MonthPickerLayout,
   Text,
+  YearPickerCell,
+  YearPickerScrollerContent,
+  YearPickerScrollerLayout,
 } from '@vega-ui/react';
 import { ChevronLeftIcon, ChevronRightIcon } from '@vega-ui/icons';
 
@@ -38,17 +38,17 @@ export default function MonthGranularity() {
         </CalendarHeader>
         <CalendarContent>
           <CalendarMonths>
-            <CalendarMonthsGrid>
-              <CalendarMonth />
-            </CalendarMonthsGrid>
+            <MonthPickerLayout>
+              <MonthPickerCell />
+            </MonthPickerLayout>
           </CalendarMonths>
           <CalendarYears>
             <CalendarYearsScroller>
-              <CalendarYearsScrollerContent>
-                <CalendarYearsGrid>
-                  <CalendarYear />
-                </CalendarYearsGrid>
-              </CalendarYearsScrollerContent>
+              <YearPickerScrollerContent>
+                <YearPickerScrollerLayout>
+                  <YearPickerCell />
+                </YearPickerScrollerLayout>
+              </YearPickerScrollerContent>
             </CalendarYearsScroller>
           </CalendarYears>
         </CalendarContent>

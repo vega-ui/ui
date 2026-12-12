@@ -35,26 +35,26 @@ import {
   CalendarContent,
   CalendarHeader,
   CalendarHeading,
-  CalendarMonth,
   CalendarMonths,
-  CalendarMonthsGrid,
   CalendarNextButton,
   CalendarPrevButton,
   CalendarViewButton,
-  CalendarYear,
   CalendarYearLabel,
   CalendarYears,
-  CalendarYearsGrid,
   CalendarYearsScroller,
-  CalendarYearsScrollerContent,
   Icon,
   MonthField,
   MonthFieldCalendar,
   MonthFieldInput,
   MonthFieldTrigger,
+  MonthPickerCell,
+  MonthPickerLayout,
   Popover,
   PopoverContent,
   PopoverTrigger,
+  YearPickerCell,
+  YearPickerScrollerContent,
+  YearPickerScrollerLayout,
 } from '@vega-ui/react';
 import { CalendarIcon, ChevronLeftIcon, ChevronRightIcon } from '@vega-ui/icons';
 
@@ -77,17 +77,17 @@ export default function MinimalComposition() {
             </CalendarHeader>
             <CalendarContent>
               <CalendarMonths>
-                <CalendarMonthsGrid>
-                  <CalendarMonth />
-                </CalendarMonthsGrid>
+                <MonthPickerLayout>
+                  <MonthPickerCell />
+                </MonthPickerLayout>
               </CalendarMonths>
               <CalendarYears>
                 <CalendarYearsScroller>
-                  <CalendarYearsScrollerContent>
-                    <CalendarYearsGrid>
-                      <CalendarYear />
-                    </CalendarYearsGrid>
-                  </CalendarYearsScrollerContent>
+                  <YearPickerScrollerContent>
+                    <YearPickerScrollerLayout>
+                      <YearPickerCell />
+                    </YearPickerScrollerLayout>
+                  </YearPickerScrollerContent>
                 </CalendarYearsScroller>
               </CalendarYears>
             </CalendarContent>
@@ -112,18 +112,18 @@ import {
   CalendarContent,
   CalendarHeader,
   CalendarHeading,
-  CalendarMonth,
+  MonthPickerCell,
   CalendarMonths,
-  CalendarMonthsGrid,
+  MonthPickerLayout,
   CalendarNextButton,
   CalendarPrevButton,
   CalendarViewButton,
-  CalendarYear,
+  YearPickerCell,
   CalendarYearLabel,
   CalendarYears,
-  CalendarYearsGrid,
+  YearPickerScrollerLayout,
   CalendarYearsScroller,
-  CalendarYearsScrollerContent,
+  YearPickerScrollerContent,
   Icon,
   Label,
   MonthField,
@@ -165,17 +165,17 @@ export function MyMonthField({ id, name, placeholder, calendarLabel, previousLab
             </CalendarHeader>
             <CalendarContent>
               <CalendarMonths>
-                <CalendarMonthsGrid>
-                  <CalendarMonth />
-                </CalendarMonthsGrid>
+                <MonthPickerLayout>
+                  <MonthPickerCell />
+                </MonthPickerLayout>
               </CalendarMonths>
               <CalendarYears>
                 <CalendarYearsScroller>
-                  <CalendarYearsScrollerContent>
-                    <CalendarYearsGrid>
-                      <CalendarYear />
-                    </CalendarYearsGrid>
-                  </CalendarYearsScrollerContent>
+                  <YearPickerScrollerContent>
+                    <YearPickerScrollerLayout>
+                      <YearPickerCell />
+                    </YearPickerScrollerLayout>
+                  </YearPickerScrollerContent>
                 </CalendarYearsScroller>
               </CalendarYears>
             </CalendarContent>

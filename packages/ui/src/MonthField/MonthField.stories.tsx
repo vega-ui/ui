@@ -11,20 +11,17 @@ import {
   CalendarContent,
   CalendarHeader,
   CalendarHeading,
-  CalendarMonth,
   CalendarMonths,
-  CalendarMonthsGrid,
   CalendarNextButton,
   CalendarPrevButton,
   CalendarViewButton,
-  CalendarYear,
   CalendarYearLabel,
   CalendarYears,
-  CalendarYearsGrid,
   CalendarYearsScroller,
-  CalendarYearsScrollerContent,
 } from '../Calendar';
 import { gregorianCalendar, createCalendarSystem } from '@vega-ui/i18n';
+import { MonthPickerCell, MonthPickerLayout } from '../MonthPicker';
+import { YearPickerCell, YearPickerScrollerLayout, YearPickerScrollerContent } from '../YearPicker';
 
 const calendars = {
   gregorian: gregorianCalendar,
@@ -69,17 +66,17 @@ const MonthFieldParts: FC<MonthFieldInputProps> = (props) => (
           </CalendarHeader>
           <CalendarContent>
             <CalendarMonths>
-              <CalendarMonthsGrid>
-                <CalendarMonth />
-              </CalendarMonthsGrid>
+              <MonthPickerLayout>
+                <MonthPickerCell />
+              </MonthPickerLayout>
             </CalendarMonths>
             <CalendarYears>
               <CalendarYearsScroller>
-                <CalendarYearsScrollerContent>
-                  <CalendarYearsGrid>
-                    <CalendarYear />
-                  </CalendarYearsGrid>
-                </CalendarYearsScrollerContent>
+                <YearPickerScrollerContent>
+                  <YearPickerScrollerLayout>
+                    <YearPickerCell />
+                  </YearPickerScrollerLayout>
+                </YearPickerScrollerContent>
               </CalendarYearsScroller>
             </CalendarYears>
           </CalendarContent>

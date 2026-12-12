@@ -14,7 +14,7 @@ export interface CalendarMonthsProps extends Omit<HTMLAttributes<HTMLDivElement>
   ref?: Ref<HTMLDivElement>
 
   /**
-   * Content of the month grid, usually `CalendarMonthsGrid`.
+   * Content of the month grid, usually `MonthPickerLayout`.
    */
   children: ReactNode
 }

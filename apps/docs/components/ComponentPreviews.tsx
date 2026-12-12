@@ -27,28 +27,30 @@ import {
   ButtonBase,
   Calendar,
   CalendarContent,
-  CalendarDay,
+  DayPickerCell,
   CalendarDays,
   CalendarHeader,
   CalendarHeading,
-  CalendarMonth,
+  MonthPickerCell,
   CalendarMonthLabel,
   CalendarMonths,
-  CalendarMonthsGrid,
+  MonthPickerLayout,
   CalendarNextButton,
   CalendarPrevButton,
   CalendarViewButton,
   CalendarWeekday,
   CalendarWeekdays,
-  CalendarWeeks,
+  DayPickerLayout,
+  DayPickerScrollerLayout,
   CalendarDaysScroller,
-  CalendarDaysScrollerContent,
-  CalendarYear,
+  DayPickerScrollerContent,
+  YearPickerCell,
   CalendarYearLabel,
   CalendarYears,
   CalendarYearsScroller,
-  CalendarYearsScrollerContent,
-  CalendarYearsGrid,
+  YearPickerScrollerContent,
+  YearPickerLayout,
+  YearPickerScrollerLayout,
   Card,
   Checkbox,
   CheckboxCard,
@@ -98,8 +100,6 @@ import {
   DateTimeFieldInput,
   DateTimeFieldTrigger,
   DayPicker,
-  DayPickerCell,
-  DayPickerLayout,
   Dialog,
   DialogClose,
   DialogContent,
@@ -144,8 +144,6 @@ import {
   MonthFieldInput,
   MonthFieldTrigger,
   MonthPicker,
-  MonthPickerCell,
-  MonthPickerLayout,
   NumberField,
   NumberFieldDecrementButton,
   NumberFieldIncrementButton,
@@ -245,8 +243,6 @@ import {
   WheelPickerFace,
   WheelPickerOption,
   YearPicker,
-  YearPickerCell,
-  YearPickerLayout,
 } from '@vega-ui/react';
 import {
   Bell,
@@ -471,25 +467,25 @@ export const PREVIEWS: Record<string, Preview> = {
                       <CalendarWeekday />
                     </CalendarWeekdays>
                     <CalendarDaysScroller>
-                      <CalendarDaysScrollerContent>
-                        <CalendarWeeks>
-                          <CalendarDay />
-                        </CalendarWeeks>
-                      </CalendarDaysScrollerContent>
+                      <DayPickerScrollerContent>
+                        <DayPickerScrollerLayout>
+                          <DayPickerCell />
+                        </DayPickerScrollerLayout>
+                      </DayPickerScrollerContent>
                     </CalendarDaysScroller>
                   </CalendarDays>
                   <CalendarMonths>
-                    <CalendarMonthsGrid>
-                      <CalendarMonth />
-                    </CalendarMonthsGrid>
+                    <MonthPickerLayout>
+                      <MonthPickerCell />
+                    </MonthPickerLayout>
                   </CalendarMonths>
                   <CalendarYears>
                     <CalendarYearsScroller>
-                      <CalendarYearsScrollerContent>
-                        <CalendarYearsGrid>
-                          <CalendarYear />
-                        </CalendarYearsGrid>
-                      </CalendarYearsScrollerContent>
+                      <YearPickerScrollerContent>
+                        <YearPickerScrollerLayout>
+                          <YearPickerCell />
+                        </YearPickerScrollerLayout>
+                      </YearPickerScrollerContent>
                     </CalendarYearsScroller>
                   </CalendarYears>
                 </CalendarContent>
@@ -595,17 +591,17 @@ export const PREVIEWS: Record<string, Preview> = {
                 </CalendarHeader>
                 <CalendarContent>
                   <CalendarMonths>
-                    <CalendarMonthsGrid>
-                      <CalendarMonth />
-                    </CalendarMonthsGrid>
+                    <MonthPickerLayout>
+                      <MonthPickerCell />
+                    </MonthPickerLayout>
                   </CalendarMonths>
                   <CalendarYears>
                     <CalendarYearsScroller>
-                      <CalendarYearsScrollerContent>
-                        <CalendarYearsGrid>
-                          <CalendarYear />
-                        </CalendarYearsGrid>
-                      </CalendarYearsScrollerContent>
+                      <YearPickerScrollerContent>
+                        <YearPickerScrollerLayout>
+                          <YearPickerCell />
+                        </YearPickerScrollerLayout>
+                      </YearPickerScrollerContent>
                     </CalendarYearsScroller>
                   </CalendarYears>
                 </CalendarContent>
@@ -642,25 +638,25 @@ export const PREVIEWS: Record<string, Preview> = {
                       <CalendarWeekday />
                     </CalendarWeekdays>
                     <CalendarDaysScroller>
-                      <CalendarDaysScrollerContent>
-                        <CalendarWeeks>
-                          <CalendarDay />
-                        </CalendarWeeks>
-                      </CalendarDaysScrollerContent>
+                      <DayPickerScrollerContent>
+                        <DayPickerScrollerLayout>
+                          <DayPickerCell />
+                        </DayPickerScrollerLayout>
+                      </DayPickerScrollerContent>
                     </CalendarDaysScroller>
                   </CalendarDays>
                   <CalendarMonths>
-                    <CalendarMonthsGrid>
-                      <CalendarMonth />
-                    </CalendarMonthsGrid>
+                    <MonthPickerLayout>
+                      <MonthPickerCell />
+                    </MonthPickerLayout>
                   </CalendarMonths>
                   <CalendarYears>
                     <CalendarYearsScroller>
-                      <CalendarYearsScrollerContent>
-                        <CalendarYearsGrid>
-                          <CalendarYear />
-                        </CalendarYearsGrid>
-                      </CalendarYearsScrollerContent>
+                      <YearPickerScrollerContent>
+                        <YearPickerScrollerLayout>
+                          <YearPickerCell />
+                        </YearPickerScrollerLayout>
+                      </YearPickerScrollerContent>
                     </CalendarYearsScroller>
                   </CalendarYears>
                 </CalendarContent>
@@ -697,25 +693,25 @@ export const PREVIEWS: Record<string, Preview> = {
                       <CalendarWeekday />
                     </CalendarWeekdays>
                     <CalendarDaysScroller>
-                      <CalendarDaysScrollerContent>
-                        <CalendarWeeks>
-                          <CalendarDay />
-                        </CalendarWeeks>
-                      </CalendarDaysScrollerContent>
+                      <DayPickerScrollerContent>
+                        <DayPickerScrollerLayout>
+                          <DayPickerCell />
+                        </DayPickerScrollerLayout>
+                      </DayPickerScrollerContent>
                     </CalendarDaysScroller>
                   </CalendarDays>
                   <CalendarMonths>
-                    <CalendarMonthsGrid>
-                      <CalendarMonth />
-                    </CalendarMonthsGrid>
+                    <MonthPickerLayout>
+                      <MonthPickerCell />
+                    </MonthPickerLayout>
                   </CalendarMonths>
                   <CalendarYears>
                     <CalendarYearsScroller>
-                      <CalendarYearsScrollerContent>
-                        <CalendarYearsGrid>
-                          <CalendarYear />
-                        </CalendarYearsGrid>
-                      </CalendarYearsScrollerContent>
+                      <YearPickerScrollerContent>
+                        <YearPickerScrollerLayout>
+                          <YearPickerCell />
+                        </YearPickerScrollerLayout>
+                      </YearPickerScrollerContent>
                     </CalendarYearsScroller>
                   </CalendarYears>
                 </CalendarContent>
@@ -1195,10 +1191,10 @@ export const PREVIEWS: Record<string, Preview> = {
         <CalendarContent>
           <CalendarDays>
             <CalendarWeekdays><CalendarWeekday /></CalendarWeekdays>
-            <CalendarDaysScroller><CalendarDaysScrollerContent><CalendarWeeks><CalendarDay /></CalendarWeeks></CalendarDaysScrollerContent></CalendarDaysScroller>
+            <CalendarDaysScroller><DayPickerScrollerContent><DayPickerScrollerLayout><DayPickerCell /></DayPickerScrollerLayout></DayPickerScrollerContent></CalendarDaysScroller>
           </CalendarDays>
-          <CalendarMonths><CalendarMonthsGrid><CalendarMonth /></CalendarMonthsGrid></CalendarMonths>
-          <CalendarYears><CalendarYearsScroller><CalendarYearsScrollerContent><CalendarYearsGrid><CalendarYear /></CalendarYearsGrid></CalendarYearsScrollerContent></CalendarYearsScroller></CalendarYears>
+          <CalendarMonths><MonthPickerLayout><MonthPickerCell /></MonthPickerLayout></CalendarMonths>
+          <CalendarYears><CalendarYearsScroller><YearPickerScrollerContent><YearPickerScrollerLayout><YearPickerCell /></YearPickerScrollerLayout></YearPickerScrollerContent></CalendarYearsScroller></CalendarYears>
         </CalendarContent>
       </Calendar>
     ),

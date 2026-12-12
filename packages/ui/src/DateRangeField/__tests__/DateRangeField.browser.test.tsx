@@ -18,35 +18,32 @@ import {
   CalendarViewButton,
   CalendarMonthLabel,
   CalendarYearLabel,
-  CalendarDays, CalendarWeekdays, CalendarWeekday, CalendarDay,
-  CalendarWeeks,
+  CalendarDays,
+  CalendarWeekdays,
+  CalendarWeekday,
   CalendarDaysScroller,
-  CalendarDaysScrollerContent,
-  CalendarMonth,
   CalendarMonths,
-  CalendarMonthsGrid,
-  CalendarYear,
   CalendarYears,
   CalendarYearsScroller,
-  CalendarYearsScrollerContent,
-  CalendarYearsGrid,
   useCalendarContext,
-  useCalendarDayContext,
 } from '../../Calendar';
 
 import { formatISODate } from '@vega-ui/utils';
 import { formatCalendarDate, gregorianCalendar, createCalendarSystem, type CalendarSystem } from '@vega-ui/i18n';
 import { ChevronLeft, ChevronRight } from '@vega-ui/icons';
+import { DayPickerCell, DayPickerScrollerLayout, DayPickerScrollerContent, useDayPickerCellContext } from '../../DayPicker';
+import { MonthPickerCell, MonthPickerLayout } from '../../MonthPicker';
+import { YearPickerCell, YearPickerScrollerContent, YearPickerScrollerLayout } from '../../YearPicker';
 
 afterEach(cleanup);
 
 const LabeledDay = () => {
-  const { date } = useCalendarDayContext();
+  const { date } = useDayPickerCellContext();
   const { locale, calendar } = useCalendarContext();
 
-  if (date === undefined) return <CalendarDay />;
+  if (date === undefined) return <DayPickerCell />;
 
-  return <CalendarDay aria-label={formatCalendarDate(calendar, date, locale, { dateStyle: 'full' })} />;
+  return <DayPickerCell aria-label={formatCalendarDate(calendar, date, locale, { dateStyle: 'full' })} />;
 };
 
 beforeEach(() => {
@@ -118,25 +115,25 @@ const DateRangeFieldTest: FC<DateRangeFieldTestProps> = ({
                 <CalendarWeekday />
               </CalendarWeekdays>
               <CalendarDaysScroller>
-                <CalendarDaysScrollerContent>
-                  <CalendarWeeks>
+                <DayPickerScrollerContent>
+                  <DayPickerScrollerLayout>
                     <LabeledDay />
-                  </CalendarWeeks>
-                </CalendarDaysScrollerContent>
+                  </DayPickerScrollerLayout>
+                </DayPickerScrollerContent>
               </CalendarDaysScroller>
             </CalendarDays>
             <CalendarMonths>
-              <CalendarMonthsGrid>
-                <CalendarMonth />
-              </CalendarMonthsGrid>
+              <MonthPickerLayout>
+                <MonthPickerCell />
+              </MonthPickerLayout>
             </CalendarMonths>
             <CalendarYears>
               <CalendarYearsScroller>
-                <CalendarYearsScrollerContent>
-                  <CalendarYearsGrid>
-                    <CalendarYear />
-                  </CalendarYearsGrid>
-                </CalendarYearsScrollerContent>
+                <YearPickerScrollerContent>
+                  <YearPickerScrollerLayout>
+                    <YearPickerCell />
+                  </YearPickerScrollerLayout>
+                </YearPickerScrollerContent>
               </CalendarYearsScroller>
             </CalendarYears>
           </CalendarContent>

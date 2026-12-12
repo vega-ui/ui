@@ -4,48 +4,41 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { FC } from 'react';
 import { Calendar, CalendarProps } from './Calendar';
 import {
-  CalendarDay,
   CalendarContent,
   CalendarDays,
   CalendarHeader,
   CalendarHeading,
   CalendarMonthLabel,
   CalendarMonthLabelProps,
-  CalendarMonth,
   CalendarMonths,
-  CalendarMonthsGrid,
-  CalendarMonthsGridProps,
   CalendarNextButton,
   CalendarPrevButton,
   CalendarViewButton,
-  CalendarWeekdays, CalendarWeekday,
+  CalendarWeekdays,
+  CalendarWeekday,
   CalendarWeekdaysProps,
-  CalendarWeeks,
   CalendarDaysScroller,
-  CalendarDaysScrollerContent,
-  CalendarWeeksProps,
   CalendarYearLabel,
   CalendarYearLabelProps,
-  CalendarYear,
   CalendarYears,
   CalendarYearsScroller,
-  CalendarYearsScrollerContent,
-  CalendarYearsGrid,
-  CalendarYearsGridProps,
 } from './components';
 import { Text } from '../Text';
 import { gregorianCalendar, createCalendarSystem } from '@vega-ui/i18n';
 import { formatISODate, getCurrentDate, getNextDate, parseISODate } from '@vega-ui/utils';
+import { DayPickerCell, DayPickerScrollerLayout, DayPickerScrollerContent, type DayPickerScrollerLayoutProps } from '../DayPicker';
+import { MonthPickerCell, MonthPickerLayout, type MonthPickerLayoutProps } from '../MonthPicker';
+import { YearPickerCell, YearPickerScrollerContent, YearPickerScrollerLayout, type YearPickerScrollerLayoutProps } from '../YearPicker';
 
 interface CalendarPartsProps {
   monthLabel?: CalendarMonthLabelProps['format'];
   yearLabel?: CalendarYearLabelProps['format'];
   weekday?: CalendarWeekdaysProps['format'];
-  day?: CalendarWeeksProps['format'];
+  day?: DayPickerScrollerLayoutProps['format'];
   includeOverflowDays?: boolean;
-  monthCols?: CalendarMonthsGridProps['cols'];
-  month?: CalendarMonthsGridProps['format'];
-  year?: CalendarYearsGridProps['format'];
+  monthCols?: MonthPickerLayoutProps['cols'];
+  month?: MonthPickerLayoutProps['format'];
+  year?: YearPickerScrollerLayoutProps['format'];
 }
 
 const CalendarParts: FC<CalendarPartsProps> = ({ monthLabel, yearLabel, weekday = 'short', day, includeOverflowDays, monthCols, month, year }) => (
@@ -68,25 +61,25 @@ const CalendarParts: FC<CalendarPartsProps> = ({ monthLabel, yearLabel, weekday 
           <CalendarWeekday />
         </CalendarWeekdays>
         <CalendarDaysScroller>
-          <CalendarDaysScrollerContent>
-            <CalendarWeeks format={day} includeOverflowDays={includeOverflowDays}>
-              <CalendarDay />
-            </CalendarWeeks>
-          </CalendarDaysScrollerContent>
+          <DayPickerScrollerContent>
+            <DayPickerScrollerLayout format={day} includeOverflowDays={includeOverflowDays}>
+              <DayPickerCell />
+            </DayPickerScrollerLayout>
+          </DayPickerScrollerContent>
         </CalendarDaysScroller>
       </CalendarDays>
       <CalendarMonths>
-        <CalendarMonthsGrid cols={monthCols} format={month}>
-          <CalendarMonth />
-        </CalendarMonthsGrid>
+        <MonthPickerLayout cols={monthCols} format={month}>
+          <MonthPickerCell />
+        </MonthPickerLayout>
       </CalendarMonths>
       <CalendarYears>
         <CalendarYearsScroller>
-          <CalendarYearsScrollerContent>
-            <CalendarYearsGrid format={year}>
-              <CalendarYear />
-            </CalendarYearsGrid>
-          </CalendarYearsScrollerContent>
+          <YearPickerScrollerContent>
+            <YearPickerScrollerLayout format={year}>
+              <YearPickerCell />
+            </YearPickerScrollerLayout>
+          </YearPickerScrollerContent>
         </CalendarYearsScroller>
       </CalendarYears>
     </CalendarContent>
@@ -107,12 +100,8 @@ const meta = {
     CalendarDays,
     CalendarWeekdays,
     CalendarWeekday,
-    CalendarWeeks,
-    CalendarDay,
     CalendarMonths,
-    CalendarMonth,
     CalendarYears,
-    CalendarYear,
   },
   parameters: { layout: 'centered' },
   tags: ['autodocs'],
