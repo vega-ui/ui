@@ -255,6 +255,7 @@ export const focus = {
 export const text = {
   edit: defineInput('text', 'edit'),
   change: defineInput('text', 'change'),
+  commit: defineInput('text', 'commit'),
   select: defineInput('text', 'select'),
   key: defineInput('text', 'key'),
 }

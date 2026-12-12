@@ -80,6 +80,8 @@ export const templateEditing = <State>(mask: (state: State) => readonly MaskEntr
  */
 export const maskedField = <State extends MaskedSnapshot<Value>, Value, Picked = never>(rules: MaskedFieldRules<State, Value, Picked>) => {
   const pick = command<{ readonly to: Picked }>()('pickValue')
+  const preview = command<{ readonly to: Picked }>()('previewValue')
+  const commitPreview = command()('commitPreviewedValue')
   const same = rules.same ?? Object.is
 
   const written = (state: State, shown: string) => {
@@ -168,11 +170,18 @@ export const maskedField = <State extends MaskedSnapshot<Value>, Value, Picked =
   })
 
   const picking: FieldStep<State> = (state, input) => {
-    if (!input.is(pick) || !rules.picked || state.readOnly) return undefined
+    const previewing = input.is(preview)
+    if ((!input.is(pick) && !previewing) || !rules.picked || state.readOnly) return undefined
 
-    const answer = shown(state, collapsed(calibrated(state, rules.picked(state, input.to))), true)
+    const answer = shown(state, collapsed(calibrated(state, rules.picked(state, input.to))), !previewing)
 
     return handled(answer.state, answer.actions)
+  }
+
+  const committingPreview: FieldStep<State> = (state, input) => {
+    if (!input.is(commitPreview)) return undefined
+
+    return left(state)
   }
 
   const resetting = listening<State, KeyOfState<State>, typeof ROOT>([browser.reset], (state, input) => {
@@ -198,5 +207,5 @@ export const maskedField = <State extends MaskedSnapshot<Value>, Value, Picked =
     return left(state)
   })
 
-  return { pick, shownTextOf, defaultTextOf, shown, left, steps: [syncing, editing, changing, stepping, picking, resetting, committing] }
+  return { pick, preview, commitPreview, shownTextOf, defaultTextOf, shown, left, steps: [syncing, editing, changing, stepping, picking, committingPreview, resetting, committing] }
 }

@@ -1,4 +1,4 @@
-import { command, controlled, defineWidget, emptyCollection, handled, internal, state, Step } from '@vega-ui/core'
+import { act, browser, command, controlled, defineWidget, emptyCollection, handled, internal, keep, listening, state, Step, text } from '@vega-ui/core'
 import { ColorSpace, convertColor, formatColor, hsbToRgb, HSBColor, parseColor, RGBColor } from '@vega-ui/utils'
 import { ColorChannel, getColorChannel, getColorChannelStops, hsbIn, keepHue, setColorChannel } from './channels'
 
@@ -24,6 +24,7 @@ export const colorShape = state({
   options: {
     alpha: false,
     colorSpace: 'limited-srgb' as ColorInputSpace,
+    onCommitValue: undefined as ((value: string) => void) | undefined,
   },
   owns: { value: controlled('') },
   internal: { hsb: internal(undefined as HSBColor | undefined) },
@@ -121,10 +122,23 @@ const settingValue: Step<ColorSnapshot> = (state, input) => {
   return handled(colorShape.value.set(next, formatColorValue(color, state.options)))
 }
 
+const resetting = listening<ColorSnapshot>([browser.reset], (state, input) => {
+  if (!input.is(browser.reset)) return undefined
+  if (state.options.value !== undefined) return keep(state)
+
+  return keep(colorShape.value.set(colorShape.hsb.set(state, undefined), state.options.defaultValue ?? ''))
+})
+
+const committing = listening<ColorSnapshot>([text.commit], (state, input) => {
+  if (!input.is(text.commit) || !state.options.onCommitValue) return undefined
+
+  return keep(state, [act.emit('commitValue', state.value)])
+})
+
 export const colorWidget = defineWidget({
   state: colorShape,
 
-  step: [settingChannels, settingValue],
+  step: [settingChannels, settingValue, resetting, committing],
 
   output: {
     area: colorShape.part(

@@ -66,6 +66,68 @@ describe('ColorPicker', () => {
   })
 
   describe('Edge Cases', () => {
+    it('takes named colors for the value and the swatches, like a native color input', async () => {
+      const onChangeValue = vi.fn()
+      render(
+        <ColorPicker defaultValue='red' onChangeValue={onChangeValue}>
+          <ColorSwatch data-testid='swatch' />
+          <ColorSwatchPicker aria-label='Presets'>
+            <ColorSwatchPickerItem value='red' aria-label='Red preset' />
+            <ColorSwatchPickerItem value='blue' aria-label='Blue preset' />
+          </ColorSwatchPicker>
+        </ColorPicker>
+      )
+      expect(swatchColor()).toBe('#ff0000')
+      await expect.element(page.getByRole('radio', { name: 'Red preset' })).toBeChecked()
+
+      await userEvent.click(page.getByRole('radio', { name: 'Blue preset' }))
+
+      expect(onChangeValue).toHaveBeenLastCalledWith('#0000ff')
+      await expect.element(page.getByRole('radio', { name: 'Blue preset' })).toBeChecked()
+    })
+
+    it('checks a picked swatch whose color the picker rounds to its own format', async () => {
+      const onChangeValue = vi.fn()
+      render(
+        <ColorPicker defaultValue='#000000' onChangeValue={onChangeValue}>
+          <ColorSwatchPicker aria-label='Presets'>
+            <ColorSwatchPickerItem value='color(display-p3 0.5 0.3 0.2)' aria-label='Brown preset' />
+          </ColorSwatchPicker>
+        </ColorPicker>
+      )
+
+      await userEvent.click(page.getByRole('radio', { name: 'Brown preset' }))
+
+      expect(onChangeValue).toHaveBeenLastCalledWith('#88492d')
+      await expect.element(page.getByRole('radio', { name: 'Brown preset' })).toBeChecked()
+    })
+
+    const pressOn = async (name: string, key: string) => {
+      (page.getByRole('slider', { name }).element() as HTMLInputElement).focus()
+      await userEvent.keyboard(key)
+    }
+
+    it.each([
+      ['a ColorArea', <ColorArea key='area'><ColorAreaInput axis='x' aria-label='saturation' /><ColorAreaInput axis='y' aria-label='brightness' /></ColorArea>, () => pressOn('brightness', '{Home}')],
+      ['a ColorSlider', <ColorSlider key='slider' channel='hue'><SliderThumb><SliderThumbInput aria-label='hue' /></SliderThumb></ColorSlider>, () => pressOn('hue', '{ArrowRight}')],
+      ['a ColorSwatchPicker', <ColorSwatchPicker key='swatches' aria-label='Presets'><ColorSwatchPickerItem value='#ff0000' aria-label='Red preset' /><ColorSwatchPickerItem value='#0000ff' aria-label='Blue preset' /></ColorSwatchPicker>, () => userEvent.click(page.getByRole('radio', { name: 'Blue preset' }))],
+    ])('returns to its default color when the form of %s inside it resets, like a native color input', async (_, part, change) => {
+      const onChangeValue = vi.fn()
+      render(
+        <form>
+          <ColorPicker defaultValue='#ff0000' onChangeValue={onChangeValue}>{part}</ColorPicker>
+          <button type='reset'>Reset</button>
+        </form>
+      )
+
+      await change()
+      expect(onChangeValue).toHaveBeenCalled()
+      expect(onChangeValue).not.toHaveBeenLastCalledWith('#ff0000')
+
+      await userEvent.click(page.getByRole('button', { name: 'Reset' }))
+      expect(onChangeValue).toHaveBeenLastCalledWith('#ff0000')
+    })
+
     it('writes the display-p3 format with colorSpace, without the alpha of an opaque color, like a native color input', async () => {
       const onChangeValue = vi.fn()
       render(<PickerTest alpha colorSpace='display-p3' defaultValue='#ff0000' onChangeValue={onChangeValue} />)

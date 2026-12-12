@@ -1,15 +1,16 @@
 'use client';
 
-import { HTMLAttributes, Ref, useRef } from 'react';
+import { HTMLAttributes, Ref, useId, useRef } from 'react';
 import { useMergeRefs } from '@vega-ui/hooks';
 import { csx } from '@vega-ui/utils';
 import { createInput } from '@vega-ui/core';
-import { useSnapshot } from '../internals/widget';
+import { useSnapshot, useWidget, widgetEnvironment } from '../internals/widget';
 import { IDLE_COLOR_HANDLE, useColorPickerContext } from '../ColorPicker/contexts';
 import { ColorSwatchSize } from '../ColorSwatch';
 import { SET_COLOR_VALUE } from '@vega-ui/widgets/color';
+import { ColorSwatchEntry, colorSwatchPickerWidget, includesSwatchColor, isSameSwatchColor } from '@vega-ui/widgets/color-swatch-picker';
 import { ColorSwatchPickerProvider } from './contexts';
-import { getCheckedColors, includesSwatchColor, isSameSwatchColor } from './helpers';
+import { getCheckedColors } from './helpers';
 import style from './style.module.css';
 
 type Selection<Multiple extends boolean> = Multiple extends true ? string[] : string
@@ -25,7 +26,9 @@ export interface ColorSwatchPickerProps<Multiple extends boolean = false> extend
   /**
    * Controlled picked color, or colors with `multiple`. A color matches a
    * swatch of the same color in any format, like `#F00` and `#ff0000`.
-   * Inside a `ColorPicker` the picked color is the color of the picker.
+   * Inside a `ColorPicker` the picked color is the color of the picker,
+   * and a swatch matches it in the format of the picker, so a swatch the
+   * picker rounds to a hex stays checked.
    */
   value?: Selection<Multiple>
 
@@ -96,11 +99,17 @@ export const ColorSwatchPicker = <Multiple extends boolean = false>({
   ...props
 }: ColorSwatchPickerProps<Multiple>) => {
   const rootRef = useRef<HTMLDivElement>(null)
-  const mergedRef = useMergeRefs([rootRef, ref])
+  const pickerRoot = useId()
   const context = useColorPickerContext()
   const picker = multiple ? null : context
-  const pickerValue = useSnapshot(picker?.handle ?? IDLE_COLOR_HANDLE, (state) => state.value)
+  const mergedRef = useMergeRefs([rootRef, picker?.handle.rootAt(pickerRoot), ref])
+  const pickerHandle = picker?.handle ?? IDLE_COLOR_HANDLE
+  const pickerValue = useSnapshot(pickerHandle, (state) => state.value)
+  const pickerAlpha = useSnapshot(pickerHandle, (state) => state.options.alpha)
+  const pickerColorSpace = useSnapshot(pickerHandle, (state) => state.options.colorSpace)
   const selected = picker ? pickerValue : value
+  const format = picker ? { alpha: pickerAlpha, colorSpace: pickerColorSpace } : undefined
+  const handle = useWidget(colorSwatchPickerWidget, (items: readonly ColorSwatchEntry[]) => ({ items, value: selected, format }), widgetEnvironment)
 
   const select = (color: string, input: HTMLInputElement) => {
     if (picker) picker.handle.send(createInput(SET_COLOR_VALUE, { to: color }))
@@ -117,12 +126,13 @@ export const ColorSwatchPicker = <Multiple extends boolean = false>({
 
   return (
     <ColorSwatchPickerProvider
+      handle={handle}
       multiple={Boolean(multiple)}
       name={name}
       disabled={disabled}
       required={required}
       size={size}
-      isSelected={(color) => (selected === undefined ? undefined : includesSwatchColor(selected, color))}
+      isSelected={(color) => (selected === undefined ? undefined : includesSwatchColor(selected, color, format))}
       isDefaultSelected={(color) => includesSwatchColor(defaultValue, color)}
       select={select}
     >

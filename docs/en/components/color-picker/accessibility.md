@@ -31,6 +31,7 @@
 
 - `ColorPicker` submits nothing. Keep the color from `onChangeValue` and submit it through `<input type='hidden' name='…' value={color} />` of your own.
 - A `ColorSlider` with `name` submits its channel value, and a `ColorSwatchPicker` with `name` submits the checked swatch: they are channel and preset values, not the color.
+- A reset of the form that holds a `ColorArea`, `ColorSlider` or `ColorSwatchPicker` of the picker returns an uncontrolled `ColorPicker` to `defaultValue`, like a native color input. A controlled one keeps `value`; set the color you want in `onReset` of the form.
 
 ## Accessibility Risks
 

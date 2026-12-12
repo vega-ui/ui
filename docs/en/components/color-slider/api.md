@@ -54,7 +54,7 @@ Also accepts all `<div>` attributes.
 
 ## State Model
 
-- The value is a color string: a lowercase `#rrggbb` or `color(display-p3 r g b)` with `colorSpace="display-p3"`, like a native `<input type="color">`, or `#rrggbbaa` with `alpha`, where a native input gives `color(srgb r g b / a)`. Any hex or `color()` text is read; a text that is not a color is black, like an empty native color input.
+- The value is a color string: a lowercase `#rrggbb` or `color(display-p3 r g b)` with `colorSpace="display-p3"`, like a native `<input type="color">`, or `#rrggbbaa` with `alpha`, where a native input gives `color(srgb r g b / a)`. Any CSS color is read, like `red` or `oklch()`; a text that is not a color is black, like an empty native color input.
 - Inside a `ColorPicker` the slider changes the color of the picker, and every other part follows it. Its own `value`, `defaultValue`, `onChangeValue`, `alpha` and `colorSpace` are ignored there.
 - On its own the slider holds a color: `value` with `onChangeValue` for a controlled color, `defaultValue` for an uncontrolled one, `#000000` by default.
 - `channel` sets the range of the native input: the hue from `0` to `360` degrees, the saturation, brightness and alpha from `0` to `100` percent, the red, green and blue from `0` to `255`, all with a step of `1`. Red, green and blue are the components of the color space: sRGB, or Display P3 with `colorSpace="display-p3"`.

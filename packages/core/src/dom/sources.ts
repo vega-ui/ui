@@ -1,6 +1,6 @@
 import { browser, clipboard, fileDrag, focus, Input, InputSpec, layout, normalizationsOf, Orientation, pointer, readsCrossAxis, scroll, text } from '../input'
 
-export type DomEvent = 'keydown' | 'click' | 'contextmenu' | 'pointerdown' | 'pointermove' | 'pointerover' | 'pointerout' | 'touchmove' | 'wheel' | 'scroll' | 'scrollend' | 'focusin' | 'focusout' | 'beforeinput' | 'input' | 'toggle' | 'load' | 'error' | 'cancel' | 'close' | 'submit' | 'dragenter' | 'dragover' | 'dragleave' | 'drop' | 'paste'
+export type DomEvent = 'keydown' | 'click' | 'contextmenu' | 'pointerdown' | 'pointermove' | 'pointerover' | 'pointerout' | 'touchmove' | 'wheel' | 'scroll' | 'scrollend' | 'focusin' | 'focusout' | 'beforeinput' | 'input' | 'change' | 'toggle' | 'load' | 'error' | 'cancel' | 'close' | 'submit' | 'dragenter' | 'dragover' | 'dragleave' | 'drop' | 'paste'
 
 interface Source {
   readonly event: DomEvent
@@ -31,6 +31,7 @@ const SOURCES: readonly Source[] = [
   { event: 'keydown', cancelable: false, always: false, gives: among(text.key) },
   { event: 'beforeinput', cancelable: true, always: false, gives: among(text.edit) },
   { event: 'input', cancelable: false, always: false, gives: among(text.change) },
+  { event: 'change', cancelable: false, always: false, gives: among(text.commit) },
   { event: 'toggle', cancelable: false, always: false, gives: among(browser.toggle) },
   { event: 'load', cancelable: false, always: false, gives: among(browser.load) },
   { event: 'error', cancelable: false, always: false, gives: among(browser.error) },

@@ -41,6 +41,29 @@ describe('ColorArea', () => {
   })
 
   describe('Edge Cases', () => {
+    it('fires input on every move of a drag and change once it is released, like a native range', async () => {
+      render(<AreaTest defaultValue='#808080' />)
+      const area = page.getByTestId('area').element()
+      const input = page.getByRole('slider', { name: 'Saturation' }).element()
+      const onInput = vi.fn()
+      const onChange = vi.fn()
+      input.addEventListener('input', onInput)
+      input.addEventListener('change', onChange)
+      const box = area.getBoundingClientRect()
+      const at = (x: number) => ({ bubbles: true, isPrimary: true, pointerId: 7, buttons: 1, clientX: box.left + x, clientY: box.top + 50 })
+
+      area.dispatchEvent(new PointerEvent('pointerdown', at(20)))
+      for (const x of [60, 100, 140]) {
+        document.dispatchEvent(new PointerEvent('pointermove', at(x)))
+        await expect.poll(() => (input as HTMLInputElement).value).toBe(String(x / 2))
+      }
+      expect(onInput).toHaveBeenCalledTimes(4)
+      expect(onChange).not.toHaveBeenCalled()
+
+      document.dispatchEvent(new PointerEvent('pointerup', { ...at(140), buttons: 0 }))
+      await expect.poll(() => onChange.mock.calls.length).toBe(1)
+    })
+
     it('keeps the exact brightness when only the saturation moves', async () => {
       const onChangeValue = vi.fn()
       render(<AreaTest defaultValue='#3b82f6' onChangeValue={onChangeValue} />)

@@ -1,4 +1,5 @@
 import { describe, expect, it, vi } from 'vitest'
+import { act, browser, text } from '@vega-ui/core'
 import { simulate } from '@vega-ui/core/test'
 import { colorOf, colorValueOf, colorWidget, isSameColorValue, SET_COLOR_CHANNELS, SET_COLOR_VALUE } from '../widget'
 
@@ -26,11 +27,20 @@ describe('Critical User Paths', () => {
     translucent.send(SET_COLOR_VALUE, { to: '#ff880080' })
     expect(translucent.state.value).toBe('#ff880080')
   })
+
+  it('takes any CSS color, like a native color input, and clips one outside the gamut of its space', () => {
+    const widget = simulateColor({ defaultValue: 'red' })
+    expect(colorValueOf(widget.state)).toBe('#ff0000')
+
+    widget.send(SET_COLOR_VALUE, { to: 'oklch(0.7 0.4 150)' })
+    expect(colorValueOf(widget.state)).toBe('#00d600')
+    expect(colorOf(widget.state).saturation).toBe(100)
+  })
 })
 
 describe('Error handling', () => {
   it('ignores a text that is not a color and shows black for a value that is not one', () => {
-    const widget = simulateColor({ defaultValue: 'tomato' })
+    const widget = simulateColor({ defaultValue: 'not a color' })
 
     expect(widget.send(SET_COLOR_VALUE, { to: 'nope' }).answer).not.toBe('handled')
     expect(colorValueOf(widget.state)).toBe('#000000')
@@ -38,6 +48,16 @@ describe('Error handling', () => {
 })
 
 describe('Edge Cases', () => {
+  it('reports the color a part commits only to a commit callback and leaves the change to others without one', () => {
+    const onCommitValue = vi.fn()
+    const committed = simulateColor({ defaultValue: '#ff0000', onCommitValue })
+    committed.send(text.commit)
+    expect(committed.actions).toEqual([act.emit('commitValue', '#ff0000')])
+
+    const plain = simulateColor({ defaultValue: '#ff0000' })
+    expect(plain.send(text.commit).answer).toBe('pass')
+  })
+
   it('takes an empty value as no color, keeping the hue for the next color, and matches it only with another empty value', () => {
     const onChangeValue = vi.fn()
     const widget = simulateColor({ defaultValue: '#3b82f6', onChangeValue })
@@ -64,8 +84,19 @@ describe('Edge Cases', () => {
   it('shows black for a value the parent sets that is not a color, also after a change', () => {
     const widget = simulateColor({ value: '#ff0000' })
 
-    widget.send(SET_COLOR_CHANNELS, { to: { hue: 217 } }).setOptions({ alpha: false, colorSpace: 'limited-srgb', value: 'nope' })
+    widget.send(SET_COLOR_CHANNELS, { to: { hue: 217 } }).setOptions({ alpha: false, colorSpace: 'limited-srgb', onCommitValue: undefined, value: 'nope' })
     expect(colorValueOf(widget.state)).toBe('#000000')
+  })
+
+  it('returns an uncontrolled color to its default on a form reset, like a native color input, and leaves a controlled one to the parent', () => {
+    const uncontrolled = simulateColor({ defaultValue: '#ff0000' })
+    uncontrolled.send(SET_COLOR_VALUE, { to: '#0000ff' }).send(browser.reset)
+    expect(colorValueOf(uncontrolled.state)).toBe('#ff0000')
+    expect(colorOf(uncontrolled.state).hue).toBe(0)
+
+    const controlled = simulateColor({ value: '#0000ff' })
+    controlled.send(browser.reset)
+    expect(colorValueOf(controlled.state)).toBe('#0000ff')
   })
 
   it('changes the given channels and keeps the exact value of a channel given as it is shown', () => {
@@ -100,7 +131,7 @@ describe('Edge Cases', () => {
   it('follows a value the parent sets instead of the color last set', () => {
     const widget = simulateColor({ value: '#ff0000' })
 
-    widget.send(SET_COLOR_CHANNELS, { to: { hue: 120 } }).setOptions({ alpha: false, colorSpace: 'limited-srgb', value: '#ff0000' })
+    widget.send(SET_COLOR_CHANNELS, { to: { hue: 120 } }).setOptions({ alpha: false, colorSpace: 'limited-srgb', onCommitValue: undefined, value: '#ff0000' })
     expect(colorOf(widget.state).hue).toBe(0)
   })
 
