@@ -64,11 +64,7 @@ function DeployToast() {
   const titleId = useId();
 
   return (
-    <Toast
-      role={content.tone === 'error' ? 'alert' : 'status'}
-      aria-labelledby={titleId}
-      style={{ display: 'flex', alignItems: 'center', gap: 'var(--spacing-4)' }}
-    >
+    <Toast aria-labelledby={titleId} style={{ display: 'flex', alignItems: 'center', gap: 'var(--spacing-4)' }}>
       <ToneIcon tone={content.tone} />
       <div style={{ display: 'grid', flex: 1, minWidth: 0, paddingBlock: 'var(--spacing-2)' }}>
         <Text id={titleId} size={2} fontWeight={500}>{content.title}</Text>

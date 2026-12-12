@@ -28,7 +28,7 @@
 ## Screen Reader Semantics
 
 - `ToastRegion` is a named `region` with `aria-live="polite"` and `aria-relevant="additions text"`. It is in the document before the first toast, so the screen reader reads the first toast as well as the next ones.
-- `Toast` is a `status` with `aria-atomic="true"`, read in full and politely, after what the screen reader is saying. Pass `role="alert"` for an urgent toast, like an error, read at once.
+- `Toast` has `aria-atomic="true"` and no live role of its own: the region reads it in full and politely, after what the screen reader is saying. A `role="status"` or `role="alert"` on it would make a live region inside the live region, which a screen reader can read twice. For urgent toasts, like errors, render a second `ToastRegion` with `aria-live="assertive"` and its own `placement`: it reads them at once.
 - The older toasts behind the front one in the collapsed deck stay in the accessibility tree, with their buttons; their content is only faded out.
 - The toasts that wait beyond `limit` are not rendered and are announced when they are shown.
 
@@ -36,6 +36,6 @@
 
 - An action that is only in a toast: a toast can time out, be swiped away or be missed, and a user who needs more time than the timeout cannot reach it ([WCAG 2.2.1 Timing Adjustable](https://www.w3.org/WAI/WCAG22/Understanding/timing-adjustable)). Keep every action reachable in the page too.
 - A short timeout on a long text or an error: the timers pause while the user is on the toasts, but a screen reader user who does not move to them hears the text once. Give errors no timeout.
-- Too many toasts, or `role="alert"` on news that can wait: every alert interrupts the screen reader.
+- Too many toasts, or an assertive region for news that can wait: every toast in it interrupts the screen reader.
 - Text the user must copy, like a code: the toasts are `user-select: none`.
 - A toast that moves the focus into itself: it takes the user away from their work; let the user move to the toasts with Tab or a hotkey instead.

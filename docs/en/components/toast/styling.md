@@ -41,12 +41,12 @@ The region sets these on each `Toast` while it is shown. Read them in your style
 - `data-index` on each toast, the same as `--toast-index`; the front toast is `[data-index='0'][data-status='open']`.
 - `data-status="open"` while the toast is shown, `"close"` while it plays its exit.
 - `data-swiping` while a swipe drags the toast, and `data-swipe-direction` (`up`, `down`, `left` or `right`) once a swipe has closed it and throws it out.
-- `[role='alert']` on the toasts you render as alerts, to give them a look of their own.
+- An attribute of your own, like `data-tone='error'`, on the toasts that need a look of their own.
 - `@media (prefers-reduced-motion: reduce)`: the parts replace the slide, the scale and the throw with a fade.
 
 ## Examples
 
-Pass `className='notifications'` to `ToastRegion` for more room around and between the toasts, smaller corners, a tint on the toasts you render with `role='alert'`, and a grabbing cursor while a toast is dragged:
+Pass `className='notifications'` to `ToastRegion` for more room around and between the toasts, smaller corners, a tint on the toasts you mark with `data-tone='error'`, and a grabbing cursor while a toast is dragged:
 
 <!-- example: toast/styling-examples.css -->
 ```css
@@ -57,7 +57,7 @@ Pass `className='notifications'` to `ToastRegion` for more room around and betwe
   --toast-radius: var(--radius-4);
 }
 
-.notifications > [role='alert'] {
+.notifications > [data-tone='error'] {
   background: linear-gradient(color-mix(in oklch, var(--color-error) 10%, transparent) 0 0) color-mix(in srgb, var(--surface-floating-base) var(--surface-floating-veil), transparent);
 }
 

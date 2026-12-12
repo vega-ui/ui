@@ -16,7 +16,7 @@ Renders `<section role="region" aria-live="polite" aria-relevant="additions text
 
 ### `Toast`
 
-Renders `<div role="status" aria-atomic="true">` for one toast, with the timer, the swipe and the exit of that toast. It must be the root of the template. Pass `role="alert"` for an urgent toast, and name it with `aria-labelledby` pointing at your title. It takes all `<div>` attributes and a `ref`.
+Renders `<div aria-atomic="true">` for one toast, with the timer, the swipe and the exit of that toast. It must be the root of the template. It is no live region of its own, the region announces it; name it with `aria-labelledby` pointing at your title. It takes all `<div>` attributes and a `ref`.
 
 ## Optional Parts
 
@@ -62,4 +62,4 @@ The region places, stacks and swipes the `Toast` elements it finds as its childr
 
 ### A toast without a name
 
-A `role="alert"` or `role="status"` without `aria-labelledby` has no name when the user reaches it with the focus or a screen reader. The components never set a label themselves: point `aria-labelledby` at the title.
+A toast without `aria-labelledby` has no name when the user reaches it with the focus or a screen reader. The components never set a label themselves: point `aria-labelledby` at the title.

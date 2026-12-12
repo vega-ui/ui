@@ -32,7 +32,7 @@ const Toasts = ({ queue, onDismiss }: { queue: ToastQueue<Notice>, onDismiss?: (
   </ToastRegion>
 )
 
-const toasts = () => [...document.querySelectorAll('[role="status"]')]
+const toasts = () => [...document.querySelectorAll('[data-index]')]
 
 const region = () => document.querySelector('section')!
 

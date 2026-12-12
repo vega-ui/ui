@@ -242,6 +242,14 @@ describe('Edge Cases', () => {
     expect(toastRegionWidget.output.root.render(toastRegionWidget.output.root.select(region.state, undefined as never))).toMatchObject({ 'data-expanded': undefined })
   })
 
+  it('leaves the announcement to the live region, so a toast is no live region inside it', () => {
+    const region = simulateRegion({ toasts: toastsOf('a') })
+    const toast = toastRegionWidget.output.toast.render(toastRegionWidget.output.toast.select(region.state, 'a'))
+
+    expect(toastRegionWidget.output.root.render(toastRegionWidget.output.root.select(region.state, undefined as never))).toMatchObject({ 'aria-live': 'polite' })
+    expect(toast).not.toHaveProperty('role')
+  })
+
   it('does not expand the stack on a touch', () => {
     const region = simulateRegion()
 

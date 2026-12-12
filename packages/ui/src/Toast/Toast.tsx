@@ -15,7 +15,7 @@ export interface ToastProps extends HTMLAttributes<HTMLDivElement> {
   ref?: Ref<HTMLDivElement>
 }
 
-/** Toast is one toast of a ToastRegion: a `role="status"` the screen reader reads once it appears, or pass `role="alert"` for an urgent one. It closes when its time runs out, on Escape, on a swipe or with a ToastClose. Name it with aria-labelledby. */
+/** Toast is one toast of a ToastRegion, read in full by the screen reader through the live region of the ToastRegion once it appears. It closes when its time runs out, on Escape, on a swipe or with a ToastClose. Name it with aria-labelledby. */
 export const Toast: FC<ToastProps> = ({ className, ref, ...props }) => {
   const { handle } = useToastRegionContext()
   const { key } = useToastContext()

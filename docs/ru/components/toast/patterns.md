@@ -254,7 +254,7 @@ export default function UndoArchive() {
 
 - Короткое сообщение без действия: примерно 4–6 секунд, для длинного текста дольше.
 - Тост с действием, например Undo: столько, чтобы его прочитать и дотянуться до действия, 6–10 секунд.
-- Ошибка или что-то, на что пользователь должен отреагировать: без `timeout` и с `role="alert"` у `Toast`. Такой тост остаётся, пока пользователь его не закроет, не повторит или не устранит причину.
+- Ошибка или что-то, на что пользователь должен отреагировать: без `timeout`, в `ToastRegion` с `aria-live="assertive"`. Такой тост остаётся, пока пользователь его не закроет, не повторит или не устранит причину.
 - Таймеры и так ждут пользователя: см. [Таймеры, которые ждут пользователя](#таймеры-которые-ждут-пользователя).
 
 Компромиссы:
@@ -270,12 +270,12 @@ export default function UndoArchive() {
 Заметки о композиции:
 
 - Показывайте сбой и на месте, например красное Failed с Retry в строке файла.
-- Добавляйте тост без `timeout`, с `role="alert"` и `aria-labelledby`, указывающим на его заголовок.
+- Добавляйте тост без `timeout` в отдельную `ToastRegion` с `aria-live="assertive"`, с `aria-labelledby`, указывающим на его заголовок.
 - Положите в тост действие восстановления, например Try again, как `ToastClose`, а когда пользователь повторяет из строки, закройте тост через `queue.close(key)`.
 
 Компромиссы:
 
-- Alert прерывает скринридер, поэтому оставьте его для срочного; новости, которые могут подождать, остаются `role="status"`.
+- Срочная область прерывает скринридер, поэтому оставьте её для срочного; новости, которые могут подождать, идут в вежливую область. Две области с одним `placement` ложатся друг на друга, поэтому дайте срочной свой.
 
 <!-- example: toast/upload-error.tsx -->
 ```tsx
@@ -336,7 +336,7 @@ function UploadErrorToast() {
   const titleId = useId();
 
   return (
-    <Toast role='alert' aria-labelledby={titleId} style={{ display: 'flex', alignItems: 'center', gap: 'var(--spacing-4)' }}>
+    <Toast aria-labelledby={titleId} style={{ display: 'flex', alignItems: 'center', gap: 'var(--spacing-4)' }}>
       <span
         aria-hidden='true'
         style={{
@@ -495,7 +495,7 @@ export default function UploadErrorExample() {
           })}
         </ul>
       </section>
-      <ToastRegion queue={uploadToasts} aria-label='Notifications'>
+      <ToastRegion queue={uploadToasts} aria-label='Upload errors' aria-live='assertive'>
         <UploadErrorToast />
       </ToastRegion>
     </div>

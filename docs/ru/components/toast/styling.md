@@ -41,12 +41,12 @@
 - `data-index` у каждого тоста, то же, что `--toast-index`; передний тост — `[data-index='0'][data-status='open']`.
 - `data-status="open"`, пока тост показан, и `"close"`, пока он проигрывает уход.
 - `data-swiping`, пока свайп тянет тост, и `data-swipe-direction` (`up`, `down`, `left` или `right`), когда свайп закрыл тост и бросает его.
-- `[role='alert']` у тостов, которые вы рендерите как alert, чтобы дать им свой вид.
+- Собственный атрибут, например `data-tone='error'`, у тостов, которым нужен свой вид.
 - `@media (prefers-reduced-motion: reduce)`: части заменяют въезд, масштаб и бросок на проявление.
 
 ## Примеры
 
-Передайте `className='notifications'` в `ToastRegion`, чтобы дать тостам больше места вокруг и между ними, сделать углы меньше, подкрасить тосты с `role='alert'` и показать курсор захвата, пока тост тянут:
+Передайте `className='notifications'` в `ToastRegion`, чтобы дать тостам больше места вокруг и между ними, сделать углы меньше, подкрасить тосты, помеченные `data-tone='error'`, и показать курсор захвата, пока тост тянут:
 
 <!-- example: toast/styling-examples.css -->
 ```css
@@ -57,7 +57,7 @@
   --toast-radius: var(--radius-4);
 }
 
-.notifications > [role='alert'] {
+.notifications > [data-tone='error'] {
   background: linear-gradient(color-mix(in oklch, var(--color-error) 10%, transparent) 0 0) color-mix(in srgb, var(--surface-floating-base) var(--surface-floating-veil), transparent);
 }
 

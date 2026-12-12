@@ -5,7 +5,7 @@
   --toast-radius: var(--radius-4);
 }
 
-.notifications > [role='alert'] {
+.notifications > [data-tone='error'] {
   background: linear-gradient(color-mix(in oklch, var(--color-error) 10%, transparent) 0 0) color-mix(in srgb, var(--surface-floating-base) var(--surface-floating-veil), transparent);
 }
 
