@@ -3552,8 +3552,8 @@
     "ru": "Ref на элемент диапазона."
   },
   "SliderThumb.index": {
-    "en": "Position of the thumb among the thumbs of the `Slider`, its entry of the root `value`. Defaults to `0`.",
-    "ru": "Позиция бегунка среди бегунков `Slider` — его элемент в корневом `value`. По умолчанию `0`."
+    "en": "Position of the thumb among the thumbs of the `Slider`, its entry of the root `value`. Defaults to `0`. Several thumbs need an array in `value` or `defaultValue` with an entry for every index: a thumb past its end is not tracked.",
+    "ru": "Позиция бегунка среди бегунков `Slider` — его элемент в корневом `value`. По умолчанию `0`. Нескольким бегункам нужен массив в `value` или `defaultValue` с элементом для каждого индекса: бегунок за его концом не отслеживается."
   },
   "SliderThumb.ref": {
     "en": "Ref to the thumb element.",

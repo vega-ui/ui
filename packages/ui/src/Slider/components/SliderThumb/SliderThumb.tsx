@@ -10,7 +10,9 @@ import style from './style.module.css'
 export interface SliderThumbProps extends HTMLAttributes<HTMLDivElement> {
   /**
    * Position of the thumb among the thumbs of the `Slider`, its entry of the
-   * root `value`. Defaults to `0`.
+   * root `value`. Defaults to `0`. Several thumbs need an array in `value` or
+   * `defaultValue` with an entry for every index: a thumb past its end is not
+   * tracked.
    */
   index?: number
 

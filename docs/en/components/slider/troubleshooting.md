@@ -46,7 +46,7 @@ A thumb sits at another thumb's value, or a thumb is missing.
 
 ### Likely Cause
 
-The thumbs have no `index`, two share one, or the number of thumbs differs from the number of values.
+The thumbs have no `index`, two share one, or the number of thumbs differs from the number of values. Several thumbs without `value` and `defaultValue` share one number, so every thumb but the first is past its end.
 
 ### How To Verify
 
@@ -54,7 +54,7 @@ The thumbs have no `index`, two share one, or the number of thumbs differs from 
 
 ### Fix
 
-Render one `SliderThumb` per value with `index={0}`, `index={1}`… in order.
+Render one `SliderThumb` per value with `index={0}`, `index={1}`… in order, and give several thumbs an array in `defaultValue` or `value`.
 
 ## The Vertical Slider Is Hard To Use Or Invisible
 
