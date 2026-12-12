@@ -14,7 +14,7 @@
 
 ### Root
 
-The root maps `data-size` values to a single `--icon-size` and applies that value to both width and height.
+The root maps `data-size` values to a single `--icon-size` and applies that value to both width and height. It has `flex-shrink: 0`, so in a flex row next to long text or in a tight button it keeps its size instead of squeezing.
 
 ## State And Variant Interaction
 

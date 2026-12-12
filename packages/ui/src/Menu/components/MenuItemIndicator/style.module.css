@@ -1,5 +1,4 @@
 .indicator {
-    flex-shrink: 0;
     color: var(--label-primary);
 }
 
