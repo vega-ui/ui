@@ -15,7 +15,6 @@
 | `--meter-stack-max` | root and segments | proportional width calculations |
 | `--meter-stack-segment-value` | segment | segment width share |
 | `--meter-stack-segment-color` | segment | segment fill color |
-| `--meter-stack-segment-br-ratio` | `MeterStackSegment` | Radius ratio of a segment. |
 
 ## Part-Level Variables
 

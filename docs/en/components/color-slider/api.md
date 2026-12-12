@@ -7,9 +7,9 @@
 | --- | --- | --- | --- | --- |
 | `channel` | `ColorChannel` | — | Yes | The channel the slider changes: `hue` in degrees, `saturation`, `brightness` and `alpha` in percent, `red`, `green` and `blue` from `0` to `255`. The native input reports the channel in these units. |
 | `size` | `SliderSize` | — | No | Visual size of the slider. |
+| `ref` | `Ref<HTMLDivElement>` | — | No | Ref to the root element. |
 | `disabled` | `boolean` | — | No | Disables all thumbs. |
 | `orientation` | `SliderOrientation` | — | No | `'horizontal'` (default) or `'vertical'`, which grows from the bottom. |
-| `ref` | `Ref<HTMLDivElement>` | — | No | Ref to the root element. |
 | `name` | `string` | — | No | Form field name of the thumbs, unless a thumb sets its own. |
 | `value` | `string` | — | No | Controlled color: a lowercase `#rrggbb`, like a native `<input type="color">`; `#rrggbbaa` with `alpha`, where a native input gives `color(srgb r g b / a)`; or `color(display-p3 r g b)` with `colorSpace="display-p3"`; `''` for no color. Ignored inside a `ColorPicker` or `ColorField`, whose color the part changes. |
 | `defaultValue` | `string` | `"#000000"` | No | Initial color for uncontrolled usage, in any format of `value`. Ignored inside a `ColorPicker` or `ColorField`. |

@@ -7,9 +7,9 @@
 | --- | --- | --- | --- | --- |
 | `channel` | `ColorChannel` | — | Да | Канал, который меняет слайдер: `hue` в градусах, `saturation`, `brightness` и `alpha` в процентах, `red`, `green` и `blue` от `0` до `255`. Нативный input сообщает канал в этих единицах. |
 | `size` | `SliderSize` | — | Нет | Визуальный размер слайдера. |
+| `ref` | `Ref<HTMLDivElement>` | — | Нет | Ref на корневой элемент. |
 | `disabled` | `boolean` | — | Нет | Отключает все бегунки. |
 | `orientation` | `SliderOrientation` | — | Нет | `'horizontal'` (по умолчанию) или `'vertical'`, который растёт снизу. |
-| `ref` | `Ref<HTMLDivElement>` | — | Нет | Ref на корневой элемент. |
 | `name` | `string` | — | Нет | Имя поля формы для бегунков, если бегунок не задаёт собственное. |
 | `value` | `string` | — | Нет | Контролируемый цвет: `#rrggbb` в нижнем регистре, как у нативного `<input type="color">`; `#rrggbbaa` с `alpha`, где нативное поле даёт `color(srgb r g b / a)`; или `color(display-p3 r g b)` с `colorSpace="display-p3"`; `''` — «без цвета». Игнорируется внутри `ColorPicker` или `ColorField`, чей цвет меняет часть. |
 | `defaultValue` | `string` | `"#000000"` | Нет | Начальный цвет для неконтролируемого использования, в любом формате `value`. Игнорируется внутри `ColorPicker` или `ColorField`. |

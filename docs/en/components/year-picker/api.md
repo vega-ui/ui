@@ -21,12 +21,12 @@
 | `defaultValue` | `CalendarValue<SelectionMode>` | — | No | Uncontrolled initial selection value, shaped by the `selection` mode. |
 | `onChangeValue` | `(value: CalendarValue<SelectionMode>) => void` | — | No | Fires when the user changes the selection, with the value shaped by the `selection` mode. |
 | `period` | `number` | `12` | No | Number of years on a page of `YearPickerScroller`; must match the page size of the layout. Inside the scroller PageUp and PageDown move the focus by this many years. |
+| `asChild` | `boolean` | `false` | No | When `true`, renders the child element instead of a `<div>`, merging the props, for example a `<table>`. |
+| `ref` | `Ref<HTMLDivElement>` | — | No | Ref to the grid’s root element. |
 | `max` | `SelectionMode extends GridSelection ? string : never` | — | No | The largest key that can be selected, by the `compare` order, or by position without `compare`. |
 | `min` | `SelectionMode extends GridSelection ? string : never` | — | No | The smallest key that can be selected, by the `compare` order, or by position without `compare`. |
 | `readOnly` | `boolean` | — | No | Makes the selection read-only like a native `readonly` input: the grid gets `aria-readonly="true"`, navigation still works, and selecting a cell neither changes the selection nor calls `onChangeValue`. |
 | `selection` | `SelectionMode` | `'single'` | No | Selection mode. Without it the grid has no selection: cells have no `aria-selected` and clicks do not select. `'single'` — only one cell can be selected at a time; `'multiple'` — independent multi-selection, the recommended model of the WAI-ARIA listbox pattern: a click, Enter or Space toggles a cell, moving the focus keeps the selection, Shift + arrows add the cells from the most recently selected one, Shift + Space selects from the most recently selected cell to the focused one, a pointer drag adds the cells in between, and Ctrl+A or Command+A selects all; `'range'` — range selection between two points (Shift + arrows or pointer drag); it has no select all |
-| `ref` | `Ref<HTMLDivElement>` | — | No | Ref to the grid’s root element. |
-| `asChild` | `boolean` | `false` | No | When `true`, renders the child element instead of a `<div>`, merging the props, for example a `<table>`. |
 | `cells` | `readonly GridLayoutCell<string>[]` | — | No | The cells of the grid as data: the key, row and column of every cell, whether it is rendered or not. With it the grid knows its cells before they render: the server HTML has the right tab stop, the cells mount in one commit, the arrow keys and Shift + arrows move through cells that are not rendered, and `compare`, `getNextKey` and `resolveRange` are not needed for a grid that renders only part of its cells. A rendered cell that is not in `cells` is not seen by the grid. `disabled: true` in an entry disables the cell like the `disabled` of its `GridCell`, also while it is not rendered; the cell is disabled when either says so. Without it the grid learns its cells from the rendered `GridCell`s. |
 | `wrap` | `GridWrap` | `'horizontal'` | No | Navigation wrap mode. 'horizontal' — wrap across columns within the same row; 'vertical' — wrap across rows within the same column; 'both' — enable both behaviors; undefined — no wrapping |
 | `getNextKey` | `(intent: GridIntent, from: string, next: string \| undefined) => string \| undefined` | — | No | Overrides keyboard navigation. Receives the navigation intent (`forward` and `backward` follow the text direction), the key of the cell it starts from and the key the grid would move to by default, and returns the key to move to, or `undefined` to stay. A key of a cell that is not rendered yet becomes the active cell and takes focus as soon as it renders. |
@@ -68,9 +68,9 @@ Also accepts all `<div>` attributes.
 | Prop | Type | Default | Required | Description |
 | --- | --- | --- | --- | --- |
 | `size` | `GridItemSize` | — | No | Controls the item’s visual size. Defaults to the size of the YearPicker. |
+| `ref` | `Ref<HTMLDivElement>` | — | No | External ref to the cell root element, merged with the internal registration ref. |
 | `disabled` | `boolean` | — | No | Marks the year as disabled with `aria-disabled`: it cannot be selected, and the keyboard skips it like a date of `disabledDates`. |
 | `variant` | `GridItemVariant` | — | No | Color of the selected item. Defaults to the variant of the YearPicker. |
-| `ref` | `Ref<HTMLDivElement>` | — | No | External ref to the cell root element, merged with the internal registration ref. |
 
 Also accepts all `<div>` attributes.
 <!-- AUTO-GENERATED:PART_API:YearPickerCell:end -->
@@ -141,8 +141,8 @@ Also accepts all `<div>` attributes.
 <!-- AUTO-GENERATED:PART_API:YearPickerScrollerContent:start -->
 | Prop | Type | Default | Required | Description |
 | --- | --- | --- | --- | --- |
-| `ref` | `Ref<HTMLDivElement>` | — | No | External ref to the item's root element. Merged with the ref that registers the item with the scroller under its `index`. |
 | `asChild` | `boolean` | — | No | Render the content as a child (via `Slot`) instead of a native `<div>`. Keeps attributes/refs bound to the passed child element. |
+| `ref` | `Ref<HTMLDivElement>` | — | No | External ref to the item's root element. Merged with the ref that registers the item with the scroller under its `index`. |
 
 Also accepts all `<div>` attributes.
 <!-- AUTO-GENERATED:PART_API:YearPickerScrollerContent:end -->
@@ -154,9 +154,9 @@ Also accepts all `<div>` attributes.
 | --- | --- | --- | --- | --- |
 | `children` | `ReactNode` | — | Yes | Template of a year cell, rendered once for every year of the page. Read the year with `useYearPickerCellContext()`; usually `<YearPickerCell />`. |
 | `start` | `string` | — | No | First year of page `0`, given as a `YYYY-MM-DD` string of any day in it. Pages are aligned to it. Defaults to the first focused year of the YearPicker. |
-| `locale` | `string` | — | No | Locale used for formatting years. Defaults to the locale of the picker. |
-| `ref` | `Ref<HTMLDivElement>` | — | No | Ref to the row group element. |
 | `asChild` | `boolean` | `false` | No | When `true`, renders the child element instead of a `<div>`, merging the props, for example a `<tbody>`. |
+| `ref` | `Ref<HTMLDivElement>` | — | No | Ref to the row group element. |
+| `locale` | `string` | — | No | Locale used for formatting years. Defaults to the locale of the picker. |
 | `rows` | `number` | `4` | No | Number of grid rows to render. Controls vertical density of the year matrix. |
 | `format` | `Intl.DateTimeFormatOptions['year']` | `"numeric"` | No | Year display format (from `Intl.DateTimeFormatOptions`). |
 | `cols` | `number` | `3` | No | Number of grid columns to render. Controls horizontal density of the year matrix. |

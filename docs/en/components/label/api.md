@@ -8,9 +8,9 @@
 | --- | --- | --- | --- | --- |
 | `size` | `LabelSize` | `'md'` | No | Visual size of the label text. Typically maps to type scale values in a design system. |
 | `htmlFor` | `string` | — | No | Associates the label with an input by its `id`. Enables native focus and screen reader linking. |
-| `ref` | `Ref<HTMLSpanElement>` | — | No | Ref to the underlying `<span>` or slotted element. Useful for measuring, focusing, or DOM manipulation. |
 | `asChild` | `boolean` | — | No | If true, renders the text as a child component using `Slot`. Useful for compatibility with native elements or other components. |
 | `fontWeight` | `400 \| 500 \| 600 \| 700 \| 900` | `500` | No | Font weight applied to the text. Common values: 400: Regular; 500: Medium; 600: Semi-bold; 700: Bold; 900: Extra bold |
+| `ref` | `Ref<HTMLSpanElement>` | — | No | Ref to the underlying `<span>` or slotted element. Useful for measuring, focusing, or DOM manipulation. |
 
 Also accepts all `<label>` attributes.
 <!-- AUTO-GENERATED:ROOT_API:end -->

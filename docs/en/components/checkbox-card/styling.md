@@ -8,7 +8,7 @@
 
 | Variable | Purpose |
 | --- | --- |
-| `--checkbox-card-background-color` | card surface override hook |
+| `--card-background-color` | card surface, from `Card` |
 | `--card-border-color` | main border color, adjusted by state |
 
 ## Part-Level Variables

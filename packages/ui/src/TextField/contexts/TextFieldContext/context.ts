@@ -7,6 +7,6 @@ export interface TextFieldContextState {
   size?: TextFieldSize
 }
 
-export const [TextFieldProvider, useTextFieldContext] = createContext<TextFieldContextState>('PhoneFieldContext', {
+export const [TextFieldProvider, useTextFieldContext] = createContext<TextFieldContextState>('TextFieldContext', {
   size: 'md',
 })

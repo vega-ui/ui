@@ -1,6 +1,5 @@
 .segment {
     --meter-stack-segment-value: 0;
-    --meter-stack-segment-br-ratio: 1;
     --meter-stack-segment-color: var(--color-primary-500);
 
     width: calc(var(--meter-stack-segment-value) / (var(--meter-stack-max) - var(--meter-stack-min)) * 100%);

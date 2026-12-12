@@ -101,9 +101,9 @@ Also accepts all `<button>` attributes.
 | `children` | `ReactNode` | — | Yes | Template of an option, rendered once for every option of the column. Read the option with `useTimeFieldOptionContext()`; usually `<TimeFieldOption><WheelPickerFace /></TimeFieldOption>`. |
 | `loop` | `boolean` | `true` | No | If true, the column goes on past its last option to the first one and back, like a dial. |
 | `autoFocus` | `boolean` | — | No | If true, the column takes the focus once it mounts, like a native control with `autofocus`, for example as the first column in a popover. |
+| `ref` | `Ref<HTMLDivElement>` | — | No | Ref forwarded to the spinbutton element. |
 | `disabled` | `boolean` | `false` | No | If true, the column does not turn and leaves the Tab order. |
 | `readOnly` | `boolean` | `false` | No | If true, the column stays focusable but does not turn. |
-| `ref` | `Ref<HTMLDivElement>` | — | No | Ref forwarded to the spinbutton element. |
 
 Also accepts all `<div>` attributes.
 <!-- AUTO-GENERATED:PART_API:DateTimeFieldColumn:end -->

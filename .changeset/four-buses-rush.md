@@ -1,6 +1,6 @@
 ---
 "@vega-ui/utils": minor
-"@vega-ui/react": minor
+"@vega-ui/react": major
 ---
 
 ISO string dates in `Calendar` and date fields, like native date inputs; `Calendar` follows the WAI-ARIA date picker pattern
@@ -10,10 +10,9 @@ ISO string dates in `Calendar` and date fields, like native date inputs; `Calend
 - `onChange` → `onChangeValue`
 - `from` / `to` → `min` / `max` (`'YYYY-MM-DD'`)
 - `disabled` is now a boolean that disables the whole calendar; disabled dates moved to `disabledDates` (`string | string[] | (date: string) => boolean`)
-- `date` / `defaultDate` / `onChangeDate` → `month` / `defaultMonth` / `onChangeMonth`: the visible month is given as a `'YYYY-MM-DD'` string of any day in it; `onChangeMonth` reports its first day and fires only when the month actually changes
-- the visible month defaults to the month of the selected date
-- `activeDay` / `defaultActiveDay` / `onChangeActiveDay` removed: keyboard focus starts on the selected day in the visible month, otherwise today, otherwise the first available day
-- navigating to another month or year moves focus to the same day there, clamped to the month length and skipping unavailable days
+- `date` / `defaultDate` / `onChangeDate` and `activeDay` / `defaultActiveDay` / `onChangeActiveDay` → `focusedDate` / `defaultFocusedDate` / `onChangeFocusedDate`: the focused day as a `'YYYY-MM-DD'` string; the calendar shows its month, and it is the tab stop of the day grid when it can be focused. `onChangeFocusedDate` reports the newly focused day whenever the focus moves, also to another month
+- the focused day defaults to the selected date
+- navigating to another month or year moves focus to the same day there, clamped to the month length, or to the nearest available day of that month when that day is unavailable
 - `referenceDate` removed from the public API
 - an empty controlled value (`''`) now clears the selection
 - new type export: `CalendarValue`
@@ -24,8 +23,8 @@ ISO string dates in `Calendar` and date fields, like native date inputs; `Calend
 - like the WAI-ARIA date picker pattern, navigating the calendar only moves focus — the field value changes only when a day is picked, and Escape closes the calendar without changing it
 
 Fixes:
-- `Calendar`: after picking a month in the month picker, WebKit no longer jumps back to the previous month
-- `Calendar`: fast scrolling no longer skips months in `onChangeMonth`, the header and keyboard focus
+- `Calendar`: after picking a month in the month view, WebKit no longer jumps back to the previous month
+- `Calendar`: fast scrolling no longer skips months in `onChangeFocusedDate`, the header and keyboard focus
 - `IndexedSnapScroller`: with fractional item widths, scrolling no longer gets stuck on the last item of the window
 - `DateRangeFieldCalendar`: removed a leftover `console.log`
 

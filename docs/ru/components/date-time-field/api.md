@@ -101,9 +101,9 @@
 | `children` | `ReactNode` | — | Да | Шаблон опции, рендерится один раз на каждую опцию колонки. Опцию читайте через `useTimeFieldOptionContext()`; обычно это `<TimeFieldOption><WheelPickerFace /></TimeFieldOption>`. |
 | `loop` | `boolean` | `true` | Нет | Если true, колонка переходит с последней опции на первую и обратно, как диск. |
 | `autoFocus` | `boolean` | — | Нет | Если true, колонка получает фокус, как только появляется, как нативный элемент с `autofocus`, например первая колонка в поповере. |
+| `ref` | `Ref<HTMLDivElement>` | — | Нет | Ref, передаваемый элементу spinbutton. |
 | `disabled` | `boolean` | `false` | Нет | Если true, колонка не крутится и уходит из порядка Tab. |
 | `readOnly` | `boolean` | `false` | Нет | Если true, колонка остаётся в фокусе, но не крутится. |
-| `ref` | `Ref<HTMLDivElement>` | — | Нет | Ref, передаваемый элементу spinbutton. |
 
 Также принимает все атрибуты `<div>`.
 <!-- AUTO-GENERATED:PART_API:DateTimeFieldColumn:end -->

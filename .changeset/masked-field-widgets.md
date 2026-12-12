@@ -15,6 +15,3 @@
 - ArrowUp / ArrowDown in `TimeField` and `DateTimeField` stop at `min` and `max` instead of stepping past them
 - a change of `format`, `calendar` or another option of a masked field shows the value by the new options without changing it or calling `onChangeValue`, like a native input whose attribute changes
 - **Breaking:** the `precision` prop of `NumberField` is removed, it never had an effect; `maximumFractionDigits` limits the digits after the decimal point
-- **Breaking for custom parts:** `useNumberFieldContext()` returns `handle` instead of `text`, `changeText` and `inputRef`
-- **Breaking for custom parts:** `usePinFieldContext()` returns `handle`, `size`, `placeholder`, `disabled`, `error` and `maxLength`; the code, the active slot and the select-all state are read from `handle` with `useSnapshot` instead of `value`, `active`, `selectedAll`, `setValue`, `setActive`, `setSelectedAll`, `syncActive`, `inputRef` and `innerInputRef`
-- **Breaking for custom parts:** `usePhoneFieldContext()` returns `handle` instead of `inputRef`, `phone`, `changePhone`, `code` and `onSelectValue`; the country is read from `handle` with `useSnapshot`

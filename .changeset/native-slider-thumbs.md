@@ -24,7 +24,7 @@ Breaking:
 - `RangeSlider` and `SliderBase` with all their parts are removed; a `Slider` with two `SliderThumb`s replaces `RangeSlider`
 - `value`, `defaultValue` and `onChangeValue` take a number for one thumb or an array with one entry per thumb by its `index`; `onChangeValue` gets the same shape
 - `SliderProgress` and `SliderHiddenInput` are removed; use `SliderTrack` with `SliderRange` inside, and `name` on `Slider` or `SliderThumbInput`
-- `useSliderContext` gives `values`, an array for every thumb, instead of `value`, and adds `gap`, `name` and `changeThumb(index, value)`; `useRangeSliderContext` and `useRangeSliderThumbContext` are removed, use `useSliderContext` and the new `useSliderThumbContext` with `index`, `low` and `high`
+- `useRangeSliderContext` and `useRangeSliderThumbContext` are removed, use `useSliderContext` and the new `useSliderThumbContext`
 - `SliderThumb` holds two parts: `SliderThumbInput`, the native range input that takes the input props and `ref`, and `SliderThumbIndicator`, the visual handle with any content
 
 New:
