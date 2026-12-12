@@ -4000,8 +4000,8 @@
     "ru": "Значение выбранной вкладки. Если задано, компонент становится контролируемым."
   },
   "Tabs.variant": {
-    "en": "Color of the line under the selected tab.",
-    "ru": "Цвет линии под выбранной вкладкой."
+    "en": "Color of the pill behind the selected tab.",
+    "ru": "Цвет капсулы под выбранной вкладкой."
   },
   "TabsList.ref": {
     "en": "Ref forwarded to the `<div role=\"tablist\">` element.",

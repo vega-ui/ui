@@ -1,9 +1,11 @@
 .tabs:where([data-variant='primary']) {
     --tabs-indicator-color: var(--color-primary-500);
+    --tabs-selected-color: var(--text-color-inverse);
 }
 
 .tabs:where([data-variant='secondary']) {
-    --tabs-indicator-color: var(--color-secondary-500);
+    --tabs-indicator-color: var(--fills-secondary);
+    --tabs-selected-color: var(--text-color);
 }
 
 .tabs:where([data-orientation='vertical']) {

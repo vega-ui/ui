@@ -12,7 +12,7 @@ Owns the selected tab (`value`, `defaultValue`, `onChangeValue`), the activation
 
 ### `TabsList`
 
-Renders `<div role="tablist">` with `aria-orientation`. It is the one Tab stop of the tabs, moves the focus between them with the arrow keys, Home and End, and draws the line under the selected tab. It needs an accessible name from `aria-label` or `aria-labelledby`.
+Renders `<div role="tablist">` with `aria-orientation`. It is the one Tab stop of the tabs, moves the focus between them with the arrow keys, Home and End, and draws the pill behind the selected tab. It needs an accessible name from `aria-label` or `aria-labelledby`.
 
 ### `TabsTab`
 
@@ -24,7 +24,7 @@ Renders `<div role="tabpanel">` labelled by its tab. While the tab is not select
 
 ## Optional Parts
 
-There are no optional parts. The indicator under the selected tab is a pseudo-element of `TabsList` that follows the selected tab with CSS anchor positioning.
+There are no optional parts. The pill behind the selected tab is a pseudo-element of `TabsList` that follows the selected tab with CSS anchor positioning.
 
 ## Composition Order
 
