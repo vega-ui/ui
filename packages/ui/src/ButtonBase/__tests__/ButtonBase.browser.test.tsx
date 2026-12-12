@@ -34,14 +34,14 @@ describe('ButtonBase', () => {
       await expect.element(link).toHaveAttribute('data-variant', 'secondary');
     });
 
-    it('does not set disabled on the asChild element', async () => {
+    it('disables the asChild element', async () => {
       const r = render(
         <ButtonBase asChild disabled>
-          <a href='#link'>{LINK_TEXT}</a>
+          <button>Save</button>
         </ButtonBase>
       );
 
-      await expect.element(r.getByRole('link')).not.toHaveAttribute('disabled');
+      await expect.element(r.getByRole('button', { name: 'Save' })).toBeDisabled();
     });
   });
 

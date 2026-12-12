@@ -276,8 +276,8 @@
     "ru": "Необязательный собственный CSS-класс для элемента кнопки. Полезен для переопределений дизайн-системы или локальных стилей."
   },
   "Button.disabled": {
-    "en": "Disables the button when true. Prevents user interaction and applies a visually disabled state. Not applied with `asChild`: the child element owns its disabled state, for example, `aria-disabled` or a link without `href`.",
-    "ru": "Отключает кнопку при true. Запрещает взаимодействие и применяет визуальное отключённое состояние. Не применяется с `asChild`: отключённым состоянием владеет дочерний элемент, например через `aria-disabled` или ссылку без `href`."
+    "en": "Disables the button when true. Prevents user interaction and applies a visually disabled state. With `asChild` it is set on the child, like any other prop; a link has no `disabled`, so give it `aria-disabled` and no `href` instead.",
+    "ru": "Отключает кнопку при true. Запрещает взаимодействие и применяет визуальное отключённое состояние. С `asChild` ставится на дочерний элемент, как любой другой проп; у ссылки нет `disabled`, поэтому вместо него дайте ей `aria-disabled` и уберите `href`."
   },
   "Button.ref": {
     "en": "Ref forwarded to the native `<button>` element. Allows direct DOM access for focus management or measuring.",
@@ -312,8 +312,8 @@
     "ru": "Необязательный собственный CSS-класс для элемента кнопки. Полезен для переопределений дизайн-системы или локальных стилей."
   },
   "ButtonBase.disabled": {
-    "en": "Disables the button when true. Prevents user interaction and applies a visually disabled state. Not applied with `asChild`: the child element owns its disabled state, for example, `aria-disabled` or a link without `href`.",
-    "ru": "Отключает кнопку при true. Запрещает взаимодействие и применяет визуальное отключённое состояние. Не применяется с `asChild`: отключённым состоянием владеет дочерний элемент, например через `aria-disabled` или ссылку без `href`."
+    "en": "Disables the button when true. Prevents user interaction and applies a visually disabled state. With `asChild` it is set on the child, like any other prop; a link has no `disabled`, so give it `aria-disabled` and no `href` instead.",
+    "ru": "Отключает кнопку при true. Запрещает взаимодействие и применяет визуальное отключённое состояние. С `asChild` ставится на дочерний элемент, как любой другой проп; у ссылки нет `disabled`, поэтому вместо него дайте ей `aria-disabled` и уберите `href`."
   },
   "ButtonBase.ref": {
     "en": "Ref forwarded to the native `<button>` element. Allows direct DOM access for focus management or measuring.",
@@ -540,8 +540,8 @@
     "ru": "Необязательный собственный CSS-класс для элемента кнопки. Полезен для переопределений дизайн-системы или локальных стилей."
   },
   "CalendarNextButton.disabled": {
-    "en": "Disables the button when true. Prevents user interaction and applies a visually disabled state. Not applied with `asChild`: the child element owns its disabled state, for example, `aria-disabled` or a link without `href`.",
-    "ru": "Отключает кнопку при true. Запрещает взаимодействие и применяет визуальное отключённое состояние. Не применяется с `asChild`: отключённым состоянием владеет дочерний элемент, например через `aria-disabled` или ссылку без `href`."
+    "en": "Disables the button when true. Prevents user interaction and applies a visually disabled state. With `asChild` it is set on the child, like any other prop; a link has no `disabled`, so give it `aria-disabled` and no `href` instead.",
+    "ru": "Отключает кнопку при true. Запрещает взаимодействие и применяет визуальное отключённое состояние. С `asChild` ставится на дочерний элемент, как любой другой проп; у ссылки нет `disabled`, поэтому вместо него дайте ей `aria-disabled` и уберите `href`."
   },
   "CalendarNextButton.ref": {
     "en": "Ref forwarded to the native `<button>` element. Allows direct DOM access for focus management or measuring.",
@@ -576,8 +576,8 @@
     "ru": "Необязательный собственный CSS-класс для элемента кнопки. Полезен для переопределений дизайн-системы или локальных стилей."
   },
   "CalendarPrevButton.disabled": {
-    "en": "Disables the button when true. Prevents user interaction and applies a visually disabled state. Not applied with `asChild`: the child element owns its disabled state, for example, `aria-disabled` or a link without `href`.",
-    "ru": "Отключает кнопку при true. Запрещает взаимодействие и применяет визуальное отключённое состояние. Не применяется с `asChild`: отключённым состоянием владеет дочерний элемент, например через `aria-disabled` или ссылку без `href`."
+    "en": "Disables the button when true. Prevents user interaction and applies a visually disabled state. With `asChild` it is set on the child, like any other prop; a link has no `disabled`, so give it `aria-disabled` and no `href` instead.",
+    "ru": "Отключает кнопку при true. Запрещает взаимодействие и применяет визуальное отключённое состояние. С `asChild` ставится на дочерний элемент, как любой другой проп; у ссылки нет `disabled`, поэтому вместо него дайте ей `aria-disabled` и уберите `href`."
   },
   "CalendarPrevButton.ref": {
     "en": "Ref forwarded to the native `<button>` element. Allows direct DOM access for focus management or measuring.",
@@ -612,8 +612,8 @@
     "ru": "Необязательный собственный CSS-класс для элемента кнопки. Полезен для переопределений дизайн-системы или локальных стилей."
   },
   "CalendarViewButton.disabled": {
-    "en": "Disables the button when true. Prevents user interaction and applies a visually disabled state. Not applied with `asChild`: the child element owns its disabled state, for example, `aria-disabled` or a link without `href`.",
-    "ru": "Отключает кнопку при true. Запрещает взаимодействие и применяет визуальное отключённое состояние. Не применяется с `asChild`: отключённым состоянием владеет дочерний элемент, например через `aria-disabled` или ссылку без `href`."
+    "en": "Disables the button when true. Prevents user interaction and applies a visually disabled state. With `asChild` it is set on the child, like any other prop; a link has no `disabled`, so give it `aria-disabled` and no `href` instead.",
+    "ru": "Отключает кнопку при true. Запрещает взаимодействие и применяет визуальное отключённое состояние. С `asChild` ставится на дочерний элемент, как любой другой проп; у ссылки нет `disabled`, поэтому вместо него дайте ей `aria-disabled` и уберите `href`."
   },
   "CalendarViewButton.ref": {
     "en": "Ref forwarded to the native `<button>` element. Allows direct DOM access for focus management or measuring.",
@@ -1040,8 +1040,8 @@
     "ru": "Необязательный собственный CSS-класс для элемента кнопки. Полезен для переопределений дизайн-системы или локальных стилей."
   },
   "ComboboxTrigger.disabled": {
-    "en": "Disables the button when true. Prevents user interaction and applies a visually disabled state. Not applied with `asChild`: the child element owns its disabled state, for example, `aria-disabled` or a link without `href`.",
-    "ru": "Отключает кнопку при true. Запрещает взаимодействие и применяет визуальное отключённое состояние. Не применяется с `asChild`: отключённым состоянием владеет дочерний элемент, например через `aria-disabled` или ссылку без `href`."
+    "en": "Disables the button when true. Prevents user interaction and applies a visually disabled state. With `asChild` it is set on the child, like any other prop; a link has no `disabled`, so give it `aria-disabled` and no `href` instead.",
+    "ru": "Отключает кнопку при true. Запрещает взаимодействие и применяет визуальное отключённое состояние. С `asChild` ставится на дочерний элемент, как любой другой проп; у ссылки нет `disabled`, поэтому вместо него дайте ей `aria-disabled` и уберите `href`."
   },
   "ComboboxTrigger.ref": {
     "en": "Ref forwarded to the native `<button>` element. Allows direct DOM access for focus management or measuring.",
@@ -2776,8 +2776,8 @@
     "ru": "Необязательный собственный CSS-класс для элемента кнопки. Полезен для переопределений дизайн-системы или локальных стилей."
   },
   "NumberFieldDecrementButton.disabled": {
-    "en": "Disables the button when true. Prevents user interaction and applies a visually disabled state. Not applied with `asChild`: the child element owns its disabled state, for example, `aria-disabled` or a link without `href`.",
-    "ru": "Отключает кнопку при true. Запрещает взаимодействие и применяет визуальное отключённое состояние. Не применяется с `asChild`: отключённым состоянием владеет дочерний элемент, например через `aria-disabled` или ссылку без `href`."
+    "en": "Disables the button when true. Prevents user interaction and applies a visually disabled state. With `asChild` it is set on the child, like any other prop; a link has no `disabled`, so give it `aria-disabled` and no `href` instead.",
+    "ru": "Отключает кнопку при true. Запрещает взаимодействие и применяет визуальное отключённое состояние. С `asChild` ставится на дочерний элемент, как любой другой проп; у ссылки нет `disabled`, поэтому вместо него дайте ей `aria-disabled` и уберите `href`."
   },
   "NumberFieldDecrementButton.ref": {
     "en": "Ref forwarded to the native `<button>` element. Allows direct DOM access for focus management or measuring.",
@@ -2812,8 +2812,8 @@
     "ru": "Необязательный собственный CSS-класс для элемента кнопки. Полезен для переопределений дизайн-системы или локальных стилей."
   },
   "NumberFieldIncrementButton.disabled": {
-    "en": "Disables the button when true. Prevents user interaction and applies a visually disabled state. Not applied with `asChild`: the child element owns its disabled state, for example, `aria-disabled` or a link without `href`.",
-    "ru": "Отключает кнопку при true. Запрещает взаимодействие и применяет визуальное отключённое состояние. Не применяется с `asChild`: отключённым состоянием владеет дочерний элемент, например через `aria-disabled` или ссылку без `href`."
+    "en": "Disables the button when true. Prevents user interaction and applies a visually disabled state. With `asChild` it is set on the child, like any other prop; a link has no `disabled`, so give it `aria-disabled` and no `href` instead.",
+    "ru": "Отключает кнопку при true. Запрещает взаимодействие и применяет визуальное отключённое состояние. С `asChild` ставится на дочерний элемент, как любой другой проп; у ссылки нет `disabled`, поэтому вместо него дайте ей `aria-disabled` и уберите `href`."
   },
   "NumberFieldIncrementButton.ref": {
     "en": "Ref forwarded to the native `<button>` element. Allows direct DOM access for focus management or measuring.",
@@ -4240,8 +4240,8 @@
     "ru": "Необязательный собственный CSS-класс для элемента кнопки. Полезен для переопределений дизайн-системы или локальных стилей."
   },
   "DateFieldTrigger.disabled": {
-    "en": "Disables the button when true. Prevents user interaction and applies a visually disabled state. Not applied with `asChild`: the child element owns its disabled state, for example, `aria-disabled` or a link without `href`.",
-    "ru": "Отключает кнопку при true. Запрещает взаимодействие и применяет визуальное отключённое состояние. Не применяется с `asChild`: отключённым состоянием владеет дочерний элемент, например через `aria-disabled` или ссылку без `href`."
+    "en": "Disables the button when true. Prevents user interaction and applies a visually disabled state. With `asChild` it is set on the child, like any other prop; a link has no `disabled`, so give it `aria-disabled` and no `href` instead.",
+    "ru": "Отключает кнопку при true. Запрещает взаимодействие и применяет визуальное отключённое состояние. С `asChild` ставится на дочерний элемент, как любой другой проп; у ссылки нет `disabled`, поэтому вместо него дайте ей `aria-disabled` и уберите `href`."
   },
   "DateFieldTrigger.ref": {
     "en": "Ref forwarded to the native `<button>` element. Allows direct DOM access for focus management or measuring.",
@@ -4276,8 +4276,8 @@
     "ru": "Необязательный собственный CSS-класс для элемента кнопки. Полезен для переопределений дизайн-системы или локальных стилей."
   },
   "DateRangeFieldTrigger.disabled": {
-    "en": "Disables the button when true. Prevents user interaction and applies a visually disabled state. Not applied with `asChild`: the child element owns its disabled state, for example, `aria-disabled` or a link without `href`.",
-    "ru": "Отключает кнопку при true. Запрещает взаимодействие и применяет визуальное отключённое состояние. Не применяется с `asChild`: отключённым состоянием владеет дочерний элемент, например через `aria-disabled` или ссылку без `href`."
+    "en": "Disables the button when true. Prevents user interaction and applies a visually disabled state. With `asChild` it is set on the child, like any other prop; a link has no `disabled`, so give it `aria-disabled` and no `href` instead.",
+    "ru": "Отключает кнопку при true. Запрещает взаимодействие и применяет визуальное отключённое состояние. С `asChild` ставится на дочерний элемент, как любой другой проп; у ссылки нет `disabled`, поэтому вместо него дайте ей `aria-disabled` и уберите `href`."
   },
   "DateRangeFieldTrigger.ref": {
     "en": "Ref forwarded to the native `<button>` element. Allows direct DOM access for focus management or measuring.",
@@ -4312,8 +4312,8 @@
     "ru": "Необязательный собственный CSS-класс для элемента кнопки. Полезен для переопределений дизайн-системы или локальных стилей."
   },
   "DateTimeFieldTrigger.disabled": {
-    "en": "Disables the button when true. Prevents user interaction and applies a visually disabled state. Not applied with `asChild`: the child element owns its disabled state, for example, `aria-disabled` or a link without `href`.",
-    "ru": "Отключает кнопку при true. Запрещает взаимодействие и применяет визуальное отключённое состояние. Не применяется с `asChild`: отключённым состоянием владеет дочерний элемент, например через `aria-disabled` или ссылку без `href`."
+    "en": "Disables the button when true. Prevents user interaction and applies a visually disabled state. With `asChild` it is set on the child, like any other prop; a link has no `disabled`, so give it `aria-disabled` and no `href` instead.",
+    "ru": "Отключает кнопку при true. Запрещает взаимодействие и применяет визуальное отключённое состояние. С `asChild` ставится на дочерний элемент, как любой другой проп; у ссылки нет `disabled`, поэтому вместо него дайте ей `aria-disabled` и уберите `href`."
   },
   "DateTimeFieldTrigger.ref": {
     "en": "Ref forwarded to the native `<button>` element. Allows direct DOM access for focus management or measuring.",
@@ -4348,8 +4348,8 @@
     "ru": "Необязательный собственный CSS-класс для элемента кнопки. Полезен для переопределений дизайн-системы или локальных стилей."
   },
   "PasswordFieldToggle.disabled": {
-    "en": "Disables the button when true. Prevents user interaction and applies a visually disabled state. Not applied with `asChild`: the child element owns its disabled state, for example, `aria-disabled` or a link without `href`.",
-    "ru": "Отключает кнопку при true. Запрещает взаимодействие и применяет визуальное отключённое состояние. Не применяется с `asChild`: отключённым состоянием владеет дочерний элемент, например через `aria-disabled` или ссылку без `href`."
+    "en": "Disables the button when true. Prevents user interaction and applies a visually disabled state. With `asChild` it is set on the child, like any other prop; a link has no `disabled`, so give it `aria-disabled` and no `href` instead.",
+    "ru": "Отключает кнопку при true. Запрещает взаимодействие и применяет визуальное отключённое состояние. С `asChild` ставится на дочерний элемент, как любой другой проп; у ссылки нет `disabled`, поэтому вместо него дайте ей `aria-disabled` и уберите `href`."
   },
   "PasswordFieldToggle.ref": {
     "en": "Ref forwarded to the native `<button>` element. Allows direct DOM access for focus management or measuring.",
@@ -4564,8 +4564,8 @@
     "ru": "Необязательный собственный CSS-класс для элемента кнопки. Полезен для переопределений дизайн-системы или локальных стилей."
   },
   "TimeFieldTrigger.disabled": {
-    "en": "Disables the button when true. Prevents user interaction and applies a visually disabled state. Not applied with `asChild`: the child element owns its disabled state, for example, `aria-disabled` or a link without `href`.",
-    "ru": "Отключает кнопку при true. Запрещает взаимодействие и применяет визуальное отключённое состояние. Не применяется с `asChild`: отключённым состоянием владеет дочерний элемент, например через `aria-disabled` или ссылку без `href`."
+    "en": "Disables the button when true. Prevents user interaction and applies a visually disabled state. With `asChild` it is set on the child, like any other prop; a link has no `disabled`, so give it `aria-disabled` and no `href` instead.",
+    "ru": "Отключает кнопку при true. Запрещает взаимодействие и применяет визуальное отключённое состояние. С `asChild` ставится на дочерний элемент, как любой другой проп; у ссылки нет `disabled`, поэтому вместо него дайте ей `aria-disabled` и уберите `href`."
   },
   "TimeFieldTrigger.ref": {
     "en": "Ref forwarded to the native `<button>` element. Allows direct DOM access for focus management or measuring.",
@@ -4772,8 +4772,8 @@
     "ru": "Необязательный собственный CSS-класс для элемента кнопки. Полезен для переопределений дизайн-системы или локальных стилей."
   },
   "MonthFieldTrigger.disabled": {
-    "en": "Disables the button when true. Prevents user interaction and applies a visually disabled state. Not applied with `asChild`: the child element owns its disabled state, for example, `aria-disabled` or a link without `href`.",
-    "ru": "Отключает кнопку при true. Запрещает взаимодействие и применяет визуальное отключённое состояние. Не применяется с `asChild`: отключённым состоянием владеет дочерний элемент, например через `aria-disabled` или ссылку без `href`."
+    "en": "Disables the button when true. Prevents user interaction and applies a visually disabled state. With `asChild` it is set on the child, like any other prop; a link has no `disabled`, so give it `aria-disabled` and no `href` instead.",
+    "ru": "Отключает кнопку при true. Запрещает взаимодействие и применяет визуальное отключённое состояние. С `asChild` ставится на дочерний элемент, как любой другой проп; у ссылки нет `disabled`, поэтому вместо него дайте ей `aria-disabled` и уберите `href`."
   },
   "MonthFieldTrigger.ref": {
     "en": "Ref forwarded to the native `<button>` element. Allows direct DOM access for focus management or measuring.",
@@ -5056,8 +5056,8 @@
     "ru": "Необязательный собственный CSS-класс для элемента кнопки. Полезен для переопределений дизайн-системы или локальных стилей."
   },
   "ColorFieldTrigger.disabled": {
-    "en": "Disables the button when true. Prevents user interaction and applies a visually disabled state. Not applied with `asChild`: the child element owns its disabled state, for example, `aria-disabled` or a link without `href`.",
-    "ru": "Отключает кнопку при true. Запрещает взаимодействие и применяет визуальное отключённое состояние. Не применяется с `asChild`: отключённым состоянием владеет дочерний элемент, например через `aria-disabled` или ссылку без `href`."
+    "en": "Disables the button when true. Prevents user interaction and applies a visually disabled state. With `asChild` it is set on the child, like any other prop; a link has no `disabled`, so give it `aria-disabled` and no `href` instead.",
+    "ru": "Отключает кнопку при true. Запрещает взаимодействие и применяет визуальное отключённое состояние. С `asChild` ставится на дочерний элемент, как любой другой проп; у ссылки нет `disabled`, поэтому вместо него дайте ей `aria-disabled` и уберите `href`."
   },
   "ColorFieldTrigger.ref": {
     "en": "Ref forwarded to the native `<button>` element. Allows direct DOM access for focus management or measuring.",
@@ -5168,8 +5168,8 @@
     "ru": "Настраивает структурный внешний вид кнопки (фон, рамка и т. д.)."
   },
   "FileFieldClear.disabled": {
-    "en": "Disables the button when true. Prevents user interaction and applies a visually disabled state. Not applied with `asChild`: the child element owns its disabled state, for example, `aria-disabled` or a link without `href`.",
-    "ru": "Отключает кнопку при true. Запрещает взаимодействие и применяет визуальное отключённое состояние. Не применяется с `asChild`: отключённым состоянием владеет дочерний элемент, например через `aria-disabled` или ссылку без `href`."
+    "en": "Disables the button when true. Prevents user interaction and applies a visually disabled state. With `asChild` it is set on the child, like any other prop; a link has no `disabled`, so give it `aria-disabled` and no `href` instead.",
+    "ru": "Отключает кнопку при true. Запрещает взаимодействие и применяет визуальное отключённое состояние. С `asChild` ставится на дочерний элемент, как любой другой проп; у ссылки нет `disabled`, поэтому вместо него дайте ей `aria-disabled` и уберите `href`."
   },
   "FileFieldClear.className": {
     "en": "Optional custom CSS class for the button element. Useful for design system overrides or scoped styles.",
