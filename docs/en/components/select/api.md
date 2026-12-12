@@ -49,7 +49,7 @@ Renders the selected value or placeholder.
 <!-- AUTO-GENERATED:PART_API:SelectValue:start -->
 | Prop | Type | Default | Required | Description |
 | --- | --- | --- | --- | --- |
-| `placeholder` | `string` | — | No | Placeholder text shown when no option is selected. Displayed when the select value is empty or undefined. Once a value is selected, the placeholder is replaced by the selected option’s content. |
+| `placeholder` | `string` | — | No | Placeholder text shown when no option is selected. Displayed while the value is `null`, or `''` when no option has that value. Once a value is selected, the placeholder is replaced by the selected option’s content. |
 | `ref` | `Ref<HTMLSpanElement>` | — | No | Ref forwarded to the root span element. |
 
 Also accepts all `<span>` attributes.

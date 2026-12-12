@@ -468,6 +468,23 @@ describe('Select', () => {
       await toBeActive(r, LABEL_NSK);
     });
 
+    it('shows the label of a picked option with an empty value instead of the placeholder, like a native select', async () => {
+      const r = render(
+        <Select defaultValue=''>
+          <SelectCombobox data-testid={TESTID_COMBOBOX}>
+            <SelectValue data-testid={TESTID_VALUE} placeholder={PLACEHOLDER} />
+          </SelectCombobox>
+          <SelectListbox data-testid={TESTID_LISTBOX}>
+            <SelectOption value=''>None</SelectOption>
+            <SelectOption value={VALUE_MOSCOW}>{LABEL_MOSCOW}</SelectOption>
+          </SelectListbox>
+        </Select>,
+      );
+
+      await expect.element(getValue(r)).toHaveTextContent(/^None$/);
+      await expect.element(getValue(r)).not.toHaveAttribute('data-placeholder');
+    });
+
     it('clears the value from a part of the user through the context and leaves it to a controlling parent', async () => {
       const onChangeValue = vi.fn();
       const Clear = () => {

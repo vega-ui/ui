@@ -1,14 +1,15 @@
 import { FC, HTMLAttributes, Ref } from 'react';
 import { csx } from '@vega-ui/utils';
 import style from './style.module.css';
-import { valuesOf } from '@vega-ui/widgets/listbox';
 import { useSelectInternalContext } from '../../contexts';
+import { useSnapshot } from '../../../internals/widget';
+import { isEmptyOf } from '@vega-ui/widgets/select';
 
 export interface SelectValueProps extends HTMLAttributes<HTMLSpanElement> {
   /**
    * Placeholder text shown when no option is selected.
    *
-   * Displayed when the select value is empty or undefined.
+   * Displayed while the value is `null`, or `''` when no option has that value.
    * Once a value is selected, the placeholder is replaced
    * by the selected option’s content.
    */
@@ -34,9 +35,9 @@ export interface SelectValueProps extends HTMLAttributes<HTMLSpanElement> {
  * or when the content of an option should not be copied.
  */
 export const SelectValue: FC<SelectValueProps> = ({ className, placeholder, children, ref, ...props }) => {
-  const { selected, setValueElement } = useSelectInternalContext()
+  const { handle, setValueElement } = useSelectInternalContext()
 
-  const hasSelected = valuesOf(selected).some((value) => value !== '')
+  const hasSelected = !useSnapshot(handle, isEmptyOf)
   const hasPlaceholder = placeholder !== undefined
   const hasChildren = children !== undefined
 

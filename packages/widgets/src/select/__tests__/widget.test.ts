@@ -2,7 +2,7 @@ import { describe, expect, it, vi } from 'vitest'
 import { act, browser, focus, key, lifecycle, measure, Metrics, mod, pointer, renderPart, SelectionMode, text, timer, TYPEAHEAD } from '@vega-ui/core'
 import { simulate } from '@vega-ui/core/test'
 import { HIDDEN, isSelected, ListboxEntry } from '../../listbox'
-import { COMBOBOX, LISTBOX, selectWidget } from '../widget'
+import { COMBOBOX, isEmptyOf, LISTBOX, selectWidget } from '../widget'
 
 const letters: readonly ListboxEntry[] = [
   { key: 'a', data: { value: 'a', label: 'Alpha' } },
@@ -480,6 +480,17 @@ describe('Edge Cases', () => {
     const select = simulate(selectWidget, { ...base, items: [{ key: 'any', data: { value: '', label: 'Any' } }, ...letters] })
 
     expect(isSelected(select.state, 'any')).toBe(false)
+  })
+
+  it('counts an empty string as no value only while no option has it', () => {
+    const none: readonly ListboxEntry[] = [{ key: 'none', data: { value: '', label: 'None' } }, ...letters]
+
+    expect(isEmptyOf(simulate(selectWidget, base).state)).toBe(true)
+    expect(isEmptyOf(simulate(selectWidget, { ...base, defaultValue: '' }).state)).toBe(true)
+    expect(isEmptyOf(simulate(selectWidget, { ...base, items: none, defaultValue: '' }).state)).toBe(false)
+    expect(isEmptyOf(simulate(selectWidget, { ...base, defaultValue: 'a' }).state)).toBe(false)
+    expect(isEmptyOf(simulate(selectWidget, { ...base, mode: 'multiple', defaultValue: [''] }).state)).toBe(true)
+    expect(isEmptyOf(simulate(selectWidget, { ...base, mode: 'multiple', items: none, defaultValue: [''] }).state)).toBe(false)
   })
 
   it('hides the open list when disabled, like a native select, and follows the browser closing it', () => {
