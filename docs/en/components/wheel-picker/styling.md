@@ -8,7 +8,7 @@ The columns bend into one drum: each option sits on a face that turns away from 
 
 | Variable | Used By | Purpose |
 | --- | --- | --- |
-| `--wheel-picker-row` | `WheelPicker` | Height of one row and of the band, set by `size`. |
+| `--wheel-picker-row-size` | `WheelPicker` | Height of one row and of the band, set by `size`. |
 | `--wheel-picker-rows` | `WheelPicker` | Number of visible rows; `rows` sets it. |
 | `--wheel-picker-depth` | `WheelPicker` | Distance of the viewer in radii of the drum, `2` by default: a smaller number bends the wheel more strongly, a larger one flattens it. |
 | `--wheel-picker-duration` | `WheelPicker` | Duration of the turn to an option the user presses or picks with a key, `--duration-spring` by default. |
@@ -24,7 +24,7 @@ The columns bend into one drum: each option sits on a face that turns away from 
 
 ## State And Variant Interaction
 
-- `[data-size]` on `WheelPicker` sets the row height and the text: `sm` 32px, `md` 38px and `lg` 44px rows from `--control-<size>-height`, with the text of `--control-<size>-font-size` and `--control-<size>-line-height`, like the fields of the same size.
+- `[data-size]` on `WheelPicker` sets the row height and the text: `sm` 32px, `md` 38px and `lg` 44px rows from `--control-<size>-size`, with the text of `--control-<size>-font-size` and `--control-<size>-line-height`, like the fields of the same size.
 - `[data-disabled]` on an option dims it with `opacity: var(--disabled-opacity)`. A disabled column is dimmed as a whole and sets `--disabled-opacity: 1` inside, so its options are not dimmed twice.
 - `[aria-disabled='true']` on a column dims all its options; `[aria-disabled='true']` and `[aria-readonly='true']` stop the column from scrolling.
 - `:focus-visible` on a column draws the focus ring around it.
@@ -45,5 +45,5 @@ Pass `className='strongBand'` to `WheelPicker` for a stronger band; for smaller 
 ## Do Not Override
 
 - Do not set `transform`, `opacity` or `animation` on `WheelPickerOption` or `WheelPickerFace`: the face carries the drum, and the column measures the rows.
-- Do not give the rows different heights: the snapping and the cylinder count in rows of `--wheel-picker-row`.
+- Do not give the rows different heights: the snapping and the cylinder count in rows of `--wheel-picker-row-size`.
 - Do not hide the band: it is the only sign which row is selected.

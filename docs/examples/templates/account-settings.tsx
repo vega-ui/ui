@@ -46,7 +46,7 @@ const notifications = [
 
 const field = { display: 'grid', gap: 'var(--spacing-3)', alignContent: 'start' } as const;
 const card = { alignItems: 'stretch', gap: 'var(--spacing-12)', minWidth: 0, flex: '999 1 420px' } as const;
-const closeButton = { flexShrink: 0, '--button-height': '24px', '--button-br-ratio': 0.5 } as CSSProperties;
+const closeButton = { flexShrink: 0, '--button-size': '24px', '--button-br-ratio': 0.5 } as CSSProperties;
 
 const destructive = {
   '--button-background-color': 'var(--color-red-accent-500)',

@@ -1,13 +1,13 @@
 :root {
-    --control-sm-height: var(--spacing-16);
+    --control-sm-size: var(--spacing-16);
     --control-sm-font-size: 0.875rem;
     --control-sm-line-height: 1.25rem;
 
-    --control-md-height: var(--spacing-19);
+    --control-md-size: var(--spacing-19);
     --control-md-font-size: 1rem;
     --control-md-line-height: 1.5rem;
 
-    --control-lg-height: var(--spacing-22);
+    --control-lg-size: var(--spacing-22);
     --control-lg-font-size: 1.125rem;
     --control-lg-line-height: 1.625rem;
 }

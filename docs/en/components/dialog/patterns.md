@@ -87,7 +87,7 @@ export default function ConfirmAction() {
                     aria-label='Close'
                     variant='secondary'
                     appearance='ghost'
-                    style={{ flexShrink: 0, '--button-height': '24px', '--button-br-ratio': 0.5 } as CSSProperties}
+                    style={{ flexShrink: 0, '--button-size': '24px', '--button-br-ratio': 0.5 } as CSSProperties}
                   >
                     <Icon size='xs'><XIcon strokeWidth={2.5} /></Icon>
                   </Button>
@@ -189,7 +189,7 @@ export default function FormInModal() {
                 aria-label='Close'
                 variant='secondary'
                 appearance='ghost'
-                style={{ flexShrink: 0, '--button-height': '24px', '--button-br-ratio': 0.5 } as CSSProperties}
+                style={{ flexShrink: 0, '--button-size': '24px', '--button-br-ratio': 0.5 } as CSSProperties}
               >
                 <Icon size='xs'><XIcon strokeWidth={2.5} /></Icon>
               </Button>
@@ -289,7 +289,7 @@ export default function ScrollableContentDialog() {
               aria-label='Close'
               variant='secondary'
               appearance='ghost'
-              style={{ flexShrink: 0, '--button-height': '24px', '--button-br-ratio': 0.5 } as CSSProperties}
+              style={{ flexShrink: 0, '--button-size': '24px', '--button-br-ratio': 0.5 } as CSSProperties}
             >
               <Icon size='xs'><XIcon strokeWidth={2.5} /></Icon>
             </Button>
@@ -412,7 +412,7 @@ export default function NestedConfirmStep() {
                   aria-label='Close'
                   variant='secondary'
                   appearance='ghost'
-                  style={{ flexShrink: 0, '--button-height': '24px', '--button-br-ratio': 0.5 } as CSSProperties}
+                  style={{ flexShrink: 0, '--button-size': '24px', '--button-br-ratio': 0.5 } as CSSProperties}
                 >
                   <Icon size='xs'><XIcon strokeWidth={2.5} /></Icon>
                 </Button>

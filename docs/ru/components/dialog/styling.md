@@ -97,7 +97,7 @@ export default function FullScreenDialog() {
                 aria-label='Close'
                 variant='secondary'
                 appearance='ghost'
-                style={{ flexShrink: 0, '--button-height': '24px', '--button-br-ratio': 0.5 } as CSSProperties}
+                style={{ flexShrink: 0, '--button-size': '24px', '--button-br-ratio': 0.5 } as CSSProperties}
               >
                 <Icon size='xs'><XIcon strokeWidth={2.5} /></Icon>
               </Button>
@@ -128,7 +128,7 @@ export default function FullScreenDialog() {
 
 ### Шапка в стиле Apple
 
-Шапка с небольшим заголовком и круглой кнопкой закрытия 24px в углу — это обычная композиция: `Heading` с `textStyle='title'` и `DialogClose asChild` вокруг `Button` с `square`, абсолютно позиционированной в верхнем конечном углу (`position: absolute`, `insetBlockStart: 16`, `insetInlineEnd: 16`); содержащим блоком служит открытый модальный `<dialog>`. У `Button` нет для этого размера; круглая кнопка 24px получается из двух CSS-переменных, заданных на ней, — `--button-height: 24px` и `--button-br-ratio: 0.5`, — с `Icon size='xs'` внутри.
+Шапка с небольшим заголовком и круглой кнопкой закрытия 24px в углу — это обычная композиция: `Heading` с `textStyle='title'` и `DialogClose asChild` вокруг `Button` с `square`, абсолютно позиционированной в верхнем конечном углу (`position: absolute`, `insetBlockStart: 16`, `insetInlineEnd: 16`); содержащим блоком служит открытый модальный `<dialog>`. У `Button` нет для этого размера; круглая кнопка 24px получается из двух CSS-переменных, заданных на ней, — `--button-size: 24px` и `--button-br-ratio: 0.5`, — с `Icon size='xs'` внутри.
 
 ## Не переопределяйте
 

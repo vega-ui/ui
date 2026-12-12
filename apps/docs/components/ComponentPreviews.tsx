@@ -290,7 +290,7 @@ const ACCENTS = [
   ['#af52de', 'Purple'],
 ] as const;
 
-const CLOSE_STYLE = { flexShrink: 0, '--button-height': '24px', '--button-br-ratio': 0.5 } as CSSProperties;
+const CLOSE_STYLE = { flexShrink: 0, '--button-size': '24px', '--button-br-ratio': 0.5 } as CSSProperties;
 
 const STORAGE = [
   { label: 'Photos', value: 24, color: 'var(--color-blue-500)' },

@@ -29,9 +29,9 @@ The list also reads global tokens:
 
 Defined in `packages/ui/src/Combobox/style.module.css`. `size` maps `--combobox-size`:
 
-- `sm`: `var(--control-sm-height)`
-- `md`: `var(--control-md-height)`, the default
-- `lg`: `var(--control-lg-height)`
+- `sm`: `var(--control-sm-size)`
+- `md`: `var(--control-md-size)`, the default
+- `lg`: `var(--control-lg-size)`
 
 The same `size` sets the height of every `ListboxOption`. The field height comes from `size` on `TextField`, so set both to the same token.
 
@@ -41,7 +41,7 @@ The list is positioned under the root with CSS anchor positioning and flips abov
 
 ### ComboboxTrigger
 
-A `Button` as tall as the field (`--button-height: var(--input-height)`), and as wide with `square`, transparent, in the text color, with the quaternary fills on hover and press.
+A `Button` as tall as the field (`--button-size: var(--input-size)`), and as wide with `square`, transparent, in the text color, with the quaternary fills on hover and press.
 
 ### ComboboxIcon
 

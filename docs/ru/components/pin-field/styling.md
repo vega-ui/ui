@@ -8,14 +8,14 @@
 
 | Переменная | Где используется | Назначение |
 | --- | --- | --- |
-| `--input-height` | слот | базовый размер слота |
+| `--input-size` | слот | базовый размер слота |
 | `--input-br-ratio` | слот | коэффициент скругления слота |
 | `--fills-tertiary` | слот | поверхность слота по умолчанию |
 | `--fills-tertiary-hover` | слот | поверхность слота при наведении |
 | `--color-primary-500` | активный слот | активный контур |
 | `--color-error` | слот с ошибкой | контур ошибки |
 | `--separator-opaque` | разделитель | цвет разделителя групп |
-| `--cursor-height` | `PinFieldSlot` | Высота каретки в активном слоте. |
+| `--cursor-size` | `PinFieldSlot` | Высота каретки в активном слоте. |
 | `--pin-field-slot-outline-color` | `PinFieldSlot` | Контур слотов. Корень задаёт ему `--color-error`, пока у `PinFieldInput` есть `aria-invalid='true'` или он подходит под `:user-invalid` или `[data-user-edited]:invalid`. |
 
 ## Переменные частей

@@ -10,7 +10,7 @@
 
 | Variable | Used By | Purpose |
 | --- | --- | --- |
-| `--button-height` | `Button`, `Toggle` and `ToggleGroupToggle` items | Height of an item, and the width of a `square` one; `size` sets it. |
+| `--button-size` | `Button`, `Toggle` and `ToggleGroupToggle` items | Height of an item, and the width of a `square` one; `size` sets it. |
 | `--button-color` | items | Text and icon color, with `-hover` and `-active`. |
 | `--button-background-color` | items | Background, with `-hover` and `-active`. |
 | `--button-border-color` | items | Border color, with `-hover` and `-active`. |

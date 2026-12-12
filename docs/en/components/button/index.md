@@ -168,7 +168,7 @@ export default function SquareTooltipLabel() {
 ```
 <!-- /example -->
 
-For the close button of an overlay, set `--button-height` to `24px` and `--button-br-ratio` to `0.5` for a small round button, with an `xs` icon. `flex-shrink: 0` keeps it square next to a long title.
+For the close button of an overlay, set `--button-size` to `24px` and `--button-br-ratio` to `0.5` for a small round button, with an `xs` icon. `flex-shrink: 0` keeps it square next to a long title.
 
 <!-- example: button/square-close-button.tsx -->
 ```tsx
@@ -185,7 +185,7 @@ import {
 } from '@vega-ui/react';
 import { XIcon } from '@vega-ui/icons';
 
-const compact = { flexShrink: 0, '--button-height': '24px', '--button-br-ratio': 0.5 } as CSSProperties;
+const compact = { flexShrink: 0, '--button-size': '24px', '--button-br-ratio': 0.5 } as CSSProperties;
 
 export default function SquareCloseButton() {
   return (

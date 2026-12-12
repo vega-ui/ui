@@ -8,7 +8,7 @@
 
 | Variable | Used By | Purpose |
 | --- | --- | --- |
-| `--button-height` | `DateTimeFieldTrigger` | Keeps the trigger aligned with input height. |
+| `--button-size` | `DateTimeFieldTrigger` | Keeps the trigger aligned with input height. |
 | `--button-color` | `DateTimeFieldTrigger` | Trigger icon color. |
 | `--button-background-color-hover` | `DateTimeFieldTrigger` | Hover background for the trigger. |
 | `--button-color-hover` | `DateTimeFieldTrigger` | Trigger icon color on hover. |
@@ -52,7 +52,7 @@
 <!-- example: date-time-field/styling-examples.css -->
 ```css
 .compactScheduleTrigger {
-  --button-height: 32px;
+  --button-size: 32px;
 }
 ```
 <!-- /example -->

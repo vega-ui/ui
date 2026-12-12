@@ -19,7 +19,7 @@ import { CheckIcon, SlidersHorizontalIcon, XIcon } from '@vega-ui/icons';
 
 const statuses = ['Open', 'In review', 'Merged', 'Closed'];
 
-const closeButton = { flexShrink: 0, '--button-height': '24px', '--button-br-ratio': 0.5 } as CSSProperties;
+const closeButton = { flexShrink: 0, '--button-size': '24px', '--button-br-ratio': 0.5 } as CSSProperties;
 
 export default function FiltersAnchoredToASearchField() {
   const titleId = useId();

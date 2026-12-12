@@ -11,7 +11,7 @@ import { FileTextIcon, XIcon } from '@vega-ui/icons';
 import { formatFileSize } from '@vega-ui/i18n';
 import { CSSProperties, ReactNode } from 'react';
 
-const smallButton = { '--button-height': '24px', '--button-br-ratio': 0.5 } as CSSProperties;
+const smallButton = { '--button-size': '24px', '--button-br-ratio': 0.5 } as CSSProperties;
 
 interface MyAttachmentProps extends AttachmentProps {
   name: string

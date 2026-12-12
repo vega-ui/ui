@@ -10,7 +10,7 @@
 | --- | --- | --- |
 | `--tabs-indicator-color` | `Tabs` | Цвет линии под выбранной вкладкой; его задаёт `variant`. |
 | `--tabs-separator-color` | `TabsList` | Цвет линии вдоль списка: прозрачная у горизонтального списка, рейка у вертикального. |
-| `--tabs-tab-height` | `TabsTab` | Высота вкладки; её задаёт `size`. |
+| `--tabs-tab-size` | `TabsTab` | Высота вкладки; её задаёт `size`. |
 | `--focus-color` | `TabsTab`, `TabsPanel` | Цвет обводки фокуса. |
 | `--duration-spring` | `TabsList`, `TabsTab` | Длительность движения линии и смены цвета вкладки; обе используют `--ease-smooth`. |
 | `--transition-fast-state-delay` | `TabsTab` | Длительность появления и исчезновения линии при наведении. |
@@ -36,7 +36,7 @@
 <!-- example: tabs/examples.css -->
 ```css
 .compactTabs [role='tab'] {
-  --tabs-tab-height: 28px;
+  --tabs-tab-size: 28px;
 }
 ```
 <!-- /example -->

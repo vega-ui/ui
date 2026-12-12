@@ -77,7 +77,7 @@ export const Playground: Story = {
               aria-label='Close'
               variant='secondary'
               appearance='ghost'
-              style={{ position: 'absolute', insetBlockStart: 16, insetInlineEnd: 'calc(16px + var(--sheet-inset, var(--spacing-8)))', '--button-height': '24px', '--button-br-ratio': 0.5 } as CSSProperties}
+              style={{ position: 'absolute', insetBlockStart: 16, insetInlineEnd: 'calc(16px + var(--sheet-inset, var(--spacing-8)))', '--button-size': '24px', '--button-br-ratio': 0.5 } as CSSProperties}
             >
               <Icon size='xs'><XIcon strokeWidth={2.5} /></Icon>
             </Button>

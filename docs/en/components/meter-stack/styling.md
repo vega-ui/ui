@@ -8,7 +8,7 @@
 
 | Variable | Used By | Purpose |
 | --- | --- | --- |
-| `--meter-stack-height` | root | track height |
+| `--meter-stack-size` | root | track height |
 | `--meter-stack-br-ratio` | root | track radius ratio |
 | `--meter-stack-gap-ratio` | root | gap between segments |
 | `--meter-stack-min` | root and segments | proportional width calculations |

@@ -76,7 +76,7 @@ export default function SearchWithClearAndSubmit() {
             variant='secondary'
             appearance='ghost'
             onClick={clear}
-            style={{ '--button-height': '24px', '--button-br-ratio': 0.5, flexShrink: 0 } as CSSProperties}
+            style={{ '--button-size': '24px', '--button-br-ratio': 0.5, flexShrink: 0 } as CSSProperties}
           >
             <Icon size='xs'><XIcon strokeWidth={2.5} /></Icon>
           </Button>

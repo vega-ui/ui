@@ -10,7 +10,7 @@ These variables belong to the option rows that `ListboxOption` renders.
 
 | Variable | Used By | Purpose |
 | --- | --- | --- |
-| `--option-height` | `ListboxOption` | Row height, set by `size` |
+| `--option-size` | `ListboxOption` | Row height, set by `size` |
 | `--option-br-ratio` | `ListboxOption` | Row radius as a share of its height |
 | `--option-color` | `ListboxOption` | Text color |
 | `--option-background-color` | `ListboxOption` | Default background |
@@ -38,11 +38,11 @@ A flex column with the same `gap: var(--spacing-3)` as the list, so grouped and 
 
 `ListboxOption` defines all `--option-*` variables on the row itself, so values set on `Listbox` do not reach it. Override them with a selector that targets the rows, or with `style` on each option.
 
-`size` on the list sets `--option-height` and the type scale of every row, and `size` on an option overrides it:
+`size` on the list sets `--option-size` and the type scale of every row, and `size` on an option overrides it:
 
-- `sm`: `var(--control-sm-height)`
-- `md`: `var(--control-md-height)`, the default
-- `lg`: `var(--control-lg-height)`
+- `sm`: `var(--control-sm-size)`
+- `md`: `var(--control-md-size)`, the default
+- `lg`: `var(--control-lg-size)`
 
 The height is fixed, so rows with two lines of content need `height: 'auto'`.
 

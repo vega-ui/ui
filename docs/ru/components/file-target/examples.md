@@ -152,7 +152,7 @@ import { formatFileSize } from '@vega-ui/i18n';
 import { CSSProperties, FormEvent, useRef, useState } from 'react';
 import './examples.css';
 
-const smallButton = { '--button-height': '24px', '--button-br-ratio': 0.5 } as CSSProperties;
+const smallButton = { '--button-size': '24px', '--button-br-ratio': 0.5 } as CSSProperties;
 
 interface Draft {
   id: string

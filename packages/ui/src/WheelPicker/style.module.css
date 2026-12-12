@@ -11,13 +11,13 @@
 }
 
 .picker {
-    --wheel-picker-row: var(--control-md-height);
+    --wheel-picker-row-size: var(--control-md-size);
     --wheel-picker-rows: 5;
     --wheel-picker-depth: 2;
     --wheel-picker-step: calc(2rad / var(--wheel-picker-rows) * sqrt(var(--wheel-picker-depth) / (var(--wheel-picker-depth) + 2)));
-    --wheel-picker-radius: calc(var(--wheel-picker-row) * var(--wheel-picker-rows) / 2 * sqrt((var(--wheel-picker-depth) + 2) / var(--wheel-picker-depth)));
+    --wheel-picker-radius: calc(var(--wheel-picker-row-size) * var(--wheel-picker-rows) / 2 * sqrt((var(--wheel-picker-depth) + 2) / var(--wheel-picker-depth)));
     --wheel-picker-perspective: calc(var(--wheel-picker-radius) * var(--wheel-picker-depth));
-    --wheel-picker-inset: calc(var(--wheel-picker-row) * (var(--wheel-picker-rows) - 1) / 2);
+    --wheel-picker-inset: calc(var(--wheel-picker-row-size) * (var(--wheel-picker-rows) - 1) / 2);
     --wheel-picker-edge: calc(pi * var(--wheel-picker-rows) / 4 / sqrt(var(--wheel-picker-depth) / (var(--wheel-picker-depth) + 2)));
     --wheel-picker-duration: var(--duration-spring);
     --wheel-picker-easing: var(--ease-smooth);
@@ -37,14 +37,14 @@
 }
 
 .picker:where([data-size='sm']) {
-    --wheel-picker-row: var(--control-sm-height);
+    --wheel-picker-row-size: var(--control-sm-size);
 
     font-size: var(--control-sm-font-size);
     line-height: var(--control-sm-line-height);
 }
 
 .picker:where([data-size='lg']) {
-    --wheel-picker-row: var(--control-lg-height);
+    --wheel-picker-row-size: var(--control-lg-size);
 
     font-size: var(--control-lg-font-size);
     line-height: var(--control-lg-line-height);
@@ -55,7 +55,7 @@
     position: absolute;
     inset-inline: 0;
     inset-block-start: var(--wheel-picker-inset);
-    block-size: var(--wheel-picker-row);
+    block-size: var(--wheel-picker-row-size);
     border-radius: var(--wheel-picker-band-radius);
     background: var(--wheel-picker-band-color);
     pointer-events: none;
@@ -63,7 +63,7 @@
 
 .column {
     min-inline-size: 3em;
-    block-size: calc(var(--wheel-picker-row) * var(--wheel-picker-rows));
+    block-size: calc(var(--wheel-picker-row-size) * var(--wheel-picker-rows));
     border-radius: var(--wheel-picker-band-radius);
     outline: none;
     scroll-padding-block: var(--wheel-picker-inset);
@@ -107,7 +107,7 @@
     align-items: center;
     justify-content: center;
     box-sizing: border-box;
-    block-size: var(--wheel-picker-row);
+    block-size: var(--wheel-picker-row-size);
     padding-inline: var(--spacing-6);
     white-space: nowrap;
     scroll-snap-stop: normal;
@@ -128,7 +128,7 @@
     pointer-events: auto;
     opacity: calc(var(--wheel-picker-fade) * var(--wheel-picker-fade));
     transform:
-            translateY(calc(-1 * var(--wheel-picker-offset) * var(--wheel-picker-row)))
+            translateY(calc(-1 * var(--wheel-picker-offset) * var(--wheel-picker-row-size)))
             perspective(var(--wheel-picker-perspective))
             translateZ(calc(-1 * var(--wheel-picker-radius)))
             rotateX(calc(-1 * var(--wheel-picker-angle)))
@@ -141,19 +141,19 @@
     }
 
     .face {
-        --wheel-picker-at: calc(var(--wheel-picker-index) * var(--wheel-picker-row) + var(--wheel-picker-lead, 0px) - var(--wheel-picker-inset));
+        --wheel-picker-at: calc(var(--wheel-picker-index) * var(--wheel-picker-row-size) + var(--wheel-picker-lead, 0px) - var(--wheel-picker-inset));
 
         opacity: 0;
         animation: wheel-picker-roll linear both;
         animation-timeline: --wheel-picker;
-        animation-range: calc(var(--wheel-picker-at) - var(--wheel-picker-edge) * var(--wheel-picker-row)) calc(var(--wheel-picker-at) + var(--wheel-picker-edge) * var(--wheel-picker-row));
+        animation-range: calc(var(--wheel-picker-at) - var(--wheel-picker-edge) * var(--wheel-picker-row-size)) calc(var(--wheel-picker-at) + var(--wheel-picker-edge) * var(--wheel-picker-row-size));
     }
 }
 
 @keyframes wheel-picker-roll {
     from {
         transform:
-                translateY(calc(-1 * var(--wheel-picker-edge) * var(--wheel-picker-row)))
+                translateY(calc(-1 * var(--wheel-picker-edge) * var(--wheel-picker-row-size)))
                 perspective(var(--wheel-picker-perspective))
                 translateZ(calc(-1 * var(--wheel-picker-radius)))
                 rotateX(-90deg)
@@ -169,7 +169,7 @@
 
     to {
         transform:
-                translateY(calc(var(--wheel-picker-edge) * var(--wheel-picker-row)))
+                translateY(calc(var(--wheel-picker-edge) * var(--wheel-picker-row-size)))
                 perspective(var(--wheel-picker-perspective))
                 translateZ(calc(-1 * var(--wheel-picker-radius)))
                 rotateX(90deg)

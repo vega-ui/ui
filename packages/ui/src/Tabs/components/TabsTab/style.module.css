@@ -5,7 +5,7 @@
     gap: var(--spacing-4);
     position: relative;
     box-sizing: border-box;
-    block-size: var(--tabs-tab-height, var(--control-md-height));
+    block-size: var(--tabs-tab-size, var(--control-md-size));
     margin: 0;
     padding: 0;
     border: none;
@@ -34,14 +34,14 @@
 }
 
 .tab:where([data-size='sm']) {
-    --tabs-tab-height: var(--control-sm-height);
+    --tabs-tab-size: var(--control-sm-size);
 
     font-size: var(--control-sm-font-size);
     line-height: var(--control-sm-line-height);
 }
 
 .tab:where([data-size='lg']) {
-    --tabs-tab-height: var(--control-lg-height);
+    --tabs-tab-size: var(--control-lg-size);
 
     font-size: var(--control-lg-font-size);
     line-height: var(--control-lg-line-height);

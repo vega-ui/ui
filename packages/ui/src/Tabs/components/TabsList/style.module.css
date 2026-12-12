@@ -1,6 +1,6 @@
 .list {
     --tabs-separator-color: transparent;
-    --tabs-tab-height: var(--control-md-height);
+    --tabs-tab-size: var(--control-md-size);
 
     display: flex;
     position: relative;
@@ -10,11 +10,11 @@
 }
 
 .list:where([data-size='sm']) {
-    --tabs-tab-height: var(--control-sm-height);
+    --tabs-tab-size: var(--control-sm-size);
 }
 
 .list:where([data-size='lg']) {
-    --tabs-tab-height: var(--control-lg-height);
+    --tabs-tab-size: var(--control-lg-size);
 }
 
 .list::after {

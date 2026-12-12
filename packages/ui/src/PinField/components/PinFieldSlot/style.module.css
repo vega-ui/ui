@@ -4,10 +4,10 @@
     display: flex;
     justify-content: center;
     align-items: center;
-    block-size: var(--input-height);
-    inline-size: var(--input-height);
+    block-size: var(--input-size);
+    inline-size: var(--input-size);
     aspect-ratio: 1 / 1;
-    border-radius: calc(var(--input-height) * var(--input-br-ratio));
+    border-radius: calc(var(--input-size) * var(--input-br-ratio));
     outline: 1px solid var(--pin-field-slot-outline-color, transparent);
     transition: outline-color var(--transition-state-delay) ease,
                 background-color var(--transition-state-delay) ease;
@@ -19,24 +19,24 @@
 }
 
 .slot:where([data-size='sm']) {
-    --input-height: var(--control-sm-height);
-    --cursor-height: var(--control-sm-font-size);
+    --input-size: var(--control-sm-size);
+    --cursor-size: var(--control-sm-font-size);
 
     font-size: var(--control-sm-font-size);
     line-height: var(--control-sm-line-height);
 }
 
 .slot:where([data-size='md']) {
-    --input-height: var(--control-md-height);
-    --cursor-height: var(--control-md-font-size);
+    --input-size: var(--control-md-size);
+    --cursor-size: var(--control-md-font-size);
 
     font-size: var(--control-md-font-size);
     line-height: var(--control-md-line-height);
 }
 
 .slot:where([data-size='lg']) {
-    --input-height: var(--control-lg-height);
-    --cursor-height: var(--control-lg-font-size);
+    --input-size: var(--control-lg-size);
+    --cursor-size: var(--control-lg-font-size);
 
     font-size: var(--control-lg-font-size);
     line-height: var(--control-lg-line-height);
@@ -49,7 +49,7 @@
     display: block;
     background-color: var(--text-color);
     animation: cursor-blink 1s steps(2) infinite;
-    height: var(--cursor-height);
+    height: var(--cursor-size);
 }
 
 /* slot/hover */

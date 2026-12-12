@@ -1,17 +1,17 @@
 .pagination:where([data-size='sm']) {
-    --pagination-link-size: var(--control-sm-height);
+    --pagination-item-size: var(--control-sm-size);
     --pagination-font-size: var(--control-sm-font-size);
     --pagination-line-height: var(--control-sm-line-height);
 }
 
 .pagination:where([data-size='md']) {
-    --pagination-link-size: var(--control-md-height);
+    --pagination-item-size: var(--control-md-size);
     --pagination-font-size: var(--control-md-font-size);
     --pagination-line-height: var(--control-md-line-height);
 }
 
 .pagination:where([data-size='lg']) {
-    --pagination-link-size: var(--control-lg-height);
+    --pagination-item-size: var(--control-lg-size);
     --pagination-font-size: var(--control-lg-font-size);
     --pagination-line-height: var(--control-lg-line-height);
 }

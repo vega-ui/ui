@@ -6,13 +6,13 @@
     display: flex;
     align-items: center;
     gap: var(--spacing-4);
-    width: 100%;
-    min-height: var(--menu-item-height, var(--spacing-21));
+    inline-size: 100%;
+    min-block-size: var(--menu-item-size, var(--control-md-size));
     margin: 0;
     padding: var(--spacing-2) var(--spacing-8);
     box-sizing: border-box;
     border: none;
-    border-radius: calc(var(--menu-item-height, var(--spacing-21)) * var(--br-ratio));
+    border-radius: calc(var(--menu-item-size, var(--control-md-size)) * var(--br-ratio));
     outline: none;
     background-color: var(--menu-item-background-color);
     color: var(--text-color);

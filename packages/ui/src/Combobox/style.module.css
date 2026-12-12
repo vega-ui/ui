@@ -4,13 +4,13 @@
 }
 
 .combobox:where([data-size='sm']) {
-    --combobox-size: var(--control-sm-height);
+    --combobox-size: var(--control-sm-size);
 }
 
 .combobox:where([data-size='md']) {
-    --combobox-size: var(--control-md-height);
+    --combobox-size: var(--control-md-size);
 }
 
 .combobox:where([data-size='lg']) {
-    --combobox-size: var(--control-lg-height);
+    --combobox-size: var(--control-lg-size);
 }

@@ -39,9 +39,9 @@ Defined in `packages/ui/src/Select/style.module.css`:
 
 Default behavior:
 
-- `sm` maps `--select-size` to `var(--control-sm-height)`
-- `md` maps `--select-size` to `var(--control-md-height)`
-- `lg` maps `--select-size` to `var(--control-lg-height)`
+- `sm` maps `--select-size` to `var(--control-sm-size)`
+- `md` maps `--select-size` to `var(--control-md-size)`
+- `lg` maps `--select-size` to `var(--control-lg-size)`
 
 ### Combobox
 

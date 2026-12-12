@@ -8,17 +8,17 @@
 
 .select:where([data-size='sm']) {
     --select-gap: var(--spacing-6);
-    --select-size: var(--control-sm-height);
+    --select-size: var(--control-sm-size);
 }
 
 .select:where([data-size='md']) {
     --select-gap: var(--spacing-10);
-    --select-size: var(--control-md-height);
+    --select-size: var(--control-md-size);
 }
 
 .select:where([data-size='lg']) {
     --select-gap: var(--spacing-12);
-    --select-size: var(--control-lg-height);
+    --select-size: var(--control-lg-size);
 }
 
 .select:where(:has(:is([role='combobox'][aria-invalid='true'], select:user-invalid))) {

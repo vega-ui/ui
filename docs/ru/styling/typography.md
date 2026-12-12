@@ -96,7 +96,7 @@ declare module '@vega-ui/react' {
 
 ## Текст контролов
 
-Контролы берут высоту и текст из собственных токенов, по набору на каждый `size`, а не из стилей текста: `--control-<size>-height`, `--control-<size>-font-size` и `--control-<size>-line-height` для `sm`, `md` и `lg`. Их используют `Button`, поля, `Option`, `MenuItem`, `Tree`, `Tabs`, `SegmentedControl`, `Pagination`, `PinField`, `WheelPicker` и сетка календаря; насыщенность каждый компонент задаёт сам.
+Контролы берут высоту и текст из собственных токенов, по набору на каждый `size`, а не из стилей текста: `--control-<size>-size`, `--control-<size>-font-size` и `--control-<size>-line-height` для `sm`, `md` и `lg`. Их используют `Button`, поля, `Option`, `MenuItem`, `Tree`, `Tabs`, `SegmentedControl`, `Pagination`, `PinField`, `WheelPicker` и сетка календаря; насыщенность каждый компонент задаёт сам.
 
 | Размер | Высота | Размер шрифта / интервал |
 | --- | --- | --- |
@@ -108,7 +108,7 @@ declare module '@vega-ui/react' {
 
 ```css
 .brand-sunrise {
-  --control-md-height: 2.5rem;
+  --control-md-size: 2.5rem;
   --control-md-font-size: 0.9375rem;
   --control-md-line-height: 1.375rem;
 }

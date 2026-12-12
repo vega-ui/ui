@@ -9,7 +9,7 @@ import { Icon } from '../Icon';
 import { Progress, ProgressTrack } from '../Progress';
 import { Text } from '../Text';
 
-const smallButton = { '--button-height': '24px', '--button-br-ratio': 0.5 } as CSSProperties;
+const smallButton = { '--button-size': '24px', '--button-br-ratio': 0.5 } as CSSProperties;
 
 const meta: Meta<AttachmentProps> = {
   title: 'Display/Attachment',

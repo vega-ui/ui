@@ -91,7 +91,7 @@ function ArchivedToast() {
           aria-label='Dismiss'
           variant='secondary'
           appearance='ghost'
-          style={{ flexShrink: 0, '--button-height': '24px', '--button-br-ratio': 0.5 } as CSSProperties}
+          style={{ flexShrink: 0, '--button-size': '24px', '--button-br-ratio': 0.5 } as CSSProperties}
         >
           <Icon size='xs'><XIcon strokeWidth={2.5} /></Icon>
         </Button>
@@ -368,7 +368,7 @@ function MessageToast() {
           aria-label='Dismiss'
           variant='secondary'
           appearance='ghost'
-          style={{ flexShrink: 0, '--button-height': '24px', '--button-br-ratio': 0.5 } as CSSProperties}
+          style={{ flexShrink: 0, '--button-size': '24px', '--button-br-ratio': 0.5 } as CSSProperties}
         >
           <Icon size='xs'><XIcon strokeWidth={2.5} /></Icon>
         </Button>
@@ -561,7 +561,7 @@ function UploadErrorToast() {
           aria-label='Dismiss'
           variant='secondary'
           appearance='ghost'
-          style={{ flexShrink: 0, alignSelf: 'flex-start', marginBlock: 'var(--spacing-2)', '--button-height': '24px', '--button-br-ratio': 0.5 } as CSSProperties}
+          style={{ flexShrink: 0, alignSelf: 'flex-start', marginBlock: 'var(--spacing-2)', '--button-size': '24px', '--button-br-ratio': 0.5 } as CSSProperties}
         >
           <Icon size='xs'><XIcon strokeWidth={2.5} /></Icon>
         </Button>
@@ -787,7 +787,7 @@ function DeployToast() {
           aria-label='Dismiss'
           variant='secondary'
           appearance='ghost'
-          style={{ flexShrink: 0, alignSelf: 'flex-start', marginBlock: 'var(--spacing-2)', '--button-height': '24px', '--button-br-ratio': 0.5 } as CSSProperties}
+          style={{ flexShrink: 0, alignSelf: 'flex-start', marginBlock: 'var(--spacing-2)', '--button-size': '24px', '--button-br-ratio': 0.5 } as CSSProperties}
         >
           <Icon size='xs'><XIcon strokeWidth={2.5} /></Icon>
         </Button>
@@ -1138,7 +1138,7 @@ interface Removed {
 const accessToasts = createToastQueue<Removed>();
 
 const muted: CSSProperties = { color: 'var(--label-secondary)' };
-const closeStyle = { flexShrink: 0, '--button-height': '24px', '--button-br-ratio': 0.5 } as CSSProperties;
+const closeStyle = { flexShrink: 0, '--button-size': '24px', '--button-br-ratio': 0.5 } as CSSProperties;
 
 const initialsOf = (name: string) => name.split(/\s+/).map((part) => part[0]).join('').slice(0, 2).toUpperCase();
 

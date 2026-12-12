@@ -95,7 +95,7 @@ export default function EditACellInADialog() {
                 aria-label='Close'
                 variant='secondary'
                 appearance='ghost'
-                style={{ '--button-height': '24px', '--button-br-ratio': 0.5 } as CSSProperties}
+                style={{ '--button-size': '24px', '--button-br-ratio': 0.5 } as CSSProperties}
               >
                 <Icon size='xs'><XIcon strokeWidth={2.5} /></Icon>
               </Button>

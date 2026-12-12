@@ -65,7 +65,7 @@ import { CodeBlock } from './CodeBlock';
 import { useDictionary } from './LocaleProvider';
 import styles from './ThemeEditor.module.css';
 
-const CLOSE_STYLE = { flexShrink: 0, '--button-height': '24px', '--button-br-ratio': 0.5 } as CSSProperties;
+const CLOSE_STYLE = { flexShrink: 0, '--button-size': '24px', '--button-br-ratio': 0.5 } as CSSProperties;
 
 const TYPE_RANGES: Record<keyof TypeValues, { min: number, max: number, step: number, unit: string }> = {
   size: { min: 8, max: 96, step: 1, unit: 'px' },

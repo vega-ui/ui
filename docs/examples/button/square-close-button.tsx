@@ -11,7 +11,7 @@ import {
 } from '@vega-ui/react';
 import { XIcon } from '@vega-ui/icons';
 
-const compact = { flexShrink: 0, '--button-height': '24px', '--button-br-ratio': 0.5 } as CSSProperties;
+const compact = { flexShrink: 0, '--button-size': '24px', '--button-br-ratio': 0.5 } as CSSProperties;
 
 export default function SquareCloseButton() {
   return (

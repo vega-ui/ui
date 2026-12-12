@@ -308,7 +308,7 @@ import { FileIcon, PaperclipIcon, SendIcon, XIcon } from '@vega-ui/icons';
 import { formatFileSize } from '@vega-ui/i18n';
 import { CSSProperties, FormEvent, useRef, useState } from 'react';
 
-const smallButton = { '--button-height': '24px', '--button-br-ratio': 0.5 } as CSSProperties;
+const smallButton = { '--button-size': '24px', '--button-br-ratio': 0.5 } as CSSProperties;
 
 interface ChosenFile {
   id: string

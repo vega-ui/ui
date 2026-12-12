@@ -108,7 +108,7 @@ export interface Notice {
 export const notices = createToastQueue<Notice>();
 
 const muted: CSSProperties = { color: 'var(--label-secondary)' };
-const closeStyle = { flexShrink: 0, '--button-height': '24px', '--button-br-ratio': 0.5 } as CSSProperties;
+const closeStyle = { flexShrink: 0, '--button-size': '24px', '--button-br-ratio': 0.5 } as CSSProperties;
 const topCorner: CSSProperties = { alignSelf: 'flex-start', marginBlock: 'var(--spacing-2)' };
 
 const tones: Record<Exclude<Tone, 'loading'>, { icon: ReactElement, color: string }> = {

@@ -317,7 +317,7 @@ export default function InlineRenameFlow() {
               aria-label='Close'
               variant='secondary'
               appearance='ghost'
-              style={{ flexShrink: 0, '--button-height': '24px', '--button-br-ratio': 0.5 } as CSSProperties}
+              style={{ flexShrink: 0, '--button-size': '24px', '--button-br-ratio': 0.5 } as CSSProperties}
               onClick={() => setOpen(false)}
             >
               <Icon size='xs'><XIcon strokeWidth={2.5} /></Icon>
@@ -436,7 +436,7 @@ import { CheckIcon, SlidersHorizontalIcon, XIcon } from '@vega-ui/icons';
 
 const statuses = ['Open', 'In review', 'Merged', 'Closed'];
 
-const closeButton = { flexShrink: 0, '--button-height': '24px', '--button-br-ratio': 0.5 } as CSSProperties;
+const closeButton = { flexShrink: 0, '--button-size': '24px', '--button-br-ratio': 0.5 } as CSSProperties;
 
 export default function FiltersAnchoredToASearchField() {
   const titleId = useId();

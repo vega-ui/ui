@@ -1,5 +1,5 @@
 .content {
-    --menu-item-height: var(--control-md-height);
+    --menu-item-size: var(--control-md-size);
 
     inset: auto;
     margin: 0;
@@ -18,7 +18,7 @@
     background: color-mix(in srgb, var(--surface-floating-base) var(--surface-floating-veil), transparent);
     backdrop-filter: var(--surface-floating-backdrop);
     box-shadow: var(--surface-shadow);
-    --menu-radius: calc(var(--menu-item-height) * var(--br-ratio) + var(--spacing-4));
+    --menu-radius: calc(var(--menu-item-size) * var(--br-ratio) + var(--spacing-4));
     border-radius: var(--menu-radius);
     position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline;
     position-visibility: always;
@@ -29,11 +29,11 @@
 }
 
 .content:where([data-size='sm']) {
-    --menu-item-height: var(--control-sm-height);
+    --menu-item-size: var(--control-sm-size);
 }
 
 .content:where([data-size='lg']) {
-    --menu-item-height: var(--control-lg-height);
+    --menu-item-size: var(--control-lg-size);
 }
 
 .content:where([data-side='top']) {

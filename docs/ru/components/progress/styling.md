@@ -8,12 +8,12 @@
 
 | Переменная | Где используется | Назначение |
 | --- | --- | --- |
-| `--progress-height` | `Progress`, `ProgressTrack` | Толщина полосы. |
+| `--progress-size` | `Progress`, `ProgressTrack` | Толщина полосы. |
 | `--progress-value` | `ProgressTrack` | Текущее значение. |
 | `--progress-max` | `ProgressTrack` | Максимум диапазона. |
 | `--progress-track-color` | `ProgressTrack` | Цвет заполнения. |
 | `--progress-br-ratio` | `Progress` | Коэффициент радиуса полосы. |
-| `--progress-track-height` | `ProgressTrack` | Толщина заполнения, по умолчанию равна высоте полосы. |
+| `--progress-track-size` | `ProgressTrack` | Толщина заполнения, по умолчанию равна высоте полосы. |
 | `--progress-track-br-ratio` | `ProgressTrack` | Коэффициент радиуса заполнения. |
 | `--progress-track-width` | `ProgressTrack` | Ширина заполнения у неопределённой полосы. |
 
@@ -33,7 +33,7 @@
 <!-- example: progress/examples.css -->
 ```css
 .compactProgress {
-  --progress-height: 4px;
+  --progress-size: 4px;
 }
 ```
 <!-- /example -->

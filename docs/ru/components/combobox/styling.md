@@ -29,9 +29,9 @@
 
 Определены в `packages/ui/src/Combobox/style.module.css`. `size` задаёт `--combobox-size`:
 
-- `sm`: `var(--control-sm-height)`
-- `md`: `var(--control-md-height)`, по умолчанию
-- `lg`: `var(--control-lg-height)`
+- `sm`: `var(--control-sm-size)`
+- `md`: `var(--control-md-size)`, по умолчанию
+- `lg`: `var(--control-lg-size)`
 
 Тот же `size` задаёт высоту каждого `ListboxOption`. Высота поля берётся из `size` у `TextField`, поэтому задавайте обоим один и тот же токен.
 
@@ -41,7 +41,7 @@
 
 ### ComboboxTrigger
 
-`Button` высотой с поле (`--button-height: var(--input-height)`) и такой же ширины с `square`, прозрачный, цвета текста, с четвертичными заливками при наведении и нажатии.
+`Button` высотой с поле (`--button-size: var(--input-size)`) и такой же ширины с `square`, прозрачный, цвета текста, с четвертичными заливками при наведении и нажатии.
 
 ### ComboboxIcon
 

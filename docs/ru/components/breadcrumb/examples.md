@@ -239,7 +239,7 @@ export default function HiddenLevelsMenu() {
                 aria-label='Hidden levels'
                 variant='secondary'
                 appearance='transparent'
-                style={{ '--button-height': '24px' } as CSSProperties}
+                style={{ '--button-size': '24px' } as CSSProperties}
               >
                 …
               </Button>

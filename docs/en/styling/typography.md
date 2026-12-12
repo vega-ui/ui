@@ -96,7 +96,7 @@ declare module '@vega-ui/react' {
 
 ## Control Text
 
-Controls take their height and text from their own tokens, one set per `size`, not from the text styles: `--control-<size>-height`, `--control-<size>-font-size` and `--control-<size>-line-height` for `sm`, `md` and `lg`. `Button`, the fields, `Option`, `MenuItem`, `Tree`, `Tabs`, `SegmentedControl`, `Pagination`, `PinField`, `WheelPicker` and the calendar grid use them; each component sets its own weight.
+Controls take their height and text from their own tokens, one set per `size`, not from the text styles: `--control-<size>-size`, `--control-<size>-font-size` and `--control-<size>-line-height` for `sm`, `md` and `lg`. `Button`, the fields, `Option`, `MenuItem`, `Tree`, `Tabs`, `SegmentedControl`, `Pagination`, `PinField`, `WheelPicker` and the calendar grid use them; each component sets its own weight.
 
 | Size | Height | Font size / line height |
 | --- | --- | --- |
@@ -108,7 +108,7 @@ The heights come from the spacing tokens, so the density setting scales them too
 
 ```css
 .brand-sunrise {
-  --control-md-height: 2.5rem;
+  --control-md-size: 2.5rem;
   --control-md-font-size: 0.9375rem;
   --control-md-line-height: 1.375rem;
 }

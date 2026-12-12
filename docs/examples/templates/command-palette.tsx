@@ -175,7 +175,7 @@ const recent: Command[] = recentIds
   .filter((command) => command !== undefined)
   .map((command) => ({ ...command, id: `recent-${command.id}`, group: 'Recent', icon: <ClockIcon /> }));
 
-const closeButton = { flexShrink: 0, '--button-height': '24px', '--button-br-ratio': 0.5 } as CSSProperties;
+const closeButton = { flexShrink: 0, '--button-size': '24px', '--button-br-ratio': 0.5 } as CSSProperties;
 const secondary = { color: 'var(--label-secondary)' } as const;
 
 const matchLabel = (label: string, query: string) => {
@@ -499,7 +499,7 @@ export default function CommandPalette() {
                         size='sm'
                         active={index === active}
                         className='paletteOption'
-                        style={{ '--option-height': 'var(--spacing-24)' } as CSSProperties}
+                        style={{ '--option-size': 'var(--spacing-24)' } as CSSProperties}
                         onMouseDown={(event) => event.preventDefault()}
                         onPointerMove={() => setActive(index)}
                         onClick={() => run(command)}

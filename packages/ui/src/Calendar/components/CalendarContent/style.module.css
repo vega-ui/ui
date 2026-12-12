@@ -6,13 +6,13 @@
 }
 
 .content:where([data-size='sm']) {
-    min-inline-size: calc(7 * (var(--control-sm-height) + var(--spacing-2)) + 4px);
+    min-inline-size: calc(7 * (var(--control-sm-size) + var(--spacing-2)) + 4px);
 }
 
 .content:where([data-size='md']) {
-    min-inline-size: calc(7 * (var(--control-md-height) + var(--spacing-3)) + 4px);
+    min-inline-size: calc(7 * (var(--control-md-size) + var(--spacing-3)) + 4px);
 }
 
 .content:where([data-size='lg']) {
-    min-inline-size: calc(7 * (var(--control-lg-height) + var(--spacing-3)) + 4px);
+    min-inline-size: calc(7 * (var(--control-lg-size) + var(--spacing-3)) + 4px);
 }

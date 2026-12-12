@@ -2,7 +2,7 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    min-inline-size: var(--pagination-link-size);
+    min-inline-size: var(--pagination-item-size);
     list-style-type: none;
     font-family: var(--font-family);
     font-size: var(--pagination-font-size);

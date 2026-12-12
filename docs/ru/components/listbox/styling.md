@@ -10,7 +10,7 @@
 
 | Переменная | Где используется | Назначение |
 | --- | --- | --- |
-| `--option-height` | `ListboxOption` | Высота строки, задаётся через `size` |
+| `--option-size` | `ListboxOption` | Высота строки, задаётся через `size` |
 | `--option-br-ratio` | `ListboxOption` | Скругление строки как доля её высоты |
 | `--option-color` | `ListboxOption` | Цвет текста |
 | `--option-background-color` | `ListboxOption` | Фон по умолчанию |
@@ -38,11 +38,11 @@ Flex-колонка с тем же `gap: var(--spacing-3)`, что и у спи�
 
 `ListboxOption` объявляет все переменные `--option-*` на самой строке, поэтому значения, заданные на `Listbox`, до неё не доходят. Переопределяйте их селектором, который нацелен на строки, или через `style` у каждого варианта.
 
-`size` на списке задаёт `--option-height` и шрифтовую шкалу всех строк, а `size` на варианте его переопределяет:
+`size` на списке задаёт `--option-size` и шрифтовую шкалу всех строк, а `size` на варианте его переопределяет:
 
-- `sm`: `var(--control-sm-height)`
-- `md`: `var(--control-md-height)`, по умолчанию
-- `lg`: `var(--control-lg-height)`
+- `sm`: `var(--control-sm-size)`
+- `md`: `var(--control-md-size)`, по умолчанию
+- `lg`: `var(--control-lg-size)`
 
 Высота фиксированная, поэтому строкам с двумя строками содержимого нужен `height: 'auto'`.
 

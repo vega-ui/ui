@@ -8,7 +8,7 @@
 
 | Variable | Used By | Purpose |
 | --- | --- | --- |
-| `--input-height` | stepper buttons | keeps controls square with the field |
+| `--input-size` | stepper buttons | keeps controls square with the field |
 | `--text-color` | stepper buttons | icon color |
 | `--fills-quaternary-hover` | stepper buttons | hover state |
 | `--fills-quaternary-active` | stepper buttons | active state |
@@ -27,7 +27,7 @@ The root adds centered text alignment through `.numberTextField`.
 
 ### Buttons
 
-Increment and decrement buttons map `--button-height` to `--input-height`.
+Increment and decrement buttons map `--button-size` to `--input-size`.
 
 ### Input
 
@@ -52,7 +52,7 @@ Increment and decrement buttons map `--button-height` to `--input-height`.
 
 ### Sizes
 
-`size` on the root sets `--input-height`, and the stepper buttons follow it; with `square` they stay square at every size.
+`size` on the root sets `--input-size`, and the stepper buttons follow it; with `square` they stay square at every size.
 
 <!-- example: number-field/stepper-sizes.tsx -->
 ```tsx

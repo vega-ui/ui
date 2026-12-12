@@ -158,7 +158,7 @@ const shortDate = new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numer
 const field = { display: 'grid', gap: 'var(--spacing-3)', alignContent: 'start', minWidth: 0 } as const;
 const secondary = { color: 'var(--label-secondary)' } as const;
 const tabular = { fontVariantNumeric: 'tabular-nums', whiteSpace: 'nowrap' } as const;
-const closeButton = { flexShrink: 0, '--button-height': '24px', '--button-br-ratio': 0.5 } as CSSProperties;
+const closeButton = { flexShrink: 0, '--button-size': '24px', '--button-br-ratio': 0.5 } as CSSProperties;
 
 const formatDuration = (minutes: number) => `${Math.floor(minutes / 60)} h ${String(minutes % 60).padStart(2, '0')} min`;
 
@@ -488,7 +488,7 @@ export default function TravelSearch() {
                         onMouseDown={(event) => event.preventDefault()}
                         onPointerMove={() => setActive(index)}
                         onClick={() => choose(item)}
-                        style={{ gap: 'var(--spacing-6)', '--option-height': 'var(--spacing-22)' } as CSSProperties}
+                        style={{ gap: 'var(--spacing-6)', '--option-size': 'var(--spacing-22)' } as CSSProperties}
                       >
                         <Icon size='sm' aria-hidden='true' style={{ flexShrink: 0, color: 'var(--label-secondary)' }}><MapPinIcon /></Icon>
                         <span style={{ display: 'grid', flex: 1, minWidth: 0 }}>

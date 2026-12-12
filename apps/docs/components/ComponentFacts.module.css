@@ -74,7 +74,7 @@
 }
 
 .size {
-    --button-height: var(--spacing-14);
+    --button-size: var(--spacing-14);
     --padding-inline: var(--spacing-5);
     margin-inline: calc(var(--spacing-5) * -1) 0;
     font-size: var(--site-subheadline-size);
@@ -106,7 +106,7 @@
 }
 
 .trigger {
-    --button-height: auto;
+    --button-size: auto;
     --padding-inline: var(--spacing-5);
     justify-self: start;
     max-width: 100%;

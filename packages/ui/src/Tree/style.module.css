@@ -1,5 +1,5 @@
 .tree {
-    --tree-item-height: var(--control-md-height);
+    --tree-item-size: var(--control-md-size);
     --tree-indent: var(--spacing-10);
     --tree-trigger-size: 1em;
 
@@ -12,14 +12,14 @@
 }
 
 .tree:where([data-size='sm']) {
-    --tree-item-height: var(--control-sm-height);
+    --tree-item-size: var(--control-sm-size);
 
     font-size: var(--control-sm-font-size);
     line-height: var(--control-sm-line-height);
 }
 
 .tree:where([data-size='lg']) {
-    --tree-item-height: var(--control-lg-height);
+    --tree-item-size: var(--control-lg-size);
 
     font-size: var(--control-lg-font-size);
     line-height: var(--control-lg-line-height);

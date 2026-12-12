@@ -285,7 +285,7 @@ export default function Notifications() {
                         </div>
                         <span style={{ display: 'flex', justifyContent: 'center', flexShrink: 0, inlineSize: 'var(--spacing-16)' }}>
                           {item.unread && (
-                            <Button square size='sm' type='button' {...quiet} aria-label={`Mark as read: ${item.target}`} onClick={() => markRead(item.id)} style={{ '--button-height': '24px' } as CSSProperties}>
+                            <Button square size='sm' type='button' {...quiet} aria-label={`Mark as read: ${item.target}`} onClick={() => markRead(item.id)} style={{ '--button-size': '24px' } as CSSProperties}>
                               <span className='nt-dot' />
                             </Button>
                           )}

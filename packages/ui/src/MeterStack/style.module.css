@@ -1,29 +1,29 @@
 .meter {
-    --meter-stack-height: var(--spacing-2);
+    --meter-stack-size: var(--spacing-2);
     --meter-stack-br-ratio: 1;
     --meter-stack-gap-ratio: 0.25;
     --meter-stack-min: 0;
     --meter-stack-max: 1;
 
     width: 100%;
-    height: var(--meter-stack-height);
-    border-radius: calc(var(--meter-stack-height) * var(--meter-stack-br-ratio));
+    height: var(--meter-stack-size);
+    border-radius: calc(var(--meter-stack-size) * var(--meter-stack-br-ratio));
     overflow: hidden;
 
     display: flex;
-    gap: calc(var(--meter-stack-height) * var(--meter-stack-gap-ratio));
+    gap: calc(var(--meter-stack-size) * var(--meter-stack-gap-ratio));
     background-color: var(--fills-secondary);
     overflow-x: clip;
 }
 
 .meter:where([data-size='sm']) {
-    --meter-stack-height: var(--spacing-2);
+    --meter-stack-size: var(--spacing-2);
 }
 
 .meter:where([data-size='md']) {
-    --meter-stack-height: var(--spacing-4);
+    --meter-stack-size: var(--spacing-4);
 }
 
 .meter:where([data-size='lg']) {
-    --meter-stack-height: var(--spacing-6);
+    --meter-stack-size: var(--spacing-6);
 }

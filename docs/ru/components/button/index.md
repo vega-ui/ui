@@ -168,7 +168,7 @@ export default function SquareTooltipLabel() {
 ```
 <!-- /example -->
 
-Для кнопки закрытия оверлея задайте `--button-height: 24px` и `--button-br-ratio: 0.5` — получится маленькая круглая кнопка с иконкой `xs`. `flex-shrink: 0` сохраняет её квадратной рядом с длинным заголовком.
+Для кнопки закрытия оверлея задайте `--button-size: 24px` и `--button-br-ratio: 0.5` — получится маленькая круглая кнопка с иконкой `xs`. `flex-shrink: 0` сохраняет её квадратной рядом с длинным заголовком.
 
 <!-- example: button/square-close-button.tsx -->
 ```tsx
@@ -185,7 +185,7 @@ import {
 } from '@vega-ui/react';
 import { XIcon } from '@vega-ui/icons';
 
-const compact = { flexShrink: 0, '--button-height': '24px', '--button-br-ratio': 0.5 } as CSSProperties;
+const compact = { flexShrink: 0, '--button-size': '24px', '--button-br-ratio': 0.5 } as CSSProperties;
 
 export default function SquareCloseButton() {
   return (

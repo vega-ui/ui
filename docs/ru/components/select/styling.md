@@ -39,9 +39,9 @@
 
 Поведение по умолчанию:
 
-- `sm` сопоставляет `--select-size` с `var(--control-sm-height)`
-- `md` сопоставляет `--select-size` с `var(--control-md-height)`
-- `lg` сопоставляет `--select-size` с `var(--control-lg-height)`
+- `sm` сопоставляет `--select-size` с `var(--control-sm-size)`
+- `md` сопоставляет `--select-size` с `var(--control-md-size)`
+- `lg` сопоставляет `--select-size` с `var(--control-lg-size)`
 
 ### Combobox
 

@@ -1,5 +1,5 @@
 .button {
-    --button-height: 0;
+    --button-size: 0;
     --button-br-ratio: var(--br-ratio);
 
     display: flex;
@@ -7,15 +7,15 @@
     justify-content: center;
     flex-direction: row;
     gap: var(--spacing-5);
-    block-size: var(--button-height);
+    block-size: var(--button-size);
     box-sizing: border-box;
 
     padding-inline: var(--padding-inline);
-    border-radius: calc(var(--button-height) * var(--button-br-ratio));
+    border-radius: calc(var(--button-size) * var(--button-br-ratio));
 }
 
 .button:where([data-size='sm']) {
-    --button-height: var(--control-sm-height);
+    --button-size: var(--control-sm-size);
     --padding-inline: var(--spacing-8);
 
     font-size: var(--control-sm-font-size);
@@ -23,7 +23,7 @@
 }
 
 .button:where([data-size='md']) {
-    --button-height: var(--control-md-height);
+    --button-size: var(--control-md-size);
     --padding-inline: var(--spacing-12);
 
     font-size: var(--control-md-font-size);
@@ -31,7 +31,7 @@
 }
 
 .button:where([data-size='lg']) {
-    --button-height: var(--control-lg-height);
+    --button-size: var(--control-lg-size);
     --padding-inline: var(--spacing-14);
 
     font-size: var(--control-lg-font-size);
@@ -40,9 +40,9 @@
 
 .button:where([data-square]) {
     --padding-inline: 0;
-    --icon-size: calc(var(--button-height) / 3);
+    --icon-size: calc(var(--button-size) / 3);
 
     aspect-ratio: 1 / 1;
-    inline-size: var(--button-height);
+    inline-size: var(--button-size);
 }
 

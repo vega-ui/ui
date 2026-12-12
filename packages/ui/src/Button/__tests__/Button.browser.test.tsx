@@ -10,7 +10,7 @@ afterEach(cleanup);
 describe('Edge Cases', () => {
   it('gives the icon of a small square button its full size', () => {
     const result = render(
-      <Button square aria-label='Close' style={{ '--button-height': '24px' } as CSSProperties}>
+      <Button square aria-label='Close' style={{ '--button-size': '24px' } as CSSProperties}>
         <Icon size='sm'><svg data-testid='icon' /></Icon>
       </Button>,
     );

@@ -76,7 +76,7 @@ const day = new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric', t
 const field = { display: 'grid', gap: 'var(--spacing-3)', alignContent: 'start' } as const;
 const row = { display: 'flex', justifyContent: 'space-between', gap: 'var(--spacing-8)' } as const;
 const amount = { fontVariantNumeric: 'tabular-nums', whiteSpace: 'nowrap' } as const;
-const closeButton = { flexShrink: 0, '--button-height': '24px', '--button-br-ratio': 0.5 } as CSSProperties;
+const closeButton = { flexShrink: 0, '--button-size': '24px', '--button-br-ratio': 0.5 } as CSSProperties;
 
 const countNights = ([checkIn, checkOut]: [string, string]) => {
   if (checkIn === '' || checkOut === '') return 0;

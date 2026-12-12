@@ -77,7 +77,7 @@ export const previewVars = (settings: ThemeSettings, scheme: Scheme) => {
     ...RADIUS_MULTIPLES.map((multiple): [string, string] => [`--radius-${multiple}`, `${settings.radius * multiple}px`]),
     ['--spacing', `${spacing}px`],
     ...SPACING_MULTIPLES.map((multiple): [string, string] => [`--spacing-${multiple}`, `${round(spacing * multiple)}px`]),
-    ...CONTROL_HEIGHTS.map(([size, multiple]): [string, string] => [`--control-${size}-height`, `${round(spacing * multiple)}px`]),
+    ...CONTROL_HEIGHTS.map(([size, multiple]): [string, string] => [`--control-${size}-size`, `${round(spacing * multiple)}px`]),
     ['--theme-ratio', radiusRatio(settings.radius)],
     ...typographyVars(settings.typography, false),
   ];

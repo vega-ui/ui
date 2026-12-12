@@ -131,7 +131,7 @@ const currency = new Intl.NumberFormat('en-US', { style: 'currency', currency: '
 const field = { display: 'grid', gap: 'var(--spacing-3)', alignContent: 'start' } as const;
 const amount = { fontVariantNumeric: 'tabular-nums', whiteSpace: 'nowrap' } as const;
 const secondary = { color: 'var(--label-secondary)' } as const;
-const closeButton = { flexShrink: 0, '--button-height': '24px', '--button-br-ratio': 0.5 } as CSSProperties;
+const closeButton = { flexShrink: 0, '--button-size': '24px', '--button-br-ratio': 0.5 } as CSSProperties;
 
 const validate = (data: FormData) => {
   const errors: Partial<Record<ContactField, string>> = {};

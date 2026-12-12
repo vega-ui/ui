@@ -83,7 +83,7 @@ Typeahead searches only the visible items, by the `label` of the `TreeItem` or, 
 
 ### Symptom
 
-`--tree-item-background-color` or `--tree-item-color` set on `Tree` with a class or an inline style has no effect, while `--tree-indent` and `--tree-item-height` set the same way work.
+`--tree-item-background-color` or `--tree-item-color` set on `Tree` with a class or an inline style has no effect, while `--tree-indent` and `--tree-item-size` set the same way work.
 
 ### Likely Cause
 

@@ -12,7 +12,7 @@ The component inherits the relevant `TextField` surface tokens:
 
 | Variable | Used By | Purpose |
 | --- | --- | --- |
-| `--input-height` | inherited wrapper/input | field height |
+| `--input-size` | inherited wrapper/input | field height |
 | `--fills-tertiary` | inherited wrapper | default surface |
 | `--color-primary-500` | inherited wrapper | focus outline |
 | `--color-error` | inherited wrapper | error outline |
