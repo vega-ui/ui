@@ -17,7 +17,7 @@
 
 ## State And Variant Interaction
 
-- `size` changes padding and radius.
+- `size` changes padding and radius: the padding is `--spacing-8` for `sm`, `--spacing-10` for `md` and `--spacing-12` for `lg`, and does not depend on the viewport width.
 - `appearance='outline'` shows border treatment.
 - `appearance='transparent'` removes card-level border emphasis.
 
