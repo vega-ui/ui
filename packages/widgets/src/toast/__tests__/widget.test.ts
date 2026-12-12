@@ -239,7 +239,7 @@ describe('Edge Cases', () => {
     region.send(focus.enter, { key: 'a' }).send(createInput(CLOSE_TOAST, { key: 'a' }))
     region.setOptions(options({ toasts: toastsOf('b') }))
 
-    expect(toastRegionWidget.output.root.render(toastRegionWidget.output.root.select(region.state))).toMatchObject({ 'data-expanded': undefined })
+    expect(toastRegionWidget.output.root.render(toastRegionWidget.output.root.select(region.state, undefined as never))).toMatchObject({ 'data-expanded': undefined })
   })
 
   it('does not expand the stack on a touch', () => {

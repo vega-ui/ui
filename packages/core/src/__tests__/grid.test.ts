@@ -31,7 +31,7 @@ describe('Critical User Paths', () => {
   })
 
   it('extends a multiple selection in two dimensions from the most recently selected cell and shrinks it back', () => {
-    const widget = simulate(grid, { cells: cells3x3, excluded: [], disabled: [], wrap: undefined, mode: 'multiple', defaultActive: cellAt(0, 1) }, { orientation: 'grid' })
+    const widget = simulate(grid, { cells: cells3x3, excluded: [], disabled: [], wrap: undefined, byRow: false, mode: 'multiple', defaultActive: cellAt(0, 1) }, { orientation: 'grid' })
 
     widget.send(key.space).send(key.with(key.arrowDown, mod.shift))
     expect(widget.state.value).toEqual([cellAt(0, 1), cellAt(0, 2), cellAt(1, 0), cellAt(1, 1)])
@@ -45,7 +45,7 @@ describe('Critical User Paths', () => {
   })
 
   it('keeps a range between its two edges, moves the edge the user holds and never ends on a disabled cell', () => {
-    const widget = simulate(grid, { cells: cells3x3, excluded: [], disabled: [cellAt(2, 1)], wrap: undefined, mode: 'range', defaultActive: cellAt(0, 1) }, { orientation: 'grid' })
+    const widget = simulate(grid, { cells: cells3x3, excluded: [], disabled: [cellAt(2, 1)], wrap: undefined, byRow: false, mode: 'range', defaultActive: cellAt(0, 1) }, { orientation: 'grid' })
 
     widget.send(key.space).send(key.with(key.arrowDown, mod.shift))
     expect(widget.state.value).toEqual([cellAt(0, 1), cellAt(1, 1)])
@@ -59,7 +59,7 @@ describe('Critical User Paths', () => {
   })
 
   it('selects by dragging from the pressed cell and ignores the click that ends the drag', () => {
-    const widget = simulate(grid, { cells: cells3x3, excluded: [], disabled: [], wrap: undefined, mode: 'multiple' }, { orientation: 'grid' })
+    const widget = simulate(grid, { cells: cells3x3, excluded: [], disabled: [], wrap: undefined, byRow: false, mode: 'multiple' }, { orientation: 'grid' })
 
     widget.send(pointer.down, { key: cellAt(0, 0) }).send(pointer.dragOver, { key: cellAt(1, 1) })
     expect(widget.state.value).toEqual([cellAt(0, 0), cellAt(0, 1), cellAt(0, 2), cellAt(1, 0), cellAt(1, 1)])
@@ -93,7 +93,7 @@ describe('Critical User Paths', () => {
   })
 
   it('selects every selectable cell with Mod+A', () => {
-    const widget = simulate(grid, { cells: cells3x3, excluded: [cellAt(1, 1)], disabled: [cellAt(2, 2)], wrap: undefined, mode: 'multiple', defaultActive: cellAt(0, 0) }, { orientation: 'grid' })
+    const widget = simulate(grid, { cells: cells3x3, excluded: [cellAt(1, 1)], disabled: [cellAt(2, 2)], wrap: undefined, byRow: false, mode: 'multiple', defaultActive: cellAt(0, 0) }, { orientation: 'grid' })
 
     widget.send(key.with(key.a, mod.mod))
     expect(widget.state.value).toEqual(cells3x3.map((cell) => cell.key).filter((target) => target !== cellAt(1, 1) && target !== cellAt(2, 2)))

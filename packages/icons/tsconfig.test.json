@@ -1,0 +1,5 @@
+{
+  "extends": "./tsconfig.app.json",
+  "compilerOptions": { "types": ["vite-plugin-svgr/client", "vite/client"] },
+  "exclude": []
+}

@@ -1601,7 +1601,7 @@ describe('Edge Cases', () => {
     const hovering = defineWidget({
       state: shape,
       step: [listening([pointerInput.hover], (state, input) => {
-        if (input.is(pointerInput.hover)) hovers.push(input.point.x)
+        if (input.is(pointerInput.hover) && input.point) hovers.push(input.point.x)
         return handled(state)
       })],
     })
