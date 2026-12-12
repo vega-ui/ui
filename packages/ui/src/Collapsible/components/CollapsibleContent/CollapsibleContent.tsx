@@ -1,7 +1,7 @@
 'use client';
 import { FC, HTMLAttributes, Ref } from 'react';
 import { useMergeRefs } from '@vega-ui/hooks';
-import { useOutput } from '../../../internals/widget';
+import { useOutput, usePart } from '../../../internals/widget';
 import { csx } from '@vega-ui/utils';
 import style from './style.module.css';
 import { useCollapsibleInternalContext } from '../../contexts';
@@ -24,7 +24,8 @@ export const CollapsibleContent: FC<CollapsibleContentProps> = ({
 }) => {
   const { handle } = useCollapsibleInternalContext()
   const attrs = useOutput(handle, collapsibleWidget.output.content)
-  const contentRef = useMergeRefs([handle.part(CONTENT, collapsibleWidget.output.content), ref])
+  const register = usePart(handle, CONTENT, collapsibleWidget.output.content)
+  const contentRef = useMergeRefs([register, ref])
 
   return (
     <div
