@@ -100,7 +100,7 @@ export default function SheetWithHeadingAndCloseButton() {
 
 Focus handling comes from the native `<dialog>`: the rest of the page is inert while the sheet is open, `Tab` stays inside the sheet (it can still reach the browser UI), and closing restores focus to the element that was focused before opening.
 
-On open the sheet itself takes focus, so nothing inside is highlighted and screen readers announce its title; `Tab` moves to the first control. Put `autoFocus` on a child to focus it instead, for example the first field of a form.
+On open the sheet itself takes focus, so nothing inside is highlighted and screen readers announce its title; `Tab` moves to the first control. Put `autoFocus` on a child to focus it instead, for example the first field of a form. This differs from a native `<dialog>`, which focuses its first control: in a sheet that is often the `SheetHandle` or a field that brings up the phone keyboard. For the native behavior, put `autoFocus` on the first control.
 
 ## Screen Reader Semantics
 
