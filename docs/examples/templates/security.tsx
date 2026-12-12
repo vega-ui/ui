@@ -3,8 +3,6 @@ import {
   Alert,
   AlertContent,
   AlertIcon,
-  AlertMain,
-  AlertTitle,
   Badge,
   Button,
   Card,
@@ -447,10 +445,10 @@ export default function Security() {
             {passwordSaved && (
               <Alert variant='success'>
                 <AlertIcon><CircleCheckIcon /></AlertIcon>
-                <AlertMain>
-                  <AlertTitle>Password updated</AlertTitle>
-                  <AlertContent>Use it the next time you sign in. Your other sessions stay signed in.</AlertContent>
-                </AlertMain>
+                <AlertContent>
+                  <Text>Password updated</Text>
+                  <Text textStyle='body-sm'>Use it the next time you sign in. Your other sessions stay signed in.</Text>
+                </AlertContent>
               </Alert>
             )}
             <div style={actions}>

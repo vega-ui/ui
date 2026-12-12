@@ -9,8 +9,6 @@ import {
   Alert,
   AlertContent,
   AlertIcon,
-  AlertMain,
-  AlertTitle,
   Attachment,
   AttachmentImage,
   AttachmentThumbnail,
@@ -331,10 +329,10 @@ export default function HelpCenter() {
               <>
                 <Alert variant='success'>
                   <AlertIcon><CircleCheckIcon /></AlertIcon>
-                  <AlertMain>
-                    <AlertTitle>Message sent</AlertTitle>
-                    <AlertContent style={{ overflowWrap: 'anywhere' }}>{`We’ll reply to ${sent}. Your ticket number is #48213.`}</AlertContent>
-                  </AlertMain>
+                  <AlertContent>
+                    <Text>Message sent</Text>
+                    <Text textStyle='body-sm' style={{ overflowWrap: 'anywhere' }}>{`We’ll reply to ${sent}. Your ticket number is #48213.`}</Text>
+                  </AlertContent>
                 </Alert>
                 <Button size='sm' variant='secondary' appearance='ghost' style={{ justifySelf: 'start' }} onClick={startOver}>Send another message</Button>
               </>

@@ -79,23 +79,10 @@
     "en": "Visual appearance of the badge. Defines how the badge is styled (background, border, etc.).",
     "ru": "Внешний вид бейджа. Определяет стилизацию бейджа (фон, рамка и т. д.)."
   },
-  "Alert.variant": {
-    "en": "Visual style of the alert. Determines background color, border, and icon style. 'success': Indicates a positive or successful action; 'error': Indicates an error or failure; 'warning': Indicates a caution or risk; 'info': Neutral informational message",
-    "ru": "Визуальный стиль алерта. Определяет цвет фона, рамку и стиль иконки. 'success': обозначает положительное или успешное действие; 'error': обозначает ошибку или сбой; 'warning': обозначает предупреждение или риск; 'info': нейтральное информационное сообщение"
-  },
-  "AlertContent.asChild": {
-    "en": "If true, renders the text as a child component using `Slot`. Useful for compatibility with native elements or other components.",
-    "ru": "Если true, рендерит текст как дочерний компонент через `Slot`. Полезно для совместимости с нативными элементами или другими компонентами."
-  },
-  "AlertContent.ref": {
-    "en": "Ref to the underlying `<span>` or slotted element. Useful for measuring, focusing, or DOM manipulation.",
-    "ru": "Ref на нижележащий `<span>` или элемент в слоте. Полезен для измерений, фокуса или работы с DOM."
-  },
-  "AlertContent.textStyle": {
-    "en": "Text style from the theme: font size, line height, weight and letter spacing. Without it, the text inherits them from its parent.",
-    "ru": "Стиль текста из темы: размер, межстрочный интервал, насыщенность и трекинг. Без него текст наследует их от родителя."
-  },
-  "AlertIcon.children": {
+  "Alert.textStyle": {
+    "en": "Text style from the theme for the content of the alert: font size, line height, weight and letter spacing. `AlertIcon` takes its size from it and sits in the middle of its first line, so set the style of the first line, usually the title.",
+    "ru": "Стиль текста из темы для содержимого алерта: размер, межстрочный интервал, насыщенность и трекинг. `AlertIcon` берёт от него размер и стоит по центру его первой строки, поэтому задайте стиль первой строки, обычно заголовка."
+  },  "AlertIcon.children": {
     "en": "Icon content. Accepts: icons from `@vega-ui/icons`; custom inline SVG; third-party icon components (e.g. Lucide, Tabler)",
     "ru": "Содержимое иконки. Принимает: иконки из `@vega-ui/icons`; собственный встроенный SVG; компоненты иконок сторонних библиотек (например, Lucide, Tabler)"
   },
@@ -111,17 +98,10 @@
     "en": "Stroke thickness for SVG lines and shapes (in px or pt).",
     "ru": "Толщина обводки линий и фигур SVG (в px или pt)."
   },
-  "AlertTitle.asChild": {
-    "en": "If true, renders the text as a child component using `Slot`. Useful for compatibility with native elements or other components.",
-    "ru": "Если true, рендерит текст как дочерний компонент через `Slot`. Полезно для совместимости с нативными элементами или другими компонентами."
-  },
-  "AlertTitle.ref": {
-    "en": "Ref to the underlying `<span>` or slotted element. Useful for measuring, focusing, or DOM manipulation.",
-    "ru": "Ref на нижележащий `<span>` или элемент в слоте. Полезен для измерений, фокуса или работы с DOM."
-  },
-  "AlertTitle.textStyle": {
-    "en": "Text style from the theme: font size, line height, weight and letter spacing. Without it, the text inherits them from its parent.",
-    "ru": "Стиль текста из темы: размер, межстрочный интервал, насыщенность и трекинг. Без него текст наследует их от родителя."
+
+  "Alert.variant": {
+    "en": "Visual style of the alert. Determines background color, border, and icon style. 'success': Indicates a positive or successful action; 'error': Indicates an error or failure; 'warning': Indicates a caution or risk; 'info': Neutral informational message",
+    "ru": "Визуальный стиль алерта. Определяет цвет фона, рамку и стиль иконки. 'success': обозначает положительное или успешное действие; 'error': обозначает ошибку или сбой; 'warning': обозначает предупреждение или риск; 'info': нейтральное информационное сообщение"
   },
   "Avatar.ref": {
     "en": "Ref forwarded to the root `span` element of the avatar. Enables access to the DOM node, e.g., for focus or measurements.",

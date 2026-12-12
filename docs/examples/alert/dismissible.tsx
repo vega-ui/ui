@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react';
 import type { CSSProperties } from 'react';
-import { Alert, AlertContent, AlertIcon, AlertMain, AlertTitle, Button, Heading, Icon } from '@vega-ui/react';
+import { Alert, AlertContent, AlertIcon, Button, Heading, Icon, Text } from '@vega-ui/react';
 import { InfoIcon, XIcon } from '@vega-ui/icons';
 
 export default function Dismissible() {
@@ -18,10 +18,10 @@ export default function Dismissible() {
       {visible && (
         <Alert variant='info'>
           <AlertIcon><InfoIcon /></AlertIcon>
-          <AlertMain>
-            <AlertTitle>New invoice layout</AlertTitle>
-            <AlertContent>Invoices now group usage by project. Old invoices keep their original layout.</AlertContent>
-          </AlertMain>
+          <AlertContent>
+            <Text>New invoice layout</Text>
+            <Text textStyle='body-sm'>Invoices now group usage by project. Old invoices keep their original layout.</Text>
+          </AlertContent>
           <Button
             square
             aria-label='Dismiss'

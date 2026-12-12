@@ -3,8 +3,6 @@ import {
   Alert,
   AlertContent,
   AlertIcon,
-  AlertMain,
-  AlertTitle,
   Avatar,
   AvatarFallback,
   AvatarImage,
@@ -243,10 +241,10 @@ export default function AccountSettings() {
           {deleted && (
             <Alert variant='warning'>
               <AlertIcon><TriangleAlertIcon /></AlertIcon>
-              <AlertMain>
-                <AlertTitle>Deletion scheduled</AlertTitle>
-                <AlertContent>Your account will be deleted in 30 days. Sign in before then to cancel.</AlertContent>
-              </AlertMain>
+              <AlertContent>
+                <Text>Deletion scheduled</Text>
+                <Text textStyle='body-sm'>Your account will be deleted in 30 days. Sign in before then to cancel.</Text>
+              </AlertContent>
             </Alert>
           )}
           <Text textStyle='body' style={{ color: 'var(--label-secondary)' }}>

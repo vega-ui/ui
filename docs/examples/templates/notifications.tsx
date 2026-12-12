@@ -3,8 +3,6 @@ import {
   Alert,
   AlertContent,
   AlertIcon,
-  AlertMain,
-  AlertTitle,
   Avatar,
   AvatarFallback,
   Badge,
@@ -472,10 +470,10 @@ export default function Notifications() {
           {saved && (
               <Alert variant='success'>
                 <AlertIcon><CircleCheckIcon /></AlertIcon>
-                <AlertMain>
-                  <AlertTitle>Preferences saved</AlertTitle>
-                  <AlertContent>{pause === 'off' ? 'New notifications follow these settings right away.' : 'Saved. Email and push stay paused until the pause ends.'}</AlertContent>
-                </AlertMain>
+                <AlertContent>
+                  <Text>Preferences saved</Text>
+                  <Text textStyle='body-sm'>{pause === 'off' ? 'New notifications follow these settings right away.' : 'Saved. Email and push stay paused until the pause ends.'}</Text>
+                </AlertContent>
               </Alert>
             )}
           <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'flex-end', gap: 'var(--spacing-4)' }}>

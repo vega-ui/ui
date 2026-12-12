@@ -23,14 +23,13 @@ import {
   Alert,
   AlertContent,
   AlertIcon,
-  AlertMain,
-  AlertTitle,
   Button,
   Checkbox,
   CheckboxCheckedIcon,
   CheckboxIndicator,
   CheckboxInput,
   Label,
+  Text,
   TextField,
   TextFieldInput,
 } from '@vega-ui/react';
@@ -81,21 +80,21 @@ export default function SaveFeedback() {
       <div style={{ display: 'grid' }}>
         <div role='status'>
           {status === 'saved' && (
-            <Alert variant='success'>
+            <Alert textStyle='body-sm' variant='success'>
               <AlertIcon><CircleCheckIcon /></AlertIcon>
-              <AlertMain>
-                <AlertContent>Workspace renamed to “{savedName}”.</AlertContent>
-              </AlertMain>
+              <AlertContent>
+                <Text>Workspace renamed to “{savedName}”.</Text>
+              </AlertContent>
             </Alert>
           )}
         </div>
         {status === 'failed' && (
           <Alert variant='error' role='alert'>
             <AlertIcon><CircleAlertIcon /></AlertIcon>
-            <AlertMain>
-              <AlertTitle>Changes not saved</AlertTitle>
-              <AlertContent>We could not reach the server. Check your connection and save again.</AlertContent>
-            </AlertMain>
+            <AlertContent>
+              <Text>Changes not saved</Text>
+              <Text textStyle='body-sm'>We could not reach the server. Check your connection and save again.</Text>
+            </AlertContent>
           </Alert>
         )}
       </div>
@@ -124,7 +123,7 @@ Trade-offs:
 <!-- example: alert/domain-verification.tsx -->
 ```tsx
 import { useState } from 'react';
-import { Alert, AlertContent, AlertIcon, AlertMain, AlertTitle, Button, Text } from '@vega-ui/react';
+import { Alert, AlertContent, AlertIcon, Button, Text } from '@vega-ui/react';
 import { TriangleAlertIcon } from '@vega-ui/icons';
 
 const record = 'vega-site-verification=8c1f0b6e2d9a4f7b93e5c2a1d0f4e6b8a7c3d9e1f2b4a6c8d0e2f4a6b8c0d2e4';
@@ -145,9 +144,9 @@ export default function DomainVerification() {
   return (
     <Alert variant='warning' style={{ width: '100%', maxWidth: 560 }}>
       <AlertIcon><TriangleAlertIcon /></AlertIcon>
-      <AlertMain style={{ minWidth: 0, gap: 'var(--spacing-4)' }}>
-        <AlertTitle style={{ overflowWrap: 'anywhere' }}>Verify northwind-logistics-international.example.com</AlertTitle>
-        <AlertContent>Add this TXT record at your DNS provider. Changes can take up to 48 hours to apply.</AlertContent>
+      <AlertContent style={{ gap: 'var(--spacing-4)' }}>
+        <Text style={{ overflowWrap: 'anywhere' }}>Verify northwind-logistics-international.example.com</Text>
+        <Text textStyle='body-sm'>Add this TXT record at your DNS provider. Changes can take up to 48 hours to apply.</Text>
         <Text textStyle='caption' asChild>
           <code style={{ display: 'block', fontFamily: 'var(--code-font-family)', wordBreak: 'break-all', padding: 'var(--spacing-4) var(--spacing-6)', borderRadius: 'var(--radius-2)', background: 'var(--fills-tertiary)', color: 'var(--label-primary)' }}>{record}</code>
         </Text>
@@ -156,7 +155,7 @@ export default function DomainVerification() {
           <Button size='sm' variant='secondary' appearance='ghost' onClick={check}>Check again</Button>
           <Text textStyle='body-sm' role='status' style={{ color: 'var(--label-secondary)' }}>{message}</Text>
         </div>
-      </AlertMain>
+      </AlertContent>
     </Alert>
   );
 }
@@ -183,7 +182,7 @@ Trade-offs:
 ```tsx
 import { useRef, useState } from 'react';
 import type { CSSProperties } from 'react';
-import { Alert, AlertContent, AlertIcon, AlertMain, AlertTitle, Button, Heading, Icon } from '@vega-ui/react';
+import { Alert, AlertContent, AlertIcon, Button, Heading, Icon, Text } from '@vega-ui/react';
 import { InfoIcon, XIcon } from '@vega-ui/icons';
 
 export default function Dismissible() {
@@ -201,10 +200,10 @@ export default function Dismissible() {
       {visible && (
         <Alert variant='info'>
           <AlertIcon><InfoIcon /></AlertIcon>
-          <AlertMain>
-            <AlertTitle>New invoice layout</AlertTitle>
-            <AlertContent>Invoices now group usage by project. Old invoices keep their original layout.</AlertContent>
-          </AlertMain>
+          <AlertContent>
+            <Text>New invoice layout</Text>
+            <Text textStyle='body-sm'>Invoices now group usage by project. Old invoices keep their original layout.</Text>
+          </AlertContent>
           <Button
             square
             aria-label='Dismiss'

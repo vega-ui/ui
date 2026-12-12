@@ -1,9 +1,8 @@
 import { FormEvent, MouseEvent, useState } from 'react';
 import {
   Alert,
+  AlertContent,
   AlertIcon,
-  AlertMain,
-  AlertTitle,
   Button,
   HelperText,
   Label,
@@ -46,8 +45,8 @@ export default function ErrorSummary() {
       {messages.length > 0 && (
         <Alert variant='error' role='alert'>
           <AlertIcon><CircleAlertIcon /></AlertIcon>
-          <AlertMain>
-            <AlertTitle>Fix {messages.length === 1 ? 'one error' : `${messages.length} errors`} to continue</AlertTitle>
+          <AlertContent>
+            <Text>Fix {messages.length === 1 ? 'one error' : `${messages.length} errors`} to continue</Text>
             <ul style={{ margin: 0, paddingInlineStart: 'var(--spacing-9)' }}>
               {messages.map(([field, message]) => (
                 <li key={field}>
@@ -57,7 +56,7 @@ export default function ErrorSummary() {
                 </li>
               ))}
             </ul>
-          </AlertMain>
+          </AlertContent>
         </Alert>
       )}
       <div style={{ display: 'grid', gap: 'var(--spacing-8)' }}>

@@ -3,8 +3,6 @@ import {
   Alert,
   AlertContent,
   AlertIcon,
-  AlertMain,
-  AlertTitle,
   Badge,
   Button,
   CalendarContent,
@@ -203,10 +201,10 @@ export default function Booking() {
           {requested !== '' && (
             <Alert variant='success'>
               <AlertIcon><CircleCheckIcon /></AlertIcon>
-              <AlertMain>
-                <AlertTitle>Request sent</AlertTitle>
-                <AlertContent>{`Thanks, ${requested}. Marta usually replies within an hour.`}</AlertContent>
-              </AlertMain>
+              <AlertContent>
+                <Text>Request sent</Text>
+                <Text textStyle='body-sm'>{`Thanks, ${requested}. Marta usually replies within an hour.`}</Text>
+              </AlertContent>
             </Alert>
           )}
 

@@ -4,11 +4,11 @@
 
 ### Базовый: четыре варианта
 
-В каждом `AlertIcon` лежит иконка, подходящая варианту алерта: `AlertIcon` задаёт ей размер и цвет, а выбор иконки остаётся за вами. `appearance='surface'` добавляет рамку для сообщений, которым нужен больший вес, как у отклонённой карты. Эти алерты присутствуют на странице с самого начала, поэтому роль живой области им не нужна.
+В каждом алерте лежит `AlertIcon` с иконкой, подходящей его варианту: алерт задаёт ей цвет, а выбор иконки остаётся за вами. `appearance='surface'` добавляет рамку для сообщений, которым нужен больший вес, как у отклонённой карты. Эти алерты присутствуют на странице с самого начала, поэтому роль живой области им не нужна.
 
 <!-- example: alert/variants.tsx -->
 ```tsx
-import { Alert, AlertContent, AlertIcon, AlertMain, AlertTitle } from '@vega-ui/react';
+import { Alert, AlertContent, AlertIcon, Text } from '@vega-ui/react';
 import { CircleAlertIcon, CircleCheckIcon, InfoIcon, TriangleAlertIcon } from '@vega-ui/icons';
 
 export default function Variants() {
@@ -16,31 +16,31 @@ export default function Variants() {
     <div style={{ display: 'grid', gap: 'var(--spacing-6)', width: '100%', maxWidth: 560 }}>
       <Alert variant='info'>
         <AlertIcon><InfoIcon /></AlertIcon>
-        <AlertMain>
-          <AlertTitle>Scheduled maintenance</AlertTitle>
-          <AlertContent>The dashboard will be read-only on Sunday from 02:00 to 03:00 UTC.</AlertContent>
-        </AlertMain>
+        <AlertContent>
+          <Text>Scheduled maintenance</Text>
+          <Text textStyle='body-sm'>The dashboard will be read-only on Sunday from 02:00 to 03:00 UTC.</Text>
+        </AlertContent>
       </Alert>
       <Alert variant='success'>
         <AlertIcon><CircleCheckIcon /></AlertIcon>
-        <AlertMain>
-          <AlertTitle>Domain verified</AlertTitle>
-          <AlertContent>Emails from billing@northwind.io will now pass SPF and DKIM checks.</AlertContent>
-        </AlertMain>
+        <AlertContent>
+          <Text>Domain verified</Text>
+          <Text textStyle='body-sm'>Emails from billing@northwind.io will now pass SPF and DKIM checks.</Text>
+        </AlertContent>
       </Alert>
       <Alert variant='warning'>
         <AlertIcon><TriangleAlertIcon /></AlertIcon>
-        <AlertMain>
-          <AlertTitle>Storage almost full</AlertTitle>
-          <AlertContent>You have used 46.2 GB of 50 GB. Uploads stop when the limit is reached.</AlertContent>
-        </AlertMain>
+        <AlertContent>
+          <Text>Storage almost full</Text>
+          <Text textStyle='body-sm'>You have used 46.2 GB of 50 GB. Uploads stop when the limit is reached.</Text>
+        </AlertContent>
       </Alert>
       <Alert variant='error' appearance='surface'>
         <AlertIcon><CircleAlertIcon /></AlertIcon>
-        <AlertMain>
-          <AlertTitle>Card declined</AlertTitle>
-          <AlertContent>The payment for invoice INV-2048 was declined by the bank. Update the card to keep your plan.</AlertContent>
-        </AlertMain>
+        <AlertContent>
+          <Text>Card declined</Text>
+          <Text textStyle='body-sm'>The payment for invoice INV-2048 was declined by the bank. Update the card to keep your plan.</Text>
+        </AlertContent>
       </Alert>
     </div>
   );
@@ -58,7 +58,7 @@ export default function Variants() {
 ```tsx
 import { useRef, useState } from 'react';
 import type { CSSProperties } from 'react';
-import { Alert, AlertContent, AlertIcon, AlertMain, AlertTitle, Button, Heading, Icon } from '@vega-ui/react';
+import { Alert, AlertContent, AlertIcon, Button, Heading, Icon, Text } from '@vega-ui/react';
 import { InfoIcon, XIcon } from '@vega-ui/icons';
 
 export default function Dismissible() {
@@ -76,10 +76,10 @@ export default function Dismissible() {
       {visible && (
         <Alert variant='info'>
           <AlertIcon><InfoIcon /></AlertIcon>
-          <AlertMain>
-            <AlertTitle>New invoice layout</AlertTitle>
-            <AlertContent>Invoices now group usage by project. Old invoices keep their original layout.</AlertContent>
-          </AlertMain>
+          <AlertContent>
+            <Text>New invoice layout</Text>
+            <Text textStyle='body-sm'>Invoices now group usage by project. Old invoices keep their original layout.</Text>
+          </AlertContent>
           <Button
             square
             aria-label='Dismiss'
@@ -116,14 +116,13 @@ import {
   Alert,
   AlertContent,
   AlertIcon,
-  AlertMain,
-  AlertTitle,
   Button,
   Checkbox,
   CheckboxCheckedIcon,
   CheckboxIndicator,
   CheckboxInput,
   Label,
+  Text,
   TextField,
   TextFieldInput,
 } from '@vega-ui/react';
@@ -174,21 +173,21 @@ export default function SaveFeedback() {
       <div style={{ display: 'grid' }}>
         <div role='status'>
           {status === 'saved' && (
-            <Alert variant='success'>
+            <Alert textStyle='body-sm' variant='success'>
               <AlertIcon><CircleCheckIcon /></AlertIcon>
-              <AlertMain>
-                <AlertContent>Workspace renamed to “{savedName}”.</AlertContent>
-              </AlertMain>
+              <AlertContent>
+                <Text>Workspace renamed to “{savedName}”.</Text>
+              </AlertContent>
             </Alert>
           )}
         </div>
         {status === 'failed' && (
           <Alert variant='error' role='alert'>
             <AlertIcon><CircleAlertIcon /></AlertIcon>
-            <AlertMain>
-              <AlertTitle>Changes not saved</AlertTitle>
-              <AlertContent>We could not reach the server. Check your connection and save again.</AlertContent>
-            </AlertMain>
+            <AlertContent>
+              <Text>Changes not saved</Text>
+              <Text textStyle='body-sm'>We could not reach the server. Check your connection and save again.</Text>
+            </AlertContent>
           </Alert>
         )}
       </div>
@@ -211,8 +210,6 @@ import {
   Alert,
   AlertContent,
   AlertIcon,
-  AlertMain,
-  AlertTitle,
   Button,
   Dialog,
   DialogClose,
@@ -256,10 +253,10 @@ export default function DeleteDialog() {
         </Text>
         <Alert id='delete-project-warning' variant='warning'>
           <AlertIcon><TriangleAlertIcon /></AlertIcon>
-          <AlertMain>
-            <AlertTitle>3 services still use this project</AlertTitle>
-            <AlertContent>Billing API, Notifications and Search will stop receiving configuration updates.</AlertContent>
-          </AlertMain>
+          <AlertContent>
+            <Text>3 services still use this project</Text>
+            <Text textStyle='body-sm'>Billing API, Notifications and Search will stop receiving configuration updates.</Text>
+          </AlertContent>
         </Alert>
         <form method='dialog' style={{ display: 'flex', gap: 'var(--spacing-4)', justifyContent: 'flex-end', marginBlockStart: 'var(--spacing-12)' }}>
           <Button type='submit' variant='secondary' appearance='ghost'>Cancel</Button>
@@ -283,9 +280,8 @@ export default function DeleteDialog() {
 import { FormEvent, MouseEvent, useState } from 'react';
 import {
   Alert,
+  AlertContent,
   AlertIcon,
-  AlertMain,
-  AlertTitle,
   Button,
   HelperText,
   Label,
@@ -328,8 +324,8 @@ export default function ErrorSummary() {
       {messages.length > 0 && (
         <Alert variant='error' role='alert'>
           <AlertIcon><CircleAlertIcon /></AlertIcon>
-          <AlertMain>
-            <AlertTitle>Fix {messages.length === 1 ? 'one error' : `${messages.length} errors`} to continue</AlertTitle>
+          <AlertContent>
+            <Text>Fix {messages.length === 1 ? 'one error' : `${messages.length} errors`} to continue</Text>
             <ul style={{ margin: 0, paddingInlineStart: 'var(--spacing-9)' }}>
               {messages.map(([field, message]) => (
                 <li key={field}>
@@ -339,7 +335,7 @@ export default function ErrorSummary() {
                 </li>
               ))}
             </ul>
-          </AlertMain>
+          </AlertContent>
         </Alert>
       )}
       <div style={{ display: 'grid', gap: 'var(--spacing-8)' }}>
@@ -386,12 +382,12 @@ export default function ErrorSummary() {
 
 ### Пограничный случай: длинное неразрывное содержимое и действия
 
-В домене и TXT-записи нет пробелов, поэтому им нужен `overflow-wrap: anywhere`, а `AlertMain` — `min-width: 0`, чтобы текст не выходил за алерт. Действия находятся в `AlertMain` и сообщают о результате через область статуса.
+В домене и TXT-записи нет пробелов, поэтому им нужен `overflow-wrap: anywhere`, чтобы текст не выходил за алерт; `AlertContent` и так сжимается до ширины алерта. Действия находятся в `AlertContent` и сообщают о результате через область статуса.
 
 <!-- example: alert/domain-verification.tsx -->
 ```tsx
 import { useState } from 'react';
-import { Alert, AlertContent, AlertIcon, AlertMain, AlertTitle, Button, Text } from '@vega-ui/react';
+import { Alert, AlertContent, AlertIcon, Button, Text } from '@vega-ui/react';
 import { TriangleAlertIcon } from '@vega-ui/icons';
 
 const record = 'vega-site-verification=8c1f0b6e2d9a4f7b93e5c2a1d0f4e6b8a7c3d9e1f2b4a6c8d0e2f4a6b8c0d2e4';
@@ -412,9 +408,9 @@ export default function DomainVerification() {
   return (
     <Alert variant='warning' style={{ width: '100%', maxWidth: 560 }}>
       <AlertIcon><TriangleAlertIcon /></AlertIcon>
-      <AlertMain style={{ minWidth: 0, gap: 'var(--spacing-4)' }}>
-        <AlertTitle style={{ overflowWrap: 'anywhere' }}>Verify northwind-logistics-international.example.com</AlertTitle>
-        <AlertContent>Add this TXT record at your DNS provider. Changes can take up to 48 hours to apply.</AlertContent>
+      <AlertContent style={{ gap: 'var(--spacing-4)' }}>
+        <Text style={{ overflowWrap: 'anywhere' }}>Verify northwind-logistics-international.example.com</Text>
+        <Text textStyle='body-sm'>Add this TXT record at your DNS provider. Changes can take up to 48 hours to apply.</Text>
         <Text textStyle='caption' asChild>
           <code style={{ display: 'block', fontFamily: 'var(--code-font-family)', wordBreak: 'break-all', padding: 'var(--spacing-4) var(--spacing-6)', borderRadius: 'var(--radius-2)', background: 'var(--fills-tertiary)', color: 'var(--label-primary)' }}>{record}</code>
         </Text>
@@ -423,7 +419,7 @@ export default function DomainVerification() {
           <Button size='sm' variant='secondary' appearance='ghost' onClick={check}>Check again</Button>
           <Text textStyle='body-sm' role='status' style={{ color: 'var(--label-secondary)' }}>{message}</Text>
         </div>
-      </AlertMain>
+      </AlertContent>
     </Alert>
   );
 }

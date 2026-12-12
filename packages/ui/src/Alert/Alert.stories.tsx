@@ -2,7 +2,8 @@ import type { ReactElement } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Alert } from './Alert';
 import { CircleAlertIcon, CircleCheckIcon, InfoIcon, TriangleAlertIcon } from '@vega-ui/icons';
-import { AlertContent, AlertIcon, AlertMain, AlertTitle } from './components';
+import { AlertContent, AlertIcon } from './components';
+import { Text } from '../Text';
 import { AlertAppearance, AlertVariant } from './types';
 
 const variants: AlertVariant[] = ['info', 'error', 'success', 'warning'];
@@ -13,12 +14,6 @@ const glyphs: Record<AlertVariant, ReactElement> = { info: <InfoIcon />, error: 
 const meta = {
   title: 'Feedback/Alert',
   component: Alert,
-  subcomponents: {
-    AlertContent,
-    AlertTitle,
-    AlertIcon,
-    AlertMain,
-  },
   parameters: {
     layout: 'padded',
     design: {
@@ -39,10 +34,10 @@ const meta = {
   },
   args: {
     children: (
-      <AlertMain>
-        <AlertTitle>I'm a title</AlertTitle>
-        <AlertContent>I'm a content!</AlertContent>
-      </AlertMain>
+      <AlertContent>
+        <Text>I'm a title</Text>
+        <Text textStyle='body-sm'>I'm a content!</Text>
+      </AlertContent>
     ),
   },
 } satisfies Meta<typeof Alert>;
@@ -66,22 +61,22 @@ export const Matrix: Story = {
         [
           <Alert key={`${row.variant}-${row.appearance}-full`} {...row}>
             <AlertIcon>{glyphs[row.variant]}</AlertIcon>
-            <AlertMain>
-              <AlertTitle>{`${row.variant} / ${row.appearance}`}</AlertTitle>
-              <AlertContent>I'm a content!</AlertContent>
-            </AlertMain>
+            <AlertContent>
+              <Text>{`${row.variant} / ${row.appearance}`}</Text>
+              <Text textStyle='body-sm'>I'm a content!</Text>
+            </AlertContent>
           </Alert>,
           <Alert key={`${row.variant}-${row.appearance}-title`} {...row}>
             <AlertIcon>{glyphs[row.variant]}</AlertIcon>
-            <AlertMain>
-              <AlertTitle>{`${row.variant} / ${row.appearance} / title only`}</AlertTitle>
-            </AlertMain>
+            <AlertContent>
+              <Text>{`${row.variant} / ${row.appearance} / title only`}</Text>
+            </AlertContent>
           </Alert>,
           <Alert key={`${row.variant}-${row.appearance}-no-icon`} {...row}>
-            <AlertMain>
-              <AlertTitle>{`${row.variant} / ${row.appearance} / no icon`}</AlertTitle>
-              <AlertContent>I'm a content!</AlertContent>
-            </AlertMain>
+            <AlertContent>
+              <Text>{`${row.variant} / ${row.appearance} / no icon`}</Text>
+              <Text textStyle='body-sm'>I'm a content!</Text>
+            </AlertContent>
           </Alert>,
         ]
       ))}

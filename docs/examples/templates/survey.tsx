@@ -3,8 +3,6 @@ import {
   Alert,
   AlertContent,
   AlertIcon,
-  AlertMain,
-  AlertTitle,
   Button,
   Card,
   Checkbox,
@@ -197,10 +195,10 @@ export default function Survey() {
         {answers.email.trim() !== '' && (
           <Alert variant='success'>
             <AlertIcon><CircleCheckIcon /></AlertIcon>
-            <AlertMain>
-              <AlertTitle>We may reach out</AlertTitle>
-              <AlertContent style={{ overflowWrap: 'anywhere' }}>{`If we have questions, we’ll write to ${answers.email.trim()}.`}</AlertContent>
-            </AlertMain>
+            <AlertContent>
+              <Text>We may reach out</Text>
+              <Text textStyle='body-sm' style={{ overflowWrap: 'anywhere' }}>{`If we have questions, we’ll write to ${answers.email.trim()}.`}</Text>
+            </AlertContent>
           </Alert>
         )}
         <Button size='sm' variant='secondary' appearance='ghost' style={{ justifySelf: 'start' }} onClick={restart}>Start a new response</Button>

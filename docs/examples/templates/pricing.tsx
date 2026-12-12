@@ -9,8 +9,6 @@ import {
   Alert,
   AlertContent,
   AlertIcon,
-  AlertMain,
-  AlertTitle,
   Badge,
   Button,
   Card,
@@ -253,10 +251,10 @@ export default function Pricing() {
       {sent !== '' && (
         <Alert variant='success'>
           <AlertIcon><CircleCheckIcon /></AlertIcon>
-          <AlertMain>
-            <AlertTitle>Thanks, we’ll be in touch</AlertTitle>
-            <AlertContent style={{ overflowWrap: 'anywhere' }}>{`Our sales team will reply to ${sent} within one business day.`}</AlertContent>
-          </AlertMain>
+          <AlertContent>
+            <Text>Thanks, we’ll be in touch</Text>
+            <Text textStyle='body-sm' style={{ overflowWrap: 'anywhere' }}>{`Our sales team will reply to ${sent} within one business day.`}</Text>
+          </AlertContent>
         </Alert>
       )}
 

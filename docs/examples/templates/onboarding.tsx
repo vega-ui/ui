@@ -3,8 +3,6 @@ import {
   Alert,
   AlertContent,
   AlertIcon,
-  AlertMain,
-  AlertTitle,
   Button,
   Card,
   Checkbox,
@@ -143,12 +141,12 @@ export default function Onboarding() {
       <Card style={{ gap: 'var(--spacing-10)', width: '100%', maxWidth: 560, marginInline: 'auto' }}>
         <Alert variant='success'>
           <AlertIcon><CircleCheckIcon /></AlertIcon>
-          <AlertMain>
-            <AlertTitle>{`${workspace} is ready`}</AlertTitle>
-            <AlertContent>
+          <AlertContent>
+            <Text>{`${workspace} is ready`}</Text>
+            <Text textStyle='body-sm'>
               {inviteCount > 0 ? `We sent ${inviteCount} ${inviteCount === 1 ? 'invitation' : 'invitations'}. Your workspace lives at vega.app/${slug}.` : `Your workspace lives at vega.app/${slug}.`}
-            </AlertContent>
-          </AlertMain>
+            </Text>
+          </AlertContent>
         </Alert>
         <Button size='sm' variant='secondary' appearance='ghost' style={{ alignSelf: 'flex-start' }} onClick={restart}>Set up another workspace</Button>
       </Card>
