@@ -3123,6 +3123,10 @@
     "en": "Number of characters in the code. Defaults to `4`.",
     "ru": "Количество символов в коде. По умолчанию `4`."
   },
+  "PinField.minLength": {
+    "en": "Fewest characters of a code the form accepts, like `minLength` of a native input. A shorter code that is not empty makes the input invalid.",
+    "ru": "Наименьшее число символов кода, которое примет форма, как `minLength` у нативного инпута. Непустой код короче делает инпут невалидным."
+  },
   "PinField.onChangeValue": {
     "en": "Called with the code when it changes.",
     "ru": "Вызывается с кодом при его изменении."
