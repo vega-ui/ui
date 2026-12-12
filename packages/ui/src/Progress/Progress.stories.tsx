@@ -32,9 +32,6 @@ const meta = {
     max: {
       control: 'number',
     },
-    indeterminate: {
-      control: 'boolean',
-    },
   },
   args: {
     'aria-label': 'Upload progress',
@@ -62,9 +59,8 @@ export const Matrix: Story = {
           key={`${row.variant}-${row.size}-${indeterminate}`}
           {...row}
           aria-label={`${row.variant} / ${row.size}${indeterminate ? ' / indeterminate' : ''}`}
-          value={50}
+          value={indeterminate ? undefined : 50}
           max={100}
-          indeterminate={indeterminate}
         >
           <ProgressTrack />
         </Progress>

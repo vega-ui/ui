@@ -10,7 +10,6 @@ afterEach(cleanup);
 const TESTID_PROGRESS = 'progress';
 const TESTID_TRACK = 'track';
 
-const DEFAULT_MIN = 0;
 const DEFAULT_MAX = 100;
 
 const VALUE = 40;
@@ -27,12 +26,18 @@ const getProgress = (r: RenderResult) => r.getByTestId(TESTID_PROGRESS);
 
 describe('Progress', () => {
   describe('Critical User Paths', () => {
-    it('supports custom min/max', async () => {
-      const r = render(<ProgressTest min={10} max={200} value={VALUE} />);
+    it('supports a custom max', async () => {
+      const r = render(<ProgressTest max={200} value={VALUE} />);
+
+      await expect.element(getProgress(r)).toHaveAttribute('aria-valuemax', '200');
+    });
+
+    it('is indeterminate without a value, like a native progress', async () => {
+      const r = render(<ProgressTest />);
       const el = getProgress(r);
 
-      await expect.element(el).toHaveAttribute('aria-valuemin', '10');
-      await expect.element(el).toHaveAttribute('aria-valuemax', '200');
+      await expect.element(el).not.toHaveAttribute('aria-valuenow');
+      await expect.element(el).toHaveAttribute('data-indeterminate');
     });
   });
 
@@ -42,11 +47,24 @@ describe('Progress', () => {
       await expect.element(getProgress(r)).toHaveAttribute('aria-valuenow', '0');
     });
 
-    it('fills the track from min, not from zero', async () => {
-      const r = render(<ProgressTest min={50} max={150} value={100} style={{ width: 200 }} />);
-      const track = r.getByTestId(TESTID_TRACK);
+    it('reports the value clamped into 0 and max, like a native progress', async () => {
+      const r = render(
+        <>
+          <Progress aria-label='Above' value={150} />
+          <Progress aria-label='Below' value={-5} />
+        </>
+      );
 
-      await expect.poll(() => track.getBoundingClientRect().width).toBe(100);
+      await expect.element(r.getByRole('progressbar', { name: 'Above' })).toHaveAttribute('aria-valuenow', '100');
+      await expect.element(r.getByRole('progressbar', { name: 'Below' })).toHaveAttribute('aria-valuenow', '0');
+    });
+
+    it('falls back to the default max when max is not above 0, like a native progress', async () => {
+      const r = render(<ProgressTest max={0} value={5} />);
+      const el = getProgress(r);
+
+      await expect.element(el).toHaveAttribute('aria-valuemax', '100');
+      await expect.element(el).toHaveAttribute('aria-valuenow', '5');
     });
   });
 
@@ -61,14 +79,9 @@ describe('Progress', () => {
       it('sets default aria range attributes', async () => {
         const el = getProgress(r);
 
-        await expect.element(el).toHaveAttribute('aria-valuemin', String(DEFAULT_MIN));
+        await expect.element(el).toHaveAttribute('aria-valuemin', '0');
         await expect.element(el).toHaveAttribute('aria-valuemax', String(DEFAULT_MAX));
       });
-    });
-
-    it('leaves out aria-valuenow while indeterminate, even with a value', async () => {
-      const r = render(<ProgressTest value={VALUE} indeterminate />);
-      await expect.element(getProgress(r)).not.toHaveAttribute('aria-valuenow');
     });
   });
 });

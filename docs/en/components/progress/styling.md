@@ -10,7 +10,6 @@
 | --- | --- | --- |
 | `--progress-height` | `Progress`, `ProgressTrack` | Bar thickness. |
 | `--progress-value` | `ProgressTrack` | Current value. |
-| `--progress-min` | `ProgressTrack` | Minimum range. |
 | `--progress-max` | `ProgressTrack` | Maximum range. |
 | `--progress-track-color` | `ProgressTrack` | Fill color. |
 | `--progress-br-ratio` | `Progress` | Radius ratio of the bar. |
@@ -27,7 +26,7 @@
 
 - `size` changes bar height.
 - `variant` changes track color.
-- `indeterminate` switches width and animation behavior.
+- A missing `value` switches width and animation behavior through `data-indeterminate`.
 
 ## Examples
 

@@ -389,7 +389,7 @@ export default function FailedProgressFlowWithStoppedCompletion() {
 
 ### Edge: unknown duration, then a known total
 
-While the file is being read, the total is unknown, so the bar is `indeterminate` and has no `value`. As soon as the row count is known, the same bar switches to a determinate value with `max` equal to that count.
+While the file is being read, the total is unknown, so the bar has no `value` and is indeterminate. As soon as the row count is known, the same bar switches to a determinate value with `max` equal to that count.
 
 <!-- example: progress/indeterminate-progress.tsx -->
 ```tsx
@@ -443,7 +443,6 @@ export default function IndeterminateProgress() {
       <div style={{ display: 'grid', gap: 'var(--spacing-3)' }}>
         <Text id={labelId} size={2} style={{ fontVariantNumeric: 'tabular-nums' }}>{status}</Text>
         <Progress
-          indeterminate={preparing}
           value={preparing ? undefined : imported}
           max={preparing ? undefined : Math.max(total, 1)}
           aria-valuetext={preparing ? 'Reading file' : `${imported} of ${total} contacts`}
