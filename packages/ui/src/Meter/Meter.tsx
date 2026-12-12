@@ -1,6 +1,6 @@
 import { CSSProperties, FC, HTMLAttributes } from 'react';
 
-import { csx } from '@vega-ui/utils';
+import { clamp, csx } from '@vega-ui/utils';
 import { getMeterState } from './helpers';
 import { MeterSize, MeterVariant } from './types';
 import styles from './style.module.css'
@@ -30,10 +30,10 @@ export interface MeterProps extends HTMLAttributes<HTMLDivElement> {
   min?: number
 
   /**
-   * The current numeric value displayed by the meter.
-   * Required. Clamped between `min` and `max`.
+   * The current numeric value displayed by the meter, clamped between `min`
+   * and `max`. Defaults to `0`, like a native `<meter>`.
    */
-  value: number
+  value?: number
 
   /**
    * The "optimal" value for the meter.
@@ -61,7 +61,7 @@ export const Meter: FC<MeterProps> = ({
   variant = 'primary',
   min = 0,
   max = 1,
-  value,
+  value = 0,
   optimum,
   low,
   high,
@@ -69,14 +69,15 @@ export const Meter: FC<MeterProps> = ({
   ...props
 }) => {
   const state = getMeterState({ value, optimum, low, high, min, max })
+  const top = Math.max(min, max)
   const mergedStyle = { ...style, '--meter-value': value, '--meter-min': min, '--meter-max': max } as CSSProperties
 
   return (
     <div
       role='meter'
       data-state={state}
-      aria-valuenow={value}
-      aria-valuemax={max}
+      aria-valuenow={clamp(min, value, top)}
+      aria-valuemax={top}
       aria-valuemin={min}
       className={csx(styles.meter, className)}
       style={mergedStyle}

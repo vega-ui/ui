@@ -2516,8 +2516,8 @@
     "ru": "Визуальный размер индикатора. Обычно соответствует предопределённым токенам размера дизайн-системы."
   },
   "Meter.value": {
-    "en": "The current numeric value displayed by the meter. Required. Clamped between `min` and `max`.",
-    "ru": "Текущее числовое значение индикатора. Обязательно. Ограничивается диапазоном от `min` до `max`."
+    "en": "The current numeric value displayed by the meter, clamped between `min` and `max`. Defaults to `0`, like a native `<meter>`.",
+    "ru": "Текущее числовое значение индикатора, ограниченное `min` и `max`. По умолчанию `0`, как у нативного `<meter>`."
   },
   "Meter.variant": {
     "en": "Visual variant of the meter (e.g., for styling themes).",
