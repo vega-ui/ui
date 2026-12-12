@@ -9,10 +9,6 @@
     margin: 0;
 }
 
-.fieldset .sublegend {
-    color: var(--label-secondary);
-}
-
 .fieldset:where([data-appearance='outlined']) {
     border-color: var(--border-color);
     border-style: solid;

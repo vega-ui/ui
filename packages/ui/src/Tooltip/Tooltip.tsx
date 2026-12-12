@@ -2,7 +2,7 @@
 
 import { FC, ReactNode, useEffect, useId, useState } from 'react';
 import { createInput } from '@vega-ui/core';
-import { useSnapshot, useWidget, widgetEnvironment } from '../internals/widget';
+import { useSnapshot, useWidget } from '../internals/widget';
 import { TooltipProvider } from './contexts';
 import { tooltipWarmUp } from './helpers';
 import { isRendered, REPLACE_TOOLTIP, TooltipGroup, tooltipWidget } from '@vega-ui/widgets/tooltip';
@@ -78,7 +78,7 @@ export const Tooltip: FC<TooltipProps> = ({
   const id = useId();
   const [content, setContent] = useState<HTMLElement | null>(null);
   const group = givenGroup ?? tooltipWarmUp;
-  const handle = useWidget(tooltipWidget, { delayOpen, delayClose, group, open: controlledOpen, defaultOpen, onChangeOpen }, widgetEnvironment);
+  const handle = useWidget(tooltipWidget, { delayOpen, delayClose, group, open: controlledOpen, defaultOpen, onChangeOpen });
   const rendered = useSnapshot(handle, isRendered);
 
   useEffect(() => {

@@ -3,7 +3,7 @@ import { FC, HTMLAttributes, ReactElement } from 'react';
 import { AccordionItemProps } from './components';
 import { csx } from '@vega-ui/utils';
 import style from './style.module.css'
-import { useWidget, widgetEnvironment } from '../internals/widget';
+import { useWidget } from '../internals/widget';
 import { AccordionProvider } from './contexts';
 import { AccordionEntry, accordionWidget } from '@vega-ui/widgets/accordion';
 import { AccordionSize } from './types';
@@ -67,7 +67,7 @@ export const Accordion: FC<AccordionProps> = ({
     expanded,
     defaultExpanded,
     onChangeExpanded: (next: readonly string[]) => onChangeExpanded?.([...next]),
-  }), widgetEnvironment)
+  }))
 
   return (
     <AccordionProvider handle={handle} size={size} multiple={multiple}>

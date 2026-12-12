@@ -1,6 +1,6 @@
 'use client';
 import { FC, ReactNode, useId } from 'react';
-import { useWidget, widgetEnvironment } from '../internals/widget';
+import { useWidget } from '../internals/widget';
 import { anchorNameOf, Placement } from '../internals/anchor';
 import { MenuEntry, menuWidget } from '@vega-ui/widgets/menu';
 import { MenuProvider } from './contexts';
@@ -47,7 +47,7 @@ export const Menu: FC<MenuProps> = ({
   size = 'md',
   children,
 }) => {
-  const handle = useWidget(menuWidget, (items: readonly MenuEntry[]) => ({ items, open, defaultOpen, onChangeOpen }), widgetEnvironment)
+  const handle = useWidget(menuWidget, (items: readonly MenuEntry[]) => ({ items, open, defaultOpen, onChangeOpen }))
   const anchorName = anchorNameOf(useId())
   const [side, align = 'center'] = placement.split('-')
 

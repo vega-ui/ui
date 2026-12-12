@@ -323,5 +323,3 @@ export const createPeriodPicker = (rules: PeriodRules) => {
     emptyOptions: periodOptions(),
   }
 }
-
-export type PeriodPicker = ReturnType<typeof createPeriodPicker>

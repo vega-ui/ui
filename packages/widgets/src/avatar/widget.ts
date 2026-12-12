@@ -6,7 +6,7 @@ export enum ImageStatus {
   LOADED = 'loaded'
 }
 
-export const avatarImageShape = state({
+const avatarImageShape = state({
   options: { src: undefined as string | undefined, fallbackSrc: undefined as string | undefined },
   owns: {},
   follows: ['src'],

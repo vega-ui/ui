@@ -1,7 +1,7 @@
 .input {
     box-sizing: border-box;
     padding: 0;
-    font-family: var(--default-font-family);
+    font-family: var(--font-family);
     padding-inline: var(--spacing-10);
     border-radius: inherit;
     background: none;

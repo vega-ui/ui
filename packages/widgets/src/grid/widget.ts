@@ -611,5 +611,3 @@ export const createGrid = <Key extends GridKey = GridKey>() => {
 
   return { ...defineWidget({ state: shape, step: steps, output: logic.output, invariants }), ...view, emptyOptions: gridOptions<Key>() }
 }
-
-export type GridSnapshot<Key extends GridKey = GridKey> = ReturnType<typeof createGrid<Key>>['shape']['__snapshot']

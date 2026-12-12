@@ -24,7 +24,7 @@ import {
 } from '@vega-ui/core'
 import { activeIdOf, announcing, emptyOf, entries, filling, HIDDEN, ListboxEntry, ListboxSelected, optionInvariants, optionPart, passingFocus, selectedKeys, valuesOf } from './items'
 
-export const listboxShape = state({
+const listboxShape = state({
   options: { items: [] as readonly ListboxEntry[], mode: 'single' as SelectionMode, disabled: false, typeahead: true },
   owns: { value: controlled(null as ListboxSelected), active: controlled(null as string | null) },
   internal: { anchor: internal(null as string | null), typed: internal('') },

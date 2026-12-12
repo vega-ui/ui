@@ -1,4 +1,4 @@
-import { useWidget, widgetEnvironment } from '../../internals/widget';
+import { useWidget } from '../../internals/widget';
 import { useColorPickerContext } from '../contexts';
 import { ColorInputSpace, colorWidget } from '@vega-ui/widgets/color';
 
@@ -47,7 +47,7 @@ export interface ColorPickerHandleOptions {
  */
 export const useColorPickerHandle = ({ value, defaultValue = '#000000', onChangeValue, alpha = false, colorSpace = 'limited-srgb' }: ColorPickerHandleOptions) => {
   const picker = useColorPickerContext()
-  const own = useWidget(colorWidget, { alpha, colorSpace, value, defaultValue, onChangeValue, onCommitValue: undefined }, widgetEnvironment)
+  const own = useWidget(colorWidget, { alpha, colorSpace, value, defaultValue, onChangeValue, onCommitValue: undefined })
 
   return picker?.handle ?? own
 }

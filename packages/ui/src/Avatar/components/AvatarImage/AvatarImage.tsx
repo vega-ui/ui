@@ -1,6 +1,6 @@
 import { FC, ImgHTMLAttributes, Ref } from 'react';
 import { useMergeRefs } from '@vega-ui/hooks';
-import { useOutput, useWidget, widgetEnvironment } from '../../../internals/widget';
+import { useOutput, useWidget } from '../../../internals/widget';
 import style from './style.module.css';
 import { csx } from '@vega-ui/utils';
 import { avatarImageWidget } from '@vega-ui/widgets/avatar';
@@ -30,7 +30,7 @@ export const AvatarImage: FC<AvatarImageProps> = ({
   className,
   ...props
 }) => {
-  const handle = useWidget(avatarImageWidget, { src, fallbackSrc }, widgetEnvironment)
+  const handle = useWidget(avatarImageWidget, { src, fallbackSrc })
   const attrs = useOutput(handle, avatarImageWidget.output.root)
   const mergedRef = useMergeRefs([handle.root, ref])
 

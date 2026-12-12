@@ -2,7 +2,7 @@
 
 ## Overview
 
-`TabsList` draws a line under the selected tab; a vertical list also draws a rail along its start edge, and the line sits on it; `--tabs-separator-color: transparent` removes the rail. The selected tab is a CSS anchor (`anchor-name: --tabs-selected`), and the line is a `::after` pseudo-element of `TabsList` that follows it with CSS anchor positioning — no JS measurement. In Chromium and Safari the line slides between tabs; Firefox moves it without the animation. Hovering a tab that is not selected shows a muted line under it. Browsers without anchor positioning draw the line under the selected tab itself, without the movement.
+`TabsList` draws a line under the selected tab; a vertical list also draws a rail along its start edge, and the line sits on it; `--tabs-separator-color: transparent` removes the rail. The selected tab is a CSS anchor (`anchor-name: --tabs-selected`), and the line is a `::after` pseudo-element of `TabsList` that follows it with CSS anchor positioning — no JS measurement. In Chromium and Safari the line slides between tabs; Firefox moves it without the animation. Hovering a tab that is not selected shows a muted line under it.
 
 ## Public CSS Variables
 

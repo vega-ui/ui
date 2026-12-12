@@ -1,7 +1,7 @@
 'use client';
 import { FC, HTMLAttributes, Ref } from 'react';
 import { csx } from '@vega-ui/utils';
-import { useWidget, widgetEnvironment } from '../internals/widget';
+import { useWidget } from '../internals/widget';
 import { TabsActivation, TabsEntry, TabsOrientation, tabsWidget } from '@vega-ui/widgets/tabs';
 import { TabsProvider } from './contexts';
 import { TabsSize, TabsVariant } from './types';
@@ -71,7 +71,7 @@ export const Tabs: FC<TabsProps> = ({
     onChangeValue: (next: string | null) => {
       if (next !== null) onChangeValue?.(next)
     },
-  }), widgetEnvironment)
+  }))
 
   return (
     <TabsProvider handle={handle} size={size}>

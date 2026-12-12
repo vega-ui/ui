@@ -1,6 +1,6 @@
 import { FC } from 'react';
 import { PhoneCountry, PhoneNumbering, phoneNumbering } from '@vega-ui/i18n';
-import { useWidget, widgetEnvironment } from '../internals/widget';
+import { useWidget } from '../internals/widget';
 import { TextField, TextFieldProps } from '../TextField';
 import { PhoneFieldProvider } from './contexts';
 import { phoneFieldWidget } from '@vega-ui/widgets/phone-field';
@@ -86,7 +86,7 @@ export const PhoneField: FC<PhoneFieldProps> = ({
     country,
     defaultCountry,
     onChangeCountry,
-  }, widgetEnvironment)
+  })
 
   return (
     <PhoneFieldProvider handle={handle} disabled={disabled}>

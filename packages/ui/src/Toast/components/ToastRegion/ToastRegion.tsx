@@ -6,7 +6,7 @@ import { useMergeRefs } from '@vega-ui/hooks';
 import { csx } from '@vega-ui/utils';
 import { stayOnTop } from '@vega-ui/core';
 import { QueuedToast, renderedOf, SwipeDirection, ToastPlacement, ToastQueue, toastRegionWidget } from '@vega-ui/widgets/toast';
-import { useOutput, useSnapshot, useWidget, widgetEnvironment } from '../../../internals/widget';
+import { useOutput, useSnapshot, useWidget } from '../../../internals/widget';
 import { ToastItemProvider, ToastRegionProvider } from '../../contexts';
 import style from './style.module.css';
 
@@ -59,7 +59,7 @@ export const ToastRegion = <Content,>({
   ...props
 }: ToastRegionProps<Content>) => {
   const toasts = useSyncExternalStore(queue.subscribe, () => queue.toasts, () => NONE)
-  const handle = useWidget(toastRegionWidget, { toasts, limit, placement, swipeDirections, onClose: queue.close }, widgetEnvironment)
+  const handle = useWidget(toastRegionWidget, { toasts, limit, placement, swipeDirections, onClose: queue.close })
   const attrs = useOutput(handle, toastRegionWidget.output.root)
   const rendered = useSnapshot(handle, renderedOf)
   const [container, setContainer] = useState<HTMLElement | null>(null)

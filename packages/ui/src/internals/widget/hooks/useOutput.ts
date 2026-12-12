@@ -3,11 +3,11 @@ import { AnyShape, KeyOf, Part, SnapshotOf } from '@vega-ui/core'
 import { WidgetHandle } from './useWidget'
 import { useStable } from './useStable'
 
-export interface Subscribable {
+interface Subscribable {
   subscribe(listener: () => void): () => void
 }
 
-export const useSubscribed = <Value>(source: Subscribable, read: () => Value): Value => {
+const useSubscribed = <Value>(source: Subscribable, read: () => Value): Value => {
   const [, rerender] = useReducer((count: number) => count + 1, 0)
   const value = read()
   const shown = useRef(value)

@@ -2,7 +2,7 @@
 
 import { FC } from 'react';
 import { useMergeRefs } from '@vega-ui/hooks';
-import { useWidget, widgetEnvironment } from '../internals/widget';
+import { useWidget } from '../internals/widget';
 import { TextField, TextFieldProps } from '../TextField';
 import { PasswordFieldProvider } from './contexts';
 import { passwordFieldWidget } from '@vega-ui/widgets/password-field';
@@ -42,7 +42,7 @@ export const PasswordField: FC<PasswordFieldProps> = ({
   children,
   ...props
 }) => {
-  const handle = useWidget(passwordFieldWidget, { shown: controlledShown, defaultShown, onChangeShown }, widgetEnvironment)
+  const handle = useWidget(passwordFieldWidget, { shown: controlledShown, defaultShown, onChangeShown })
   const mergedRef = useMergeRefs([handle.root, ref])
 
   return (

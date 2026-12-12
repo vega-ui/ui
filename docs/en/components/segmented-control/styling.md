@@ -17,7 +17,6 @@
 | `--item-background-color` | `SegmentedControlItem` | Item background. |
 | `--item-background-color-hover` | `SegmentedControlItem` | Item background on hover. |
 | `--item-background-color-active` | `SegmentedControlItem` | Item background while pressed. |
-| `--item-indicator-color` | `SegmentedControlItem` | Background of the selected item. |
 
 ## Part-Level Variables
 

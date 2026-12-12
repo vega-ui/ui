@@ -1,7 +1,7 @@
 import { Ref, useMemo } from 'react'
 import { createInput } from '@vega-ui/core'
 import { useMergeRefs } from '@vega-ui/hooks'
-import { useWidget, widgetEnvironment } from '../../internals/widget'
+import { useWidget } from '../../internals/widget'
 import { MEASURE_SNAP, SNAP_INDEX, SNAP_NEXT, SNAP_PREVIOUS, SNAP_TO, type SnapPages, type SnapScrollerEntry, type SnapScrollerOrientation, snapScrollerWidget } from '@vega-ui/widgets/snap-scroller'
 
 export interface UseSnapScrollerOptions {
@@ -44,7 +44,7 @@ export const useSnapScroller = ({
     onSnapChanging: (key: number) => report(onScrollSnapChanging, key),
     onSnapChange: (key: number) => report(onScrollSnapChange, key),
     onOffset,
-  }), widgetEnvironment)
+  }))
   const mergedRef = useMergeRefs([handle.root, ref])
 
   const api = useMemo(() => ({

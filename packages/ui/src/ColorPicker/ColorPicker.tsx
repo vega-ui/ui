@@ -2,7 +2,7 @@
 
 import { FC, PropsWithChildren } from 'react';
 import { ColorPickerProvider } from './contexts';
-import { useWidget, widgetEnvironment } from '../internals/widget';
+import { useWidget } from '../internals/widget';
 import { ColorInputSpace, colorWidget } from '@vega-ui/widgets/color';
 
 export interface ColorPickerProps {
@@ -62,7 +62,7 @@ export const ColorPicker: FC<PropsWithChildren<ColorPickerProps>> = ({
   colorSpace = 'limited-srgb',
   children,
 }) => {
-  const handle = useWidget(colorWidget, { alpha, colorSpace, value, defaultValue, onChangeValue, onCommitValue: undefined }, widgetEnvironment)
+  const handle = useWidget(colorWidget, { alpha, colorSpace, value, defaultValue, onChangeValue, onCommitValue: undefined })
 
   return <ColorPickerProvider handle={handle}>{children}</ColorPickerProvider>
 }

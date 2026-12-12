@@ -1,4 +1,4 @@
-import { act, Action, browser, command, defineWidget, focus, handled, internal, keep, key, layout, lifecycle, listening, matching, measure, Measured, Point, pointer, Result, ROOT, source, state, Step } from '@vega-ui/core'
+import { act, Action, browser, defineWidget, focus, handled, internal, keep, key, layout, lifecycle, listening, matching, measure, Measured, Point, pointer, Result, ROOT, source, state, Step } from '@vega-ui/core'
 import { projectMomentum, rubberBand } from '@vega-ui/utils'
 import { dragIntentOf, getReleaseDuration, Sample, velocityOf, withSample } from '../drag'
 import { QueuedToast } from './queue'
@@ -6,8 +6,6 @@ import { QueuedToast } from './queue'
 export type SwipeDirection = 'up' | 'down' | 'left' | 'right'
 
 export type ToastPlacement = 'top-start' | 'top' | 'top-end' | 'bottom-start' | 'bottom' | 'bottom-end'
-
-export const CLOSE_TOAST = command<{ readonly key: string }>()('closeToast')
 
 export const CLOSE = 'close'
 
@@ -219,12 +217,6 @@ const timing: Step<ToastRegionSnapshot> = (state, input) => {
   if (input.type !== 'timer' || !input.name.startsWith(TIMER)) return undefined
 
   return close(state, input.name.slice(TIMER.length)) ?? keep(state)
-}
-
-const closing: Step<ToastRegionSnapshot> = (state, input) => {
-  if (!input.is(CLOSE_TOAST) || typeof input.key !== 'string') return undefined
-
-  return close(state, input.key) ?? keep(state)
 }
 
 const pressingClose = listening<ToastRegionSnapshot>([pointer.press], (state, input) => {
@@ -443,7 +435,7 @@ const renderToast = ([index, open, offset, height, frontHeight, axis, swipeOffse
 export const toastRegionWidget = defineWidget({
   state: toastRegionShape,
 
-  step: [following, measuring, settling, timing, closing, pressingClose, dismissing, hovering, focusing, attending, pressing, dragging, releasing].map(pausing),
+  step: [following, measuring, settling, timing, pressingClose, dismissing, hovering, focusing, attending, pressing, dragging, releasing].map(pausing),
 
   output: {
     root: toastRegionShape.part(

@@ -1,7 +1,7 @@
 import { PropsWithChildren, Ref, useCallback, useImperativeHandle, useState } from 'react';
 import { createInput } from '@vega-ui/core';
 import { useMergeRefs } from '@vega-ui/hooks';
-import { useOutput, useWidget, useSnapshot, widgetEnvironment } from '../internals/widget';
+import { useOutput, useWidget, useSnapshot } from '../internals/widget';
 import { csx } from '@vega-ui/utils';
 import { CalendarSystem, getCalendarYearStart, gregorianCalendar } from '@vega-ui/i18n';
 import { GridKeys, GridItemSize, GridItemVariant, GridProps, GridApiRef, type GridSelection } from '../Grid';
@@ -188,7 +188,7 @@ export const YearPicker = <SelectionMode extends GridSelection = 'single'>({
     today,
     autoFocus,
     period,
-  }), widgetEnvironment)
+  }))
 
   useImperativeHandle(apiRef, () => ({ focus: (date?: string) => void handle.send(createInput(FOCUS, { key: date })) }), [handle])
 

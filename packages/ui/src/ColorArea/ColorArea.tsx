@@ -4,7 +4,7 @@ import { FC, HTMLAttributes, MouseEvent, Ref, useId, useMemo } from 'react';
 import { createInput } from '@vega-ui/core';
 import { useMergeRefs } from '@vega-ui/hooks';
 import { csx } from '@vega-ui/utils';
-import { useOutput, useSnapshot, useWidget, widgetEnvironment } from '../internals/widget';
+import { useOutput, useSnapshot, useWidget } from '../internals/widget';
 import { ColorPickerHandleOptions, useColorPickerHandle } from '../ColorPicker/hooks';
 import { colorChannelValueOf, colorWidget, SET_COLOR_CHANNELS } from '@vega-ui/widgets/color';
 import { colorAreaWidget } from '@vega-ui/widgets/color-area';
@@ -58,7 +58,7 @@ export const ColorArea: FC<ColorAreaProps> = ({
   }
 
   const point = useMemo(() => [saturation, brightness] as const, [saturation, brightness])
-  const handle = useWidget(colorAreaWidget, { value: point, onChangeValue: change }, widgetEnvironment)
+  const handle = useWidget(colorAreaWidget, { value: point, onChangeValue: change })
   const attrs = useOutput(handle, colorAreaWidget.output.root)
   const mergedRef = useMergeRefs([handle.root, color.rootAt(useId()), ref])
 

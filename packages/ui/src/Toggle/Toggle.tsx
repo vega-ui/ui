@@ -3,7 +3,7 @@ import { FC } from 'react';
 import { useMergeRefs } from '@vega-ui/hooks';
 import { csx } from '@vega-ui/utils';
 import { toggleWidget } from '@vega-ui/widgets/toggle';
-import { useOutput, useWidget, widgetEnvironment } from '../internals/widget';
+import { useOutput, useWidget } from '../internals/widget';
 import { Button, ButtonProps, ButtonShape } from '../Button';
 import { Slot } from '../Slot';
 import style from './style.module.css';
@@ -46,7 +46,7 @@ export const Toggle: FC<ToggleProps & ButtonShape> = ({
   className,
   ...props
 }) => {
-  const handle = useWidget(toggleWidget, { pressed, defaultPressed, onChangePressed }, widgetEnvironment)
+  const handle = useWidget(toggleWidget, { pressed, defaultPressed, onChangePressed })
   const attrs = useOutput(handle, toggleWidget.output.root)
   const toggleRef = useMergeRefs([handle.root, ref])
 

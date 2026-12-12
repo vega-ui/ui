@@ -16,7 +16,7 @@
     gap: var(--spacing-8);
     box-sizing: border-box;
     border: 1px solid var(--badge-border-color);
-    font-family: var(--default-font-family);
+    font-family: var(--font-family);
 
     background-color: var(--badge-background-color);
     color: var(--badge-color);

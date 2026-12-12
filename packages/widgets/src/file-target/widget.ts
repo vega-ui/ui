@@ -1,7 +1,7 @@
 import { act, clipboard, defineWidget, fileDrag, handled, internal, keep, listening, ROOT, state } from '@vega-ui/core'
 import { acceptsFile, rejectsDraggedTypes } from './accept'
 
-export const fileTargetShape = state({
+const fileTargetShape = state({
   options: {
     accept: '' as string,
     multiple: false as boolean,

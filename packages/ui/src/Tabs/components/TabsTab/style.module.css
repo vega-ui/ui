@@ -11,7 +11,7 @@
     border: none;
     border-radius: var(--radius-1);
     background-color: transparent;
-    font-family: var(--default-font-family);
+    font-family: var(--font-family);
     font-size: var(--font-size-3);
     font-weight: 400;
     white-space: nowrap;
@@ -78,12 +78,6 @@
 .tab:disabled {
     cursor: not-allowed;
     opacity: var(--disabled-opacity);
-}
-
-@supports not (anchor-name: --tabs-selected) {
-    .tab:where([aria-selected='true'])::after {
-        background-color: var(--tabs-indicator-color, var(--label-primary));
-    }
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -4,7 +4,7 @@ import { HTMLAttributes, Ref, useId, useState } from 'react';
 import { csx } from '@vega-ui/utils';
 import styles from './style.module.css';
 import { useMergeRefs } from '@vega-ui/hooks';
-import { useSnapshot, useWidget, widgetEnvironment } from '../internals/widget';
+import { useSnapshot, useWidget } from '../internals/widget';
 import { anchorNameOf } from '../internals/anchor';
 import { ListboxEntry, ListboxSelected } from '@vega-ui/widgets/listbox'
 import { ListboxProvider } from '../Listbox/contexts';
@@ -133,7 +133,7 @@ export const Select = <Value extends string | number, Multiple extends boolean =
     open: openProp,
     defaultOpen,
     onChangeOpen,
-  }), widgetEnvironment)
+  }))
   const selected = useSnapshot(handle, readValue)
   const open = useSnapshot(handle, isShown)
   const mergedRef = useMergeRefs([handle.root, ref])

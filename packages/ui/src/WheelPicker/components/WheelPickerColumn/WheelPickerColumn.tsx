@@ -6,7 +6,7 @@ import { useMergeRefs } from '@vega-ui/hooks';
 import { csx } from '@vega-ui/utils';
 import { getInitialIndex, getRowCount, SETTLE, WheelPickerEntry, WheelPickerValue, wheelPickerWidget } from '@vega-ui/widgets/wheel-picker';
 import { SnapScroller } from '../../../SnapScroller';
-import { useOutput, useWidget, widgetEnvironment } from '../../../internals/widget';
+import { useOutput, useWidget } from '../../../internals/widget';
 import { useWheelPickerContext, WheelPickerColumnProvider, WheelPickerOptionProvider } from '../../contexts';
 import { getOptionElements, getOptionLabel, supportsScrollTimeline } from '../../helpers';
 import { WheelPickerOptionProps } from '../WheelPickerOption';
@@ -91,7 +91,7 @@ export const WheelPickerColumn = <Value extends string | number>({
     value,
     defaultValue,
     onChangeValue: onChangeValue as ((value: WheelPickerValue | null) => void) | undefined,
-  }, widgetEnvironment)
+  })
   const attrs = useOutput(handle, wheelPickerWidget.output.root)
   const element = useRef<HTMLDivElement>(null)
   const columnRef = useMergeRefs([handle.root, element, ref])

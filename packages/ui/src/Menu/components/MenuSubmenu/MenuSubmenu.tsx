@@ -1,7 +1,7 @@
 'use client';
 import { FC, ReactNode, useId } from 'react';
 import { MenuEntry, submenuWidget } from '@vega-ui/widgets/menu';
-import { useWidget, widgetEnvironment } from '../../../internals/widget';
+import { useWidget } from '../../../internals/widget';
 import { anchorNameOf } from '../../../internals/anchor';
 import { MenuProvider, useMenuContext } from '../../contexts';
 
@@ -35,7 +35,7 @@ export const MenuSubmenu: FC<MenuSubmenuProps> = ({
   children,
 }) => {
   const parent = useMenuContext()
-  const handle = useWidget(submenuWidget, (items: readonly MenuEntry[]) => ({ items, open, defaultOpen, onChangeOpen }), widgetEnvironment)
+  const handle = useWidget(submenuWidget, (items: readonly MenuEntry[]) => ({ items, open, defaultOpen, onChangeOpen }))
   const anchorName = anchorNameOf(useId())
 
   return (

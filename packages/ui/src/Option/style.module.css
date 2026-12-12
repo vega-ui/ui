@@ -9,7 +9,7 @@
 
     display: flex;
     align-items: center;
-    font-family: var(--default-font-family);
+    font-family: var(--font-family);
     user-select: none;
     padding: var(--spacing-2) var(--spacing-10);
     cursor: pointer;

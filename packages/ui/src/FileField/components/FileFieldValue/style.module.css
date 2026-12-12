@@ -4,7 +4,7 @@
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
-    font-family: var(--default-font-family);
+    font-family: var(--font-family);
     color: var(--text-color);
 }
 

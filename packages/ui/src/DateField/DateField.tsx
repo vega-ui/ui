@@ -1,5 +1,5 @@
 import { FC } from 'react';
-import { useWidget, widgetEnvironment } from '../internals/widget';
+import { useWidget } from '../internals/widget';
 import { TextField, TextFieldProps } from '../TextField';
 import { DateFieldProvider } from './contexts';
 import { CalendarDatesDisabled } from '../Calendar';
@@ -125,7 +125,7 @@ export const DateField: FC<DateFieldProps> = ({
   const today = useToday(_today)
   const min = parseISODate(_min) ? _min : undefined
   const max = parseISODate(_max) ? _max : undefined
-  const handle = useWidget(dateFieldWidget, { type: 'date', format, calendar, today, min, max, disabledDates, value, defaultValue, onChangeValue }, widgetEnvironment)
+  const handle = useWidget(dateFieldWidget, { type: 'date', format, calendar, today, min, max, disabledDates, value, defaultValue, onChangeValue })
 
   return (
     <DateFieldProvider

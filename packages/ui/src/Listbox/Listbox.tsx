@@ -3,7 +3,7 @@
 import { HTMLAttributes, Ref } from 'react';
 import { csx } from '@vega-ui/utils';
 import { useMergeRefs } from '@vega-ui/hooks';
-import { useOutput, useWidget, widgetEnvironment } from '../internals/widget';
+import { useOutput, useWidget } from '../internals/widget';
 import { ListboxEntry, ListboxSelected, listboxWidget } from '@vega-ui/widgets/listbox'
 import { ListboxProvider } from './contexts';
 import { OptionSize } from '../Option';
@@ -80,7 +80,7 @@ export const Listbox = <Value extends string | number, Multiple extends boolean 
     value,
     defaultValue,
     onChangeValue: onChangeValue as ((value: ListboxSelected) => void) | undefined,
-  }), widgetEnvironment)
+  }))
   const attrs = useOutput(handle, listboxWidget.output.root)
   const rootRef = useMergeRefs([handle.root, ref])
 

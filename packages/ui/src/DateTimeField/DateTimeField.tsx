@@ -1,5 +1,5 @@
 import { FC } from 'react';
-import { useWidget, widgetEnvironment } from '../internals/widget';
+import { useWidget } from '../internals/widget';
 import { TextField, TextFieldProps } from '../TextField';
 import { DateTimeFieldProvider } from './contexts';
 import { CalendarDatesDisabled } from '../Calendar';
@@ -167,7 +167,7 @@ export const DateTimeField: FC<DateTimeFieldProps> = ({
     value,
     defaultValue,
     onChangeValue,
-  }, widgetEnvironment)
+  })
 
   return (
     <DateTimeFieldProvider

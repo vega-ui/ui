@@ -50,7 +50,7 @@ The default font stack is `Montserrat, Arial, sans-serif`, and the library does 
 
 ```css
 :root {
-  --default-font-family: Inter, system-ui, sans-serif;
+  --font-family: Inter, system-ui, sans-serif;
 }
 ```
 

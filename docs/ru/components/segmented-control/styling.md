@@ -17,7 +17,6 @@
 | `--item-background-color` | `SegmentedControlItem` | Фон элемента. |
 | `--item-background-color-hover` | `SegmentedControlItem` | Фон элемента при наведении. |
 | `--item-background-color-active` | `SegmentedControlItem` | Фон элемента при нажатии. |
-| `--item-indicator-color` | `SegmentedControlItem` | Фон выбранного элемента. |
 
 ## Переменные частей
 

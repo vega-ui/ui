@@ -16,7 +16,7 @@
     position: relative;
     outline: none;
     white-space: nowrap;
-    font-family: var(--default-font-family);
+    font-family: var(--font-family);
     font-weight: 500;
     height: 100%;
     cursor: pointer;
@@ -78,20 +78,4 @@
 
 .item:not(:has(input:disabled)):active {
     background-color: var(--item-background-color-active);
-}
-
-@supports not (anchor-name: --segmented-control-active) {
-    .item:where([data-variant='primary']) {
-        --item-indicator-color: var(--color-primary-500);
-    }
-
-    .item:where([data-variant='secondary']) {
-        --item-indicator-color: var(--color-secondary-500);
-    }
-
-    .item:where(:has(input[type='radio']:checked)) {
-        --item-background-color: var(--item-indicator-color);
-        --item-background-color-hover: var(--item-indicator-color);
-        --item-background-color-active: var(--item-indicator-color);
-    }
 }

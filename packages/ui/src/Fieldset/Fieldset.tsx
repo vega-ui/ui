@@ -11,7 +11,7 @@ export interface FieldsetProps extends FieldsetHTMLAttributes<HTMLFieldSetElemen
   appearance?: FieldsetAppearance
 }
 
-/** The Fieldset component groups related form elements together with an optional legend and sublegend, enhancing visual clarity and accessibility */
+/** The Fieldset component groups related form elements together with an optional legend, enhancing visual clarity and accessibility */
 export const Fieldset: FC<PropsWithChildren<FieldsetProps>> = ({ className, appearance = 'transparent', children, ...props }) => {
   return (
     <fieldset data-appearance={appearance} className={csx(style.fieldset, className)} {...props}>

@@ -3,7 +3,7 @@ import { FC, HTMLAttributes, Ref } from 'react';
 import { useMergeRefs } from '@vega-ui/hooks';
 import { csx } from '@vega-ui/utils';
 import { ToolbarEntry, ToolbarOrientation, toolbarWidget } from '@vega-ui/widgets/toolbar';
-import { useOutput, useWidget, widgetEnvironment } from '../internals/widget';
+import { useOutput, useWidget } from '../internals/widget';
 import { ToolbarProvider } from './contexts';
 import style from './style.module.css'
 
@@ -27,7 +27,7 @@ export const Toolbar: FC<ToolbarProps> = ({
   ref,
   ...props
 }) => {
-  const handle = useWidget(toolbarWidget, (items: readonly ToolbarEntry[]) => ({ items, orientation }), widgetEnvironment)
+  const handle = useWidget(toolbarWidget, (items: readonly ToolbarEntry[]) => ({ items, orientation }))
   const attrs = useOutput(handle, toolbarWidget.output.root)
   const rootRef = useMergeRefs([handle.root, ref])
 

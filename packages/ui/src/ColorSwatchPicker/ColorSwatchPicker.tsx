@@ -4,7 +4,7 @@ import { HTMLAttributes, Ref, useId, useRef } from 'react';
 import { useMergeRefs } from '@vega-ui/hooks';
 import { csx } from '@vega-ui/utils';
 import { createInput } from '@vega-ui/core';
-import { useSnapshot, useWidget, widgetEnvironment } from '../internals/widget';
+import { useSnapshot, useWidget } from '../internals/widget';
 import { IDLE_COLOR_HANDLE, useColorPickerContext } from '../ColorPicker/contexts';
 import { ColorSwatchSize } from '../ColorSwatch';
 import { SET_COLOR_VALUE } from '@vega-ui/widgets/color';
@@ -109,7 +109,7 @@ export const ColorSwatchPicker = <Multiple extends boolean = false>({
   const pickerColorSpace = useSnapshot(pickerHandle, (state) => state.options.colorSpace)
   const selected = picker ? pickerValue : value
   const format = picker ? { alpha: pickerAlpha, colorSpace: pickerColorSpace } : undefined
-  const handle = useWidget(colorSwatchPickerWidget, (items: readonly ColorSwatchEntry[]) => ({ items, value: selected, format }), widgetEnvironment)
+  const handle = useWidget(colorSwatchPickerWidget, (items: readonly ColorSwatchEntry[]) => ({ items, value: selected, format }))
 
   const select = (color: string, input: HTMLInputElement) => {
     if (picker) picker.handle.send(createInput(SET_COLOR_VALUE, { to: color }))

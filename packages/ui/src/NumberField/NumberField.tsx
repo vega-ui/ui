@@ -1,7 +1,7 @@
 'use client';
 
 import { FC, Ref } from 'react';
-import { useSnapshot, useWidget, widgetEnvironment } from '../internals/widget';
+import { useSnapshot, useWidget } from '../internals/widget';
 import { TextField, TextFieldProps } from '../TextField';
 import style from './style.module.css'
 import { csx } from '@vega-ui/utils';
@@ -105,7 +105,7 @@ export const NumberField: FC<NumberFieldProps> = ({
     value: controlledValue,
     defaultValue,
     onChangeValue,
-  }, widgetEnvironment)
+  })
   const isMin = useSnapshot(handle, isMinOf)
   const isMax = useSnapshot(handle, isMaxOf)
 

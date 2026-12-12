@@ -1,7 +1,7 @@
 'use client';
 import { FC, ReactNode, useId } from 'react';
 import { ANCHOR, contextMenuWidget, MenuEntry } from '@vega-ui/widgets/menu';
-import { useWidget, widgetEnvironment } from '../internals/widget';
+import { useWidget } from '../internals/widget';
 import { anchorNameOf } from '../internals/anchor';
 import { MenuProvider } from '../Menu/contexts';
 import { MenuSize } from '../Menu';
@@ -31,7 +31,7 @@ export const ContextMenu: FC<ContextMenuProps> = ({
   size = 'md',
   children,
 }) => {
-  const handle = useWidget(contextMenuWidget, (items: readonly MenuEntry[]) => ({ items, onChangeOpen }), widgetEnvironment)
+  const handle = useWidget(contextMenuWidget, (items: readonly MenuEntry[]) => ({ items, onChangeOpen }))
   const anchorName = anchorNameOf(useId())
 
   return (

@@ -3,7 +3,7 @@
 import { FC, HTMLAttributes, Ref } from 'react';
 import { useMergeRefs } from '@vega-ui/hooks';
 import { csx } from '@vega-ui/utils';
-import { useWidget, widgetEnvironment } from '../internals/widget';
+import { useWidget } from '../internals/widget';
 import { FileFieldProvider } from './contexts';
 import { fileFieldWidget } from '@vega-ui/widgets/file-field';
 import style from './style.module.css';
@@ -43,7 +43,7 @@ export interface FileFieldProps extends HTMLAttributes<HTMLDivElement> {
  * files dropped or pasted on it into the input.
  */
 export const FileField: FC<FileFieldProps> = ({ ref, accept, multiple, disabled, onChangeFiles, className, children, ...props }) => {
-  const handle = useWidget(fileFieldWidget, { disabled: disabled ?? false, onChangeFiles }, widgetEnvironment)
+  const handle = useWidget(fileFieldWidget, { disabled: disabled ?? false, onChangeFiles })
   const mergedRef = useMergeRefs([handle.root, ref])
 
   return (

@@ -1,6 +1,6 @@
 import { FC, HTMLAttributes, Ref } from 'react';
 import { csx } from '@vega-ui/utils';
-import { useWidget, widgetEnvironment } from '../internals/widget';
+import { useWidget } from '../internals/widget';
 import { PinFieldProvider } from './contexts';
 import { pinFieldWidget } from '@vega-ui/widgets/pin-field';
 import { PinFieldSize } from './types';
@@ -78,7 +78,7 @@ export const PinField: FC<PinFieldProps> = ({
   onChangeValue,
   ...props
 }) => {
-  const handle = useWidget(pinFieldWidget, { maxLength, minLength, mask, disabled, value: controlledValue, defaultValue, onChangeValue }, widgetEnvironment)
+  const handle = useWidget(pinFieldWidget, { maxLength, minLength, mask, disabled, value: controlledValue, defaultValue, onChangeValue })
 
   return (
     <PinFieldProvider

@@ -142,7 +142,7 @@
 .description {
     --t-color: var(--site-muted);
     min-height: calc(2 * var(--site-callout-leading));
-    font-family: var(--default-font-family);
+    font-family: var(--font-family);
     font-size: var(--site-callout-size);
     line-height: var(--site-callout-leading);
 }
@@ -234,7 +234,7 @@
     border: 1px solid var(--border-color);
     background: var(--surface-primary);
     box-shadow: var(--surface-shadow);
-    font-family: -apple-system, BlinkMacSystemFont, var(--default-font-family);
+    font-family: -apple-system, BlinkMacSystemFont, var(--font-family);
 }
 
 .moduleTitle {
@@ -368,7 +368,7 @@
     justify-content: center;
     gap: var(--spacing-16);
     height: 100%;
-    font-family: -apple-system, BlinkMacSystemFont, var(--default-font-family);
+    font-family: -apple-system, BlinkMacSystemFont, var(--font-family);
 }
 
 .homeInfo {

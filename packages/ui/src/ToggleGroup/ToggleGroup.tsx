@@ -3,7 +3,7 @@ import { HTMLAttributes, Ref } from 'react';
 import { useMergeRefs } from '@vega-ui/hooks';
 import { csx } from '@vega-ui/utils';
 import { ToggleGroupEntry, ToggleGroupSelected, toggleGroupWidget } from '@vega-ui/widgets/toggle-group';
-import { useOutput, useWidget, widgetEnvironment } from '../internals/widget';
+import { useOutput, useWidget } from '../internals/widget';
 import { ButtonSize } from '../Button';
 import { useToolbarContext } from '../Toolbar/contexts';
 import { ToggleGroupProvider } from './contexts';
@@ -68,7 +68,7 @@ export const ToggleGroup = <Multiple extends boolean = false>({
     value,
     defaultValue,
     onChangeValue: onChangeValue as ((value: ToggleGroupSelected) => void) | undefined,
-  }), widgetEnvironment)
+  }))
   const attrs = useOutput(handle, toggleGroupWidget.output.root)
   const rootRef = useMergeRefs([handle.root, ref])
 
