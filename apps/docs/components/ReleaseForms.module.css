@@ -1,0 +1,68 @@
+.screen {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: var(--spacing-24);
+    padding: var(--spacing-32);
+}
+
+.form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-12);
+}
+
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-3);
+}
+
+.actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: var(--spacing-4);
+    margin-block-start: var(--spacing-4);
+}
+
+.output {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-6);
+    min-width: 0;
+}
+
+.label {
+    color: var(--label-secondary);
+}
+
+.output pre {
+    flex: 1;
+    margin: 0;
+    padding: var(--spacing-16);
+    overflow-x: auto;
+    border: 1px solid var(--release-line);
+    border-radius: 20px;
+    background: var(--release-alt);
+    color: var(--label-primary);
+    font-family: var(--site-mono);
+    transition: border-color 300ms var(--release-ease);
+    font-size: var(--text-body-sm-font-size);
+    line-height: var(--text-body-sm-line-height);
+    font-weight: var(--text-body-sm-font-weight);
+    letter-spacing: var(--text-body-sm-letter-spacing);
+}
+
+.output code {
+    font: inherit;
+}
+
+.output pre[data-sent] {
+    border-color: var(--color-primary-500);
+}
+
+@media (width < 860px) {
+    .screen {
+        grid-template-columns: minmax(0, 1fr);
+        padding: var(--spacing-16);
+    }
+}

@@ -1,0 +1,137 @@
+.chip {
+    position: relative;
+    display: grid;
+    place-items: center;
+    inline-size: min(100%, 520px);
+    aspect-ratio: 1.6;
+    view-timeline: --chip block;
+}
+
+.chip::before {
+    content: '';
+    position: absolute;
+    inset: -30%;
+    background: radial-gradient(closest-side, color-mix(in oklch, var(--color-primary-400) 55%, transparent), color-mix(in oklch, var(--color-primary-600) 20%, transparent) 55%, transparent);
+    filter: blur(24px);
+}
+
+.die {
+    position: relative;
+    display: grid;
+    place-items: center;
+    inline-size: 62%;
+    aspect-ratio: 1.3;
+    border: 1px solid color-mix(in oklch, #ffffff 50%, transparent);
+    border-radius: 24px;
+    background: linear-gradient(145deg, #f5f6f8, #b9bcc2 60%, #e4e6e9);
+    box-shadow: 0 0 0 10px color-mix(in oklch, #ffffff 6%, transparent), 0 30px 80px -10px color-mix(in oklch, var(--color-primary-500) 60%, transparent);
+}
+
+.package {
+    color: #1c1d21;
+    font-family: var(--site-mono);
+}
+
+.pipeline {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--spacing-4);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    view-timeline: --pipeline block;
+}
+
+.stage {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-4);
+    font-family: var(--site-mono);
+}
+
+.stage code {
+    padding: var(--spacing-4) var(--spacing-8);
+    border: 1px solid var(--color-primary-500);
+    border-radius: 999px;
+    background: color-mix(in oklch, var(--color-primary-500) 18%, transparent);
+    color: var(--label-primary);
+}
+
+.stage:not(:last-child)::after {
+    content: '→';
+    color: var(--label-tertiary);
+}
+
+.features {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--spacing-32);
+    width: min(100%, 1100px);
+}
+
+.feature {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--spacing-4);
+    padding-block-start: var(--spacing-12);
+    border-block-start: 1px solid var(--release-line);
+    text-align: center;
+}
+
+.glyph {
+    color: var(--label-primary);
+}
+
+.name {
+    margin: 0;
+}
+
+.text {
+    color: var(--label-secondary);
+}
+
+@keyframes power {
+    from {
+        opacity: 0.15;
+        scale: 0.8;
+        filter: blur(40px);
+    }
+}
+
+@keyframes light-stage {
+    from {
+        border-color: var(--release-line);
+        background: var(--release-surface);
+        color: var(--label-tertiary);
+    }
+}
+
+@media (width < 640px) {
+    .features {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+@supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+        .chip::before {
+            animation: power linear both;
+            animation-timeline: --chip;
+            animation-range: entry 0% cover 50%;
+        }
+
+        .die {
+            animation: power linear both;
+            animation-timeline: --chip;
+            animation-range: entry 10% cover 45%;
+        }
+
+        .stage code {
+            animation: light-stage linear both;
+            animation-timeline: --pipeline;
+            animation-range: cover calc(28% + var(--index) * 5%) cover calc(33% + var(--index) * 5%);
+        }
+    }
+}

@@ -1,0 +1,64 @@
+.bento {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--spacing-6);
+    width: min(100%, 1260px);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.tile {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-4);
+    padding: var(--spacing-16);
+    border-radius: 28px;
+    background: var(--release-surface);
+}
+
+.demo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    block-size: 240px;
+    margin-block-end: var(--spacing-8);
+    border-radius: 20px;
+    background: radial-gradient(70% 70% at 50% 40%, color-mix(in oklch, var(--color-primary-500) 18%, transparent), transparent);
+}
+
+.name {
+    margin: 0;
+    color: var(--label-primary);
+}
+
+.text {
+    color: var(--label-secondary);
+}
+
+.chevron {
+    margin-inline-start: auto;
+}
+
+.toast {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-6);
+}
+
+.toastText {
+    flex: 1;
+    padding-block: var(--spacing-2);
+}
+
+.close {
+    --button-size: 24px;
+    --button-br-ratio: 0.5;
+    flex-shrink: 0;
+}
+
+@media (width < 1100px) {
+    .bento {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}

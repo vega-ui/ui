@@ -1,0 +1,11 @@
+.controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: var(--spacing-12);
+    padding: var(--spacing-6) var(--spacing-12);
+    border: 1px solid var(--release-line);
+    border-radius: 999px;
+    background: var(--release-surface);
+}

@@ -1,0 +1,100 @@
+.table {
+    width: min(100%, 980px);
+    border-collapse: collapse;
+    font-family: var(--site-mono);
+}
+
+.table th {
+    padding: 0 var(--spacing-8) var(--spacing-8);
+    color: var(--label-tertiary);
+    font-family: var(--site-font, inherit);
+    text-align: start;
+    font-size: var(--text-label-font-size);
+    line-height: var(--text-label-line-height);
+    font-weight: var(--text-label-font-weight);
+    letter-spacing: var(--text-label-letter-spacing);
+}
+
+.table td {
+    padding: var(--spacing-10) var(--spacing-8);
+    border-block-start: 1px solid var(--release-line);
+    vertical-align: top;
+}
+
+.before {
+    position: relative;
+    color: var(--label-secondary);
+    text-decoration: none;
+}
+
+.before::after {
+    content: '';
+    position: absolute;
+    inset-inline: -4px;
+    inset-block-start: 55%;
+    block-size: 2px;
+    border-radius: 2px;
+    background: var(--color-error);
+    transform-origin: left center;
+}
+
+.now {
+    color: var(--label-primary);
+}
+
+.more {
+    color: var(--label-secondary);
+    text-align: center;
+}
+
+@keyframes strike {
+    from {
+        scale: 0 1;
+    }
+}
+
+@keyframes settle {
+    from {
+        color: var(--label-primary);
+    }
+}
+
+@keyframes arrive {
+    from {
+        opacity: 0;
+        translate: -16px 0;
+    }
+}
+
+@supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+        .row {
+            view-timeline: --strike block;
+        }
+
+        .before::after {
+            animation: strike var(--release-ease) both;
+            animation-timeline: --strike;
+            animation-range: cover 20% cover 40%;
+        }
+
+        .before {
+            animation: settle linear both;
+            animation-timeline: --strike;
+            animation-range: cover 20% cover 40%;
+        }
+
+        .now {
+            animation: arrive var(--release-ease) both;
+            animation-timeline: --strike;
+            animation-range: cover 30% cover 48%;
+        }
+    }
+}
+
+@media (width < 640px) {
+    .table td,
+    .table th {
+        padding-inline: var(--spacing-3);
+    }
+}

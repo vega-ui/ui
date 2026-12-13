@@ -1,0 +1,27 @@
+.title {
+    margin: 0;
+}
+
+.compare {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--spacing-32);
+    width: min(100%, 1260px);
+    padding-block-start: var(--spacing-32);
+    border-block-start: 1px solid var(--release-line);
+}
+
+.picker {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--spacing-4);
+}
+
+.label {
+}
+
+.select {
+    inline-size: 280px;
+}

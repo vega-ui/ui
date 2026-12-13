@@ -33,7 +33,7 @@ import { HomeTitle } from './HomeTitle';
 import section from './HomeSection.module.css';
 import styles from './HomeWorld.module.css';
 
-const PRESETS = [
+export const PRESETS = [
   { locale: 'en-US', name: 'English', calendar: 'gregory', dir: 'ltr', previous: 'Previous month', next: 'Next month' },
   { locale: 'de-DE', name: 'Deutsch', calendar: 'gregory', dir: 'ltr', previous: 'Vorheriger Monat', next: 'Nächster Monat' },
   { locale: 'ja-JP', name: '日本語', calendar: 'japanese', dir: 'ltr', previous: '前の月', next: '次の月' },
@@ -42,7 +42,7 @@ const PRESETS = [
   { locale: 'fa-IR', name: 'فارسی', calendar: 'persian', dir: 'rtl', previous: 'ماه قبل', next: 'ماه بعد' },
 ];
 
-const CALENDARS = Object.fromEntries(PRESETS.filter((preset) => preset.calendar !== 'gregory').map((preset) => [preset.calendar, createCalendarSystem(preset.calendar)]));
+export const CALENDARS = Object.fromEntries(PRESETS.filter((preset) => preset.calendar !== 'gregory').map((preset) => [preset.calendar, createCalendarSystem(preset.calendar)]));
 
 export const HomeWorld = () => {
   const locale = useLocale();

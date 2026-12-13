@@ -1,0 +1,1035 @@
+{
+  "previous": "2.5.0",
+  "measured": "2026-12-13",
+  "machine": {
+    "cpu": "Apple M4 Pro",
+    "os": "darwin 25.6.0"
+  },
+  "method": {
+    "mountRuns": 10,
+    "actionRuns": 20,
+    "statistic": "median"
+  },
+  "browsers": {
+    "chromium": "159.0.8154.6",
+    "firefox": "159.0",
+    "webkit": "27.2"
+  },
+  "library": {
+    "before": 131245,
+    "after": 132941
+  },
+  "sizes": {
+    "Accordion": {
+      "before": 4005,
+      "after": 20339
+    },
+    "Alert": {
+      "before": 3089,
+      "after": 1491
+    },
+    "Avatar": {
+      "before": 1760,
+      "after": 17319
+    },
+    "AvatarStack": {
+      "before": 1075,
+      "after": 1122
+    },
+    "Badge": {
+      "before": 913,
+      "after": 914
+    },
+    "Button": {
+      "before": 1787,
+      "after": 1793
+    },
+    "ButtonBase": {
+      "before": 1428,
+      "after": 1420
+    },
+    "Calendar": {
+      "before": 16818,
+      "after": 37867
+    },
+    "Card": {
+      "before": 871,
+      "after": 901
+    },
+    "Checkbox": {
+      "before": 3187,
+      "after": 17468
+    },
+    "CheckboxCard": {
+      "before": 4584,
+      "after": 17950
+    },
+    "Code": {
+      "before": 1069,
+      "after": 921
+    },
+    "Collapsible": {
+      "before": 1572,
+      "after": 18471
+    },
+    "Grid": {
+      "before": 3644,
+      "after": 27753
+    },
+    "DateField": {
+      "before": 12893,
+      "after": 30779
+    },
+    "DateRangeField": {
+      "before": 13994,
+      "after": 30968
+    },
+    "DateTimeField": {
+      "before": 15421,
+      "after": 36151
+    },
+    "DayPicker": {
+      "before": 11138,
+      "after": 33092
+    },
+    "Dialog": {
+      "before": 20622,
+      "after": 18486
+    },
+    "Drawer": {
+      "before": 21021,
+      "after": 19982
+    },
+    "Fieldset": {
+      "before": 1233,
+      "after": 1089
+    },
+    "Heading": {
+      "before": 595,
+      "after": 358
+    },
+    "HelperText": {
+      "before": 1044,
+      "after": 894
+    },
+    "Icon": {
+      "before": 749,
+      "after": 842
+    },
+    "IndexedSnapScroller": {
+      "before": 3960,
+      "after": 20496
+    },
+    "Label": {
+      "before": 1016,
+      "after": 823
+    },
+    "Link": {
+      "before": 755,
+      "after": 832
+    },
+    "Meter": {
+      "before": 1047,
+      "after": 1104
+    },
+    "MeterStack": {
+      "before": 983,
+      "after": 1013
+    },
+    "MonthPicker": {
+      "before": 7120,
+      "after": 27683
+    },
+    "NumberField": {
+      "before": 13101,
+      "after": 23410
+    },
+    "PageControl": {
+      "before": 2521,
+      "after": 19668
+    },
+    "Pagination": {
+      "before": 3087,
+      "after": 2456
+    },
+    "PasswordField": {
+      "before": 4285,
+      "after": 18949
+    },
+    "PhoneField": {
+      "before": 71663,
+      "after": 64314
+    },
+    "PinField": {
+      "before": 6822,
+      "after": 20915
+    },
+    "Popover": {
+      "before": 19665,
+      "after": 18764
+    },
+    "Progress": {
+      "before": 903,
+      "after": 940
+    },
+    "Radio": {
+      "before": 747,
+      "after": 781
+    },
+    "SegmentedControl": {
+      "before": 2868,
+      "after": 2396
+    },
+    "Select": {
+      "before": 28257,
+      "after": 26110
+    },
+    "Separator": {
+      "before": 370,
+      "after": 454
+    },
+    "Sheet": {
+      "before": 23770,
+      "after": 22391
+    },
+    "Slider": {
+      "before": 3169,
+      "after": 20060
+    },
+    "SnapScroller": {
+      "before": 3278,
+      "after": 20349
+    },
+    "Switch": {
+      "before": 1712,
+      "after": 1822
+    },
+    "Table": {
+      "before": 1048,
+      "after": 760
+    },
+    "Text": {
+      "before": 870,
+      "after": 674
+    },
+    "TextArea": {
+      "before": 741,
+      "after": 747
+    },
+    "TextField": {
+      "before": 1079,
+      "after": 1100
+    },
+    "TimeField": {
+      "before": 8314,
+      "after": 31341
+    },
+    "Tooltip": {
+      "before": 15566,
+      "after": 19006
+    },
+    "VisuallyHidden": {
+      "before": 707,
+      "after": 780
+    },
+    "YearPicker": {
+      "before": 10493,
+      "after": 32016
+    }
+  },
+  "dropped": [],
+  "scenarios": [
+    {
+      "key": "grid-mount",
+      "component": "Grid",
+      "scale": 10000,
+      "action": "mount",
+      "renders": {
+        "before": 21507,
+        "after": 11003
+      },
+      "engines": {
+        "chromium": {
+          "before": 103.52500009536743,
+          "after": 83.53500008583069
+        },
+        "firefox": {
+          "before": 302.91999999999916,
+          "after": 167.47999999999956
+        },
+        "webkit": {
+          "before": 189.14000000000033,
+          "after": 138.54000000000087
+        }
+      }
+    },
+    {
+      "key": "grid-arrow",
+      "component": "Grid",
+      "scale": 10000,
+      "action": "arrow-alternate",
+      "renders": {
+        "before": 10002,
+        "after": 2
+      },
+      "engines": {
+        "chromium": {
+          "before": 3384.7200000286102,
+          "after": 3.929999828338623
+        },
+        "firefox": {
+          "before": 14984.880000000005,
+          "after": 6.2000000000116415
+        },
+        "webkit": {
+          "before": 5245.4000000000015,
+          "after": 4.319999999992433
+        }
+      }
+    },
+    {
+      "key": "grid-click",
+      "component": "Grid",
+      "scale": 10000,
+      "action": "click",
+      "renders": {
+        "before": 20004,
+        "after": 2
+      },
+      "engines": {
+        "chromium": {
+          "before": 3959.170000076294,
+          "after": 8.600000143051147
+        },
+        "firefox": {
+          "before": 16726.72000000003,
+          "after": 10.680000000051223
+        },
+        "webkit": {
+          "before": 5732.8399999999965,
+          "after": 6.7999999999883585
+        }
+      }
+    },
+    {
+      "key": "select-mount",
+      "component": "Select",
+      "scale": 1000,
+      "action": "mount",
+      "renders": {
+        "before": 10082,
+        "after": 6020
+      },
+      "engines": {
+        "chromium": {
+          "before": 28.21500015258789,
+          "after": 8.319999933242798
+        },
+        "firefox": {
+          "before": 59.059999999939464,
+          "after": 13.260000000009313
+        },
+        "webkit": {
+          "before": 36.29999999998836,
+          "after": 10.620000000053551
+        }
+      }
+    },
+    {
+      "key": "select-open",
+      "component": "Select",
+      "scale": 1000,
+      "action": "click",
+      "renders": {
+        "before": 4034,
+        "after": 3010
+      },
+      "engines": {
+        "chromium": {
+          "before": 7.340000152587891,
+          "after": 7.490000009536743
+        },
+        "firefox": {
+          "before": 12.699999999953434,
+          "after": 10.720000000088476
+        },
+        "webkit": {
+          "before": 14.200000000011642,
+          "after": 44.73999999999069
+        }
+      }
+    },
+    {
+      "key": "select-arrow",
+      "component": "Select",
+      "scale": 1000,
+      "action": "arrow-down",
+      "renders": {
+        "before": 2018,
+        "after": 5
+      },
+      "engines": {
+        "chromium": {
+          "before": 2.799999952316284,
+          "after": 0.4199998378753662
+        },
+        "firefox": {
+          "before": 6.5799999999580905,
+          "after": 0.6400000000139698
+        },
+        "webkit": {
+          "before": 3.7600000000093132,
+          "after": 2
+        }
+      }
+    },
+    {
+      "key": "select-choose",
+      "component": "Select",
+      "scale": 1000,
+      "action": "click",
+      "renders": {
+        "before": 4030,
+        "after": 3010
+      },
+      "engines": {
+        "chromium": {
+          "before": 7.144999980926514,
+          "after": 7.375
+        },
+        "firefox": {
+          "before": 18.160000000032596,
+          "after": 5.960000000079162
+        },
+        "webkit": {
+          "before": 11.820000000006985,
+          "after": 7.660000000032596
+        }
+      }
+    },
+    {
+      "key": "accordion-mount",
+      "component": "Accordion",
+      "scale": 100,
+      "action": "mount",
+      "renders": {
+        "before": 1502,
+        "after": 1502
+      },
+      "engines": {
+        "chromium": {
+          "before": 1.880000114440918,
+          "after": 3.799999952316284
+        },
+        "firefox": {
+          "before": 4.540000000037253,
+          "after": 9.85999999998603
+        },
+        "webkit": {
+          "before": 6.21999999997206,
+          "after": 6.840000000025611
+        }
+      }
+    },
+    {
+      "key": "accordion-toggle",
+      "component": "Accordion",
+      "scale": 100,
+      "action": "click",
+      "renders": {
+        "before": 8,
+        "after": 13
+      },
+      "engines": {
+        "chromium": {
+          "before": 0.07000017166137695,
+          "after": 0.1549999713897705
+        },
+        "firefox": {
+          "before": 0.11999999999534339,
+          "after": 0.2400000001071021
+        },
+        "webkit": {
+          "before": 0.24000000004889444,
+          "after": 0.46000000002095476
+        }
+      }
+    },
+    {
+      "key": "checkbox-mount",
+      "component": "Checkbox",
+      "scale": 1000,
+      "action": "mount",
+      "renders": {
+        "before": 10000,
+        "after": 10000
+      },
+      "engines": {
+        "chromium": {
+          "before": 23.805000066757202,
+          "after": 36.61999988555908
+        },
+        "firefox": {
+          "before": 37.580000000074506,
+          "after": 67.5
+        },
+        "webkit": {
+          "before": 37.699999999953434,
+          "after": 52.14000000001397
+        }
+      }
+    },
+    {
+      "key": "checkbox-toggle",
+      "component": "Checkbox",
+      "scale": 1000,
+      "action": "click",
+      "renders": {
+        "before": 0,
+        "after": 0
+      },
+      "engines": {
+        "chromium": {
+          "before": 0.06499981880187988,
+          "after": 0.36500000953674316
+        },
+        "firefox": {
+          "before": 0.11999999999534339,
+          "after": 0.09999999997671694
+        },
+        "webkit": {
+          "before": 0.17999999999301508,
+          "after": 0.19999999995343387
+        }
+      }
+    },
+    {
+      "key": "switch-mount",
+      "component": "Switch",
+      "scale": 1000,
+      "action": "mount",
+      "renders": {
+        "before": 6000,
+        "after": 6000
+      },
+      "engines": {
+        "chromium": {
+          "before": 12.629999876022339,
+          "after": 12.619999885559082
+        },
+        "firefox": {
+          "before": 17.180000000051223,
+          "after": 19.07999999995809
+        },
+        "webkit": {
+          "before": 23.880000000004657,
+          "after": 24.520000000018626
+        }
+      }
+    },
+    {
+      "key": "switch-toggle",
+      "component": "Switch",
+      "scale": 1000,
+      "action": "click",
+      "renders": {
+        "before": 0,
+        "after": 0
+      },
+      "engines": {
+        "chromium": {
+          "before": 0.04999995231628418,
+          "after": 0.21000003814697266
+        },
+        "firefox": {
+          "before": 0.07999999995809048,
+          "after": 0.09999999997671694
+        },
+        "webkit": {
+          "before": 0.6400000000139698,
+          "after": 1.2399999999906868
+        }
+      }
+    },
+    {
+      "key": "radio-mount",
+      "component": "Radio",
+      "scale": 1000,
+      "action": "mount",
+      "renders": {
+        "before": 1000,
+        "after": 1000
+      },
+      "engines": {
+        "chromium": {
+          "before": 3.995000123977661,
+          "after": 4.519999980926514
+        },
+        "firefox": {
+          "before": 9.340000000083819,
+          "after": 11.78000000002794
+        },
+        "webkit": {
+          "before": 9.64000000001397,
+          "after": 10.600000000034925
+        }
+      }
+    },
+    {
+      "key": "radio-check",
+      "component": "Radio",
+      "scale": 1000,
+      "action": "click",
+      "renders": {
+        "before": 0,
+        "after": 0
+      },
+      "engines": {
+        "chromium": {
+          "before": 0.6800000667572021,
+          "after": 0.934999942779541
+        },
+        "firefox": {
+          "before": 3.8399999999674037,
+          "after": 3.8800000000046566
+        },
+        "webkit": {
+          "before": 2.5599999999976717,
+          "after": 14.779999999969732
+        }
+      }
+    },
+    {
+      "key": "text-field-mount",
+      "component": "TextField",
+      "scale": 1000,
+      "action": "mount",
+      "renders": {
+        "before": 3000,
+        "after": 3000
+      },
+      "engines": {
+        "chromium": {
+          "before": 8.745000123977661,
+          "after": 8.504999876022339
+        },
+        "firefox": {
+          "before": 17.440000000060536,
+          "after": 17.919999999925494
+        },
+        "webkit": {
+          "before": 17.239999999990687,
+          "after": 19.179999999993015
+        }
+      }
+    },
+    {
+      "key": "text-field-type",
+      "component": "TextField",
+      "scale": 1000,
+      "action": "type",
+      "renders": {
+        "before": 0,
+        "after": 0
+      },
+      "engines": {
+        "chromium": {
+          "before": 0.13499999046325684,
+          "after": 0.14499998092651367
+        },
+        "firefox": {
+          "before": 0.07999999995809048,
+          "after": 0.07999999995809048
+        },
+        "webkit": {
+          "before": 0.5399999999790452,
+          "after": 0.5200000000186265
+        }
+      }
+    },
+    {
+      "key": "slider-mount",
+      "component": "Slider",
+      "scale": 200,
+      "action": "mount",
+      "renders": {
+        "before": 2200,
+        "after": 1600
+      },
+      "engines": {
+        "chromium": {
+          "before": 4.68999981880188,
+          "after": 8.820000171661377
+        },
+        "firefox": {
+          "before": 9.540000000037253,
+          "after": 22.459999999962747
+        },
+        "webkit": {
+          "before": 15.14000000001397,
+          "after": 21.48000000003958
+        }
+      }
+    },
+    {
+      "key": "slider-arrow",
+      "component": "Slider",
+      "scale": 200,
+      "action": "arrow-right",
+      "renders": {
+        "before": 11,
+        "after": 8
+      },
+      "engines": {
+        "chromium": {
+          "before": 0.08999991416931152,
+          "after": 0.12000012397766113
+        },
+        "firefox": {
+          "before": 0.1600000000325963,
+          "after": 0.22000000008847564
+        },
+        "webkit": {
+          "before": 0.279999999969732,
+          "after": 0.31999999994877726
+        }
+      }
+    },
+    {
+      "key": "segmented-control-click",
+      "component": "SegmentedControl",
+      "scale": 100,
+      "action": "click",
+      "renders": {
+        "before": 36,
+        "after": 0
+      },
+      "engines": {
+        "chromium": {
+          "before": 0.13000011444091797,
+          "after": 0.7200000286102295
+        },
+        "firefox": {
+          "before": 0.3800000000046566,
+          "after": 0.23999999999068677
+        },
+        "webkit": {
+          "before": 0.5800000000162981,
+          "after": 2.080000000016298
+        }
+      }
+    },
+    {
+      "key": "dialog-open",
+      "component": "Dialog",
+      "scale": 200,
+      "action": "click",
+      "renders": {
+        "before": 460,
+        "after": 1
+      },
+      "engines": {
+        "chromium": {
+          "before": 1.6099998950958252,
+          "after": 0.2200000286102295
+        },
+        "firefox": {
+          "before": 2.9799999999813735,
+          "after": 0.4599999999627471
+        },
+        "webkit": {
+          "before": 2.860000000044238,
+          "after": 0.4800000000395812
+        }
+      }
+    },
+    {
+      "key": "drawer-open",
+      "component": "Drawer",
+      "scale": 200,
+      "action": "click",
+      "renders": {
+        "before": 430,
+        "after": 1
+      },
+      "engines": {
+        "chromium": {
+          "before": 1.3949999809265137,
+          "after": 0.23000001907348633
+        },
+        "firefox": {
+          "before": 2.4200000000419095,
+          "after": 0.44000000006053597
+        },
+        "webkit": {
+          "before": 3.1000000000349246,
+          "after": 0.5599999999976717
+        }
+      }
+    },
+    {
+      "key": "popover-open",
+      "component": "Popover",
+      "scale": 200,
+      "action": "click",
+      "renders": {
+        "before": 434,
+        "after": 401
+      },
+      "engines": {
+        "chromium": {
+          "before": 1.375,
+          "after": 2.0349998474121094
+        },
+        "firefox": {
+          "before": 2.4200000000419095,
+          "after": 2
+        },
+        "webkit": {
+          "before": 2.5200000000186265,
+          "after": 3.720000000030268
+        }
+      }
+    },
+    {
+      "key": "tooltip-open",
+      "component": "Tooltip",
+      "scale": null,
+      "action": "focus",
+      "renders": {
+        "before": 23,
+        "after": 10
+      },
+      "engines": {
+        "chromium": {
+          "before": 0.25,
+          "after": 0.38000011444091797
+        },
+        "firefox": {
+          "before": 0.5200000000186265,
+          "after": 0.3399999999674037
+        },
+        "webkit": {
+          "before": 0.5200000000186265,
+          "after": 0.5199999999604188
+        }
+      }
+    },
+    {
+      "key": "calendar-mount",
+      "component": "Calendar",
+      "scale": null,
+      "action": "mount",
+      "renders": {
+        "before": 1655,
+        "after": 1046
+      },
+      "engines": {
+        "chromium": {
+          "before": 7.629999876022339,
+          "after": 4.6549999713897705
+        },
+        "firefox": {
+          "before": 9.160000000032596,
+          "after": 7.019999999902211
+        },
+        "webkit": {
+          "before": 10.020000000018626,
+          "after": 6.9799999999813735
+        }
+      }
+    },
+    {
+      "key": "calendar-arrow",
+      "component": "Calendar",
+      "scale": null,
+      "action": "arrow-alternate",
+      "renders": {
+        "before": 1485,
+        "after": 14
+      },
+      "engines": {
+        "chromium": {
+          "before": 5.615000009536743,
+          "after": 0.5750000476837158
+        },
+        "firefox": {
+          "before": 6.35999999998603,
+          "after": 0.8599999999860302
+        },
+        "webkit": {
+          "before": 5.28000000002794,
+          "after": 0.6800000000512227
+        }
+      }
+    },
+    {
+      "key": "day-picker-arrow",
+      "component": "DayPicker",
+      "scale": null,
+      "action": "arrow-alternate",
+      "renders": {
+        "before": 44,
+        "after": 7
+      },
+      "engines": {
+        "chromium": {
+          "before": 0.13499999046325684,
+          "after": 0.16000008583068848
+        },
+        "firefox": {
+          "before": 0.4600000000791624,
+          "after": 0.2999999999301508
+        },
+        "webkit": {
+          "before": 0.2800000000279397,
+          "after": 0.2600000000093132
+        }
+      }
+    },
+    {
+      "key": "month-picker-arrow",
+      "component": "MonthPicker",
+      "scale": null,
+      "action": "arrow-alternate",
+      "renders": {
+        "before": 14,
+        "after": 9
+      },
+      "engines": {
+        "chromium": {
+          "before": 0.06499981880187988,
+          "after": 0.10500001907348633
+        },
+        "firefox": {
+          "before": 0.17999999993480742,
+          "after": 0.23999999999068677
+        },
+        "webkit": {
+          "before": 0.17999999999301508,
+          "after": 0.23999999999068677
+        }
+      }
+    },
+    {
+      "key": "date-field-type",
+      "component": "DateField",
+      "scale": null,
+      "action": "type",
+      "renders": {
+        "before": 0,
+        "after": 0
+      },
+      "engines": {
+        "chromium": {
+          "before": 0.039999961853027344,
+          "after": 0.06999993324279785
+        },
+        "firefox": {
+          "before": 0.14000000001396984,
+          "after": 0.1600000000325963
+        },
+        "webkit": {
+          "before": 0.3999999999650754,
+          "after": 0.2600000000093132
+        }
+      }
+    },
+    {
+      "key": "time-field-type",
+      "component": "TimeField",
+      "scale": null,
+      "action": "type",
+      "renders": {
+        "before": 0,
+        "after": 0
+      },
+      "engines": {
+        "chromium": {
+          "before": 0.04500007629394531,
+          "after": 0.08999991416931152
+        },
+        "firefox": {
+          "before": 0.11999999999534339,
+          "after": 0.14000000001396984
+        },
+        "webkit": {
+          "before": 0.3200000000069849,
+          "after": 0.23999999999068677
+        }
+      }
+    },
+    {
+      "key": "number-field-type",
+      "component": "NumberField",
+      "scale": null,
+      "action": "type",
+      "renders": {
+        "before": 0,
+        "after": 2
+      },
+      "engines": {
+        "chromium": {
+          "before": 0.08999991416931152,
+          "after": 0.06500005722045898
+        },
+        "firefox": {
+          "before": 0.17999999993480742,
+          "after": 0.11999999999534339
+        },
+        "webkit": {
+          "before": 0.4800000000395812,
+          "after": 0.22000000003026798
+        }
+      }
+    },
+    {
+      "key": "pin-field-type",
+      "component": "PinField",
+      "scale": null,
+      "action": "type",
+      "renders": {
+        "before": 9,
+        "after": 2
+      },
+      "engines": {
+        "chromium": {
+          "before": 0.06999993324279785,
+          "after": 0.1700000762939453
+        },
+        "firefox": {
+          "before": 0.18000000005122274,
+          "after": 0.21999999997206032
+        },
+        "webkit": {
+          "before": 0.4400000000023283,
+          "after": 0.25999999995110556
+        }
+      }
+    },
+    {
+      "key": "phone-field-type",
+      "component": "PhoneField",
+      "scale": null,
+      "action": "type",
+      "renders": {
+        "before": 0,
+        "after": 0
+      },
+      "engines": {
+        "chromium": {
+          "before": 0.14999985694885254,
+          "after": 0.19500017166137695
+        },
+        "firefox": {
+          "before": 0.4199999999254942,
+          "after": 0.30000000004656613
+        },
+        "webkit": {
+          "before": 0.5599999999976717,
+          "after": 0.35999999998603016
+        }
+      }
+    }
+  ]
+}

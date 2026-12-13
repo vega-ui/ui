@@ -1,0 +1,73 @@
+.viewer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--spacing-16);
+    width: min(100%, 1260px);
+}
+
+.list {
+    max-width: 100%;
+    overflow-x: auto;
+}
+
+.tab {
+    width: 100%;
+}
+
+.panel {
+    --expand-radius: 28px;
+    display: grid;
+    grid-template-rows: minmax(0, 1fr) auto;
+    gap: var(--spacing-24);
+    width: 100%;
+    min-block-size: 560px;
+    padding: var(--spacing-32) var(--spacing-24);
+    border-radius: 28px;
+    background: var(--background-color);
+}
+
+.demo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.accordion {
+    width: min(100%, 560px);
+}
+
+.answer {
+    display: block;
+    padding-block-end: var(--spacing-8);
+    color: var(--label-secondary);
+}
+
+.caption {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--spacing-2);
+    max-width: 560px;
+    margin-inline: auto;
+    text-align: center;
+}
+
+.name {
+    margin: 0;
+}
+
+.text {
+    color: var(--label-secondary);
+}
+
+.support {
+    color: var(--label-tertiary);
+}
+
+@media (width < 640px) {
+    .panel {
+        min-block-size: 480px;
+        padding-inline: var(--spacing-12);
+    }
+}

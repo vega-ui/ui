@@ -1,0 +1,128 @@
+.bench {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--spacing-32);
+    width: 100%;
+}
+
+.title {
+    margin: 0;
+    text-align: center;
+    text-wrap: balance;
+}
+
+.panel {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-16);
+    width: min(100%, 980px);
+    padding: var(--spacing-24);
+    border-radius: 36px;
+    background: var(--background-color);
+}
+
+.toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--spacing-12) var(--spacing-16);
+}
+
+.summary {
+    flex: 1 1 260px;
+    color: var(--label-secondary);
+}
+
+.scroller {
+    max-block-size: 560px;
+    overflow: auto;
+    border-radius: 16px;
+    overscroll-behavior: contain;
+}
+
+.scroller:focus-visible {
+    outline: 2px solid var(--color-primary-400);
+    outline-offset: 2px;
+}
+
+.table {
+    inline-size: 100%;
+    border-collapse: collapse;
+    font-variant-numeric: tabular-nums;
+}
+
+.table th,
+.table td {
+    padding: var(--spacing-6) var(--spacing-8);
+    border-block-end: 1px solid var(--release-line);
+    text-align: end;
+    white-space: nowrap;
+}
+
+.table thead th {
+    position: sticky;
+    inset-block-start: 0;
+    background: var(--background-color);
+    color: var(--label-tertiary);
+    font-size: var(--text-label-font-size);
+    line-height: var(--text-label-line-height);
+    font-weight: var(--text-label-font-weight);
+    letter-spacing: var(--text-label-letter-spacing);
+}
+
+.table th:first-child {
+    text-align: start;
+}
+
+.table tbody th {
+    min-inline-size: 220px;
+    color: var(--label-primary);
+    white-space: normal;
+    font-size: var(--text-label-font-size);
+    line-height: var(--text-label-line-height);
+    font-weight: var(--text-label-font-weight);
+    letter-spacing: var(--text-label-letter-spacing);
+}
+
+.table td {
+    color: var(--label-secondary);
+}
+
+.table td[data-trend='better'] {
+    color: var(--color-green-accent-500);
+}
+
+.table td[data-trend='worse'] {
+    color: var(--color-error);
+}
+
+.table tbody th.code {
+    min-inline-size: 0;
+    font-family: var(--site-mono);
+}
+
+.subtitle {
+    margin: 0;
+}
+
+.legend,
+.note {
+    color: var(--label-tertiary);
+}
+
+.note {
+    width: min(100%, 980px);
+    text-align: center;
+}
+
+@media (width < 640px) {
+    .panel {
+        padding: var(--spacing-12);
+        border-radius: 24px;
+    }
+
+    .table tbody th {
+        min-inline-size: 150px;
+    }
+}
