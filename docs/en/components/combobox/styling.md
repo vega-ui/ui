@@ -37,7 +37,7 @@ The same `size` sets the height of every `ListboxOption`. The field height comes
 
 ### ComboboxListbox
 
-The list is positioned under the root with CSS anchor positioning and flips above it when there is no room below. It is at least as wide as the root and grows with its content, has `padding: var(--spacing-4)`, `gap: var(--spacing-3)` and `max-height: 250px`, and scrolls past that height. Its radius is `--combobox-size` times `--combobox-listbox-br-ratio`, or `--combobox-br-ratio` when it is not set.
+The list is positioned under the root with CSS anchor positioning and flips above it when there is no room below. It is at least as wide as the root and grows with its content, has `padding: var(--spacing-3)`, `gap: var(--spacing-2)` and `max-height: 250px`, and scrolls past that height. Its radius is the radius of its options plus that padding: `--combobox-size` times `--combobox-listbox-br-ratio`, or `--combobox-br-ratio` when it is not set, plus `--spacing-3`, so its corners follow theirs.
 
 ### ComboboxTrigger
 
