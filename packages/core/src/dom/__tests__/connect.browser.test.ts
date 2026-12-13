@@ -116,6 +116,46 @@ describe('Critical User Paths', () => {
     expect(outer.instance.state.focused).toBe(false)
   })
 
+  it('tells a widget that asks for it which item held the focus once that item is removed, and focuses the tabbable element before a part, never after the focus left first', async () => {
+    const before = document.createElement('button')
+    document.body.appendChild(before)
+    const root = document.createElement('div')
+    document.body.appendChild(root)
+    const elements = createElements<string>()
+    elements.setRoot(root)
+    for (const fruit of fruits) {
+      const item = document.createElement('button')
+      item.textContent = fruit.label
+      root.appendChild(item)
+      elements.setItem(fruit.id, item)
+    }
+    const lost = vi.fn()
+    const losing = defineWidget({
+      state: shape,
+      step: [listening([focus.lost], (state, input) => {
+        if (!input.is(focus.lost)) return undefined
+        lost(input.key)
+        return keep(state, [act.focusBefore('root')])
+      })],
+    })
+    const instance = createWidget(losing, { items: fruits, mode: 'single' }, { id: 'losing', strict: true })
+    connect(instance, elements).listen(root)
+
+    const apple = elements.item('apple') as HTMLElement
+    apple.focus()
+    apple.remove()
+    await new Promise((resolve) => setTimeout(resolve))
+    expect(lost).toHaveBeenCalledWith('apple')
+    expect(document.activeElement).toBe(before)
+
+    const banana = elements.item('banana') as HTMLElement
+    banana.focus()
+    before.focus()
+    banana.remove()
+    await new Promise((resolve) => setTimeout(resolve))
+    expect(lost).toHaveBeenCalledTimes(1)
+  })
+
   it('runs a timer action and feeds its firing back as an input', () => {
     vi.useFakeTimers()
     const { root, instance } = mount({ items: fruits, mode: 'single' })

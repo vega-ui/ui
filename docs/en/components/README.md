@@ -90,6 +90,7 @@ For decision-oriented navigation across related controls, see [Component Familie
 - [Toast](./toast/)
 - [Toggle](./toggle/)
 - [ToggleGroup](./toggle-group/)
+- [TokenGroup](./token-group/)
 - [Toolbar](./toolbar/)
 - [Tooltip](./tooltip/)
 - [Tree](./tree/)

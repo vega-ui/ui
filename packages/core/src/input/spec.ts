@@ -250,6 +250,7 @@ export const focus = {
   enter: defineInput('focus', 'enter'),
   move: defineInput('focus', 'move'),
   leave: defineInput('focus', 'leave'),
+  lost: defineInput('focus', 'lost'),
 }
 
 export const text = {
