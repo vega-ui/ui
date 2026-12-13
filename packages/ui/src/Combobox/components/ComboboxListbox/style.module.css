@@ -22,7 +22,8 @@
     max-block-size: 250px;
     transition:
             scale var(--duration-spring) var(--ease-spring),
-            opacity var(--duration-exit) var(--ease-smooth);
+            opacity var(--duration-exit) var(--ease-smooth),
+            filter var(--duration-exit) var(--ease-smooth);
     border-radius: calc(var(--combobox-size) * var(--combobox-listbox-br-ratio, var(--combobox-br-ratio)));
 }
 
@@ -42,7 +43,7 @@
 @starting-style {
     .listbox:where(:popover-open) {
         scale: .95;
-        opacity: 0;
+        filter: opacity(0);
     }
 }
 

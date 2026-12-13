@@ -162,6 +162,12 @@ const SCROLL_END_FALLBACK = 80
 
 const receivers = new WeakMap<Elements<unknown>, (input: Input) => void>()
 
+const MODAL_OPEN = 'data-modal-open'
+
+const releaseScroll = () => {
+  if (!document.querySelector(':modal')) document.documentElement.removeAttribute(MODAL_OPEN)
+}
+
 const INTERACTIVE = 'a[href], button, input, select, textarea, [contenteditable]:not([contenteditable="false"]), [tabindex]'
 
 const IMPLICIT_ORIENTATIONS = new Map<string, Orientation>([
@@ -284,6 +290,7 @@ export const connect = <WidgetShape extends AnyShape>(instance: WidgetInstance<W
     send(createInput(scroll.end, { part: partAt(element), scroller: scrollOf(element) }))
   }
   let focusing: Element | null = null
+  let showedModal = false
   let focusOrigin: HTMLElement | null = null
 
   const declares = (spec: InputSpec) => instance.listens.some((declared) => declared.type === spec.type && declared.name === spec.name)
@@ -573,6 +580,8 @@ export const connect = <WidgetShape extends AnyShape>(instance: WidgetInstance<W
         const element = elements.part(action.part)
         if (!(element instanceof HTMLDialogElement)) return waits
         if (!element.open) element.showModal()
+        showedModal = true
+        document.documentElement.setAttribute(MODAL_OPEN, '')
         send(createInput(browser.toggle, { to: true, part: action.part }))
         return false
       }
@@ -1176,6 +1185,7 @@ export const connect = <WidgetShape extends AnyShape>(instance: WidgetInstance<W
     },
 
     close(event) {
+      releaseScroll()
       if (!accepts(event)) return false
       const part = event.target instanceof Element ? elements.partOf(event.target) : undefined
       return dispatch(event, createInput(browser.close, { part }))
@@ -1256,6 +1266,7 @@ export const connect = <WidgetShape extends AnyShape>(instance: WidgetInstance<W
 
   const disconnect = () => {
     if (receivers.get(elements) === receive) receivers.delete(elements)
+    if (showedModal) queueMicrotask(releaseScroll)
     controller.abort()
     for (const running of timers.values()) clearTimeout(running.handle)
     timers.clear()

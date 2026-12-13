@@ -1,4 +1,4 @@
-:global(html):has(.dialog:modal) {
+:global(html[data-modal-open]) {
     overflow: hidden;
 }
 

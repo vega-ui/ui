@@ -18,3 +18,59 @@
     border-radius: calc(var(--checkbox-size) * var(--checkbox-br-ratio));
     overflow: hidden;
 }
+
+/* primary/checked | primary/indeterminate */
+
+:where([data-variant='primary']) > input[type='checkbox']:checked ~ .indicator,
+:where([data-variant='primary']) > input[type='checkbox']:indeterminate ~ .indicator {
+    --checkbox-background-color: var(--color-primary-500);
+    --checkbox-border-color: var(--color-primary-500);
+    --checkbox-border-color-hover: var(--color-primary-600);
+    --checkbox-border-color-active: var(--color-primary-700);
+    --checkbox-color: var(--color-white);
+}
+
+/* secondary/checked | secondary/indeterminate */
+
+:where([data-variant='secondary']) > input[type='checkbox']:checked ~ .indicator,
+:where([data-variant='secondary']) > input[type='checkbox']:indeterminate ~ .indicator {
+    --checkbox-background-color: var(--color-secondary-500);
+    --checkbox-border-color: var(--color-secondary-500);
+    --checkbox-border-color-hover: var(--color-secondary-600);
+    --checkbox-border-color-active: var(--color-secondary-700);
+    --checkbox-color: var(--text-color-inverse);
+}
+
+/* invalid */
+
+input[type='checkbox']:is([aria-invalid='true'], :user-invalid) ~ .indicator {
+    --checkbox-border-color: var(--color-error);
+    --checkbox-border-color-hover: var(--color-error);
+    --checkbox-border-color-active: var(--color-error);
+}
+
+/* focus */
+
+input[type='checkbox']:focus-visible ~ .indicator {
+    --checkbox-outline: 2px solid var(--focus-color);
+}
+
+/* interactive states */
+
+input[type='checkbox']:not(:disabled):hover ~ .indicator {
+    --checkbox-border-color: var(--checkbox-border-color-hover);
+}
+
+input[type='checkbox']:not(:disabled):active ~ .indicator {
+    --checkbox-border-color: var(--checkbox-border-color-active);
+}
+
+/* indeterminate/checked flags */
+
+input[type='checkbox']:indeterminate ~ .indicator {
+    --checkbox-indeterminate: 1;
+}
+
+input[type='checkbox']:checked ~ .indicator {
+    --checkbox-checked: 1;
+}

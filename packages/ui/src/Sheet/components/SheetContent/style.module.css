@@ -34,7 +34,7 @@
     initial-value: 0;
 }
 
-:global(html):has(.content:modal) {
+:global(html[data-modal-open]) {
     overflow: hidden;
 }
 

@@ -252,6 +252,68 @@ describe('Critical User Paths', () => {
     expect(dialog.open).toBe(false)
   })
 
+  it('marks the page while a modal dialog is open, until the last one closes', async () => {
+    const { root, elements } = mount({ items: fruits, mode: 'single' })
+    const first = document.createElement('dialog')
+    const second = document.createElement('dialog')
+    root.append(first, second)
+    elements.setPart('first', first)
+    elements.setPart('second', second)
+
+    const showFirst = command()('showFirst')
+    const showSecond = command()('showSecond')
+    const showing = defineWidget({
+      state: shape,
+      step: [
+        (state, input) => (input.is(showFirst) ? keep(state, [act.showModal('first')]) : undefined),
+        (state, input) => (input.is(showSecond) ? keep(state, [act.showModal('second')]) : undefined),
+        listening([browser.close], (state) => keep(state)),
+      ],
+    })
+    const connection = connect(createWidget(showing, { items: fruits, mode: 'single' }, { id: 'widget', strict: true }), elements)
+    connection.listen(first)
+    connection.listen(second)
+    const marked = () => document.documentElement.hasAttribute('data-modal-open')
+    const close = (dialog: HTMLDialogElement) => new Promise<void>((resolve) => {
+      dialog.addEventListener('close', () => resolve(), { once: true })
+      dialog.close()
+    })
+
+    connection.send(createInput(showFirst))
+    connection.send(createInput(showSecond))
+    expect(marked()).toBe(true)
+
+    await close(second)
+    expect(marked()).toBe(true)
+
+    await close(first)
+    expect(marked()).toBe(false)
+
+    connection.send(createInput(showFirst))
+    expect(marked()).toBe(true)
+  })
+
+  it('unmarks the page when an open modal dialog is removed with its widget', async () => {
+    const { root, elements } = mount({ items: fruits, mode: 'single' })
+    const dialog = document.createElement('dialog')
+    root.appendChild(dialog)
+    elements.setPart('dialog', dialog)
+
+    const show = command()('show')
+    const showing = defineWidget({
+      state: shape,
+      step: [(state, input) => (input.is(show) ? keep(state, [act.showModal('dialog')]) : undefined)],
+    })
+    const connection = connect(createWidget(showing, { items: fruits, mode: 'single' }, { id: 'widget', strict: true }), elements)
+    connection.send(createInput(show))
+    expect(document.documentElement.hasAttribute('data-modal-open')).toBe(true)
+
+    dialog.remove()
+    connection.disconnect()
+    await Promise.resolve()
+    expect(document.documentElement.hasAttribute('data-modal-open')).toBe(false)
+  })
+
   it('leaves a light dismiss to a browser that closes a dialog by closedby itself', () => {
     const { root, elements } = mount({ items: fruits, mode: 'single' })
     const dialog = document.createElement('dialog')

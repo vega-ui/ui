@@ -25,7 +25,8 @@
     transform-origin: var(--menu-origin-x, left) var(--menu-origin-y, top);
     transition:
             scale var(--duration-spring) var(--ease-spring),
-            opacity var(--duration-exit) var(--ease-smooth);
+            opacity var(--duration-exit) var(--ease-smooth),
+            filter var(--duration-exit) var(--ease-smooth);
 }
 
 .content:where([data-size='sm']) {
@@ -144,7 +145,7 @@
 @starting-style {
     .content:where(:popover-open) {
         scale: .95;
-        opacity: 0;
+        filter: opacity(0);
     }
 }
 

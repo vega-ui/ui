@@ -4,10 +4,72 @@
     border-radius: inherit;
     inline-size: var(--switch-indicator-width, var(--switch-indicator-size));
     block-size: var(--switch-indicator-size);
-    position: relative;
-    inset-inline-start: var(--switch-indicator-offset, 0%);
+    margin-inline-start: var(--switch-indicator-offset, 0%);
     transition:
-            inset-inline-start var(--transition-fast-state-delay) ease-in,
+            margin-inline-start var(--transition-fast-state-delay) ease-in,
             width var(--transition-fast-state-delay) ease-in;
     transition-delay: var(--switch-indicator-transition-delay, 0s);
+}
+
+.indicator::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    outline: 2px solid transparent;
+    background-color: var(--switch-background-color);
+    transition: background-color var(--transition-state-delay) ease-in;
+}
+
+/* checked indicator position */
+
+input:checked ~ .indicator {
+    --switch-indicator-offset: calc(100% - var(--switch-indicator-width, var(--switch-indicator-size)));
+}
+
+/* primary/checked */
+
+:where([data-variant='primary']) > input:checked ~ .indicator {
+    --switch-background-color: var(--color-primary-500);
+    --switch-background-color-hover: var(--color-primary-600);
+    --switch-background-color-active: var(--color-primary-700);
+}
+
+/* secondary/checked */
+
+:where([data-variant='secondary']) > input:checked ~ .indicator {
+    --switch-background-color: var(--color-secondary-500);
+    --switch-background-color-hover: var(--color-secondary-600);
+    --switch-background-color-active: var(--color-secondary-700);
+}
+
+/* invalid */
+
+input:is([aria-invalid='true'], :user-invalid) ~ .indicator::before {
+    outline: 1px solid var(--color-error);
+    outline-offset: -1px;
+}
+
+/* focus */
+
+input:focus-visible ~ .indicator::before {
+    outline: 2px solid var(--focus-color);
+    outline-offset: 0;
+}
+
+/* interactive states */
+
+input:not(:disabled):hover ~ .indicator::before {
+    background-color: var(--switch-background-color-hover);
+}
+
+input:not(:disabled):active ~ .indicator {
+    --switch-indicator-size-ratio: .125;
+    --switch-indicator-transition-delay: .5s;
+    --switch-indicator-width: calc(var(--switch-indicator-size) * (1 + var(--switch-indicator-size-ratio)));
+}
+
+input:not(:disabled):active ~ .indicator::before {
+    background-color: var(--switch-background-color-active);
 }
