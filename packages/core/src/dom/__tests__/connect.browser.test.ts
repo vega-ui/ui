@@ -141,15 +141,17 @@ describe('Critical User Paths', () => {
     const instance = createWidget(losing, { items: fruits, mode: 'single' }, { id: 'losing', strict: true })
     connect(instance, elements).listen(root)
 
-    elements.item('apple')!.focus()
-    elements.item('apple')!.remove()
+    const apple = elements.item('apple') as HTMLElement
+    apple.focus()
+    apple.remove()
     await new Promise((resolve) => setTimeout(resolve))
     expect(lost).toHaveBeenCalledWith('apple')
     expect(document.activeElement).toBe(before)
 
-    elements.item('banana')!.focus()
+    const banana = elements.item('banana') as HTMLElement
+    banana.focus()
     before.focus()
-    elements.item('banana')!.remove()
+    banana.remove()
     await new Promise((resolve) => setTimeout(resolve))
     expect(lost).toHaveBeenCalledTimes(1)
   })
