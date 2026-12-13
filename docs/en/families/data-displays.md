@@ -14,6 +14,7 @@ Use this page when the UI is showing structured information and the first decisi
 - Use [Tabs](../components/tabs/) when one area shows one of several panels and switching keeps the URL.
 - Use [Tree](../components/tree/) for items nested several levels deep, such as folders and files, that users open, close and select.
 - Use [Attachment](../components/attachment/) to show one file, chosen by the user or stored on a server, with its preview and actions.
+- Use [TokenGroup](../components/token-group/) to show a set of values as tokens the user can remove or select, like the values chosen in a combobox.
 
 ## By Interaction Model
 
@@ -27,6 +28,7 @@ Use this page when the UI is showing structured information and the first decisi
 - Panels switched in place: [Tabs](../components/tabs/)
 - Nested items that open and close: [Tree](../components/tree/)
 - One file with its preview: [Attachment](../components/attachment/)
+- Values to remove or select one by one: [TokenGroup](../components/token-group/)
 
 ## Common Misclassifications
 
