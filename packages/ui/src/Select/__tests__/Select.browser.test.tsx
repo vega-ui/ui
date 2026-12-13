@@ -957,7 +957,7 @@ describe('Select', () => {
         await userEvent.keyboard('{ArrowDown}');
         await toBeOpened(r);
         const listbox = getListbox(r);
-        await Promise.all(listbox.getAnimations().map((animation) => animation.finished));
+        await expect.poll(() => listbox.getBoundingClientRect().height).toBe(listbox.offsetHeight);
         const { paddingTop, paddingBottom } = getComputedStyle(listbox);
         const top = listbox.getBoundingClientRect().top + listbox.clientTop + parseFloat(paddingTop);
         const bottom = top + listbox.clientHeight - parseFloat(paddingTop) - parseFloat(paddingBottom);
