@@ -7,8 +7,8 @@
     color: var(--text-color);
     display: flex;
     flex-direction: column;
-    gap: var(--spacing-1);
-    padding: var(--spacing-4);
+    gap: var(--spacing-2);
+    padding: var(--spacing-3);
     box-sizing: border-box;
     inline-size: max-content;
     min-inline-size: var(--spacing-52);
@@ -18,7 +18,7 @@
     background: color-mix(in srgb, var(--surface-floating-base) var(--surface-floating-veil), transparent);
     backdrop-filter: var(--surface-floating-backdrop);
     box-shadow: var(--surface-shadow);
-    --menu-radius: calc(var(--menu-item-size) * var(--br-ratio) + var(--spacing-4));
+    --menu-radius: calc(var(--menu-item-size) * var(--br-ratio) + var(--spacing-3));
     border-radius: var(--menu-radius);
     position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline;
     position-visibility: always;
@@ -98,8 +98,8 @@
 
 .content:where([data-side='inline-end']) {
     position-area: inline-end span-block-end;
-    margin-block-start: calc(var(--spacing-4) * -1);
-    margin-inline-start: calc(var(--spacing-4) + var(--spacing-2));
+    margin-block-start: calc(var(--spacing-3) * -1);
+    margin-inline-start: calc(var(--spacing-3) + var(--spacing-2));
     --menu-origin-x: left;
     --menu-origin-y: top;
 }
@@ -110,8 +110,8 @@
 
 .content:where([data-side='point']) {
     position-area: block-end inline-end;
-    margin-block-start: calc(var(--menu-radius) * -0.3 - var(--spacing-1));
-    margin-inline-start: calc(var(--menu-radius) * -0.3 - var(--spacing-1));
+    margin-block-start: calc(var(--menu-radius) * -0.6);
+    margin-inline-start: calc(var(--spacing-3) / -2);
 }
 
 .content:where([data-side='top'][data-align='center'], [data-side='bottom'][data-align='center']) {
@@ -127,7 +127,7 @@
 }
 
 .content :where(hr, [role='separator']) {
-    margin-block: var(--spacing-2);
+    margin-block: var(--spacing-1);
 }
 
 .content:where(:not(:popover-open)) {
