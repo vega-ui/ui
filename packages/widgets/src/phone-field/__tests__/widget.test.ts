@@ -181,3 +181,23 @@ describe('Edge Cases', () => {
     expect(phoneField.state.text).toBe('+1 201 555-0123')
   })
 })
+
+describe('Performance', () => {
+  it('reads the shown text once for its country and once for its value on a keystroke', () => {
+    const parsed: string[] = []
+    const counting: PhoneNumbering = {
+      ...phoneNumbering,
+      parse: (text, country) => {
+        parsed.push(text)
+        return phoneNumbering.parse(text, country)
+      },
+    }
+    const phoneField = typeInto(simulatePhone({ numbering: counting, defaultCountry: 'US' }), '415555')
+    parsed.length = 0
+
+    typeInto(phoneField, '2')
+
+    expect(phoneField.state.text).toBe('+1 415 555-2')
+    expect(parsed.filter((text) => text === '+1 415 555-2')).toHaveLength(2)
+  })
+})
