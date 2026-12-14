@@ -1524,21 +1524,23 @@ describe('Edge Cases', () => {
     expect(outcomes).toEqual(['load', 'error'])
   })
 
+
   it('listens to the page only once a root registers, so a connection of a dropped render leaves nothing behind', () => {
-    const page = vi.spyOn(document, 'addEventListener')
+    const subscribing = vi.spyOn(AbortSignal.prototype, 'addEventListener')
     const widget = defineWidget({ state: state({ options: {}, owns: {} }), step: [listening([browser.reset, text.select], (current) => keep(current))], output: {} })
     const elements = createElements<never>()
     const connection = connect(createWidget(widget, {}, { id: 'widget' }), elements)
 
-    expect(page).not.toHaveBeenCalled()
+    expect(subscribing).not.toHaveBeenCalled()
 
     const root = document.createElement('div')
     document.body.appendChild(root)
     elements.setRoot(root)
 
-    expect(page).toHaveBeenCalledWith('reset', expect.any(Function), expect.anything())
+    expect(subscribing).toHaveBeenCalledWith('abort', expect.any(Function), expect.anything())
     connection.disconnect()
-    page.mockRestore()
+    root.remove()
+    subscribing.mockRestore()
   })
 
   it('handles an event once when it bubbles through two roots of one widget, as the nearest root', () => {
@@ -2012,6 +2014,28 @@ describe('Accessibility', () => {
 })
 
 describe('Performance', () => {
+  it('adds one page listener per event, however many widgets listen to the page', () => {
+    const page = vi.spyOn(document, 'addEventListener')
+    const widget = defineWidget({ state: state({ options: {}, owns: {} }), step: [listening([browser.reset, text.select], (current) => keep(current))], output: {} })
+    const roots = Array.from({ length: 10 }, () => {
+      const root = document.createElement('input')
+      document.body.appendChild(root)
+      const elements = createElements<never>()
+      const connection = connect(createWidget(widget, {}, { id: 'widget' }), elements)
+      elements.setRoot(root)
+      return { root, connection }
+    })
+    const added = (type: string) => page.mock.calls.filter(([name]) => name === type).length
+
+    expect(added('reset')).toBeLessThanOrEqual(1)
+    expect(added('selectionchange')).toBeLessThanOrEqual(1)
+    for (const { root, connection } of roots) {
+      connection.disconnect()
+      root.remove()
+    }
+    page.mockRestore()
+  })
+
   it('checks only the own controls of each widget when a form is reset', async () => {
     const form = document.createElement('form')
     const fields = Array.from({ length: 20 }, () => Object.assign(document.createElement('input'), { defaultValue: 'default' }))

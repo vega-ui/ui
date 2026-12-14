@@ -9,6 +9,7 @@ import { fieldOf, filesOf, isTextField, selectedValuesOf } from './fields'
 import { holdsFocusable } from './focusables'
 import { isComposing, keyInput } from './keys'
 import { pressesText, scrollerBelow, scrollOf } from './measure'
+import { listenToPage } from './pageEvents'
 import { hears, spins } from './sources'
 import { inDisabledControl, inOpenPopup, isTextEntry, yieldsToNative } from './yield'
 
@@ -551,11 +552,11 @@ export const selectionSource: Source = {
       waiting = false
       changed()
     }
-    document.addEventListener('selectionchange', changed, { capture: true, signal: context.signal })
-    document.addEventListener('focusin', changed, { signal: context.signal })
-    document.addEventListener('pointerdown', hold, { capture: true, signal: context.signal })
-    document.addEventListener('pointerup', release, { capture: true, signal: context.signal })
-    document.addEventListener('pointercancel', release, { capture: true, signal: context.signal })
+    listenToPage(document, 'selectionchange', changed, context.signal, true)
+    listenToPage(document, 'focusin', changed, context.signal)
+    listenToPage(document, 'pointerdown', hold, context.signal, true)
+    listenToPage(document, 'pointerup', release, context.signal, true)
+    listenToPage(document, 'pointercancel', release, context.signal, true)
   },
 }
 
@@ -634,19 +635,19 @@ export const submitSource: Source = {
 
 export const resetSource: Source = {
   page(context) {
-    document.addEventListener('reset', (event) => {
+    listenToPage(document, 'reset', (event) => {
       if (event.defaultPrevented || !(event.target instanceof HTMLFormElement)) return
 
       const form = event.target
       const owns = [...context.elements.roots()].some((root) => listedControls(root).some((control) => control.form === form))
       if (owns) queueMicrotask(() => void context.send(createInput(browser.reset)))
-    }, { signal: context.signal })
+    }, context.signal)
   },
 }
 
 export const revealSource: Source = {
   page(context) {
-    document.addEventListener('beforematch', (event) => {
+    listenToPage(document, 'beforematch', (event) => {
       const revealed = event.target instanceof Element ? context.elements.boundOf(event.target) : undefined
       if (!revealed) return
 
@@ -654,7 +655,7 @@ export const revealSource: Source = {
       requestAnimationFrame(() => {
         if (!context.signal.aborted) context.paint(revealed.element)
       })
-    }, { capture: true, signal: context.signal })
+    }, context.signal, true)
   },
 }
 
@@ -669,9 +670,9 @@ export const activitySource: Source = {
       active = now
       context.send(createInput(active ? browser.active : browser.inactive))
     }
-    window.addEventListener('focus', changed, { signal: context.signal })
-    window.addEventListener('blur', changed, { signal: context.signal })
-    document.addEventListener('visibilitychange', changed, { signal: context.signal })
+    listenToPage(window, 'focus', changed, context.signal)
+    listenToPage(window, 'blur', changed, context.signal)
+    listenToPage(document, 'visibilitychange', changed, context.signal)
     if (!active) queueMicrotask(() => void context.send(createInput(browser.inactive)))
   },
 }
@@ -679,9 +680,11 @@ export const activitySource: Source = {
 export const viewportSource: Source = {
   page(context) {
     const changed = () => void context.send(createInput(layout.viewport))
-    window.addEventListener('resize', changed, { signal: context.signal })
-    window.visualViewport?.addEventListener('resize', changed, { signal: context.signal })
-    window.visualViewport?.addEventListener('scroll', changed, { signal: context.signal })
+    listenToPage(window, 'resize', changed, context.signal)
+    if (!window.visualViewport) return
+
+    listenToPage(window.visualViewport, 'resize', changed, context.signal)
+    listenToPage(window.visualViewport, 'scroll', changed, context.signal)
   },
 }
 
