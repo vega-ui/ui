@@ -11,7 +11,6 @@ const UI = path.join(PACKAGES, 'ui');
 const DIST = path.join(UI, 'dist');
 const BUILT_PACKAGES = ['ui', 'core', 'widgets', 'utils', 'hooks', 'i18n'];
 const INTERACTIVE = [`${path.sep}packages${path.sep}core${path.sep}`, `${path.sep}packages${path.sep}widgets${path.sep}`];
-const CLASS_HASH = /_([a-z0-9]{5})_\d+$/;
 const LIMITS = path.join(ROOT, 'limits.json');
 
 interface Sizes { min: number, gzip: number, brotli: number }
@@ -84,59 +83,6 @@ const bundle = async (file: string) => {
   return { code: result.outputFiles[0].text, metafile: result.metafile };
 };
 
-const hashesOf = (metafile: Metafile) => {
-  const hashes = new Set<string>();
-  for (const input of Object.keys(metafile.inputs)) {
-    if (!input.endsWith('.module.css.js')) continue;
-    const source = readFileSync(path.resolve(REPO, input), 'utf8');
-    for (const [, value] of source.matchAll(/"([^"]*)"/g)) {
-      for (const className of value.split(/\s+/)) {
-        const match = CLASS_HASH.exec(className);
-        if (match) hashes.add(match[1]);
-      }
-    }
-  }
-  return hashes;
-};
-
-const topLevelBlocks = (css: string) => {
-  const blocks: string[] = [];
-  let depth = 0;
-  let start = 0;
-  let quote = '';
-  for (let position = 0; position < css.length; position += 1) {
-    const character = css[position];
-    if (quote) {
-      if (character === quote && css[position - 1] !== '\\') quote = '';
-      continue;
-    }
-    if (character === '"' || character === '\'') quote = character;
-    else if (character === '{') depth += 1;
-    else if (character === ';' && depth === 0) {
-      blocks.push(css.slice(start, position + 1));
-      start = position + 1;
-    } else if (character === '}') {
-      depth -= 1;
-      if (depth === 0) {
-        blocks.push(css.slice(start, position + 1));
-        start = position + 1;
-      }
-    }
-  }
-  return blocks;
-};
-
-const ownedBlocks = (css: string) => {
-  const owned: { owner: string | null, text: string }[] = [];
-  let owner: string | null = null;
-  for (const text of topLevelBlocks(css)) {
-    const match = /_[\w-]+?_([a-z0-9]{5})_\d+/.exec(text);
-    if (match) owner = match[1];
-    owned.push({ owner, text });
-  }
-  return owned;
-};
-
 const minifiedCss = async (files: string[]) => {
   const source = files.map((file) => readFileSync(file, 'utf8')).join('\n');
   const { code } = await transform(source, { loader: 'css', minify: true });
@@ -150,7 +96,16 @@ const kb = (bytes: number) => (bytes / 1024).toFixed(1);
 await ensureBuilt();
 
 const indexCss = readFileSync(path.join(DIST, 'index.css'), 'utf8');
-const blocks = ownedBlocks(indexCss);
+
+const cssOf = async (name: string) => {
+  if (name === '.') return indexCss;
+
+  const file = path.join(DIST, name, 'style.css');
+  if (!existsSync(file)) return '';
+
+  const result = await build({ entryPoints: [file], bundle: true, minify: true, write: false, logLevel: 'silent' });
+  return result.outputFiles[0].text;
+};
 const results: { entry: string, js: Sizes, css: Sizes, modules: number, interactive: boolean }[] = [];
 const includedByEntry = new Map<string, Record<string, number>>();
 
@@ -166,8 +121,7 @@ const includedOf = (metafile: Metafile) => {
 
 for (const { name, file } of entries()) {
   const { code, metafile } = await bundle(file);
-  const hashes = hashesOf(metafile);
-  const css = blocks.filter((block) => block.owner !== null && hashes.has(block.owner)).map((block) => block.text).join('');
+  const css = await cssOf(name);
   const included = includedOf(metafile);
   const inputs = Object.keys(included);
   const interactive = name !== '.' && inputs.some((input) => INTERACTIVE.some((marker) => path.resolve(REPO, input).includes(marker)));
@@ -186,7 +140,6 @@ const shared = { entries: interactiveEntries.length, modules: commonModules.leng
 
 const totals = {
   distIndexCss: sizesOf(indexCss),
-  unownedCss: sizesOf(blocks.filter((block) => block.owner === null).map((block) => block.text).join('')),
   theme: sizesOf(await minifiedCss(cssFilesIn(path.join(PACKAGES, 'theme/src')))),
   tokens: sizesOf(await minifiedCss(cssFilesIn(path.join(PACKAGES, 'tokens/src')))),
 };

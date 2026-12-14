@@ -36,6 +36,7 @@
       }
     },
     "./style.css": "./dist/index.css",
+    "./*/style.css": "./dist/*/style.css",
     "./internals/*": null,
     "./*": {
       "source": "./src/*/index.ts",

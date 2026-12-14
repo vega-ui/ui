@@ -7,6 +7,7 @@ import tsconfigPaths from 'vite-tsconfig-paths';
 import { resolve } from 'node:path';
 import { globSync } from 'node:fs';
 import * as packageJson from './package.json';
+import { componentStyles } from './componentStyles';
 
 // https://vite.dev/config/
 export default defineConfig({
@@ -23,7 +24,8 @@ export default defineConfig({
       svgrOptions: {
         ref: true,
       }
-    })
+    }),
+    componentStyles(resolve(__dirname, 'src')),
   ],
   build: {
     sourcemap: true,
