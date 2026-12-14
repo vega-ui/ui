@@ -95,9 +95,9 @@ const moveTo = (session: Session, { x, y }: Point) => {
   return session.cdp.send('Input.dispatchMouseEvent', { type: 'mouseMoved', x, y });
 };
 
-const wheelAt = (session: Session, { x, y }: Point) => {
-  if (!session.cdp) return session.page.mouse.wheel(0, 40);
-  return session.cdp.send('Input.dispatchMouseEvent', { type: 'mouseWheel', x, y, deltaX: 0, deltaY: 40 });
+const wheelAt = (session: Session, { x, y }: Point, horizontal = false) => {
+  if (!session.cdp) return session.page.mouse.wheel(horizontal ? 40 : 0, horizontal ? 0 : 40);
+  return session.cdp.send('Input.dispatchMouseEvent', { type: 'mouseWheel', x, y, deltaX: horizontal ? 40 : 0, deltaY: horizontal ? 0 : 40 });
 };
 
 const pointOf = async (session: Session, selector: string) => {
@@ -170,10 +170,10 @@ const sweep = (selector: string) => async (session: Session): Promise<Sent> => {
   return { inputs: POINTER_MOVES, pending, event: 'pointermove', point: pointAt(POINTER_MOVES - 1) };
 };
 
-const scrollOver = (selector: string) => async (session: Session): Promise<Sent> => {
+const scrollOver = (selector: string, horizontal = false) => async (session: Session): Promise<Sent> => {
   const point = await pointOf(session, selector);
   await moveTo(session, point);
-  const pending = await stream(WHEEL_TICKS, WHEEL_INTERVAL, () => wheelAt(session, point));
+  const pending = await stream(WHEEL_TICKS, WHEEL_INTERVAL, () => wheelAt(session, point, horizontal));
   return { inputs: WHEEL_TICKS, pending, event: 'wheel' };
 };
 
@@ -341,6 +341,7 @@ const CASES: Case[] = [
   { id: 'pointer-menuItems-50', scenario: 'menuItems', count: 50, variants: VEGA, setup: openWith('[data-open]'), drive: sweep('[role=menu]'), check: hoveredIsActive },
   { id: 'pointer-grid-500', scenario: 'grid', count: 500, variants: BOTH, drive: sweep('[data-scroller]') },
   { id: 'wheel-calendar', scenario: 'calendar', count: 1, variants: VEGA, drive: scrollOver('[role=grid]') },
+  { id: 'swipe-calendar', scenario: 'calendar', count: 1, variants: VEGA, drive: scrollOver('[role=grid]', true) },
   { id: 'wheel-wheelPicker', scenario: 'wheelPicker', count: 1, variants: VEGA, drive: scrollOver('[role=spinbutton]'), check: scrolled },
   { id: 'wheel-dayPicker', scenario: 'dayPicker', count: 1, variants: VEGA, drive: scrollOver('[role=grid]') },
   { id: 'wheel-table-1000', scenario: 'table', count: 1000, variants: BOTH, drive: scrollOver('[data-scroller]'), check: scrolled },
