@@ -1,11 +1,12 @@
 import { act, ComponentProps, FC } from 'react';
 import { renderToString } from 'react-dom/server';
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, describe, expect, it, MockInstance, vi } from 'vitest';
 import { cleanup, render } from '@testing-library/react';
 import { userEvent } from 'vitest/browser';
 
 import { Tree } from '../Tree';
 import { TreeGroup, TreeItem, TreeItemLabel, TreeItemTrigger } from '../components';
+import { useTreeContext } from '../contexts';
 
 afterEach(cleanup);
 
@@ -233,6 +234,27 @@ describe('Edge Cases', () => {
     expect(document.activeElement).toBe(item('beta'));
   });
 });
+
+describe('Performance', () => {
+  it('does not subscribe each item to the element registry of the tree', () => {
+    const files = Array.from({ length: 40 }, (_, index) => `file-${index}`)
+    let subscribe: MockInstance | undefined
+    const Probe: FC = () => {
+      const { elements } = useTreeContext().handle
+      subscribe ??= vi.spyOn(elements, 'subscribe')
+      return null
+    }
+
+    render(
+      <Tree aria-label='Files'>
+        <Probe />
+        {files.map((file) => <TreeItem key={file} value={file}><TreeItemLabel>{file}</TreeItemLabel></TreeItem>)}
+      </Tree>,
+    )
+
+    expect(subscribe?.mock.calls.length).toBeLessThan(files.length)
+  })
+})
 
 describe('Accessibility', () => {
   it('renders the own disabled state of an item and its label in the first commit and on the server', async () => {
