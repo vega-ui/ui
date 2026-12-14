@@ -29,7 +29,7 @@ export default defineConfig({
     sourcemap: true,
     lib: {
       formats: ['es'],
-      entry: [resolve(__dirname, 'src/index.ts'), ...globSync('src/**/*/index.ts')],
+      entry: [resolve(__dirname, 'src/index.ts'), ...globSync('src/**/*/index.ts', { exclude: (path) => path.includes('__tests__') })],
       fileName: (_, entryName) => {
         const path = `${entryName}.js`
         return path.startsWith('src') ? path.replace('src/', '') : path;
