@@ -12,8 +12,7 @@ export interface ColorSwatchPickerContextState {
   disabled?: boolean
   required?: boolean
   size: ColorSwatchSize
-  isSelected(color: string): boolean | undefined
-  isDefaultSelected(color: string): boolean
+  defaultValue?: string | readonly string[]
   select(color: string, input: HTMLInputElement): void
 }
 
@@ -21,7 +20,5 @@ export const [ColorSwatchPickerProvider, useColorSwatchPickerContext] = createCo
   handle: createHandle(colorSwatchPickerWidget, { items: [], value: undefined, format: undefined }, { id: 'color-swatch-picker' }),
   multiple: false,
   size: 'md',
-  isSelected: () => undefined,
-  isDefaultSelected: () => false,
   select: () => {},
 }))

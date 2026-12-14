@@ -24,7 +24,7 @@ export const colorSwatchPickerShape = state({
 
 type ColorSwatchPickerSnapshot = typeof colorSwatchPickerShape.__snapshot
 
-const checkedOf = ({ options }: ColorSwatchPickerSnapshot, color: string) => {
+export const checkedOf = ({ options }: ColorSwatchPickerSnapshot, color: string) => {
   if (options.value === undefined) return undefined
 
   return includesSwatchColor(options.value, color, options.format)

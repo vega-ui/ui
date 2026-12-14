@@ -2,8 +2,8 @@
 
 import { FC, InputHTMLAttributes, Ref } from 'react';
 import { useMergeRefs } from '@vega-ui/hooks';
-import { itemPart } from '@vega-ui/widgets/color-swatch-picker';
-import { useItem } from '../../../internals/widget';
+import { checkedOf, includesSwatchColor, itemPart } from '@vega-ui/widgets/color-swatch-picker';
+import { useItem, useSnapshot } from '../../../internals/widget';
 import { ColorSwatch } from '../../../ColorSwatch';
 import { useColorSwatchPickerContext } from '../../contexts';
 import style from './style.module.css';
@@ -29,7 +29,7 @@ export interface ColorSwatchPickerItemProps extends Omit<InputHTMLAttributes<HTM
  */
 export const ColorSwatchPickerItem: FC<ColorSwatchPickerItemProps> = ({ value, className, disabled, onChange, ref, ...props }) => {
   const picker = useColorSwatchPickerContext()
-  const checked = picker.isSelected(value)
+  const checked = useSnapshot(picker.handle, (state) => checkedOf(state, value))
   const register = useItem(picker.handle, value, undefined, itemPart)
   const mergedRef = useMergeRefs([register, ref])
 
@@ -40,7 +40,7 @@ export const ColorSwatchPickerItem: FC<ColorSwatchPickerItemProps> = ({ value, c
         name={picker.name}
         value={value}
         checked={checked}
-        defaultChecked={checked === undefined ? picker.isDefaultSelected(value) : undefined}
+        defaultChecked={checked === undefined ? includesSwatchColor(picker.defaultValue, value) : undefined}
         disabled={picker.disabled || disabled}
         required={picker.required}
         className={className}

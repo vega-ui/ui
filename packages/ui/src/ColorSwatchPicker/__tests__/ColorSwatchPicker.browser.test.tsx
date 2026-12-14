@@ -6,6 +6,7 @@ import { page, userEvent } from 'vitest/browser';
 import { ColorSwatchPicker, type ColorSwatchPickerProps } from '../ColorSwatchPicker';
 import { ColorSwatchPickerItem } from '../components';
 import { ColorPicker } from '../../ColorPicker';
+import { countComponentRenders } from '../../__tests__';
 
 afterEach(cleanup);
 
@@ -126,6 +127,22 @@ describe('ColorSwatchPicker', () => {
 
       rerender(<PaletteTest value='#007AFF' />)
       await expect.element(page.getByRole('radio', { name: 'Blue' })).toBeChecked()
+    })
+  })
+
+  describe('Performance', () => {
+    it('renders only the swatches whose checked state changes when the color of a ColorPicker changes', async () => {
+      const { keysOf, clear } = countComponentRenders()
+      const palette = <PaletteTest />
+      const r = render(<ColorPicker value='#123456'>{palette}</ColorPicker>)
+      clear()
+
+      r.rerender(<ColorPicker value='#123457'>{palette}</ColorPicker>)
+      expect(keysOf('ColorSwatchPickerItem')).toEqual({})
+
+      r.rerender(<ColorPicker value='#34c759'>{palette}</ColorPicker>)
+      await expect.element(page.getByRole('radio', { name: 'Green' })).toBeChecked()
+      expect(keysOf('ColorSwatchPickerItem')).toEqual({ '#34c759': 1 })
     })
   })
 })
