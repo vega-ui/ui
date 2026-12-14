@@ -2,7 +2,7 @@ import { ComponentProps, FC, useState } from 'react';
 import { type PhoneCountry } from '@vega-ui/i18n';
 import { afterEach, beforeEach, describe, expect, it, Mock, vi } from 'vitest';
 import { cleanup, render, type RenderResult } from '@testing-library/react';
-import { userEvent } from 'vitest/browser';
+import { cdp, server, userEvent } from 'vitest/browser';
 
 import { PhoneField } from '../PhoneField';
 import { ChevronDownIcon } from '@vega-ui/icons';
@@ -308,6 +308,23 @@ describe('PhoneField', () => {
       await expect.element(getHiddenSelect(r)).toHaveValue(NEXT_COUNTRY);
       expect(getInput(r)).toHaveValue('+7 912 345-67-89');
       expect(onChangeValue).not.toHaveBeenCalled();
+    });
+
+    describe.runIf(server.browser === 'chromium')('input method', () => {
+      it('keeps every text the user composes and commits', async () => {
+        const r = render(<PhoneFieldTest defaultCountry='RU' />);
+        await userEvent.click(getInput(r));
+        const session = cdp();
+
+        for (const text of ['912', '345', '6789']) {
+          for (let length = 1; length <= text.length; length++) {
+            await session.send('Input.imeSetComposition', { text: text.slice(0, length), selectionStart: length, selectionEnd: length });
+          }
+          await session.send('Input.insertText', { text });
+        }
+
+        await expect.element(getInput(r)).toHaveValue('+7 912 345-67-89');
+      });
     });
   });
 

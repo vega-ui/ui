@@ -55,7 +55,7 @@ interface Listeners {
   onPaste(event: ClipboardEvent): void
 }
 
-const NATIVE = ['touchmove', 'scroll', 'scrollend', 'beforeinput', 'change'] as const
+const NATIVE = ['touchmove', 'scroll', 'scrollend', 'beforeinput', 'compositionend', 'change'] as const
 
 type NativeEvent = (typeof NATIVE)[number]
 

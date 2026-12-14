@@ -4,7 +4,7 @@ import type { Answer, FocusActionOptions } from '../step'
 import type { Dispatched, WidgetInstance } from '../widget'
 import type { Elements } from './connect'
 
-export type DomEvent = 'keydown' | 'click' | 'contextmenu' | 'pointerdown' | 'pointermove' | 'pointerover' | 'pointerout' | 'touchmove' | 'wheel' | 'scroll' | 'scrollend' | 'focusin' | 'focusout' | 'beforeinput' | 'input' | 'change' | 'toggle' | 'load' | 'error' | 'cancel' | 'close' | 'submit' | 'dragenter' | 'dragover' | 'dragleave' | 'drop' | 'paste'
+export type DomEvent = 'keydown' | 'click' | 'contextmenu' | 'pointerdown' | 'pointermove' | 'pointerover' | 'pointerout' | 'touchmove' | 'wheel' | 'scroll' | 'scrollend' | 'focusin' | 'focusout' | 'beforeinput' | 'input' | 'compositionend' | 'change' | 'toggle' | 'load' | 'error' | 'cancel' | 'close' | 'submit' | 'dragenter' | 'dragover' | 'dragleave' | 'drop' | 'paste'
 
 export interface Located<Key> {
   readonly key: Key | undefined

@@ -494,14 +494,27 @@ export const beforeinputSource: Source = {
   },
 }
 
+const changed = (event: Event, context: Context) => {
+  const field = fieldOf(event.target)
+  context.dispatch(event, createInput(text.change, { value: field?.value, part: context.partAt(event.target), field, files: filesOf(event.target), values: selectedValuesOf(event.target) }))
+  return false
+}
+
 export const inputSource: Source = {
   event: 'input',
+  handle(event: InputEvent, context) {
+    if (!context.accepts(event) || event.isComposing) return false
+
+    return changed(event, context)
+  },
+}
+
+export const compositionendSource: Source = {
+  event: 'compositionend',
   handle(event, context) {
     if (!context.accepts(event)) return false
 
-    const field = fieldOf(event.target)
-    context.dispatch(event, createInput(text.change, { value: field?.value, part: context.partAt(event.target), field, files: filesOf(event.target), values: selectedValuesOf(event.target) }))
-    return false
+    return changed(event, context)
   },
 }
 
