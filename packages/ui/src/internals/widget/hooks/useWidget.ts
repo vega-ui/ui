@@ -224,10 +224,15 @@ export const createHandle = <WidgetShape extends AnyShape, Data>(widget: Widget<
       return () => subscribers.delete(subscriber)
     },
     subscribePart(part, key, subscriber) {
-      return instance.subscribePart(part, key, () => {
+      const unsubscribe = instance.subscribePart(part, key, () => {
         if (muted) deferred.add(subscriber)
         else subscriber()
       })
+
+      return () => {
+        deferred.delete(subscriber)
+        unsubscribe()
+      }
     },
     setOptions(next) {
       muted = true

@@ -5,7 +5,7 @@ import { afterEach, describe, expect, it, onTestFinished, vi } from 'vitest'
 import { render } from 'vitest-browser-react'
 import { userEvent } from 'vitest/browser'
 import { collection, controlled, defineWidget, Entry, idOf, internal, keep, key, listening, matching, pointer, ROOT, roving, scroll, selection, source, state, text } from '@vega-ui/core'
-import { useItem, useOutput, useSnapshot, useWidget, WidgetHandle } from '..'
+import { createHandle, useItem, useOutput, useSnapshot, useWidget, WidgetHandle } from '..'
 
 interface Item {
   readonly id: string
@@ -140,6 +140,18 @@ describe('Critical User Paths', () => {
 })
 
 describe('Performance', () => {
+  it('does not call an item listener that unsubscribed while its notification waited for the owner render to settle', () => {
+    const handle = createHandle(listbox, { items, mode: 'single' }, { id: 'listbox' })
+    const listener = vi.fn()
+    const unsubscribe = handle.subscribePart(listbox.output.option, 'a', listener)
+
+    handle.setOptions({ items: items.slice(1), mode: 'single' })
+    unsubscribe()
+    handle.settle()
+
+    expect(listener).not.toHaveBeenCalled()
+  })
+
   it('rerenders only the options whose attributes changed', async () => {
     const screen = await render(<Listbox items={items} mode='single' defaultActive='a'><Options /></Listbox>)
     renders.clear()
