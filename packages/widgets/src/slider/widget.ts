@@ -123,7 +123,7 @@ export const sliderWidget = defineWidget({
 
   output: {
     root: sliderShape.part(
-      (state) => [state.value, state.options] as const,
+      (state) => [state.value, state.settings] as const,
       ([value, options]) => {
         const { min, max } = options
         const values = valuesOf(value, options)
@@ -137,7 +137,7 @@ export const sliderWidget = defineWidget({
       },
     ),
     thumb: sliderShape.part(
-      (state, index) => [state.value, state.options, index] as const,
+      (state, index) => [state.value, state.settings, index] as const,
       ([value, options, index]) => {
         const { min, max } = options
         const { values, low, high } = thumbOf(value, options, index)
@@ -157,7 +157,7 @@ export const sliderWidget = defineWidget({
       },
     ),
     input: sliderShape.part(
-      (state, index) => [state.value, state.options, index] as const,
+      (state, index) => [state.value, state.settings, index] as const,
       ([value, options, index]) => {
         const { values, low, high } = thumbOf(value, options, index)
 

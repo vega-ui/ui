@@ -15,7 +15,6 @@ export interface SliderInternalContextState {
   variant: SliderVariant
   disabled?: boolean
   name?: string
-  values: number[]
   handle: WidgetHandle<typeof sliderShape>
 }
 
@@ -25,7 +24,6 @@ export const [SliderProvider, useSliderInternalContext] = createContext<SliderIn
   step: 1,
   gap: 0,
   orientation: 'horizontal',
-  values: [],
   size: 'md',
   variant: 'primary',
   handle: createHandle(sliderWidget, { min: 0, max: 100, step: 1, gap: 0, orientation: 'horizontal' }, { id: 'slider' }),

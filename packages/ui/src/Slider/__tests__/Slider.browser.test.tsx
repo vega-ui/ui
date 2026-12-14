@@ -5,6 +5,8 @@ import { userEvent } from 'vitest/browser';
 
 import { Slider, SliderProps } from '../Slider';
 import { SliderRange, SliderThumb, SliderThumbIndicator, SliderThumbInput, SliderTrack } from '../components';
+import { useSliderThumbContext } from '../contexts';
+import { countComponentRenders } from '../../__tests__';
 
 afterEach(cleanup);
 
@@ -561,6 +563,31 @@ describe('Slider', () => {
       expect(input.value).toBe('60');
       expect(onInput).toHaveBeenCalledOnce();
       expect(onChange).toHaveBeenCalledOnce();
+    });
+  });
+
+  describe('Performance', () => {
+    it('renders neither the track nor the indicator when a thumb steps, while the thumb context follows the value', async () => {
+      const { counts, clear } = countComponentRenders();
+      const ThumbValue: FC = () => <output>{useSliderThumbContext().value}</output>;
+      const r = render(
+        <Slider defaultValue={20} style={SIZE_STYLE}>
+          <SliderTrack><SliderRange /></SliderTrack>
+          <SliderThumb>
+            <SliderThumbInput aria-label='thumb' />
+            <SliderThumbIndicator />
+            <ThumbValue />
+          </SliderThumb>
+        </Slider>,
+      );
+      await flush();
+      clear();
+
+      getInputs(r)[0].focus();
+      await userEvent.keyboard('{ArrowRight}');
+
+      await expect.element(r.getByRole('status')).toHaveTextContent('21');
+      expect(counts()).toEqual({ Slider: 1, SliderContextProvider: 1, SliderThumb: 1, SliderThumbContextProvider: 1, SliderThumbInput: 1, ThumbValue: 1 });
     });
   });
 });
