@@ -47,9 +47,17 @@ const SOURCES: readonly Source[] = [
 
 export const cancels = (event: Event, input: InputSpec) => SOURCES.some((source) => source.cancelable && source.event === event.type && source.gives(input))
 
-export const eventsFor = (listens: readonly InputSpec[]): readonly DomEvent[] => [
-  ...new Set(SOURCES.filter((source) => source.always || listens.some((spec) => source.gives(spec))).map((source) => source.event)),
-]
+const eventsByListens = new WeakMap<readonly InputSpec[], readonly DomEvent[]>()
+
+export const eventsFor = (listens: readonly InputSpec[]): readonly DomEvent[] => {
+  const known = eventsByListens.get(listens)
+  if (known) return known
+
+  const events = [...new Set(SOURCES.filter((source) => source.always || listens.some((spec) => source.gives(spec))).map((source) => source.event))]
+  eventsByListens.set(listens, events)
+
+  return events
+}
 
 export const spins = (listens: readonly InputSpec[]) => listens.some(among(pointer.spin))
 
