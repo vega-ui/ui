@@ -161,6 +161,8 @@ const trackPointer = (ownerDocument: Document) => {
 
 const SCROLL_END_FALLBACK = 80
 
+const DISCONNECTED = 'disconnected'
+
 const receivers = new WeakMap<Elements<unknown>, (input: Input) => void>()
 
 const MODAL_OPEN = 'data-modal-open'
@@ -1300,7 +1302,7 @@ export const connect = <WidgetShape extends AnyShape>(instance: WidgetInstance<W
   const disconnect = () => {
     if (receivers.get(elements) === receive) receivers.delete(elements)
     if (showedModal) queueMicrotask(releaseScroll)
-    controller.abort()
+    controller.abort(DISCONNECTED)
     for (const running of timers.values()) clearTimeout(running.handle)
     timers.clear()
     pending.length = 0
