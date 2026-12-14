@@ -99,9 +99,23 @@ export const createElements = <Key, Data = undefined>(): ElementRegistry<Key, Da
     notify()
   }
 
-  const observer = typeof MutationObserver === 'undefined' ? null : new MutationObserver((records) => {
-    if (movesItems(records)) reorder()
-  })
+  let observer: MutationObserver | null = null
+
+  const observeRoots = () => {
+    if (!observer) return
+
+    observer.disconnect()
+    for (const root of roots.values()) observer.observe(root, { childList: true, subtree: true })
+  }
+
+  const startObserving = () => {
+    if (observer || typeof MutationObserver === 'undefined') return
+
+    observer = new MutationObserver((records) => {
+      if (movesItems(records)) reorder()
+    })
+    observeRoots()
+  }
 
   const bind = (element: Element, key: Key | undefined, output: Part<unknown, Key> | undefined) => {
     if (output) bindings.set(element, { element, key, output })
@@ -209,8 +223,7 @@ export const createElements = <Key, Data = undefined>(): ElementRegistry<Key, Da
       setPart(name, element, output)
       if (element) registries.set(element, (registries.get(element) ?? new Set()).add(registry))
 
-      observer?.disconnect()
-      for (const root of roots.values()) observer?.observe(root, { childList: true, subtree: true })
+      observeRoots()
       for (const listener of rootListeners) listener()
     },
 
@@ -229,6 +242,7 @@ export const createElements = <Key, Data = undefined>(): ElementRegistry<Key, Da
       remove(key)
 
       if (element) {
+        startObserving()
         items.set(key, { key, element, data: data as Data })
         keys.set(element, key)
         bind(element, key, output)
