@@ -152,6 +152,18 @@ describe('Performance', () => {
     expect(listener).not.toHaveBeenCalled()
   })
 
+  it('reads each option once on mount', async () => {
+    let reads: { mock: { calls: unknown[][] } } | undefined
+    const Probe: FC = () => {
+      const handle = useContext(ListboxContext)!
+      reads ??= vi.spyOn(handle.instance, 'render')
+      return null
+    }
+    await render(<Listbox items={items} mode='single'><Probe /><Options /></Listbox>)
+
+    expect(reads?.mock.calls.filter(([part]) => part === listbox.output.option)).toHaveLength(items.length)
+  })
+
   it('rerenders only the options whose attributes changed', async () => {
     const screen = await render(<Listbox items={items} mode='single' defaultActive='a'><Options /></Listbox>)
     renders.clear()
