@@ -169,7 +169,8 @@ const rest = (state: SheetSnapshot) => {
 }
 
 const settle = (before: SheetSnapshot, after: SheetSnapshot) => {
-  const closed = before.stage === 'open' && after.stage !== 'open'
+  const shown = before.stage === 'open' || before.stage === 'leaving'
+  const closed = shown && (after.stage === 'closed' || after.stage === 'closedByBrowser')
   if (!closed || sheetShape.activeSnapPoint.controlled(after) || after.activeSnapPoint === undefined) return rest(after)
 
   return sheetShape.activeSnapPoint.set(after, defaultSnapPointOf(after))
@@ -361,8 +362,8 @@ const paintStyles = (paint: Paint | null) => {
   }
 }
 
-const renderDialog = ([open, paint, progress, dragging, keyboardInset, releaseDuration, painted]: readonly [boolean, Paint | null, number, boolean, number, number | null, boolean]) => ({
-  ...modalDialogStatus(open),
+const renderDialog = ([open, stage, paint, progress, dragging, keyboardInset, releaseDuration, painted]: readonly [boolean, SheetSnapshot['stage'], Paint | null, number, boolean, number, number | null, boolean]) => ({
+  ...modalDialogStatus(open, stage),
   ...paintStyles(paint),
   '--sheet-progress': `${progress}`,
   '--sheet-keyboard-inset': `${keyboardInset}px`,
@@ -380,7 +381,7 @@ export const sheetWidget = defineWidget({
     dialog: {
       ...sheetShape.part(() => [] as const, () => ({})),
       live: sheetShape.part(
-        (state) => [state.open, state.paint, state.progress, isDragging(state), state.keyboardInset, state.releaseDuration, state.painted] as const,
+        (state) => [state.open, state.stage, state.paint, state.progress, isDragging(state), state.keyboardInset, state.releaseDuration, state.painted] as const,
         renderDialog,
       ),
     },

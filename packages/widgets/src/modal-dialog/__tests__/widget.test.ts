@@ -10,7 +10,7 @@ const opened = (options: { open?: boolean; onChangeOpen?: (open: boolean) => voi
 }
 
 describe('Critical User Paths', () => {
-  it('shows the dialog as a modal, renders the children once it is shown and closes it after its animations', () => {
+  it('shows the dialog as a modal, renders the children once it is shown, closes it at once and unmounts it after its animations', () => {
     const dialog = simulate(modalDialogWidget, {})
 
     dialog.send(OPEN_DIALOG)
@@ -22,21 +22,24 @@ describe('Critical User Paths', () => {
     expect(isRendered(dialog.state)).toBe(true)
 
     dialog.send(CLOSE_DIALOG)
-    expect(dialog.actions).toEqual([act.awaitAnimations(DIALOG)])
-
-    dialog.send(browser.animationEnd, { part: DIALOG })
-    expect(dialog.actions).toEqual([act.closeDialog(DIALOG)])
+    expect(dialog.actions).toEqual([act.closeDialog(DIALOG), act.showPopover(DIALOG), act.flushStyles(DIALOG)])
+    expect(isRendered(dialog.state)).toBe(true)
 
     dialog.send(browser.close, { part: DIALOG })
+    expect(dialog.actions).toEqual([act.awaitAnimations(DIALOG)])
+    expect(isMounted(dialog.state)).toBe(true)
+
+    dialog.send(browser.animationEnd, { part: DIALOG })
+    expect(dialog.actions).toEqual([act.hidePopover(DIALOG)])
     expect(isMounted(dialog.state)).toBe(false)
   })
 
   it('closes with the value of the button that submits a form of method dialog', () => {
     const dialog = opened()
 
-    dialog.send(browser.submit, { part: DIALOG, to: 'dialog', value: 'confirm' }).send(browser.animationEnd, { part: DIALOG })
+    dialog.send(browser.submit, { part: DIALOG, to: 'dialog', value: 'confirm' })
 
-    expect(dialog.actions).toEqual([act.closeDialog(DIALOG, 'confirm')])
+    expect(dialog.actions).toEqual([act.closeDialog(DIALOG, 'confirm'), act.showPopover(DIALOG), act.flushStyles(DIALOG)])
   })
 })
 
@@ -71,13 +74,13 @@ describe('Edge Cases', () => {
     expect(dialog.actions).toEqual([])
   })
 
-  it('stays open when the parent opens it again while it animates out', () => {
+  it('shows the dialog again when the parent opens it while it animates out', () => {
     const dialog = opened()
 
-    dialog.send(CLOSE_DIALOG).setOptions({ open: true })
-    expect(dialog.actions).toEqual([])
+    dialog.send(CLOSE_DIALOG).send(browser.close, { part: DIALOG }).setOptions({ open: true })
+    expect(dialog.actions).toEqual([act.hidePopover(DIALOG), act.showModal(DIALOG)])
 
-    dialog.send(browser.animationEnd, { part: DIALOG })
+    dialog.send(browser.toggle, { part: DIALOG, to: true }).send(browser.animationEnd, { part: DIALOG })
     expect(dialog.actions).toEqual([])
     expect(isRendered(dialog.state)).toBe(true)
   })

@@ -51,6 +51,7 @@ export const DrawerContent: FC<DrawerContentProps> = ({
 
   return createPortal(
     <dialog
+      popover='manual'
       closedby={closedBy}
       data-position={position}
       ref={mergedRef}

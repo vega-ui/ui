@@ -135,9 +135,9 @@ export const drawerWidget = defineWidget({
     dialog: {
       ...drawerShape.part(() => [] as const, () => ({})),
       live: drawerShape.part(
-        (state) => [state.open, state.drag] as const,
-        ([open, drag]) => ({
-          ...modalDialogStatus(open),
+        (state) => [state.open, state.stage, state.drag] as const,
+        ([open, stage, drag]) => ({
+          ...modalDialogStatus(open, stage),
           '--drawer-drag': `${drag ?? 0}px`,
           'data-dragging': drag !== null || undefined,
         }),

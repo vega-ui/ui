@@ -54,6 +54,7 @@ export const DialogContent: FC<DialogContentProps> = ({
 
   return createPortal(
     <dialog
+      popover='manual'
       closedby={closedBy}
       className={csx(styles.dialog, className)}
       ref={mergedRef}

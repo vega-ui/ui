@@ -293,8 +293,9 @@ describe('Dialog', () => {
 
       await userEvent.click(r.getByRole('button', { name: 'Submit' }));
 
-      expect(getContent(r).open).toBe(true);
-      expect(getContent(r)).toHaveAttribute('data-status', 'close');
+      expect(getContent(r).matches(':modal')).toBe(false);
+      await expect.element(getContent(r)).toHaveAttribute('data-status', 'close');
+      expect(getContent(r).matches(':popover-open')).toBe(true);
       await toBeClosed(r);
     });
 
@@ -568,8 +569,25 @@ describe('Dialog', () => {
         await expect.element(getInnerTrigger(r)).toHaveFocus();
       });
     })
+
+    it('opens again from its trigger while it animates out', async () => {
+      document.documentElement.dataset.motion = '';
+      onTestFinished(() => {
+        delete document.documentElement.dataset.motion;
+      });
+      const r = render(<DialogTest />);
+      await openByTrigger(r);
+      await toBeOpened(r);
+
+      await closeByCloseButton(r);
+      await openByTrigger(r);
+
+      await expect.poll(() => getContent(r).matches(':modal')).toBe(true);
+      expect(getContent(r).matches(':popover-open')).toBe(false);
+      await expect.element(getContent(r)).toHaveAttribute('data-status', 'open');
+    });
   });
-  
+
   describe('Accessibility', () => {
     describe('focus', () => {
       it('focuses the dialog itself on open', async () => {
@@ -586,6 +604,25 @@ describe('Dialog', () => {
         await toBeOpened(r);
 
         await expect.element(r.getByTestId('input')).toHaveFocus();
+      });
+
+      it('returns focus to the trigger and frees the page while the dialog animates out', async () => {
+        document.documentElement.dataset.motion = '';
+        onTestFinished(() => {
+          delete document.documentElement.dataset.motion;
+        });
+        const r = render(<DialogTest />);
+        getTrigger(r).focus();
+        await userEvent.keyboard('{Enter}');
+        await toBeOpened(r);
+        await expect.poll(() => getContent(r).getAnimations({ subtree: true }).length).toBe(0);
+
+        await userEvent.keyboard('{Escape}');
+
+        expect(document.querySelector(':modal')).toBeNull();
+        expect(getTrigger(r)).toHaveFocus();
+        expect(getContent(r).matches(':popover-open')).toBe(true);
+        await toBeClosed(r);
       });
 
       it('restores focus to the trigger after close', async () => {
