@@ -28,6 +28,8 @@ export default defineConfig({
     componentStyles(resolve(__dirname, 'src')),
   ],
   build: {
+    target: 'es2022',
+    cssTarget: ['es2020', 'edge88', 'firefox78', 'chrome87', 'safari14'],
     sourcemap: true,
     lib: {
       formats: ['es'],

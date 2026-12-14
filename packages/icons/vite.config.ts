@@ -19,6 +19,7 @@ export default defineConfig({
     svgr()
   ],
   build: {
+    target: 'es2022',
     sourcemap: true,
     lib: {
       formats: ['es'],
