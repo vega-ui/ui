@@ -30,7 +30,6 @@ export default defineConfig({
   build: {
     target: 'es2022',
     cssTarget: ['es2020', 'edge88', 'firefox78', 'chrome87', 'safari14'],
-    sourcemap: true,
     lib: {
       formats: ['es'],
       entry: [resolve(__dirname, 'src/index.ts'), ...globSync('src/**/*/index.ts', { exclude: (path) => path.includes('__tests__') })],
