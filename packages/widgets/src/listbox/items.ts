@@ -90,7 +90,23 @@ export const selectedKeys = <State extends ListboxState & { readonly options: { 
   },
 })
 
-export const isSelected = (state: ListboxState, key: string, data: ListboxOptionData | undefined = optionDataOf(state, key)) => data !== undefined && valuesOf(state.value).includes(data.value)
+const selectedSets = new WeakMap<readonly ListboxValue[], ReadonlySet<ListboxValue>>()
+
+const selectedSetOf = (values: readonly ListboxValue[]) => {
+  const cached = selectedSets.get(values)
+  if (cached) return cached
+
+  const created = new Set(values)
+  selectedSets.set(values, created)
+  return created
+}
+
+export const isSelected = (state: ListboxState, key: string, data: ListboxOptionData | undefined = optionDataOf(state, key)) => {
+  if (data === undefined || state.value == null) return false
+  if (typeof state.value !== 'object') return state.value === data.value
+
+  return selectedSetOf(state.value).has(data.value)
+}
 
 export const activeIdOf = (state: ListboxState) => (state.active !== null && collection.has(state.collection, state.active) ? idOf(state, 'option', state.active) : null)
 
