@@ -1,5 +1,5 @@
 'use client';
-import { FC, ReactNode, useId, useState } from 'react';
+import { FC, ReactNode, useCallback, useId, useState } from 'react';
 import { createInput } from '@vega-ui/core';
 import { useWidget } from '../internals/widget';
 import { PopoverProvider } from './contexts';
@@ -49,13 +49,14 @@ export const Popover: FC<PopoverProps> = ({
   const handle = useWidget(popoverWidget, { open: controlledOpen, defaultOpen, onChangeOpen })
   const id = useId();
   const [anchor, setAnchor] = useState<Element | null>(null);
-  const [content, setContent] = useState<HTMLElement | null>(null);
+  const [contentId, setContentId] = useState(id);
+  const setContent = useCallback((element: HTMLElement | null) => setContentId(element?.id || id), [id]);
 
   return (
     <PopoverProvider
       handle={handle}
       close={() => void handle.send(createInput(CLOSE_POPOVER))}
-      contentId={content?.id || id}
+      contentId={contentId}
       placement={placement}
       anchorName={anchorNameOf(id)}
       anchored={anchor !== null}

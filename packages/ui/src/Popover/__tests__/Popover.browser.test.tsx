@@ -5,6 +5,7 @@ import { page, userEvent } from 'vitest/browser';
 
 import { Popover } from '../Popover';
 import { PopoverAnchor, PopoverClose, PopoverTrigger, PopoverContent } from '../components';
+import { countComponentRenders } from '../../__tests__';
 
 afterEach(cleanup);
 
@@ -370,6 +371,16 @@ describe('Popover', () => {
       expect(getContent(view).contains(hit)).toBe(false);
     });
   });
+
+  describe('Performance', () => {
+    it('renders once when its content attaches', () => {
+      const { counts } = countComponentRenders()
+
+      render(<PopoverTest />)
+
+      expect(counts().Popover).toBe(1)
+    })
+  })
 
   describe('Accessibility', () => {
     describe('aria', () => {
