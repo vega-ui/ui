@@ -17,6 +17,7 @@ import {
   matching,
   mod,
   nav,
+  Part,
   pointer,
   Result,
   roving,
@@ -27,6 +28,7 @@ import {
   timer,
   typeahead,
   TYPEAHEAD,
+  watch,
 } from '@vega-ui/core'
 import { activeIdOf, announcing, emptyOf, entries, filling, HIDDEN, ListboxEntry, ListboxSelected, optionInvariants, optionPart, passingFocus, selectedKeys, valueOf, valuesOf } from '../listbox'
 
@@ -54,6 +56,12 @@ const FOCUS = [act.focusPart(COMBOBOX)]
 export const isShown = (state: SelectSnapshot) => state.shown
 
 const selected = selectedKeys(selectShape.value)
+
+export const selectedOptionPart: Part<SelectSnapshot, string, string | number> = {
+  select: (state, _key, value) => [state.value === value],
+  render: ([isSelected]) => ({ selected: isSelected }),
+  watch: [watch.key((state: SelectSnapshot) => (typeof state.value === 'object' ? null : String(state.value)))],
+}
 
 export const isEmptyOf = (state: SelectSnapshot) => {
   if (valuesOf(state.value).some((value) => value !== '')) return false

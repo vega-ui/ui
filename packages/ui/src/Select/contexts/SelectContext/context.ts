@@ -1,9 +1,9 @@
 'use client';
 
 import { createContext } from '../../../internals/context';
-import { createHandle, useChange, WidgetHandle } from '../../../internals/widget';
+import { createHandle, useChange, useTracked, WidgetHandle } from '../../../internals/widget';
 import { ListboxItemData, ListboxSelected } from '@vega-ui/widgets/listbox';
-import { selectShape, selectWidget } from '@vega-ui/widgets/select';
+import { isShown, selectShape, selectWidget } from '@vega-ui/widgets/select';
 import { SelectSize, SelectVariant } from '../../types';
 
 export type SelectHandle = WidgetHandle<typeof selectShape, ListboxItemData>
@@ -12,21 +12,24 @@ export interface SelectInternalContextState {
   handle: SelectHandle
   size?: SelectSize
   variant?: SelectVariant
-  selected: ListboxSelected
   multiple?: boolean
-  open: boolean
   disabled?: boolean
   readOnly?: boolean
-  valueElement?: HTMLSpanElement | null
   setValueElement?(element: HTMLSpanElement | null): void
   anchorName?: string
 }
 
 export const [SelectProvider, useSelectInternalContext] = createContext<SelectInternalContextState>('SelectContext', () => ({
   handle: createHandle(selectWidget, { items: [], mode: 'single', disabled: false, readOnly: false, typeahead: true }, { id: 'select' }),
-  selected: null,
-  open: false,
   size: 'md',
+}))
+
+export interface SelectValueElementContextState {
+  valueElement: HTMLSpanElement | null
+}
+
+export const [SelectValueElementProvider, useSelectValueElementContext] = createContext<SelectValueElementContextState>('SelectValueElementContext', () => ({
+  valueElement: null,
 }))
 
 export interface SelectContextState {
@@ -41,10 +44,15 @@ export interface SelectContextState {
   changeOpen(open: boolean): void
 }
 
+const tracked = {
+  value: (state: typeof selectShape.__snapshot) => state.value,
+  open: isShown,
+}
+
 export const useSelectContext = (): SelectContextState => {
-  const { handle, selected, multiple = false, open, disabled = false, readOnly = false, size = 'md', variant = 'field' } = useSelectInternalContext()
+  const { handle, multiple = false, disabled = false, readOnly = false, size = 'md', variant = 'field' } = useSelectInternalContext()
   const changeValue = useChange(handle, 'value')
   const changeOpen = useChange(handle, 'open')
 
-  return { value: selected, multiple, open, disabled, readOnly, size, variant, changeValue, changeOpen }
+  return useTracked(handle, tracked, { multiple, disabled, readOnly, size, variant, changeValue, changeOpen })
 }
