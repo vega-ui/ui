@@ -1,4 +1,4 @@
-import { act, Profiler } from 'react';
+import { act } from 'react';
 import { renderToString } from 'react-dom/server';
 import { afterEach, describe, expect, it, onTestFinished, vi } from 'vitest';
 import { cleanup, render, type RenderResult } from '@testing-library/react';
@@ -6,6 +6,7 @@ import { userEvent } from 'vitest/browser';
 import { Listbox } from '../Listbox';
 import { ListboxGroup, ListboxHiddenSelect, ListboxOption } from '../components';
 import { useListboxContext } from '../contexts';
+import { countComponentRenders } from '../../__tests__';
 
 afterEach(cleanup);
 
@@ -429,25 +430,21 @@ describe('Listbox', () => {
   });
   describe('Performance', () => {
     it('renders only the option an arrow selects, not the one it leaves active', async () => {
-      const rendered = new Set<string>();
+      const { keysOf, clear } = countComponentRenders();
       const r = render(
         <Listbox data-testid={LISTBOX} aria-label='Letters'>
-          {['Alpha', 'Beta', 'Gamma', 'Delta'].map((name) => (
-            <Profiler key={name} id={name} onRender={(id) => rendered.add(id)}>
-              <ListboxOption value={name}>{name}</ListboxOption>
-            </Profiler>
-          ))}
+          {['Alpha', 'Beta', 'Gamma', 'Delta'].map((name) => <ListboxOption key={name} value={name}>{name}</ListboxOption>)}
         </Listbox>,
       );
 
       getListbox(r).focus();
       await toBeActive(r, 'Alpha');
-      rendered.clear();
+      clear();
 
       await userEvent.keyboard('{ArrowDown}');
       await toBeActive(r, 'Beta');
 
-      expect([...rendered]).toEqual(['Beta']);
+      expect(keysOf('ListboxOption')).toEqual({ Beta: 1 });
     });
   });
 });

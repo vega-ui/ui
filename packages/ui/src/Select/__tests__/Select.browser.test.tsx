@@ -1,4 +1,4 @@
-import { ComponentProps, FC, FormEvent, Profiler, PropsWithChildren, ReactNode, StrictMode } from 'react';
+import { ComponentProps, FC, FormEvent, PropsWithChildren, ReactNode, StrictMode } from 'react';
 import { afterEach, beforeEach, describe, expect, it, onTestFinished, vi } from 'vitest';
 import { cleanup, fireEvent, render, type RenderResult } from '@testing-library/react';
 import { server, userEvent } from 'vitest/browser';
@@ -1104,28 +1104,24 @@ describe('Select', () => {
   });
   describe('Performance', () => {
     it('renders no option when an arrow moves the active option', async () => {
-      const rendered = new Set<string>();
+      const { keysOf, clear } = countComponentRenders();
       const r = render(
         <Select defaultOpen>
           <SelectCombobox data-testid={TESTID_COMBOBOX}><SelectValue /></SelectCombobox>
           <SelectListbox data-testid={TESTID_LISTBOX}>
-            {[LABEL_MOSCOW, LABEL_SPB, LABEL_NSK].map((name) => (
-              <Profiler key={name} id={name} onRender={(id) => rendered.add(id)}>
-                <SelectOption value={name}>{name}</SelectOption>
-              </Profiler>
-            ))}
+            {[LABEL_MOSCOW, LABEL_SPB, LABEL_NSK].map((name) => <SelectOption key={name} value={name}>{name}</SelectOption>)}
           </SelectListbox>
         </Select>,
       );
 
       getCombobox(r).focus();
       await toBeActive(r, LABEL_MOSCOW);
-      rendered.clear();
+      clear();
 
       await userEvent.keyboard('{ArrowDown}');
       await toBeActive(r, LABEL_SPB);
 
-      expect([...rendered]).toEqual([]);
+      expect(keysOf('SelectOption')).toEqual({});
     });
 
     it('renders the options once on mount, none on opening and only the left and the picked option on picking', async () => {
