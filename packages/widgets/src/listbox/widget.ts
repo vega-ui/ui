@@ -100,16 +100,21 @@ export const listboxWidget = defineWidget({
   ],
 
   output: {
-    root: listboxShape.part(
-      (state) => [state.options.mode, state.options.disabled, activeIdOf(state)] as const,
-      ([mode, disabled, activeId]) => ({
-        role: 'listbox',
-        tabIndex: disabled ? undefined : 0,
-        'aria-disabled': disabled || undefined,
-        'aria-multiselectable': mode === 'multiple' || undefined,
-        'aria-activedescendant': activeId ?? undefined,
-      }),
-    ),
+    root: {
+      ...listboxShape.part(
+        (state) => [state.options.mode, state.options.disabled] as const,
+        ([mode, disabled]) => ({
+          role: 'listbox',
+          tabIndex: disabled ? undefined : 0,
+          'aria-disabled': disabled || undefined,
+          'aria-multiselectable': mode === 'multiple' || undefined,
+        }),
+      ),
+      live: listboxShape.part(
+        (state) => [activeIdOf(state)] as const,
+        ([activeId]) => ({ 'aria-activedescendant': activeId ?? undefined }),
+      ),
+    },
     option: optionPart,
   },
 

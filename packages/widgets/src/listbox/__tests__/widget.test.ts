@@ -265,10 +265,10 @@ describe('Edge Cases', () => {
 
   it('points the active descendant only at an option that exists, while the parent controls an active key the list lacks', () => {
     const listbox = simulate(listboxWidget, { ...single, active: 'gone' })
-    expect(renderPart(listboxWidget.output.root, listbox.state, undefined as never).attrs['aria-activedescendant']).toBeUndefined()
+    expect(renderPart(listboxWidget.output.root.live, listbox.state, undefined as never).attrs['aria-activedescendant']).toBeUndefined()
 
     listbox.setOptions({ ...single, active: 'c' })
-    expect(renderPart(listboxWidget.output.root, listbox.state, undefined as never).attrs['aria-activedescendant']).toBeDefined()
+    expect(renderPart(listboxWidget.output.root.live, listbox.state, undefined as never).attrs['aria-activedescendant']).toBeDefined()
   })
 
   it('drops the typed letters once the timer fires, even after the list became disabled', () => {

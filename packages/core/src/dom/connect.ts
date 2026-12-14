@@ -1,9 +1,10 @@
 import { collection } from '../collection'
 import { browser, clipboard, createInput, Direction, fileDrag, focus, Input, InputSpec, layout, measure, Measured, Orientation, pointer, readsCrossAxis, readsDirection, scroll, text, TextState, timer, toNav } from '../input'
-import { Part, sameSelection, ValidationAttributes } from '../output'
+import { ALL, Changed, changedKeys, Part, sameSelection, ValidationAttributes } from '../output'
 import { AnyShape, capitalize, KeyOf, ObservedValues } from '../state'
 import { Action, Answer, FocusActionOptions, targets } from '../step'
 import { Dispatched, WidgetInstance } from '../widget'
+import { isVerifying } from '../widget/verify'
 import { registriesOf } from './elements'
 import { focusableAt, holdsFocusable } from './focusables'
 import { isComposing, keyInput } from './keys'
@@ -404,6 +405,7 @@ export const connect = <WidgetShape extends AnyShape>(instance: WidgetInstance<W
     return event
   }
   const painted = new WeakMap<Element, Partial<Record<ChannelName, Painted>>>()
+  let paintedState: unknown
 
   const cross = readsCrossAxis(instance.listens)
 
@@ -808,9 +810,35 @@ export const connect = <WidgetShape extends AnyShape>(instance: WidgetInstance<W
     }
   }
 
+  const verifyUnpainted = ({ element, key, output }: Bound<Key>) => {
+    for (const channel of CHANNELS) {
+      const previous = painted.get(element)?.[channel]
+      const definition = output[channel]
+      if (!previous || !definition) continue
+
+      if (!sameSelection(previous.selected, definition.select(instance.state, key as Key))) throw new Error(`The ${channel} output for "${String(key)}" changed without a notification: the part's watch misses what it selects`)
+    }
+  }
+
+  const unchanged = ({ element, key, output }: Bound<Key>, before: unknown, changes: Map<Part<unknown, Key>, Changed<Key>>) => {
+    if (before === undefined || key === undefined || !output.watch || !painted.has(element)) return false
+
+    let changed = changes.get(output)
+    if (!changed) changes.set(output, (changed = changedKeys(output, before, instance.state)))
+
+    return changed !== ALL && !changed.has(key)
+  }
+
   const paint = (element?: Element) => {
     if (!element) {
-      for (const bound of elements.bound()) paintBound(bound)
+      const before = paintedState
+      const changes = new Map<Part<unknown, Key>, Changed<Key>>()
+      paintedState = instance.state
+
+      for (const bound of elements.bound()) {
+        if (!unchanged(bound, before, changes)) paintBound(bound)
+        else if (isVerifying()) verifyUnpainted(bound)
+      }
       return
     }
 

@@ -428,7 +428,7 @@ describe('Listbox', () => {
     });
   });
   describe('Performance', () => {
-    it('re-renders only the options whose active state changes on arrows', async () => {
+    it('renders only the option an arrow selects, not the one it leaves active', async () => {
       const rendered = new Set<string>();
       const r = render(
         <Listbox data-testid={LISTBOX} aria-label='Letters'>
@@ -447,7 +447,7 @@ describe('Listbox', () => {
       await userEvent.keyboard('{ArrowDown}');
       await toBeActive(r, 'Beta');
 
-      expect([...rendered].sort()).toEqual(['Alpha', 'Beta']);
+      expect([...rendered]).toEqual(['Beta']);
     });
   });
 });

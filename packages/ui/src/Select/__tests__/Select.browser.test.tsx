@@ -1102,7 +1102,7 @@ describe('Select', () => {
     });
   });
   describe('Performance', () => {
-    it('re-renders only the options whose active state changes on arrows', async () => {
+    it('renders no option when an arrow moves the active option', async () => {
       const rendered = new Set<string>();
       const r = render(
         <Select defaultOpen>
@@ -1124,7 +1124,7 @@ describe('Select', () => {
       await userEvent.keyboard('{ArrowDown}');
       await toBeActive(r, LABEL_SPB);
 
-      expect([...rendered].sort()).toEqual([LABEL_MOSCOW, LABEL_SPB]);
+      expect([...rendered]).toEqual([]);
     });
   });
 });

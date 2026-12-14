@@ -95,14 +95,17 @@ export const isSelected = (state: ListboxState, key: string, data: ListboxOption
 export const activeIdOf = (state: ListboxState) => (state.active !== null && collection.has(state.collection, state.active) ? idOf(state, 'option', state.active) : null)
 
 export const optionPart: Part<ListboxState, string, ListboxOptionData> = {
-  select: (state, key, data = optionDataOf(state, key)) => [idOf(state, 'option', key), state.active === key, isSelected(state, key, data), data?.disabled === true],
-  render: ([id, active, selected, disabled]) => ({
+  select: (state, key, data = optionDataOf(state, key)) => [idOf(state, 'option', key), isSelected(state, key, data), data?.disabled === true],
+  render: ([id, selected, disabled]) => ({
     role: 'option',
     id,
     'aria-selected': selected,
     'aria-disabled': disabled || undefined,
-    'data-active': active || undefined,
   }),
+  live: {
+    select: (state, key) => [state.active === key],
+    render: ([active]) => ({ 'data-active': active === true || undefined }),
+  },
   watch: [
     watch.key((state: ListboxState) => state.active),
     watch.keys((state: ListboxState) => valuesOf(state.value).flatMap((selected) => keysOf(state, selected))),

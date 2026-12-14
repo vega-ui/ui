@@ -33,8 +33,8 @@ export const ListboxOption = <Value extends string | number>({
   const key = useId()
   const optionDisabled = disabled || groupDisabled || listDisabled
   const register = useCallback(
-    (element: HTMLElement | null) => handle.elements.setItem(key, element, element ? { value, disabled: optionDisabled, label: label ?? element.textContent ?? '' } : undefined),
-    [handle, key, value, optionDisabled, label],
+    (element: HTMLElement | null) => handle.elements.setItem(key, element, element ? { value, disabled: optionDisabled, label: label ?? element.textContent ?? '' } : undefined, option),
+    [handle, key, value, optionDisabled, label, option],
   )
   const attrs = useOutput(handle, option, key, { value, disabled: optionDisabled })
   const optionRef = useMergeRefs([register, ref])

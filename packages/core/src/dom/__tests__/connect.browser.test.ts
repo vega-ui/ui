@@ -5,7 +5,7 @@ import { createWidget, defineWidget } from '../../widget'
 import { handled, keep, listening } from '../../step'
 import { browser, clipboard, command, createInput, fileDrag, focus, key, layout, Measured, measure, nav, pointer as pointerInput, scroll, text, TextState } from '../../input'
 import { fruits, listbox, shape } from '../../__tests__/fixtures/listbox'
-import { Part } from '../../output'
+import { Part, watch } from '../../output'
 import { emptyCollection } from '../../collection'
 import { attributeOf, internal, reading, state } from '../../state'
 
@@ -2008,5 +2008,25 @@ describe('Accessibility', () => {
 
     keydown(root, { key: 'ArrowRight' })
     expect(instance.state.active).toBe('banana')
+  })
+})
+
+describe('Performance', () => {
+  it('paints only the bound items whose watched keys changed', () => {
+    const { root, items, elements, connection } = mount({ items: fruits, mode: 'single', active: 'apple' })
+    const select = vi.fn((state: unknown, key: string) => [(state as typeof shape.__snapshot).active === key])
+    const option: Part<unknown, string> = {
+      ...listbox.output.option,
+      live: { select, render: ([active]) => ({ 'data-current': active === true }) },
+      watch: [watch.key((state: unknown) => (state as typeof shape.__snapshot).active)],
+    }
+    for (const fruit of fruits) elements.setItem(fruit.id, items.get(fruit.id)!, undefined, option)
+    connection.paint()
+    select.mockClear()
+
+    keydown(root, { key: 'ArrowDown' })
+
+    expect(items.get('banana')!.hasAttribute('data-current')).toBe(true)
+    expect(select.mock.calls.map(([, key]) => key).sort()).toEqual(['apple', 'banana'])
   })
 })

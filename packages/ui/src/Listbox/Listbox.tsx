@@ -1,6 +1,7 @@
 'use client';
 
 import { HTMLAttributes, Ref } from 'react';
+import { ROOT } from '@vega-ui/core';
 import { csx } from '@vega-ui/utils';
 import { useMergeRefs } from '@vega-ui/hooks';
 import { useOutput, useWidget } from '../internals/widget';
@@ -82,7 +83,7 @@ export const Listbox = <Value extends string | number, Multiple extends boolean 
     onChangeValue: onChangeValue as ((value: ListboxSelected) => void) | undefined,
   }))
   const attrs = useOutput(handle, listboxWidget.output.root)
-  const rootRef = useMergeRefs([handle.root, ref])
+  const rootRef = useMergeRefs([handle.rootAt(ROOT, listboxWidget.output.root), ref])
 
   return (
     <ListboxProvider handle={handle} size={size} disabled={disabled} multiple={multiple ?? false}>
