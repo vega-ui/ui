@@ -9,7 +9,7 @@ import {
   getSameMonthInCalendarYear,
   gregorianCalendar,
 } from '@vega-ui/i18n'
-import { CalendarSelection, clampDate, DateAvailability, getAvailableDate, PeriodValue, periodValueOf } from '../dates'
+import { CalendarSelection, clampDate, DateAvailability, getAvailableDate, PeriodValue, periodValueOf, SHOW } from '../dates'
 import { FOCUS as FOCUS_GRID } from '../grid'
 import { SNAP_NEXT, SNAP_PREVIOUS } from '../snap-scroller'
 import { CalendarGranularity, CalendarView } from './types'
@@ -208,7 +208,10 @@ export const createCalendar = () => {
     const step = stepOf(input)
     if (step === undefined) return undefined
 
-    if (viewOf(state) === 'day') return keep(stepMonth(state, step), scroll(state.daysScrolled, DAYS_SCROLLER, step))
+    if (viewOf(state) === 'day') {
+      const stepped = stepMonth(state, step)
+      return keep(stepped, [...scroll(state.daysScrolled, DAYS_SCROLLER, step), act.send(DAYS, SHOW, { key: focusedOf(stepped) })])
+    }
     if (viewOf(state) === 'year') return keep(stepYears(state, step), scroll(state.yearsScrolled, YEARS_SCROLLER, step))
     if (baseOf(state) === 'month') return keep(stepYear(state, step))
 

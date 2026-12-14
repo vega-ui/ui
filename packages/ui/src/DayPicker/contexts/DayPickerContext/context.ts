@@ -8,17 +8,6 @@ import { GridItemSize, GridItemVariant, GridSelection } from '../../../Grid';
 
 export interface DayPickerInternalContextData {
   handle: WidgetHandle<PeriodShape, unknown>
-
-  /**
-   * First day of the month of the focused day, `undefined` until the focused
-   * day is known (on the server without `today`).
-   */
-  month?: string
-  /**
-   * First day of the month the scroller pages are counted from: the month of
-   * the first focused day.
-   */
-  anchor?: string
   calendar: CalendarSystem
   size: GridItemSize
   variant: GridItemVariant
@@ -39,6 +28,21 @@ export const [DayPickerProvider, useDayPickerInternalContext] = createContext<Da
     show() {},
   }
 })
+
+export interface DayPickerMonthContextData {
+  /**
+   * First day of the month of the focused day, `undefined` until the focused
+   * day is known (on the server without `today`).
+   */
+  month?: string
+  /**
+   * First day of the month the scroller pages are counted from: the month of
+   * the first focused day.
+   */
+  anchor?: string
+}
+
+export const [DayPickerMonthProvider, useDayPickerMonthContext] = createContext<DayPickerMonthContextData>('DayPickerMonthContext', () => ({}))
 
 export interface DayPickerContextState {
   value: CalendarValue<GridSelection>
@@ -67,7 +71,8 @@ const tracked = {
 }
 
 export const useDayPickerContext = (): DayPickerContextState => {
-  const { handle, month, today, calendar, locale, size, variant } = useDayPickerInternalContext()
+  const { handle, today, calendar, locale, size, variant } = useDayPickerInternalContext()
+  const { month } = useDayPickerMonthContext()
   const changeValue = useChange(handle, 'value')
   const changeFocusedDate = useChange(handle, 'focusedDate')
 
