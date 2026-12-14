@@ -1,4 +1,4 @@
-import { act, AnyShape, Browser, collection, Collection, Entry, Field, focus, Identified, idOf, Invariant, keep, listening, Part, SelectionMode, source, Step, text, TYPEAHEAD } from '@vega-ui/core'
+import { act, AnyShape, Browser, collection, Collection, Entry, Field, focus, Identified, idOf, Invariant, keep, listening, Part, SelectionMode, source, Step, text, TYPEAHEAD, watch } from '@vega-ui/core'
 
 export const HIDDEN = 'hidden'
 
@@ -103,6 +103,10 @@ export const optionPart: Part<ListboxState, string, ListboxOptionData> = {
     'aria-disabled': disabled || undefined,
     'data-active': active || undefined,
   }),
+  watch: [
+    watch.key((state: ListboxState) => state.active),
+    watch.keys((state: ListboxState) => valuesOf(state.value).flatMap((selected) => keysOf(state, selected))),
+  ],
 }
 
 export const activeExists = <State extends ListboxState>(active: Field<State, string | null>): Invariant<State> => ({

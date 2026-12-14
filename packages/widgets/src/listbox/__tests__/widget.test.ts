@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest'
-import { act, browser, createInput, createWidget, focus, key, measure, mod, pointer, renderPart, ROOT, SelectionMode, text, timer, TYPEAHEAD } from '@vega-ui/core'
+import { act, browser, createInput, createWidget, focus, key, measure, mod, nav, pointer, renderPart, ROOT, SelectionMode, text, timer, TYPEAHEAD } from '@vega-ui/core'
 import { simulate } from '@vega-ui/core/test'
 import { HIDDEN, isSelected, ListboxEntry } from '../items'
 import { listboxWidget } from '../widget'
@@ -329,5 +329,18 @@ describe('Edge Cases', () => {
     const last = simulate(listboxWidget, { ...single, defaultActive: 'd' })
     last.setOptions({ ...single, items: letters.filter((entry) => entry.key !== 'd') })
     expect(last.state.active).toBe('c')
+  })
+})
+
+describe('Performance', () => {
+  it('notifies only the option that was active and the one that becomes active on an arrow key', () => {
+    const widget = createWidget(listboxWidget, { ...multiple, defaultValue: ['a'] }, { id: 'listbox' })
+    widget.change('active', 'c')
+    const notified: string[] = []
+    for (const letter of letters) widget.subscribePart(listboxWidget.output.option, letter.key, () => notified.push(letter.key))
+
+    widget.dispatch(createInput(nav.forward))
+
+    expect(notified.sort()).toEqual(['c', 'd'])
   })
 })

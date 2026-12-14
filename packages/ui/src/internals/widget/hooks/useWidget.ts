@@ -105,6 +105,7 @@ export interface WidgetHandle<WidgetShape extends AnyShape, Data = undefined> {
   readonly listeners: Partial<Listeners>
   readonly connection: { current: Connection<KeyOf<WidgetShape>> | null }
   subscribe(listener: () => void): () => void
+  subscribePart(part: Part<SnapshotOf<WidgetShape>, KeyOf<WidgetShape>, never>, key: KeyOf<WidgetShape> | undefined, listener: () => void): () => void
   setOptions(options: WidgetOptions<WidgetShape, Data>): void
   settle(): void
   root(element: Element | null): void
@@ -126,6 +127,7 @@ export const createHandle = <WidgetShape extends AnyShape, Data>(widget: Widget<
   const roots = new Map<string, (element: Element | null) => void>()
   const natives = new Map<string, () => void>()
   const subscribers = new Set<() => void>()
+  const deferred = new Set<() => void>()
   const queued: Action<KeyOf<WidgetShape>>[] = []
   let muted = false
   let missed = false
@@ -133,6 +135,10 @@ export const createHandle = <WidgetShape extends AnyShape, Data>(widget: Widget<
   const notify = () => {
     missed = false
     for (const subscriber of subscribers) subscriber()
+
+    const waiting = [...deferred]
+    deferred.clear()
+    for (const subscriber of waiting) subscriber()
   }
 
   instance.subscribe(() => {
@@ -216,6 +222,12 @@ export const createHandle = <WidgetShape extends AnyShape, Data>(widget: Widget<
     subscribe(subscriber) {
       subscribers.add(subscriber)
       return () => subscribers.delete(subscriber)
+    },
+    subscribePart(part, key, subscriber) {
+      return instance.subscribePart(part, key, () => {
+        if (muted) deferred.add(subscriber)
+        else subscriber()
+      })
     },
     setOptions(next) {
       muted = true
