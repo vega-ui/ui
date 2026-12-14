@@ -29,6 +29,7 @@ import {
   tree,
   typeahead,
   TYPEAHEAD,
+  watch,
 } from '@vega-ui/core'
 
 export type TreeSelection = 'single' | 'multiple'
@@ -263,47 +264,67 @@ const typedExpires: Invariant<TreeSnapshot> = {
   repair: (state) => treeShape.typed.set(state, ''),
 }
 
-export const itemPart = treeShape.part(
-  (state, node, data?: TreeItemRenderData) => {
-    const nodeTree = hierarchyOf(state)
-    const registered = collection.has(state.collection, node)
-    const mode = state.options.selection
+const unregistered = (state: TreeSnapshot) => (state.collection.order.length === 0 ? state : undefined)
 
-    return [
-      idOf(state, 'item', node),
-      idOf(state, LABEL, node),
-      tabIndexOf(state, node, data),
-      expandedOf(state, node),
-      levelOf(state, node, data),
-      registered ? tree.siblingsOf(nodeTree, node).length : undefined,
-      tree.positionOf(nodeTree, node),
-      mode === undefined ? undefined : isSelected(state, node),
-      isDisabled(state, node, data),
-    ] as const
-  },
-  ([id, labelId, tabIndex, expanded, level, size, position, selected, disabled]) => ({
-    id,
-    role: 'treeitem',
-    tabIndex,
-    'aria-labelledby': labelId,
-    'aria-expanded': expanded,
-    'aria-level': level,
-    'aria-setsize': size,
-    'aria-posinset': position,
-    'aria-selected': selected,
-    'aria-disabled': disabled || undefined,
-  }),
-)
+const itemWatch = [
+  watch.key((state: TreeSnapshot) => current.get(state)),
+  watch.keys((state: TreeSnapshot) => selectedKeys.get(state)),
+  watch.keys(openOf),
+  watch.shared((state: TreeSnapshot) => state.options),
+  watch.shared((state: TreeSnapshot) => state.collection),
+  watch.shared(unregistered),
+]
 
-export const labelPart = treeShape.part(
-  (state, node, data?: Pick<TreeItemData, 'disabled'>) => [idOf(state, LABEL, node), expandedOf(state, node) === true, isSelected(state, node), isDisabled(state, node, data)] as const,
-  ([id, expanded, selected, disabled]) => ({ id, 'data-expanded': expanded || undefined, 'data-selected': selected || undefined, 'data-disabled': disabled || undefined }),
-)
+export const itemPart = {
+  ...treeShape.part(
+    (state, node, data?: TreeItemRenderData) => {
+      const nodeTree = hierarchyOf(state)
+      const registered = collection.has(state.collection, node)
+      const mode = state.options.selection
 
-export const triggerPart = treeShape.part(
-  (state, node) => [isOpen(state, node)] as const,
-  ([expanded]) => ({ 'aria-hidden': true, 'data-expanded': expanded || undefined }),
-)
+      return [
+        idOf(state, 'item', node),
+        idOf(state, LABEL, node),
+        tabIndexOf(state, node, data),
+        expandedOf(state, node),
+        levelOf(state, node, data),
+        registered ? tree.siblingsOf(nodeTree, node).length : undefined,
+        tree.positionOf(nodeTree, node),
+        mode === undefined ? undefined : isSelected(state, node),
+        isDisabled(state, node, data),
+      ] as const
+    },
+    ([id, labelId, tabIndex, expanded, level, size, position, selected, disabled]) => ({
+      id,
+      role: 'treeitem',
+      tabIndex,
+      'aria-labelledby': labelId,
+      'aria-expanded': expanded,
+      'aria-level': level,
+      'aria-setsize': size,
+      'aria-posinset': position,
+      'aria-selected': selected,
+      'aria-disabled': disabled || undefined,
+    }),
+  ),
+  watch: itemWatch,
+}
+
+export const labelPart = {
+  ...treeShape.part(
+    (state, node, data?: Pick<TreeItemData, 'disabled'>) => [idOf(state, LABEL, node), expandedOf(state, node) === true, isSelected(state, node), isDisabled(state, node, data)] as const,
+    ([id, expanded, selected, disabled]) => ({ id, 'data-expanded': expanded || undefined, 'data-selected': selected || undefined, 'data-disabled': disabled || undefined }),
+  ),
+  watch: itemWatch,
+}
+
+export const triggerPart = {
+  ...treeShape.part(
+    (state, node) => [isOpen(state, node)] as const,
+    ([expanded]) => ({ 'aria-hidden': true, 'data-expanded': expanded || undefined }),
+  ),
+  watch: [watch.keys(openOf)],
+}
 
 export const groupPart = {
   ...treeShape.part(
@@ -314,6 +335,7 @@ export const groupPart = {
     (state, node) => [isOpen(state, node), isHidden(state, node)] as const,
     ([expanded, hidden]) => ({ hidden: hidden ? 'until-found' : undefined, 'aria-hidden': hidden || undefined, 'data-expanded': expanded || undefined }),
   ),
+  watch: [watch.keys(openOf), watch.keys((state: TreeSnapshot) => state.closing)],
 }
 
 const choosing = selection<TreeSnapshot, string>({

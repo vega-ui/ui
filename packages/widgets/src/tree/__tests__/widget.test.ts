@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest'
-import { act, browser, focus, key, lifecycle, mod, pointer, timer, TYPEAHEAD } from '@vega-ui/core'
+import { act, browser, createInput, createWidget, focus, key, lifecycle, mod, nav, pointer, timer, TYPEAHEAD } from '@vega-ui/core'
 import { simulate } from '@vega-ui/core/test'
 import { GROUP, LABEL, TreeEntry, treeShape, treeWidget, TRIGGER } from '../widget'
 
@@ -348,6 +348,18 @@ describe('Edge Cases', () => {
 
     widget.send(key.arrowRight)
     expect(widget.actions).toEqual([])
+  })
+})
+
+describe('Performance', () => {
+  it('notifies only the item that held the tab stop and the one that takes it on an arrow key', () => {
+    const widget = createWidget(treeWidget, { ...defaults, items: files }, { id: 'tree' })
+    const notified: string[] = []
+    for (const entry of files) widget.subscribePart(treeWidget.output.item, entry.key, () => notified.push(entry.key))
+
+    widget.dispatch(createInput(nav.forward))
+
+    expect(notified.sort()).toEqual(['docs', 'src'])
   })
 })
 
