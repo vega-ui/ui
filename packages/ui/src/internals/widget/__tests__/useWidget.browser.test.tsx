@@ -5,7 +5,7 @@ import { afterEach, describe, expect, it, onTestFinished, vi } from 'vitest'
 import { render } from 'vitest-browser-react'
 import { userEvent } from 'vitest/browser'
 import { collection, controlled, defineWidget, Entry, idOf, internal, keep, key, listening, matching, pointer, ROOT, roving, scroll, selection, source, state, text } from '@vega-ui/core'
-import { createHandle, useItem, useOutput, useSnapshot, useWidget, WidgetHandle } from '..'
+import { createHandle, useItem, useOutput, usePart, useSnapshot, useWidget, WidgetHandle } from '..'
 
 interface Item {
   readonly id: string
@@ -186,6 +186,22 @@ describe('Performance', () => {
     expect(marker('Beta')).toBe('1')
     expect(marker('Alpha')).toBe('0')
     expect(marked).toBe(0)
+  })
+
+  it('paints only the part that attaches, not every painted element', async () => {
+    const select = vi.fn((state: typeof shape.__snapshot, key: string) => [state.active === key])
+    const output = { select: () => [] as const, render: () => ({}), live: { select, render: ([active]: readonly unknown[]) => ({ '--marker': active ? 1 : 0 }) } }
+    const Section: FC<{ id: string }> = ({ id }) => {
+      const handle = useContext(ListboxContext)!
+      const ref = usePart(handle, 'section', output, id)
+
+      return <div ref={ref}>{id}</div>
+    }
+    const sections = Array.from({ length: 20 }, (_, index) => `section-${index}`)
+
+    await render(<Listbox items={items} mode='single'>{sections.map((id) => <Section key={id} id={id} />)}</Listbox>)
+
+    expect(select.mock.calls.length).toBeLessThanOrEqual(sections.length * 5)
   })
 })
 
