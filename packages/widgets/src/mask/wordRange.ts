@@ -1,6 +1,10 @@
-const segmenter = new Intl.Segmenter(undefined, { granularity: 'word' })
+let segmenter: Intl.Segmenter | undefined
 
-const wordsOf = (value: string) => [...segmenter.segment(value)].filter((part) => part.isWordLike)
+const wordsOf = (value: string) => {
+  segmenter ??= new Intl.Segmenter(undefined, { granularity: 'word' })
+
+  return [...segmenter.segment(value)].filter((part) => part.isWordLike)
+}
 
 export const wordStartBefore = (value: string, position: number) => {
   const word = wordsOf(value.slice(0, position)).at(-1)

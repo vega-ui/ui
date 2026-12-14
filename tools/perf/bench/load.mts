@@ -370,6 +370,7 @@ const measureLoad = async (url: string) => {
 
 const measureInteractions = async (url: string) => {
   const rows: Record<string, unknown>[] = [];
+  if (args.interactions === 'false') return rows;
   for (const cell of cells.filter((item) => item.network === 'none')) {
     for (const name of pages) {
       for (const variant of VARIANTS) {
