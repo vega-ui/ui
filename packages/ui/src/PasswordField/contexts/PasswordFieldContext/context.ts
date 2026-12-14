@@ -9,9 +9,9 @@ export interface PasswordFieldInternalContextState {
   disabled?: boolean
 }
 
-export const [PasswordFieldProvider, usePasswordFieldInternalContext] = createContext<PasswordFieldInternalContextState>('PasswordFieldContext', {
+export const [PasswordFieldProvider, usePasswordFieldInternalContext] = createContext<PasswordFieldInternalContextState>('PasswordFieldContext', () => ({
   handle: createHandle(passwordFieldWidget, {}, { id: 'password-field' }),
-})
+}))
 
 export interface PasswordFieldContextState {
   shown: boolean

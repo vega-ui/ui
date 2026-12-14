@@ -17,11 +17,11 @@ export interface ColorSwatchPickerContextState {
   select(color: string, input: HTMLInputElement): void
 }
 
-export const [ColorSwatchPickerProvider, useColorSwatchPickerContext] = createContext<ColorSwatchPickerContextState>('ColorSwatchPickerContext', {
+export const [ColorSwatchPickerProvider, useColorSwatchPickerContext] = createContext<ColorSwatchPickerContextState>('ColorSwatchPickerContext', () => ({
   handle: createHandle(colorSwatchPickerWidget, { items: [], value: undefined, format: undefined }, { id: 'color-swatch-picker' }),
   multiple: false,
   size: 'md',
   isSelected: () => undefined,
   isDefaultSelected: () => false,
   select: () => {},
-})
+}))

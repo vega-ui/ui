@@ -17,9 +17,9 @@ export interface ListboxInternalContextState {
   option?: Part<ListboxState, string, ListboxOptionData>
 }
 
-export const [ListboxProvider, useListboxInternalContext] = createContext<ListboxInternalContextState>('ListboxContext', {
+export const [ListboxProvider, useListboxInternalContext] = createContext<ListboxInternalContextState>('ListboxContext', () => ({
   handle: createHandle(listboxWidget, { items: [], mode: 'single', disabled: false, typeahead: true }, { id: 'listbox' }),
-})
+}))
 
 export interface ListboxContextState {
   value: ListboxSelected

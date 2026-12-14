@@ -34,11 +34,11 @@ export interface DayPickerCellInternalContextData extends DayPickerCellContextDa
   col: number
 }
 
-export const [DayPickerCellProvider, useDayPickerCellInternalContext] = createContext<DayPickerCellInternalContextData>('DayPickerCell', {
+export const [DayPickerCellProvider, useDayPickerCellInternalContext] = createContext<DayPickerCellInternalContextData>('DayPickerCell', () => ({
   col: 0,
   label: '',
   inMonth: false,
   isToday: false,
-})
+}))
 
 export const useDayPickerCellContext = (): DayPickerCellContextData => useDayPickerCellInternalContext()

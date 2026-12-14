@@ -8,7 +8,7 @@ export interface CheckboxCardContextState {
   variant: CheckboxVariant
 }
 
-export const [CheckboxCardProvider, useCheckboxCardContext] = createContext<CheckboxCardContextState>('CheckboxCardContext', {
+export const [CheckboxCardProvider, useCheckboxCardContext] = createContext<CheckboxCardContextState>('CheckboxCardContext', () => ({
   size: 'md',
   variant: 'primary',
-})
+}))

@@ -12,7 +12,7 @@ export interface TabsContextState {
   size?: TabsSize
 }
 
-export const [TabsProvider, useTabsContext] = createContext<TabsContextState>('TabsContext', {
+export const [TabsProvider, useTabsContext] = createContext<TabsContextState>('TabsContext', () => ({
   handle: createHandle(tabsWidget, { items: [], activation: 'automatic', orientation: 'horizontal' }, { id: 'tabs' }),
   size: 'md',
-})
+}))

@@ -10,6 +10,6 @@ export interface ColorFieldContextState {
   readOnly?: boolean
 }
 
-export const [ColorFieldProvider, useColorFieldContext] = createContext<ColorFieldContextState>('ColorFieldContext', {
+export const [ColorFieldProvider, useColorFieldContext] = createContext<ColorFieldContextState>('ColorFieldContext', () => ({
   handle: createHandle(colorFieldWidget, { alpha: false }, { id: 'color-field' }),
-})
+}))

@@ -13,11 +13,11 @@ export interface PageControlInternalContextState {
   size?: PageControlSize
 }
 
-export const [PageControlProvider, usePageControlInternalContext] = createContext<PageControlInternalContextState>('PageControlContext', {
+export const [PageControlProvider, usePageControlInternalContext] = createContext<PageControlInternalContextState>('PageControlContext', () => ({
   handle: createHandle(pageControlWidget, { items: [] }, { id: 'pagecontrol' }),
   active: undefined,
   size: 'md',
-})
+}))
 
 export interface PageControlContextState {
   active: number | undefined

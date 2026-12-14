@@ -22,12 +22,12 @@ export interface SelectInternalContextState {
   anchorName?: string
 }
 
-export const [SelectProvider, useSelectInternalContext] = createContext<SelectInternalContextState>('SelectContext', {
+export const [SelectProvider, useSelectInternalContext] = createContext<SelectInternalContextState>('SelectContext', () => ({
   handle: createHandle(selectWidget, { items: [], mode: 'single', disabled: false, readOnly: false, typeahead: true }, { id: 'select' }),
   selected: null,
   open: false,
   size: 'md',
-})
+}))
 
 export interface SelectContextState {
   value: ListboxSelected

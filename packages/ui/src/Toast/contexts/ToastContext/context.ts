@@ -17,11 +17,11 @@ export interface ToastContextState<Content> {
   index: number
 }
 
-export const [ToastItemProvider, useToastItemContext] = createContext<ToastItemContextState>('ToastContext', {
+export const [ToastItemProvider, useToastItemContext] = createContext<ToastItemContextState>('ToastContext', () => ({
   toastKey: '',
   content: undefined,
   index: 0,
-})
+}))
 
 export const useToastContext = <Content = unknown>(): ToastContextState<Content> => {
   const { toastKey, content, index } = useToastItemContext()

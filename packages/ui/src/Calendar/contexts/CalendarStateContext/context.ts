@@ -6,4 +6,4 @@ export interface CalendarStateContextState {
   month?: string
 }
 
-export const [CalendarStateProvider, useCalendarStateContext] = createContext<CalendarStateContextState>('CalendarStateContext', {})
+export const [CalendarStateProvider, useCalendarStateContext] = createContext<CalendarStateContextState>('CalendarStateContext', () => ({}))

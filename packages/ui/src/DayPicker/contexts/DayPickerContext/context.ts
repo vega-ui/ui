@@ -27,17 +27,17 @@ export interface DayPickerInternalContextData {
   show(date: string, page: HTMLElement): void
 }
 
-const defaultPicker = createPeriodPicker(dayRules)
+export const [DayPickerProvider, useDayPickerInternalContext] = createContext<DayPickerInternalContextData>('DayPickerContext', () => {
+  const picker = createPeriodPicker(dayRules)
 
-const defaultHandle = createHandle(defaultPicker, defaultPicker.emptyOptions, { id: 'dayPicker' })
-
-export const [DayPickerProvider, useDayPickerInternalContext] = createContext<DayPickerInternalContextData>('DayPickerContext', {
-  handle: defaultHandle,
-  calendar: gregorianCalendar,
-  size: 'sm',
-  variant: 'secondary',
-  locale: 'en-US',
-  show() {},
+  return {
+    handle: createHandle(picker, picker.emptyOptions, { id: 'dayPicker' }),
+    calendar: gregorianCalendar,
+    size: 'sm',
+    variant: 'secondary',
+    locale: 'en-US',
+    show() {},
+  }
 })
 
 export interface DayPickerContextState {

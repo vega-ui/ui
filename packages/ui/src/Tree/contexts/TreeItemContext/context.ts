@@ -8,8 +8,8 @@ export interface TreeItemContextState {
   disabled: boolean
 }
 
-export const [TreeItemProvider, useTreeItemContext] = createContext<TreeItemContextState>('TreeItemContext', {
+export const [TreeItemProvider, useTreeItemContext] = createContext<TreeItemContextState>('TreeItemContext', () => ({
   value: null,
   ancestors: [],
   disabled: false,
-})
+}))

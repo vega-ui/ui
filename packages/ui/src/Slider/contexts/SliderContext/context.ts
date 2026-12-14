@@ -19,7 +19,7 @@ export interface SliderInternalContextState {
   handle: WidgetHandle<typeof sliderShape>
 }
 
-export const [SliderProvider, useSliderInternalContext] = createContext<SliderInternalContextState>('SliderContext', {
+export const [SliderProvider, useSliderInternalContext] = createContext<SliderInternalContextState>('SliderContext', () => ({
   min: 0,
   max: 100,
   step: 1,
@@ -29,7 +29,7 @@ export const [SliderProvider, useSliderInternalContext] = createContext<SliderIn
   size: 'md',
   variant: 'primary',
   handle: createHandle(sliderWidget, { min: 0, max: 100, step: 1, gap: 0, orientation: 'horizontal' }, { id: 'slider' }),
-})
+}))
 
 export interface SliderContextState {
   value: number | number[]

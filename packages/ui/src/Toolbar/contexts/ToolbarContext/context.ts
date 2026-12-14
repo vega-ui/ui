@@ -11,7 +11,7 @@ export interface ToolbarContextState {
   inside: boolean
 }
 
-export const [ToolbarProvider, useToolbarContext] = createContext<ToolbarContextState>('ToolbarContext', {
+export const [ToolbarProvider, useToolbarContext] = createContext<ToolbarContextState>('ToolbarContext', () => ({
   handle: createHandle(toolbarWidget, { items: [], orientation: 'horizontal' }, { id: 'toolbar' }),
   inside: false,
-})
+}))

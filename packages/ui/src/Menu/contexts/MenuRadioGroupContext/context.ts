@@ -8,6 +8,6 @@ export interface MenuRadioGroupContextState {
   handle: WidgetHandle<typeof menuRadioGroupShape, MenuRadioData>
 }
 
-export const [MenuRadioGroupProvider, useMenuRadioGroupContext] = createContext<MenuRadioGroupContextState>('MenuRadioGroupContext', {
+export const [MenuRadioGroupProvider, useMenuRadioGroupContext] = createContext<MenuRadioGroupContextState>('MenuRadioGroupContext', () => ({
   handle: createHandle(menuRadioGroupWidget, { items: [] }, { id: 'menu-radio-group' }),
-})
+}))

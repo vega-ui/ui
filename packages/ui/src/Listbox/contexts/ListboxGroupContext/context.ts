@@ -6,6 +6,6 @@ export interface ListboxGroupContextState {
   disabled: boolean
 }
 
-export const [ListboxGroupProvider, useListboxGroupContext] = createContext<ListboxGroupContextState>('ListboxGroupContext', {
+export const [ListboxGroupProvider, useListboxGroupContext] = createContext<ListboxGroupContextState>('ListboxGroupContext', () => ({
   disabled: false,
-})
+}))

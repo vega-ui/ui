@@ -10,6 +10,6 @@ export interface ToastRegionContextState {
   handle: ToastRegionHandle
 }
 
-export const [ToastRegionProvider, useToastRegionContext] = createContext<ToastRegionContextState>('ToastRegionContext', {
+export const [ToastRegionProvider, useToastRegionContext] = createContext<ToastRegionContextState>('ToastRegionContext', () => ({
   handle: createHandle(toastRegionWidget, { toasts: [], limit: 3, placement: 'top-end', swipeDirections: undefined, onClose: undefined }, { id: 'toast-region' }),
-})
+}))

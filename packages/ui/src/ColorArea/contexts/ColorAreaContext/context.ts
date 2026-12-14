@@ -9,6 +9,6 @@ export interface ColorAreaContextState {
   disabled?: boolean
 }
 
-export const [ColorAreaProvider, useColorAreaContext] = createContext<ColorAreaContextState>('ColorAreaContext', {
+export const [ColorAreaProvider, useColorAreaContext] = createContext<ColorAreaContextState>('ColorAreaContext', () => ({
   handle: createHandle(colorAreaWidget, { defaultValue: [0, 0] }, { id: 'color-area' }),
-})
+}))

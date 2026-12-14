@@ -8,9 +8,9 @@ export interface CollapsibleInternalContextState {
   handle: WidgetHandle<typeof collapsibleShape>
 }
 
-export const [CollapsibleProvider, useCollapsibleInternalContext] = createContext<CollapsibleInternalContextState>('CollapsibleContext', {
+export const [CollapsibleProvider, useCollapsibleInternalContext] = createContext<CollapsibleInternalContextState>('CollapsibleContext', () => ({
   handle: createHandle(collapsibleWidget, { onChangeHidden: undefined }, { id: 'collapsible' }),
-})
+}))
 
 export interface CollapsibleContextState {
   open: boolean

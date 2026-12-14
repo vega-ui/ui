@@ -17,13 +17,13 @@ export interface ComboboxInternalContextState {
   autocomplete: ComboboxAutocomplete
 }
 
-export const [ComboboxProvider, useComboboxInternalContext] = createContext<ComboboxInternalContextState>('ComboboxContext', {
+export const [ComboboxProvider, useComboboxInternalContext] = createContext<ComboboxInternalContextState>('ComboboxContext', () => ({
   handle: createHandle(comboboxWidget, { items: [], disabled: false, readOnly: false, autocomplete: 'list' }, { id: 'combobox' }),
   disabled: false,
   readOnly: false,
   size: 'md',
   autocomplete: 'list',
-})
+}))
 
 export interface ComboboxContextState {
   value: ListboxValue | null

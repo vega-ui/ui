@@ -13,9 +13,9 @@ export interface TooltipInternalContextState {
   setContent?: (element: HTMLElement | null) => void
 }
 
-export const [TooltipProvider, useTooltipInternalContext] = createContext<TooltipInternalContextState>('TooltipContext', {
+export const [TooltipProvider, useTooltipInternalContext] = createContext<TooltipInternalContextState>('TooltipContext', () => ({
   handle: createHandle(tooltipWidget, { delayOpen: 500, delayClose: 250, group: undefined }, { id: 'tooltip' }),
-})
+}))
 
 export interface TooltipContextState {
   open: boolean
