@@ -28,12 +28,6 @@
     initial-value: 0px;
 }
 
-@property --sheet-hidden {
-    syntax: '<number>';
-    inherits: false;
-    initial-value: 0;
-}
-
 :global(html[data-modal-open]) {
     overflow: hidden;
 }
@@ -59,8 +53,8 @@
     max-width: 600px;
     max-height: calc(100% - var(--sheet-keyboard-inset) - env(safe-area-inset-top, 0px));
     background: none;
-    transform: translateY(calc((var(--sheet-offset) - var(--sheet-gap)) * (1 - var(--sheet-hidden)) + 100% * var(--sheet-hidden)));
-    transition-property: --sheet-hidden;
+    transform: translateY(calc(var(--sheet-offset) - var(--sheet-gap)));
+    transition-property: translate;
     transition-duration: var(--sheet-release-duration);
     transition-timing-function: var(--ease-exit);
     will-change: transform;
@@ -102,7 +96,7 @@
 }
 
 .content:where([data-painted]) {
-    transition-property: --sheet-offset, --sheet-gap, --sheet-expansion, --sheet-clip, --sheet-hidden;
+    transition-property: --sheet-offset, --sheet-gap, --sheet-expansion, --sheet-clip, translate;
 }
 
 .content:where([data-painted]) > .surface {
@@ -120,8 +114,8 @@
 }
 
 .content:where([data-status='close']) {
-    --sheet-hidden: 1;
-    transition-property: --sheet-hidden;
+    translate: 0 calc(100% - var(--sheet-offset) + var(--sheet-gap));
+    transition-property: translate;
     transition-duration: var(--sheet-release-duration);
     transition-timing-function: var(--ease-exit);
 }
@@ -134,7 +128,7 @@
 
 @starting-style {
     .content:where([open]) {
-        --sheet-hidden: 1;
+        translate: 0 calc(100% - var(--sheet-offset) + var(--sheet-gap));
     }
 
     .content:where([open])::backdrop {
@@ -153,13 +147,13 @@
     }
 
     .content:where([data-status='close']) {
-        --sheet-hidden: 0;
+        translate: none;
         opacity: 0;
     }
 
     @starting-style {
         .content:where([open]) {
-            --sheet-hidden: 0;
+            translate: none;
             opacity: 0;
         }
     }
