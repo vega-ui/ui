@@ -1,9 +1,9 @@
 import { execSync } from 'node:child_process';
-import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { brotliCompressSync, constants, gzipSync } from 'node:zlib';
 import { build, transform, type Metafile } from 'esbuild';
-import { ROOT, withLock, writeResult } from './browser.mts';
+import { ROOT, readArgs, withLock, writeResult } from './browser.mts';
 
 const REPO = path.resolve(ROOT, '../..');
 const PACKAGES = path.join(REPO, 'packages');
@@ -12,6 +12,7 @@ const DIST = path.join(UI, 'dist');
 const BUILT_PACKAGES = ['ui', 'core', 'widgets', 'utils', 'hooks', 'i18n'];
 const INTERACTIVE = [`${path.sep}packages${path.sep}core${path.sep}`, `${path.sep}packages${path.sep}widgets${path.sep}`];
 const CLASS_HASH = /_([a-z0-9]{5})_\d+$/;
+const LIMITS = path.join(ROOT, 'limits.json');
 
 interface Sizes { min: number, gzip: number, brotli: number }
 
@@ -206,3 +207,39 @@ console.log('');
 console.log(`shared runtime: ${shared.modules} modules common to ${shared.entries} interactive entries, ${kb(shared.min)} KB min`);
 for (const item of commonModules.slice(0, 15)) console.log(`  ${kb(item.bytes).padStart(7)}  ${item.module}`);
 console.log(`\n${file}`);
+
+const limitOf = (bytes: number) => Math.ceil(bytes / 102.4) / 10;
+
+const currentLimits = () => ({
+  js: Object.fromEntries(results.map((result) => [result.entry, limitOf(result.js.gzip)])),
+  css: Object.fromEntries(results.map((result) => [result.entry, limitOf(result.css.gzip)])),
+  totals: { distIndexCss: limitOf(totals.distIndexCss.gzip), theme: limitOf(totals.theme.gzip), tokens: limitOf(totals.tokens.gzip) },
+});
+
+const args = readArgs();
+
+if (args['update-limits']) {
+  writeFileSync(LIMITS, `${JSON.stringify(currentLimits(), null, 2)}\n`);
+  console.log(`limits written to ${LIMITS}`);
+}
+
+if (args.check) {
+  const limits = JSON.parse(readFileSync(LIMITS, 'utf8')) as ReturnType<typeof currentLimits>;
+  const current = currentLimits();
+  const over: string[] = [];
+  const under: string[] = [];
+  for (const group of ['js', 'css', 'totals'] as const) {
+    for (const [name, size] of Object.entries(current[group])) {
+      const limit = (limits[group] as Record<string, number>)[name];
+      if (limit === undefined) over.push(`${group} ${name}: ${size} KB has no limit`);
+      else if (size > limit) over.push(`${group} ${name}: ${size} KB > ${limit} KB`);
+      else if (size < limit) under.push(`${group} ${name}: ${size} KB < ${limit} KB`);
+    }
+  }
+  if (under.length > 0) console.log(`\nsmaller than the limit, lower it with --update-limits:\n  ${under.join('\n  ')}`);
+  if (over.length > 0) {
+    console.error(`\nover the gzip limit:\n  ${over.join('\n  ')}`);
+    process.exit(1);
+  }
+  console.log('\nall sizes within limits');
+}
