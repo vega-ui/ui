@@ -20,15 +20,22 @@
     "url": "git+https://github.com/vega-ui/ui.git",
     "directory": "packages/theme"
   },
-  "main": "./src/index.css",
+  "main": "./dist/index.css",
   "exports": {
-    ".": "./src/index.css"
+    ".": {
+      "source": "./src/index.css",
+      "default": "./dist/index.css"
+    }
   },
   "files": [
-    "src"
+    "dist"
   ],
-  "dependencies": {
-    "@vega-ui/tokens-core": "workspace:*"
+  "scripts": {
+    "build": "esbuild src/index.css --bundle --outfile=dist/index.css"
+  },
+  "devDependencies": {
+    "@vega-ui/tokens-core": "workspace:*",
+    "esbuild": "0.25.12"
   },
   "publishConfig": {
     "access": "public"

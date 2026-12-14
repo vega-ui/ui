@@ -239,10 +239,13 @@ importers:
         version: 4.5.0(rollup@4.55.1)(typescript@5.8.2)(vite@6.4.1(@types/node@22.19.5))
 
   packages/theme:
-    dependencies:
+    devDependencies:
       '@vega-ui/tokens-core':
         specifier: workspace:*
         version: link:../tokens
+      esbuild:
+        specifier: 0.25.12
+        version: 0.25.12
 
   packages/tokens: {}
 
