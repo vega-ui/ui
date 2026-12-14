@@ -35,9 +35,13 @@ export const componentStyles = (source: string): Plugin[] => {
     },
     async generateBundle(_, bundle) {
       const ownCss = new Map<string, string>()
-      for (const output of Object.values(bundle)) {
-        if (output.type !== 'chunk') continue
+      const visited = new Set<string>()
+      const visit = (fileName: string) => {
+        const output = bundle[fileName]
+        if (output?.type !== 'chunk' || visited.has(fileName)) return
 
+        visited.add(fileName)
+        output.imports.forEach(visit)
         for (const id of output.moduleIds) {
           const css = styles.get(id)
           const folder = folderOf(id)
@@ -45,6 +49,9 @@ export const componentStyles = (source: string): Plugin[] => {
 
           ownCss.set(folder, (ownCss.get(folder) ?? '') + css)
         }
+      }
+      for (const output of Object.values(bundle)) {
+        if (output.type === 'chunk' && output.isEntry) visit(output.fileName)
       }
 
       const importedFolders = new Map<string, Set<string>>()
@@ -71,9 +78,10 @@ export const componentStyles = (source: string): Plugin[] => {
           if (ownCss.has(imported)) found.add(imported)
           else for (const nested of dependenciesOf(imported, [...visiting, folder])) found.add(nested)
         }
-        dependencies.set(folder, [...found])
+        const sorted = [...found].sort()
+        dependencies.set(folder, sorted)
 
-        return [...found]
+        return sorted
       }
 
       const depths = new Map<string, number>()
