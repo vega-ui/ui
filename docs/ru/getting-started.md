@@ -80,6 +80,24 @@ import '@vega-ui/react/Select/style.css';
 
 Чтобы сменить тему, замените класс. Собственные темы описаны в разделе [Темы](./styling/themes.md).
 
+Контролы меняют цвета с переходом при наведении и фокусе, и те же переходы срабатывают при смене темы: контролы плавно перетекают в новую тему, а остальная страница меняется сразу. Чтобы всё менялось сразу, отключите переходы на момент смены:
+
+```ts
+const setTheme = (theme: 'light' | 'dark') => {
+  const pause = document.createElement('style');
+  pause.textContent = '*, *::before, *::after { transition: none !important }';
+  document.head.append(pause);
+
+  document.documentElement.classList.remove('light', 'dark');
+  document.documentElement.classList.add(theme);
+
+  getComputedStyle(document.documentElement).color;
+  pause.remove();
+};
+```
+
+Чтение вычисленного стиля применяет новую тему, пока переходы отключены. С `next-themes` то же делает проп `disableTransitionOnChange` у `ThemeProvider`.
+
 ## Шрифты
 
 Шрифты по умолчанию — `Montserrat, Arial, sans-serif`. Библиотека не загружает Montserrat: если приложение его не подключило, текст отображается шрифтом Arial.

@@ -80,6 +80,24 @@ Keep it on `<html>` or `<body>`, not on an inner wrapper. `Dialog`, `Drawer` and
 
 To switch the theme, replace the class. Custom themes are described in [Themes](./styling/themes.md).
 
+Controls change their colors with a transition on hover and focus, and the same transitions run when the theme changes: the controls fade into the new theme while the rest of the page switches at once. To switch everything at once, turn transitions off for the moment of the switch:
+
+```ts
+const setTheme = (theme: 'light' | 'dark') => {
+  const pause = document.createElement('style');
+  pause.textContent = '*, *::before, *::after { transition: none !important }';
+  document.head.append(pause);
+
+  document.documentElement.classList.remove('light', 'dark');
+  document.documentElement.classList.add(theme);
+
+  getComputedStyle(document.documentElement).color;
+  pause.remove();
+};
+```
+
+Reading a computed style applies the new theme while transitions are off. With `next-themes`, the `disableTransitionOnChange` prop of `ThemeProvider` does the same.
+
 ## Fonts
 
 The default font stack is `Montserrat, Arial, sans-serif`. The library does not load Montserrat: without it in the app, text falls back to Arial.
