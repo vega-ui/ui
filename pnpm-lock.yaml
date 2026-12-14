@@ -339,6 +339,37 @@ importers:
         specifier: ^6.0.5
         version: 6.0.5(typescript@5.8.2)(vite@6.4.1(@types/node@22.19.5))
 
+  tools/perf:
+    dependencies:
+      '@vega-ui/react':
+        specifier: workspace:*
+        version: link:../../packages/ui
+      '@vega-ui/theme-core':
+        specifier: workspace:*
+        version: link:../../packages/theme
+      react:
+        specifier: ^19.0.0
+        version: 19.2.3
+      react-dom:
+        specifier: ^19.0.0
+        version: 19.2.3(react@19.2.3)
+    devDependencies:
+      '@types/react':
+        specifier: ^19.0.10
+        version: 19.2.8
+      '@types/react-dom':
+        specifier: ^19.0.3
+        version: 19.2.3(@types/react@19.2.8)
+      esbuild:
+        specifier: 0.25.12
+        version: 0.25.12
+      playwright:
+        specifier: ^1.65.1
+        version: 1.65.1
+      vite:
+        specifier: ^6.3.5
+        version: 6.4.1(@types/node@22.19.5)
+
 packages:
 
   '@acemir/cssom@0.9.31':

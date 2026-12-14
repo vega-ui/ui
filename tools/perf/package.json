@@ -1,0 +1,27 @@
+{
+  "name": "@vega-ui/perf",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "size": "node --experimental-strip-types --no-warnings bench/size.mts",
+    "mount": "node --experimental-strip-types --no-warnings bench/mount.mts",
+    "interact": "node --experimental-strip-types --no-warnings bench/interact.mts",
+    "motion": "node --experimental-strip-types --no-warnings bench/motion.mts",
+    "load": "node --experimental-strip-types --no-warnings bench/load.mts",
+    "baseline": "node --experimental-strip-types --no-warnings bench/baseline.mts",
+    "compare": "node --experimental-strip-types --no-warnings bench/compare.mts"
+  },
+  "dependencies": {
+    "@vega-ui/react": "workspace:*",
+    "@vega-ui/theme-core": "workspace:*",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.0.10",
+    "@types/react-dom": "^19.0.3",
+    "esbuild": "0.25.12",
+    "playwright": "^1.65.1",
+    "vite": "^6.3.5"
+  }
+}

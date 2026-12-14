@@ -1,0 +1,1374 @@
+{
+  "suite": "size",
+  "createdAt": "2026-12-14T00:10:48.528Z",
+  "data": {
+    "results": [
+      {
+        "entry": ".",
+        "js": {
+          "min": 495560,
+          "gzip": 146350,
+          "brotli": 124604
+        },
+        "css": {
+          "min": 126705,
+          "gzip": 18664,
+          "brotli": 15788
+        },
+        "modules": 801,
+        "interactive": false
+      },
+      {
+        "entry": "./PhoneField",
+        "js": {
+          "min": 236555,
+          "gzip": 63335,
+          "brotli": 55815
+        },
+        "css": {
+          "min": 2578,
+          "gzip": 740,
+          "brotli": 610
+        },
+        "modules": 114,
+        "interactive": true
+      },
+      {
+        "entry": "./Calendar",
+        "js": {
+          "min": 106156,
+          "gzip": 36168,
+          "brotli": 32474
+        },
+        "css": {
+          "min": 11841,
+          "gzip": 1909,
+          "brotli": 1634
+        },
+        "modules": 142,
+        "interactive": true
+      },
+      {
+        "entry": "./DateTimeField",
+        "js": {
+          "min": 96298,
+          "gzip": 33692,
+          "brotli": 30327
+        },
+        "css": {
+          "min": 15274,
+          "gzip": 2555,
+          "brotli": 2253
+        },
+        "modules": 122,
+        "interactive": true
+      },
+      {
+        "entry": "./DayPicker",
+        "js": {
+          "min": 91581,
+          "gzip": 32058,
+          "brotli": 28916
+        },
+        "css": {
+          "min": 4715,
+          "gzip": 1138,
+          "brotli": 953
+        },
+        "modules": 105,
+        "interactive": true
+      },
+      {
+        "entry": "./YearPicker",
+        "js": {
+          "min": 88829,
+          "gzip": 31016,
+          "brotli": 27977
+        },
+        "css": {
+          "min": 4574,
+          "gzip": 1118,
+          "brotli": 939
+        },
+        "modules": 93,
+        "interactive": true
+      },
+      {
+        "entry": "./DateRangeField",
+        "js": {
+          "min": 84784,
+          "gzip": 29625,
+          "brotli": 26641
+        },
+        "css": {
+          "min": 9988,
+          "gzip": 1426,
+          "brotli": 1213
+        },
+        "modules": 99,
+        "interactive": true
+      },
+      {
+        "entry": "./MonthField",
+        "js": {
+          "min": 84254,
+          "gzip": 29438,
+          "brotli": 26516
+        },
+        "css": {
+          "min": 9988,
+          "gzip": 1426,
+          "brotli": 1213
+        },
+        "modules": 97,
+        "interactive": true
+      },
+      {
+        "entry": "./DateField",
+        "js": {
+          "min": 84272,
+          "gzip": 29434,
+          "brotli": 26480
+        },
+        "css": {
+          "min": 9988,
+          "gzip": 1426,
+          "brotli": 1213
+        },
+        "modules": 97,
+        "interactive": true
+      },
+      {
+        "entry": "./TimeField",
+        "js": {
+          "min": 82348,
+          "gzip": 28902,
+          "brotli": 26075
+        },
+        "css": {
+          "min": 15277,
+          "gzip": 2555,
+          "brotli": 2250
+        },
+        "modules": 93,
+        "interactive": true
+      },
+      {
+        "entry": "./MonthPicker",
+        "js": {
+          "min": 77001,
+          "gzip": 26849,
+          "brotli": 24374
+        },
+        "css": {
+          "min": 4169,
+          "gzip": 937,
+          "brotli": 781
+        },
+        "modules": 74,
+        "interactive": true
+      },
+      {
+        "entry": "./Grid",
+        "js": {
+          "min": 77608,
+          "gzip": 26808,
+          "brotli": 24166
+        },
+        "css": {
+          "min": 4412,
+          "gzip": 1058,
+          "brotli": 888
+        },
+        "modules": 60,
+        "interactive": true
+      },
+      {
+        "entry": "./ColorField",
+        "js": {
+          "min": 70281,
+          "gzip": 25793,
+          "brotli": 22928
+        },
+        "css": {
+          "min": 9911,
+          "gzip": 1396,
+          "brotli": 1184
+        },
+        "modules": 58,
+        "interactive": true
+      },
+      {
+        "entry": "./ColorSlider",
+        "js": {
+          "min": 67776,
+          "gzip": 24793,
+          "brotli": 22040
+        },
+        "css": {
+          "min": 4609,
+          "gzip": 1028,
+          "brotli": 884
+        },
+        "modules": 60,
+        "interactive": true
+      },
+      {
+        "entry": "./Combobox",
+        "js": {
+          "min": 71275,
+          "gzip": 24536,
+          "brotli": 22111
+        },
+        "css": {
+          "min": 11358,
+          "gzip": 1865,
+          "brotli": 1612
+        },
+        "modules": 61,
+        "interactive": true
+      },
+      {
+        "entry": "./ColorArea",
+        "js": {
+          "min": 66234,
+          "gzip": 24423,
+          "brotli": 21703
+        },
+        "css": {
+          "min": 1542,
+          "gzip": 634,
+          "brotli": 526
+        },
+        "modules": 48,
+        "interactive": true
+      },
+      {
+        "entry": "./Select",
+        "js": {
+          "min": 70928,
+          "gzip": 24412,
+          "brotli": 22081
+        },
+        "css": {
+          "min": 7833,
+          "gzip": 1863,
+          "brotli": 1610
+        },
+        "modules": 63,
+        "interactive": true
+      },
+      {
+        "entry": "./ColorSwatchPicker",
+        "js": {
+          "min": 65316,
+          "gzip": 24126,
+          "brotli": 21465
+        },
+        "css": {
+          "min": 2037,
+          "gzip": 657,
+          "brotli": 559
+        },
+        "modules": 50,
+        "interactive": true
+      },
+      {
+        "entry": "./Tree",
+        "js": {
+          "min": 68831,
+          "gzip": 23940,
+          "brotli": 21678
+        },
+        "css": {
+          "min": 3188,
+          "gzip": 955,
+          "brotli": 790
+        },
+        "modules": 50,
+        "interactive": true
+      },
+      {
+        "entry": "./WheelPicker",
+        "js": {
+          "min": 67015,
+          "gzip": 23075,
+          "brotli": 20842
+        },
+        "css": {
+          "min": 5366,
+          "gzip": 1436,
+          "brotli": 1236
+        },
+        "modules": 52,
+        "interactive": true
+      },
+      {
+        "entry": "./Menu",
+        "js": {
+          "min": 66370,
+          "gzip": 22753,
+          "brotli": 20517
+        },
+        "css": {
+          "min": 6371,
+          "gzip": 1532,
+          "brotli": 1310
+        },
+        "modules": 57,
+        "interactive": true
+      },
+      {
+        "entry": "./ColorPicker",
+        "js": {
+          "min": 61425,
+          "gzip": 22609,
+          "brotli": 20083
+        },
+        "css": {
+          "min": 0,
+          "gzip": 20,
+          "brotli": 1
+        },
+        "modules": 37,
+        "interactive": true
+      },
+      {
+        "entry": "./ColorSwatch",
+        "js": {
+          "min": 61026,
+          "gzip": 22565,
+          "brotli": 20040
+        },
+        "css": {
+          "min": 1167,
+          "gzip": 393,
+          "brotli": 332
+        },
+        "modules": 40,
+        "interactive": true
+      },
+      {
+        "entry": "./Listbox",
+        "js": {
+          "min": 64491,
+          "gzip": 22542,
+          "brotli": 20357
+        },
+        "css": {
+          "min": 3055,
+          "gzip": 888,
+          "brotli": 724
+        },
+        "modules": 49,
+        "interactive": true
+      },
+      {
+        "entry": "./NumberField",
+        "js": {
+          "min": 63890,
+          "gzip": 22109,
+          "brotli": 20040
+        },
+        "css": {
+          "min": 9955,
+          "gzip": 1424,
+          "brotli": 1209
+        },
+        "modules": 57,
+        "interactive": true
+      },
+      {
+        "entry": "./ContextMenu",
+        "js": {
+          "min": 62164,
+          "gzip": 21501,
+          "brotli": 19419
+        },
+        "css": {
+          "min": 221,
+          "gzip": 175,
+          "brotli": 117
+        },
+        "modules": 40,
+        "interactive": true
+      },
+      {
+        "entry": "./Toast",
+        "js": {
+          "min": 62232,
+          "gzip": 21407,
+          "brotli": 19403
+        },
+        "css": {
+          "min": 6478,
+          "gzip": 1465,
+          "brotli": 1283
+        },
+        "modules": 46,
+        "interactive": true
+      },
+      {
+        "entry": "./Sheet",
+        "js": {
+          "min": 62016,
+          "gzip": 21232,
+          "brotli": 19231
+        },
+        "css": {
+          "min": 4038,
+          "gzip": 1171,
+          "brotli": 988
+        },
+        "modules": 53,
+        "interactive": true
+      },
+      {
+        "entry": "./IndexedSnapScroller",
+        "js": {
+          "min": 59658,
+          "gzip": 20356,
+          "brotli": 18498
+        },
+        "css": {
+          "min": 323,
+          "gzip": 213,
+          "brotli": 162
+        },
+        "modules": 40,
+        "interactive": true
+      },
+      {
+        "entry": "./PinField",
+        "js": {
+          "min": 59142,
+          "gzip": 20164,
+          "brotli": 18254
+        },
+        "css": {
+          "min": 2599,
+          "gzip": 870,
+          "brotli": 707
+        },
+        "modules": 44,
+        "interactive": true
+      },
+      {
+        "entry": "./SnapScroller",
+        "js": {
+          "min": 59078,
+          "gzip": 20163,
+          "brotli": 18274
+        },
+        "css": {
+          "min": 456,
+          "gzip": 266,
+          "brotli": 200
+        },
+        "modules": 37,
+        "interactive": true
+      },
+      {
+        "entry": "./Accordion",
+        "js": {
+          "min": 57485,
+          "gzip": 19775,
+          "brotli": 17940
+        },
+        "css": {
+          "min": 1870,
+          "gzip": 663,
+          "brotli": 532
+        },
+        "modules": 61,
+        "interactive": true
+      },
+      {
+        "entry": "./ToggleGroup",
+        "js": {
+          "min": 57253,
+          "gzip": 19607,
+          "brotli": 17750
+        },
+        "css": {
+          "min": 8250,
+          "gzip": 1072,
+          "brotli": 881
+        },
+        "modules": 44,
+        "interactive": true
+      },
+      {
+        "entry": "./Tabs",
+        "js": {
+          "min": 56027,
+          "gzip": 19297,
+          "brotli": 17491
+        },
+        "css": {
+          "min": 2983,
+          "gzip": 890,
+          "brotli": 722
+        },
+        "modules": 42,
+        "interactive": true
+      },
+      {
+        "entry": "./Drawer",
+        "js": {
+          "min": 55891,
+          "gzip": 19093,
+          "brotli": 17330
+        },
+        "css": {
+          "min": 4227,
+          "gzip": 926,
+          "brotli": 811
+        },
+        "modules": 42,
+        "interactive": true
+      },
+      {
+        "entry": "./PageControl",
+        "js": {
+          "min": 55133,
+          "gzip": 19025,
+          "brotli": 17268
+        },
+        "css": {
+          "min": 2627,
+          "gzip": 743,
+          "brotli": 599
+        },
+        "modules": 39,
+        "interactive": true
+      },
+      {
+        "entry": "./Slider",
+        "js": {
+          "min": 55844,
+          "gzip": 19014,
+          "brotli": 17178
+        },
+        "css": {
+          "min": 5522,
+          "gzip": 1150,
+          "brotli": 978
+        },
+        "modules": 52,
+        "interactive": true
+      },
+      {
+        "entry": "./FileField",
+        "js": {
+          "min": 55489,
+          "gzip": 18731,
+          "brotli": 16945
+        },
+        "css": {
+          "min": 9169,
+          "gzip": 1378,
+          "brotli": 1147
+        },
+        "modules": 51,
+        "interactive": true
+      },
+      {
+        "entry": "./Toolbar",
+        "js": {
+          "min": 54092,
+          "gzip": 18640,
+          "brotli": 16933
+        },
+        "css": {
+          "min": 360,
+          "gzip": 195,
+          "brotli": 149
+        },
+        "modules": 36,
+        "interactive": true
+      },
+      {
+        "entry": "./Tooltip",
+        "js": {
+          "min": 54246,
+          "gzip": 18483,
+          "brotli": 16757
+        },
+        "css": {
+          "min": 2282,
+          "gzip": 594,
+          "brotli": 498
+        },
+        "modules": 39,
+        "interactive": true
+      },
+      {
+        "entry": "./Collapsible",
+        "js": {
+          "min": 53653,
+          "gzip": 18385,
+          "brotli": 16660
+        },
+        "css": {
+          "min": 218,
+          "gzip": 158,
+          "brotli": 121
+        },
+        "modules": 40,
+        "interactive": true
+      },
+      {
+        "entry": "./Popover",
+        "js": {
+          "min": 53205,
+          "gzip": 18126,
+          "brotli": 16416
+        },
+        "css": {
+          "min": 3158,
+          "gzip": 721,
+          "brotli": 604
+        },
+        "modules": 40,
+        "interactive": true
+      },
+      {
+        "entry": "./Dialog",
+        "js": {
+          "min": 53225,
+          "gzip": 18084,
+          "brotli": 16375
+        },
+        "css": {
+          "min": 1136,
+          "gzip": 451,
+          "brotli": 356
+        },
+        "modules": 37,
+        "interactive": true
+      },
+      {
+        "entry": "./PasswordField",
+        "js": {
+          "min": 51071,
+          "gzip": 17541,
+          "brotli": 15882
+        },
+        "css": {
+          "min": 10489,
+          "gzip": 1509,
+          "brotli": 1305
+        },
+        "modules": 52,
+        "interactive": true
+      },
+      {
+        "entry": "./FileTarget",
+        "js": {
+          "min": 51007,
+          "gzip": 17271,
+          "brotli": 15712
+        },
+        "css": {
+          "min": 0,
+          "gzip": 20,
+          "brotli": 1
+        },
+        "modules": 31,
+        "interactive": true
+      },
+      {
+        "entry": "./CheckboxCard",
+        "js": {
+          "min": 49375,
+          "gzip": 16993,
+          "brotli": 15457
+        },
+        "css": {
+          "min": 3531,
+          "gzip": 966,
+          "brotli": 782
+        },
+        "modules": 51,
+        "interactive": true
+      },
+      {
+        "entry": "./Avatar",
+        "js": {
+          "min": 48655,
+          "gzip": 16850,
+          "brotli": 15262
+        },
+        "css": {
+          "min": 1998,
+          "gzip": 587,
+          "brotli": 461
+        },
+        "modules": 41,
+        "interactive": true
+      },
+      {
+        "entry": "./Attachment",
+        "js": {
+          "min": 48193,
+          "gzip": 16677,
+          "brotli": 15172
+        },
+        "css": {
+          "min": 1429,
+          "gzip": 585,
+          "brotli": 461
+        },
+        "modules": 36,
+        "interactive": true
+      },
+      {
+        "entry": "./Checkbox",
+        "js": {
+          "min": 48269,
+          "gzip": 16627,
+          "brotli": 15103
+        },
+        "css": {
+          "min": 4106,
+          "gzip": 954,
+          "brotli": 789
+        },
+        "modules": 41,
+        "interactive": true
+      },
+      {
+        "entry": "./Toggle",
+        "js": {
+          "min": 48139,
+          "gzip": 16563,
+          "brotli": 15072
+        },
+        "css": {
+          "min": 8174,
+          "gzip": 1050,
+          "brotli": 863
+        },
+        "modules": 35,
+        "interactive": true
+      },
+      {
+        "entry": "./SegmentedControl",
+        "js": {
+          "min": 3327,
+          "gzip": 1409,
+          "brotli": 1289
+        },
+        "css": {
+          "min": 4142,
+          "gzip": 1054,
+          "brotli": 868
+        },
+        "modules": 17,
+        "interactive": false
+      },
+      {
+        "entry": "./Pagination",
+        "js": {
+          "min": 3096,
+          "gzip": 1280,
+          "brotli": 1160
+        },
+        "css": {
+          "min": 8971,
+          "gzip": 1227,
+          "brotli": 1018
+        },
+        "modules": 18,
+        "interactive": false
+      },
+      {
+        "entry": "./Switch",
+        "js": {
+          "min": 2248,
+          "gzip": 1048,
+          "brotli": 968
+        },
+        "css": {
+          "min": 3114,
+          "gzip": 865,
+          "brotli": 704
+        },
+        "modules": 13,
+        "interactive": false
+      },
+      {
+        "entry": "./Breadcrumb",
+        "js": {
+          "min": 2155,
+          "gzip": 935,
+          "brotli": 844
+        },
+        "css": {
+          "min": 1932,
+          "gzip": 685,
+          "brotli": 557
+        },
+        "modules": 16,
+        "interactive": false
+      },
+      {
+        "entry": "./Alert",
+        "js": {
+          "min": 1864,
+          "gzip": 911,
+          "brotli": 815
+        },
+        "css": {
+          "min": 3110,
+          "gzip": 613,
+          "brotli": 528
+        },
+        "modules": 12,
+        "interactive": false
+      },
+      {
+        "entry": "./Fieldset",
+        "js": {
+          "min": 1736,
+          "gzip": 846,
+          "brotli": 760
+        },
+        "css": {
+          "min": 1126,
+          "gzip": 384,
+          "brotli": 304
+        },
+        "modules": 11,
+        "interactive": false
+      },
+      {
+        "entry": "./Button",
+        "js": {
+          "min": 1602,
+          "gzip": 790,
+          "brotli": 695
+        },
+        "css": {
+          "min": 7636,
+          "gzip": 1021,
+          "brotli": 833
+        },
+        "modules": 8,
+        "interactive": false
+      },
+      {
+        "entry": "./HelperText",
+        "js": {
+          "min": 1511,
+          "gzip": 779,
+          "brotli": 710
+        },
+        "css": {
+          "min": 180,
+          "gzip": 149,
+          "brotli": 106
+        },
+        "modules": 9,
+        "interactive": false
+      },
+      {
+        "entry": "./Label",
+        "js": {
+          "min": 1484,
+          "gzip": 766,
+          "brotli": 699
+        },
+        "css": {
+          "min": 79,
+          "gzip": 94,
+          "brotli": 65
+        },
+        "modules": 9,
+        "interactive": false
+      },
+      {
+        "entry": "./KbdShortcut",
+        "js": {
+          "min": 1402,
+          "gzip": 724,
+          "brotli": 660
+        },
+        "css": {
+          "min": 459,
+          "gzip": 284,
+          "brotli": 210
+        },
+        "modules": 8,
+        "interactive": false
+      },
+      {
+        "entry": "./Kbd",
+        "js": {
+          "min": 1370,
+          "gzip": 720,
+          "brotli": 649
+        },
+        "css": {
+          "min": 303,
+          "gzip": 230,
+          "brotli": 187
+        },
+        "modules": 8,
+        "interactive": false
+      },
+      {
+        "entry": "./Code",
+        "js": {
+          "min": 1375,
+          "gzip": 719,
+          "brotli": 645
+        },
+        "css": {
+          "min": 309,
+          "gzip": 231,
+          "brotli": 162
+        },
+        "modules": 8,
+        "interactive": false
+      },
+      {
+        "entry": "./Icon",
+        "js": {
+          "min": 1254,
+          "gzip": 688,
+          "brotli": 605
+        },
+        "css": {
+          "min": 534,
+          "gzip": 165,
+          "brotli": 131
+        },
+        "modules": 6,
+        "interactive": false
+      },
+      {
+        "entry": "./ButtonBase",
+        "js": {
+          "min": 1267,
+          "gzip": 680,
+          "brotli": 601
+        },
+        "css": {
+          "min": 6591,
+          "gzip": 751,
+          "brotli": 609
+        },
+        "modules": 6,
+        "interactive": false
+      },
+      {
+        "entry": "./Meter",
+        "js": {
+          "min": 1193,
+          "gzip": 669,
+          "brotli": 607
+        },
+        "css": {
+          "min": 1644,
+          "gzip": 453,
+          "brotli": 394
+        },
+        "modules": 7,
+        "interactive": false
+      },
+      {
+        "entry": "./Skeleton",
+        "js": {
+          "min": 1236,
+          "gzip": 663,
+          "brotli": 589
+        },
+        "css": {
+          "min": 970,
+          "gzip": 401,
+          "brotli": 310
+        },
+        "modules": 6,
+        "interactive": false
+      },
+      {
+        "entry": "./Card",
+        "js": {
+          "min": 1214,
+          "gzip": 660,
+          "brotli": 586
+        },
+        "css": {
+          "min": 676,
+          "gzip": 249,
+          "brotli": 181
+        },
+        "modules": 6,
+        "interactive": false
+      },
+      {
+        "entry": "./Text",
+        "js": {
+          "min": 1174,
+          "gzip": 641,
+          "brotli": 577
+        },
+        "css": {
+          "min": 42,
+          "gzip": 62,
+          "brotli": 46
+        },
+        "modules": 6,
+        "interactive": false
+      },
+      {
+        "entry": "./MeterStack",
+        "js": {
+          "min": 1267,
+          "gzip": 640,
+          "brotli": 603
+        },
+        "css": {
+          "min": 1131,
+          "gzip": 388,
+          "brotli": 325
+        },
+        "modules": 8,
+        "interactive": false
+      },
+      {
+        "entry": "./VisuallyHidden",
+        "js": {
+          "min": 1182,
+          "gzip": 639,
+          "brotli": 571
+        },
+        "css": {
+          "min": 181,
+          "gzip": 161,
+          "brotli": 101
+        },
+        "modules": 6,
+        "interactive": false
+      },
+      {
+        "entry": "./Link",
+        "js": {
+          "min": 1139,
+          "gzip": 625,
+          "brotli": 567
+        },
+        "css": {
+          "min": 622,
+          "gzip": 216,
+          "brotli": 164
+        },
+        "modules": 6,
+        "interactive": false
+      },
+      {
+        "entry": "./AvatarStack",
+        "js": {
+          "min": 1246,
+          "gzip": 583,
+          "brotli": 520
+        },
+        "css": {
+          "min": 1957,
+          "gzip": 563,
+          "brotli": 470
+        },
+        "modules": 9,
+        "interactive": false
+      },
+      {
+        "entry": "./Slot",
+        "js": {
+          "min": 954,
+          "gzip": 531,
+          "brotli": 472
+        },
+        "css": {
+          "min": 0,
+          "gzip": 20,
+          "brotli": 1
+        },
+        "modules": 4,
+        "interactive": false
+      },
+      {
+        "entry": "./Table",
+        "js": {
+          "min": 1346,
+          "gzip": 521,
+          "brotli": 449
+        },
+        "css": {
+          "min": 533,
+          "gzip": 280,
+          "brotli": 212
+        },
+        "modules": 14,
+        "interactive": false
+      },
+      {
+        "entry": "./TextField",
+        "js": {
+          "min": 939,
+          "gzip": 508,
+          "brotli": 456
+        },
+        "css": {
+          "min": 1943,
+          "gzip": 613,
+          "brotli": 508
+        },
+        "modules": 7,
+        "interactive": false
+      },
+      {
+        "entry": "./Progress",
+        "js": {
+          "min": 801,
+          "gzip": 466,
+          "brotli": 410
+        },
+        "css": {
+          "min": 1564,
+          "gzip": 498,
+          "brotli": 418
+        },
+        "modules": 6,
+        "interactive": false
+      },
+      {
+        "entry": "./Option",
+        "js": {
+          "min": 472,
+          "gzip": 327,
+          "brotli": 290
+        },
+        "css": {
+          "min": 2480,
+          "gzip": 670,
+          "brotli": 547
+        },
+        "modules": 3,
+        "interactive": false
+      },
+      {
+        "entry": "./Heading",
+        "js": {
+          "min": 460,
+          "gzip": 325,
+          "brotli": 292
+        },
+        "css": {
+          "min": 0,
+          "gzip": 20,
+          "brotli": 1
+        },
+        "modules": 4,
+        "interactive": false
+      },
+      {
+        "entry": "./Radio",
+        "js": {
+          "min": 440,
+          "gzip": 310,
+          "brotli": 269
+        },
+        "css": {
+          "min": 1848,
+          "gzip": 521,
+          "brotli": 417
+        },
+        "modules": 3,
+        "interactive": false
+      },
+      {
+        "entry": "./Badge",
+        "js": {
+          "min": 387,
+          "gzip": 286,
+          "brotli": 254
+        },
+        "css": {
+          "min": 3930,
+          "gzip": 638,
+          "brotli": 536
+        },
+        "modules": 3,
+        "interactive": false
+      },
+      {
+        "entry": "./Separator",
+        "js": {
+          "min": 389,
+          "gzip": 278,
+          "brotli": 241
+        },
+        "css": {
+          "min": 315,
+          "gzip": 192,
+          "brotli": 124
+        },
+        "modules": 3,
+        "interactive": false
+      },
+      {
+        "entry": "./Spinner",
+        "js": {
+          "min": 373,
+          "gzip": 278,
+          "brotli": 243
+        },
+        "css": {
+          "min": 1807,
+          "gzip": 436,
+          "brotli": 382
+        },
+        "modules": 3,
+        "interactive": false
+      },
+      {
+        "entry": "./TextArea",
+        "js": {
+          "min": 357,
+          "gzip": 266,
+          "brotli": 242
+        },
+        "css": {
+          "min": 1625,
+          "gzip": 493,
+          "brotli": 401
+        },
+        "modules": 3,
+        "interactive": false
+      }
+    ],
+    "totals": {
+      "distIndexCss": {
+        "min": 126706,
+        "gzip": 18668,
+        "brotli": 15791
+      },
+      "unownedCss": {
+        "min": 0,
+        "gzip": 20,
+        "brotli": 1
+      },
+      "theme": {
+        "min": 30069,
+        "gzip": 3357,
+        "brotli": 2200
+      },
+      "tokens": {
+        "min": 9841,
+        "gzip": 1902,
+        "brotli": 1478
+      }
+    },
+    "shared": {
+      "entries": 49,
+      "modules": 23,
+      "min": 48338,
+      "list": [
+        {
+          "module": "packages/core/dist/dom/connect.js",
+          "bytes": 21951
+        },
+        {
+          "module": "packages/ui/dist/internals/widget/hooks/useWidget.js",
+          "bytes": 4151
+        },
+        {
+          "module": "packages/core/dist/input/spec.js",
+          "bytes": 3647
+        },
+        {
+          "module": "packages/core/dist/dom/elements.js",
+          "bytes": 2662
+        },
+        {
+          "module": "packages/core/dist/dom/sources.js",
+          "bytes": 2472
+        },
+        {
+          "module": "packages/core/dist/widget/createWidget.js",
+          "bytes": 2456
+        },
+        {
+          "module": "packages/core/dist/step/actions.js",
+          "bytes": 2265
+        },
+        {
+          "module": "packages/core/dist/dom/measure.js",
+          "bytes": 1346
+        },
+        {
+          "module": "packages/core/dist/state/shape.js",
+          "bytes": 1244
+        },
+        {
+          "module": "packages/core/dist/input/normalize.js",
+          "bytes": 1242
+        },
+        {
+          "module": "packages/core/dist/dom/scrolling.js",
+          "bytes": 1192
+        },
+        {
+          "module": "packages/core/dist/dom/yield.js",
+          "bytes": 946
+        },
+        {
+          "module": "packages/utils/dist/mergeProps.js",
+          "bytes": 535
+        },
+        {
+          "module": "packages/core/dist/dom/keys.js",
+          "bytes": 496
+        },
+        {
+          "module": "packages/core/dist/dom/focusables.js",
+          "bytes": 425
+        },
+        {
+          "module": "packages/core/dist/collection/collection.js",
+          "bytes": 423
+        },
+        {
+          "module": "packages/core/dist/output/part.js",
+          "bytes": 169
+        },
+        {
+          "module": "packages/core/dist/step/result.js",
+          "bytes": 164
+        },
+        {
+          "module": "packages/core/dist/state/field.js",
+          "bytes": 162
+        },
+        {
+          "module": "packages/core/dist/widget/defineWidget.js",
+          "bytes": 140
+        },
+        {
+          "module": "packages/utils/dist/csx.js",
+          "bytes": 112
+        },
+        {
+          "module": "packages/utils/dist/mergeRefs.js",
+          "bytes": 100
+        },
+        {
+          "module": "packages/core/dist/collection/navigate.js",
+          "bytes": 38
+        }
+      ]
+    }
+  }
+}
