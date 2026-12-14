@@ -3,15 +3,6 @@ import { hydrateRoot } from 'react-dom/client';
 import { renderToString } from 'react-dom/server';
 import { onTestFinished, vi } from 'vitest';
 
-export const countRenders = () => {
-  const counts = new Map<string, number>();
-  const onRender: ProfilerOnRenderCallback = (id) => {
-    counts.set(id, (counts.get(id) ?? 0) + 1);
-  };
-
-  return { onRender, counts: () => Object.fromEntries(counts), clear: () => counts.clear() };
-};
-
 type Listener = EventListenerOrEventListenerObject | null;
 
 const restoreAfterTest = (...spies: { mockRestore: () => void }[]) => {

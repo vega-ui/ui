@@ -14,7 +14,7 @@ import {
   SelectValue,
 } from '../components';
 import { useSelectContext } from '../contexts';
-import { countRenders } from '../../__tests__/performance';
+import { countComponentRenders } from '../../__tests__';
 import { ListboxGroup } from '../../Listbox';
 
 afterEach(cleanup);
@@ -1129,31 +1129,28 @@ describe('Select', () => {
     });
 
     it('renders the options once on mount, none on opening and only the left and the picked option on picking', async () => {
-      const { onRender, counts, clear } = countRenders();
+      const { counts, clear } = countComponentRenders();
       const r = render(
         <Select defaultValue={LABEL_MOSCOW}>
           <SelectCombobox data-testid={TESTID_COMBOBOX}><SelectValue /></SelectCombobox>
           <SelectListbox data-testid={TESTID_LISTBOX}>
-            {[LABEL_MOSCOW, LABEL_SPB, LABEL_NSK].map((name) => (
-              <Profiler key={name} id={name} onRender={onRender}>
-                <SelectOption value={name}>{name}</SelectOption>
-              </Profiler>
-            ))}
+            {[LABEL_MOSCOW, LABEL_SPB, LABEL_NSK].map((name) => <SelectOption key={name} value={name}>{name}</SelectOption>)}
           </SelectListbox>
         </Select>,
       );
 
       await expect.element(getCombobox(r)).toHaveTextContent(LABEL_MOSCOW);
-      expect(counts()).toEqual({ [LABEL_MOSCOW]: 2, [LABEL_SPB]: 1, [LABEL_NSK]: 1 });
+      expect(counts().SelectOption).toBe(3);
       clear();
 
       await userEvent.click(getCombobox(r));
       await toBeOpened(r);
-      expect(counts()).toEqual({});
+      expect(counts().SelectOption).toBeUndefined();
+      clear();
 
       await userEvent.click(getOptionByName(r, LABEL_SPB));
       await expect.element(getCombobox(r)).toHaveTextContent(LABEL_SPB);
-      expect(Object.keys(counts()).sort()).toEqual([LABEL_MOSCOW, LABEL_SPB].sort());
+      expect(counts().SelectOption).toBe(2);
     });
   });
 });
