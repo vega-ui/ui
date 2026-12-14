@@ -1,4 +1,8 @@
-import { act, browser, command, defineWidget, internal, keep, listening, pointer, state, Step, text } from '@vega-ui/core'
+import { command, defineWidget, internal, keep, listening, state, Step } from '@vega-ui/core'
+import * as act from '@vega-ui/core/act'
+import * as browser from '@vega-ui/core/browser'
+import * as pointer from '@vega-ui/core/pointer'
+import * as text from '@vega-ui/core/text'
 
 export const INPUT = 'input'
 

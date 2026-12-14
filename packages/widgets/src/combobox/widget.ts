@@ -1,6 +1,4 @@
 import {
-  act,
-  browser,
   collection,
   controlled,
   defineWidget,
@@ -16,12 +14,14 @@ import {
   mod,
   nav,
   Part,
-  pointer,
   state,
   Step,
   TextState,
-  text,
 } from '@vega-ui/core'
+import * as act from '@vega-ui/core/act'
+import * as browser from '@vega-ui/core/browser'
+import * as pointer from '@vega-ui/core/pointer'
+import * as text from '@vega-ui/core/text'
 import { activeExists, activeIdOf, entries, isSelected, ListboxEntry, ListboxOptionData, ListboxState, ListboxValue, optionDataOf, optionPart } from '../listbox'
 
 export const INPUT = 'input'

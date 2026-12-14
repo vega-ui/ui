@@ -1,4 +1,6 @@
-import { act, AnyShape, Browser, collection, Collection, Entry, Field, focus, Identified, idOf, Invariant, keep, listening, Part, SelectionMode, source, Step, text, TYPEAHEAD, watch } from '@vega-ui/core'
+import { AnyShape, Browser, collection, Collection, Entry, Field, focus, Identified, idOf, Invariant, keep, listening, Part, SelectionMode, source, Step, TYPEAHEAD, watch } from '@vega-ui/core'
+import * as act from '@vega-ui/core/act'
+import * as text from '@vega-ui/core/text'
 
 export const HIDDEN = 'hidden'
 

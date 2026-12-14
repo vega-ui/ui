@@ -15,6 +15,10 @@
       "@vega-ui/react/*": ["./packages/ui/src/*"],
       "@vega-ui/core": ["./packages/core/src/index.ts"],
       "@vega-ui/core/test": ["./packages/core/src/test/index.ts"],
+      "@vega-ui/core/act": ["./packages/core/src/step/act.ts"],
+      "@vega-ui/core/pointer": ["./packages/core/src/input/pointer.ts"],
+      "@vega-ui/core/browser": ["./packages/core/src/input/browser.ts"],
+      "@vega-ui/core/text": ["./packages/core/src/input/text.ts"],
       "@vega-ui/widgets/*": ["./packages/widgets/src/*/index.ts"],
       "@vega-ui/i18n": ["./packages/i18n/src/index.ts"],
       "@vega-ui/i18n/*": ["./packages/i18n/src/*"]

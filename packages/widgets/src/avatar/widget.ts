@@ -1,4 +1,5 @@
-import { browser, defineWidget, internal, keep, lifecycle, listening, state, Step } from '@vega-ui/core'
+import { defineWidget, internal, keep, lifecycle, listening, state, Step } from '@vega-ui/core'
+import * as browser from '@vega-ui/core/browser'
 
 export enum ImageStatus {
   INITIAL = 'initial',

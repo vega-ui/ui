@@ -1,3 +1,5 @@
+import type { Source } from '../dom/context'
+
 export type ModName = 'shift' | 'ctrl' | 'alt' | 'meta' | 'mod'
 
 export interface Mod {
@@ -8,6 +10,7 @@ export interface InputSpec<Carried = unknown> {
   readonly type: string
   readonly name: string
   readonly mods: ReadonlySet<ModName>
+  readonly sources?: () => readonly Source[]
   readonly __carries?: Carried
 }
 
@@ -101,7 +104,7 @@ export interface Input<Key = unknown> extends InputSpec, Payload<Key> {
   is(spec: InputSpec): boolean
 }
 
-const NONE: ReadonlySet<ModName> = new Set()
+export const NONE: ReadonlySet<ModName> = new Set()
 const SHIFT_ONLY: ReadonlySet<ModName> = new Set(['shift'])
 
 const sameMods = (first: ReadonlySet<ModName>, second: ReadonlySet<ModName>) => first.size === second.size && [...first].every((mod) => second.has(mod))
@@ -173,112 +176,14 @@ export const mod: Record<ModName, Mod> = {
   mod: { mod: 'mod' },
 }
 
-const withMods = (target: InputSpec, ...mods: Mod[]): InputSpec => defineInput(target.type, target.name, new Set([...target.mods, ...mods.map((modifier) => modifier.mod)]))
-
-export const key = {
-  arrowUp: defineInput('key', 'ArrowUp'),
-  arrowDown: defineInput('key', 'ArrowDown'),
-  arrowLeft: defineInput('key', 'ArrowLeft'),
-  arrowRight: defineInput('key', 'ArrowRight'),
-  home: defineInput('key', 'Home'),
-  end: defineInput('key', 'End'),
-  pageUp: defineInput('key', 'PageUp'),
-  pageDown: defineInput('key', 'PageDown'),
-  enter: defineInput('key', 'Enter'),
-  space: defineInput('key', ' '),
-  escape: defineInput('key', 'Escape'),
-  tab: defineInput('key', 'Tab'),
-  backspace: defineInput('key', 'Backspace'),
-  delete: defineInput('key', 'Delete'),
-  f2: defineInput('key', 'F2'),
-  a: defineInput('key', 'a'),
-  asterisk: defineInput('key', '*'),
-  printable: defineInput('key', PRINTABLE),
-  of: (name: string) => defineInput('key', name),
-  with: withMods,
-}
-
-export const nav = {
-  forward: defineInput('nav', 'forward'),
-  backward: defineInput('nav', 'backward'),
-  crossForward: defineInput('nav', 'crossForward'),
-  crossBackward: defineInput('nav', 'crossBackward'),
-  up: defineInput('nav', 'up'),
-  down: defineInput('nav', 'down'),
-  first: defineInput('nav', 'first'),
-  last: defineInput('nav', 'last'),
-  pageForward: defineInput('nav', 'pageForward'),
-  pageBackward: defineInput('nav', 'pageBackward'),
-}
-
-export const pointer = {
-  down: defineInput('pointer', 'down'),
-  press: defineInput('pointer', 'press'),
-  drag: defineInput('pointer', 'drag'),
-  dragOver: defineInput('pointer', 'dragOver'),
-  release: defineInput('pointer', 'release'),
-  cancel: defineInput('pointer', 'cancel'),
-  hover: defineInput('pointer', 'hover'),
-  enter: defineInput('pointer', 'enter'),
-  leave: defineInput('pointer', 'leave'),
-  wheel: defineInput('pointer', 'wheel'),
-  spin: defineInput('pointer', 'spin'),
-}
-
-export const scroll = {
-  move: defineInput('scroll', 'move'),
-  end: defineInput('scroll', 'end'),
-}
-
-export const fileDrag = {
-  enter: defineInput('fileDrag', 'enter'),
-  over: defineInput('fileDrag', 'over'),
-  leave: defineInput('fileDrag', 'leave'),
-  drop: defineInput('fileDrag', 'drop'),
-}
-
-export const clipboard = {
-  paste: defineInput('clipboard', 'paste'),
-}
-
-export const layout = {
-  resize: defineInput('layout', 'resize'),
-  viewport: defineInput('layout', 'viewport'),
-}
-
 export const focus = {
   enter: defineInput('focus', 'enter'),
   move: defineInput('focus', 'move'),
   leave: defineInput('focus', 'leave'),
 }
 
-export const text = {
-  edit: defineInput('text', 'edit'),
-  change: defineInput('text', 'change'),
-  commit: defineInput('text', 'commit'),
-  select: defineInput('text', 'select'),
-  key: defineInput('text', 'key'),
-}
-
 export const measure = {
   done: defineInput('measure', 'done'),
-}
-
-export const browser = {
-  toggle: defineInput('browser', 'toggle'),
-  contextMenu: defineInput('browser', 'contextMenu'),
-  load: defineInput('browser', 'load'),
-  error: defineInput('browser', 'error'),
-  cancel: defineInput('browser', 'cancel'),
-  close: defineInput('browser', 'close'),
-  submit: defineInput('browser', 'submit'),
-  reset: defineInput('browser', 'reset'),
-  reveal: defineInput('browser', 'reveal'),
-  animationEnd: defineInput('browser', 'animationEnd'),
-  flushed: defineInput('browser', 'flushed'),
-  closeRequested: defineInput('browser', 'closeRequested'),
-  active: defineInput('browser', 'active'),
-  inactive: defineInput('browser', 'inactive'),
 }
 
 export const lifecycle = {

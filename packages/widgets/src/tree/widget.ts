@@ -1,5 +1,4 @@
 import {
-  act,
   collection,
   Collection,
   controlled,
@@ -18,7 +17,6 @@ import {
   listening,
   nav,
   presence,
-  pointer,
   Reader,
   Result,
   roving,
@@ -31,6 +29,8 @@ import {
   TYPEAHEAD,
   watch,
 } from '@vega-ui/core'
+import * as act from '@vega-ui/core/act'
+import * as pointer from '@vega-ui/core/pointer'
 
 export type TreeSelection = 'single' | 'multiple'
 

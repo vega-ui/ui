@@ -1316,7 +1316,7 @@ describe('Critical User Paths', () => {
     const hearing = defineWidget({ state: shape, step: [listening([pointerInput.wheel], (state) => handled(state))] })
     const connection = connect(createWidget(hearing, { items: fruits, mode: 'single' }, { id: 'widget', strict: true }), elements)
     const answers: boolean[] = []
-    root.addEventListener('wheel', (event) => answers.push(connection.wheel(event)))
+    root.addEventListener('wheel', (event) => answers.push(connection.handle('wheel', event)))
 
     root.dispatchEvent(new WheelEvent('wheel', { bubbles: true, cancelable: true, deltaY: -3 }))
 

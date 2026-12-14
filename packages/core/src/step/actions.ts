@@ -1,4 +1,6 @@
 import { InputSpec, Payload } from '../input'
+import type { Context } from '../dom/context'
+import { focus, reveal } from './act'
 
 export type FocusInsideAt = 'first' | 'next' | 'previous'
 
@@ -25,7 +27,11 @@ export interface FocusActionOptions {
   readonly focusVisible?: boolean
 }
 
-export type Action<Key = unknown, PartName extends string = string> =
+export interface Runs {
+  run(action: never, context: Context<never>, waits: boolean): boolean
+}
+
+export type Action<Key = unknown, PartName extends string = string> = Runs & (
   | { readonly type: 'focus'; readonly key: Key; readonly options?: FocusActionOptions }
   | { readonly type: 'focusInside'; readonly key: Key; readonly at: FocusInsideAt }
   | { readonly type: 'focusPart'; readonly part: PartName; readonly options?: FocusActionOptions }
@@ -63,52 +69,13 @@ export type Action<Key = unknown, PartName extends string = string> =
   | { readonly type: 'setFiles'; readonly part: PartName; readonly files: readonly File[] }
   | { readonly type: 'selectValues'; readonly part: PartName; readonly values: readonly string[]; readonly quiet?: boolean }
   | { readonly type: 'emit'; readonly name: string; readonly value: unknown }
+)
 
-export const act = {
-  focus: <Key>(key: Key, options?: FocusActionOptions): Action<Key, never> => (options ? { type: 'focus', key, options } : { type: 'focus', key }),
-  focusInside: <Key>(key: Key, at: FocusInsideAt): Action<Key, never> => ({ type: 'focusInside', key, at }),
-  focusPart: <PartName extends string>(part: PartName, options?: FocusActionOptions): Action<never, PartName> => (options ? { type: 'focusPart', part, options } : { type: 'focusPart', part }),
-  restoreFocus: (): Action<never, never> => ({ type: 'restoreFocus' }),
-  reveal: <Key>(key: Key): Action<Key, never> => ({ type: 'reveal', key }),
-  click: <Key>(key: Key): Action<Key, never> => ({ type: 'click', key }),
-  clickPart: <PartName extends string, Key = never>(part: PartName, key?: Key): Action<Key, PartName> => (key === undefined ? { type: 'clickPart', part } : { type: 'clickPart', part, key }),
-  timer: (name: string, ms: number): Action<never, never> => ({ type: 'timer', name, ms }),
-  cancelTimer: (name: string): Action<never, never> => ({ type: 'cancelTimer', name }),
-  pauseTimer: (name: string): Action<never, never> => ({ type: 'pauseTimer', name }),
-  resumeTimer: (name: string): Action<never, never> => ({ type: 'resumeTimer', name }),
-  showPopover: <PartName extends string>(part: PartName): Action<never, PartName> => ({ type: 'showPopover', part }),
-  hidePopover: <PartName extends string>(part: PartName): Action<never, PartName> => ({ type: 'hidePopover', part }),
-  send: <PartName extends string>(part: PartName, input: InputSpec, payload: Payload = {}): Action<never, PartName> => ({ type: 'send', part, input, payload }),
-  sendAt: <Key>(key: Key, input: InputSpec, payload: Payload = {}): Action<Key, never> => ({ type: 'sendAt', key, input, payload }),
-  sendUp: <PartName extends string>(part: PartName, input: InputSpec, payload: Payload = {}): Action<never, PartName> => ({ type: 'sendUp', part, input, payload }),
-  measure: <Key, PartName extends string = never>(request: MeasureRequest<Key, PartName>): Action<Key, PartName> => ({ type: 'measure', request }),
-  awaitAnimations: <PartName extends string, Key = never>(part: PartName, key?: Key): Action<Key, PartName> => (key === undefined ? { type: 'awaitAnimations', part } : { type: 'awaitAnimations', part, key }),
-  awaitAnimationsAt: <Key>(key: Key): Action<Key, never> => ({ type: 'awaitAnimationsAt', key }),
-  showModal: <PartName extends string>(part: PartName): Action<never, PartName> => ({ type: 'showModal', part }),
-  closeDialog: <PartName extends string>(part: PartName, returnValue?: string): Action<never, PartName> => (returnValue === undefined ? { type: 'closeDialog', part } : { type: 'closeDialog', part, returnValue }),
-  requestClose: <PartName extends string>(part: PartName, { light = false }: { readonly light?: boolean } = {}): Action<never, PartName> => ({ type: 'requestClose', part, light }),
-  watchKeys: (): Action<never, never> => ({ type: 'watchKeys' }),
-  claimPointer: (): Action<never, never> => ({ type: 'claimPointer' }),
-  scrub: <PartName extends string>(part: PartName, scrub: Scrub): Action<never, PartName> => ({ type: 'scrub', part, scrub }),
-  stopScrub: <PartName extends string>(part: PartName): Action<never, PartName> => ({ type: 'stopScrub', part }),
-  scrubWithScroll: <PartName extends string>(part: PartName, scrub: ScrollScrub): Action<never, PartName> => ({ type: 'scrubWithScroll', part, scrub }),
-  flushStyles: <PartName extends string>(part: PartName): Action<never, PartName> => ({ type: 'flushStyles', part }),
-  animateHeight: <PartName extends string, Key = never>(part: PartName, open: boolean, key?: Key): Action<Key, PartName> => (key === undefined ? { type: 'animateHeight', part, open } : { type: 'animateHeight', part, open, key }),
-  unwatchKeys: (): Action<never, never> => ({ type: 'unwatchKeys' }),
-  scrollTo: <PartName extends string>(part: PartName, to: ScrollToOptions): Action<never, PartName> => ({ type: 'scrollTo', part, to }),
-  animateScroll: <PartName extends string>(part: PartName, to: ScrollToOptions): Action<never, PartName> => ({ type: 'animateScroll', part, to }),
-  setText: <PartName extends string>(part: PartName, value: string, selection?: readonly [number, number]): Action<never, PartName> => ({ type: 'setText', part, value, selection }),
-  commitText: <PartName extends string>(part: PartName, value: string): Action<never, PartName> => ({ type: 'setText', part, value, commit: true }),
-  commit: <PartName extends string>(part: PartName): Action<never, PartName> => ({ type: 'commit', part }),
-  setFiles: <PartName extends string>(part: PartName, files: readonly File[]): Action<never, PartName> => ({ type: 'setFiles', part, files }),
-  selectValues: <PartName extends string>(part: PartName, values: readonly string[]): Action<never, PartName> => ({ type: 'selectValues', part, values }),
-  restoreValues: <PartName extends string>(part: PartName, values: readonly string[]): Action<never, PartName> => ({ type: 'selectValues', part, values, quiet: true }),
-  emit: (name: string, value: unknown): Action<never, never> => ({ type: 'emit', name, value }),
-}
+export * as act from './act'
 
 export type FocusStrategy = 'focus' | 'activedescendant'
 
-export const show = <Key>(strategy: FocusStrategy, key: Key): Action<Key, never> => (strategy === 'activedescendant' ? act.reveal(key) : act.focus(key))
+export const show = <Key>(strategy: FocusStrategy, key: Key): Action<Key, never> => (strategy === 'activedescendant' ? reveal(key) : focus(key))
 
 const TARGETED = new Set(['focus', 'focusInside', 'reveal', 'click', 'sendAt'])
 

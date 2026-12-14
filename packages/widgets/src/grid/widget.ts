@@ -1,5 +1,4 @@
 import {
-  act,
   AnyShape,
   Browser,
   Collection,
@@ -30,13 +29,14 @@ import {
   mod,
   nav,
   Part,
-  pointer,
   selection,
   Selection,
   state,
   Step,
   watch,
 } from '@vega-ui/core'
+import * as act from '@vega-ui/core/act'
+import * as pointer from '@vega-ui/core/pointer'
 import { GridKey, GridLayoutCell, GridRangePosition, GridSelection } from './types'
 
 export type GridValue<Key extends GridKey = GridKey> = Key | null | readonly Key[]

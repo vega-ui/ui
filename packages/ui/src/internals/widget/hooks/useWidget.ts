@@ -146,33 +146,8 @@ export const createHandle = <WidgetShape extends AnyShape, Data>(widget: Widget<
     else notify()
   })
 
-  const forward = <ReactEvent extends SyntheticEvent>(handle: (connection: Connection, event: ReactEvent['nativeEvent']) => boolean) => (event: ReactEvent) => {
-    if (connection.current && handle(connection.current, event.nativeEvent)) event.preventDefault()
-  }
-
-  const all: Listeners = {
-    onKeyDown: forward((current, event) => current.keydown(event)),
-    onClick: forward((current, event) => current.click(event)),
-    onContextMenu: forward((current, event) => current.contextmenu(event)),
-    onPointerDown: forward((current, event) => current.pointerdown(event)),
-    onPointerMove: forward((current, event) => current.pointermove(event)),
-    onPointerOver: forward((current, event) => current.pointerover(event)),
-    onPointerOut: forward((current, event) => current.pointerout(event)),
-    onWheel: forward((current, event) => current.wheel(event)),
-    onFocus: forward((current, event) => current.focusin(event)),
-    onBlur: forward((current, event) => current.focusout(event)),
-    onChange: forward((current, event) => current.input(event)),
-    onToggle: forward((current, event) => current.toggle(event)),
-    onLoad: forward((current, event) => current.load(event)),
-    onError: forward((current, event) => current.error(event)),
-    onCancel: forward((current, event) => current.cancel(event)),
-    onClose: forward((current, event) => current.close(event)),
-    onSubmit: forward((current, event) => current.submit(event as SubmitEvent)),
-    onDragEnter: forward((current, event) => current.dragenter(event)),
-    onDragOver: forward((current, event) => current.dragover(event)),
-    onDragLeave: forward((current, event) => current.dragleave(event)),
-    onDrop: forward((current, event) => current.drop(event)),
-    onPaste: forward((current, event) => current.paste(event)),
+  const forward = (type: PropEvent) => (event: SyntheticEvent) => {
+    if (connection.current?.handle(type, event.nativeEvent)) event.preventDefault()
   }
 
   const events = eventsFor(widget.listens)
@@ -180,25 +155,16 @@ export const createHandle = <WidgetShape extends AnyShape, Data>(widget: Widget<
   const handledNatively = (event: DomEvent) => isNative(event) || (spinning && event === 'wheel')
   const propEvents = events.filter((event): event is PropEvent => !handledNatively(event))
   const nativeEvents = events.filter(handledNatively)
-  const listeners: Partial<Listeners> = Object.fromEntries(propEvents.map((event) => [PROPS[event], all[PROPS[event]]]))
-
-  const handleNatively = (current: Connection, event: Event) => {
-    if (event.type === 'touchmove') return current.touchmove(event as TouchEvent)
-    if (event.type === 'beforeinput') return current.beforeinput(event as InputEvent)
-    if (event.type === 'change') return current.change(event)
-    if (event.type === 'wheel') return current.wheel(event as globalThis.WheelEvent)
-
-    return current.scroll(event)
-  }
+  const listeners: Partial<Listeners> = Object.fromEntries(propEvents.map((event) => [PROPS[event], forward(event)]))
 
   const onNative = (event: Event) => {
     const current = connection.current
     if (!current) return
 
-    if (event.type === 'scrollend') return flushSync(() => current.scrollend(event))
+    const type = event.type as DomEvent
+    if (type === 'scrollend') return flushSync(() => current.handle(type, event))
 
-    const handled = handleNatively(current, event)
-    if (handled) event.preventDefault()
+    if (current.handle(type, event)) event.preventDefault()
   }
 
   const listenNatively = (name: string, element: Element | null) => {

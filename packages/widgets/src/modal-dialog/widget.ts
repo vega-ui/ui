@@ -1,4 +1,7 @@
-import { act, browser, command, controlled, defineWidget, field, handled, internal, keep, KeyOfState, lifecycle, listening, matching, ownedField, pointer, state, Step } from '@vega-ui/core'
+import { command, controlled, defineWidget, field, handled, internal, keep, KeyOfState, lifecycle, listening, matching, ownedField, state, Step } from '@vega-ui/core'
+import * as act from '@vega-ui/core/act'
+import * as browser from '@vega-ui/core/browser'
+import * as pointer from '@vega-ui/core/pointer'
 
 /**
  * Which user actions close a modal, like the native `closedby` attribute:

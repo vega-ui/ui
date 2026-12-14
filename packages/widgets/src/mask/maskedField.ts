@@ -1,4 +1,7 @@
-import { act, Action, browser, command, Field, focus, handled, keep, key, KeyOfState, lifecycle, listening, OwnedField, ROOT, Step, text, TextEdit, TextState } from '@vega-ui/core'
+import { Action, command, Field, focus, handled, keep, key, KeyOfState, lifecycle, listening, OwnedField, ROOT, Step, TextEdit, TextState } from '@vega-ui/core'
+import * as act from '@vega-ui/core/act'
+import * as browser from '@vega-ui/core/browser'
+import * as text from '@vega-ui/core/text'
 import { toLatinDigits } from '@vega-ui/i18n'
 import { applyMaskEdit, calibrateMaskField, MaskEntry } from './templateMask'
 

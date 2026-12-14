@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { createGridLayout, gridBetween, gridNeighbor } from '../fragments'
 import { key, mod, pointer } from '../input'
+import { act } from '../step'
 import { simulate } from '../test'
 import { cellAt, cells3x3, grid, select } from './fixtures/grid'
 
@@ -35,7 +36,7 @@ describe('Critical User Paths', () => {
 
     widget.send(key.space).send(key.with(key.arrowDown, mod.shift))
     expect(widget.state.value).toEqual([cellAt(0, 1), cellAt(0, 2), cellAt(1, 0), cellAt(1, 1)])
-    expect(widget.actions).toEqual([{ type: 'focus', key: cellAt(1, 1) }])
+    expect(widget.actions).toEqual([act.focus(cellAt(1, 1))])
 
     widget.send(key.with(key.arrowUp, mod.shift))
     expect(widget.state.value).toEqual([cellAt(0, 1)])

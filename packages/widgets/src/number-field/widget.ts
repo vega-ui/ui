@@ -1,4 +1,5 @@
-import { controlled, defineWidget, focus, handled, Input, internal, key, listening, matching, nav, pointer, ROOT, state, Step } from '@vega-ui/core'
+import { controlled, defineWidget, focus, handled, Input, internal, key, listening, matching, nav, ROOT, state, Step } from '@vega-ui/core'
+import * as pointer from '@vega-ui/core/pointer'
 import { addWithPrecision, clamp } from '@vega-ui/utils'
 import { applyNumberEdit, blurredNumber, calibrateNumberField, formatMaskedNumber, maskedField, NumberMask, PendingText } from '../mask'
 import { getNumberValue } from './getNumberValue'

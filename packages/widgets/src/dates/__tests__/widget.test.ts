@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest'
-import { createWidget, focus, key, lifecycle, mod, pointer, renderPart } from '@vega-ui/core'
+import { act, createWidget, focus, key, lifecycle, mod, pointer, renderPart } from '@vega-ui/core'
 import { simulate } from '@vega-ui/core/test'
 import { createCalendarSystem, getISOWeekStart, gregorianCalendar } from '@vega-ui/i18n'
 import { parseISODate } from '@vega-ui/utils'
@@ -61,7 +61,7 @@ describe('Critical User Paths', () => {
 
     widget.send(key.arrowRight)
     expect(widget.state.focusedDate).toBe('2026-04-01')
-    expect(widget.actions).toEqual([{ type: 'focus', key: '2026-04-01' }])
+    expect(widget.actions).toEqual([act.focus('2026-04-01')])
     expect(onChangeFocusedDate).toHaveBeenLastCalledWith('2026-04-01')
 
     widget.send(key.arrowDown)
@@ -79,7 +79,7 @@ describe('Critical User Paths', () => {
 
     widget.send(key.with(key.pageDown, mod.shift))
     expect(widget.state.focusedDate).toBe('2027-04-15')
-    expect(widget.actions).toEqual([{ type: 'focus', key: '2027-04-15' }])
+    expect(widget.actions).toEqual([act.focus('2027-04-15')])
 
     widget.send(key.with(key.pageUp, mod.shift)).send(key.pageUp)
     expect(widget.state.focusedDate).toBe('2026-03-15')
@@ -92,7 +92,7 @@ describe('Critical User Paths', () => {
 
     paged.send(lifecycle.connect).observe({ paged: true }).send(key.pageDown)
     expect(paged.state.focusedDate).toBe('2036-01-01')
-    expect(paged.actions).toEqual([{ type: 'focus', key: '2036-01-01' }])
+    expect(paged.actions).toEqual([act.focus('2036-01-01')])
 
     paged.send(key.with(key.end, mod.mod))
     expect(paged.state.focusedDate).toBe('2047-01-01')
@@ -282,7 +282,7 @@ describe('Edge Cases', () => {
     const following = simulate(picker, grid(entries, { defaultFocusedDate: '2026-03-31' }), { orientation: 'grid' }).observe({ following: true })
     following.send(key.arrowRight)
     expect(following.state.focusedDate).toBe('2026-04-01')
-    expect(following.actions).toEqual([{ type: 'focus', key: '2026-04-01' }])
+    expect(following.actions).toEqual([act.focus('2026-04-01')])
   })
 
   it('marks the days of another month as part of a picked week while they stay out of the tab order', () => {
@@ -361,7 +361,7 @@ describe('Edge Cases', () => {
   })
 
   it('focuses the tab stop when connected only with autoFocus', () => {
-    expect(days({ autoFocus: true }).send(lifecycle.connect).actions).toEqual([{ type: 'focus', key: '2026-03-10' }])
+    expect(days({ autoFocus: true }).send(lifecycle.connect).actions).toEqual([act.focus('2026-03-10')])
     expect(days().send(lifecycle.connect).actions).toEqual([])
   })
 
@@ -390,7 +390,7 @@ describe('Edge Cases', () => {
 
     decade.send(FOCUS_DATE, { key: '2020-06-01' })
     expect(decade.state.focusedDate).toBe('2024-01-01')
-    expect(decade.actions).toEqual([{ type: 'focus', key: '2024-01-01' }])
+    expect(decade.actions).toEqual([act.focus('2024-01-01')])
   })
 
   it('treats a controlled \'\', an unset bound of a range and a malformed date as nothing selected', () => {
@@ -428,7 +428,7 @@ describe('Accessibility', () => {
     widget.send(pointer.press, { key: '4:4' })
     expect(widget.state.value).toBe('2026-04-02')
     expect(widget.state.focusedDate).toBe('2026-04-02')
-    expect(widget.actions).toEqual([{ type: 'focus', key: '2026-04-02' }])
+    expect(widget.actions).toEqual([act.focus('2026-04-02')])
 
     widget.send(pointer.press, { key: '4:5' })
     expect(widget.state.value).toBe('2026-04-02')
@@ -436,7 +436,7 @@ describe('Accessibility', () => {
 
     widget.send(FOCUS_DATE, { key: '2026-03-31' }).send(key.arrowRight)
     expect(widget.state.focusedDate).toBe('2026-04-01')
-    expect(widget.actions).toEqual([{ type: 'focus', key: '2026-04-01' }])
+    expect(widget.actions).toEqual([act.focus('2026-04-01')])
   })
 
   it('extends a range by a drag over a day of another month and starts a drag on it, leaving the focused day where it is', () => {
@@ -462,7 +462,7 @@ describe('Accessibility', () => {
 
     widget.send(pointer.press, { key: '4:4' })
     expect(widget.state.value).toBe('2026-04-02')
-    expect(widget.actions).toEqual([{ type: 'focus', key: '2026-04-02' }])
+    expect(widget.actions).toEqual([act.focus('2026-04-02')])
     expect(attrs('2026-04-02')).toMatchObject({ tabIndex: 0, 'aria-selected': true })
     expect(attrs('4:4')).toMatchObject({ tabIndex: -1, 'aria-selected': true })
   })

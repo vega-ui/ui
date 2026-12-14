@@ -1,4 +1,7 @@
-import { act, browser, controlled, defineWidget, emptyCollection, handled, Input, keep, key, listening, nav, state, text } from '@vega-ui/core'
+import { controlled, defineWidget, emptyCollection, handled, Input, keep, key, listening, nav, state } from '@vega-ui/core'
+import * as act from '@vega-ui/core/act'
+import * as browser from '@vega-ui/core/browser'
+import * as text from '@vega-ui/core/text'
 import { addWithPrecision, clamp, snapToStep } from '@vega-ui/utils'
 import { getPosition } from './getPosition'
 import { getThumbBounds } from './getThumbBounds'

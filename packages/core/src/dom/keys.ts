@@ -1,4 +1,4 @@
-import { createInput, Input, ModName } from '../input'
+import { createInput, Input, ModName } from '../input/spec'
 
 const isLatinLetter = (key: string) => key.length === 1 && key >= 'a' && key <= 'z'
 

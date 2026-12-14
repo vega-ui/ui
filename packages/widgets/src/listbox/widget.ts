@@ -1,6 +1,4 @@
 import {
-  act,
-  browser,
   collection,
   controlled,
   defineWidget,
@@ -22,6 +20,8 @@ import {
   typeahead,
   TYPEAHEAD,
 } from '@vega-ui/core'
+import * as act from '@vega-ui/core/act'
+import * as browser from '@vega-ui/core/browser'
 import { activeIdOf, announcing, emptyOf, entries, filling, HIDDEN, ListboxEntry, ListboxSelected, optionInvariants, optionPart, passingFocus, selectedKeys, valuesOf } from './items'
 
 const listboxShape = state({

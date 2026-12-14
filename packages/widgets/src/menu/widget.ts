@@ -1,7 +1,5 @@
 import {
-  act,
   Action,
-  browser,
   collection,
   command,
   controlled,
@@ -21,7 +19,6 @@ import {
   mod,
   nav,
   Point,
-  pointer,
   roving,
   source,
   state,
@@ -29,6 +26,9 @@ import {
   timer,
   typeahead,
 } from '@vega-ui/core'
+import * as act from '@vega-ui/core/act'
+import * as browser from '@vega-ui/core/browser'
+import * as pointer from '@vega-ui/core/pointer'
 import { Aim, aims } from './aim'
 
 export type MenuItemKind = 'item' | 'checkbox' | 'radio' | 'submenu'

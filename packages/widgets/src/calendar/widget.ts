@@ -1,4 +1,7 @@
-import { act, Action, browser, command, controlled, defineWidget, handled, Input, internal, keep, key, lifecycle, listening, matching, pointer, Result, state, Step } from '@vega-ui/core'
+import { Action, command, controlled, defineWidget, handled, Input, internal, keep, key, lifecycle, listening, matching, Result, state, Step } from '@vega-ui/core'
+import * as act from '@vega-ui/core/act'
+import * as browser from '@vega-ui/core/browser'
+import * as pointer from '@vega-ui/core/pointer'
 import {
   addCalendarMonths,
   addCalendarYears,

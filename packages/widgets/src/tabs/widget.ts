@@ -1,4 +1,6 @@
-import { browser, collection, controlled, defineWidget, Entry, Field, focus, idOf, internal, keep, listening, pointer, roving, source, state } from '@vega-ui/core'
+import { collection, controlled, defineWidget, Entry, Field, focus, idOf, internal, keep, listening, roving, source, state } from '@vega-ui/core'
+import * as browser from '@vega-ui/core/browser'
+import * as pointer from '@vega-ui/core/pointer'
 
 export type TabsActivation = 'automatic' | 'manual'
 

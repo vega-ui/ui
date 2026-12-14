@@ -1,4 +1,6 @@
-import { act, Collection, command, controlled, defineWidget, Entry, Field, GridIntent, handled, IDLE_GESTURE, internal, keep, key, lifecycle, listening, matching, mod, nav, Part, pointer, state, Step, watch, Watch } from '@vega-ui/core'
+import { Collection, command, controlled, defineWidget, Entry, Field, GridIntent, handled, IDLE_GESTURE, internal, keep, key, lifecycle, listening, matching, mod, nav, Part, state, Step, watch, Watch } from '@vega-ui/core'
+import * as act from '@vega-ui/core/act'
+import * as pointer from '@vega-ui/core/pointer'
 import { CalendarSystem, gregorianCalendar } from '@vega-ui/i18n'
 import { compare as compareStrings, createKeyMatcher, parseISODate } from '@vega-ui/utils'
 import { createGridLayouts, createGridLogic, GridBaseOptions, GridCellData, gridInternal, GridKeys, GridLayoutCell, gridOptions, GridSelection, GridValue, keysOf } from '../grid'

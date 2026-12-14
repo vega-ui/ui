@@ -1,7 +1,9 @@
 import { Collection, collection } from '../collection'
-import { InputSpec, key, mod, nav, pointer, timer } from '../input'
+import { InputSpec, key, mod, nav, timer } from '../input'
+import * as pointer from '../input/pointer'
 import { Field, Reader } from '../state'
-import { act, FocusStrategy, handled, keep, Result, show, Step } from '../step'
+import { FocusStrategy, handled, keep, Result, show, Step } from '../step'
+import * as act from '../step/act'
 
 export const DRAGGED = 'dragged'
 

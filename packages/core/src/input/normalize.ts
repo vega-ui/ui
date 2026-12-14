@@ -1,4 +1,5 @@
-import { createInput, Input, InputSpec, key, nav, payloadOf } from './spec'
+import { key, nav } from './dom'
+import { createInput, Input, InputSpec, payloadOf } from './spec'
 
 export type Orientation = 'horizontal' | 'vertical' | 'grid'
 

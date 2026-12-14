@@ -28,7 +28,7 @@ describe('Critical User Paths', () => {
     listbox.send(focus.enter)
 
     expect(listbox.state.active).toBe('c')
-    expect(listbox.actions).toEqual([{ type: 'reveal', key: 'c' }])
+    expect(listbox.actions).toEqual([act.reveal('c')])
   })
 
   it('selects the active option by value with Space and Enter', () => {

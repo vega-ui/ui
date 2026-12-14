@@ -1,4 +1,7 @@
-import { act, browser, command, controlled, defineWidget, internal, keep, layout as layoutInput, listening, measure, Point, pointer, ScrollBox, state, Step } from '@vega-ui/core'
+import { command, controlled, defineWidget, internal, keep, layout as layoutInput, listening, measure, Point, ScrollBox, state, Step } from '@vega-ui/core'
+import * as act from '@vega-ui/core/act'
+import * as browser from '@vega-ui/core/browser'
+import * as pointer from '@vega-ui/core/pointer'
 import { clamp, projectMomentum, resolveLength, rubberBand } from '@vega-ui/utils'
 import { DIALOG, isRendered, modalDialogStatus, modalDialogSteps, modalDialogValues } from '../modal-dialog'
 import { dragIntentOf, getReleaseDuration, Sample, velocityOf, withSample } from '../drag'

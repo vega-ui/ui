@@ -1,7 +1,5 @@
 import {
-  act,
   Action,
-  browser,
   collection,
   controlled,
   defineWidget,
@@ -18,7 +16,6 @@ import {
   mod,
   nav,
   Part,
-  pointer,
   Result,
   roving,
   selection,
@@ -30,6 +27,9 @@ import {
   TYPEAHEAD,
   watch,
 } from '@vega-ui/core'
+import * as act from '@vega-ui/core/act'
+import * as browser from '@vega-ui/core/browser'
+import * as pointer from '@vega-ui/core/pointer'
 import { activeIdOf, announcing, emptyOf, entries, filling, HIDDEN, ListboxEntry, ListboxSelected, optionInvariants, optionPart, passingFocus, selectedKeys, valueOf, valuesOf } from '../listbox'
 
 export const COMBOBOX = 'combobox'

@@ -1,4 +1,6 @@
-import { act, attributeOf, browser, command, controlled, defineWidget, focus, internal, keep, lifecycle, listening, matching, state, Step } from '@vega-ui/core'
+import { attributeOf, command, controlled, defineWidget, focus, internal, keep, lifecycle, listening, matching, state, Step } from '@vega-ui/core'
+import * as act from '@vega-ui/core/act'
+import * as browser from '@vega-ui/core/browser'
 
 export const CONTENT = 'content'
 

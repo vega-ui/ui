@@ -1,7 +1,9 @@
 import { Collection, collection } from '../collection'
-import { focus, measure, Measured, nav, pointer } from '../input'
+import { focus, measure, Measured, nav } from '../input'
+import * as pointer from '../input/pointer'
 import { Field, PartOfState, Reader } from '../state'
-import { act, FocusStrategy, handled, keep, listening, show, Step } from '../step'
+import { FocusStrategy, handled, keep, listening, show, Step } from '../step'
+import * as act from '../step/act'
 
 export interface RovingOptions<State, Key> {
   readonly active: Field<State, Key | null>

@@ -1,4 +1,7 @@
-import { act, Action, browser, defineWidget, focus, handled, internal, keep, key, layout, lifecycle, listening, matching, measure, Measured, Point, pointer, Result, ROOT, source, state, Step } from '@vega-ui/core'
+import { Action, defineWidget, focus, handled, internal, keep, key, layout, lifecycle, listening, matching, measure, Measured, Point, Result, ROOT, source, state, Step } from '@vega-ui/core'
+import * as act from '@vega-ui/core/act'
+import * as browser from '@vega-ui/core/browser'
+import * as pointer from '@vega-ui/core/pointer'
 import { projectMomentum, rubberBand } from '@vega-ui/utils'
 import { dragIntentOf, getReleaseDuration, Sample, velocityOf, withSample } from '../drag'
 import { QueuedToast } from './queue'

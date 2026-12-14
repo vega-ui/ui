@@ -1,4 +1,7 @@
-import { act, controlled, defineWidget, handled, Input, internal, keep, listening, matching, measure, nav, Point, pointer, Rect, ROOT, state, text } from '@vega-ui/core'
+import { controlled, defineWidget, handled, Input, internal, keep, listening, matching, measure, nav, Point, Rect, ROOT, state } from '@vega-ui/core'
+import * as act from '@vega-ui/core/act'
+import * as pointer from '@vega-ui/core/pointer'
+import * as text from '@vega-ui/core/text'
 import { clamp } from '@vega-ui/utils'
 
 export const AREA_X = 'x'

@@ -1,4 +1,7 @@
-import { act, browser, command, controlled, defineWidget, handled, internal, keep, listening, matching, ROOT, runSteps, state, Step, text } from '@vega-ui/core'
+import { command, controlled, defineWidget, handled, internal, keep, listening, matching, ROOT, runSteps, state, Step } from '@vega-ui/core'
+import * as act from '@vega-ui/core/act'
+import * as browser from '@vega-ui/core/browser'
+import * as text from '@vega-ui/core/text'
 import { clamp } from '@vega-ui/utils'
 import { PhoneCountry, PhoneNumbering, phoneNumbering } from '@vega-ui/i18n'
 import { applyPatternEdit, calibratePattern, maskedField, PendingText } from '../mask'

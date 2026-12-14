@@ -1,4 +1,7 @@
-import { act, browser, command, controlled, defineWidget, emptyCollection, handled, internal, keep, listening, state, Step, text } from '@vega-ui/core'
+import { command, controlled, defineWidget, emptyCollection, handled, internal, keep, listening, state, Step } from '@vega-ui/core'
+import * as act from '@vega-ui/core/act'
+import * as browser from '@vega-ui/core/browser'
+import * as text from '@vega-ui/core/text'
 import { ColorSpace, convertColor, formatColor, hsbToRgb, HSBColor, parseColor, RGBColor } from '@vega-ui/utils'
 import { ColorChannel, getColorChannel, getColorChannelStops, hsbIn, keepHue, setColorChannel } from './channels'
 
