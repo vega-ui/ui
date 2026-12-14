@@ -1,4 +1,4 @@
-import { act, Collection, command, controlled, defineWidget, Entry, Field, GridIntent, handled, IDLE_GESTURE, internal, keep, key, lifecycle, listening, matching, mod, nav, Part, pointer, state, Step } from '@vega-ui/core'
+import { act, Collection, command, controlled, defineWidget, Entry, Field, GridIntent, handled, IDLE_GESTURE, internal, keep, key, lifecycle, listening, matching, mod, nav, Part, pointer, state, Step, watch, Watch } from '@vega-ui/core'
 import { CalendarSystem, gregorianCalendar } from '@vega-ui/i18n'
 import { compare as compareStrings, createKeyMatcher, parseISODate } from '@vega-ui/utils'
 import { createGridLayouts, createGridLogic, GridBaseOptions, GridCellData, gridInternal, GridKeys, GridLayoutCell, gridOptions, GridSelection, GridValue, keysOf } from '../grid'
@@ -68,6 +68,7 @@ const available = (date: string, context: PeriodContext) => (isDateAvailable(dat
 interface OutsideDays {
   readonly entries: readonly PeriodEntry[]
   readonly dates: ReadonlyMap<string, string>
+  readonly keysByDate: ReadonlyMap<string, readonly string[]>
   readonly shown: ReadonlySet<string>
 }
 
@@ -80,18 +81,20 @@ const outsideDaysOf = (entries: readonly PeriodEntry[]): OutsideDays => {
   const keys = new Set(entries.map((entry) => entry.key))
   const shown = new Set(entries.filter((entry) => entry.data.date === undefined).map((entry) => entry.key))
   const dates = new Map<string, string>()
+  const keysByDate = new Map<string, string[]>()
   const laid = entries.map((entry) => {
     const { date } = entry.data
     if (date === undefined) return entry
 
     dates.set(entry.key, date)
+    keysByDate.set(date, [...(keysByDate.get(date) ?? []), entry.key])
     if (keys.has(date)) return entry
 
     keys.add(date)
     return { key: date, data: entry.data }
   })
 
-  const found = { entries: laid, dates, shown }
+  const found = { entries: laid, dates, keysByDate, shown }
   outsideDaysByEntries.set(entries, found)
 
   return found
@@ -255,6 +258,21 @@ export const createPeriodPicker = (rules: PeriodRules) => {
     return keep(logic.selection.toggle(logic.activate(state, date), date), [act.focus(date)])
   })
 
+  const withOutsideKeys = (state: State, dates: Iterable<string>) => {
+    const { keysByDate } = outsideDaysOf(state.options.entries)
+    return [...dates].flatMap((date) => [date, ...(keysByDate.get(date) ?? [])])
+  }
+
+  const outsideWatch = (watched: Watch<State, string>): Watch<State, string> => {
+    if (watched.kind === 'shared') return watched
+    if (watched.kind === 'keys') return watch.keys((state: State) => withOutsideKeys(state, watched.read(state)))
+
+    return watch.keys((state: State) => {
+      const date = watched.read(state)
+      return date == null ? [] : withOutsideKeys(state, [date])
+    })
+  }
+
   const cell: Part<State, string, PeriodCellData> = {
     select: (state, target, data) => {
       const date = data?.date ?? outsideDateOf(state, target)
@@ -264,6 +282,7 @@ export const createPeriodPicker = (rules: PeriodRules) => {
       return [tabIndex === 0 ? -1 : tabIndex, ...shown]
     },
     render: logic.output.cell.render,
+    watch: logic.output.cell.watch?.map(outsideWatch),
   }
 
   const show = rules.show ?? ((date, _active, current) => available(date, current))

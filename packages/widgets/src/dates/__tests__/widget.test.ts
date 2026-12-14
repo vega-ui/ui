@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest'
-import { focus, key, lifecycle, mod, pointer, renderPart } from '@vega-ui/core'
+import { createWidget, focus, key, lifecycle, mod, pointer, renderPart } from '@vega-ui/core'
 import { simulate } from '@vega-ui/core/test'
 import { createCalendarSystem, getISOWeekStart, gregorianCalendar } from '@vega-ui/i18n'
 import { parseISODate } from '@vega-ui/utils'
@@ -496,6 +496,25 @@ describe('Accessibility', () => {
 })
 
 describe('Performance', () => {
+  it('notifies only the day cells whose tab stop or selection changes, not on new callbacks, and the outside cells of a selected date', () => {
+    const picker = createPeriodPicker(dayRules)
+    const entries = [...entriesOf(march, 0, 0), ...outsideOf(['2026-04-01', '2026-04-02'], 3, 4)]
+    const options = grid(entries, { focusedDate: '2026-03-10', onChangeFocusedDate: () => {} })
+    const widget = createWidget(picker, options, { id: 'days' })
+    const notified: string[] = []
+    for (const entry of entries) widget.subscribePart(picker.output.cell, entry.key, () => notified.push(entry.key))
+
+    widget.setOptions({ ...options, onChangeFocusedDate: () => {} })
+    expect(notified).toEqual([])
+
+    widget.setOptions({ ...options, focusedDate: '2026-03-11' })
+    expect(notified.sort()).toEqual(['2026-03-10', '2026-03-11'])
+
+    notified.length = 0
+    widget.setOptions({ ...options, focusedDate: '2026-03-11', value: '2026-04-01' })
+    expect(notified).toEqual(['4:3'])
+  })
+
   it('keeps the collection and the tab stop when the options are set again unchanged', () => {
     const picker = createPeriodPicker(dayRules)
     const options = grid(twoMonths, { value: '2026-03-20' })

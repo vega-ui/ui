@@ -89,6 +89,7 @@ export const gridInternal = <Key extends GridKey>() => ({
 
 export interface GridState<Key extends GridKey = GridKey> extends Browser, Identified {
   readonly options: GridBaseOptions<Key>
+  readonly settings: object
   readonly collection: Collection<Key>
   readonly timers: ReadonlyMap<string, number>
   readonly value: GridValue<Key>
@@ -559,7 +560,7 @@ export const createGridLogic = <State extends GridState<Key>, Key extends GridKe
       watch.key(tabStop),
       watch.keys((state: State) => (selectsByKey(state) ? keysOf(rules.value.get(state)) : [])),
       watch.shared((state: State) => (selectsByKey(state) ? undefined : rules.value.get(state))),
-      watch.shared((state: State) => state.options),
+      watch.shared((state: State) => state.settings),
       watch.shared((state: State) => state.collection),
     ],
   }

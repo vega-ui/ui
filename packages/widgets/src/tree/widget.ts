@@ -270,7 +270,7 @@ const itemWatch = [
   watch.key((state: TreeSnapshot) => current.get(state)),
   watch.keys((state: TreeSnapshot) => selectedKeys.get(state)),
   watch.keys(openOf),
-  watch.shared((state: TreeSnapshot) => state.options),
+  watch.shared((state: TreeSnapshot) => state.settings),
   watch.shared((state: TreeSnapshot) => state.collection),
   watch.shared(unregistered),
 ]

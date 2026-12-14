@@ -17,6 +17,7 @@ export type ListboxOptionData = Pick<ListboxItemData, 'value' | 'disabled'>
 
 export interface ListboxState extends Browser, Identified {
   readonly options: { readonly items: readonly ListboxEntry[]; readonly value?: ListboxSelected }
+  readonly settings: object
   readonly collection: Collection<string>
   readonly timers: ReadonlyMap<string, number>
   readonly value: ListboxSelected
