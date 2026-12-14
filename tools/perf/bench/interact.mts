@@ -301,7 +301,7 @@ const CASES: Case[] = [
   { id: 'hold-tree-1000', scenario: 'tree', count: 1000, variants: VEGA, setup: focusOn('[role=treeitem][tabindex="0"]'), drive: hold('ArrowDown'), check: forward },
   { id: 'hold-calendar', scenario: 'calendar', count: 1, variants: VEGA, setup: focusOn('[role=gridcell][tabindex="0"]'), drive: hold('ArrowDown') },
   { id: 'hold-dayPicker', scenario: 'dayPicker', count: 1, variants: VEGA, setup: focusOn('[role=gridcell][tabindex="0"]'), drive: hold('ArrowDown') },
-  { id: 'hold-wheelPicker', scenario: 'wheelPicker', count: 1, variants: VEGA, setup: focusOn('[role=spinbutton]'), drive: hold('ArrowDown'), check: wrapping },
+  { id: 'hold-wheelPicker', scenario: 'wheelPicker', count: 1, variants: VEGA, setup: focusOn('[role=spinbutton]'), drive: hold('ArrowUp'), check: wrapping },
   { id: 'hold-menuItems-50', scenario: 'menuItems', count: 50, variants: VEGA, setup: openWith('[data-open]'), drive: hold('ArrowDown'), check: wrapping },
   { id: 'hold-slider', scenario: 'slider', count: 1, variants: BOTH, setup: focusOn('input[type=range]'), drive: hold('ArrowRight'), check: forward },
   { id: 'hold-numberField', scenario: 'numberField', count: 1, variants: BOTH, setup: focusOn('input'), drive: hold('ArrowUp'), check: forward },
