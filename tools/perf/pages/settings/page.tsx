@@ -7,12 +7,13 @@ import {
   Dialog, DialogClose, DialogContent, DialogTrigger, Heading, HelperText, Icon, Label, ListboxOption,
   Menu, MenuContent, MenuItem, MenuTrigger, MonthPickerCell, MonthPickerLayout,
   NumberField, NumberFieldDecrementButton, NumberFieldIncrementButton, NumberFieldInput, Popover, PopoverContent, PopoverTrigger,
-  Select, SelectCombobox, SelectIcon, SelectListbox, SelectOption, SelectValue, Switch, SwitchIndicator, SwitchInput,
+  Switch, SwitchIndicator, SwitchInput,
   Tabs, TabsList, TabsPanel, TabsTab, Text, TextField, TextFieldInput, Toast, ToastClose, ToastRegion, Tooltip, TooltipContent, TooltipTrigger,
   useToastContext, YearPickerCell, YearPickerScrollerContent, YearPickerScrollerLayout,
 } from '@vega-ui/react'
 import { ACCOUNT_ACTIONS, LANGUAGES, NOTIFICATIONS, ROLES, TIMEZONES } from '../data.ts'
 import { Bell, Calendar, Chevron, ChevronLeft, ChevronRight, Close, Gear, Help, Minus, Plus } from '../glyphs.tsx'
+import { ChoiceSelect } from '../choice.tsx'
 
 const TABS = [
   { value: 'general', label: 'General' },
@@ -128,10 +129,7 @@ export const SettingsVega = () => {
                 </div>
                 <div style={field}>
                   <Label htmlFor={`${id}-role`}>Role</Label>
-                  <Select defaultValue='Editor'>
-                    <SelectCombobox id={`${id}-role`}><SelectValue /><SelectIcon><Chevron /></SelectIcon></SelectCombobox>
-                    <SelectListbox>{ROLES.map((role) => <SelectOption key={role} value={role}>{role}</SelectOption>)}</SelectListbox>
-                  </Select>
+                  <ChoiceSelect id={`${id}-role`} options={ROLES} defaultValue='Editor' />
                 </div>
                 <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 'var(--spacing-4)' }}>
                   <DialogClose asChild><Button size='sm' type='button' variant='secondary' appearance='ghost'>Cancel</Button></DialogClose>
@@ -155,10 +153,7 @@ export const SettingsVega = () => {
             </div>
             <div style={field}>
               <Label htmlFor={`${id}-language`}>Language</Label>
-              <Select defaultValue='English'>
-                <SelectCombobox id={`${id}-language`}><SelectValue /><SelectIcon><Chevron /></SelectIcon></SelectCombobox>
-                <SelectListbox>{LANGUAGES.map((language) => <SelectOption key={language} value={language}>{language}</SelectOption>)}</SelectListbox>
-              </Select>
+              <ChoiceSelect id={`${id}-language`} options={LANGUAGES} defaultValue='English' />
             </div>
             <div style={field}>
               <Label htmlFor={`${id}-zone`}>Time zone</Label>

@@ -2,10 +2,11 @@ import { useState, type FormEvent } from 'react'
 import {
   Button, Checkbox, CheckboxCheckedIcon, CheckboxIndicator, CheckboxInput, Heading, HelperText, Label,
   PasswordField, PasswordFieldHiddenIcon, PasswordFieldInput, PasswordFieldShownIcon, PasswordFieldToggle,
-  Select, SelectCombobox, SelectIcon, SelectListbox, SelectOption, SelectValue, Text, TextField, TextFieldInput,
+  Text, TextField, TextFieldInput,
 } from '@vega-ui/react'
 import { TEAM_SIZES } from '../data.ts'
-import { Check, Chevron, Eye, EyeOff } from '../glyphs.tsx'
+import { Check, Eye, EyeOff } from '../glyphs.tsx'
+import { ChoiceSelect } from '../choice.tsx'
 
 const FIELDS = [
   { name: 'first', label: 'First name', autoComplete: 'given-name' },
@@ -69,15 +70,7 @@ export const SignupVega = () => {
         </div>
         <div style={field}>
           <Label htmlFor='team'>Team size</Label>
-          <Select defaultValue={TEAM_SIZES[1]}>
-            <SelectCombobox id='team'>
-              <SelectValue />
-              <SelectIcon><Chevron /></SelectIcon>
-            </SelectCombobox>
-            <SelectListbox>
-              {TEAM_SIZES.map((size) => <SelectOption key={size} value={size}>{size}</SelectOption>)}
-            </SelectListbox>
-          </Select>
+          <ChoiceSelect id='team' options={TEAM_SIZES} defaultValue={TEAM_SIZES[1]} />
         </div>
         <Checkbox>
           <CheckboxInput name='terms' />
