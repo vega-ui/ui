@@ -2012,6 +2012,38 @@ describe('Accessibility', () => {
 })
 
 describe('Performance', () => {
+  it('writes the selection only to the options of a select part whose selection changes', () => {
+    const root = document.createElement('div')
+    const select = Object.assign(document.createElement('select'), { multiple: true })
+    for (let index = 0; index < 100; index += 1) select.append(new Option(`Item ${index}`, `item-${index}`, false, index < 10))
+    root.appendChild(select)
+    document.body.appendChild(root)
+    const elements = createElements<string>()
+    elements.setRoot(root)
+    elements.setPart('hidden', select)
+    const values = Array.from({ length: 11 }, (_, index) => `item-${index}`)
+    const choosing = defineWidget({
+      state: shape,
+      step: [(state, input) => (input.is(command('pick')) ? handled(state, [act.restoreValues('hidden', values)]) : undefined)],
+    })
+    const connection = connect(createWidget(choosing, { items: fruits, mode: 'single' } as Options, { id: 'widget', strict: true }), elements)
+    const selected = Object.getOwnPropertyDescriptor(HTMLOptionElement.prototype, 'selected')!
+    const written: string[] = []
+    const writing = vi.spyOn(HTMLOptionElement.prototype, 'selected', 'set').mockImplementation(function (this: HTMLOptionElement, value: boolean) {
+      written.push(this.value)
+      selected.set!.call(this, value)
+    })
+
+    connection.send(createInput(command('pick')))
+
+    writing.mockRestore()
+
+    expect(written).toEqual(['item-10'])
+    expect(select.selectedOptions).toHaveLength(11)
+    connection.disconnect()
+    root.remove()
+  })
+
   it('paints only the bound items whose watched keys changed', () => {
     const { root, items, elements, connection } = mount({ items: fruits, mode: 'single', active: 'apple' })
     const select = vi.fn((state: unknown, key: string) => [(state as typeof shape.__snapshot).active === key])

@@ -660,7 +660,11 @@ export const connect = <WidgetShape extends AnyShape>(instance: WidgetInstance<W
       case 'selectValues': {
         const element = elements.part(action.part)
         if (!(element instanceof HTMLSelectElement)) return false
-        for (const option of element.options) option.selected = action.values.includes(option.value)
+        const values = new Set(action.values)
+        for (const option of element.options) {
+          const selected = values.has(option.value)
+          if (option.selected !== selected) option.selected = selected
+        }
         if (action.quiet) return false
         const changed = new Event('input', { bubbles: true, composed: true })
         const committed = new Event('change', { bubbles: true })
