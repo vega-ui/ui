@@ -50,6 +50,7 @@ Renders the selected value or placeholder.
 | Prop | Type | Default | Required | Description |
 | --- | --- | --- | --- | --- |
 | `placeholder` | `string` | — | No | Placeholder text shown when no option is selected. Displayed while the value is `null`, or `''` when no option has that value. Once a value is selected, the placeholder is replaced by the selected option’s content. |
+| `children` | `ReactNode` | — | No | Content shown while an option is selected, in place of the copy of the selected option. Unlike the copy, it renders on the server. |
 | `ref` | `Ref<HTMLSpanElement>` | — | No | Ref forwarded to the root span element. |
 
 Also accepts all `<span>` attributes.
