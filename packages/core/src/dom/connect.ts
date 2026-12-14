@@ -163,6 +163,17 @@ const SCROLL_END_FALLBACK = 80
 
 const DISCONNECTED = 'disconnected'
 
+const LISTED = 'input, select, textarea, button, fieldset, output, object'
+
+type ListedControl = Element & { readonly form: HTMLFormElement | null }
+
+const listedControls = (root: Element) => {
+  const inside = [...root.querySelectorAll<ListedControl>(LISTED)]
+  if (root.matches(LISTED)) return [root as ListedControl, ...inside]
+
+  return inside
+}
+
 const receivers = new WeakMap<Elements<unknown>, (input: Input) => void>()
 
 const MODAL_OPEN = 'data-modal-open'
@@ -317,8 +328,8 @@ export const connect = <WidgetShape extends AnyShape>(instance: WidgetInstance<W
       document.addEventListener('reset', (event) => {
         if (event.defaultPrevented || !(event.target instanceof HTMLFormElement)) return
 
-        const controls = Array.from(event.target.elements)
-        const owns = [...elements.roots()].some((root) => controls.some((control) => root.contains(control)))
+        const form = event.target
+        const owns = [...elements.roots()].some((root) => listedControls(root).some((control) => control.form === form))
         if (owns) queueMicrotask(() => void send(createInput<Key>(browser.reset)))
       }, { signal: controller.signal })
     }

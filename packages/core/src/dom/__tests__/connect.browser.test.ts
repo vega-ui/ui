@@ -2012,6 +2012,34 @@ describe('Accessibility', () => {
 })
 
 describe('Performance', () => {
+  it('checks only the own controls of each widget when a form is reset', async () => {
+    const form = document.createElement('form')
+    const fields = Array.from({ length: 20 }, () => Object.assign(document.createElement('input'), { defaultValue: 'default' }))
+    form.append(...fields)
+    document.body.appendChild(form)
+    const restored: string[] = []
+    const resetting = defineWidget({
+      state: shape,
+      step: [listening([browser.reset], (state, input) => {
+        if (input.is(browser.reset)) restored.push('reset')
+        return keep(state)
+      })],
+    })
+    for (const field of fields) {
+      const elements = createElements<string>()
+      elements.setRoot(field)
+      connect(createWidget(resetting, { items: fruits, mode: 'single' }, { id: 'widget', strict: true }), elements)
+    }
+    const listing = vi.spyOn(HTMLFormElement.prototype, 'elements', 'get')
+
+    form.reset()
+
+    await expect.poll(() => restored).toHaveLength(20)
+    expect(listing).not.toHaveBeenCalled()
+    listing.mockRestore()
+    form.remove()
+  })
+
   it('writes the selection only to the options of a select part whose selection changes', () => {
     const root = document.createElement('div')
     const select = Object.assign(document.createElement('select'), { multiple: true })
