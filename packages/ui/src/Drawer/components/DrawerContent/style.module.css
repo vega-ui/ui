@@ -1,3 +1,14 @@
+@property --drawer-drag {
+    syntax: '<length>';
+    inherits: false;
+    initial-value: 0px;
+}
+
+@property --drawer-drag-transform {
+    syntax: '*';
+    inherits: false;
+}
+
 :global(html[data-modal-open]) {
     overflow: hidden;
 }
