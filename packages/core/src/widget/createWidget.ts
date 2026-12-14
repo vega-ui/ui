@@ -130,6 +130,8 @@ export const createWidget = <WidgetShape extends AnyShape>(widget: Widget<Widget
 
   const commit = (next: State, report = true, byStep = false, input?: Input) => {
     const before = current
+    if (next === before) return true
+
     try {
       current = enforce(next, before, byStep)
     } catch (error) {

@@ -866,8 +866,9 @@ export const connect = <WidgetShape extends AnyShape>(instance: WidgetInstance<W
   const send = (input: Input<Key>, focused?: boolean): Dispatched<Key> => {
     if (controller.signal.aborted) return { answer: 'pass', actions: [] }
 
+    const before = instance.state
     const result = instance.dispatch(input, observed(focused))
-    paint()
+    if (instance.state !== before) paint()
     apply(result.actions)
 
     return result
