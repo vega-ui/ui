@@ -4,7 +4,7 @@ import { ALL, Changed, changedKeys, Part, sameSelection, ValidationAttributes } 
 import { AnyShape, KeyOf, ObservedValues } from '../state'
 import { Action, Answer, FocusActionOptions, targets } from '../step'
 import { Dispatched, WidgetInstance } from '../widget'
-import { isVerifying } from '../widget/verify'
+import { checkUnpainted } from '../widget/verify'
 import { consumed, Context, DomEvent, receivers } from './context'
 import { heardFrom, same } from './sources'
 
@@ -276,16 +276,6 @@ export const connect = <WidgetShape extends AnyShape>(instance: WidgetInstance<W
     }
   }
 
-  const verifyUnpainted = ({ element, key, output, data }: Bound<Key>) => {
-    for (const channel of CHANNELS) {
-      const previous = painted.get(element)?.[channel]
-      const definition = output[channel]
-      if (!previous || !definition) continue
-
-      if (!sameSelection(previous.selected, definition.select(instance.state, key as Key, data))) throw new Error(`The ${channel} output for "${String(key)}" changed without a notification: the part's watch misses what it selects`)
-    }
-  }
-
   const unchanged = ({ element, key, output }: Bound<Key>, before: unknown, changes: Map<Part<unknown, Key>, Changed<Key>>) => {
     if (before === undefined || key === undefined || !output.watch || !painted.has(element)) return false
 
@@ -303,7 +293,7 @@ export const connect = <WidgetShape extends AnyShape>(instance: WidgetInstance<W
 
       for (const bound of elements.bound()) {
         if (!unchanged(bound, before, changes)) paintBound(bound)
-        else if (isVerifying()) verifyUnpainted(bound)
+        else checkUnpainted(bound, painted.get(bound.element), instance.state)
       }
       return
     }
