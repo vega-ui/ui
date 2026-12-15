@@ -39,7 +39,7 @@ export interface Context<Key = unknown> {
   paint(element?: Element): void
   defer(task: () => Input<Key> | undefined): void
   runDeferred(): void
-  local<Value>(owner: object, create: () => Value): Value
+  local<Value>(create: (context: Context) => Value): Value
   onLeave(callback: () => void): void
 }
 

@@ -357,10 +357,10 @@ export const connect = <WidgetShape extends AnyShape>(instance: WidgetInstance<W
 
   const accepts = (event: Event) => !consumed.has(event) && !seen.has(event) && isOwn(event.target) && !event.defaultPrevented
 
-  const local = <Value>(owner: object, create: () => Value): Value => {
-    if (!locals.has(owner)) locals.set(owner, create())
+  const local = <Value>(create: (context: Context<Key>) => Value): Value => {
+    if (!locals.has(create)) locals.set(create, create(context))
 
-    return locals.get(owner) as Value
+    return locals.get(create) as Value
   }
 
   const context: Context<Key> = {

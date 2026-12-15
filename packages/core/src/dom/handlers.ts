@@ -193,7 +193,7 @@ const createPress = (context: Context): Press => {
   }
 }
 
-export const pressOf = (context: Context) => context.local(createPress, () => createPress(context))
+export const pressOf = (context: Context) => context.local(createPress)
 
 const createGlides = (context: Context): Glides => {
   const running = new Map<Element, () => void>()
@@ -221,7 +221,7 @@ const createGlides = (context: Context): Glides => {
   }
 }
 
-export const glidesOf = (context: Context) => context.local(createGlides, () => createGlides(context))
+export const glidesOf = (context: Context) => context.local(createGlides)
 
 const createScrollEnds = (context: Context) => {
   const ends = new Map<Element, ReturnType<typeof setTimeout>>()
@@ -374,7 +374,7 @@ export const scrollSource: Source = {
 
     const glides = glidesOf(context)
     if (!('onscrollend' in target) && !glides.running.has(target)) {
-      const ends = context.local(createScrollEnds, () => createScrollEnds(context))
+      const ends = context.local(createScrollEnds)
       clearTimeout(ends.get(target))
       ends.set(target, setTimeout(() => {
         ends.delete(target)
@@ -411,7 +411,7 @@ export const dragenterSource: Source = {
   handle(event: DragEvent, context) {
     if (!context.accepts(event) || !carriesFiles(event)) return false
 
-    const dragEntered = context.local(createDragEntered, createDragEntered)
+    const dragEntered = context.local(createDragEntered)
     const part = context.partAt(event.target)
     const entered = dragEntered.get(part) ?? new Set<EventTarget>()
     dropDetached(entered)
@@ -444,7 +444,7 @@ export const dragleaveSource: Source = {
   handle(event: DragEvent, context) {
     if (!context.accepts(event) || !carriesFiles(event)) return false
 
-    const dragEntered = context.local(createDragEntered, createDragEntered)
+    const dragEntered = context.local(createDragEntered)
     const part = context.partAt(event.target)
     const entered = dragEntered.get(part) ?? new Set<EventTarget>()
     if (event.target) entered.delete(event.target)
@@ -463,7 +463,7 @@ export const dropSource: Source = {
     if (!context.accepts(event) || !carriesFiles(event)) return false
 
     const part = context.partAt(event.target)
-    context.local(createDragEntered, createDragEntered).delete(part)
+    context.local(createDragEntered).delete(part)
     context.send(createInput(fileDrag.leave, { part }))
 
     return context.dispatch(event, createInput(fileDrag.drop, { part, files: Array.from(event.dataTransfer?.files ?? []) })) === 'handled'

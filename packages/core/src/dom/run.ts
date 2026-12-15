@@ -49,7 +49,7 @@ const createHeights = (context: Context) => {
   return heights
 }
 
-const heightsOf = (context: Context) => context.local(createHeights, () => createHeights(context))
+const heightsOf = (context: Context) => context.local(createHeights)
 
 const createScrubs = (context: Context) => {
   const scrubs = { paused: new Map<string, Animation>(), scrolled: new Map<string, () => void>() }
@@ -63,7 +63,7 @@ const createScrubs = (context: Context) => {
   return scrubs
 }
 
-const scrubsOf = (context: Context) => context.local(createScrubs, () => createScrubs(context))
+const scrubsOf = (context: Context) => context.local(createScrubs)
 
 const createModal = (context: Context) => {
   context.signal.addEventListener('abort', () => queueMicrotask(releaseScroll))
@@ -78,7 +78,7 @@ const createKeyWatch = (context: Context) => (event: KeyboardEvent) => {
   if (context.dispatch(event, createInput(input, { char: input.char })) === 'handled') event.preventDefault()
 }
 
-const keyWatchOf = (context: Context) => context.local(createKeyWatch, () => createKeyWatch(context))
+const keyWatchOf = (context: Context) => context.local(createKeyWatch)
 
 const awaitAnimations = (context: Context, element: Element | null, answer: { part?: string; key?: unknown }) => {
   const animations = element ? element.getAnimations({ subtree: true }).filter((animation) => animation.effect instanceof KeyframeEffect && animation.effect.target === element) : []
@@ -206,7 +206,7 @@ export const runShowModal = (action: Of<'showModal'>, context: Context, waits: b
   const element = context.elements.part(action.part)
   if (!(element instanceof HTMLDialogElement)) return waits
   if (!element.open) element.showModal()
-  context.local(createModal, () => createModal(context))
+  context.local(createModal)
   holdModal()
   context.send(createInput(browser.toggle, { to: true, part: action.part }))
   return false
