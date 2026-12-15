@@ -5,7 +5,7 @@ import { AnyShape, capitalize, KeyOf, ObservedValues } from '../state'
 import { Action, Answer, FocusActionOptions, targets } from '../step'
 import { Dispatched, WidgetInstance } from '../widget'
 import { registriesOf } from './elements'
-import { focusableAt, holdsFocusable } from './focusables'
+import { focusableAt, holdsFocusable, tabbableBefore } from './focusables'
 import { isComposing, keyInput } from './keys'
 import { pressesText, readMeasure, scrollerBelow, scrollOf } from './measure'
 import { animateScroll, scrubWithScroll } from './scrolling'
@@ -285,6 +285,7 @@ export const connect = <WidgetShape extends AnyShape>(instance: WidgetInstance<W
   }
   let focusing: Element | null = null
   let focusOrigin: HTMLElement | null = null
+  let focusHolder: { element: Element; key: Key | undefined } | null = null
 
   const declares = (spec: InputSpec) => instance.listens.some((declared) => declared.type === spec.type && declared.name === spec.name)
   const spinning = spins(instance.listens)
@@ -505,6 +506,12 @@ export const connect = <WidgetShape extends AnyShape>(instance: WidgetInstance<W
         const element = elements.part(action.part)
         if (!element) return waits
         focusElement(element as HTMLElement, action.options)
+        return false
+      }
+      case 'focusBefore': {
+        const element = elements.part(action.part)
+        const target = element ? tabbableBefore(element) : undefined
+        if (target) focusElement(target)
         return false
       }
       case 'reveal': {
@@ -1104,6 +1111,7 @@ export const connect = <WidgetShape extends AnyShape>(instance: WidgetInstance<W
 
     focusin(event) {
       if (!accepts(event)) return false
+      if (event.target instanceof Element) focusHolder = { element: event.target, key: keyAt(event.target) }
       if (event.target === focusing) {
         instance.observe(observed(true))
         return false
@@ -1119,6 +1127,11 @@ export const connect = <WidgetShape extends AnyShape>(instance: WidgetInstance<W
 
     focusout(event) {
       if (seen.has(event) || !isOwn(event.target) || isOwn(event.relatedTarget)) return false
+
+      const holder = focusHolder
+      queueMicrotask(() => {
+        if (focusHolder === holder && holder?.element.isConnected) focusHolder = null
+      })
 
       pending.length = 0
       if (pressed) {
@@ -1278,6 +1291,8 @@ export const connect = <WidgetShape extends AnyShape>(instance: WidgetInstance<W
     unwatchLoads()
     attributeChanges?.disconnect()
     unwatchAttributes()
+    removals?.disconnect()
+    unwatchRemovals()
   }
 
   const observe = () => instance.observe(observed())
@@ -1293,6 +1308,26 @@ export const connect = <WidgetShape extends AnyShape>(instance: WidgetInstance<W
   }
   watchAttributes()
   const unwatchAttributes = elements.watchRoots(watchAttributes)
+
+  const checkLost = () => {
+    if (!focusHolder || focusHolder.element.isConnected) return
+
+    const { key } = focusHolder
+    focusHolder = null
+    const active = document.activeElement
+    if (active && active !== document.body) return
+
+    send(createInput(focus.lost, { key }))
+  }
+  const removals = !declares(focus.lost) || typeof MutationObserver === 'undefined' ? null : new MutationObserver(checkLost)
+  const watchRemovals = () => {
+    if (!removals) return
+
+    removals.disconnect()
+    for (const root of elements.roots()) removals.observe(root, { childList: true, subtree: true })
+  }
+  watchRemovals()
+  const unwatchRemovals = elements.watchRoots(watchRemovals)
 
   const receive = (input: Input) => void send(input as Input<Key>)
   receivers.set(elements, receive)

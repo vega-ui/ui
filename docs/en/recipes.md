@@ -72,6 +72,7 @@ Each component page has the recipe in its "Your Own Component" section.
 - [Pagination](./components/pagination/index.md#your-own-component): `MyPagination`
 - [Breadcrumb](./components/breadcrumb/index.md#your-own-component): `MyBreadcrumb`, `MyBreadcrumbHome`, `MyBreadcrumbSeparator`
 - [Attachment](./components/attachment/index.md#your-own-component): `MyAttachment`
+- [TokenGroup](./components/token-group/index.md#your-own-component): `MyToken`
 
 ### Status and feedback
 

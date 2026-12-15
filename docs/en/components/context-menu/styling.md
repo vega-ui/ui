@@ -2,7 +2,7 @@
 
 ## Overview
 
-`ContextMenuTrigger` has no look of its own: style the area like any element. `MenuContent` and its items look as in [Menu](../menu/styling.md). In a context menu the top-left corner of `MenuContent`, the top-right in a right-to-left page, sits at the point and overlaps it slightly, so the pointer is over the menu; it flips up or toward the start of the line near the edges of the viewport. It fades in without the scale of `Menu`, since a flipped menu would grow from the wrong corner, and fades out when it closes.
+`ContextMenuTrigger` has no look of its own: style the area like any element. `MenuContent` and its items look as in [Menu](../menu/styling.md). In a context menu the top-left corner of `MenuContent`, the top-right in a right-to-left page, sits at the point and overlaps it slightly, so the pointer lands in the padding of the menu beside the first item, over the menu but not over an item; it flips up or toward the start of the line near the edges of the viewport. It fades in without the scale of `Menu`, since a flipped menu would grow from the wrong corner, and fades out when it closes.
 
 ## Public CSS Variables
 

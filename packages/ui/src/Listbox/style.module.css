@@ -1,13 +1,24 @@
 .listbox {
+    --listbox-size: var(--control-md-size);
+    --listbox-gap: var(--spacing-2);
+
     position: relative;
     display: flex;
     flex-direction: column;
-    gap: var(--spacing-3);
-    padding: var(--spacing-4);
+    gap: var(--listbox-gap);
+    padding: var(--spacing-3);
     box-sizing: border-box;
     overflow: auto;
-    border-radius: var(--radius-4);
+    border-radius: calc(var(--listbox-size) * var(--br-ratio) + var(--spacing-3));
     background: var(--surface-secondary);
+}
+
+.listbox:where([data-size='sm']) {
+    --listbox-size: var(--control-sm-size);
+}
+
+.listbox:where([data-size='lg']) {
+    --listbox-size: var(--control-lg-size);
 }
 
 .listbox > * {

@@ -224,6 +224,10 @@ import {
   Toggle,
   ToggleGroup,
   ToggleGroupToggle,
+  Token,
+  TokenGroup,
+  TokenList,
+  TokenRemove,
   Toolbar,
   Tooltip,
   TooltipContent,
@@ -968,6 +972,25 @@ const PreviewCard = () => {
   );
 };
 
+const TokenGroupPreview = () => {
+  const [labels, setLabels] = useState(['Design', 'Research', 'Web']);
+
+  return (
+    <TokenGroup aria-label='Labels' size='sm'>
+      <TokenList>
+        {labels.map((label) => (
+          <Token key={label} value={label}>
+            {label}
+            <TokenRemove aria-label={`Remove ${label}`} onClick={() => setLabels((current) => current.filter((item) => item !== label))}>
+              <Icon><XIcon strokeWidth={2.5} /></Icon>
+            </TokenRemove>
+          </Token>
+        ))}
+      </TokenList>
+    </TokenGroup>
+  );
+};
+
 export const PREVIEWS: Record<string, Preview> = {
   accordion: {
     node: (
@@ -1336,6 +1359,7 @@ export const PREVIEWS: Record<string, Preview> = {
       </ToggleGroup>
     ),
   },
+  'token-group': { node: <TokenGroupPreview /> },
   'context-menu': {
     node: (
       <ContextMenu>

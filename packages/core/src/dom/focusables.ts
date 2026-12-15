@@ -10,6 +10,13 @@ export const focusablesIn = (container: Element): HTMLElement[] => {
 
 export const holdsFocusable = (container: Element) => focusablesIn(container).length > 0
 
+export const tabbableBefore = (element: Element): HTMLElement | undefined => {
+  const tabbables = focusablesIn(element.ownerDocument.body).filter((candidate) => candidate.tabIndex >= 0)
+  const before = tabbables.filter((candidate) => element.compareDocumentPosition(candidate) & Node.DOCUMENT_POSITION_PRECEDING && !candidate.contains(element))
+
+  return before.at(-1)
+}
+
 export const focusableAt = (container: Element, at: FocusInsideAt, current: Element | null): HTMLElement | undefined => {
   const focusables = focusablesIn(container)
   if (at === 'first') return focusables[0]

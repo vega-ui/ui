@@ -1,0 +1,25 @@
+.remove {
+    --remove-size: calc(var(--token-size) - var(--spacing-4));
+    --icon-size: calc(var(--remove-size) / 2);
+    --button-color: inherit;
+    --button-color-hover: inherit;
+    --button-color-active: inherit;
+    --button-background-color-hover: color-mix(in oklch, currentColor 12%, transparent);
+    --button-background-color-active: color-mix(in oklch, currentColor 18%, transparent);
+
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    inline-size: var(--remove-size);
+    block-size: var(--remove-size);
+    margin-inline-end: calc(var(--spacing-2) - var(--token-size) / 3);
+    padding: 0;
+    border-width: 0;
+    border-radius: 50%;
+}
+
+:where([data-disabled]) .remove:disabled {
+    opacity: 1;
+}
