@@ -58,9 +58,9 @@ const startOf = (state: NumberFieldSnapshot) => {
 
 const steppedNumber = (state: NumberFieldSnapshot, direction: 1 | -1, steps = 1) => {
   const { min, max, step } = state.options
-  if (state.text === '') return startOf(state)
+  const current = state.text === '' ? 0 : getNumberValue(state.text)
 
-  return clamp(min, addWithPrecision(getNumberValue(state.text), direction * step * steps), max)
+  return clamp(min, addWithPrecision(current, direction * step * steps), max)
 }
 
 const directionOf = (state: NumberFieldSnapshot, input: Input): 1 | -1 | undefined => {
