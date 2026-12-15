@@ -46,28 +46,6 @@ With CSS layers, declare the order first and import the library into its own lay
 
 Styles outside any layer win over every layer, so app styles can also stay unlayered.
 
-### Styles Per Component
-
-To load only the CSS of the components a page uses, import their files instead of `style.css`. Each file brings the styles of the components it builds on:
-
-```tsx
-import '@vega-ui/theme-core';
-import '@vega-ui/react/Button/style.css';
-import '@vega-ui/react/Select/style.css';
-```
-
-These files put their rules in the `ui` layer, so the order of the imports does not matter, and any app style outside a layer wins over them. This includes resets such as `* { margin: 0; padding: 0 }`: they would strip the padding and borders of the components. Put a reset in a layer declared before `ui`:
-
-```css
-@layer reset, ui;
-
-@layer reset {
-  * { margin: 0; padding: 0; }
-}
-```
-
-Use either `style.css` or the component files, not both. `ColorPicker`, `FileTarget` and `Slot` have no styles of their own and no file.
-
 ## Apply A Theme
 
 The theme variables are defined on the `.light` and `.dark` classes. Put the class on the root element:

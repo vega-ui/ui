@@ -117,20 +117,10 @@ await ensureBuilt();
 
 const indexCss = readFileSync(path.join(DIST, 'index.css'), 'utf8');
 
-const cssOf = async (name: string) => {
-  if (name === '.') return indexCss;
-
-  const file = path.join(DIST, name, 'style.css');
-  if (!existsSync(file)) return '';
-
-  const result = await build({ entryPoints: [file], bundle: true, minify: true, write: false, logLevel: 'silent' });
-  return result.outputFiles[0].text;
-};
 const reExport = (file: string) => `export * from ${JSON.stringify(file)};`;
 
-const results: { entry: string, js: Sizes, css: Sizes, modules: number, interactive: boolean, increment?: Sizes }[] = [];
+const results: { entry: string, js: Sizes, modules: number, interactive: boolean, increment?: Sizes }[] = [];
 const includedByEntry = new Map<string, Record<string, number>>();
-const exportsByEntry = new Map<string, readonly string[]>();
 
 const includedOf = (metafile: Metafile) => {
   const included: Record<string, number> = {};
@@ -144,13 +134,11 @@ const includedOf = (metafile: Metafile) => {
 
 for (const { name, file } of entries()) {
   const { code, metafile } = await bundle(reExport(file));
-  const css = await cssOf(name);
   const included = includedOf(metafile);
   const inputs = Object.keys(included);
   const interactive = name !== '.' && inputs.some((input) => INTERACTIVE.some((marker) => path.resolve(REPO, input).includes(marker)));
-  results.push({ entry: name, js: sizesOf(code), css: sizesOf(css), modules: inputs.length, interactive });
+  results.push({ entry: name, js: sizesOf(code), modules: inputs.length, interactive });
   includedByEntry.set(name, included);
-  exportsByEntry.set(name, Object.values(metafile.outputs).flatMap((output) => output.exports));
 }
 
 const interactiveEntries = results.filter((result) => result.interactive).map((result) => result.entry);
@@ -208,26 +196,11 @@ const libraryNamesOf = (file: string, visited = new Set<string>()): Set<string> 
   return names;
 };
 
-const entryOf = (name: string) => results
-  .filter((result) => result.entry !== '.' && exportsByEntry.get(result.entry)?.includes(name))
-  .sort((left, right) => left.modules - right.modules)[0]?.entry;
-
-const pageCss = async (pageEntries: readonly string[]) => {
-  const imports = pageEntries
-    .filter((entry) => existsSync(path.join(DIST, entry, 'style.css')))
-    .map((entry) => `@import ${JSON.stringify(`${entry}/style.css`)};`);
-  if (imports.length === 0) return '';
-
-  const result = await build({ stdin: { contents: imports.join('\n'), resolveDir: DIST, loader: 'css' }, bundle: true, minify: true, write: false, logLevel: 'silent' });
-  return result.outputFiles[0].text;
-};
-
-const pages: { page: string, entries: readonly string[], js: Sizes, css: Sizes }[] = [];
+const pages: { page: string, js: Sizes }[] = [];
 for (const page of readdirSync(PAGES).filter((name) => existsSync(path.join(PAGES, name, 'page.tsx')))) {
   const names = [...libraryNamesOf(path.join(PAGES, page, 'page.tsx'))];
-  const pageEntries = [...new Set(names.map(entryOf).filter((entry) => entry !== undefined))];
   const { code } = await bundle(`export { ${names.join(', ')} } from ${JSON.stringify(path.join(DIST, 'index.js'))};`);
-  pages.push({ page, entries: pageEntries, js: sizesOf(code), css: sizesOf(await pageCss(pageEntries)) });
+  pages.push({ page, js: sizesOf(code) });
 }
 
 const totals = {
@@ -239,9 +212,9 @@ const totals = {
 results.sort((left, right) => right.js.gzip - left.js.gzip);
 
 const row = (cells: (string | number)[]) => cells.map((value, index) => (index === 0 ? String(value).padEnd(24) : String(value).padStart(9))).join(' ');
-console.log(row(['entry', 'js min', 'js gz', 'js br', 'incr gz', 'css gz', 'css br', 'modules']));
+console.log(row(['entry', 'js min', 'js gz', 'js br', 'incr gz', 'modules']));
 for (const result of results) {
-  console.log(row([result.entry, kb(result.js.min), kb(result.js.gzip), kb(result.js.brotli), result.increment ? kb(result.increment.gzip) : '-', kb(result.css.gzip), kb(result.css.brotli), result.modules]));
+  console.log(row([result.entry, kb(result.js.min), kb(result.js.gzip), kb(result.js.brotli), result.increment ? kb(result.increment.gzip) : '-', result.modules]));
 }
 console.log('');
 console.log(row(['fixed css', 'min', 'gz', 'br']));
@@ -250,10 +223,8 @@ console.log('');
 console.log(`shared runtime: ${shared.modules} modules common to ${shared.entries} interactive entries, ${kb(runtime.min)} KB min, ${kb(runtime.gzip)} KB gz; incr gz = an entry on top of it`);
 for (const item of commonModules.slice(0, 15)) console.log(`  ${kb(item.bytes).padStart(7)}  ${item.module}`);
 console.log('');
-console.log(row(['page', 'js gz', 'css gz', '+theme', 'entries']));
-for (const { page, entries: pageEntries, js, css } of pages) {
-  console.log(row([page, kb(js.gzip), kb(css.gzip), kb(css.gzip + totals.theme.gzip + totals.tokens.gzip), pageEntries.length]));
-}
+console.log(row(['page', 'js gz']));
+for (const { page, js } of pages) console.log(row([page, kb(js.gzip)]));
 
 const SLACK_BYTES = 20;
 
@@ -261,9 +232,8 @@ const limitOf = (bytes: number) => Math.ceil(bytes / 102.4) / 10;
 
 const gzipBytes = (): Record<string, Record<string, number>> => ({
   js: Object.fromEntries(results.map((result) => [result.entry, result.js.gzip])),
-  css: Object.fromEntries(results.map((result) => [result.entry, result.css.gzip])),
   increment: Object.fromEntries(results.flatMap((result) => (result.increment ? [[result.entry, result.increment.gzip]] : []))),
-  pages: Object.fromEntries(pages.flatMap(({ page, js, css }) => [[`${page} js`, js.gzip], [`${page} css`, css.gzip]])),
+  pages: Object.fromEntries(pages.map(({ page, js }) => [`${page} js`, js.gzip])),
   totals: { runtime: runtime.gzip, distIndexCss: totals.distIndexCss.gzip, theme: totals.theme.gzip, tokens: totals.tokens.gzip },
 });
 

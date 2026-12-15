@@ -81,4 +81,4 @@ Split long tables into pages with [Pagination](./components/pagination/index.md)
 
 The package is ES modules and marks only its CSS as having side effects, so a bundler keeps only the components an app imports from `@vega-ui/react`. Counted alone, a `Button` is about 1 KB of gzipped JavaScript, a date field about 26 KB with its date and locale logic, and `PhoneField` about 58 KB, most of it the phone number metadata of `libphonenumber-js`; components used together share their common code. Load a page with a `PhoneField` lazily, with `React.lazy` or a route split, when most pages do not have one.
 
-The CSS of all components is 18 KB gzipped. To load only the styles of the components a page uses, import their files instead of `style.css`, as described in [Styles per component](./getting-started.md#styles-per-component).
+The CSS of all components is 18 KB gzipped.
