@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { formatISODate, parseISODate } from '../../date';
 
 describe('parseISODate', () => {
@@ -34,5 +34,15 @@ describe('parseISODate', () => {
   
   it('returns undefined without a value', () => {
     expect(parseISODate(undefined)).toBeUndefined();
+  });
+
+  it('parses the day daylight saving time starts at midnight, which has no midnight', () => {
+    vi.stubEnv('TZ', 'America/Santiago');
+
+    try {
+      expect(formatISODate(parseISODate('2025-09-07')!)).toBe('2025-09-07');
+    } finally {
+      vi.unstubAllEnvs();
+    }
   });
 });
