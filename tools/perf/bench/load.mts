@@ -5,7 +5,7 @@ import { build as bundle } from 'esbuild';
 import type { CDPSession, Page } from 'playwright';
 import { build, type Rollup } from 'vite';
 import type { Probe } from '../pages/probe.ts';
-import { close, listOf, median, NETWORKS, open, readArgs, ROOT, serve, sleep, withLock, writeResult, type Session } from './browser.mts';
+import { close, heapUsed, listOf, median, NETWORKS, open, readArgs, ROOT, serve, sleep, withLock, writeResult, type Session } from './browser.mts';
 
 const PAGES = path.join(ROOT, 'pages');
 const OUT = path.join(ROOT, 'dist/load');
@@ -15,7 +15,7 @@ const QUIET = 2000;
 const MUTATION_WINDOW = 1000;
 const DEADLINE = 300_000;
 const BYTE_KINDS: Record<string, 'html' | 'js' | 'css'> = { Document: 'html', Script: 'js', Stylesheet: 'css' };
-const LOAD_METRICS = ['html', 'js', 'css', 'fcp', 'lcp', 'cls', 'hydrated', 'tbt', 'longestTask', 'commitsAfterHydration', 'hydrationMutations', 'mutations'] as const;
+const LOAD_METRICS = ['html', 'js', 'css', 'fcp', 'lcp', 'cls', 'hydrated', 'tbt', 'longestTask', 'commitsAfterHydration', 'hydrationMutations', 'mutations', 'heap'] as const;
 
 type Variant = typeof VARIANTS[number];
 type Step = [string, (page: Page) => Promise<unknown>];
@@ -174,6 +174,7 @@ const loadOnce = async (url: string, cell: Cell): Promise<LoadSample> => {
     await session.page.goto(url, { waitUntil: 'load', timeout: DEADLINE });
     const state = await settle(session);
     const mutations = state.mutations.filter((mutation) => mutation.time <= state.hydrated + MUTATION_WINDOW);
+    const heap = await heapUsed(session);
     return {
       html: bytes.html / 1024,
       js: bytes.js / 1024,
@@ -187,6 +188,7 @@ const loadOnce = async (url: string, cell: Cell): Promise<LoadSample> => {
       commitsAfterHydration: state.commits - 1,
       hydrationMutations: state.hydrationMutations,
       mutations: mutations.length,
+      heap: heap === null ? NaN : heap / 1024,
       mutated: [...new Set(mutations.map((mutation) => mutation.description))],
     };
   } finally {
@@ -321,10 +323,10 @@ const pad = (rows: string[][]) => {
 const fixed = (value: unknown, digits = 0) => (typeof value === 'number' ? value.toFixed(digits) : '-');
 
 const printLoad = (rows: Record<string, unknown>[], cell: string) => {
-  const header = ['page', 'variant', 'html KB', 'js KB', 'css KB', 'fcp', 'lcp', 'cls', 'hydrated', 'tbt', 'longest', 'commits+', 'mutations@hydration', 'mutations+'];
+  const header = ['page', 'variant', 'html KB', 'js KB', 'css KB', 'fcp', 'lcp', 'cls', 'hydrated', 'tbt', 'longest', 'commits+', 'mutations@hydration', 'mutations+', 'heap KB'];
   const lines = rows.filter((row) => row.cell === cell).map((row) => [
     String(row.page), String(row.variant), fixed(row.html, 1), fixed(row.js, 1), fixed(row.css, 1), fixed(row.fcp), fixed(row.lcp), fixed(row.cls, 3),
-    fixed(row.hydrated), fixed(row.tbt), fixed(row.longestTask), fixed(row.commitsAfterHydration), fixed(row.hydrationMutations), fixed(row.mutations),
+    fixed(row.hydrated), fixed(row.tbt), fixed(row.longestTask), fixed(row.commitsAfterHydration), fixed(row.hydrationMutations), fixed(row.mutations), fixed(row.heap),
   ]);
   console.log(`\nload ${cell} (median ms)\n${pad([header, ...lines])}`);
 };
