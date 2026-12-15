@@ -69,7 +69,7 @@ export const isSelected = <Key>(value: readonly Key[], target: Key) => value.inc
 
 const sets = new WeakMap<readonly unknown[], ReadonlySet<unknown>>()
 
-const setOf = <Key>(keys: readonly Key[]): ReadonlySet<Key> => {
+export const setOf = <Key>(keys: readonly Key[]): ReadonlySet<Key> => {
   let found = sets.get(keys)
   if (!found) sets.set(keys, (found = new Set(keys)))
 

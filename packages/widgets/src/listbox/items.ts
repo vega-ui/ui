@@ -1,5 +1,6 @@
-import { AnyShape, Browser, collection, Collection, Entry, Field, focus, Identified, idOf, Invariant, keep, listening, Part, SelectionMode, source, Step, TYPEAHEAD, watch } from '@vega-ui/core'
+import { AnyShape, Browser, collection, Collection, Entry, Field, focus, Identified, idOf, Input, Invariant, keep, listening, Part, SelectionMode, setOf, source, Step, timer, TYPEAHEAD, watch } from '@vega-ui/core'
 import * as act from '@vega-ui/core/act'
+import * as browser from '@vega-ui/core/browser'
 import * as text from '@vega-ui/core/text'
 
 export const HIDDEN = 'hidden'
@@ -83,9 +84,11 @@ const sameSelected = (previous: ListboxSelected, next: ListboxSelected) => {
   return previous.length === next.length && previous.every((value, position) => value === next[position])
 }
 
+const selectedKeysOf = (state: ListboxState) => valuesOf(state.value).flatMap((selected) => keysOf(state, selected))
+
 export const selectedKeys = <State extends ListboxState & { readonly options: { readonly mode: SelectionMode } }>(value: Field<State, ListboxSelected>): Field<State, readonly string[]> => ({
   name: 'value',
-  get: (state) => valuesOf(state.value).flatMap((selected) => keysOf(state, selected)),
+  get: selectedKeysOf,
   set: (state, keys) => {
     const values = [...new Set(keys.map((key) => valueOf(state, key)).filter((selected): selected is ListboxValue => selected !== undefined))]
     const next = state.options.mode === 'single' ? (values[0] ?? null) : values
@@ -93,22 +96,11 @@ export const selectedKeys = <State extends ListboxState & { readonly options: { 
   },
 })
 
-const selectedSets = new WeakMap<readonly ListboxValue[], ReadonlySet<ListboxValue>>()
-
-const selectedSetOf = (values: readonly ListboxValue[]) => {
-  const cached = selectedSets.get(values)
-  if (cached) return cached
-
-  const created = new Set(values)
-  selectedSets.set(values, created)
-  return created
-}
-
 export const isSelected = (state: ListboxState, key: string, data: ListboxOptionData | undefined = optionDataOf(state, key)) => {
   if (data === undefined || state.value == null) return false
   if (typeof state.value !== 'object') return state.value === data.value
 
-  return selectedSetOf(state.value).has(data.value)
+  return setOf(state.value).has(data.value)
 }
 
 export const activeIdOf = (state: ListboxState) => (state.active !== null && collection.has(state.collection, state.active) ? idOf(state, 'option', state.active) : null)
@@ -127,7 +119,7 @@ export const optionPart: Part<ListboxState, string, ListboxOptionData> = {
   },
   watch: [
     watch.key((state: ListboxState) => state.active),
-    watch.keys((state: ListboxState) => valuesOf(state.value).flatMap((selected) => keysOf(state, selected))),
+    watch.keys(selectedKeysOf),
   ],
 }
 
@@ -155,6 +147,19 @@ export const announcing = <State extends ListboxState, PartName extends string>(
 
   return { ...result, actions: [...result.actions, act.selectValues(HIDDEN, valuesOf(result.state.value).map(String))] }
 })
+
+export const resetting = <State extends ListboxState & { readonly options: { readonly mode: SelectionMode; readonly defaultValue?: ListboxSelected } }>(value: Field<State, ListboxSelected>): Step<State, string, typeof HIDDEN> => listening([browser.reset], (state, input) => {
+  if (!input.is(browser.reset)) return undefined
+
+  const reset = state.options.value === undefined ? value.set(state, state.options.defaultValue ?? emptyOf(state)) : state
+  return keep(reset, [act.restoreValues(HIDDEN, valuesOf(reset.value).map(String))])
+})
+
+export const whenEnabled = <State extends ListboxState & { readonly options: { readonly disabled: boolean; readonly readOnly?: boolean } }>(state: State, input: Input<string>) => {
+  if (input.is(timer(TYPEAHEAD))) return undefined
+
+  return state.options.disabled || state.options.readOnly ? keep(state) : undefined
+}
 
 export const passingFocus = <State extends ListboxState, PartName extends string>(part: PartName): Step<State, string, PartName> => listening([focus.enter, focus.move], (state, input) => {
   if (input.part !== HIDDEN) return undefined

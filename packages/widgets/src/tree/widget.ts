@@ -22,6 +22,7 @@ import {
   roving,
   selection,
   SelectionMode,
+  setOf,
   source,
   state,
   tree,
@@ -80,18 +81,6 @@ const hierarchyOf = (state: TreeSnapshot) => nodes.of(state.options.items)
 const entryOf = (state: TreeSnapshot, node: string): TreeEntry | undefined => {
   const position = state.collection.index.get(node)
   return position === undefined ? undefined : state.options.items[position]
-}
-
-const sets = new WeakMap<readonly string[], ReadonlySet<string>>()
-
-const setOf = (keys: readonly string[]): ReadonlySet<string> => {
-  const cached = sets.get(keys)
-  if (cached) return cached
-
-  const created = new Set(keys)
-  sets.set(keys, created)
-
-  return created
 }
 
 const isBranch = (state: TreeSnapshot, node: string) => entryOf(state, node)?.parts?.includes(GROUP) ?? false

@@ -22,15 +22,13 @@ import {
   SelectionMode,
   state,
   Step,
-  timer,
   typeahead,
-  TYPEAHEAD,
   watch,
 } from '@vega-ui/core'
 import * as act from '@vega-ui/core/act'
 import * as browser from '@vega-ui/core/browser'
 import * as pointer from '@vega-ui/core/pointer'
-import { activeIdOf, announcing, emptyOf, entries, filling, HIDDEN, ListboxEntry, ListboxSelected, optionInvariants, optionPart, passingFocus, selectedKeys, valueOf, valuesOf } from '../listbox'
+import { activeIdOf, announcing, entries, filling, HIDDEN, ListboxEntry, ListboxSelected, optionInvariants, optionPart, passingFocus, resetting, selectedKeys, whenEnabled, valueOf, valuesOf } from '../listbox'
 
 export const COMBOBOX = 'combobox'
 export const LISTBOX = 'listbox'
@@ -47,6 +45,8 @@ export const selectShape = state({
 
 type SelectSnapshot = typeof selectShape.__snapshot
 
+const ALT_BACKWARD = key.with(nav.backward, mod.alt)
+const SHIFT_TAB = key.with(key.tab, mod.shift)
 const OPENERS = [key.with(nav.forward, mod.alt), nav.forward, nav.backward, key.enter, key.space]
 
 const SHOW = [act.showPopover(LISTBOX)]
@@ -86,19 +86,6 @@ const closed = (state: SelectSnapshot) => selectShape.active.set(selectShape.ope
 const pick = (state: SelectSnapshot, key: string) => selectShape.value.set(state, valueOf(state, key) ?? null)
 
 const search = typeahead({ active: selectShape.active, typed: selectShape.typed, strategy: 'activedescendant', enabled: selectShape.options.typeahead })
-
-const onReset = listening<SelectSnapshot>([browser.reset], (state, input) => {
-  if (!input.is(browser.reset)) return undefined
-
-  const reset = state.options.value === undefined ? selectShape.value.set(state, state.options.defaultValue ?? emptyOf(state)) : state
-  return keep(reset, [act.restoreValues(HIDDEN, valuesOf(reset.value).map(String))])
-})
-
-const whenEnabled: Step<SelectSnapshot> = (state, input) => {
-  if (input.is(timer(TYPEAHEAD))) return undefined
-
-  return state.options.disabled || state.options.readOnly ? keep(state) : undefined
-}
 
 const OPENING = ['open', 'disabled', 'readOnly']
 
@@ -149,10 +136,9 @@ const leaving = (state: SelectSnapshot, input: Input<string>) => {
   return keep(forgotten.state, [...forgotten.actions, ...HIDE])
 }
 
-const whileOpen = listening<SelectSnapshot>([key.with(nav.backward, mod.alt), key.tab, key.with(key.tab, mod.shift), key.enter, key.space, pointer.press, focus.leave], (state, input) => {
-  if (input.is(key.with(nav.backward, mod.alt))) return handled(closed(state.active === null ? state : pick(state, state.active)), HIDE)
-  if (input.is(key.tab) || input.is(key.with(key.tab, mod.shift))) return keep(closed(state.moved && state.active !== null ? pick(state, state.active) : state), HIDE)
-  if (input.is(key.enter) || input.is(key.space)) return handled(closed(state.active === null ? state : pick(state, state.active)), HIDE)
+const whileOpen = listening<SelectSnapshot>([ALT_BACKWARD, key.tab, SHIFT_TAB, key.enter, key.space, pointer.press, focus.leave], (state, input) => {
+  if (input.is(ALT_BACKWARD) || input.is(key.enter) || input.is(key.space)) return handled(closed(state.active === null ? state : pick(state, state.active)), HIDE)
+  if (input.is(key.tab) || input.is(SHIFT_TAB)) return keep(closed(state.moved && state.active !== null ? pick(state, state.active) : state), HIDE)
   if (input.is(pointer.press) && navigable(state, input.key)) return handled(closed(pick(state, input.key)), HIDE)
   if (input.is(focus.leave)) return leaving(state, input)
 
@@ -169,10 +155,10 @@ const choosing = selection({
   unselectAll: true,
 })
 
-const whileOpenMultiple = listening<SelectSnapshot>([key.with(nav.backward, mod.alt), key.tab, key.with(key.tab, mod.shift), ...choosing.listens], (state, input) => {
+const whileOpenMultiple = listening<SelectSnapshot>([ALT_BACKWARD, key.tab, SHIFT_TAB, ...choosing.listens], (state, input) => {
   if (state.options.mode !== 'multiple' || !state.shown) return undefined
-  if (input.is(key.with(nav.backward, mod.alt))) return handled(closed(state), HIDE)
-  if (input.is(key.tab) || input.is(key.with(key.tab, mod.shift))) return keep(closed(state), HIDE)
+  if (input.is(ALT_BACKWARD)) return handled(closed(state), HIDE)
+  if (input.is(key.tab) || input.is(SHIFT_TAB)) return keep(closed(state), HIDE)
   if (input.is(pointer.press)) return choosing(state, input) ?? keep(state)
 
   return choosing(state, input)
@@ -189,7 +175,7 @@ export const selectWidget = defineWidget({
   state: selectShape,
 
   step: [
-    onReset,
+    resetting(selectShape.value),
     passingFocus(COMBOBOX),
     followOpen,
     onToggle,
