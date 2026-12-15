@@ -1,10 +1,8 @@
 'use client';
 
-import { FC, InputHTMLAttributes, Ref } from 'react';
+import { FC, InputHTMLAttributes, Ref, useLayoutEffect, useRef } from 'react';
 import { useMergeRefs } from '@vega-ui/hooks';
-import { useWidget } from '../../../internals/widget';
 import { VisuallyHidden } from '../../../VisuallyHidden';
-import { checkboxWidget, INPUT } from '@vega-ui/widgets/checkbox';
 
 export interface CheckboxInputProps extends InputHTMLAttributes<HTMLInputElement> {
   /**
@@ -40,8 +38,12 @@ export interface CheckboxInputProps extends InputHTMLAttributes<HTMLInputElement
  */
 
 export const CheckboxInput: FC<CheckboxInputProps> = ({ ref, indeterminate, ...props }) => {
-  const handle = useWidget(checkboxWidget, { indeterminate })
-  const mergedRef = useMergeRefs([handle.rootAt(INPUT, checkboxWidget.output.input), ref])
+  const input = useRef<HTMLInputElement>(null)
+  const mergedRef = useMergeRefs([input, ref])
+
+  useLayoutEffect(() => {
+    if (input.current && indeterminate !== undefined) input.current.indeterminate = indeterminate
+  }, [indeterminate])
 
   return (
     <VisuallyHidden asChild ref={mergedRef}>
