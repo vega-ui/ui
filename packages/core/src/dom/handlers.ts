@@ -52,23 +52,12 @@ interface Glides {
 
 const unmoved = new WeakSet<Event>()
 
-const trackedDocuments = new WeakSet<Document>()
+let tracksPointer = false
 
 export const holdModal = () => document.documentElement.setAttribute(MODAL_OPEN, '')
 
 export const releaseScroll = () => {
   if (!document.querySelector(':modal')) document.documentElement.removeAttribute(MODAL_OPEN)
-}
-
-const trackPointer = (ownerDocument: Document) => {
-  if (trackedDocuments.has(ownerDocument)) return
-  trackedDocuments.add(ownerDocument)
-
-  let last = { x: NaN, y: NaN }
-  ownerDocument.addEventListener('pointermove', (event) => {
-    if (event.clientX === last.x && event.clientY === last.y) unmoved.add(event)
-    last = { x: event.clientX, y: event.clientY }
-  }, { capture: true, passive: true })
 }
 
 const listedControls = (root: Element) => {
@@ -319,7 +308,14 @@ export const pointermoveSource: Source = {
 
 export const pointerTrackingSource: Source = {
   page() {
-    trackPointer(document)
+    if (tracksPointer) return
+    tracksPointer = true
+
+    let last = { x: NaN, y: NaN }
+    document.addEventListener('pointermove', (event) => {
+      if (event.clientX === last.x && event.clientY === last.y) unmoved.add(event)
+      last = { x: event.clientX, y: event.clientY }
+    }, { capture: true, passive: true })
   },
 }
 
@@ -373,7 +369,8 @@ export const scrollSource: Source = {
     if (!context.accepts(event) || !(target instanceof Element)) return false
 
     const glides = glidesOf(context)
-    if (!('onscrollend' in target) && !glides.running.has(target)) {
+    const endsNatively = 'onscrollend' in target
+    if (!endsNatively && !glides.running.has(target)) {
       const ends = context.local(createScrollEnds)
       clearTimeout(ends.get(target))
       ends.set(target, setTimeout(() => {
@@ -383,7 +380,7 @@ export const scrollSource: Source = {
     }
 
     context.dispatch(event, createInput(scroll.move, { part: context.partAt(target), scroller: scrollOf(target) }))
-    if (glides.landing.has(target) && !('onscrollend' in target)) glides.land(target)
+    if (glides.landing.has(target) && !endsNatively) glides.land(target)
     return false
   },
 }
@@ -496,28 +493,16 @@ export const beforeinputSource: Source = {
 }
 
 const changed = (event: Event, context: Context) => {
+  if (!context.accepts(event) || (event as InputEvent).isComposing) return false
+
   const field = fieldOf(event.target)
   context.dispatch(event, createInput(text.change, { value: field?.value, part: context.partAt(event.target), field, files: filesOf(event.target), values: selectedValuesOf(event.target) }))
   return false
 }
 
-export const inputSource: Source = {
-  event: 'input',
-  handle(event: InputEvent, context) {
-    if (!context.accepts(event) || event.isComposing) return false
+export const inputSource: Source = { event: 'input', handle: changed }
 
-    return changed(event, context)
-  },
-}
-
-export const compositionendSource: Source = {
-  event: 'compositionend',
-  handle(event, context) {
-    if (!context.accepts(event)) return false
-
-    return changed(event, context)
-  },
-}
+export const compositionendSource: Source = { event: 'compositionend', handle: changed }
 
 export const changeSource: Source = {
   event: 'change',
@@ -626,9 +611,9 @@ export const submitSource: Source = {
   handle(event: SubmitEvent, context) {
     if (!context.accepts(event) || !(event.target instanceof HTMLFormElement)) return false
 
-    const submitter = event.submitter
-    const method = submitter instanceof HTMLButtonElement || submitter instanceof HTMLInputElement ? submitter.formMethod || event.target.method : event.target.method
-    const value = submitter?.hasAttribute('value') ? (submitter as HTMLButtonElement).value : undefined
+    const submitter = event.submitter as HTMLButtonElement | HTMLInputElement | null
+    const method = submitter?.formMethod || event.target.method
+    const value = submitter?.hasAttribute('value') ? submitter.value : undefined
     return context.dispatch(event, createInput(browser.submit, { part: context.partAt(event.target), to: method, value })) === 'handled'
   },
 }
