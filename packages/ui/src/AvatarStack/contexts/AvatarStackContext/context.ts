@@ -8,7 +8,7 @@ export interface AvatarStackContextState {
   variant: AvatarStackVariant
 }
 
-export const [AvatarStackProvider, useAvatarStackContext] = createContext<AvatarStackContextState>('AvatarStackContext', {
+export const [AvatarStackProvider, useAvatarStackContext] = createContext<AvatarStackContextState>('AvatarStackContext', () => ({
   size: 'md',
   variant: 'primary'
-})
+}))

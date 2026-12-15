@@ -5,6 +5,7 @@ import { server, userEvent } from 'vitest/browser';
 
 import { Tooltip } from '../Tooltip';
 import { TooltipContent, TooltipTrigger } from '../components';
+import { countComponentRenders } from '../../__tests__';
 import { Dialog, DialogContent } from '../../Dialog';
 
 afterEach(cleanup);
@@ -268,6 +269,16 @@ describe('Tooltip', () => {
       expect(onSubmit).not.toHaveBeenCalled();
     });
   });
+
+  describe('Performance', () => {
+    it('renders once when its open content attaches', () => {
+      const { counts } = countComponentRenders()
+
+      render(<TooltipTest defaultOpen />)
+
+      expect(counts().Tooltip).toBe(1)
+    })
+  })
 
   describe('Accessibility', () => {
     describe('roles', () => {

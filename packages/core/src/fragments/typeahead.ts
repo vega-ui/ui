@@ -1,7 +1,8 @@
 import { Collection, collection } from '../collection'
 import { focus, key, timer } from '../input'
 import { Field, Reader } from '../state'
-import { act, FocusStrategy, handled, keep, listening, show, Step } from '../step'
+import { FocusStrategy, handled, keep, listening, show, Step } from '../step'
+import * as act from '../step/act'
 
 export const TYPEAHEAD = 'typeahead'
 

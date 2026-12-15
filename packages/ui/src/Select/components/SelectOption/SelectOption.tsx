@@ -1,18 +1,21 @@
 'use client';
-import { createPortal } from 'react-dom';
+import { selectedOptionPart } from '@vega-ui/widgets/select';
 import { useSelectInternalContext } from '../../contexts';
+import { useOutput } from '../../../internals/widget';
 import { ListboxOption, ListboxOptionProps } from '../../../Listbox';
+import { SelectOptionCopy } from './SelectOptionCopy';
 
 export type SelectOptionProps<Value> = ListboxOptionProps<Value>
 
 /** The SelectOption component represents a single selectable item within a Select dropdown, supporting optional selection state, custom content, and ARIA roles for accessibility compliance */
 export const SelectOption = <Value extends string | number>({ children, ...props }: SelectOptionProps<Value>) => {
-  const { selected, valueElement } = useSelectInternalContext()
+  const { handle } = useSelectInternalContext()
+  const { selected } = useOutput(handle, selectedOptionPart, String(props.value), props.value)
 
   return (
     <>
       <ListboxOption {...props}>{children}</ListboxOption>
-      {selected === props.value && valueElement ? createPortal(children, valueElement) : null}
+      {selected === true ? <SelectOptionCopy>{children}</SelectOptionCopy> : null}
     </>
   )
 }

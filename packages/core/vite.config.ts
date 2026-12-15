@@ -14,7 +14,7 @@ export default defineConfig({
     }),
   ],
   build: {
-    sourcemap: true,
+    target: 'es2022',
     lib: {
       formats: ['es'],
       entry: { index: resolve(__dirname, './src/index.ts'), test: resolve(__dirname, './src/test/index.ts') },

@@ -1,4 +1,4 @@
-import { parseISODate } from './parseISODate'
+import { isISODate } from './isISODate'
 
 /**
  * Keeps only existing `YYYY-MM-DD` dates: a single malformed date becomes
@@ -6,7 +6,7 @@ import { parseISODate } from './parseISODate'
  */
 export const sanitizeISODates = (value: string | string[] | undefined) => {
   if (value === undefined) return undefined
-  if (!Array.isArray(value)) return parseISODate(value) ? value : null
+  if (!Array.isArray(value)) return isISODate(value) ? value : null
 
-  return value.filter(date => parseISODate(date))
+  return value.filter(date => isISODate(date))
 }

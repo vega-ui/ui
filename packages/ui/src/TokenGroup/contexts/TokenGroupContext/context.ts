@@ -11,6 +11,6 @@ export interface TokenGroupContextState {
   disabled?: boolean
 }
 
-export const [TokenGroupProvider, useTokenGroupContext] = createContext<TokenGroupContextState>('TokenGroupContext', {
+export const [TokenGroupProvider, useTokenGroupContext] = createContext<TokenGroupContextState>('TokenGroupContext', () => ({
   handle: createHandle(tokenGroupWidget, { items: [], selection: 'none', disabled: false }, { id: 'token-group' }),
-})
+}))

@@ -84,13 +84,14 @@
     transition:
             scale var(--duration-spring) var(--ease-spring),
             opacity var(--duration-exit) var(--ease-smooth),
+            filter var(--duration-exit) var(--ease-smooth),
             display var(--duration-spring) allow-discrete,
             overlay var(--duration-spring) allow-discrete;
 }
 
 @starting-style {
     .content:where(:popover-open[data-status='open']) {
-        opacity: 0;
+        filter: opacity(0);
         scale: .9;
     }
 }

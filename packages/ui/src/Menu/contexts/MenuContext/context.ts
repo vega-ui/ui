@@ -20,9 +20,9 @@ export interface MenuContextState {
   content?: MenuPart
 }
 
-export const [MenuProvider, useMenuContext] = createContext<MenuContextState>('MenuContext', {
+export const [MenuProvider, useMenuContext] = createContext<MenuContextState>('MenuContext', () => ({
   handle: createHandle(menuWidget, { items: [] }, { id: 'menu' }),
   size: 'md',
   side: 'bottom',
   align: 'start',
-})
+}))

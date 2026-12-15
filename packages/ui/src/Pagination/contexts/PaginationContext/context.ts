@@ -8,7 +8,7 @@ export interface PaginationContextState {
   variant: PaginationVariant
 }
 
-export const [PaginationProvider, usePaginationContext] = createContext<PaginationContextState>('PaginationContext', {
+export const [PaginationProvider, usePaginationContext] = createContext<PaginationContextState>('PaginationContext', () => ({
   size: 'md',
   variant: 'primary',
-})
+}))

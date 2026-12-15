@@ -8,9 +8,9 @@ export interface SheetInternalContextState {
   handle: WidgetHandle<typeof sheetShape>
 }
 
-export const [SheetProvider, useSheetInternalContext] = createContext<SheetInternalContextState>('SheetContext', {
+export const [SheetProvider, useSheetInternalContext] = createContext<SheetInternalContextState>('SheetContext', () => ({
   handle: createHandle(sheetWidget, { snapPoints: undefined, steppedSnapPoints: false }, { id: 'sheet' }),
-})
+}))
 
 export interface SheetContextState {
   open: boolean

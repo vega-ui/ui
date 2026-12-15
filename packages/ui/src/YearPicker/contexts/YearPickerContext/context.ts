@@ -36,19 +36,19 @@ export interface YearPickerInternalContextData {
   pages(element: Element | null): void
 }
 
-const defaultPicker = createPeriodPicker(yearRules)
+export const [YearPickerProvider, useYearPickerInternalContext] = createContext<YearPickerInternalContextData>('YearPickerContext', () => {
+  const picker = createPeriodPicker(yearRules)
 
-const defaultHandle = createHandle(defaultPicker, defaultPicker.emptyOptions, { id: 'yearPicker' })
-
-export const [YearPickerProvider, useYearPickerInternalContext] = createContext<YearPickerInternalContextData>('YearPickerContext', {
-  handle: defaultHandle,
-  calendar: gregorianCalendar,
-  size: 'sm',
-  variant: 'secondary',
-  locale: 'en-US',
-  show() {},
-  period: 12,
-  pages() {},
+  return {
+    handle: createHandle(picker, picker.emptyOptions, { id: 'yearPicker' }),
+    calendar: gregorianCalendar,
+    size: 'sm',
+    variant: 'secondary',
+    locale: 'en-US',
+    show() {},
+    period: 12,
+    pages() {},
+  }
 })
 
 export interface YearPickerContextState {

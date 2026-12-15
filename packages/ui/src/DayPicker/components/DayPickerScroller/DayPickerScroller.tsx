@@ -2,7 +2,7 @@ import { FC, PropsWithChildren } from 'react';
 import { addCalendarMonths, getCalendarMonthsDistance } from '@vega-ui/i18n';
 import { FOLLOWING } from '@vega-ui/widgets/dates';
 import { useMergeRefs } from '@vega-ui/hooks';
-import { DayPickerScrollerProvider, useDayPickerInternalContext } from '../../contexts';
+import { DayPickerScrollerProvider, useDayPickerInternalContext, useDayPickerMonthContext } from '../../contexts';
 import { IndexedSnapScroller, type IndexedSnapScrollerProps } from '../../../IndexedSnapScroller';
 
 export interface DayPickerScrollerProps extends IndexedSnapScrollerProps {
@@ -29,7 +29,8 @@ export const DayPickerScroller: FC<PropsWithChildren<DayPickerScrollerProps>> = 
   ref,
   ...props
 }) => {
-  const { handle, month, anchor: referenceMonth, calendar, show } = useDayPickerInternalContext()
+  const { handle, calendar, show } = useDayPickerInternalContext()
+  const { month, anchor: referenceMonth } = useDayPickerMonthContext()
   const scrollerRef = useMergeRefs([handle.part(FOLLOWING), ref])
   if (referenceMonth === undefined || month === undefined) return null
 

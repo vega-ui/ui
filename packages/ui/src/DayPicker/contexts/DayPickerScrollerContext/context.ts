@@ -6,8 +6,8 @@ export interface DayPickerScrollerContextData {
   referenceMonth: string
 }
 
-export const [DayPickerScrollerProvider, useDayPickerScrollerInternalContext] = createContext<DayPickerScrollerContextData>('DayPickerScrollerContext', {
+export const [DayPickerScrollerProvider, useDayPickerScrollerInternalContext] = createContext<DayPickerScrollerContextData>('DayPickerScrollerContext', () => ({
   referenceMonth: '',
-})
+}))
 
 export const useDayPickerScrollerContext = (): DayPickerScrollerContextData => useDayPickerScrollerInternalContext()

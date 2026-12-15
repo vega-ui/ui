@@ -10,9 +10,9 @@ export interface AccordionItemContextState {
   changeOpen(open: boolean): void
 }
 
-export const [AccordionItemProvider, useAccordionItemContext] = createContext<AccordionItemContextState>('AccordionItemContext', {
+export const [AccordionItemProvider, useAccordionItemContext] = createContext<AccordionItemContextState>('AccordionItemContext', () => ({
   value: '',
   open: false,
   size: 'md',
   changeOpen() {},
-})
+}))

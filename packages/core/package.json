@@ -33,6 +33,34 @@
         "default": "./dist/index.js"
       }
     },
+    "./act": {
+      "source": "./src/step/act.ts",
+      "import": {
+        "types": "./dist/step/act.d.ts",
+        "default": "./dist/step/act.js"
+      }
+    },
+    "./pointer": {
+      "source": "./src/input/pointer.ts",
+      "import": {
+        "types": "./dist/input/pointer.d.ts",
+        "default": "./dist/input/pointer.js"
+      }
+    },
+    "./browser": {
+      "source": "./src/input/browser.ts",
+      "import": {
+        "types": "./dist/input/browser.d.ts",
+        "default": "./dist/input/browser.js"
+      }
+    },
+    "./text": {
+      "source": "./src/input/text.ts",
+      "import": {
+        "types": "./dist/input/text.d.ts",
+        "default": "./dist/input/text.js"
+      }
+    },
     "./test": {
       "source": "./src/test/index.ts",
       "import": {

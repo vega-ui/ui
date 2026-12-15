@@ -1,12 +1,12 @@
 'use client';
 
 import { createContext } from '../../../internals/context';
+import { useSnapshot } from '../../../internals/widget';
+import { valuesOf } from '@vega-ui/widgets/slider';
+import { useSliderInternalContext } from '../SliderContext';
 
 export interface SliderThumbInternalContextState {
   index: number
-  value: number
-  low: number
-  high: number
 }
 
 export interface SliderThumbContextState {
@@ -14,15 +14,14 @@ export interface SliderThumbContextState {
   value: number
 }
 
-export const [SliderThumbProvider, useSliderThumbInternalContext] = createContext<SliderThumbInternalContextState>('SliderThumbContext', {
+export const [SliderThumbProvider, useSliderThumbInternalContext] = createContext<SliderThumbInternalContextState>('SliderThumbContext', () => ({
   index: 0,
-  value: 0,
-  low: 0,
-  high: 100,
-})
+}))
 
 export const useSliderThumbContext = (): SliderThumbContextState => {
-  const { index, value } = useSliderThumbInternalContext()
+  const { handle } = useSliderInternalContext()
+  const { index } = useSliderThumbInternalContext()
+  const value = useSnapshot(handle, (state) => valuesOf(state.value, state.settings)[index])
 
   return { index, value }
 }

@@ -47,6 +47,19 @@ describe('Edge Cases', () => {
   })
 })
 
+describe('Performance', () => {
+  it('keeps the declared settings while only a controlled value or its callback changes, and replaces them with a declared option', () => {
+    const snapshot = shape.create({ items: fruits, mode: 'single', active: 'apple', onChangeActive: () => {} }, 'w')
+
+    const controlled = shape.sync(snapshot, { items: fruits, mode: 'single', active: 'fig', onChangeActive: () => {} })
+    expect(controlled.options).not.toBe(snapshot.options)
+    expect(controlled.settings).toBe(snapshot.settings)
+
+    const declared = shape.sync(controlled, { items: fruits, mode: 'multiple', active: 'fig' })
+    expect(declared.settings).toEqual({ items: fruits, mode: 'multiple' })
+  })
+})
+
 describe('Accessibility', () => {
   it('builds a valid id for any key and a different one for every key', () => {
     const snapshot = shape.create({ items: fruits, mode: 'single' }, 'w')

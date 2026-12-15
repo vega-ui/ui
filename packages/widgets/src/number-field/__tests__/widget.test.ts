@@ -68,9 +68,12 @@ describe('Critical User Paths', () => {
     expect(numberField.state.value).toBe(5)
   })
 
-  it('starts stepping an empty field at min, or at zero without one, or at max below zero', () => {
-    expect(simulateNumber().send(key.arrowUp).state.value).toBe(0)
+  it('steps an empty field from zero within min and max, like a native number input', () => {
+    expect(simulateNumber().send(key.arrowUp).state.value).toBe(1)
+    expect(simulateNumber().send(key.arrowDown).state.value).toBe(-1)
+    expect(simulateNumber({ step: 5 }).send(key.arrowUp).state.value).toBe(5)
     expect(simulateNumber({ min: 5 }).send(key.arrowDown).state.value).toBe(5)
+    expect(simulateNumber({ min: -10 }).send(key.arrowUp).state.value).toBe(1)
     expect(simulateNumber({ max: -5 }).send(key.arrowUp).state.value).toBe(-5)
   })
 

@@ -8,7 +8,7 @@ export interface SwitchContextState {
   variant: SwitchVariant
 }
 
-export const [SwitchProvider, useSwitchContext] = createContext<SwitchContextState>('SwitchContext', {
+export const [SwitchProvider, useSwitchContext] = createContext<SwitchContextState>('SwitchContext', () => ({
   size: 'md',
   variant: 'primary',
-})
+}))

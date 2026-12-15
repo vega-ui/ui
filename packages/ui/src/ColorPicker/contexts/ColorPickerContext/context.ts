@@ -8,9 +8,15 @@ export interface ColorPickerContextState {
   handle: WidgetHandle<typeof colorShape>
 }
 
-export const [ColorPickerProvider, useColorPickerContext] = createContext<ColorPickerContextState | null>('ColorPickerContext', null)
+export const [ColorPickerProvider, useColorPickerContext] = createContext<ColorPickerContextState | null>('ColorPickerContext', () => null)
 
 /**
  * The color of a part outside any `ColorPicker`: black, never changed.
  */
-export const IDLE_COLOR_HANDLE = createHandle(colorWidget, { alpha: false, colorSpace: 'limited-srgb', defaultValue: '#000000', onCommitValue: undefined }, { id: 'color-picker' })
+let idleHandle: WidgetHandle<typeof colorShape> | undefined
+
+export const idleColorHandle = () => {
+  idleHandle ??= createHandle(colorWidget, { alpha: false, colorSpace: 'limited-srgb', defaultValue: '#000000', onCommitValue: undefined }, { id: 'color-picker' })
+
+  return idleHandle
+}

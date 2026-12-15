@@ -1,9 +1,10 @@
 'use client';
 
-import { FC, InputHTMLAttributes, Ref } from 'react';
+import { FC, InputHTMLAttributes, Ref, useLayoutEffect, useRef } from 'react';
 import { useMergeRefs } from '@vega-ui/hooks';
-import { itemPart } from '@vega-ui/widgets/color-swatch-picker';
-import { useItem } from '../../../internals/widget';
+import { includesColorValue, isSameColorValue } from '@vega-ui/widgets/color';
+import { useSnapshot } from '../../../internals/widget';
+import { idleColorHandle } from '../../../ColorPicker/contexts';
 import { ColorSwatch } from '../../../ColorSwatch';
 import { useColorSwatchPickerContext } from '../../contexts';
 import style from './style.module.css';
@@ -29,9 +30,16 @@ export interface ColorSwatchPickerItemProps extends Omit<InputHTMLAttributes<HTM
  */
 export const ColorSwatchPickerItem: FC<ColorSwatchPickerItemProps> = ({ value, className, disabled, onChange, ref, ...props }) => {
   const picker = useColorSwatchPickerContext()
-  const checked = picker.isSelected(value)
-  const register = useItem(picker.handle, value, undefined, itemPart)
-  const mergedRef = useMergeRefs([register, ref])
+  const { color } = picker
+  const pickedInColor = useSnapshot(color ?? idleColorHandle(), (state) => color !== undefined && isSameColorValue(state.value, value, state.options))
+  const picked = picker.value === undefined ? undefined : includesColorValue(picker.value, value)
+  const checked = color ? pickedInColor : picked
+  const input = useRef<HTMLInputElement>(null)
+  const mergedRef = useMergeRefs([input, ref])
+
+  useLayoutEffect(() => {
+    if (input.current && checked !== undefined) input.current.defaultChecked = checked
+  }, [checked])
 
   return (
     <ColorSwatch asChild color={value} size={picker.size} className={style.item}>
@@ -40,7 +48,7 @@ export const ColorSwatchPickerItem: FC<ColorSwatchPickerItemProps> = ({ value, c
         name={picker.name}
         value={value}
         checked={checked}
-        defaultChecked={checked === undefined ? picker.isDefaultSelected(value) : undefined}
+        defaultChecked={checked === undefined ? includesColorValue(picker.defaultValue, value) : undefined}
         disabled={picker.disabled || disabled}
         required={picker.required}
         className={className}

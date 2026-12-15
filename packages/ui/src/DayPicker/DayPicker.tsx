@@ -11,7 +11,7 @@ import style from './style.module.css';
 import { Slot } from '../Slot';
 import { CalendarValue, createPeriodPicker, dayRules, PeriodValue, SHOW } from '@vega-ui/widgets/dates'
 import { useToday } from '../internals/calendar';
-import { DayPickerProvider } from './contexts';
+import { DayPickerMonthProvider, DayPickerProvider } from './contexts';
 
 export interface DayPickerProps<SelectionMode extends GridSelection = 'single'> extends Omit<GridProps<string, SelectionMode>, 'active' | 'defaultActive' | 'onChangeActive' | 'apiRef' | 'value' | 'defaultValue' | 'onChangeValue'> {
   /**
@@ -217,12 +217,14 @@ export const DayPicker = <SelectionMode extends GridSelection = 'single'>({
   const rootRef = useMergeRefs([handle.root, ref])
 
   return (
-    <DayPickerProvider handle={handle} size={size} variant={variant} month={month} anchor={anchor} calendar={calendar} locale={locale} today={today} show={show}>
-      <GridProvider {...eraseKey({ handle, grid: widget })}>
-        <Element ref={rootRef} className={csx(style.grid, className)} {...handle.listen(attrs, props)}>
-          {children}
-        </Element>
-      </GridProvider>
+    <DayPickerProvider handle={handle} size={size} variant={variant} calendar={calendar} locale={locale} today={today} show={show}>
+      <DayPickerMonthProvider month={month} anchor={anchor}>
+        <GridProvider {...eraseKey({ handle, grid: widget })}>
+          <Element ref={rootRef} className={csx(style.grid, className)} {...handle.listen(attrs, props)}>
+            {children}
+          </Element>
+        </GridProvider>
+      </DayPickerMonthProvider>
     </DayPickerProvider>
   )
 }

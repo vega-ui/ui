@@ -1,4 +1,7 @@
-import { act, browser, command, controlled, defineWidget, focus, handled, internal, keep, key, lifecycle, listening, matching, pointer, reading, state, Step, timer } from '@vega-ui/core'
+import { command, controlled, defineWidget, focus, handled, internal, keep, key, lifecycle, listening, matching, reading, state, Step, timer } from '@vega-ui/core'
+import * as act from '@vega-ui/core/act'
+import * as browser from '@vega-ui/core/browser'
+import * as pointer from '@vega-ui/core/pointer'
 
 export const TRIGGER = 'trigger'
 export const CONTENT = 'content'

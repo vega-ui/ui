@@ -2,14 +2,14 @@
 
 ## Overview
 
-While loading, `Skeleton` turns the element into a flat fill: the text becomes transparent, children are hidden with `visibility: hidden`, and borders, shadows, background images and pointer events are removed. The fill pulses between two colors.
+While loading, `Skeleton` turns the element into a flat fill: the text becomes transparent, children are hidden with `visibility: hidden`, and borders, shadows, background images and pointer events are removed. The fill pulses between full and lower opacity.
 
 ## Public CSS Variables
 
 | Variable | Used By | Purpose |
 | --- | --- | --- |
 | `--skeleton-color` | root | fill, `--fills-primary` by default |
-| `--skeleton-pulse-color` | root | the color the fill pulses to, `--fills-secondary` by default |
+| `--skeleton-pulse-opacity` | root | the opacity the fill pulses to, `0.42` by default |
 | `--skeleton-radius` | root | corner radius of the placeholder, `--radius-1` by default |
 
 ## Part-Level Variables
@@ -18,7 +18,7 @@ While loading, `Skeleton` turns the element into a flat fill: the text becomes t
 
 While `data-loading` is set, the root:
 
-- reads `--skeleton-color`, `--skeleton-pulse-color` and `--skeleton-radius` with their defaults as fallbacks, so set them on the `Skeleton`, through a class, or on a parent to restyle every placeholder inside it
+- reads `--skeleton-color`, `--skeleton-pulse-opacity` and `--skeleton-radius` with their defaults as fallbacks, so set them on the `Skeleton`, through a class, or on a parent to restyle every placeholder inside it
 - uses `box-decoration-break: clone`, so wrapped text gets a separate bar on every line
 - is `inline-block` when it is empty, so `width` and `height` apply
 - fades in after a 300 ms delay and pulses once a second; under `prefers-reduced-motion` only the fade stays
@@ -43,7 +43,7 @@ const softer = {
   width: 200,
   height: 16,
   '--skeleton-color': 'var(--fills-secondary)',
-  '--skeleton-pulse-color': 'var(--fills-tertiary)',
+  '--skeleton-pulse-opacity': 0.5,
 } as CSSProperties;
 
 const pill = {

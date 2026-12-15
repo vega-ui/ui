@@ -6,6 +6,6 @@ export interface GridRowContextState {
   row: number;
 }
 
-export const [GridRowProvider, useGridRowContext] = createContext<GridRowContextState>('GridRowContext', {
+export const [GridRowProvider, useGridRowContext] = createContext<GridRowContextState>('GridRowContext', () => ({
   row: 0
-})
+}))

@@ -7,7 +7,7 @@ interface Value {
   size: string
 }
 
-const [Provider, useValue] = createContext<Value>('Size', { size: 'md' });
+const [Provider, useValue] = createContext<Value>('Size', () => ({ size: 'md' }));
 
 const Consumer: FC<{ onValue: (value: Value) => void }> = ({ onValue }) => {
   onValue(useValue());
@@ -51,5 +51,25 @@ describe('createContext', () => {
 
     expect(values.at(-1)).toEqual({ size: 'sm' });
     expect(values.at(-1)).not.toBe(values[0]);
+  });
+});
+
+describe('Performance', () => {
+  it('creates the default value once, on the first use without a provider', async () => {
+    let created = 0;
+    const [LazyProvider, useLazyValue] = createContext<Value>('Lazy', () => {
+      created += 1;
+      return { size: 'md' };
+    });
+    const LazyConsumer: FC = () => {
+      useLazyValue();
+      return null;
+    };
+
+    await render(<LazyProvider size='lg'><LazyConsumer /></LazyProvider>);
+    expect(created).toBe(0);
+
+    await render(<><LazyConsumer /><LazyConsumer /></>);
+    expect(created).toBe(1);
   });
 });

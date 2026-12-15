@@ -1,4 +1,4 @@
-import { ComponentProps, FC, FormEvent, Profiler, PropsWithChildren, ReactNode, StrictMode } from 'react';
+import { ComponentProps, FC, FormEvent, PropsWithChildren, ReactNode, StrictMode } from 'react';
 import { afterEach, beforeEach, describe, expect, it, onTestFinished, vi } from 'vitest';
 import { cleanup, fireEvent, render, type RenderResult } from '@testing-library/react';
 import { server, userEvent } from 'vitest/browser';
@@ -14,6 +14,7 @@ import {
   SelectValue,
 } from '../components';
 import { useSelectContext } from '../contexts';
+import { countComponentRenders } from '../../__tests__';
 import { ListboxGroup } from '../../Listbox';
 
 afterEach(cleanup);
@@ -1103,29 +1104,50 @@ describe('Select', () => {
     });
   });
   describe('Performance', () => {
-    it('re-renders only the options whose active state changes on arrows', async () => {
-      const rendered = new Set<string>();
+    it('renders no option when an arrow moves the active option', async () => {
+      const { keysOf, clear } = countComponentRenders();
       const r = render(
         <Select defaultOpen>
           <SelectCombobox data-testid={TESTID_COMBOBOX}><SelectValue /></SelectCombobox>
           <SelectListbox data-testid={TESTID_LISTBOX}>
-            {[LABEL_MOSCOW, LABEL_SPB, LABEL_NSK].map((name) => (
-              <Profiler key={name} id={name} onRender={(id) => rendered.add(id)}>
-                <SelectOption value={name}>{name}</SelectOption>
-              </Profiler>
-            ))}
+            {[LABEL_MOSCOW, LABEL_SPB, LABEL_NSK].map((name) => <SelectOption key={name} value={name}>{name}</SelectOption>)}
           </SelectListbox>
         </Select>,
       );
 
       getCombobox(r).focus();
       await toBeActive(r, LABEL_MOSCOW);
-      rendered.clear();
+      clear();
 
       await userEvent.keyboard('{ArrowDown}');
       await toBeActive(r, LABEL_SPB);
 
-      expect([...rendered].sort()).toEqual([LABEL_MOSCOW, LABEL_SPB]);
+      expect(keysOf('SelectOption')).toEqual({});
+    });
+
+    it('renders the options once on mount, none on opening and only the left and the picked option on picking', async () => {
+      const { counts, clear } = countComponentRenders();
+      const r = render(
+        <Select defaultValue={LABEL_MOSCOW}>
+          <SelectCombobox data-testid={TESTID_COMBOBOX}><SelectValue /></SelectCombobox>
+          <SelectListbox data-testid={TESTID_LISTBOX}>
+            {[LABEL_MOSCOW, LABEL_SPB, LABEL_NSK].map((name) => <SelectOption key={name} value={name}>{name}</SelectOption>)}
+          </SelectListbox>
+        </Select>,
+      );
+
+      await expect.element(getCombobox(r)).toHaveTextContent(LABEL_MOSCOW);
+      expect(counts().SelectOption).toBe(3);
+      clear();
+
+      await userEvent.click(getCombobox(r));
+      await toBeOpened(r);
+      expect(counts().SelectOption).toBeUndefined();
+      clear();
+
+      await userEvent.click(getOptionByName(r, LABEL_SPB));
+      await expect.element(getCombobox(r)).toHaveTextContent(LABEL_SPB);
+      expect(counts().SelectOption).toBe(2);
     });
   });
 });

@@ -4,9 +4,29 @@ import { controlled, internal, state } from '../state'
 import { simulate } from '../test'
 import { createWidget, defineWidget, InvariantError } from '../widget'
 import { act, handled, keep, listening } from '../step'
+import { watch } from '../output'
 import { fruits, listbox, shape } from './fixtures/listbox'
 
 const forward = createInput<string>(nav.forward)
+
+type ListboxState = typeof listbox.shape.__snapshot
+
+const watchedOption = {
+  ...listbox.output.option,
+  watch: [watch.key((state: ListboxState) => state.active), watch.keys((state: ListboxState) => state.value), watch.shared((state: ListboxState) => state.collection)],
+}
+
+const subscribeAll = (widget: ReturnType<typeof createWidget<typeof listbox.shape>>, part: typeof listbox.output.option) => {
+  const notified: string[] = []
+  for (const fruit of fruits) {
+    widget.render(part, fruit.id)
+    widget.subscribePart(part, fruit.id, () => {
+      widget.render(part, fruit.id)
+      notified.push(fruit.id)
+    })
+  }
+  return notified
+}
 
 describe('Critical User Paths', () => {
   it('reports a changed owned value through onChangeX once per transaction and ignores unchanged ones', () => {
@@ -269,6 +289,15 @@ describe('Error handling', () => {
 })
 
 describe('Edge Cases', () => {
+  it('throws in strict mode when a part output changes for a key its watch does not name', () => {
+    const partial = { ...listbox.output.option, watch: [watch.key((state: ListboxState) => state.active)] }
+    const widget = createWidget(listbox, { items: fruits, mode: 'multiple' }, { id: 'widget', strict: true })
+    subscribeAll(widget, partial)
+    widget.dispatch(forward)
+
+    expect(() => widget.dispatch(createInput(key.space))).toThrow('The output for "apple" changed without a notification')
+  })
+
   it('keeps the snapshot and notifies nobody when new options have the same content', () => {
     const listener = vi.fn()
     const widget = createWidget(listbox, { items: fruits, mode: 'single' }, { id: 'widget' })
@@ -312,5 +341,37 @@ describe('Edge Cases', () => {
     expect(widget.render(listbox.output.option, 'apple')).not.toBe(apple)
     expect(widget.render(listbox.output.option, 'fig')).toBe(fig)
     expect(widget.render(listbox.output.root)).toBe(root)
+  })
+})
+
+describe('Performance', () => {
+  it('notifies only the keys whose watched values changed', () => {
+    const widget = createWidget(listbox, { items: fruits, mode: 'multiple' }, { id: 'widget' })
+    const notified = subscribeAll(widget, watchedOption)
+
+    widget.dispatch(forward)
+    expect(notified).toEqual(['apple'])
+
+    notified.length = 0
+    widget.dispatch(forward)
+    expect(notified.sort()).toEqual(['apple', 'banana'])
+
+    notified.length = 0
+    widget.dispatch(createInput(key.space))
+    expect(notified).toEqual(['banana'])
+  })
+
+  it('notifies every key when a shared value changes and every key of a part without a watch', () => {
+    const widget = createWidget(listbox, { items: fruits, mode: 'single' }, { id: 'widget' })
+    const watched = subscribeAll(widget, watchedOption)
+    const unwatched = subscribeAll(widget, listbox.output.option)
+
+    widget.dispatch(forward)
+    expect(watched).toEqual(['apple'])
+    expect(unwatched).toHaveLength(fruits.length)
+
+    watched.length = 0
+    widget.setOptions({ items: fruits.slice(1), mode: 'single' })
+    expect(watched).toHaveLength(fruits.length)
   })
 })

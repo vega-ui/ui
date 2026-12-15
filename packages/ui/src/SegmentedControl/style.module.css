@@ -14,6 +14,7 @@
     grid-auto-flow: column;
     position: relative;
     isolation: isolate;
+    anchor-scope: --segmented-control-active;
     box-sizing: border-box;
 
     block-size: var(--segmented-control-size);

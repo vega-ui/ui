@@ -1,2 +1,6 @@
 export * from './spec'
+export * from './dom'
 export * from './normalize'
+export * as pointer from './pointer'
+export * as browser from './browser'
+export * as text from './text'

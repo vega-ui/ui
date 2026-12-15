@@ -1,4 +1,7 @@
-import { act, browser, command, controlled, defineWidget, focus, handled, Input, internal, keep, key, lifecycle, listening, matching, nav, ROOT, source, state, Step, text, TextState, ValidationAttributes } from '@vega-ui/core'
+import { command, controlled, defineWidget, focus, handled, Input, internal, keep, key, lifecycle, listening, matching, nav, ROOT, source, state, Step, TextState, ValidationAttributes } from '@vega-ui/core'
+import * as act from '@vega-ui/core/act'
+import * as browser from '@vega-ui/core/browser'
+import * as text from '@vega-ui/core/text'
 import { clamp } from '@vega-ui/utils'
 import { applyEdit, applyMaskEdit, calibrateMask, fits, MaskEntry } from '../mask'
 

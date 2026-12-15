@@ -10,9 +10,9 @@ export interface PhoneFieldInternalContextState {
   disabled?: boolean
 }
 
-export const [PhoneFieldProvider, usePhoneFieldInternalContext] = createContext<PhoneFieldInternalContextState>('PhoneFieldContext', {
+export const [PhoneFieldProvider, usePhoneFieldInternalContext] = createContext<PhoneFieldInternalContextState>('PhoneFieldContext', () => ({
   handle: createHandle(phoneFieldWidget, { strict: true, numbering: phoneNumbering }, { id: 'phone-field' }),
-})
+}))
 
 export interface PhoneFieldContextState {
   value: string

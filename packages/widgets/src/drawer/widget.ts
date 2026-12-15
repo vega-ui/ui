@@ -1,4 +1,6 @@
-import { act, defineWidget, internal, keep, listening, matching, measure, Point, pointer, ScrollBox, state, Step } from '@vega-ui/core'
+import { defineWidget, internal, keep, listening, matching, measure, Point, ScrollBox, state, Step } from '@vega-ui/core'
+import * as act from '@vega-ui/core/act'
+import * as pointer from '@vega-ui/core/pointer'
 import { projectMomentum, rubberBand } from '@vega-ui/utils'
 import { DIALOG, modalDialogStatus, modalDialogSteps, modalDialogValues } from '../modal-dialog'
 import { dragIntentOf, Sample, velocityOf, withSample } from '../drag'
@@ -135,9 +137,9 @@ export const drawerWidget = defineWidget({
     dialog: {
       ...drawerShape.part(() => [] as const, () => ({})),
       live: drawerShape.part(
-        (state) => [state.open, state.drag] as const,
-        ([open, drag]) => ({
-          ...modalDialogStatus(open),
+        (state) => [state.open, state.stage, state.drag] as const,
+        ([open, stage, drag]) => ({
+          ...modalDialogStatus(open, stage),
           '--drawer-drag': `${drag ?? 0}px`,
           'data-dragging': drag !== null || undefined,
         }),

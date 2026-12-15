@@ -20,6 +20,7 @@ export type Options<OptionValues, Owned> = OptionValues & ControlledOptions<Owne
 
 export type Snapshot<OptionValues, Owned, Internals, Key, Observes = Record<never, never>, PartName extends string = string> = {
   readonly options: Options<OptionValues, Owned>
+  readonly settings: OptionValues
   readonly collection: Collection<Key>
   readonly timers: ReadonlyMap<string, number>
   readonly __part?: PartName
@@ -124,6 +125,12 @@ export const state = <
     return names.every((name) => Object.is((previous as Mutable)[name], (next as Mutable)[name]))
   }
 
+  const declared = Object.keys(definition.options)
+
+  const settingsOf = (options: object) => Object.fromEntries(declared.map((name) => [name, (options as Mutable)[name]])) as OptionValues
+
+  const sameSettings = (settings: OptionValues, options: object) => declared.every((name) => Object.is((settings as Mutable)[name], (options as Mutable)[name]))
+
   const patched = (current: State, patch: Mutable): State => {
     const same = Object.keys(patch).every((name) => Object.is((current as Mutable)[name], patch[name]))
     if (same) return current
@@ -149,7 +156,7 @@ export const state = <
     part: (select, render) => ({ select, render: render as (selected: readonly unknown[]) => ReturnType<typeof render> }),
 
     create(initial, id) {
-      const created = { options: initial, collection: collectionOf(initial), id, timers: new Map<string, number>(), focused: false } as Mutable
+      const created = { options: initial, settings: settingsOf(initial), collection: collectionOf(initial), id, timers: new Map<string, number>(), focused: false } as Mutable
 
       for (const name in owns) created[name] = controlledValue(initial, name)
       for (const name in internal) created[name] = internal[name].fallback
@@ -160,7 +167,8 @@ export const state = <
 
     sync(current, next) {
       const options = sameEntries(current.options, next) ? current.options : next
-      const patch: Mutable = { options, collection: collectionOf(options) }
+      const settings = sameSettings(current.settings, options) ? current.settings : settingsOf(options)
+      const patch: Mutable = { options, settings, collection: collectionOf(options) }
 
       for (const name in owns) {
         const value = read(options, name)

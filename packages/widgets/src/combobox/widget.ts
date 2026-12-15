@@ -1,6 +1,4 @@
 import {
-  act,
-  browser,
   collection,
   controlled,
   defineWidget,
@@ -16,12 +14,14 @@ import {
   mod,
   nav,
   Part,
-  pointer,
   state,
   Step,
   TextState,
-  text,
 } from '@vega-ui/core'
+import * as act from '@vega-ui/core/act'
+import * as browser from '@vega-ui/core/browser'
+import * as pointer from '@vega-ui/core/pointer'
+import * as text from '@vega-ui/core/text'
 import { activeExists, activeIdOf, entries, isSelected, ListboxEntry, ListboxOptionData, ListboxState, ListboxValue, optionDataOf, optionPart } from '../listbox'
 
 export const INPUT = 'input'
@@ -228,8 +228,12 @@ const whileShown = listening<ComboboxSnapshot>([key.with(nav.backward, mod.alt),
 })
 
 const comboboxOptionPart: Part<ListboxState, string, ListboxOptionData> = {
-  select: (state, key, data = optionDataOf(state, key)) => [idOf(state, 'option', key), state.active === key, state.active === null ? isSelected(state, key, data) : state.active === key, data?.disabled === true],
+  select: (state, key, data = optionDataOf(state, key)) => [idOf(state, 'option', key), state.active === null ? isSelected(state, key, data) : state.active === key, data?.disabled === true],
   render: optionPart.render,
+  live: {
+    select: (state, key, data = optionDataOf(state, key)) => [state.active === key, state.active === null ? isSelected(state, key, data) : state.active === key],
+    render: optionPart.live!.render,
+  },
 }
 
 export const comboboxWidget = defineWidget({

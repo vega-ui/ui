@@ -1,4 +1,6 @@
-import { act, controlled, defineWidget, idOf, internal, keep, listening, pointer, presence, Result, state } from '@vega-ui/core'
+import { controlled, defineWidget, idOf, internal, keep, listening, presence, Result, state } from '@vega-ui/core'
+import * as act from '@vega-ui/core/act'
+import * as pointer from '@vega-ui/core/pointer'
 
 export const TRIGGER = 'trigger'
 export const CONTENT = 'content'

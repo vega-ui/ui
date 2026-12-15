@@ -1,6 +1,6 @@
 'use client';
 
-import { FC, ReactNode, useEffect, useId, useState } from 'react';
+import { FC, ReactNode, useCallback, useEffect, useId, useState } from 'react';
 import { createInput } from '@vega-ui/core';
 import { useSnapshot, useWidget } from '../internals/widget';
 import { TooltipProvider } from './contexts';
@@ -76,7 +76,8 @@ export const Tooltip: FC<TooltipProps> = ({
   children,
 }) => {
   const id = useId();
-  const [content, setContent] = useState<HTMLElement | null>(null);
+  const [contentId, setContentId] = useState(id);
+  const setContent = useCallback((element: HTMLElement | null) => setContentId(element?.id || id), [id]);
   const group = givenGroup ?? tooltipWarmUp;
   const handle = useWidget(tooltipWidget, { delayOpen, delayClose, group, open: controlledOpen, defaultOpen, onChangeOpen });
   const rendered = useSnapshot(handle, isRendered);
@@ -88,7 +89,7 @@ export const Tooltip: FC<TooltipProps> = ({
   return (
     <TooltipProvider
       handle={handle}
-      contentId={content?.id || id}
+      contentId={contentId}
       placement={placement}
       anchorName={anchorNameOf(id)}
       setContent={setContent}

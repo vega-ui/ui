@@ -12,6 +12,6 @@ export const usePart = <WidgetShape extends AnyShape, Data = undefined>(handle: 
   return useCallback((node: Element | null) => {
     element.current = node
     handle.elements.setPart(name, node, output, key)
-    if (node) handle.connection.current?.paint()
+    if (node) handle.connection.current?.paint(node)
   }, [handle, name, output, key])
 }

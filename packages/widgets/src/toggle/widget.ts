@@ -1,4 +1,5 @@
-import { controlled, defineWidget, keep, listening, pointer, state } from '@vega-ui/core'
+import { controlled, defineWidget, keep, listening, state } from '@vega-ui/core'
+import * as pointer from '@vega-ui/core/pointer'
 
 const toggleShape = state({
   options: {},

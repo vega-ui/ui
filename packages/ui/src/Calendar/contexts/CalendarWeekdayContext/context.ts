@@ -22,10 +22,10 @@ export interface CalendarWeekdayInternalContextData extends CalendarWeekdayConte
  * The weekday of the surrounding `CalendarWeekday` template: its column, day
  * of the week and the formatted name.
  */
-export const [CalendarWeekdayProvider, useCalendarWeekdayInternalContext] = createContext<CalendarWeekdayInternalContextData>('CalendarWeekdayContext', {
+export const [CalendarWeekdayProvider, useCalendarWeekdayInternalContext] = createContext<CalendarWeekdayInternalContextData>('CalendarWeekdayContext', () => ({
   col: 0,
   weekday: 0,
   label: '',
-})
+}))
 
 export const useCalendarWeekdayContext = (): CalendarWeekdayContextData => useCalendarWeekdayInternalContext()

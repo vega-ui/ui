@@ -1,4 +1,5 @@
-import { act, clipboard, defineWidget, fileDrag, handled, internal, keep, listening, ROOT, state } from '@vega-ui/core'
+import { clipboard, defineWidget, fileDrag, handled, internal, keep, listening, ROOT, state } from '@vega-ui/core'
+import * as act from '@vega-ui/core/act'
 import { acceptsFile, rejectsDraggedTypes } from './accept'
 
 const fileTargetShape = state({

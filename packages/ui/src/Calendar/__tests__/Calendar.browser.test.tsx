@@ -1600,6 +1600,20 @@ describe('Calendar', () => {
       expect(committed).toBe(1);
     });
 
+    it('renders only the two tab stops of the months already shown when an arrow moves into the next month', async () => {
+      const r = render(<PerfCalendar defaultValue='2026-03-27' />);
+      getDay(r, '2026-03-27').element().focus();
+      await settle();
+      reset();
+
+      await userEvent.keyboard('{ArrowDown}');
+      await expect.element(getDay(r, '2026-04-03')).toHaveFocus();
+      await settle();
+
+      const mounted = (day: string) => day.startsWith('day:2026-06') || day === 'day:undefined';
+      expect(renderedDays().filter((day) => !mounted(day))).toEqual(['day:2026-03-27', 'day:2026-04-03']);
+    });
+
     it('re-renders only the two day cells whose selection changes on a click', async () => {
       const r = render(<PerfCalendar defaultValue='2026-03-15' />);
       getDay(r, '2026-03-15').element().focus();

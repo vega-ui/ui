@@ -3,6 +3,7 @@ import { act, browser, key, lifecycle, pointer } from '@vega-ui/core'
 import { simulate } from '@vega-ui/core/test'
 import { gregorianCalendar } from '@vega-ui/i18n'
 import { FOCUS } from '../../grid'
+import { SHOW } from '../../dates'
 import { SNAP_NEXT, SNAP_PREVIOUS } from '../../snap-scroller'
 import { CalendarOptions, CLOSE_VIEW, createCalendar, DAYS, DAYS_SCROLLER, MONTH_VIEW_BUTTON, MONTHS, NEXT, NEXT_BUTTON, PICK, PREVIOUS, PREVIOUS_BUTTON, TOGGLE_VIEW, YEAR_VIEW_BUTTON, YEARS, YEARS_SCROLLER } from '../widget'
 
@@ -213,10 +214,10 @@ describe('Edge Cases', () => {
     const widget = simulate(createCalendar(), options())
 
     widget.send(PREVIOUS)
-    expect(widget.actions).toEqual([])
+    expect(widget.actions).toEqual([act.send(DAYS, SHOW, { key: widget.state.focusedDate })])
 
     widget.observe({ daysScrolled: true }).send(PREVIOUS)
-    expect(widget.actions).toEqual([act.send(DAYS_SCROLLER, SNAP_PREVIOUS)])
+    expect(widget.actions).toEqual([act.send(DAYS_SCROLLER, SNAP_PREVIOUS), act.send(DAYS, SHOW, { key: widget.state.focusedDate })])
 
     widget.send(TOGGLE_VIEW, { value: 'year' }).observe({ yearsScrolled: true }).send(NEXT)
     expect(widget.actions).toEqual([act.send(YEARS_SCROLLER, SNAP_NEXT)])

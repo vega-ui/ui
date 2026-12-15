@@ -27,13 +27,13 @@
 
 @keyframes skeleton-appear {
     from {
-        opacity: 0;
+        filter: opacity(0);
     }
 }
 
 @keyframes skeleton-pulse {
     to {
-        background-color: var(--skeleton-pulse-color, var(--fills-secondary));
+        opacity: var(--skeleton-pulse-opacity, 0.42);
     }
 }
 

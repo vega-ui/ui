@@ -8,6 +8,6 @@ export interface WheelPickerColumnContextState {
   handle: WidgetHandle<typeof wheelPickerShape>
 }
 
-export const [WheelPickerColumnProvider, useWheelPickerColumnContext] = createContext<WheelPickerColumnContextState>('WheelPickerColumnContext', {
+export const [WheelPickerColumnProvider, useWheelPickerColumnContext] = createContext<WheelPickerColumnContextState>('WheelPickerColumnContext', () => ({
   handle: createHandle(wheelPickerWidget, { items: [], loop: false, page: 5, scrollTimeline: true, disabled: false, readOnly: false }, { id: 'wheel-picker-column' }),
-})
+}))

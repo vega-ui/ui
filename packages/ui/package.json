@@ -55,7 +55,8 @@
     "lint": "eslint",
     "test:watch": "vitest --watch",
     "test:ui": "vitest --ui",
-    "check-types": "tsc -p tsconfig.app.json --noEmit"
+    "check-types": "tsc -p tsconfig.app.json --noEmit",
+    "size": "node --experimental-strip-types --no-warnings scripts/size.mts"
   },
   "peerDependencies": {
     "react": "^19.0.0",
@@ -74,6 +75,7 @@
     "@types/react": "^19.0.10",
     "@types/react-dom": "^19.0.3",
     "@vitejs/plugin-react": "^4.3.4",
+    "esbuild": "0.25.12",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
     "rollup-preserve-directives": "^1.1.3",

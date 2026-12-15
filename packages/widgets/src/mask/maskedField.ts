@@ -1,4 +1,7 @@
-import { act, Action, browser, command, Field, focus, handled, keep, key, KeyOfState, lifecycle, listening, OwnedField, ROOT, Step, text, TextEdit, TextState } from '@vega-ui/core'
+import { Action, command, Field, focus, handled, keep, key, KeyOfState, lifecycle, listening, OwnedField, ROOT, Step, TextEdit, TextState } from '@vega-ui/core'
+import * as act from '@vega-ui/core/act'
+import * as browser from '@vega-ui/core/browser'
+import * as text from '@vega-ui/core/text'
 import { toLatinDigits } from '@vega-ui/i18n'
 import { applyMaskEdit, calibrateMaskField, MaskEntry } from './templateMask'
 
@@ -84,9 +87,8 @@ export const maskedField = <State extends MaskedSnapshot<Value>, Value, Picked =
   const commitPreview = command()('commitPreviewedValue')
   const same = rules.same ?? Object.is
 
-  const written = (state: State, shown: string) => {
+  const written = (state: State, shown: string, value = rules.parse(state, shown)) => {
     const next = rules.pending.set(rules.text.set(state, shown), undefined)
-    const value = rules.parse(next, shown)
     if (same(value, next.value)) return next
 
     return rules.value.set(next, value)
@@ -100,7 +102,7 @@ export const maskedField = <State extends MaskedSnapshot<Value>, Value, Picked =
     const followed = rules.follow ? rules.follow(state, field.value) : state
     const value = rules.parse(followed, field.value)
     if (same(value, followed.value) || !rules.value.controlled(followed)) {
-      const next = written(followed, field.value)
+      const next = written(followed, field.value, value)
 
       return { state: commit ? committedAt(next, field.value) : next, actions: [textAction(field, commit)] }
     }

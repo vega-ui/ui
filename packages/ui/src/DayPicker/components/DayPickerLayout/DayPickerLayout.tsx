@@ -6,7 +6,7 @@ import { DayPickerRow } from '../DayPickerRow';
 import { createCalendarDayFormatter, getFirstDayOfWeek } from '@vega-ui/i18n';
 import { FOLLOWING } from '@vega-ui/widgets/dates';
 import { useMergeRefs } from '@vega-ui/hooks';
-import { DayPickerCellProvider, useDayPickerInternalContext } from '../../contexts';
+import { DayPickerCellProvider, useDayPickerInternalContext, useDayPickerMonthContext } from '../../contexts';
 
 export interface DayPickerLayoutProps extends DayPickerRowGroupProps {
   /**
@@ -89,7 +89,8 @@ export const DayPickerLayout: FC<DayPickerLayoutProps> = ({
   children,
   ...props
 }) => {
-  const { handle, month: contextMonth, calendar, locale: contextLocale, today } = useDayPickerInternalContext()
+  const { handle, calendar, locale: contextLocale, today } = useDayPickerInternalContext()
+  const { month: contextMonth } = useDayPickerMonthContext()
   const rowGroupRef = useMergeRefs([_month === undefined ? handle.part(FOLLOWING) : undefined, ref])
   const locale = _locale ?? contextLocale
   const month = _month ?? contextMonth

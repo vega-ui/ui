@@ -89,3 +89,23 @@ describe('Edge Cases', () => {
     expect(elements.keyOf(items[0].li)).toBeUndefined()
   })
 })
+
+describe('Performance', () => {
+  it('observes the roots for moved items only from the first item on', () => {
+    const observe = vi.spyOn(MutationObserver.prototype, 'observe')
+    const root = document.createElement('ul')
+    document.body.append(root)
+    const elements = createElements<string, { value: string }>()
+
+    elements.setRoot(root)
+    expect(observe).not.toHaveBeenCalled()
+
+    const item = document.createElement('li')
+    root.append(item)
+    elements.setItem('a', item, { value: 'a' })
+    expect(observe).toHaveBeenCalledWith(root, { childList: true, subtree: true })
+
+    observe.mockRestore()
+    root.remove()
+  })
+})

@@ -1,7 +1,9 @@
 import { Collection, collection } from '../collection'
-import { InputSpec, key, mod, nav, pointer, timer } from '../input'
+import { InputSpec, key, mod, nav, timer } from '../input'
+import * as pointer from '../input/pointer'
 import { Field, Reader } from '../state'
-import { act, FocusStrategy, handled, keep, Result, show, Step } from '../step'
+import { FocusStrategy, handled, keep, Result, show, Step } from '../step'
+import * as act from '../step/act'
 
 export const DRAGGED = 'dragged'
 
@@ -67,7 +69,7 @@ export const isSelected = <Key>(value: readonly Key[], target: Key) => value.inc
 
 const sets = new WeakMap<readonly unknown[], ReadonlySet<unknown>>()
 
-const setOf = <Key>(keys: readonly Key[]): ReadonlySet<Key> => {
+export const setOf = <Key>(keys: readonly Key[]): ReadonlySet<Key> => {
   let found = sets.get(keys)
   if (!found) sets.set(keys, (found = new Set(keys)))
 

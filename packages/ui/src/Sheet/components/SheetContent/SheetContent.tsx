@@ -59,6 +59,7 @@ export const SheetContent: FC<SheetContentProps> = ({
 
   return createPortal(
     <dialog
+      popover='manual'
       closedby={closedBy}
       className={csx(styles.content, className)}
       ref={mergedRef}

@@ -16,11 +16,11 @@ export interface PopoverInternalContextState {
   setContent?: (element: HTMLElement | null) => void
 }
 
-export const [PopoverProvider, usePopoverInternalContext] = createContext<PopoverInternalContextState>('PopoverContext', {
+export const [PopoverProvider, usePopoverInternalContext] = createContext<PopoverInternalContextState>('PopoverContext', () => ({
   handle: createHandle(popoverWidget, {}, { id: 'popover' }),
   close: () => undefined,
   placement: 'bottom',
-})
+}))
 
 export interface PopoverContextState {
   open: boolean

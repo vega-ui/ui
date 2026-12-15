@@ -4,7 +4,7 @@
 
 ### Basic: confirm before deleting a file
 
-The Cancel and Delete buttons live in a `<form method="dialog">`, so either one closes the dialog and its `value` becomes the dialog's `returnValue`. The page reads it in `onClose`, after the close transition, and only then removes the file; `Escape` and the close button leave `returnValue` empty.
+The Cancel and Delete buttons live in a `<form method="dialog">`, so either one closes the dialog and its `value` becomes the dialog's `returnValue`. The page reads it in `onClose`, which runs as soon as the dialog closes, and only then removes the file; `Escape` and the close button leave `returnValue` empty.
 
 <!-- example: dialog/confirm-action.tsx -->
 ```tsx

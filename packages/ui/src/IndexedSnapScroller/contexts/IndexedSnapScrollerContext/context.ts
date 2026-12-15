@@ -6,6 +6,6 @@ export interface IndexedSnapScrollerContextState {
   index: number
 }
 
-export const [IndexedSnapScrollerProvider, useIndexedSnapScrollerContext] = createContext<IndexedSnapScrollerContextState>('IndexedSnapScrollerContext', {
+export const [IndexedSnapScrollerProvider, useIndexedSnapScrollerContext] = createContext<IndexedSnapScrollerContextState>('IndexedSnapScrollerContext', () => ({
   index: 0
-})
+}))

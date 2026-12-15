@@ -8,7 +8,28 @@ import { GridItemSize, GridItemVariant, GridSelection } from '../../../Grid';
 
 export interface DayPickerInternalContextData {
   handle: WidgetHandle<PeriodShape, unknown>
+  calendar: CalendarSystem
+  size: GridItemSize
+  variant: GridItemVariant
+  locale: string
+  today?: string
+  show(date: string, page: HTMLElement): void
+}
 
+export const [DayPickerProvider, useDayPickerInternalContext] = createContext<DayPickerInternalContextData>('DayPickerContext', () => {
+  const picker = createPeriodPicker(dayRules)
+
+  return {
+    handle: createHandle(picker, picker.emptyOptions, { id: 'dayPicker' }),
+    calendar: gregorianCalendar,
+    size: 'sm',
+    variant: 'secondary',
+    locale: 'en-US',
+    show() {},
+  }
+})
+
+export interface DayPickerMonthContextData {
   /**
    * First day of the month of the focused day, `undefined` until the focused
    * day is known (on the server without `today`).
@@ -19,26 +40,9 @@ export interface DayPickerInternalContextData {
    * the first focused day.
    */
   anchor?: string
-  calendar: CalendarSystem
-  size: GridItemSize
-  variant: GridItemVariant
-  locale: string
-  today?: string
-  show(date: string, page: HTMLElement): void
 }
 
-const defaultPicker = createPeriodPicker(dayRules)
-
-const defaultHandle = createHandle(defaultPicker, defaultPicker.emptyOptions, { id: 'dayPicker' })
-
-export const [DayPickerProvider, useDayPickerInternalContext] = createContext<DayPickerInternalContextData>('DayPickerContext', {
-  handle: defaultHandle,
-  calendar: gregorianCalendar,
-  size: 'sm',
-  variant: 'secondary',
-  locale: 'en-US',
-  show() {},
-})
+export const [DayPickerMonthProvider, useDayPickerMonthContext] = createContext<DayPickerMonthContextData>('DayPickerMonthContext', () => ({}))
 
 export interface DayPickerContextState {
   value: CalendarValue<GridSelection>
@@ -67,7 +71,8 @@ const tracked = {
 }
 
 export const useDayPickerContext = (): DayPickerContextState => {
-  const { handle, month, today, calendar, locale, size, variant } = useDayPickerInternalContext()
+  const { handle, today, calendar, locale, size, variant } = useDayPickerInternalContext()
+  const { month } = useDayPickerMonthContext()
   const changeValue = useChange(handle, 'value')
   const changeFocusedDate = useChange(handle, 'focusedDate')
 
