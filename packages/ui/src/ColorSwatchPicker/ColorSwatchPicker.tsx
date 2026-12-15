@@ -4,11 +4,10 @@ import { HTMLAttributes, Ref, useId, useRef } from 'react';
 import { useEventCallback, useMergeRefs } from '@vega-ui/hooks';
 import { csx } from '@vega-ui/utils';
 import { createInput } from '@vega-ui/core';
-import { useSnapshot, useWidget } from '../internals/widget';
-import { idleColorHandle, useColorPickerContext } from '../ColorPicker/contexts';
+import { useColorPickerContext } from '../ColorPicker/contexts';
 import { ColorSwatchSize } from '../ColorSwatch';
 import { SET_COLOR_VALUE } from '@vega-ui/widgets/color';
-import { ColorSwatchEntry, colorSwatchPickerWidget, isSameSwatchColor } from '@vega-ui/widgets/color-swatch-picker';
+import { isSameSwatchColor } from '@vega-ui/widgets/color-swatch-picker';
 import { ColorSwatchPickerProvider } from './contexts';
 import { getCheckedColors } from './helpers';
 import style from './style.module.css';
@@ -103,13 +102,6 @@ export const ColorSwatchPicker = <Multiple extends boolean = false>({
   const context = useColorPickerContext()
   const picker = multiple ? null : context
   const mergedRef = useMergeRefs([rootRef, picker?.handle.rootAt(pickerRoot), ref])
-  const pickerHandle = picker?.handle ?? idleColorHandle()
-  const pickerValue = useSnapshot(pickerHandle, (state) => state.value)
-  const pickerAlpha = useSnapshot(pickerHandle, (state) => state.options.alpha)
-  const pickerColorSpace = useSnapshot(pickerHandle, (state) => state.options.colorSpace)
-  const selected = picker ? pickerValue : value
-  const format = picker ? { alpha: pickerAlpha, colorSpace: pickerColorSpace } : undefined
-  const handle = useWidget(colorSwatchPickerWidget, (items: readonly ColorSwatchEntry[]) => ({ items, value: selected, format }))
 
   const select = useEventCallback((color: string, input: HTMLInputElement) => {
     if (picker) picker.handle.send(createInput(SET_COLOR_VALUE, { to: color }))
@@ -126,7 +118,8 @@ export const ColorSwatchPicker = <Multiple extends boolean = false>({
 
   return (
     <ColorSwatchPickerProvider
-      handle={handle}
+      color={picker?.handle}
+      value={value}
       multiple={Boolean(multiple)}
       name={name}
       disabled={disabled}

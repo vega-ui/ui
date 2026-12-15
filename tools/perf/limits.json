@@ -1,6 +1,6 @@
 {
   "js": {
-    ".": 143.2,
+    ".": 143,
     "./PhoneField": 58.6,
     "./Calendar": 32.3,
     "./DateTimeField": 30.6,
@@ -24,7 +24,7 @@
     "./Toast": 17.4,
     "./ContextMenu": 17.2,
     "./NumberField": 16.7,
-    "./ColorSwatchPicker": 16.2,
+    "./ColorSwatchPicker": 15.6,
     "./Sheet": 16,
     "./ToggleGroup": 14.9,
     "./IndexedSnapScroller": 14.9,
