@@ -2,7 +2,7 @@ import { Collection, command, controlled, defineWidget, Entry, Field, GridIntent
 import * as act from '@vega-ui/core/act'
 import * as pointer from '@vega-ui/core/pointer'
 import { CalendarSystem, gregorianCalendar } from '@vega-ui/i18n'
-import { compare as compareStrings, createKeyMatcher, parseISODate } from '@vega-ui/utils'
+import { compare as compareStrings, createKeyMatcher, isISODate } from '@vega-ui/utils'
 import { createGridLayouts, createGridLogic, GridBaseOptions, GridCellData, gridInternal, GridKeys, GridLayoutCell, gridOptions, GridSelection, GridValue, keysOf } from '../grid'
 import { DateAvailability, isDateAvailable } from './isDateAvailable'
 import { CalendarSelection, CalendarValue } from './types'
@@ -42,7 +42,7 @@ export const FOLLOWING = 'following'
 const SHIFT_PAGE_UP = key.with(nav.pageBackward, mod.shift)
 const SHIFT_PAGE_DOWN = key.with(nav.pageForward, mod.shift)
 
-const isDate = (date: unknown): date is string => typeof date === 'string' && parseISODate(date) !== undefined
+const isDate = (date: unknown): date is string => typeof date === 'string' && isISODate(date)
 
 const keyLists = new WeakMap<readonly string[], readonly string[]>()
 
