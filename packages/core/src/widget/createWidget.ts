@@ -17,18 +17,11 @@ export interface Repaired {
   readonly after: unknown
 }
 
-export interface Trace extends Dispatched {
-  readonly input: Input
-  readonly before: unknown
-  readonly after: unknown
-}
-
 export interface WidgetEnvironment {
   readonly id: string
   readonly strict?: boolean
   readonly onRepair?: (repaired: Repaired) => void
   readonly onError?: (error: unknown, input?: Input) => void
-  readonly onDispatch?: (trace: Trace) => void
 }
 
 export interface WidgetInstance<WidgetShape extends AnyShape> {
@@ -191,7 +184,6 @@ export const createWidget = <WidgetShape extends AnyShape>(widget: Widget<Widget
   }
 
   const dispatch = (input: Input<Key>, observed?: ObservedValues, report = true): Dispatched<Key> => {
-    const before = current
     const fired = input.type === 'timer' ? input.name : undefined
     let base = current
     let result
@@ -205,10 +197,7 @@ export const createWidget = <WidgetShape extends AnyShape>(widget: Widget<Widget
 
     const answered: Dispatched<Key> = result ? { answer: result.answer, actions: result.actions } : PASSED
     const committed = commit(withTimers(result ? result.state : base, answered.actions, fired), report, result !== undefined, input)
-    const dispatched = committed ? answered : PASSED
-    environment.onDispatch?.({ ...dispatched, input, before, after: current })
-
-    return dispatched
+    return committed ? answered : PASSED
   }
 
   return {
