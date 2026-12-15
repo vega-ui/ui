@@ -46,7 +46,6 @@ export interface Context<Key = unknown> {
 export interface Source {
   readonly event?: DomEvent
   handle?(event: Event, context: Context): boolean
-  passive?(context: Context): boolean
   page?(context: Context): void
 }
 

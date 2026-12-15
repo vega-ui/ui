@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { connect, createElements } from '..'
+import { Connection, connect, createElements, DomEvent, eventsFor } from '..'
 import { act } from '../../step'
 import { createWidget, defineWidget } from '../../widget'
 import { handled, keep, listening } from '../../step'
@@ -10,6 +10,19 @@ import { emptyCollection } from '../../collection'
 import { attributeOf, internal, reading, state } from '../../state'
 
 type Options = Parameters<typeof shape.create>[0]
+
+const EVENTS: readonly DomEvent[] = ['keydown', 'click', 'contextmenu', 'pointerdown', 'pointermove', 'pointerover', 'pointerout', 'touchmove', 'wheel', 'scroll', 'scrollend', 'focusin', 'focusout', 'beforeinput', 'input', 'compositionend', 'change', 'toggle', 'load', 'error', 'cancel', 'close', 'submit', 'dragenter', 'dragover', 'dragleave', 'drop', 'paste']
+
+const listen = (connection: Pick<Connection, 'handle'>, element: Element) => {
+  const controller = new AbortController()
+  for (const type of EVENTS) {
+    element.addEventListener(type, (event) => {
+      if (connection.handle(type, event)) event.preventDefault()
+    }, { signal: controller.signal })
+  }
+
+  return () => controller.abort()
+}
 
 const mount = (options: Options, parent: Element = document.body) => {
   const root = document.createElement('div')
@@ -30,7 +43,7 @@ const mount = (options: Options, parent: Element = document.body) => {
 
   const instance = createWidget(listbox, options, { id: 'widget', strict: true })
   const connection = connect(instance, elements)
-  const stop = connection.listen(root)
+  const stop = listen(connection, root)
 
   return { root, items, instance, connection, elements, stop }
 }
@@ -107,7 +120,7 @@ describe('Critical User Paths', () => {
       step: [listening([focus.leave], (state, input) => (input.is(focus.leave) ? keep(state) : undefined))],
     })
     const instance = createWidget(leaving, { items: fruits, mode: 'single' }, { id: 'inner', strict: true })
-    connect(instance, elements).listen(inner)
+    listen(connect(instance, elements), inner)
 
     outer.root.focus()
     inner.focus()
@@ -147,7 +160,7 @@ describe('Critical User Paths', () => {
         return undefined
       })],
     })
-    connect(createWidget(timing, {}, { id: 'widget', strict: true }), elements).listen(root)
+    listen(connect(createWidget(timing, {}, { id: 'widget', strict: true }), elements), root)
 
     keydown(root, { key: 'Enter' })
     vi.advanceTimersByTime(400)
@@ -206,7 +219,7 @@ describe('Critical User Paths', () => {
         return handled(state)
       })],
     })
-    connect(createWidget(watching, { items: fruits, mode: 'single' }, { id: 'widget', strict: true }), elements).listen(trigger)
+    listen(connect(createWidget(watching, { items: fruits, mode: 'single' }, { id: 'widget', strict: true }), elements), trigger)
 
     keydown(trigger, { key: 'Tab' })
     expect(parts).toEqual(['trigger'])
@@ -240,7 +253,7 @@ describe('Critical User Paths', () => {
     const keepOpen = (event: Event) => event.preventDefault()
     dialog.addEventListener('cancel', keepOpen)
     const connection = connect(createWidget(closing, { items: fruits, mode: 'single' }, { id: 'widget', strict: true }), elements)
-    connection.listen(dialog)
+    listen(connection, dialog)
 
     connection.send(createInput(asking))
     expect(heard).toEqual(['answered while open'])
@@ -271,8 +284,8 @@ describe('Critical User Paths', () => {
       ],
     })
     const connection = connect(createWidget(showing, { items: fruits, mode: 'single' }, { id: 'widget', strict: true }), elements)
-    connection.listen(first)
-    connection.listen(second)
+    listen(connection, first)
+    listen(connection, second)
     const marked = () => document.documentElement.hasAttribute('data-modal-open')
     const close = (dialog: HTMLDialogElement) => new Promise<void>((resolve) => {
       dialog.addEventListener('close', () => resolve(), { once: true })
@@ -347,7 +360,7 @@ describe('Critical User Paths', () => {
       state: shape,
       step: [listening([key.escape], (state, input) => (input.is(key.escape) ? handled(state, [act.send('inner', key.printable, { char: 'd' })]) : undefined))],
     })
-    connect(createWidget(sending, { items: fruits, mode: 'single' }, { id: 'widget', strict: true }), elements).listen(outer)
+    listen(connect(createWidget(sending, { items: fruits, mode: 'single' }, { id: 'widget', strict: true }), elements), outer)
 
     keydown(outer, { key: 'Escape' })
     expect(inner.instance.state.active).toBe('date')
@@ -440,7 +453,7 @@ describe('Critical User Paths', () => {
         return input.point?.x === 10 ? handled(current) : undefined
       })],
     })
-    connect(createWidget(asking, {}, { id: 'asking', strict: true }), elements).listen(area)
+    listen(connect(createWidget(asking, {}, { id: 'asking', strict: true }), elements), area)
 
     const handledMenu = new MouseEvent('contextmenu', { bubbles: true, cancelable: true, clientX: 10, clientY: 20 })
     inner.dispatchEvent(handledMenu)
@@ -506,7 +519,7 @@ describe('Critical User Paths', () => {
         return undefined
       })],
     })
-    connect(createWidget(measuring, { items: fruits, mode: 'single' }, { id: 'measuring', strict: true }), elements).listen(root)
+    listen(connect(createWidget(measuring, { items: fruits, mode: 'single' }, { id: 'measuring', strict: true }), elements), root)
 
     keydown(root, { key: 'Enter' })
     expect(answers).toEqual([])
@@ -535,7 +548,7 @@ describe('Critical User Paths', () => {
         return undefined
       })],
     })
-    connect(createWidget(waiting, { items: fruits, mode: 'single' }, { id: 'waiting', strict: true }), elements).listen(root)
+    listen(connect(createWidget(waiting, { items: fruits, mode: 'single' }, { id: 'waiting', strict: true }), elements), root)
 
     const fading = panel.animate([{ opacity: 1 }, { opacity: 0 }], 100)
     fading.pause()
@@ -559,7 +572,7 @@ describe('Critical User Paths', () => {
         return undefined
       })],
     })
-    connect(createWidget(waiting, { items: fruits, mode: 'single' }, { id: 'waiting', strict: true }), elements).listen(root)
+    listen(connect(createWidget(waiting, { items: fruits, mode: 'single' }, { id: 'waiting', strict: true }), elements), root)
 
     const fading = items.get('date')!.animate([{ opacity: 1 }, { opacity: 0 }], 100)
     fading.pause()
@@ -591,8 +604,8 @@ describe('Critical User Paths', () => {
       })],
     })
     const connection = connect(createWidget(recording, { items: fruits, mode: 'single' }, { id: 'widget', strict: true }), elements)
-    connection.listen(trigger)
-    connection.listen(content)
+    listen(connection, trigger)
+    listen(connection, content)
 
     trigger.focus()
     content.focus()
@@ -622,8 +635,8 @@ describe('Critical User Paths', () => {
       })],
     })
     const connection = connect(createWidget(recording, { items: fruits, mode: 'single' }, { id: 'widget', strict: true }), elements)
-    connection.listen(trigger)
-    connection.listen(content)
+    listen(connection, trigger)
+    listen(connection, content)
 
     pointer(trigger, 'pointerover', { pointerType: 'mouse', relatedTarget: document.body })
     pointer(trigger, 'pointerout', { pointerType: 'mouse', relatedTarget: icon })
@@ -659,7 +672,7 @@ describe('Critical User Paths', () => {
           return keep(state)
         })],
       })
-      connect(createWidget(recording, { items: fruits, mode: 'single' }, { id: 'widget', strict: true }), elements).listen(root)
+      listen(connect(createWidget(recording, { items: fruits, mode: 'single' }, { id: 'widget', strict: true }), elements), root)
       const target = fig.getBoundingClientRect()
       pointer(apple, 'pointerdown', { pointerType: 'touch' })
       pointer(document, 'pointermove', { clientX: target.left + 1, clientY: target.top + 1, pointerType: 'touch' })
@@ -697,7 +710,7 @@ describe('Critical User Paths', () => {
         return keep(state)
       })],
     })
-    connect(createWidget(claiming, { items: fruits, mode: 'single' }, { id: 'widget', strict: true }), elements).listen(root)
+    listen(connect(createWidget(claiming, { items: fruits, mode: 'single' }, { id: 'widget', strict: true }), elements), root)
 
     pointer(field, 'pointerdown', { isPrimary: true, button: 0, pointerType: 'touch' })
     const free = new Event('touchmove', { bubbles: true, cancelable: true })
@@ -742,7 +755,7 @@ describe('Critical User Paths', () => {
         return keep(state)
       })],
     })
-    connect(createWidget(dragging, { items: fruits, mode: 'single' }, { id: 'widget', strict: true }), elements).listen(root)
+    listen(connect(createWidget(dragging, { items: fruits, mode: 'single' }, { id: 'widget', strict: true }), elements), root)
     root.addEventListener('pointermove', (event) => event.preventDefault(), { once: true })
 
     pointer(root, 'pointerdown', { isPrimary: true, button: 0, buttons: 1 })
@@ -768,7 +781,7 @@ describe('Critical User Paths', () => {
         return keep(state)
       })],
     })
-    connect(createWidget(measuring, { items: fruits, mode: 'single' }, { id: 'widget', strict: true }), elements).listen(root)
+    listen(connect(createWidget(measuring, { items: fruits, mode: 'single' }, { id: 'widget', strict: true }), elements), root)
 
     pointer(root, 'pointerdown')
     pointer(document, 'pointermove')
@@ -792,7 +805,7 @@ describe('Critical User Paths', () => {
         return keep(state)
       })],
     })
-    connect(createWidget(scrubbing, { items: fruits, mode: 'single' }, { id: 'widget', strict: true }), elements).listen(root)
+    listen(connect(createWidget(scrubbing, { items: fruits, mode: 'single' }, { id: 'widget', strict: true }), elements), root)
 
     pointer(root, 'pointerdown', { clientX: 25 })
     pointer(document, 'pointermove', { clientX: 75 })
@@ -830,7 +843,7 @@ describe('Critical User Paths', () => {
       })],
     })
     const connection = connect(createWidget(scrolling, { items: fruits, mode: 'single', onWheeled } as Options, { id: 'widget', strict: true }), elements)
-    connection.listen(root)
+    listen(connection, root)
 
     connection.send(createInput(SCROLL))
     await expect.poll(() => ends).toEqual([120])
@@ -861,7 +874,7 @@ describe('Critical User Paths', () => {
       })],
     })
     const connection = connect(createWidget(gliding, { items: fruits, mode: 'single' } as Options, { id: 'widget', strict: true }), elements)
-    connection.listen(root)
+    listen(connection, root)
 
     connection.send(createInput(GLIDE, { to: 300 }))
     await expect.poll(() => ends[0]).toBe(300)
@@ -900,7 +913,7 @@ describe('Critical User Paths', () => {
       }],
     })
     const connection = connect(createWidget(following, { items: fruits, mode: 'single' } as Options, { id: 'widget', strict: true }), elements)
-    connection.listen(root)
+    listen(connection, root)
 
     connection.send(createInput(FOLLOW))
     expect(getComputedStyle(root).opacity).toBe('0')
@@ -964,7 +977,7 @@ describe('Critical User Paths', () => {
       })],
     })
     const connection = connect(createWidget(editing, { items: fruits, mode: 'single' }, { id: 'widget', strict: true }), elements)
-    connection.listen(field)
+    listen(connection, field)
     const onInput = vi.fn(() => [field.selectionStart, field.selectionEnd])
     const onChange = vi.fn()
     field.addEventListener('input', onInput)
@@ -1017,9 +1030,9 @@ describe('Critical User Paths', () => {
     })
     const connection = connect(createWidget(committing('widget'), { items: fruits, mode: 'single' }, { id: 'widget', strict: true }), elements)
     const other = connect(createWidget(committing('other'), { items: fruits, mode: 'single' }, { id: 'other', strict: true }), others)
-    connection.listen(field)
-    other.listen(field)
-    expect(connection.events).toContain('change')
+    listen(connection, field)
+    listen(other, field)
+    expect(eventsFor(committing('widget').listens)).toContain('change')
 
     field.value = 'typed'
     field.dispatchEvent(new Event('change', { bubbles: true }))
@@ -1047,7 +1060,7 @@ describe('Critical User Paths', () => {
       })],
     })
     const connection = connect(createWidget(choosing, { items: fruits, mode: 'single' } as Options, { id: 'widget', strict: true }), elements)
-    connection.listen(input)
+    listen(connection, input)
 
     const transfer = new DataTransfer()
     transfer.items.add(new File(['a'], 'a.txt'))
@@ -1081,7 +1094,7 @@ describe('Critical User Paths', () => {
       })],
     })
     const connection = connect(createWidget(choosing, { items: fruits, mode: 'single' } as Options, { id: 'widget', strict: true }), elements)
-    connection.listen(root)
+    listen(connection, root)
     const events: string[] = []
     const record = (event: Event) => events.push(`${event.type}:${Array.from(select.selectedOptions, (option) => option.value)}:${event.composed}`)
     root.addEventListener('input', record)
@@ -1130,7 +1143,7 @@ describe('Critical User Paths', () => {
       })],
     })
     const connection = connect(createWidget(dragging, { items: fruits, mode: 'single' } as Options, { id: 'widget', strict: true }), elements)
-    connection.listen(root)
+    listen(connection, root)
 
     const drag = (target: Element, type: string, withFiles = true) => {
       const transfer = new DataTransfer()
@@ -1169,7 +1182,7 @@ describe('Critical User Paths', () => {
       step: [listening([fileDrag.over], (state) => (refusing ? keep(state) : handled(state)))],
     })
     const connection = connect(createWidget(target, { items: fruits, mode: 'single' } as Options, { id: 'widget', strict: true }), elements)
-    connection.listen(root)
+    listen(connection, root)
 
     const dragOver = () => {
       const event = new DragEvent('dragover', { bubbles: true, cancelable: true })
@@ -1206,7 +1219,7 @@ describe('Critical User Paths', () => {
       })],
     })
     const connection = connect(createWidget(pasting, { items: fruits, mode: 'single' } as Options, { id: 'widget', strict: true }), elements)
-    connection.listen(root)
+    listen(connection, root)
 
     const paste = (withFile: boolean) => {
       const event = new ClipboardEvent('paste', { bubbles: true, cancelable: true })
@@ -1241,7 +1254,7 @@ describe('Critical User Paths', () => {
       })],
     })
     const connection = connect(createWidget(caret, { items: fruits, mode: 'single' }, { id: 'widget', strict: true }), elements)
-    connection.listen(field)
+    listen(connection, field)
 
     expect(keydown(field, { key: 'ArrowRight' }).defaultPrevented).toBe(true)
     expect(keydown(field, { key: 'a' }).defaultPrevented).toBe(false)
@@ -1269,7 +1282,7 @@ describe('Critical User Paths', () => {
       })],
     })
     const connection = connect(createWidget(selecting, { items: fruits, mode: 'single' }, { id: 'widget', strict: true }), elements)
-    connection.listen(field)
+    listen(connection, field)
 
     field.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true }))
     field.setSelectionRange(1, 2)
@@ -1298,7 +1311,7 @@ describe('Critical User Paths', () => {
       })],
     })
     const connection = connect(createWidget(spinning, { items: fruits, mode: 'single' }, { id: 'widget', strict: true }), elements)
-    connection.listen(field)
+    listen(connection, field)
 
     const wheel = new WheelEvent('wheel', { bubbles: true, cancelable: true, deltaY: -3 })
     field.dispatchEvent(wheel)
@@ -1339,7 +1352,7 @@ describe('Critical User Paths', () => {
       })],
     })
     const connection = connect(createWidget(loading, { items: fruits, mode: 'single' }, { id: 'widget', strict: true }), elements)
-    connection.listen(image)
+    listen(connection, image)
 
     image.src = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7'
     await expect.poll(() => outcomes).toEqual(['load'])
@@ -1441,7 +1454,7 @@ describe('Critical User Paths', () => {
       })],
     })
     const connection = connect(createWidget(watching, { items: fruits, mode: 'single' }, { id: 'widget', strict: true }), elements)
-    connection.listen(root)
+    listen(connection, root)
 
     keydown(outside, { key: 'Escape' })
     keydown(root, { key: 'Enter' })
@@ -1470,7 +1483,7 @@ describe('Edge Cases', () => {
       },
     }
     for (const fruit of fruits) elements.setItem(fruit.id, items.get(fruit.id)!, undefined, option)
-    connect(instance, elements, { onError }).listen(root)
+    listen(connect(instance, elements, { onError }), root)
 
     keydown(root, { key: 'End' })
     expect(items.get('fig')!.hasAttribute('data-current')).toBe(true)
@@ -1491,7 +1504,7 @@ describe('Edge Cases', () => {
         return handled(state)
       })],
     })
-    connect(createWidget(watching, { items: fruits, mode: 'single' }, { id: 'widget', strict: true }), elements).listen(root)
+    listen(connect(createWidget(watching, { items: fruits, mode: 'single' }, { id: 'widget', strict: true }), elements), root)
 
     keydown(root, { key: '*', shiftKey: true })
     keydown(root, { key: 'A', shiftKey: true })
@@ -1564,8 +1577,8 @@ describe('Edge Cases', () => {
       })],
     })
     const connection = connect(createWidget(passing, { items: fruits, mode: 'single' }, { id: 'widget', strict: true }), elements)
-    connection.listen(root)
-    connection.listen(content)
+    listen(connection, root)
+    listen(connection, content)
 
     keydown(inner, { key: 'Escape' })
 
@@ -1592,7 +1605,7 @@ describe('Edge Cases', () => {
     const elements = createElements<string>()
     elements.setRoot(root)
     const instance = createWidget(listbox, { items: fruits, mode: 'single', defaultActive: 'apple' }, { id: 'widget', strict: true })
-    connect(instance, elements).listen(root)
+    listen(connect(instance, elements), root)
 
     keydown(root, { key: 'ArrowDown' })
 
@@ -1633,7 +1646,7 @@ describe('Edge Cases', () => {
         return handled(state)
       })],
     })
-    connect(createWidget(editing, { items: fruits, mode: 'single' }, { id: 'editing', strict: true }), elements).listen(root)
+    listen(connect(createWidget(editing, { items: fruits, mode: 'single' }, { id: 'editing', strict: true }), elements), root)
 
     expect(keydown(field, { key: 'End' }).defaultPrevented).toBe(false)
     expect(keydown(field, { key: 'x' }).defaultPrevented).toBe(false)
@@ -1693,7 +1706,7 @@ describe('Edge Cases', () => {
       return keep(state)
     })], output: {} })
     const connection = connect(createWidget(pressing, { items: fruits, mode: 'single' }, { id: 'widget' }), elements)
-    connection.listen(root)
+    listen(connection, root)
 
     pointer(button, 'pointerdown')
     pointer(document, 'pointerup', { buttons: 0 })
@@ -1712,7 +1725,7 @@ describe('Edge Cases', () => {
     const focusFig = defineWidget({ state: shape, step: [listening([key.enter], (state) => handled(state, [act.focus('fig')]))], output: {} })
     const instance = createWidget(focusFig, { items: fruits, mode: 'single' }, { id: 'widget' })
     const connection = connect(instance, elements)
-    connection.listen(root)
+    listen(connection, root)
 
     keydown(root, { key: 'Enter' })
 
@@ -1739,13 +1752,13 @@ describe('Edge Cases', () => {
       })],
     })
     const connection = connect(createWidget(onlyEscape, { items: fruits, mode: 'single' }, { id: 'widget', strict: true }), elements)
-    connection.listen(root)
+    listen(connection, root)
 
     click(root)
     pointer(root, 'pointermove', { buttons: 0 })
     keydown(root, { key: 'Escape' })
 
-    expect(connection.events).toEqual(['keydown', 'focusin', 'focusout'])
+    expect(eventsFor(onlyEscape.listens)).toEqual(['keydown', 'focusin', 'focusout'])
     expect(seen).toEqual(['key'])
   })
 
@@ -1763,7 +1776,7 @@ describe('Edge Cases', () => {
         return handled(state)
       })],
     })
-    connect(createWidget(hovering, { items: fruits, mode: 'single' }, { id: 'widget', strict: true }), elements).listen(root)
+    listen(connect(createWidget(hovering, { items: fruits, mode: 'single' }, { id: 'widget', strict: true }), elements), root)
 
     pointer(root, 'pointermove', { buttons: 0, clientX: 10, clientY: 10 })
     pointer(root, 'pointermove', { buttons: 0, clientX: 10, clientY: 10 })
@@ -1787,7 +1800,7 @@ describe('Edge Cases', () => {
         return handled(state)
       })],
     })
-    connect(createWidget(onlyPages, { items: fruits, mode: 'single' }, { id: 'widget', strict: true }), elements).listen(root)
+    listen(connect(createWidget(onlyPages, { items: fruits, mode: 'single' }, { id: 'widget', strict: true }), elements), root)
     const styles = vi.spyOn(window, 'getComputedStyle')
 
     const arrow = keydown(root, { key: 'ArrowRight' })
@@ -1815,7 +1828,7 @@ describe('Edge Cases', () => {
         return keep(current)
       })],
     })
-    connect(createWidget(recording, { source: outside }, { id: 'widget', strict: true }), elements).listen(root)
+    listen(connect(createWidget(recording, { source: outside }, { id: 'widget', strict: true }), elements), root)
 
     keydown(root, { key: 'Escape' })
     outside.warm = true
@@ -1872,7 +1885,7 @@ describe('Edge Cases', () => {
 
     keydown(root, { key: 'd' })
     connection.disconnect()
-    connect(instance, elements).listen(root)
+    listen(connect(instance, elements), root)
 
     vi.advanceTimersByTime(600)
     expect(instance.state.typed).toBe('')
@@ -1978,7 +1991,7 @@ describe('Accessibility', () => {
           return handled(current)
         })],
       })
-      connect(createWidget(crossing, {}, { id: 'crossing', strict: true }), elements).listen(root)
+      listen(connect(createWidget(crossing, {}, { id: 'crossing', strict: true }), elements), root)
 
       return { root, moves }
     }

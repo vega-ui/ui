@@ -28,9 +28,7 @@ export interface Elements<Key> {
 }
 
 export interface Connection<Key = unknown> {
-  readonly events: readonly DomEvent[]
   handle(type: DomEvent, event: Event): boolean
-  listen(element: Element): () => void
   send(input: Input<Key>): Dispatched<Key>
   observe(): void
   paint(element?: Element): void
@@ -409,21 +407,6 @@ export const connect = <WidgetShape extends AnyShape>(instance: WidgetInstance<W
     return heard.handlers.get(type)?.handle?.(event, context as Context) ?? false
   }
 
-  const listen = (element: Element) => {
-    const stops = heard.events.map((type) => {
-      const listener = (event: Event) => {
-        if (handle(type, event)) event.preventDefault()
-      }
-      const passive = heard.handlers.get(type)?.passive?.(context as Context) ?? false
-      element.addEventListener(type, listener, { passive, signal: controller.signal })
-      return () => element.removeEventListener(type, listener)
-    })
-
-    return () => {
-      for (const stop of stops) stop()
-    }
-  }
-
   const listenToPage = () => {
     if (listensToPage || [...elements.roots()].length === 0) return
     listensToPage = true
@@ -463,5 +446,5 @@ export const connect = <WidgetShape extends AnyShape>(instance: WidgetInstance<W
   listenToPage()
   const unwatchRoots = elements.watchRoots(listenToPage)
 
-  return { events: heard.events, handle, listen, send, observe, paint, apply, flush, disconnect }
+  return { handle, send, observe, paint, apply, flush, disconnect }
 }

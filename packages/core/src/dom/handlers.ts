@@ -346,9 +346,6 @@ export const touchmoveSource: Source = {
 
 export const wheelSource: Source = {
   event: 'wheel',
-  passive(context) {
-    return !spins(context.instance.listens)
-  },
   handle(event: WheelEvent, context) {
     if (!context.accepts(event)) return false
 
