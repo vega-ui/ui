@@ -1,4 +1,4 @@
-const ISO_DATE = /^(\d{4,})-(\d{2})-(\d{2})$/
+import { isISODate } from './isISODate'
 
 /**
  * Parses a `YYYY-MM-DD` string into a local date at the start of the day:
@@ -9,12 +9,11 @@ const ISO_DATE = /^(\d{4,})-(\d{2})-(\d{2})$/
  * to an empty value.
  */
 export const parseISODate = (value?: string): Date | undefined => {
-  const match = ISO_DATE.exec(value ?? '')
-  if (!match) return undefined
+  if (!isISODate(value)) return undefined
 
-  const [, year, month, day] = match.map(Number)
+  const [year, month, day] = value.split('-').map(Number)
   const date = new Date(year, month - 1, day)
   date.setFullYear(year)
 
-  return date.getMonth() === month - 1 && date.getDate() === day ? date : undefined
+  return date
 }
