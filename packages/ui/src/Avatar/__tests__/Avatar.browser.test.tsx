@@ -5,7 +5,7 @@ import { cleanup, fireEvent, render, type RenderResult } from '@testing-library/
 
 import { Avatar } from '../Avatar';
 import { AvatarFallback, AvatarImage } from '../components';
-import { ImageStatus } from '@vega-ui/widgets/avatar';
+import { ImageStatus } from '@vega-ui/widgets/image';
 
 afterEach(cleanup);
 

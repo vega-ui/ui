@@ -3,7 +3,7 @@ import { useMergeRefs } from '@vega-ui/hooks';
 import { useOutput, useWidget } from '../../../internals/widget';
 import style from './style.module.css';
 import { csx } from '@vega-ui/utils';
-import { avatarImageWidget } from '@vega-ui/widgets/avatar';
+import { imageWidget } from '@vega-ui/widgets/image';
 
 export interface AvatarImageProps extends ImgHTMLAttributes<HTMLImageElement> {
   /**
@@ -30,8 +30,8 @@ export const AvatarImage: FC<AvatarImageProps> = ({
   className,
   ...props
 }) => {
-  const handle = useWidget(avatarImageWidget, { src, fallbackSrc })
-  const attrs = useOutput(handle, avatarImageWidget.output.root)
+  const handle = useWidget(imageWidget, { src, fallbackSrc })
+  const attrs = useOutput(handle, imageWidget.output.root)
   const mergedRef = useMergeRefs([handle.root, ref])
 
   return (

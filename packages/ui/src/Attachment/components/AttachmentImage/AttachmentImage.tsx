@@ -3,7 +3,7 @@
 import { FC, ImgHTMLAttributes, Ref } from 'react';
 import { useMergeRefs, useObjectUrl } from '@vega-ui/hooks';
 import { csx } from '@vega-ui/utils';
-import { avatarImageWidget } from '@vega-ui/widgets/avatar';
+import { imageWidget } from '@vega-ui/widgets/image';
 import { useOutput, useWidget } from '../../../internals/widget';
 import style from './style.module.css';
 
@@ -35,8 +35,8 @@ export interface AttachmentImageProps extends ImgHTMLAttributes<HTMLImageElement
 export const AttachmentImage: FC<AttachmentImageProps> = ({ file, src, ref, className, ...props }) => {
   const imageFile = file?.type.startsWith('image/') ? file : undefined
   const objectUrl = useObjectUrl(imageFile)
-  const handle = useWidget(avatarImageWidget, { src: src ?? objectUrl, fallbackSrc: undefined })
-  const attrs = useOutput(handle, avatarImageWidget.output.root)
+  const handle = useWidget(imageWidget, { src: src ?? objectUrl, fallbackSrc: undefined })
+  const attrs = useOutput(handle, imageWidget.output.root)
   const mergedRef = useMergeRefs([handle.root, ref])
 
   return <img ref={mergedRef} className={csx(style.image, className)} {...handle.listen(attrs, props)} />
