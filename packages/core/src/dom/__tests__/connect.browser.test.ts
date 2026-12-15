@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { Connection, connect, createElements, DomEvent, eventsFor } from '..'
+import { Connection, connect, createElements, DomEvent } from '..'
 import { act } from '../../step'
 import { createWidget, defineWidget } from '../../widget'
 import { handled, keep, listening } from '../../step'
@@ -1032,7 +1032,7 @@ describe('Critical User Paths', () => {
     const other = connect(createWidget(committing('other'), { items: fruits, mode: 'single' }, { id: 'other', strict: true }), others)
     listen(connection, field)
     listen(other, field)
-    expect(eventsFor(committing('widget').listens)).toContain('change')
+    expect(committing('widget').heard.events).toContain('change')
 
     field.value = 'typed'
     field.dispatchEvent(new Event('change', { bubbles: true }))
@@ -1758,7 +1758,7 @@ describe('Edge Cases', () => {
     pointer(root, 'pointermove', { buttons: 0 })
     keydown(root, { key: 'Escape' })
 
-    expect(eventsFor(onlyEscape.listens)).toEqual(['keydown', 'focusin', 'focusout'])
+    expect(onlyEscape.heard.events).toEqual(['keydown', 'focusin', 'focusout'])
     expect(seen).toEqual(['key'])
   })
 

@@ -13,7 +13,6 @@ import {
   DomEvent,
   ElementRegistry,
   Entry,
-  eventsFor,
   spins,
   Input,
   KeyOf,
@@ -150,7 +149,7 @@ export const createHandle = <WidgetShape extends AnyShape, Data>(widget: Widget<
     if (connection.current?.handle(type, event.nativeEvent)) event.preventDefault()
   }
 
-  const events = eventsFor(widget.listens)
+  const events = widget.heard.events
   const spinning = spins(widget.listens)
   const handledNatively = (event: DomEvent) => isNative(event) || (spinning && event === 'wheel')
   const propEvents = events.filter((event): event is PropEvent => !handledNatively(event))

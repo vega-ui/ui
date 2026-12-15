@@ -3,6 +3,7 @@ import { Collection, collection } from '../collection'
 import { createInput, Input, InputSpec, lifecycle } from '../input'
 import { ALL, Attrs, changedKeys, Part, Rendered, renderPart, sameSelection } from '../output'
 import { Action, Answer, runSteps } from '../step'
+import type { Heard } from '../dom/sources'
 import { Widget } from './defineWidget'
 import { isVerifying } from './verify'
 
@@ -28,6 +29,7 @@ export interface WidgetInstance<WidgetShape extends AnyShape> {
   readonly state: SnapshotOf<WidgetShape>
   readonly observed: Readonly<Record<string, Observed<unknown>>>
   readonly listens: readonly InputSpec[]
+  readonly heard: Heard
   dispatch(input: Input<KeyOf<WidgetShape>>, observed?: ObservedValues): Dispatched<KeyOf<WidgetShape>>
   observe(values: ObservedValues): void
   setOptions(options: OptionsOf<WidgetShape>): Dispatched<KeyOf<WidgetShape>>
@@ -208,6 +210,8 @@ export const createWidget = <WidgetShape extends AnyShape>(widget: Widget<Widget
     observed: shape.observed,
 
     listens: widget.listens,
+
+    heard: widget.heard,
 
     dispatch,
 

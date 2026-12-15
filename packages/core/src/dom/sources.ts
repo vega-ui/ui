@@ -12,12 +12,7 @@ export interface Heard {
 
 const ALWAYS: readonly DomEvent[] = ['focusin', 'focusout']
 
-const heardByListens = new WeakMap<readonly InputSpec[], Heard>()
-
 export const heardFrom = (listens: readonly InputSpec[]): Heard => {
-  const known = heardByListens.get(listens)
-  if (known) return known
-
   const sources = new Set(listens.flatMap((spec) => spec.sources?.() ?? []))
   const handlers = new Map<DomEvent, Source>()
   const pages: Source[] = []
@@ -25,13 +20,9 @@ export const heardFrom = (listens: readonly InputSpec[]): Heard => {
     if (source.event) handlers.set(source.event, source)
     if (source.page) pages.push(source)
   }
-  const heard = { events: [...handlers.keys(), ...ALWAYS], handlers, pages }
-  heardByListens.set(listens, heard)
 
-  return heard
+  return { events: [...handlers.keys(), ...ALWAYS], handlers, pages }
 }
-
-export const eventsFor = (listens: readonly InputSpec[]) => heardFrom(listens).events
 
 export const spins = (listens: readonly InputSpec[]) => listens.some((spec) => spec.type === 'pointer' && spec.name === 'spin')
 

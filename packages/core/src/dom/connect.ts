@@ -6,7 +6,7 @@ import { Action, Answer, FocusActionOptions, targets } from '../step'
 import { Dispatched, WidgetInstance } from '../widget'
 import { checkUnpainted } from '../widget/verify'
 import { consumed, Context, DomEvent, receivers } from './context'
-import { heardFrom, same } from './sources'
+import { same } from './sources'
 
 export interface Bound<Key> {
   readonly element: Element
@@ -110,7 +110,7 @@ const INTERACTIVE = 'a[href], button, input, select, textarea, [contenteditable]
 export const connect = <WidgetShape extends AnyShape>(instance: WidgetInstance<WidgetShape>, elements: Elements<KeyOf<WidgetShape>>, environment: ConnectionEnvironment = {}): Connection<KeyOf<WidgetShape>> => {
   type Key = KeyOf<WidgetShape>
 
-  const heard = heardFrom(instance.listens)
+  const heard = instance.heard
   const deferred: (() => Input<Key> | undefined)[] = []
   const timers = new Map<string, { handle: ReturnType<typeof setTimeout> | undefined; startedAt: number; remaining: number }>()
   const stopTimer = (name: string) => {
