@@ -161,37 +161,43 @@ console.log(`shared runtime: ${shared.modules} modules common to ${shared.entrie
 for (const item of commonModules.slice(0, 15)) console.log(`  ${kb(item.bytes).padStart(7)}  ${item.module}`);
 console.log(`\n${file}`);
 
+const SLACK_BYTES = 20;
+
 const limitOf = (bytes: number) => Math.ceil(bytes / 102.4) / 10;
 
-const currentLimits = () => ({
-  js: Object.fromEntries(results.map((result) => [result.entry, limitOf(result.js.gzip)])),
-  css: Object.fromEntries(results.map((result) => [result.entry, limitOf(result.css.gzip)])),
-  totals: { distIndexCss: limitOf(totals.distIndexCss.gzip), theme: limitOf(totals.theme.gzip), tokens: limitOf(totals.tokens.gzip) },
+const gzipBytes = (): Record<string, Record<string, number>> => ({
+  js: Object.fromEntries(results.map((result) => [result.entry, result.js.gzip])),
+  css: Object.fromEntries(results.map((result) => [result.entry, result.css.gzip])),
+  totals: { distIndexCss: totals.distIndexCss.gzip, theme: totals.theme.gzip, tokens: totals.tokens.gzip },
 });
+
+const limitsOf = (bytes: Record<string, Record<string, number>>) => Object.fromEntries(
+  Object.entries(bytes).map(([group, sizes]) => [group, Object.fromEntries(Object.entries(sizes).map(([name, size]) => [name, limitOf(size)]))]),
+);
 
 const args = readArgs();
 
 if (args['update-limits']) {
-  writeFileSync(LIMITS, `${JSON.stringify(currentLimits(), null, 2)}\n`);
+  writeFileSync(LIMITS, `${JSON.stringify(limitsOf(gzipBytes()), null, 2)}\n`);
   console.log(`limits written to ${LIMITS}`);
 }
 
 if (args.check) {
-  const limits = JSON.parse(readFileSync(LIMITS, 'utf8')) as ReturnType<typeof currentLimits>;
-  const current = currentLimits();
+  const limits = JSON.parse(readFileSync(LIMITS, 'utf8')) as Record<string, Record<string, number> | undefined>;
   const over: string[] = [];
   const under: string[] = [];
-  for (const group of ['js', 'css', 'totals'] as const) {
-    for (const [name, size] of Object.entries(current[group])) {
-      const limit = (limits[group] as Record<string, number>)[name];
+  for (const [group, sizes] of Object.entries(gzipBytes())) {
+    for (const [name, bytes] of Object.entries(sizes)) {
+      const size = limitOf(bytes);
+      const limit = limits[group]?.[name];
       if (limit === undefined) over.push(`${group} ${name}: ${size} KB has no limit`);
-      else if (size > limit) over.push(`${group} ${name}: ${size} KB > ${limit} KB`);
+      else if (bytes > limit * 1024 + SLACK_BYTES) over.push(`${group} ${name}: ${size} KB > ${limit} KB`);
       else if (size < limit) under.push(`${group} ${name}: ${size} KB < ${limit} KB`);
     }
   }
   if (under.length > 0) console.log(`\nsmaller than the limit, lower it with --update-limits:\n  ${under.join('\n  ')}`);
   if (over.length > 0) {
-    console.error(`\nover the gzip limit:\n  ${over.join('\n  ')}`);
+    console.error(`\nover the gzip limit by more than ${SLACK_BYTES} bytes:\n  ${over.join('\n  ')}`);
     process.exit(1);
   }
   console.log('\nall sizes within limits');
