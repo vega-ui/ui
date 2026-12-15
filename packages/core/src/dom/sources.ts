@@ -35,7 +35,7 @@ export const eventsFor = (listens: readonly InputSpec[]) => heardFrom(listens).e
 
 export const spins = (listens: readonly InputSpec[]) => listens.some((spec) => spec.type === 'pointer' && spec.name === 'spin')
 
-const same = (first: InputSpec, second: InputSpec) => first.type === second.type && first.name === second.name
+export const same = (first: InputSpec, second: InputSpec) => first.type === second.type && first.name === second.name
 
 const sharesSource = (first: InputSpec, second: InputSpec) => {
   const theirs = second.sources?.() ?? []

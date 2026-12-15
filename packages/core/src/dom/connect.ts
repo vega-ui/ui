@@ -6,7 +6,7 @@ import { Action, Answer, FocusActionOptions, targets } from '../step'
 import { Dispatched, WidgetInstance } from '../widget'
 import { isVerifying } from '../widget/verify'
 import { consumed, Context, DomEvent, receivers } from './context'
-import { heardFrom } from './sources'
+import { heardFrom, same } from './sources'
 
 export interface Bound<Key> {
   readonly element: Element
@@ -132,7 +132,8 @@ export const connect = <WidgetShape extends AnyShape>(instance: WidgetInstance<W
     if (!running || running.handle === undefined) return
 
     clearTimeout(running.handle)
-    timers.set(name, { handle: undefined, startedAt: running.startedAt, remaining: Math.max(0, running.remaining - (performance.now() - running.startedAt)) })
+    running.handle = undefined
+    running.remaining = Math.max(0, running.remaining - (performance.now() - running.startedAt))
   }
   const resumeTimer = (name: string) => {
     const paused = timers.get(name)
@@ -149,7 +150,7 @@ export const connect = <WidgetShape extends AnyShape>(instance: WidgetInstance<W
   let focusOrigin: HTMLElement | null = null
   let listensToPage = false
 
-  const declares = (spec: InputSpec) => instance.listens.some((declared) => declared.type === spec.type && declared.name === spec.name)
+  const declares = (spec: InputSpec) => instance.listens.some((declared) => same(declared, spec))
 
   const painted = new WeakMap<Element, Partial<Record<ChannelName, Painted>>>()
   let paintedState: unknown
@@ -222,11 +223,9 @@ export const connect = <WidgetShape extends AnyShape>(instance: WidgetInstance<W
     return values
   }
 
-  const run = (action: Action<Key>, waits: boolean) => (action.run as (action: Action<Key>, context: Context<Key>, waits: boolean) => boolean)(action, context, waits)
-
   const attempt = (action: Action<Key>) => {
     try {
-      return run(action, true)
+      return (action.run as (action: Action<Key>, context: Context<Key>, waits: boolean) => boolean)(action, context, true)
     } catch (error) {
       environment.onError?.(error, action)
       return false
@@ -235,11 +234,9 @@ export const connect = <WidgetShape extends AnyShape>(instance: WidgetInstance<W
 
   const known = (action: Action<Key>) => targets(action) && collection.has(instance.state.collection, action.key)
 
-  const stale = ({ action, wasKnown }: Waiting<Key>) => wasKnown && !known(action)
-
   const retry = (waiting: readonly Waiting<Key>[]) => {
     for (const entry of waiting) {
-      if (stale(entry)) continue
+      if (entry.wasKnown && !known(entry.action)) continue
       if (attempt(entry.action)) pending.push(entry)
     }
   }
@@ -324,8 +321,6 @@ export const connect = <WidgetShape extends AnyShape>(instance: WidgetInstance<W
   }
 
   const runDeferred = () => {
-    if (deferred.length === 0) return
-
     const inputs = deferred.splice(0).flatMap((task) => task() ?? [])
     for (const input of inputs) send(input)
   }
@@ -449,8 +444,7 @@ export const connect = <WidgetShape extends AnyShape>(instance: WidgetInstance<W
   const disconnect = () => {
     if (receivers.get(elements) === receive) receivers.delete(elements)
     controller.abort(DISCONNECTED)
-    for (const running of timers.values()) clearTimeout(running.handle)
-    timers.clear()
+    for (const name of timers.keys()) stopTimer(name)
     pending.length = 0
     deferred.length = 0
     unwatchRoots()
@@ -479,5 +473,5 @@ export const connect = <WidgetShape extends AnyShape>(instance: WidgetInstance<W
   listenToPage()
   const unwatchRoots = elements.watchRoots(listenToPage)
 
-  return { events: heard.events, handle, listen, send: (input) => send(input), observe, paint, apply, flush, disconnect }
+  return { events: heard.events, handle, listen, send, observe, paint, apply, flush, disconnect }
 }
