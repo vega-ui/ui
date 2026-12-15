@@ -17,7 +17,6 @@ export interface ElementRegistry<Key, Data = undefined> extends Elements<Key> {
   setItem(key: Key, element: Element | null, data?: Data, output?: Part<unknown, Key>): () => void
   entries(): readonly Entry<Key, Data>[]
   within(container: Element): Key[]
-  readonly version: number
   subscribe(listener: () => void): () => void
 }
 
@@ -34,7 +33,6 @@ export const ROOT = 'root'
 
 export const createElements = <Key, Data = undefined>(): ElementRegistry<Key, Data> => {
   const roots = new Map<string, Element>()
-  let version = 0
   let ordered: readonly Entry<Key, Data>[] | null = []
   const parts = new Map<string, Element>()
   const keyedParts = new Map<string, Map<Key, Element>>()
@@ -46,7 +44,6 @@ export const createElements = <Key, Data = undefined>(): ElementRegistry<Key, Da
   const rootListeners = new Set<() => void>()
 
   const notify = () => {
-    version++
     for (const listener of listeners) listener()
   }
 
@@ -192,10 +189,6 @@ export const createElements = <Key, Data = undefined>(): ElementRegistry<Key, Da
     watchRoots(listener) {
       rootListeners.add(listener)
       return () => rootListeners.delete(listener)
-    },
-
-    get version() {
-      return version
     },
 
     entries() {
