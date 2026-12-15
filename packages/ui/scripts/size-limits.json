@@ -14,6 +14,7 @@
     "./MonthPicker": 21.2,
     "./Combobox": 20.3,
     "./Select": 20.1,
+    "./TokenGroup": 19.8,
     "./ColorField": 19.7,
     "./ColorArea": 19.7,
     "./Tree": 19.5,

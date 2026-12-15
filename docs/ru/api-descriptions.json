@@ -4275,6 +4275,74 @@
     "en": "The value the toggle adds to the value of its ToggleGroup when pressed.",
     "ru": "Значение, которое переключатель при нажатии добавляет в значение своей ToggleGroup."
   },
+  "Token.disabled": {
+    "en": "Prevents selecting and removing the token; the arrow keys skip it.",
+    "ru": "Запрещает выбирать и убирать токен; стрелки его пропускают."
+  },
+  "Token.ref": {
+    "en": "Ref forwarded to the `<li role=\"gridcell\">` element.",
+    "ru": "Ref, передаваемый на элемент `<li role=\"gridcell\">`."
+  },
+  "Token.value": {
+    "en": "The value the token stands for, unique in its TokenGroup.",
+    "ru": "Значение, которое представляет токен, уникальное в его TokenGroup."
+  },
+  "TokenGroup.defaultValue": {
+    "en": "The selected value on mount (uncontrolled).",
+    "ru": "Выбранное значение при монтировании (неконтролируемый режим)."
+  },
+  "TokenGroup.disabled": {
+    "en": "Prevents selecting and removing tokens and removes the group from the tab order.",
+    "ru": "Запрещает выбирать и убирать токены и убирает группу из порядка табуляции."
+  },
+  "TokenGroup.onChangeValue": {
+    "en": "Callback fired when the selection changes.",
+    "ru": "Колбэк, который вызывается при изменении выбора."
+  },
+  "TokenGroup.ref": {
+    "en": "Ref forwarded to the `<div role=\"grid\">` element.",
+    "ru": "Ref, передаваемый на элемент `<div role=\"grid\">`."
+  },
+  "TokenGroup.selection": {
+    "en": "Whether tokens can be selected: one, several or none. Determines the structure of `value`: an array for `'multiple'`.",
+    "ru": "Можно ли выбирать токены: один, несколько или ни одного. Определяет структуру `value`: массив для `'multiple'`."
+  },
+  "TokenGroup.size": {
+    "en": "Size of the tokens.",
+    "ru": "Размер токенов."
+  },
+  "TokenGroup.value": {
+    "en": "The selected value (controlled). `null` clears a single selection.",
+    "ru": "Выбранное значение (контролируемый режим). `null` снимает одиночный выбор."
+  },
+  "TokenList.ref": {
+    "en": "Ref forwarded to the `<ul role=\"row\">` element.",
+    "ru": "Ref, передаваемый на элемент `<ul role=\"row\">`."
+  },
+  "TokenRemove.aria-label": {
+    "en": "Defines a string value that labels the current element.",
+    "ru": "Задаёт строку, которая служит подписью текущего элемента."
+  },
+  "TokenRemove.asChild": {
+    "en": "When true, renders the button as a child component using `Slot` (e.g., from Radix UI). Enables polymorphic rendering — useful for making the button act as a link or custom tag.",
+    "ru": "Если true, рендерит кнопку как дочерний компонент через `Slot` (например, из Radix UI). Включает полиморфный рендер — полезно, чтобы кнопка работала как ссылка или собственный тег."
+  },
+  "TokenRemove.children": {
+    "en": "Content of the button — text, icon, or any React node.",
+    "ru": "Содержимое кнопки — текст, иконка или любой React-узел."
+  },
+  "TokenRemove.className": {
+    "en": "Optional custom CSS class for the button element. Useful for design system overrides or scoped styles.",
+    "ru": "Необязательный собственный CSS-класс для элемента кнопки. Полезен для переопределений дизайн-системы или локальных стилей."
+  },
+  "TokenRemove.disabled": {
+    "en": "Disables the button when true. Prevents user interaction and applies a visually disabled state. With `asChild` it is set on the child, like any other prop; a link has no `disabled`, so give it `aria-disabled` and no `href` instead.",
+    "ru": "Отключает кнопку при true. Запрещает взаимодействие и применяет визуальное отключённое состояние. С `asChild` ставится на дочерний элемент, как любой другой проп; у ссылки нет `disabled`, поэтому вместо него дайте ей `aria-disabled` и уберите `href`."
+  },
+  "TokenRemove.ref": {
+    "en": "Ref forwarded to the native `<button>` element. Allows direct DOM access for focus management or measuring.",
+    "ru": "Ref, передаваемый на нативный элемент `<button>`. Даёт прямой доступ к DOM для управления фокусом или измерений."
+  },
   "Toolbar.orientation": {
     "en": "Lays the items out in a row or a column; the arrow keys of that axis move the focus between them.",
     "ru": "Выкладывает элементы строкой или столбцом; стрелки этой оси переносят фокус между ними."

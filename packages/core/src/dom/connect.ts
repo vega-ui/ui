@@ -146,6 +146,7 @@ export const connect = <WidgetShape extends AnyShape>(instance: WidgetInstance<W
   const leaves: (() => void)[] = []
   let focusing: Element | null = null
   let focusOrigin: HTMLElement | null = null
+  let focusHolder: { element: Element; key: Key | undefined } | null = null
   let listensToPage = false
 
   const declares = (spec: InputSpec) => instance.listens.some((declared) => same(declared, spec))
@@ -372,6 +373,7 @@ export const connect = <WidgetShape extends AnyShape>(instance: WidgetInstance<W
 
   const focusin = (event: FocusEvent) => {
     if (!accepts(event)) return false
+    if (event.target instanceof Element) focusHolder = { element: event.target, key: keyAt(event.target) }
     if (event.target === focusing) {
       instance.observe(observed(true))
       return false
@@ -391,6 +393,11 @@ export const connect = <WidgetShape extends AnyShape>(instance: WidgetInstance<W
 
   const focusout = (event: FocusEvent) => {
     if (seen.has(event) || !isOwn(event.target) || isOwn(event.relatedTarget)) return false
+
+    const holder = focusHolder
+    queueMicrotask(() => {
+      if (focusHolder === holder && holder?.element.isConnected) focusHolder = null
+    })
 
     pending.length = 0
     for (const leave of leaves) leave()
@@ -423,6 +430,8 @@ export const connect = <WidgetShape extends AnyShape>(instance: WidgetInstance<W
     unwatchRoots()
     attributeChanges?.disconnect()
     unwatchAttributes()
+    removals?.disconnect()
+    unwatchRemovals()
   }
 
   const observe = () => instance.observe(observed())
@@ -438,6 +447,26 @@ export const connect = <WidgetShape extends AnyShape>(instance: WidgetInstance<W
   }
   watchAttributes()
   const unwatchAttributes = elements.watchRoots(watchAttributes)
+
+  const checkLost = () => {
+    if (!focusHolder || focusHolder.element.isConnected) return
+
+    const { key } = focusHolder
+    focusHolder = null
+    const active = document.activeElement
+    if (active && active !== document.body) return
+
+    send(createInput(focus.lost, { key }))
+  }
+  const removals = !declares(focus.lost) || typeof MutationObserver === 'undefined' ? null : new MutationObserver(checkLost)
+  const watchRemovals = () => {
+    if (!removals) return
+
+    removals.disconnect()
+    for (const root of elements.roots()) removals.observe(root, { childList: true, subtree: true })
+  }
+  watchRemovals()
+  const unwatchRemovals = elements.watchRoots(watchRemovals)
 
   const receive = (input: Input) => void send(input as Input<Key>)
   receivers.set(elements, receive)

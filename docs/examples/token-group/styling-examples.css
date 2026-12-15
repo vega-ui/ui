@@ -1,0 +1,16 @@
+.outlinedTokens [role='gridcell'] {
+  --token-background-color: transparent;
+  --token-background-color-hover: var(--fills-tertiary);
+  --token-background-color-active: var(--fills-secondary);
+
+  box-shadow: inset 0 0 0 1px var(--separator-opaque);
+}
+
+.outlinedTokens [role='gridcell'][data-selected] {
+  --token-color: var(--label-primary);
+  --token-background-color: var(--fills-secondary);
+  --token-background-color-hover: var(--fills-secondary-hover);
+  --token-background-color-active: var(--fills-secondary-active);
+
+  box-shadow: inset 0 0 0 2px var(--label-primary);
+}

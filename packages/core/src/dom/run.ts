@@ -6,7 +6,7 @@ import type { Action } from '../step'
 import { consumed, Context, receivers } from './context'
 import { registriesOf } from './elements'
 import { isTextField, writeValue } from './fields'
-import { focusableAt } from './focusables'
+import { focusableAt, tabbableBefore } from './focusables'
 import { glidesOf, holdModal, pressOf, releaseScroll } from './handlers'
 import { isComposing, keyInput } from './keys'
 import { readMeasure, scrollOf } from './measure'
@@ -122,6 +122,13 @@ export const runFocusPart = (action: Of<'focusPart'>, context: Context, waits: b
   const element = context.elements.part(action.part)
   if (!element) return waits
   context.focus(element as HTMLElement, action.options)
+  return false
+}
+
+export const runFocusBefore = (action: Of<'focusBefore'>, context: Context) => {
+  const element = context.elements.part(action.part)
+  const target = element ? tabbableBefore(element) : undefined
+  if (target) context.focus(target)
   return false
 }
 

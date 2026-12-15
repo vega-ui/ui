@@ -2,7 +2,7 @@
 
 ## Overview
 
-`Listbox` has no variables of its own. The list is a plain scrolling surface styled with global tokens, and its rows are [Option](../option/) elements styled with the `--option-*` variables. Height, width and border are ordinary CSS on the list.
+`Listbox` has two variables of its own, for its radius and the gap between options. The list is a plain scrolling surface styled with global tokens, and its rows are [Option](../option/) elements styled with the `--option-*` variables. Height, width and border are ordinary CSS on the list.
 
 ## Public CSS Variables
 
@@ -17,10 +17,18 @@ These variables belong to the option rows that `ListboxOption` renders.
 | `--option-background-color-hover` | `ListboxOption` | Background on hover and for the active option |
 | `--option-background-color-active` | `ListboxOption` | Background while pressed |
 
-The list itself reads global tokens:
+The list has its own:
+
+| Variable | Used By | Purpose |
+| --- | --- | --- |
+| `--listbox-size` | `Listbox` | Base for the list radius, set by `size` |
+| `--listbox-gap` | `Listbox` | Gap between options, `--spacing-2` by default; joined selected rows fill it |
+
+And reads global tokens:
 
 | Token | Used By | Purpose |
 | --- | --- | --- |
+| `--br-ratio` | `Listbox` | Share of `--listbox-size` in the list radius |
 | `--surface-secondary` | `Listbox` | List background |
 | `--focus-color` | `Listbox` | Focus ring of the list |
 
@@ -28,11 +36,11 @@ The list itself reads global tokens:
 
 ### Listbox
 
-Defined in `packages/ui/src/Listbox/style.module.css`. The list is a flex column with `padding: var(--spacing-4)`, `gap: var(--spacing-3)`, `border-radius: var(--spacing-8)` and `overflow: auto`. It has no border and no height limit: it grows with its options until you set `height` or `max-height`, then scrolls.
+Defined in `packages/ui/src/Listbox/style.module.css`. The list is a flex column with `padding: var(--spacing-3)`, `gap: var(--listbox-gap)` and `overflow: auto`, like the list of `Select`. Its radius is the radius of its options plus that padding, `--listbox-size` times `--br-ratio` plus `--spacing-3`, so its corners follow theirs, and `size` sets `--listbox-size` through `data-size`. Set `--listbox-gap` rather than `gap` to space the options, so joined selected rows fill the gap. It has no border and no height limit: it grows with its options until you set `height` or `max-height`, then scrolls.
 
 ### ListboxGroup
 
-A flex column with the same `gap: var(--spacing-3)` as the list, so grouped and ungrouped options keep one rhythm. It has no surface and no heading style; style your heading yourself.
+A flex column that inherits the gap of the list, so grouped and ungrouped options keep one rhythm. It has no surface and no heading style; style your heading yourself.
 
 ### ListboxOption
 

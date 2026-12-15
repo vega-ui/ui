@@ -83,6 +83,8 @@ The icon rotates on open state and inherits its color from this variable.
 - `--select-listbox-br-ratio`
 - shared `--select-size` and `--select-br-ratio`
 
+It has `padding: var(--spacing-3)` and `gap: var(--spacing-2)`, so a hovered option stays apart from the selected one. Its radius is the radius of its options plus that padding, `--select-size` times the ratio plus `--spacing-3`, so its corners follow theirs.
+
 It also depends on global surface tokens. The list is glass, `--surface-floating-base` kept at `--surface-floating-veil` over the content beneath, with the blur of `--surface-floating-backdrop`; see [floating surfaces](../../styling/themes.md#floating-surfaces):
 
 - `--surface-floating-base`

@@ -1,5 +1,5 @@
 import { InputSpec, Payload } from '../input'
-import { runAnimateHeight, runAnimateScroll, runAwaitAnimations, runAwaitAnimationsAt, runCancelTimer, runClaimPointer, runClick, runClickPart, runCloseDialog, runCommit, runEmit, runFlushStyles, runFocus, runFocusInside, runFocusPart, runHidePopover, runMeasure, runPauseTimer, runRequestClose, runRestoreFocus, runResumeTimer, runReveal, runScrollTo, runScrub, runScrubWithScroll, runSelectValues, runSend, runSendAt, runSendUp, runSetFiles, runSetText, runShowModal, runShowPopover, runStopScrub, runTimer, runUnwatchKeys, runWatchKeys } from '../dom/run'
+import { runAnimateHeight, runAnimateScroll, runAwaitAnimations, runAwaitAnimationsAt, runCancelTimer, runClaimPointer, runClick, runClickPart, runCloseDialog, runCommit, runEmit, runFlushStyles, runFocus, runFocusBefore, runFocusInside, runFocusPart, runHidePopover, runMeasure, runPauseTimer, runRequestClose, runRestoreFocus, runResumeTimer, runReveal, runScrollTo, runScrub, runScrubWithScroll, runSelectValues, runSend, runSendAt, runSendUp, runSetFiles, runSetText, runShowModal, runShowPopover, runStopScrub, runTimer, runUnwatchKeys, runWatchKeys } from '../dom/run'
 import type { Action, FocusActionOptions, FocusInsideAt, MeasureRequest, Scrub, ScrollScrub } from './actions'
 
 export const focus = <Key>(key: Key, options?: FocusActionOptions): Action<Key, never> => (options ? { type: 'focus', key, options, run: runFocus } : { type: 'focus', key, run: runFocus })
@@ -7,6 +7,8 @@ export const focus = <Key>(key: Key, options?: FocusActionOptions): Action<Key, 
 export const focusInside = <Key>(key: Key, at: FocusInsideAt): Action<Key, never> => ({ type: 'focusInside', key, at, run: runFocusInside })
 
 export const focusPart = <PartName extends string>(part: PartName, options?: FocusActionOptions): Action<never, PartName> => (options ? { type: 'focusPart', part, options, run: runFocusPart } : { type: 'focusPart', part, run: runFocusPart })
+
+export const focusBefore = <PartName extends string>(part: PartName): Action<never, PartName> => ({ type: 'focusBefore', part, run: runFocusBefore })
 
 export const restoreFocus = (): Action<never, never> => ({ type: 'restoreFocus', run: runRestoreFocus })
 

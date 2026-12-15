@@ -87,7 +87,7 @@ export const Listbox = <Value extends string | number, Multiple extends boolean 
 
   return (
     <ListboxProvider handle={handle} size={size} disabled={disabled} multiple={multiple ?? false}>
-      <div ref={rootRef} className={csx(styles.listbox, className)} {...handle.listen(attrs, props)}>
+      <div ref={rootRef} className={csx(styles.listbox, className)} data-size={size} {...handle.listen(attrs, props)}>
         {children}
       </div>
     </ListboxProvider>

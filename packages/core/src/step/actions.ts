@@ -35,6 +35,7 @@ export type Action<Key = unknown, PartName extends string = string> = Runs & (
   | { readonly type: 'focus'; readonly key: Key; readonly options?: FocusActionOptions }
   | { readonly type: 'focusInside'; readonly key: Key; readonly at: FocusInsideAt }
   | { readonly type: 'focusPart'; readonly part: PartName; readonly options?: FocusActionOptions }
+  | { readonly type: 'focusBefore'; readonly part: PartName }
   | { readonly type: 'restoreFocus' }
   | { readonly type: 'reveal'; readonly key: Key }
   | { readonly type: 'click'; readonly key: Key }
