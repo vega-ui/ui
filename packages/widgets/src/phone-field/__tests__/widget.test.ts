@@ -138,9 +138,15 @@ describe('Edge Cases', () => {
     expect(onChangeCountry.mock.calls).toEqual([['US']])
   })
 
-  it('cuts a number too long for its country, strict or loose', () => {
+  it('cuts a number too long for its country to the same text whether it is typed, pasted or set, strict or loose', () => {
     expect(typeInto(simulatePhone({ defaultCountry: 'US' }), '20155501239999').state.text).toBe('+1 201 555-0123')
     expect(typeInto(simulatePhone({ defaultCountry: 'US', strict: false }), '+120155501239999').state.text).toBe('+1 201 555-0123')
+
+    const pasted = simulatePhone({ defaultCountry: 'US' })
+    pasted.send(text.edit, { field: { value: pasted.state.text, selection: [3, 3] }, edit: { type: 'insertFromPaste', data: '20155501239' } })
+    expect(pasted.state.text).toBe('+1 201 555-0123')
+
+    expect(simulatePhone({ defaultCountry: 'US', defaultValue: '+120155501239' }).state.text).toBe('+1 201 555-0123')
   })
 
   it('shifts the digits after a deleted one', () => {

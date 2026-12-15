@@ -84,13 +84,17 @@ const prefixed = (prefix: string, field: TextState, initial: TextState): TextSta
 
 const isTooLong = (numbering: PhoneNumbering, text: string) => numbering.getLength(text) === 'long'
 
+const withinLength = (numbering: PhoneNumbering, text: string) => {
+  let value = text
+  while (isTooLong(numbering, value)) value = value.slice(0, -1)
+
+  return value
+}
+
 const cut = (numbering: PhoneNumbering, field: TextState): TextState => {
   if (field.value.length <= MIN_LENGTH) return field
 
-  let value = field.value
-  while (isTooLong(numbering, value)) value = value.slice(0, -1)
-
-  return { value, selection: field.selection }
+  return { value: withinLength(numbering, field.value), selection: field.selection }
 }
 
 /**
@@ -118,7 +122,7 @@ export const phoneRules = ({ numbering, country, callingCode, strict }: PhoneMas
   return {
     mask: ({ value }) => {
       const typed = strictCode && !value.startsWith('+') ? prefix + value : value
-      const template = templateOf(numbering, typed)
+      const template = templateOf(numbering, withinLength(numbering, typed))
       const digits = digitsOf(typed)
       const keeps = template.length < remembered.template.length && digits > remembered.digits
       if (!keeps) remembered.template = template
