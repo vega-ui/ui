@@ -84,11 +84,6 @@
     "./Separator": 0.3,
     "./TextArea": 0.3
   },
-  "pages": {
-    "people js": 24.7,
-    "settings js": 62.2,
-    "signup js": 21.3
-  },
   "totals": {
     "runtime": 7.4,
     "distIndexCss": 18.3,

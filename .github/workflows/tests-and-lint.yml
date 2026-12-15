@@ -91,7 +91,7 @@ jobs:
       - name: Check Bundle Size
         run: |
           pnpm turbo run build --filter=@vega-ui/react...
-          pnpm --filter @vega-ui/perf size --check
+          pnpm --filter @vega-ui/react size --check
 
       - name: Run Unit Tests
         run: pnpm turbo run test --filter=@vega-ui/utils --filter=@vega-ui/i18n --filter=@vega-ui/widgets

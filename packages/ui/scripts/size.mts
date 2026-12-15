@@ -3,17 +3,13 @@ import { existsSync, readdirSync, readFileSync, statSync, writeFileSync } from '
 import path from 'node:path';
 import { brotliCompressSync, constants, gzipSync } from 'node:zlib';
 import { build, transform, type Metafile, type Plugin } from 'esbuild';
-const ROOT = path.resolve(import.meta.dirname, '..');
-const REPO = path.resolve(ROOT, '../..');
+const UI = path.resolve(import.meta.dirname, '..');
+const REPO = path.resolve(UI, '../..');
 const PACKAGES = path.join(REPO, 'packages');
-const UI = path.join(PACKAGES, 'ui');
 const DIST = path.join(UI, 'dist');
 const BUILT_PACKAGES = ['ui', 'core', 'widgets', 'utils', 'hooks', 'i18n'];
 const INTERACTIVE = [`${path.sep}packages${path.sep}core${path.sep}`, `${path.sep}packages${path.sep}widgets${path.sep}`];
-const LIMITS = path.join(ROOT, 'limits.json');
-const PAGES = path.join(ROOT, 'pages');
-const LIBRARY = '@vega-ui/react';
-const NAMED_IMPORTS = /import\s*\{([^}]*)\}\s*from\s*'([^']+)'/g;
+const LIMITS = path.join(import.meta.dirname, 'size-limits.json');
 
 interface Sizes { min: number, gzip: number, brotli: number }
 
@@ -170,32 +166,6 @@ const runtimeSource = runtimeFiles
   .join('\n');
 const runtime = sizesOf((await bundle(runtimeSource)).code);
 
-const libraryNamesOf = (file: string, visited = new Set<string>()): Set<string> => {
-  const names = new Set<string>();
-  if (visited.has(file) || !existsSync(file)) return names;
-  visited.add(file);
-
-  for (const [, list, source] of readFileSync(file, 'utf8').matchAll(NAMED_IMPORTS)) {
-    if (source.startsWith('.')) {
-      for (const name of libraryNamesOf(path.resolve(path.dirname(file), source), visited)) names.add(name);
-      continue;
-    }
-    if (source !== LIBRARY) continue;
-    for (const specifier of list.split(',').map((item) => item.trim())) {
-      if (specifier === '' || specifier.startsWith('type ')) continue;
-      names.add(specifier.split(/\s+as\s+/)[0]);
-    }
-  }
-  return names;
-};
-
-const pages: { page: string, js: Sizes }[] = [];
-for (const page of readdirSync(PAGES).filter((name) => existsSync(path.join(PAGES, name, 'page.tsx')))) {
-  const names = [...libraryNamesOf(path.join(PAGES, page, 'page.tsx'))];
-  const { code } = await bundle(`export { ${names.join(', ')} } from ${JSON.stringify(path.join(DIST, 'index.js'))};`);
-  pages.push({ page, js: sizesOf(code) });
-}
-
 const totals = {
   distIndexCss: sizesOf(indexCss),
   theme: sizesOf(await minifiedCss(cssFilesIn(path.join(PACKAGES, 'theme/src')))),
@@ -215,9 +185,6 @@ for (const [name, sizes] of Object.entries(totals)) console.log(row([name, kb(si
 console.log('');
 console.log(`shared runtime: ${shared.modules} modules common to ${shared.entries} interactive entries, ${kb(runtime.min)} KB min, ${kb(runtime.gzip)} KB gz`);
 for (const item of commonModules.slice(0, 15)) console.log(`  ${kb(item.bytes).padStart(7)}  ${item.module}`);
-console.log('');
-console.log(row(['page', 'js gz']));
-for (const { page, js } of pages) console.log(row([page, kb(js.gzip)]));
 
 const GROWTH_SHARE = 0.1;
 const GROWTH_KB = 1;
@@ -226,7 +193,6 @@ const limitOf = (bytes: number) => Math.ceil(bytes / 102.4) / 10;
 
 const gzipBytes = (): Record<string, Record<string, number>> => ({
   js: Object.fromEntries(results.map((result) => [result.entry, result.js.gzip])),
-  pages: Object.fromEntries(pages.map(({ page, js }) => [`${page} js`, js.gzip])),
   totals: { runtime: runtime.gzip, distIndexCss: totals.distIndexCss.gzip, theme: totals.theme.gzip, tokens: totals.tokens.gzip },
 });
 

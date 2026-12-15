@@ -282,6 +282,9 @@ importers:
       '@vitejs/plugin-react':
         specifier: ^4.3.4
         version: 4.7.0(vite@6.4.1(@types/node@22.19.5))
+      esbuild:
+        specifier: 0.25.12
+        version: 0.25.12
       react:
         specifier: ^19.0.0
         version: 19.2.3
@@ -341,25 +344,6 @@ importers:
       vite-tsconfig-paths:
         specifier: ^6.0.5
         version: 6.0.5(typescript@5.8.2)(vite@6.4.1(@types/node@22.19.5))
-
-  tools/perf:
-    dependencies:
-      '@vega-ui/react':
-        specifier: workspace:*
-        version: link:../../packages/ui
-      react:
-        specifier: ^19.0.0
-        version: 19.2.3
-    devDependencies:
-      '@types/react':
-        specifier: ^19.0.10
-        version: 19.2.8
-      esbuild:
-        specifier: 0.25.12
-        version: 0.25.12
-      vite:
-        specifier: ^6.3.5
-        version: 6.4.1(@types/node@22.19.5)
 
 packages:
 
