@@ -12,6 +12,7 @@ export interface Bound<Key> {
   readonly element: Element
   readonly key: Key | undefined
   readonly output: Part<unknown, Key>
+  readonly data?: unknown
 }
 
 export interface Elements<Key> {
@@ -80,6 +81,10 @@ const writeProperty = (element: Element, name: string, value: unknown) => {
   Reflect.set(element, name, value)
 }
 
+const setAttribute = (element: Element, name: string, value: string) => {
+  if (element.getAttribute(name) !== value) element.setAttribute(name, value)
+}
+
 const writeLive = (element: Element, name: string, value: unknown) => {
   const { style } = element as HTMLElement
 
@@ -90,12 +95,12 @@ const writeLive = (element: Element, name: string, value: unknown) => {
   }
 
   if (name.startsWith('aria-') && typeof value === 'boolean') {
-    element.setAttribute(name, String(value))
+    setAttribute(element, name, String(value))
     return
   }
 
   if (value === undefined || value === false) element.removeAttribute(name)
-  else element.setAttribute(name, value === true ? '' : String(value))
+  else setAttribute(element, name, value === true ? '' : String(value))
 }
 
 const WRITERS: Record<ChannelName, (element: Element, name: string, value: unknown) => void> = { props: writeProperty, live: writeLive }
@@ -249,14 +254,14 @@ export const connect = <WidgetShape extends AnyShape>(instance: WidgetInstance<W
     if (pending.length > 0) queueMicrotask(flush)
   }
 
-  const paintBound = ({ element, key, output }: Bound<Key>) => {
+  const paintBound = ({ element, key, output, data }: Bound<Key>) => {
     for (const channel of CHANNELS) {
       const definition = output[channel]
       if (!definition) continue
 
       const previous = painted.get(element)?.[channel]
       try {
-        const selected = definition.select(instance.state, key as Key)
+        const selected = definition.select(instance.state, key as Key, data)
         if (previous && sameSelection(previous.selected, selected)) continue
 
         const values: Readonly<Record<string, unknown>> = definition.render(selected)
@@ -274,13 +279,13 @@ export const connect = <WidgetShape extends AnyShape>(instance: WidgetInstance<W
     }
   }
 
-  const verifyUnpainted = ({ element, key, output }: Bound<Key>) => {
+  const verifyUnpainted = ({ element, key, output, data }: Bound<Key>) => {
     for (const channel of CHANNELS) {
       const previous = painted.get(element)?.[channel]
       const definition = output[channel]
       if (!previous || !definition) continue
 
-      if (!sameSelection(previous.selected, definition.select(instance.state, key as Key))) throw new Error(`The ${channel} output for "${String(key)}" changed without a notification: the part's watch misses what it selects`)
+      if (!sameSelection(previous.selected, definition.select(instance.state, key as Key, data))) throw new Error(`The ${channel} output for "${String(key)}" changed without a notification: the part's watch misses what it selects`)
     }
   }
 

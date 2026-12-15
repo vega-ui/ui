@@ -122,8 +122,8 @@ export const optionPart: Part<ListboxState, string, ListboxOptionData> = {
     'aria-disabled': disabled || undefined,
   }),
   live: {
-    select: (state, key) => [state.active === key],
-    render: ([active]) => ({ 'data-active': active === true || undefined }),
+    select: (state, key, data = optionDataOf(state, key)) => [state.active === key, isSelected(state, key, data)],
+    render: ([active, selected]) => ({ 'data-active': active === true || undefined, 'aria-selected': selected === true }),
   },
   watch: [
     watch.key((state: ListboxState) => state.active),

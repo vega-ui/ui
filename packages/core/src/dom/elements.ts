@@ -117,8 +117,8 @@ export const createElements = <Key, Data = undefined>(): ElementRegistry<Key, Da
     observeRoots()
   }
 
-  const bind = (element: Element, key: Key | undefined, output: Part<unknown, Key> | undefined) => {
-    if (output) bindings.set(element, { element, key, output })
+  const bind = (element: Element, key: Key | undefined, output: Part<unknown, Key> | undefined, data?: Data) => {
+    if (output) bindings.set(element, { element, key, output, data })
   }
 
   const remove = (key: Key) => {
@@ -245,7 +245,7 @@ export const createElements = <Key, Data = undefined>(): ElementRegistry<Key, Da
         startObserving()
         items.set(key, { key, element, data: data as Data })
         keys.set(element, key)
-        bind(element, key, output)
+        bind(element, key, output, data)
       }
 
       changed()

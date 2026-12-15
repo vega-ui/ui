@@ -38,8 +38,8 @@ export const watch = {
 export interface Part<State, Key, Data = unknown> {
   select(state: State, key: Key, data?: Data): readonly unknown[]
   render(selected: readonly unknown[]): Attrs
-  readonly props?: Channel<State, Key, Properties>
-  readonly live?: Channel<State, Key, LiveValues>
+  readonly props?: Channel<State, Key, Properties, Data>
+  readonly live?: Channel<State, Key, LiveValues, Data>
   readonly watch?: readonly Watch<State, Key>[]
 }
 

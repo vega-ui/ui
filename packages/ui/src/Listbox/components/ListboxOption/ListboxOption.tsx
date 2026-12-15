@@ -2,7 +2,6 @@
 
 import { useCallback, useId } from 'react';
 import { useMergeRefs } from '@vega-ui/hooks';
-import { useOutput } from '../../../internals/widget';
 import { Option, OptionProps } from '../../../Option';
 import { useListboxGroupContext, useListboxInternalContext } from '../../contexts'
 import { optionPart } from '@vega-ui/widgets/listbox';
@@ -36,7 +35,7 @@ export const ListboxOption = <Value extends string | number>({
     (element: HTMLElement | null) => handle.elements.setItem(key, element, element ? { value, disabled: optionDisabled, label: label ?? element.textContent ?? '' } : undefined, option),
     [handle, key, value, optionDisabled, label, option],
   )
-  const attrs = useOutput(handle, option, key, { value, disabled: optionDisabled })
+  const attrs = handle.instance.render(option, key, { value, disabled: optionDisabled })
   const optionRef = useMergeRefs([register, ref])
 
   return <Option size={size ?? listSize} disabled={optionDisabled} ref={optionRef} {...handle.merge(attrs, props)} />

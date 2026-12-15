@@ -230,7 +230,10 @@ const whileShown = listening<ComboboxSnapshot>([key.with(nav.backward, mod.alt),
 const comboboxOptionPart: Part<ListboxState, string, ListboxOptionData> = {
   select: (state, key, data = optionDataOf(state, key)) => [idOf(state, 'option', key), state.active === null ? isSelected(state, key, data) : state.active === key, data?.disabled === true],
   render: optionPart.render,
-  live: optionPart.live,
+  live: {
+    select: (state, key, data = optionDataOf(state, key)) => [state.active === key, state.active === null ? isSelected(state, key, data) : state.active === key],
+    render: optionPart.live!.render,
+  },
 }
 
 export const comboboxWidget = defineWidget({
