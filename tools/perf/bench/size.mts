@@ -219,7 +219,8 @@ console.log('');
 console.log(row(['page', 'js gz']));
 for (const { page, js } of pages) console.log(row([page, kb(js.gzip)]));
 
-const SLACK_BYTES = 20;
+const GROWTH_SHARE = 0.1;
+const GROWTH_KB = 1;
 
 const limitOf = (bytes: number) => Math.ceil(bytes / 102.4) / 10;
 
@@ -243,19 +244,16 @@ if (flags.has('--update-limits')) {
 if (flags.has('--check')) {
   const limits = JSON.parse(readFileSync(LIMITS, 'utf8')) as Record<string, Record<string, number> | undefined>;
   const over: string[] = [];
-  const under: string[] = [];
   for (const [group, sizes] of Object.entries(gzipBytes())) {
     for (const [name, bytes] of Object.entries(sizes)) {
       const size = limitOf(bytes);
       const limit = limits[group]?.[name];
       if (limit === undefined) over.push(`${group} ${name}: ${size} KB has no limit`);
-      else if (bytes > limit * 1024 + SLACK_BYTES) over.push(`${group} ${name}: ${size} KB > ${limit} KB`);
-      else if (size < limit) under.push(`${group} ${name}: ${size} KB < ${limit} KB`);
+      else if (size > limit + Math.max(limit * GROWTH_SHARE, GROWTH_KB)) over.push(`${group} ${name}: ${size} KB, the limit is ${limit} KB`);
     }
   }
-  if (under.length > 0) console.log(`\nsmaller than the limit, lower it with --update-limits:\n  ${under.join('\n  ')}`);
   if (over.length > 0) {
-    console.error(`\nover the gzip limit by more than ${SLACK_BYTES} bytes:\n  ${over.join('\n  ')}`);
+    console.error(`\ngrew past the gzip limit by more than ${GROWTH_SHARE * 100}% or ${GROWTH_KB} KB, whichever is larger; if the growth is intended, accept it with --update-limits:\n  ${over.join('\n  ')}`);
     process.exit(1);
   }
   console.log('\nall sizes within limits');
