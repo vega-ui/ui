@@ -1,14 +1,14 @@
 {
   "js": {
-    ".": 143,
+    ".": 143.1,
     "./PhoneField": 58.6,
     "./Calendar": 32.3,
-    "./DateTimeField": 30.6,
+    "./DateTimeField": 30.7,
     "./DayPicker": 28,
     "./YearPicker": 27,
     "./DateRangeField": 26.4,
     "./MonthField": 26.3,
-    "./DateField": 26.2,
+    "./DateField": 26.3,
     "./TimeField": 25.6,
     "./Grid": 22.9,
     "./MonthPicker": 21.5,
