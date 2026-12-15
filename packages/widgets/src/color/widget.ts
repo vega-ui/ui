@@ -157,12 +157,15 @@ export const colorWidget = defineWidget({
 
 const normalized = (color: RGBColor, { alpha, colorSpace }: ColorFormat) => formatColor(convertColor(color, spaceOf(colorSpace)), { alpha })
 
+const FULL_PRECISION: ColorFormat = { alpha: true, colorSpace: 'display-p3' }
+
 /**
- * Whether two texts are the same color in the format of the widget, like
- * `#F00` and `#ff0000`. An empty text, no color, matches only an empty text,
- * and any other text that is not a color matches only the same text.
+ * Whether two texts are the same color in the format of a widget, like
+ * `#F00` and `#ff0000`, or in full precision without a format. An empty
+ * text, no color, matches only an empty text, and any other text that is
+ * not a color matches only the same text.
  */
-export const isSameColorValue = (first: string, second: string, format: ColorFormat) => {
+export const isSameColorValue = (first: string, second: string, format = FULL_PRECISION) => {
   if (first === '' || second === '') return first === second
 
   const firstColor = parseColor(first)
@@ -170,4 +173,15 @@ export const isSameColorValue = (first: string, second: string, format: ColorFor
   if (!firstColor || !secondColor) return first === second
 
   return normalized(firstColor, format) === normalized(secondColor, format)
+}
+
+/**
+ * Whether the color is one of the colors, or the color, compared like
+ * `isSameColorValue`.
+ */
+export const includesColorValue = (colors: string | readonly string[] | undefined, color: string, format?: ColorFormat) => {
+  if (colors === undefined) return false
+  if (typeof colors === 'string') return isSameColorValue(colors, color, format)
+
+  return colors.some((entry) => isSameColorValue(entry, color, format))
 }

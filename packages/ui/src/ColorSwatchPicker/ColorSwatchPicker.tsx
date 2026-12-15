@@ -6,8 +6,7 @@ import { csx } from '@vega-ui/utils';
 import { createInput } from '@vega-ui/core';
 import { useColorPickerContext } from '../ColorPicker/contexts';
 import { ColorSwatchSize } from '../ColorSwatch';
-import { SET_COLOR_VALUE } from '@vega-ui/widgets/color';
-import { isSameSwatchColor } from '@vega-ui/widgets/color-swatch-picker';
+import { isSameColorValue, SET_COLOR_VALUE } from '@vega-ui/widgets/color';
 import { ColorSwatchPickerProvider } from './contexts';
 import { getCheckedColors } from './helpers';
 import style from './style.module.css';
@@ -111,7 +110,7 @@ export const ColorSwatchPicker = <Multiple extends boolean = false>({
     }
 
     const current = Array.isArray(value) ? value : getCheckedColors(rootRef.current)
-    const others = current.filter((entry) => !isSameSwatchColor(entry, color))
+    const others = current.filter((entry) => !isSameColorValue(entry, color))
 
     onChangeValue?.((input.checked ? [...others, color] : others) as Selection<Multiple>)
   })
