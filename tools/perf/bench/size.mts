@@ -3,8 +3,7 @@ import { existsSync, readdirSync, readFileSync, statSync, writeFileSync } from '
 import path from 'node:path';
 import { brotliCompressSync, constants, gzipSync } from 'node:zlib';
 import { build, transform, type Metafile, type Plugin } from 'esbuild';
-import { ROOT, readArgs, withLock, writeResult } from './browser.mts';
-
+const ROOT = path.resolve(import.meta.dirname, '..');
 const REPO = path.resolve(ROOT, '../..');
 const PACKAGES = path.join(REPO, 'packages');
 const UI = path.join(PACKAGES, 'ui');
@@ -52,7 +51,7 @@ const ensureBuilt = async () => {
   if (stale.length === 0) return;
   console.log(`dist is missing or older than src in: ${stale.join(', ')}; running pnpm --filter @vega-ui/react... build`);
   try {
-    await withLock('size-build', async () => execSync('pnpm --filter "@vega-ui/react..." build', { cwd: REPO, stdio: 'inherit' }));
+    execSync('pnpm --filter "@vega-ui/react..." build', { cwd: REPO, stdio: 'inherit' });
   } catch {
     console.error('build failed: run `pnpm --filter "@vega-ui/react..." build` and fix it, then rerun size');
     process.exit(1);
@@ -239,8 +238,6 @@ const totals = {
 
 results.sort((left, right) => right.js.gzip - left.js.gzip);
 
-const file = writeResult('size', { results, totals, shared, runtime, pages });
-
 const row = (cells: (string | number)[]) => cells.map((value, index) => (index === 0 ? String(value).padEnd(24) : String(value).padStart(9))).join(' ');
 console.log(row(['entry', 'js min', 'js gz', 'js br', 'incr gz', 'css gz', 'css br', 'modules']));
 for (const result of results) {
@@ -257,7 +254,6 @@ console.log(row(['page', 'js gz', 'css gz', '+theme', 'entries']));
 for (const { page, entries: pageEntries, js, css } of pages) {
   console.log(row([page, kb(js.gzip), kb(css.gzip), kb(css.gzip + totals.theme.gzip + totals.tokens.gzip), pageEntries.length]));
 }
-console.log(`\n${file}`);
 
 const SLACK_BYTES = 20;
 
@@ -275,14 +271,14 @@ const limitsOf = (bytes: Record<string, Record<string, number>>) => Object.fromE
   Object.entries(bytes).map(([group, sizes]) => [group, Object.fromEntries(Object.entries(sizes).map(([name, size]) => [name, limitOf(size)]))]),
 );
 
-const args = readArgs();
+const flags = new Set(process.argv.slice(2));
 
-if (args['update-limits']) {
+if (flags.has('--update-limits')) {
   writeFileSync(LIMITS, `${JSON.stringify(limitsOf(gzipBytes()), null, 2)}\n`);
   console.log(`limits written to ${LIMITS}`);
 }
 
-if (args.check) {
+if (flags.has('--check')) {
   const limits = JSON.parse(readFileSync(LIMITS, 'utf8')) as Record<string, Record<string, number> | undefined>;
   const over: string[] = [];
   const under: string[] = [];
