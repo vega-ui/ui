@@ -33,9 +33,65 @@
     --checkbox-size: var(--spacing-12);
 }
 
+/* primary/checked | primary/indeterminate */
+
+.checkbox:has(input[type='checkbox']:checked):where([data-variant='primary']),
+.checkbox:has(input[type='checkbox']:indeterminate):where([data-variant='primary']) {
+    --checkbox-background-color: var(--color-primary-500);
+    --checkbox-border-color: var(--color-primary-500);
+    --checkbox-border-color-hover: var(--color-primary-600);
+    --checkbox-border-color-active: var(--color-primary-700);
+    --checkbox-color: var(--color-white);
+}
+
+/* secondary/checked | secondary/indeterminate */
+
+.checkbox:has(input[type='checkbox']:checked):where([data-variant='secondary']),
+.checkbox:has(input[type='checkbox']:indeterminate):where([data-variant='secondary']) {
+    --checkbox-background-color: var(--color-secondary-500);
+    --checkbox-border-color: var(--color-secondary-500);
+    --checkbox-border-color-hover: var(--color-secondary-600);
+    --checkbox-border-color-active: var(--color-secondary-700);
+    --checkbox-color: var(--text-color-inverse);
+}
+
+/* invalid */
+
+.checkbox:has(input[type='checkbox']:is([aria-invalid='true'], :user-invalid)) {
+    --checkbox-border-color: var(--color-error);
+    --checkbox-border-color-hover: var(--color-error);
+    --checkbox-border-color-active: var(--color-error);
+}
+
 /* disabled */
 
 .checkbox:has(input[type='checkbox']:disabled) {
     cursor: not-allowed;
     opacity: var(--disabled-opacity);
+}
+
+/* focus */
+
+.checkbox:has(input[type='checkbox']:focus-visible) {
+    --checkbox-outline: 2px solid var(--focus-color);
+}
+
+/* interactive states */
+
+.checkbox:not(:has(input[type='checkbox']:disabled)):has(input[type='checkbox']:hover) {
+    --checkbox-border-color: var(--checkbox-border-color-hover);
+}
+
+.checkbox:not(:has(input[type='checkbox']:disabled)):has(input[type='checkbox']:active) {
+    --checkbox-border-color: var(--checkbox-border-color-active);
+}
+
+/* indeterminate/checked flags */
+
+.checkbox:has(input[type='checkbox']:indeterminate) {
+    --checkbox-indeterminate: 1;
+}
+
+.checkbox:has(input[type='checkbox']:checked) {
+    --checkbox-checked: 1;
 }

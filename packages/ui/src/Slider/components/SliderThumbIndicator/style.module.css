@@ -27,20 +27,20 @@
     bottom: calc(var(--slider-thumb-position) * 100% - var(--slider-thumb-size) / 2);
 }
 
-[data-slider-thumb] > input:hover:enabled ~ .indicator {
+[data-slider-thumb]:has(> input:hover:enabled) > .indicator {
     --slider-thumb-bw-ratio: 0.25;
     --slider-thumb-border-color: var(--slider-thumb-border-color-hover);
 }
 
-[data-slider-thumb] > input:active:enabled ~ .indicator {
+[data-slider-thumb]:has(> input:active:enabled) > .indicator {
     --slider-thumb-bw-ratio: 0.3;
     --slider-thumb-border-color: var(--slider-thumb-border-color-active);
 }
 
-[data-slider-thumb] > input:focus-visible ~ .indicator {
+[data-slider-thumb]:has(> input:focus-visible) > .indicator {
     outline: 2px solid var(--focus-color);
 }
 
-[data-slider-thumb] > input:disabled ~ .indicator {
+[data-slider-thumb]:has(> input:disabled) > .indicator {
     opacity: var(--disabled-opacity);
 }

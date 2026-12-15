@@ -133,7 +133,7 @@
     "./Avatar": 0.7,
     "./Attachment": 0.6,
     "./Toggle": 1.1,
-    "./CheckboxCard": 1.5,
+    "./CheckboxCard": 1.4,
     "./SegmentedControl": 1.1,
     "./Checkbox": 1,
     "./Pagination": 1.3,

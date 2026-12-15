@@ -14,10 +14,13 @@
     block-size: var(--switch-size);
     inline-size: calc(var(--switch-size) * 2 - var(--switch-padding) * 2);
     padding: var(--switch-padding);
-    position: relative;
-    isolation: isolate;
+    outline: 2px solid transparent;
     cursor: pointer;
     box-sizing: border-box;
+    background-color: var(--switch-background-color);
+    transition:
+        background-color var(--transition-state-delay) ease-in,
+        border-color var(--transition-state-delay) ease-in;
 }
 
 /* sizes */
@@ -34,9 +37,59 @@
     --switch-size: var(--spacing-16);
 }
 
+/* checked indicator position */
+
+.switch:has(input:checked) {
+    --switch-indicator-offset: calc(100% - var(--switch-indicator-width, var(--switch-indicator-size)));
+}
+
+/* primary/checked */
+
+.switch:where([data-variant='primary']):has(input:checked) {
+    --switch-background-color: var(--color-primary-500);
+    --switch-background-color-hover: var(--color-primary-600);
+    --switch-background-color-active: var(--color-primary-700);
+}
+
+/* secondary/checked */
+
+.switch:where([data-variant='secondary']):has(input:checked) {
+    --switch-background-color: var(--color-secondary-500);
+    --switch-background-color-hover: var(--color-secondary-600);
+    --switch-background-color-active: var(--color-secondary-700);
+}
+
 /* disabled */
 
 .switch:has(input:disabled) {
     cursor: not-allowed;
     opacity: var(--disabled-opacity);
+}
+
+/* invalid */
+
+.switch:has(input:is([aria-invalid='true'], :user-invalid)) {
+    outline: 1px solid var(--color-error);
+    outline-offset: -1px;
+}
+
+/* focus */
+
+.switch:has(input:focus-visible) {
+    outline: 2px solid var(--focus-color);
+    outline-offset: 0;
+}
+
+/* interactive states */
+
+.switch:not(:has(input:disabled)):has(input:hover) {
+    background-color: var(--switch-background-color-hover);
+}
+
+.switch:not(:has(input:disabled)):has(input:active) {
+    --switch-indicator-size-ratio: .125;
+    --switch-indicator-transition-delay: .5s;
+    --switch-indicator-width: calc(var(--switch-indicator-size) * (1 + var(--switch-indicator-size-ratio)));
+
+    background-color: var(--switch-background-color-active);
 }
