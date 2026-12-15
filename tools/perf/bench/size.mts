@@ -119,7 +119,7 @@ const indexCss = readFileSync(path.join(DIST, 'index.css'), 'utf8');
 
 const reExport = (file: string) => `export * from ${JSON.stringify(file)};`;
 
-const results: { entry: string, js: Sizes, modules: number, interactive: boolean, increment?: Sizes }[] = [];
+const results: { entry: string, js: Sizes, modules: number, interactive: boolean }[] = [];
 const includedByEntry = new Map<string, Record<string, number>>();
 
 const includedOf = (metafile: Metafile) => {
@@ -170,13 +170,6 @@ const runtimeSource = runtimeFiles
   .join('\n');
 const runtime = sizesOf((await bundle(runtimeSource)).code);
 
-const difference = (whole: Sizes, part: Sizes): Sizes => ({ min: whole.min - part.min, gzip: whole.gzip - part.gzip, brotli: whole.brotli - part.brotli });
-
-for (const result of interactiveResults) {
-  const withRuntime = sizesOf((await bundle(`${runtimeSource}\n${reExport(path.join(DIST, result.entry, 'index.js'))}`)).code);
-  result.increment = difference(withRuntime, runtime);
-}
-
 const libraryNamesOf = (file: string, visited = new Set<string>()): Set<string> => {
   const names = new Set<string>();
   if (visited.has(file) || !existsSync(file)) return names;
@@ -212,15 +205,15 @@ const totals = {
 results.sort((left, right) => right.js.gzip - left.js.gzip);
 
 const row = (cells: (string | number)[]) => cells.map((value, index) => (index === 0 ? String(value).padEnd(24) : String(value).padStart(9))).join(' ');
-console.log(row(['entry', 'js min', 'js gz', 'js br', 'incr gz', 'modules']));
+console.log(row(['entry', 'js min', 'js gz', 'js br', 'modules']));
 for (const result of results) {
-  console.log(row([result.entry, kb(result.js.min), kb(result.js.gzip), kb(result.js.brotli), result.increment ? kb(result.increment.gzip) : '-', result.modules]));
+  console.log(row([result.entry, kb(result.js.min), kb(result.js.gzip), kb(result.js.brotli), result.modules]));
 }
 console.log('');
 console.log(row(['fixed css', 'min', 'gz', 'br']));
 for (const [name, sizes] of Object.entries(totals)) console.log(row([name, kb(sizes.min), kb(sizes.gzip), kb(sizes.brotli)]));
 console.log('');
-console.log(`shared runtime: ${shared.modules} modules common to ${shared.entries} interactive entries, ${kb(runtime.min)} KB min, ${kb(runtime.gzip)} KB gz; incr gz = an entry on top of it`);
+console.log(`shared runtime: ${shared.modules} modules common to ${shared.entries} interactive entries, ${kb(runtime.min)} KB min, ${kb(runtime.gzip)} KB gz`);
 for (const item of commonModules.slice(0, 15)) console.log(`  ${kb(item.bytes).padStart(7)}  ${item.module}`);
 console.log('');
 console.log(row(['page', 'js gz']));
@@ -232,7 +225,6 @@ const limitOf = (bytes: number) => Math.ceil(bytes / 102.4) / 10;
 
 const gzipBytes = (): Record<string, Record<string, number>> => ({
   js: Object.fromEntries(results.map((result) => [result.entry, result.js.gzip])),
-  increment: Object.fromEntries(results.flatMap((result) => (result.increment ? [[result.entry, result.increment.gzip]] : []))),
   pages: Object.fromEntries(pages.map(({ page, js }) => [`${page} js`, js.gzip])),
   totals: { runtime: runtime.gzip, distIndexCss: totals.distIndexCss.gzip, theme: totals.theme.gzip, tokens: totals.tokens.gzip },
 });
