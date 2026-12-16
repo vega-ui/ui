@@ -21,7 +21,7 @@ const meta = {
     MonthPickerRowGroup,
     MonthPickerCell,
   },
-  parameters: { layout: 'centered' },
+  parameters: { layout: 'centered', localeArg: true },
   tags: ['autodocs'],
   argTypes: {
     selection: {

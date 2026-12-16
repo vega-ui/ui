@@ -101,7 +101,7 @@ const meta = {
     MonthFieldCalendar,
     MonthFieldTrigger,
   },
-  parameters: { layout: 'centered' },
+  parameters: { layout: 'centered', localeArg: true },
   tags: ['autodocs'],
   argTypes: {
     size: { control: 'radio', options: ['sm', 'md', 'lg'] },

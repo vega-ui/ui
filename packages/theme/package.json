@@ -23,12 +23,14 @@
   "main": "./dist/index.css",
   "exports": {
     ".": {
+      "types": "./index.d.ts",
       "source": "./src/index.css",
       "default": "./dist/index.css"
     }
   },
   "files": [
-    "dist"
+    "dist",
+    "index.d.ts"
   ],
   "scripts": {
     "build": "esbuild src/index.css --bundle --outfile=dist/index.css"

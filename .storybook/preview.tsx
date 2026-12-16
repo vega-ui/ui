@@ -4,7 +4,7 @@ import { withThemeByClassName } from '@storybook/addon-themes';
 import type { Decorator } from '@storybook/react-vite';
 import { INITIAL_VIEWPORTS } from 'storybook/viewport';
 
-const withDirectionAndLocale: Decorator = (Story, { globals, argTypes, args }) => {
+const withDirectionAndLocale: Decorator = (Story, { globals, parameters, args }) => {
   const { direction, locale } = globals;
 
   document.documentElement.dir = direction;
@@ -12,7 +12,7 @@ const withDirectionAndLocale: Decorator = (Story, { globals, argTypes, args }) =
   if (locale) document.documentElement.lang = locale;
   else document.documentElement.removeAttribute('lang');
 
-  if (!locale || !('locale' in argTypes)) return <Story />;
+  if (!locale || !parameters.localeArg) return <Story />;
 
   return <Story args={{ ...args, locale }} />;
 };

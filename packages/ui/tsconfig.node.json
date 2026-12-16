@@ -10,7 +10,6 @@
     "resolveJsonModule": true,
     /* Bundler mode */
     "moduleResolution": "bundler",
-    "downlevelIteration": true,
     "allowImportingTsExtensions": false,
     "isolatedModules": true,
     "moduleDetection": "force",
