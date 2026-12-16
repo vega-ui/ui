@@ -1,0 +1,1321 @@
+.workspace {
+  --skeleton-radius: var(--radius-2);
+
+  block-size: 100%;
+  container-type: inline-size;
+  overflow: hidden;
+  background: var(--background-color);
+  color: var(--label-primary);
+}
+
+.workspaceMuted {
+  color: var(--label-secondary);
+}
+
+.workspaceNumeric {
+  font-variant-numeric: tabular-nums;
+}
+
+.workspaceTruncate {
+  display: block;
+  min-inline-size: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.workspaceBreak {
+  overflow-wrap: anywhere;
+}
+
+.workspaceDirectional:dir(rtl) {
+  transform: scaleX(-1);
+}
+
+.workspaceVisuallyHidden {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.workspaceStack {
+  display: grid;
+  gap: var(--spacing-1);
+  min-inline-size: 0;
+}
+
+.workspaceActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--spacing-4);
+}
+
+.workspaceSplit {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-6);
+}
+
+.workspaceRound {
+  --skeleton-radius: 50%;
+
+  border-radius: 50%;
+}
+
+.workspaceClose {
+  --button-size: var(--spacing-12);
+  --button-br-ratio: 0.5;
+
+  flex-shrink: 0;
+}
+
+.workspaceDanger {
+  --button-background-color: var(--color-red-accent-500);
+  --button-background-color-hover: var(--color-red-accent-600);
+  --button-background-color-active: var(--color-red-accent-700);
+}
+
+.workspaceDangerText {
+  color: var(--color-error);
+}
+
+.workspaceLogo {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  inline-size: var(--spacing-16);
+  block-size: var(--spacing-16);
+  border-radius: var(--radius-2);
+  background: var(--color-primary-500);
+  color: var(--color-white);
+  font-size: var(--text-label-sm-font-size);
+  font-weight: 600;
+}
+
+.workspaceShell {
+  display: grid;
+  grid-template-columns: 232px minmax(0, 1fr);
+  block-size: 100%;
+}
+
+.workspaceSidebar {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-10);
+  min-block-size: 0;
+  padding: var(--spacing-8) var(--spacing-6) var(--spacing-6);
+  overflow: auto;
+  border-inline-end: 1px solid var(--separator-opaque);
+  background: var(--fills-quaternary);
+}
+
+.workspaceBrand {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-5);
+  min-inline-size: 0;
+  padding-inline: var(--spacing-3);
+}
+
+.workspaceBrandText {
+  display: grid;
+  min-inline-size: 0;
+}
+
+.workspaceNavList {
+  display: grid;
+  gap: var(--spacing-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.workspaceNavItem {
+  inline-size: 100%;
+  justify-content: flex-start;
+  gap: var(--spacing-5);
+  padding-inline: var(--spacing-4);
+  transition: none;
+}
+
+.workspaceNavItem svg {
+  color: var(--label-secondary);
+}
+
+.workspaceNavItem[aria-current='page'] svg {
+  color: var(--color-primary-500);
+}
+
+.workspaceAccount {
+  --button-size: auto;
+
+  inline-size: 100%;
+  justify-content: flex-start;
+  gap: var(--spacing-5);
+  margin-block-start: auto;
+  padding: var(--spacing-3) var(--spacing-4) var(--spacing-3) var(--spacing-3);
+  border-radius: var(--radius-3);
+  text-align: start;
+  transition: none;
+}
+
+.workspaceAccountText {
+  display: grid;
+  flex: 1;
+  min-inline-size: 0;
+}
+
+.workspaceMain {
+  display: flex;
+  flex-direction: column;
+  min-inline-size: 0;
+  min-block-size: 0;
+}
+
+.workspaceTopbar {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: var(--spacing-4);
+  min-block-size: var(--spacing-26);
+  padding-inline: var(--spacing-16);
+  border-block-end: 1px solid var(--separator-opaque);
+}
+
+.workspaceMenuButton {
+  display: none;
+}
+
+.workspaceTrail {
+  min-inline-size: 0;
+}
+
+.workspaceTrail ol {
+  flex-wrap: nowrap;
+  min-inline-size: 0;
+}
+
+.workspaceTrail li {
+  min-inline-size: 0;
+}
+
+.workspaceTrail li:first-child {
+  flex-shrink: 1;
+}
+
+.workspaceTrail li:first-child button {
+  display: block;
+  max-inline-size: 24ch;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.workspaceTrail [aria-current='page'] {
+  --link-color: var(--label-primary);
+
+  white-space: nowrap;
+}
+
+.workspaceCrumb {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  cursor: pointer;
+}
+
+.workspaceScroll {
+  flex: 1;
+  min-block-size: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+.workspacePage {
+  display: grid;
+  gap: var(--spacing-12);
+  max-inline-size: 880px;
+  margin-inline: auto;
+  padding: var(--spacing-14) var(--spacing-16) var(--spacing-20);
+}
+
+.workspacePageHeader {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--spacing-6) var(--spacing-10);
+}
+
+.workspacePageHeader > .workspaceStack {
+  flex: 1 1 280px;
+}
+
+.workspaceSections {
+  display: grid;
+  gap: var(--spacing-10);
+}
+
+.workspacePanel {
+  container-type: inline-size;
+  gap: var(--spacing-10);
+  min-inline-size: 0;
+  background: var(--surface-primary);
+}
+
+.workspacePanelHeader {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--spacing-4) var(--spacing-8);
+}
+
+.workspacePanelHeader > .workspaceStack {
+  flex: 1 1 240px;
+}
+
+.workspaceLoadError {
+  align-items: center;
+}
+
+.workspaceLoadError > :nth-child(2) {
+  flex: 1;
+  min-inline-size: 0;
+}
+
+.workspaceAlertAction {
+  flex-shrink: 0;
+}
+
+.workspaceEmpty {
+  display: grid;
+  justify-items: center;
+  gap: var(--spacing-6);
+  padding: var(--spacing-16) var(--spacing-8);
+  text-align: center;
+}
+
+.workspaceEmptyText {
+  max-inline-size: 40ch;
+  justify-items: center;
+}
+
+.workspaceEmptyIcon {
+  display: grid;
+  place-items: center;
+  inline-size: var(--spacing-22);
+  block-size: var(--spacing-22);
+  border-radius: 50%;
+  background: var(--fills-tertiary);
+  color: var(--label-secondary);
+}
+
+.workspaceSaveBar {
+  position: sticky;
+  inset-block-end: var(--spacing-8);
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-4) var(--spacing-8);
+  padding: var(--spacing-5) var(--spacing-5) var(--spacing-5) var(--spacing-8);
+  border: 1px solid var(--separator-opaque);
+  border-radius: var(--radius-5);
+  background: var(--surface-primary);
+  box-shadow: var(--surface-shadow);
+}
+
+.workspaceForm {
+  display: grid;
+  gap: var(--spacing-10);
+}
+
+.workspaceFormGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--spacing-10) var(--spacing-8);
+}
+
+.workspaceField {
+  display: grid;
+  align-content: start;
+  gap: var(--spacing-3);
+  min-inline-size: 0;
+}
+
+.workspaceFieldWide {
+  grid-column: 1 / -1;
+}
+
+.workspaceFieldTop {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--spacing-6);
+}
+
+.workspaceSmallLink {
+  font-size: var(--text-body-sm-font-size);
+}
+
+.workspaceLegend {
+  margin-block-end: var(--spacing-5);
+}
+
+.workspaceAffix {
+  flex-shrink: 0;
+  color: var(--label-secondary);
+  white-space: nowrap;
+}
+
+.workspaceAffixStart {
+  padding-inline-start: var(--spacing-6);
+}
+
+.workspaceAffixInput {
+  min-inline-size: 0;
+  padding-inline-start: var(--spacing-1);
+}
+
+.workspaceRadioList {
+  display: grid;
+  gap: var(--spacing-5);
+}
+
+.workspaceRadioRow {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-4);
+}
+
+.workspaceRadioRow label {
+  cursor: pointer;
+}
+
+.workspaceInterestGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--spacing-4);
+}
+
+.workspaceInterestGrid > * {
+  min-inline-size: 0;
+}
+
+.workspacePhotoRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--spacing-8);
+  padding: var(--spacing-4);
+  margin: calc(var(--spacing-4) * -1);
+  border-radius: var(--radius-4);
+}
+
+.workspacePhotoRow > .workspaceStack {
+  flex: 1 1 180px;
+  justify-items: start;
+}
+
+.workspacePhotoRow[data-dragging] {
+  background: var(--fills-tertiary);
+}
+
+.workspaceOptionRow {
+  display: flex;
+  flex: 1;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--spacing-6);
+  min-inline-size: 0;
+}
+
+.workspaceListbox {
+  max-block-size: 280px;
+}
+
+.workspaceAuth {
+  display: grid;
+  block-size: 100%;
+  overflow: auto;
+  background: var(--fills-quaternary);
+}
+
+.workspaceAuthColumn {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: var(--spacing-10);
+  inline-size: 100%;
+  max-inline-size: 400px;
+  box-sizing: border-box;
+  margin: auto;
+  padding: var(--spacing-16) var(--spacing-8);
+}
+
+.workspaceAuthColumn[data-wide] {
+  max-inline-size: 480px;
+}
+
+.workspaceAuthBrand {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-4);
+}
+
+.workspaceAuthCard {
+  gap: var(--spacing-10);
+  inline-size: 100%;
+  background: var(--surface-primary);
+  box-shadow: var(--surface-shadow);
+}
+
+.workspaceAuthFooter {
+  text-align: center;
+}
+
+.workspacePin {
+  justify-content: flex-start;
+}
+
+.workspaceDone {
+  display: grid;
+  justify-items: center;
+  gap: var(--spacing-4);
+  text-align: center;
+}
+
+.workspaceDoneIcon {
+  display: grid;
+  place-items: center;
+  inline-size: var(--spacing-28);
+  block-size: var(--spacing-28);
+  border-radius: 50%;
+  background: oklch(from var(--color-green-500) l c h / 0.12);
+  color: var(--color-green-accent-600);
+}
+
+.workspaceSheet {
+  display: grid;
+  gap: var(--spacing-6);
+}
+
+.workspaceSheetHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-6);
+  min-inline-size: 0;
+}
+
+.workspaceSheetAccount {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-5);
+  min-inline-size: 0;
+}
+
+.workspaceToast {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--spacing-4);
+}
+
+.workspaceToastIcon {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  block-size: var(--spacing-12);
+  color: var(--color-blue-accent-500);
+}
+
+.workspaceToast[data-tone='success'] .workspaceToastIcon {
+  color: var(--color-green-accent-500);
+}
+
+.workspaceToast[data-tone='error'] .workspaceToastIcon {
+  color: var(--color-red-accent-500);
+}
+
+.workspaceToastText {
+  display: grid;
+  flex: 1;
+  min-inline-size: 0;
+  padding-block: var(--spacing-1);
+  overflow-wrap: anywhere;
+}
+
+.workspaceToastAction {
+  flex-shrink: 0;
+}
+
+.workspaceNoWrap {
+  white-space: nowrap;
+}
+
+.workspaceClamp {
+  display: -webkit-box;
+  min-inline-size: 0;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.workspaceStackRow {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-3);
+}
+
+.workspaceMeterBlock {
+  gap: var(--spacing-3);
+}
+
+.workspaceTabs {
+  display: grid;
+  gap: var(--spacing-8);
+}
+
+.workspaceTabs [role='tab'] {
+  gap: var(--spacing-3);
+}
+
+.workspaceTabBody {
+  display: grid;
+  gap: var(--spacing-6);
+}
+
+.workspaceSearch {
+  gap: var(--spacing-3);
+  max-inline-size: 320px;
+  padding-inline-start: var(--spacing-6);
+}
+
+.workspaceSearch input {
+  padding-inline-start: 0;
+}
+
+.workspaceSearchIcon {
+  flex-shrink: 0;
+  color: var(--label-secondary);
+}
+
+.workspaceTableFrame {
+  overflow-x: auto;
+  border: 1px solid var(--separator-opaque);
+  border-radius: var(--radius-5);
+  background: var(--surface-primary);
+}
+
+.workspaceTable {
+  --border-color: var(--separator-opaque);
+
+  inline-size: 100%;
+  table-layout: fixed;
+  border-style: hidden;
+}
+
+.workspaceTable th {
+  padding-block: var(--spacing-4);
+  color: var(--label-secondary);
+  font-size: var(--text-caption-font-size);
+  font-weight: 500;
+  line-height: var(--text-caption-line-height);
+  text-align: start;
+}
+
+.workspaceTable td {
+  padding-block: var(--spacing-5);
+  vertical-align: middle;
+}
+
+.workspaceTable tbody tr:last-child {
+  border-block-end: 0;
+}
+
+.workspaceTable .workspaceEnd {
+  text-align: end;
+}
+
+.workspaceRoleColumn {
+  inline-size: 104px;
+}
+
+.workspaceDateColumn {
+  inline-size: 128px;
+}
+
+.workspaceActionColumn {
+  inline-size: 56px;
+}
+
+.workspaceInviteActions {
+  inline-size: 168px;
+}
+
+.workspaceAmountColumn {
+  inline-size: 136px;
+}
+
+.workspaceStatusColumn {
+  inline-size: 112px;
+}
+
+.workspaceRowActions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--spacing-1);
+}
+
+.workspaceTableEmpty {
+  padding-block: var(--spacing-12);
+  text-align: center;
+}
+
+.workspacePerson {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-5);
+  min-inline-size: 0;
+}
+
+.workspacePersonText {
+  display: grid;
+  min-inline-size: 0;
+}
+
+.workspacePersonName {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-3);
+  min-inline-size: 0;
+}
+
+.workspaceAvatarSkeleton {
+  flex-shrink: 0;
+  inline-size: var(--spacing-16);
+  block-size: var(--spacing-16);
+}
+
+.workspacePagedFooter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-4) var(--spacing-8);
+  padding-inline: var(--spacing-2);
+}
+
+.workspaceMenuHeading {
+  display: block;
+  text-align: start;
+  padding: var(--spacing-2) var(--spacing-4);
+  color: var(--label-secondary);
+}
+
+.workspaceDialog {
+  display: grid;
+  gap: var(--spacing-8);
+  inline-size: min(480px, calc(100vw - var(--spacing-16)));
+  box-sizing: border-box;
+}
+
+.workspaceDialog[data-size='sm'] {
+  inline-size: min(400px, calc(100vw - var(--spacing-16)));
+}
+
+.workspaceSheetBody {
+  display: grid;
+  gap: var(--spacing-8);
+  min-block-size: 0;
+  margin: calc(var(--spacing-2) * -1);
+  padding: var(--spacing-2);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.workspaceDialogHeader {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--spacing-8);
+  min-inline-size: 0;
+}
+
+.workspaceDialogFooter {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--spacing-4);
+  margin-block-start: var(--spacing-2);
+}
+
+.workspaceTokenScroll {
+  max-block-size: 168px;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+.workspaceToken {
+  max-inline-size: 100%;
+}
+
+.workspaceTokenText {
+  min-inline-size: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.workspaceToken[aria-invalid='true'] {
+  --token-color: var(--color-red-accent-700);
+  --token-background-color: oklch(from var(--color-red-500) l c h / 0.12);
+  --token-background-color-hover: oklch(from var(--color-red-500) l c h / 0.18);
+  --token-background-color-active: oklch(from var(--color-red-500) l c h / 0.24);
+
+  text-decoration: underline wavy var(--color-red-accent-500);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+.workspaceBadgeSm {
+  font-size: var(--text-caption-font-size);
+  line-height: var(--text-caption-line-height);
+}
+
+.workspaceSplitWrap {
+  flex-wrap: wrap;
+}
+
+.workspaceInline {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-2);
+}
+
+.workspaceHelperGap {
+  margin-block-start: var(--spacing-4);
+}
+
+.workspaceGapMd {
+  gap: var(--spacing-5);
+}
+
+.workspacePlanGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--spacing-5);
+  border-radius: var(--radius-4);
+}
+
+.workspacePlanCard {
+  display: grid;
+  align-content: start;
+  gap: var(--spacing-3);
+  min-inline-size: 0;
+  padding: var(--spacing-7);
+  border: 1px solid var(--separator-opaque);
+  border-radius: var(--radius-4);
+  cursor: pointer;
+}
+
+.workspacePlanCard:hover {
+  background: var(--fills-quaternary);
+}
+
+.workspacePlanCard:has(:checked) {
+  border-color: var(--color-primary-500);
+  box-shadow: inset 0 0 0 1px var(--color-primary-500);
+  background: oklch(from var(--color-primary-500) l c h / 0.04);
+}
+
+.workspacePlanCard:has(:focus-visible) {
+  outline: 2px solid var(--focus-color);
+  outline-offset: 2px;
+}
+
+.workspacePlanTop {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-3);
+  min-inline-size: 0;
+}
+
+.workspacePlanRadio {
+  margin-inline-start: auto;
+}
+
+.workspacePrice {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--spacing-2);
+}
+
+.workspaceSeatRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--spacing-8);
+  padding-block-start: var(--spacing-8);
+  border-block-start: 1px solid var(--separator-opaque);
+}
+
+.workspaceSeatRow > .workspaceField {
+  flex: 1 1 240px;
+  max-inline-size: 320px;
+}
+
+.workspaceSeats {
+  max-inline-size: 180px;
+}
+
+.workspaceSeats input {
+  text-align: center;
+}
+
+.workspaceTotal {
+  display: grid;
+  justify-items: end;
+  min-inline-size: 0;
+  text-align: end;
+}
+
+.workspaceUsageGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--spacing-12);
+}
+
+.workspaceKey {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--spacing-2) var(--spacing-8);
+  margin: var(--spacing-2) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.workspaceKeyItem {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-3);
+  min-inline-size: 0;
+}
+
+.workspaceKeyItem > :last-child {
+  margin-inline-start: auto;
+}
+
+.workspaceKeyDot {
+  flex-shrink: 0;
+  inline-size: var(--spacing-4);
+  block-size: var(--spacing-4);
+  border-radius: 50%;
+}
+
+.workspaceCardGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--spacing-8);
+}
+
+.workspaceCardRow {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-6);
+}
+
+.workspaceCardIcon {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  inline-size: var(--spacing-18);
+  block-size: var(--spacing-18);
+  border-radius: var(--radius-3);
+  background: var(--fills-tertiary);
+  color: var(--label-secondary);
+}
+
+.workspaceDownloadColumn {
+  inline-size: 96px;
+}
+
+.workspaceRevokeColumn {
+  inline-size: 88px;
+}
+
+.workspaceStrength {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-5);
+}
+
+.workspaceStrength > :first-child {
+  flex: 1;
+}
+
+.workspaceSettingList {
+  display: grid;
+  gap: var(--spacing-7);
+}
+
+.workspaceSettingRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-8);
+}
+
+.workspaceSkeletonRows {
+  display: grid;
+  gap: var(--spacing-8);
+}
+
+.workspaceSkeletonRow {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-6);
+}
+
+.workspaceSkeletonIcon {
+  flex-shrink: 0;
+  inline-size: var(--spacing-18);
+  block-size: var(--spacing-18);
+  border-radius: var(--radius-3);
+}
+
+.workspaceQrRow {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-8);
+}
+
+.workspaceQr {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  inline-size: 112px;
+  block-size: 112px;
+  border: 1px dashed var(--separator-opaque);
+  border-radius: var(--radius-4);
+  background: var(--fills-quaternary);
+  color: var(--label-secondary);
+}
+
+.workspaceQr svg {
+  inline-size: var(--spacing-28);
+  block-size: var(--spacing-28);
+}
+
+.workspaceQrText {
+  gap: var(--spacing-3);
+}
+
+.workspaceCodeRow {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-3);
+  min-inline-size: 0;
+}
+
+.workspaceCode {
+  padding: var(--spacing-2) var(--spacing-4);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.workspaceCodeWide {
+  flex: 1;
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+
+.workspaceRecovery {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--spacing-3) var(--spacing-6);
+  padding: var(--spacing-6) var(--spacing-8);
+  white-space: normal;
+}
+
+.workspaceKeyPrefix {
+  justify-self: start;
+  font-size: var(--text-caption-font-size);
+}
+
+.workspaceInset {
+  padding-inline-start: 0;
+}
+
+.workspaceNarrowField {
+  max-inline-size: 280px;
+}
+
+.workspaceMatrixGroup {
+  display: grid;
+  min-inline-size: 0;
+}
+
+.workspaceMatrixNote {
+  display: block;
+  margin-block: calc(var(--spacing-4) * -1) var(--spacing-5);
+}
+
+.workspaceMatrix th[scope='row'] {
+  font-weight: inherit;
+  text-align: start;
+}
+
+.workspaceMatrixColumn {
+  inline-size: 72px;
+}
+
+.workspaceMatrix .workspaceMatrixColumn,
+.workspaceMatrixCell {
+  text-align: center;
+}
+
+.workspaceMatrixCell > * {
+  justify-content: center;
+}
+
+.workspaceTimeRow {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 180px));
+  gap: var(--spacing-8);
+}
+
+.workspaceWheelPopover {
+  padding: var(--spacing-6);
+}
+
+.workspaceWheelColon {
+  align-self: center;
+}
+
+.workspaceAppearance {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 280px;
+  align-items: start;
+  gap: var(--spacing-10);
+}
+
+.workspaceThemeControl {
+  align-self: flex-start;
+}
+
+.workspaceThemeControl label {
+  gap: var(--spacing-3);
+  padding-inline: var(--spacing-8);
+}
+
+.workspaceAccentRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--spacing-6);
+  border-radius: var(--radius-4);
+}
+
+.workspaceCustomColor {
+  gap: var(--spacing-3);
+}
+
+.workspacePicker {
+  display: grid;
+  gap: var(--spacing-8);
+  inline-size: 232px;
+}
+
+.workspacePickerArea {
+  inline-size: 100%;
+}
+
+.workspacePickerRow {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-4);
+}
+
+.workspacePickerRow > .workspaceField {
+  flex: 1;
+}
+
+.workspacePreviewColumn {
+  position: sticky;
+  inset-block-start: 0;
+  display: grid;
+  gap: var(--spacing-3);
+}
+
+.workspacePreview {
+  --color-primary-500: var(--workspace-accent);
+  --color-primary-600: color-mix(in oklch, var(--workspace-accent), var(--color-black) 12%);
+  --color-primary-700: color-mix(in oklch, var(--workspace-accent), var(--color-black) 24%);
+  --preview-gap: var(--spacing-8);
+
+  padding: var(--spacing-10);
+  border: 1px solid var(--separator-opaque);
+  border-radius: var(--radius-5);
+  background: var(--fills-quaternary);
+  color: var(--label-primary);
+}
+
+.workspacePreview[data-density='compact'] {
+  --preview-gap: var(--spacing-5);
+}
+
+.workspacePreview[data-density='comfortable'] {
+  --preview-gap: var(--spacing-12);
+}
+
+.workspacePreviewCard {
+  gap: var(--preview-gap);
+  background: var(--surface-primary);
+  transition: gap var(--duration-exit) var(--ease-exit);
+}
+
+.workspacePreviewBadge {
+  margin-inline-start: auto;
+}
+
+.workspaceRadioRowTop {
+  align-items: flex-start;
+}
+
+.workspaceRadioRowTop > :first-child {
+  margin-block-start: var(--spacing-1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .workspacePreviewCard {
+    transition: none;
+  }
+}
+
+@container (max-width: 999px) {
+  .workspaceShell {
+    grid-template-columns: 208px minmax(0, 1fr);
+  }
+
+  .workspacePage {
+    padding-inline: var(--spacing-12);
+  }
+}
+
+@container (max-width: 640px) {
+  .workspaceShell {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .workspaceSidebar {
+    display: none;
+  }
+
+  .workspaceMenuButton {
+    display: inline-flex;
+  }
+
+  .workspaceTopbar {
+    padding-inline: var(--spacing-6);
+  }
+
+  .workspacePage {
+    gap: var(--spacing-10);
+    padding: var(--spacing-10) var(--spacing-8) var(--spacing-16);
+  }
+
+  .workspaceTrailParent {
+    display: none;
+  }
+
+  .workspaceHideNarrow {
+    display: none;
+  }
+
+  .workspaceSearch {
+    max-inline-size: none;
+  }
+
+  .workspaceTable th,
+  .workspaceTable td {
+    padding-inline: var(--spacing-4);
+  }
+
+  .workspaceRoleColumn {
+    inline-size: 76px;
+  }
+
+  .workspaceActionColumn {
+    inline-size: 44px;
+  }
+
+  .workspaceMatrixColumn {
+    inline-size: 48px;
+  }
+
+  .workspacePersonText .workspaceBreak {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .workspacePanel {
+    padding: var(--spacing-8) var(--spacing-7);
+  }
+
+  .workspaceInterestGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .workspaceAuthColumn {
+    padding-inline: var(--spacing-6);
+  }
+}
+
+@container (max-width: 860px) {
+  .workspaceAppearance {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .workspacePreviewColumn {
+    position: static;
+    order: -1;
+  }
+}
+
+@container (max-width: 560px) {
+  .workspaceFormGrid,
+  .workspaceUsageGrid,
+  .workspacePlanGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .workspaceCardGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .workspaceCardNumber {
+    grid-column: 1 / -1;
+  }
+
+  .workspaceRecovery {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .workspaceQrRow {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

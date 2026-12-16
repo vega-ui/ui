@@ -11,7 +11,7 @@ import { TemplateThumbnail } from './TemplateThumbnail';
 import section from './HomeSection.module.css';
 import styles from './HomeTemplates.module.css';
 
-const PICKS = ['analytics', 'checkout', 'booking'];
+const PICKS = ['data-console', 'store', 'appointments'];
 
 export const HomeTemplates = () => {
   const locale = useLocale();
@@ -34,8 +34,8 @@ export const HomeTemplates = () => {
       <ul className={styles.grid}>
         {PICKS.map((name) => (
           <li key={name} className={`${section.frame} ${styles.template}`}>
-            <NextLink href={localize(locale, `/templates/${name}/`)} className={styles.link}>
-              <span className={section.legend}>{`templates/${name}.tsx`}</span>
+            <NextLink href={localize(locale, `/templates/${name}/app/`)} className={styles.link}>
+              <span className={section.legend}>{`templates/${name}/`}</span>
               <TemplateThumbnail name={name} />
               <span className={styles.body}>
                 <span className={styles.title}>{items[name].title}</span>

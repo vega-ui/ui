@@ -1,11 +1,9 @@
 import { Heading, Text } from '@vega-ui/react';
-import { TemplateCardsFilter } from '@/components/TemplateCardsFilter';
+import { TemplateCards } from '@/components/TemplateCards';
 import { getDictionary, type Locale } from '@/lib/i18n';
 import { getPageMetadata, withSiteName } from '@/lib/site';
-import { getTemplateCategory, getTemplateComponents, TEMPLATE_CATEGORIES, TEMPLATES } from '@/lib/templates';
+import { TEMPLATES } from '@/lib/templates';
 import styles from './TemplatesScreen.module.css';
-
-const BASICS = ['button', 'card', 'heading', 'helper-text', 'icon', 'label', 'separator', 'text', 'visually-hidden'];
 
 export const getTemplatesMetadata = (locale: Locale) => {
   const t = getDictionary(locale).templates;
@@ -15,14 +13,7 @@ export const getTemplatesMetadata = (locale: Locale) => {
 
 export const TemplatesScreen = ({ locale }: { locale: Locale }) => {
   const t = getDictionary(locale).templates;
-  const templates = TEMPLATES.map((name) => ({
-    name,
-    ...t.items[name],
-    category: getTemplateCategory(name),
-    components: getTemplateComponents(name, locale)
-      .filter((component) => !BASICS.includes(component.slug))
-      .map((component) => component.title),
-  }));
+  const templates = TEMPLATES.map((name) => ({ name, ...t.items[name] }));
 
   return (
     <div className={styles.page}>
@@ -30,7 +21,7 @@ export const TemplatesScreen = ({ locale }: { locale: Locale }) => {
         <Heading as='h1' className={styles.title}>{t.title}</Heading>
         <Text className={styles.description}>{t.description}</Text>
       </header>
-      <TemplateCardsFilter templates={templates} categories={TEMPLATE_CATEGORIES} />
+      <TemplateCards templates={templates} />
     </div>
   );
 };

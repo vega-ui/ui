@@ -4,6 +4,8 @@ import path from 'node:path';
 const examplesDir = path.join(process.cwd(), '../../docs/examples');
 const packagesDir = path.join(process.cwd(), '../../packages');
 const output = path.join(process.cwd(), 'generated/examples.ts');
+const shotsDir = path.join(process.cwd(), 'assets/templates');
+const shotsOutput = path.join(process.cwd(), 'generated/templateShots.ts');
 
 const PUBLISHED = ['react', '@vega-ui/react', '@vega-ui/icons', '@vega-ui/utils'];
 
@@ -76,7 +78,11 @@ import type { ComponentType } from 'react';
 
 export type ExampleMeta = { locales?: string[], wide?: boolean, sandbox?: Record<string, string> };
 
-export const EXAMPLES: Record<string, ComponentType<{ locale?: string }>> = {
+export const SCENARIOS = ['default', 'empty', 'loading', 'error', 'stress'] as const;
+
+export type Scenario = typeof SCENARIOS[number];
+
+export const EXAMPLES: Record<string, ComponentType<{ locale?: string, scenario?: Scenario }>> = {
 ${lines.join('\n')}
 };
 
@@ -88,3 +94,39 @@ export const SANDBOX_PACKAGE = ${JSON.stringify(sandboxPackage, null, 2)};
 `);
 
 console.log(`Generated ${entries.length} live example(s).`);
+
+const toCamelCase = (slug: string) => slug.replace(/-(\w)/g, (_, letter: string) => letter.toUpperCase());
+
+const shots = fs.readdirSync(shotsDir)
+  .map((file) => file.match(/^(.+)-(desktop|mobile|card)-(light|dark)\.jpg$/))
+  .filter((match) => match !== null)
+  .map(([file, name, viewport, theme]) => ({ file, name, viewport, theme, identifier: toCamelCase(file.replace(/\.jpg$/, '')) }))
+  .sort((a, b) => a.file.localeCompare(b.file));
+
+const shotsByName: Record<string, Record<string, string[]>> = {};
+
+for (const shot of shots) {
+  shotsByName[shot.name] ??= {};
+  shotsByName[shot.name][shot.viewport] ??= [];
+  shotsByName[shot.name][shot.viewport].push(`${shot.theme}: ${shot.identifier}`);
+}
+
+const shotEntries = Object.entries(shotsByName).map(([name, viewports]) => {
+  const fields = Object.entries(viewports).map(([viewport, themes]) => `${viewport}: { ${themes.join(', ')} }`);
+
+  return `  '${name}': { ${fields.join(', ')} },`;
+});
+
+fs.writeFileSync(shotsOutput, `import type { StaticImageData } from 'next/image';
+${shots.map((shot) => `import ${shot.identifier} from '../assets/templates/${shot.file}';`).join('\n')}
+
+export type TemplateShotViewport = 'desktop' | 'mobile' | 'card';
+
+export type TemplateShotTheme = 'light' | 'dark';
+
+export const TEMPLATE_SHOTS: Record<string, Record<TemplateShotViewport, Record<TemplateShotTheme, StaticImageData>>> = {
+${shotEntries.join('\n')}
+};
+`);
+
+console.log(`Generated ${shots.length} template screenshot import(s).`);
