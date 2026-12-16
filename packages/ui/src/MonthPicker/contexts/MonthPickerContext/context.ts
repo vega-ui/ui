@@ -20,16 +20,16 @@ export interface MonthPickerInternalContextData {
   locale: string
 }
 
-const defaultPicker = createPeriodPicker(monthRules)
+export const [MonthPickerProvider, useMonthPickerInternalContext] = createContext<MonthPickerInternalContextData>('MonthPickerContext', () => {
+  const picker = createPeriodPicker(monthRules)
 
-const defaultHandle = createHandle(defaultPicker, defaultPicker.emptyOptions, { id: 'monthPicker' })
-
-export const [MonthPickerProvider, useMonthPickerInternalContext] = createContext<MonthPickerInternalContextData>('MonthPickerContext', {
-  handle: defaultHandle,
-  calendar: gregorianCalendar,
-  size: 'sm',
-  variant: 'secondary',
-  locale: 'en-US',
+  return {
+    handle: createHandle(picker, picker.emptyOptions, { id: 'monthPicker' }),
+    calendar: gregorianCalendar,
+    size: 'sm',
+    variant: 'secondary',
+    locale: 'en-US',
+  }
 })
 
 export interface MonthPickerContextState {

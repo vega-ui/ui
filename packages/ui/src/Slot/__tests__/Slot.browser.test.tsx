@@ -1,4 +1,4 @@
-import { ComponentProps, FC } from 'react';
+import { ComponentProps, createRef, FC } from 'react';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { cleanup, render, type RenderResult } from '@testing-library/react';
 import { userEvent } from 'vitest/browser';
@@ -101,6 +101,28 @@ describe('Slot', () => {
     });
   });
   
+  describe('Performance', () => {
+    it('keeps the refs of the slot and the child attached when it renders again', async () => {
+      const calls: (HTMLElement | null)[] = [];
+      const childRef = (element: HTMLElement | null) => {
+        calls.push(element);
+      };
+      const slotRef = createRef<HTMLElement>();
+      const tree = (title: string) => (
+        <SlotTest ref={slotRef} title={title}>
+          <button data-testid={TESTID_CHILD} ref={childRef}>{CHILD_TEXT}</button>
+        </SlotTest>
+      );
+      const r = render(tree('first'));
+
+      r.rerender(tree('second'));
+      r.rerender(tree('third'));
+
+      expect(calls).toEqual([getChild(r)]);
+      expect(slotRef.current).toBe(getChild(r));
+    });
+  });
+
   describe('Error handling', () => {
     it('throws when child is not a valid React element', async () => {
       expect(() => {

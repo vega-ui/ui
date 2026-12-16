@@ -9,10 +9,10 @@ export interface SnapScrollerInternalContextState {
   orientation: SnapScrollerOrientation
 }
 
-export const [SnapScrollerProvider, useSnapScrollerInternalContext] = createContext<SnapScrollerInternalContextState>('SnapScrollerContext', {
+export const [SnapScrollerProvider, useSnapScrollerInternalContext] = createContext<SnapScrollerInternalContextState>('SnapScrollerContext', () => ({
   handle: createHandle(snapScrollerWidget, { items: [], defaultIndex: undefined, pages: undefined, index: undefined, preserveScroll: true, orientation: 'horizontal', onSnapChanging: undefined, onSnapChange: undefined, onOffset: undefined }, { id: 'snap-scroller' }),
   orientation: 'horizontal',
-})
+}))
 
 export interface SnapScrollerContextState {
   orientation: SnapScrollerOrientation

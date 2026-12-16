@@ -15,7 +15,7 @@ describe('Critical User Paths', () => {
 
     widget.send(key.arrowDown).send(key.arrowDown)
     expect(widget.state.active).toBe('date')
-    expect(widget.actions).toEqual([{ type: 'reveal', key: 'date' }])
+    expect(widget.actions).toEqual([act.reveal('date')])
 
     widget.send(key.end)
     expect(widget.state.active).toBe('fig')
@@ -60,7 +60,7 @@ describe('Critical User Paths', () => {
     widget.type('b').send(focus.leave)
 
     expect(widget.state.typed).toBe('')
-    expect(widget.actions).toEqual([{ type: 'cancelTimer', name: TYPEAHEAD }])
+    expect(widget.actions).toEqual([act.cancelTimer(TYPEAHEAD)])
     expect(widget.answer).toBe('keep')
   })
 
@@ -80,7 +80,7 @@ describe('Critical User Paths', () => {
 
     widget.type('d')
     expect(widget.state.active).toBe('date')
-    expect(widget.actions).toContainEqual({ type: 'timer', name: TYPEAHEAD, ms: 500 })
+    expect(widget.actions).toContainEqual(act.timer(TYPEAHEAD, 500))
 
     widget.type('a')
     expect(widget.state.typed).toBe('da')

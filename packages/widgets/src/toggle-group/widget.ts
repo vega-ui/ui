@@ -1,4 +1,5 @@
-import { collection, controlled, createInput, defineWidget, Entry, Field, focus, Input, internal, keep, listening, nav, payloadOf, pointer, roving, source, state } from '@vega-ui/core'
+import { collection, controlled, createInput, defineWidget, Entry, Field, focus, Input, internal, keep, listening, nav, payloadOf, roving, source, state } from '@vega-ui/core'
+import * as pointer from '@vega-ui/core/pointer'
 
 export interface ToggleGroupItemData {
   readonly disabled: boolean

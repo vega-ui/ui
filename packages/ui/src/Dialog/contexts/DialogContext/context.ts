@@ -8,9 +8,9 @@ export interface DialogInternalContextState {
   handle: WidgetHandle<typeof modalDialogShape>
 }
 
-export const [DialogProvider, useDialogInternalContext] = createContext<DialogInternalContextState>('DialogContext', {
+export const [DialogProvider, useDialogInternalContext] = createContext<DialogInternalContextState>('DialogContext', () => ({
   handle: createHandle(modalDialogWidget, {}, { id: 'dialog' }),
-})
+}))
 
 export interface DialogContextState {
   open: boolean

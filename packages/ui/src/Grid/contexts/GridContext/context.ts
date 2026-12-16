@@ -12,11 +12,13 @@ export interface GridContextState<Key extends GridKey = GridKey> {
   grid: GridWidget<Key>
 }
 
-const grid = createGrid()
-
 export const eraseKey = <Key extends GridKey>(context: GridContextState<Key>): GridContextState => context as unknown as GridContextState
 
-export const [GridProvider, useGridContext] = createContext<GridContextState>('GridContext', {
-  handle: createHandle(grid, grid.emptyOptions, { id: 'grid' }),
-  grid,
+export const [GridProvider, useGridContext] = createContext<GridContextState>('GridContext', () => {
+  const grid = createGrid()
+
+  return {
+    handle: createHandle(grid, grid.emptyOptions, { id: 'grid' }),
+    grid,
+  }
 })

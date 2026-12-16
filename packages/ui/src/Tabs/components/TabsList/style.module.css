@@ -4,6 +4,7 @@
     display: flex;
     position: relative;
     isolation: isolate;
+    anchor-scope: --tabs-selected;
     gap: var(--spacing-4);
     margin-block-end: var(--spacing-8);
 }

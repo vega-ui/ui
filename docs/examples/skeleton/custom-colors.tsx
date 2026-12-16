@@ -5,7 +5,7 @@ const softer = {
   width: 200,
   height: 16,
   '--skeleton-color': 'var(--fills-secondary)',
-  '--skeleton-pulse-color': 'var(--fills-tertiary)',
+  '--skeleton-pulse-opacity': 0.5,
 } as CSSProperties;
 
 const pill = {

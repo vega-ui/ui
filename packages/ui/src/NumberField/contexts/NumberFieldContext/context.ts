@@ -16,7 +16,7 @@ export interface NumberFieldInternalContextState {
   step?: number
 }
 
-export const [NumberFieldProvider, useNumberFieldInternalContext] = createContext<NumberFieldInternalContextState>('NumberFieldContext', {
+export const [NumberFieldProvider, useNumberFieldInternalContext] = createContext<NumberFieldInternalContextState>('NumberFieldContext', () => ({
   handle: createHandle(numberFieldWidget, {
     min: Number.MIN_SAFE_INTEGER,
     max: Number.MAX_SAFE_INTEGER,
@@ -26,7 +26,7 @@ export const [NumberFieldProvider, useNumberFieldInternalContext] = createContex
     changeOnWheel: true,
   }, { id: 'number-field' }),
   size: 'md',
-})
+}))
 
 export interface NumberFieldContextState {
   value: number

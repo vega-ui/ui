@@ -11,8 +11,7 @@
     );
     mask-repeat: no-repeat;
 
-    transition: --r var(--transition-fast-state-delay) ease-in-out,
-                margin var(--transition-state-delay) ease-in-out;
+    transition: margin var(--transition-state-delay) ease-in-out;
 }
 
 .avatar:not(:first-child):dir(rtl) {

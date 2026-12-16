@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest'
-import { act, createInput, createWidget, DRAGGED, focus, key, mod, pointer, renderPart, timer } from '@vega-ui/core'
+import { act, createInput, createWidget, DRAGGED, focus, key, mod, nav, pointer, renderPart, timer } from '@vega-ui/core'
 import { simulate } from '@vega-ui/core/test'
 import { ACTIVATE_WITHIN, createGrid, FOCUS, GridCellData, GridEntry } from '../widget'
 
@@ -501,5 +501,20 @@ describe('Edge Cases', () => {
     widget.send(createInput(FOCUS, { key: 'g' }))
     expect(widget.state.active).toBe('g')
     expect(widget.actions).toEqual([act.focus('g')])
+  })
+})
+
+describe('Performance', () => {
+  it('notifies only the cell that held the tab stop and the one that takes it, and the cells whose selection changes', () => {
+    const widget = createWidget(grid, { ...grid.emptyOptions, entries: entriesOf(KEYS), selection: 'multiple', defaultActive: 'a' } as GridOptions, { id: 'grid' })
+    const notified: string[] = []
+    for (const cell of KEYS) widget.subscribePart(grid.output.cell, cell, () => notified.push(cell))
+
+    widget.dispatch(createInput(nav.down))
+    expect(notified.sort()).toEqual(['a', 'd'])
+
+    notified.length = 0
+    widget.dispatch(createInput(key.space))
+    expect(notified).toEqual(['d'])
   })
 })

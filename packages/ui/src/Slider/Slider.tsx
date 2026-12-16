@@ -2,9 +2,9 @@
 
 import { HTMLAttributes, Ref } from 'react';
 import { csx, snapToStep } from '@vega-ui/utils';
-import { useOutput, useSnapshot, useWidget } from '../internals/widget';
+import { useOutput, useWidget } from '../internals/widget';
 import { SliderProvider } from './contexts';
-import { sliderWidget, valuesOf } from '@vega-ui/widgets/slider';
+import { sliderWidget } from '@vega-ui/widgets/slider';
 import { SliderOrientation, SliderSize, SliderVariant } from './types';
 import style from './style.module.css'
 
@@ -116,8 +116,6 @@ export const Slider = <Value extends number | number[] = number>({
     defaultValue: initialValue,
     onChangeValue: onChangeValue as (value: number | number[]) => void,
   })
-  const current = useSnapshot(handle, (state) => state.value)
-  const values = valuesOf(current, { min, max, step, gap })
   const attrs = useOutput(handle, sliderWidget.output.root)
 
   return (
@@ -131,7 +129,6 @@ export const Slider = <Value extends number | number[] = number>({
       variant={variant}
       disabled={disabled}
       name={name}
-      values={values}
       handle={handle}
     >
       <div

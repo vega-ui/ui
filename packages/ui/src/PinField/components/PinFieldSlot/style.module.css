@@ -11,7 +11,6 @@
     outline: 1px solid var(--pin-field-slot-outline-color, transparent);
     transition: outline-color var(--transition-state-delay) ease,
                 background-color var(--transition-state-delay) ease;
-    will-change: outline-color;
     font-family: var(--font-family);
     background-color: var(--fills-tertiary);
     color: var(--text-color);
@@ -48,7 +47,6 @@
     inline-size: 1px;
     display: block;
     background-color: var(--text-color);
-    animation: cursor-blink 1s steps(2) infinite;
     block-size: var(--cursor-size);
 }
 
@@ -66,6 +64,7 @@
 
 .slot:where([data-caret][data-placeholder]:not([data-disabled])):before {
     visibility: visible;
+    animation: cursor-blink 1s steps(2) infinite reverse;
 }
 
 /* slot/disabled */

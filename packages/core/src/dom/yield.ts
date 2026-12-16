@@ -1,10 +1,10 @@
-import { Input, key } from '../input'
+import type { Input } from '../input/spec'
 
 const TEXT_INPUT_TYPES = new Set(['text', 'search', 'url', 'tel', 'email', 'password', 'number', 'date', 'time', 'datetime-local', 'month', 'week'])
 
-const CARET_KEYS = new Set([key.arrowLeft.name, key.arrowRight.name, key.home.name, key.end.name, key.backspace.name, key.delete.name, key.space.name])
+const CARET_KEYS = new Set(['ArrowLeft', 'ArrowRight', 'Home', 'End', 'Backspace', 'Delete', ' '])
 
-const LINE_KEYS = new Set([key.arrowUp.name, key.arrowDown.name, key.pageUp.name, key.pageDown.name, key.enter.name])
+const LINE_KEYS = new Set(['ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Enter'])
 
 const isMultiline = (element: Element) => element instanceof HTMLTextAreaElement || (element as HTMLElement).isContentEditable === true
 

@@ -1,7 +1,5 @@
 import {
-  act,
   Action,
-  browser,
   collection,
   command,
   controlled,
@@ -10,7 +8,7 @@ import {
   focus,
   handled,
   idOf,
-  Input,
+  InputSpec,
   internal,
   keep,
   key,
@@ -21,7 +19,6 @@ import {
   mod,
   nav,
   Point,
-  pointer,
   roving,
   source,
   state,
@@ -29,6 +26,9 @@ import {
   timer,
   typeahead,
 } from '@vega-ui/core'
+import * as act from '@vega-ui/core/act'
+import * as browser from '@vega-ui/core/browser'
+import * as pointer from '@vega-ui/core/pointer'
 import { Aim, aims } from './aim'
 
 export type MenuItemKind = 'item' | 'checkbox' | 'radio' | 'submenu'
@@ -201,12 +201,10 @@ const entering = listening<MenuSnapshot>([focus.enter, focus.move], (state, inpu
   return undefined
 })
 
-const forgetting = (state: MenuSnapshot, input: Input<string>) => search(state, input) ?? keep(state)
-
 const leaving = listening<MenuSnapshot>([focus.leave], (state, input) => {
   if (!input.is(focus.leave)) return undefined
 
-  const forgotten = forgetting(state, input)
+  const forgotten = search(state, input) ?? keep(state)
   if (!state.shown) return forgotten
 
   return keep(closed(forgotten.state), [...forgotten.actions, ...HIDE])
@@ -218,16 +216,10 @@ const escaping = (closing: readonly MenuAction[]) => listening<MenuSnapshot>([ke
   return handled(closed(state), closing)
 })
 
-const backingOut = listening<MenuSnapshot>([nav.crossBackward], (state, input) => {
-  if (!input.is(nav.crossBackward) || !state.shown || input.part !== CONTENT) return undefined
+const returningOn = (spec: InputSpec) => listening<MenuSnapshot>([spec], (state, input) => {
+  if (!input.is(spec) || !state.shown || input.part !== CONTENT) return undefined
 
-  return handled(closed(state), [...HIDE, ...RETURN])
-})
-
-const tabbingBack = listening<MenuSnapshot>([key.with(key.tab, mod.shift)], (state, input) => {
-  if (!input.is(key.with(key.tab, mod.shift)) || !state.shown || input.part !== CONTENT) return undefined
-
-  return handled(closed(state), [...HIDE, ...RETURN])
+  return handled(closed(state), CLOSE_ALL)
 })
 
 const spacing = listening<MenuSnapshot>([key.space], (state, input) => {
@@ -289,16 +281,14 @@ const summoned = (state: MenuSnapshot, point: Point) => {
   const next = menuShape.point.set(menuShape.active.set(menuShape.open.set(state, true), first), point)
   const focusing = first === null ? [] : [act.focus(first)]
 
-  return { state: next, actions: [act.cancelTimer(HOLDING), act.showPopover(ANCHOR), ...SHOW, ...focusing] }
+  return handled(next, [act.cancelTimer(HOLDING), act.showPopover(ANCHOR), ...SHOW, ...focusing])
 }
 
 const summoning = listening<MenuSnapshot>([browser.contextMenu], (state, input) => {
   if (!input.is(browser.contextMenu)) return undefined
   if (input.part !== TRIGGER || input.point === undefined) return handled(state)
 
-  const { state: next, actions } = summoned(state, input.point)
-
-  return handled(next, actions)
+  return summoned(state, input.point)
 })
 
 const returning = listening<MenuSnapshot>([focus.move], (state, input) => {
@@ -355,7 +345,7 @@ export const menuWidget = defineWidget({
     entering,
     leaving,
     escaping(CLOSE_ALL),
-    tabbingBack,
+    returningOn(key.with(key.tab, mod.shift)),
     spacing,
     pressing(CLOSE_ALL),
     dismissing(CLOSE_ALL),
@@ -388,7 +378,7 @@ export const submenuWidget = defineWidget({
     entering,
     leaving,
     escaping(CLOSE_ALL),
-    backingOut,
+    returningOn(nav.crossBackward),
     spacing,
     pressing(CLOSE_UP),
     dismissing(CLOSE_UP),

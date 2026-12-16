@@ -20,8 +20,8 @@ export interface TimeFieldOptionContextData {
   disabled: boolean
 }
 
-export const [TimeFieldOptionProvider, useTimeFieldOptionContext] = createContext<TimeFieldOptionContextData>('TimeFieldOptionContext', {
+export const [TimeFieldOptionProvider, useTimeFieldOptionContext] = createContext<TimeFieldOptionContextData>('TimeFieldOptionContext', () => ({
   unit: 'hour',
   value: '',
   disabled: false,
-})
+}))

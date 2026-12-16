@@ -1,4 +1,7 @@
-import { act, browser, command, controlled, defineWidget, internal, keep, layout as layoutInput, listening, measure, Point, pointer, ScrollBox, state, Step } from '@vega-ui/core'
+import { command, controlled, defineWidget, internal, keep, layout as layoutInput, listening, measure, Point, ScrollBox, state, Step } from '@vega-ui/core'
+import * as act from '@vega-ui/core/act'
+import * as browser from '@vega-ui/core/browser'
+import * as pointer from '@vega-ui/core/pointer'
 import { clamp, projectMomentum, resolveLength, rubberBand } from '@vega-ui/utils'
 import { DIALOG, isRendered, modalDialogStatus, modalDialogSteps, modalDialogValues } from '../modal-dialog'
 import { dragIntentOf, getReleaseDuration, Sample, velocityOf, withSample } from '../drag'
@@ -169,7 +172,8 @@ const rest = (state: SheetSnapshot) => {
 }
 
 const settle = (before: SheetSnapshot, after: SheetSnapshot) => {
-  const closed = before.stage === 'open' && after.stage !== 'open'
+  const shown = before.stage === 'open' || before.stage === 'leaving'
+  const closed = shown && (after.stage === 'closed' || after.stage === 'closedByBrowser')
   if (!closed) return rest(after)
 
   const released = sheetShape.releaseDuration.set(after, null)
@@ -369,8 +373,8 @@ const paintStyles = (paint: Paint | null) => {
   }
 }
 
-const renderDialog = ([open, paint, progress, dragging, keyboardInset, releaseDuration, painted]: readonly [boolean, Paint | null, number, boolean, number, number | null, boolean]) => ({
-  ...modalDialogStatus(open),
+const renderDialog = ([open, stage, paint, progress, dragging, keyboardInset, releaseDuration, painted]: readonly [boolean, SheetSnapshot['stage'], Paint | null, number, boolean, number, number | null, boolean]) => ({
+  ...modalDialogStatus(open, stage),
   ...paintStyles(paint),
   '--sheet-progress': `${progress}`,
   '--sheet-keyboard-inset': `${keyboardInset}px`,
@@ -389,7 +393,7 @@ export const sheetWidget = defineWidget({
     dialog: {
       ...sheetShape.part(() => [] as const, () => ({})),
       live: sheetShape.part(
-        (state) => [state.open, state.paint, state.progress, isDragging(state), state.keyboardInset, state.releaseDuration, state.painted] as const,
+        (state) => [state.open, state.stage, state.paint, state.progress, isDragging(state), state.keyboardInset, state.releaseDuration, state.painted] as const,
         renderDialog,
       ),
     },

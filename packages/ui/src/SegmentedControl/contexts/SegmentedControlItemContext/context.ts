@@ -8,6 +8,6 @@ export interface segmentedControlItemContextState {
   disabled?: boolean
 }
 
-export const [SegmentedControlItemProvider, useSegmentedControlItemContext] = createContext<segmentedControlItemContextState>('segmentedControlItemContext', {
+export const [SegmentedControlItemProvider, useSegmentedControlItemContext] = createContext<segmentedControlItemContextState>('segmentedControlItemContext', () => ({
   value: '',
-})
+}))

@@ -1,8 +1,9 @@
-import { createInput, Input, InputSpec, Orientation, Payload, pointer, readsCrossAxis, toNav } from '../input'
+import { createInput, Input, InputSpec, Orientation, Payload, readsCrossAxis, toNav } from '../input'
+import * as pointer from '../input/pointer'
 import { AnyShape, KeyOf, ObservedValues, OptionsOf, SnapshotOf } from '../state'
 import { Action, Answer } from '../step'
 import { createWidget, Widget } from '../widget'
-import { hears } from '../dom/sources'
+import { delivers, hears } from '../dom/sources'
 
 export interface Simulation<WidgetShape extends AnyShape> {
   readonly state: SnapshotOf<WidgetShape>
@@ -41,7 +42,8 @@ export const simulate = <WidgetShape extends AnyShape>(widget: Widget<WidgetShap
 
     send(spec, payload) {
       const input = isInput(spec) ? spec : createInput(spec, payload)
-      if (!hears(widget.listens, input, direction.orientation)) throw new Error(`The widget does not listen to ${input.type} ${input.name}: no step declares it`)
+      const heard = input.type === 'key' ? hears(widget.listens, input, direction.orientation) : delivers(widget.listens, spec)
+      if (!heard) throw new Error(`The widget does not listen to ${input.type} ${input.name}: no step declares it`)
 
       last = instance.dispatch(toNav(input, direction))
       return simulation
@@ -58,8 +60,7 @@ export const simulate = <WidgetShape extends AnyShape>(widget: Widget<WidgetShap
     },
 
     pressAt(key) {
-      const down = createInput(pointer.down, { key })
-      if (hears(widget.listens, down, direction.orientation)) simulation.send(down)
+      if (delivers(widget.listens, pointer.down)) simulation.send(pointer.down, { key })
 
       return simulation.send(pointer.press, { key })
     },

@@ -1,4 +1,6 @@
-import { act, collection, command, controlled, defineWidget, Entry, focus, handled, Input, internal, keep, key, lifecycle, listening, nav, pointer, ROOT, source, state, Step, timer, TYPEAHEAD } from '@vega-ui/core'
+import { collection, command, controlled, defineWidget, Entry, focus, handled, Input, internal, keep, key, lifecycle, listening, nav, ROOT, source, state, Step, timer, TYPEAHEAD } from '@vega-ui/core'
+import * as act from '@vega-ui/core/act'
+import * as pointer from '@vega-ui/core/pointer'
 import { SNAP_TO } from '../snap-scroller'
 
 export type WheelPickerValue = string | number

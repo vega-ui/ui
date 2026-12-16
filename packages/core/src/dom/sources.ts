@@ -1,67 +1,42 @@
-import { browser, clipboard, fileDrag, focus, Input, InputSpec, layout, normalizationsOf, Orientation, pointer, readsCrossAxis, scroll, text } from '../input'
+import { normalizationsOf, Orientation, readsCrossAxis } from '../input/normalize'
+import type { Input, InputSpec } from '../input/spec'
+import type { DomEvent, Source } from './context'
 
-export type DomEvent = 'keydown' | 'click' | 'contextmenu' | 'pointerdown' | 'pointermove' | 'pointerover' | 'pointerout' | 'touchmove' | 'wheel' | 'scroll' | 'scrollend' | 'focusin' | 'focusout' | 'beforeinput' | 'input' | 'change' | 'toggle' | 'load' | 'error' | 'cancel' | 'close' | 'submit' | 'dragenter' | 'dragover' | 'dragleave' | 'drop' | 'paste'
+export type { DomEvent } from './context'
 
-interface Source {
-  readonly event: DomEvent
-  readonly cancelable: boolean
-  readonly always: boolean
-  gives(spec: InputSpec): boolean
+export interface Heard {
+  readonly events: readonly DomEvent[]
+  readonly handlers: ReadonlyMap<DomEvent, Source>
+  readonly pages: readonly Source[]
 }
 
-const among = (...specs: readonly InputSpec[]) => (spec: InputSpec) => specs.some((known) => known.type === spec.type && known.name === spec.name)
+const ALWAYS: readonly DomEvent[] = ['focusin', 'focusout']
 
-const SOURCES: readonly Source[] = [
-  { event: 'keydown', cancelable: true, always: false, gives: (spec) => spec.type === 'key' || spec.type === 'nav' },
-  { event: 'click', cancelable: true, always: false, gives: among(pointer.press) },
-  { event: 'contextmenu', cancelable: true, always: false, gives: among(browser.contextMenu) },
-  { event: 'pointerdown', cancelable: false, always: false, gives: among(pointer.down, pointer.release, pointer.cancel) },
-  { event: 'pointerdown', cancelable: false, always: false, gives: among(pointer.drag) },
-  { event: 'touchmove', cancelable: true, always: false, gives: among(pointer.drag) },
-  { event: 'wheel', cancelable: false, always: false, gives: among(pointer.wheel) },
-  { event: 'wheel', cancelable: true, always: false, gives: among(pointer.spin) },
-  { event: 'scroll', cancelable: false, always: false, gives: among(scroll.move, scroll.end) },
-  { event: 'scrollend', cancelable: false, always: false, gives: among(scroll.end) },
-  { event: 'pointerdown', cancelable: false, always: false, gives: among(pointer.dragOver) },
-  { event: 'pointermove', cancelable: false, always: false, gives: among(pointer.hover) },
-  { event: 'pointerover', cancelable: false, always: false, gives: among(pointer.enter) },
-  { event: 'pointerout', cancelable: false, always: false, gives: among(pointer.leave) },
-  { event: 'focusin', cancelable: false, always: true, gives: among(focus.enter, focus.move) },
-  { event: 'focusout', cancelable: false, always: true, gives: among(focus.leave) },
-  { event: 'keydown', cancelable: false, always: false, gives: among(text.key) },
-  { event: 'beforeinput', cancelable: true, always: false, gives: among(text.edit) },
-  { event: 'input', cancelable: false, always: false, gives: among(text.change) },
-  { event: 'change', cancelable: false, always: false, gives: among(text.commit) },
-  { event: 'toggle', cancelable: false, always: false, gives: among(browser.toggle) },
-  { event: 'load', cancelable: false, always: false, gives: among(browser.load) },
-  { event: 'error', cancelable: false, always: false, gives: among(browser.error) },
-  { event: 'cancel', cancelable: true, always: false, gives: among(browser.cancel) },
-  { event: 'close', cancelable: false, always: false, gives: among(browser.close) },
-  { event: 'submit', cancelable: true, always: false, gives: among(browser.submit) },
-  { event: 'dragenter', cancelable: true, always: false, gives: among(fileDrag.enter, fileDrag.leave) },
-  { event: 'dragover', cancelable: true, always: false, gives: among(fileDrag.over) },
-  { event: 'dragleave', cancelable: false, always: false, gives: among(fileDrag.enter, fileDrag.leave) },
-  { event: 'drop', cancelable: true, always: false, gives: among(fileDrag.enter, fileDrag.leave, fileDrag.drop) },
-  { event: 'paste', cancelable: true, always: false, gives: among(clipboard.paste) },
-]
+export const heardFrom = (listens: readonly InputSpec[]): Heard => {
+  const sources = new Set(listens.flatMap((spec) => spec.sources?.() ?? []))
+  const handlers = new Map<DomEvent, Source>()
+  const pages: Source[] = []
+  for (const source of sources) {
+    if (source.event) handlers.set(source.event, source)
+    if (source.page) pages.push(source)
+  }
 
-export const cancels = (event: Event, input: InputSpec) => SOURCES.some((source) => source.cancelable && source.event === event.type && source.gives(input))
+  return { events: [...handlers.keys(), ...ALWAYS], handlers, pages }
+}
 
-export const eventsFor = (listens: readonly InputSpec[]): readonly DomEvent[] => [
-  ...new Set(SOURCES.filter((source) => source.always || listens.some((spec) => source.gives(spec))).map((source) => source.event)),
-]
+export const spins = (listens: readonly InputSpec[]) => listens.some((spec) => spec.type === 'pointer' && spec.name === 'spin')
 
-export const spins = (listens: readonly InputSpec[]) => listens.some(among(pointer.spin))
+export const same = (first: InputSpec, second: InputSpec) => first.type === second.type && first.name === second.name
 
-const fromPage = among(browser.reset, browser.reveal, browser.active, browser.inactive, layout.resize, layout.viewport, text.select)
+const sharesSource = (first: InputSpec, second: InputSpec) => {
+  const theirs = second.sources?.() ?? []
+  return (first.sources?.() ?? []).some((source) => theirs.includes(source))
+}
 
 export const delivers = (listens: readonly InputSpec[], spec: InputSpec) => {
-  if (fromPage(spec)) return listens.some(among(spec))
+  if (!spec.sources) return true
 
-  const source = SOURCES.find((candidate) => candidate.gives(spec))
-  if (!source) return true
-
-  return source.always || listens.some((declared) => source.gives(declared))
+  return listens.some((declared) => same(declared, spec) || sharesSource(declared, spec))
 }
 
 export const hears = (listens: readonly InputSpec[], input: Input<unknown>, orientation?: Orientation) => {

@@ -1,12 +1,11 @@
 'use client';
 
-import { CSSProperties, FC, HTMLAttributes, Ref, useCallback, useLayoutEffect, useMemo, useRef } from 'react';
+import { CSSProperties, FC, HTMLAttributes, Ref, useCallback, useMemo, useRef } from 'react';
 import { useMergeRefs } from '@vega-ui/hooks';
 import { csx } from '@vega-ui/utils';
-import { itemPart, LABEL } from '@vega-ui/widgets/tree';
+import { itemPart } from '@vega-ui/widgets/tree';
 import { useOutput } from '../../../internals/widget';
 import { TreeItemProvider, useTreeContext, useTreeItemContext } from '../../contexts';
-import { getSpokenText } from '../../helpers';
 import style from './style.module.css';
 
 export interface TreeItemProps extends Omit<HTMLAttributes<HTMLLIElement>, 'id'> {
@@ -49,51 +48,25 @@ export const TreeItem: FC<TreeItemProps> = ({
   const level = ancestors.length + 1
   const register = useCallback(
     (element: HTMLLIElement | null) => {
-      spoken.current = getSpokenText(handle.elements.part(LABEL, value))
       handle.elements.setItem(value, element, element ? { parent, disabled, label: label ?? spoken.current } : undefined)
     },
     [handle, value, parent, disabled, label],
   )
-
-  useLayoutEffect(() => {
-    if (label !== undefined) return
-
-    let row: Element | null = null
-    let observer: MutationObserver | null = null
-    const reread = () => {
-      const item = handle.elements.item(value)
-      const text = getSpokenText(row)
-      if (!item || text === spoken.current) return
+  const announce = useCallback(
+    (text: string) => {
+      if (text === spoken.current) return
 
       spoken.current = text
-      handle.elements.setItem(value, item, { parent, disabled, label: text })
-    }
-    const watch = () => {
-      const next = handle.elements.part(LABEL, value)
-      if (next === row) return
-
-      row = next
-      observer?.disconnect()
-      reread()
-      if (!row) return
-
-      observer = new MutationObserver(reread)
-      observer.observe(row, { subtree: true, childList: true, characterData: true, attributeFilter: ['aria-hidden'] })
-    }
-
-    watch()
-    const unsubscribe = handle.elements.subscribe(watch)
-
-    return () => {
-      unsubscribe()
-      observer?.disconnect()
-    }
-  }, [handle, value, parent, disabled, label])
+      const item = handle.elements.item(value)
+      if (item) handle.elements.setItem(value, item, { parent, disabled, label: text })
+    },
+    [handle, value, parent, disabled],
+  )
   const itemRef = useMergeRefs([register, ref])
   const attrs = useOutput(handle, itemPart, value, { disabled, ancestors })
 
   return (
-    <TreeItemProvider value={value} ancestors={ancestors} disabled={disabled}>
+    <TreeItemProvider value={value} ancestors={ancestors} disabled={disabled} announce={label === undefined ? announce : undefined}>
       <li
         ref={itemRef}
         className={csx(style.treeItem, className)}

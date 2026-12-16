@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from 'vitest'
 import { act, browser, text } from '@vega-ui/core'
 import { simulate } from '@vega-ui/core/test'
-import { colorOf, colorValueOf, colorWidget, isSameColorValue, SET_COLOR_CHANNELS, SET_COLOR_VALUE } from '../widget'
+import { ColorFormat, colorOf, colorValueOf, colorWidget, includesColorValue, isSameColorValue, SET_COLOR_CHANNELS, SET_COLOR_VALUE } from '../widget'
 
 type ColorOptions = Parameters<typeof simulate<typeof colorWidget.shape>>[1]
 
@@ -79,6 +79,19 @@ describe('Edge Cases', () => {
     expect(isSameColorValue('#F00', '#ff0000', format)).toBe(true)
     expect(isSameColorValue('var(--brand)', 'var(--brand)', format)).toBe(true)
     expect(isSameColorValue('var(--brand)', 'var(--accent)', format)).toBe(false)
+  })
+
+  it('matches a color among the colors in any format, in full precision without a format', () => {
+    expect(includesColorValue('#0000FF', '#0000ff')).toBe(true)
+    expect(includesColorValue('#0000ff', '#ff0000')).toBe(false)
+    expect(includesColorValue(['#ff0000', '#0000ff'], '#ff0000')).toBe(true)
+  })
+
+  it('matches a color in the format of a widget, so a color outside its hex matches the hex the widget rounds it to', () => {
+    const srgb: ColorFormat = { alpha: false, colorSpace: 'limited-srgb' }
+
+    expect(isSameColorValue('#88492d', 'color(display-p3 0.5 0.3 0.2)', srgb)).toBe(true)
+    expect(isSameColorValue('#88492d', 'color(display-p3 0.5 0.3 0.2)')).toBe(false)
   })
 
   it('shows black for a value the parent sets that is not a color, also after a change', () => {

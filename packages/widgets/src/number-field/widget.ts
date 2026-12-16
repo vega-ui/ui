@@ -1,4 +1,5 @@
-import { controlled, defineWidget, focus, handled, Input, internal, key, listening, matching, nav, pointer, ROOT, state, Step } from '@vega-ui/core'
+import { controlled, defineWidget, focus, handled, Input, internal, key, listening, matching, nav, ROOT, state, Step } from '@vega-ui/core'
+import * as pointer from '@vega-ui/core/pointer'
 import { addWithPrecision, clamp } from '@vega-ui/utils'
 import { applyNumberEdit, blurredNumber, calibrateNumberField, formatMaskedNumber, maskedField, NumberMask, PendingText } from '../mask'
 import { getNumberValue } from './getNumberValue'
@@ -57,9 +58,9 @@ const startOf = (state: NumberFieldSnapshot) => {
 
 const steppedNumber = (state: NumberFieldSnapshot, direction: 1 | -1, steps = 1) => {
   const { min, max, step } = state.options
-  if (state.text === '') return startOf(state)
+  const current = state.text === '' ? 0 : getNumberValue(state.text)
 
-  return clamp(min, addWithPrecision(getNumberValue(state.text), direction * step * steps), max)
+  return clamp(min, addWithPrecision(current, direction * step * steps), max)
 }
 
 const directionOf = (state: NumberFieldSnapshot, input: Input): 1 | -1 | undefined => {

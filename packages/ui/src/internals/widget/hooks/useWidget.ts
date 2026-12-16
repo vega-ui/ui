@@ -13,7 +13,6 @@ import {
   DomEvent,
   ElementRegistry,
   Entry,
-  eventsFor,
   spins,
   Input,
   KeyOf,
@@ -55,7 +54,7 @@ interface Listeners {
   onPaste(event: ClipboardEvent): void
 }
 
-const NATIVE = ['touchmove', 'scroll', 'scrollend', 'beforeinput', 'change'] as const
+const NATIVE = ['touchmove', 'scroll', 'scrollend', 'beforeinput', 'compositionend', 'change'] as const
 
 type NativeEvent = (typeof NATIVE)[number]
 
@@ -105,6 +104,7 @@ export interface WidgetHandle<WidgetShape extends AnyShape, Data = undefined> {
   readonly listeners: Partial<Listeners>
   readonly connection: { current: Connection<KeyOf<WidgetShape>> | null }
   subscribe(listener: () => void): () => void
+  subscribePart(part: Part<SnapshotOf<WidgetShape>, KeyOf<WidgetShape>, never>, key: KeyOf<WidgetShape> | undefined, listener: () => void): () => void
   setOptions(options: WidgetOptions<WidgetShape, Data>): void
   settle(): void
   root(element: Element | null): void
@@ -126,6 +126,7 @@ export const createHandle = <WidgetShape extends AnyShape, Data>(widget: Widget<
   const roots = new Map<string, (element: Element | null) => void>()
   const natives = new Map<string, () => void>()
   const subscribers = new Set<() => void>()
+  const deferred = new Set<() => void>()
   const queued: Action<KeyOf<WidgetShape>>[] = []
   let muted = false
   let missed = false
@@ -133,6 +134,10 @@ export const createHandle = <WidgetShape extends AnyShape, Data>(widget: Widget<
   const notify = () => {
     missed = false
     for (const subscriber of subscribers) subscriber()
+
+    const waiting = [...deferred]
+    deferred.clear()
+    for (const subscriber of waiting) subscriber()
   }
 
   instance.subscribe(() => {
@@ -140,59 +145,25 @@ export const createHandle = <WidgetShape extends AnyShape, Data>(widget: Widget<
     else notify()
   })
 
-  const forward = <ReactEvent extends SyntheticEvent>(handle: (connection: Connection, event: ReactEvent['nativeEvent']) => boolean) => (event: ReactEvent) => {
-    if (connection.current && handle(connection.current, event.nativeEvent)) event.preventDefault()
+  const forward = (type: PropEvent) => (event: SyntheticEvent) => {
+    if (connection.current?.handle(type, event.nativeEvent)) event.preventDefault()
   }
 
-  const all: Listeners = {
-    onKeyDown: forward((current, event) => current.keydown(event)),
-    onClick: forward((current, event) => current.click(event)),
-    onContextMenu: forward((current, event) => current.contextmenu(event)),
-    onPointerDown: forward((current, event) => current.pointerdown(event)),
-    onPointerMove: forward((current, event) => current.pointermove(event)),
-    onPointerOver: forward((current, event) => current.pointerover(event)),
-    onPointerOut: forward((current, event) => current.pointerout(event)),
-    onWheel: forward((current, event) => current.wheel(event)),
-    onFocus: forward((current, event) => current.focusin(event)),
-    onBlur: forward((current, event) => current.focusout(event)),
-    onChange: forward((current, event) => current.input(event)),
-    onToggle: forward((current, event) => current.toggle(event)),
-    onLoad: forward((current, event) => current.load(event)),
-    onError: forward((current, event) => current.error(event)),
-    onCancel: forward((current, event) => current.cancel(event)),
-    onClose: forward((current, event) => current.close(event)),
-    onSubmit: forward((current, event) => current.submit(event as SubmitEvent)),
-    onDragEnter: forward((current, event) => current.dragenter(event)),
-    onDragOver: forward((current, event) => current.dragover(event)),
-    onDragLeave: forward((current, event) => current.dragleave(event)),
-    onDrop: forward((current, event) => current.drop(event)),
-    onPaste: forward((current, event) => current.paste(event)),
-  }
-
-  const events = eventsFor(widget.listens)
+  const events = widget.heard.events
   const spinning = spins(widget.listens)
   const handledNatively = (event: DomEvent) => isNative(event) || (spinning && event === 'wheel')
   const propEvents = events.filter((event): event is PropEvent => !handledNatively(event))
   const nativeEvents = events.filter(handledNatively)
-  const listeners: Partial<Listeners> = Object.fromEntries(propEvents.map((event) => [PROPS[event], all[PROPS[event]]]))
-
-  const handleNatively = (current: Connection, event: Event) => {
-    if (event.type === 'touchmove') return current.touchmove(event as TouchEvent)
-    if (event.type === 'beforeinput') return current.beforeinput(event as InputEvent)
-    if (event.type === 'change') return current.change(event)
-    if (event.type === 'wheel') return current.wheel(event as globalThis.WheelEvent)
-
-    return current.scroll(event)
-  }
+  const listeners: Partial<Listeners> = Object.fromEntries(propEvents.map((event) => [PROPS[event], forward(event)]))
 
   const onNative = (event: Event) => {
     const current = connection.current
     if (!current) return
 
-    if (event.type === 'scrollend') return flushSync(() => current.scrollend(event))
+    const type = event.type as DomEvent
+    if (type === 'scrollend') return flushSync(() => current.handle(type, event))
 
-    const handled = handleNatively(current, event)
-    if (handled) event.preventDefault()
+    if (current.handle(type, event)) event.preventDefault()
   }
 
   const listenNatively = (name: string, element: Element | null) => {
@@ -216,6 +187,17 @@ export const createHandle = <WidgetShape extends AnyShape, Data>(widget: Widget<
     subscribe(subscriber) {
       subscribers.add(subscriber)
       return () => subscribers.delete(subscriber)
+    },
+    subscribePart(part, key, subscriber) {
+      const unsubscribe = instance.subscribePart(part, key, () => {
+        if (muted) deferred.add(subscriber)
+        else subscriber()
+      })
+
+      return () => {
+        deferred.delete(subscriber)
+        unsubscribe()
+      }
     },
     setOptions(next) {
       muted = true

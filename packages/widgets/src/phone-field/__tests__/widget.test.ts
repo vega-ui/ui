@@ -138,9 +138,15 @@ describe('Edge Cases', () => {
     expect(onChangeCountry.mock.calls).toEqual([['US']])
   })
 
-  it('cuts a number too long for its country, strict or loose', () => {
+  it('cuts a number too long for its country to the same text whether it is typed, pasted or set, strict or loose', () => {
     expect(typeInto(simulatePhone({ defaultCountry: 'US' }), '20155501239999').state.text).toBe('+1 201 555-0123')
     expect(typeInto(simulatePhone({ defaultCountry: 'US', strict: false }), '+120155501239999').state.text).toBe('+1 201 555-0123')
+
+    const pasted = simulatePhone({ defaultCountry: 'US' })
+    pasted.send(text.edit, { field: { value: pasted.state.text, selection: [3, 3] }, edit: { type: 'insertFromPaste', data: '20155501239' } })
+    expect(pasted.state.text).toBe('+1 201 555-0123')
+
+    expect(simulatePhone({ defaultCountry: 'US', defaultValue: '+120155501239' }).state.text).toBe('+1 201 555-0123')
   })
 
   it('shifts the digits after a deleted one', () => {
@@ -179,5 +185,25 @@ describe('Edge Cases', () => {
     const phoneField = simulatePhone({ defaultCountry: 'DE', defaultValue: '+12015550123' })
 
     expect(phoneField.state.text).toBe('+1 201 555-0123')
+  })
+})
+
+describe('Performance', () => {
+  it('reads the shown text once for its country and once for its value on a keystroke', () => {
+    const parsed: string[] = []
+    const counting: PhoneNumbering = {
+      ...phoneNumbering,
+      parse: (text, country) => {
+        parsed.push(text)
+        return phoneNumbering.parse(text, country)
+      },
+    }
+    const phoneField = typeInto(simulatePhone({ numbering: counting, defaultCountry: 'US' }), '415555')
+    parsed.length = 0
+
+    typeInto(phoneField, '2')
+
+    expect(phoneField.state.text).toBe('+1 415 555-2')
+    expect(parsed.filter((text) => text === '+1 415 555-2')).toHaveLength(2)
   })
 })

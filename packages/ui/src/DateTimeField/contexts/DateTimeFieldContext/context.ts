@@ -18,7 +18,7 @@ export interface DateTimeFieldContextState {
   max?: string
 }
 
-export const [DateTimeFieldProvider, useDateTimeFieldContext] = createContext<DateTimeFieldContextState>('DateTimeFieldContext', {
+export const [DateTimeFieldProvider, useDateTimeFieldContext] = createContext<DateTimeFieldContextState>('DateTimeFieldContext', () => ({
   handle: createHandle(dateTimeFieldWidget, {
     format: 'dd.MM.yyyy, HH:mm',
     step: undefined,
@@ -29,4 +29,4 @@ export const [DateTimeFieldProvider, useDateTimeFieldContext] = createContext<Da
     disabledDates: undefined,
   }, { id: 'date-time-field' }),
   calendar: gregorianCalendar,
-})
+}))

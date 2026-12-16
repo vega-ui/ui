@@ -1,5 +1,4 @@
 import {
-  act,
   AnyShape,
   Browser,
   Collection,
@@ -30,12 +29,14 @@ import {
   mod,
   nav,
   Part,
-  pointer,
   selection,
   Selection,
   state,
   Step,
+  watch,
 } from '@vega-ui/core'
+import * as act from '@vega-ui/core/act'
+import * as pointer from '@vega-ui/core/pointer'
 import { GridKey, GridLayoutCell, GridRangePosition, GridSelection } from './types'
 
 export type GridValue<Key extends GridKey = GridKey> = Key | null | readonly Key[]
@@ -88,6 +89,7 @@ export const gridInternal = <Key extends GridKey>() => ({
 
 export interface GridState<Key extends GridKey = GridKey> extends Browser, Identified {
   readonly options: GridBaseOptions<Key>
+  readonly settings: object
   readonly collection: Collection<Key>
   readonly timers: ReadonlyMap<string, number>
   readonly value: GridValue<Key>
@@ -532,6 +534,8 @@ export const createGridLogic = <State extends GridState<Key>, Key extends GridKe
     render: ([mode, readOnly]) => ({ role: 'grid', 'aria-multiselectable': mode === 'multiple' || mode === 'range' || undefined, 'aria-readonly': readOnly || undefined }),
   }
 
+  const selectsByKey = (state: State) => state.options.unitOf === undefined && state.options.selection !== 'range'
+
   const cell: Part<State, Key, GridCellData> = {
     select: (state, target, data) => {
       const empty = isEmpty(state, target)
@@ -552,6 +556,13 @@ export const createGridLogic = <State extends GridState<Key>, Key extends GridKe
       'data-range': range,
       tabIndex,
     }),
+    watch: [
+      watch.key(tabStop),
+      watch.keys((state: State) => (selectsByKey(state) ? keysOf(rules.value.get(state)) : [])),
+      watch.shared((state: State) => (selectsByKey(state) ? undefined : rules.value.get(state))),
+      watch.shared((state: State) => state.settings),
+      watch.shared((state: State) => state.collection),
+    ],
   }
 
   const invariants: Record<string, Invariant<State>> = {

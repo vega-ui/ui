@@ -6,4 +6,4 @@ export interface WheelPickerContextState {
   rows: number
 }
 
-export const [WheelPickerProvider, useWheelPickerContext] = createContext<WheelPickerContextState>('WheelPickerContext', { rows: 5 })
+export const [WheelPickerProvider, useWheelPickerContext] = createContext<WheelPickerContextState>('WheelPickerContext', () => ({ rows: 5 }))

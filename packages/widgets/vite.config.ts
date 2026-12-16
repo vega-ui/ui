@@ -20,7 +20,7 @@ export default defineConfig({
     }),
   ],
   build: {
-    sourcemap: true,
+    target: 'es2022',
     lib: {
       formats: ['es'],
       entry: entries,

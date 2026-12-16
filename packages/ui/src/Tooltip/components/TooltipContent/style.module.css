@@ -13,7 +13,8 @@
     scale: .9;
     transition:
             scale var(--transition-fast-state-delay) var(--ease-exit),
-            opacity var(--transition-fast-state-delay) var(--ease-exit);
+            opacity var(--transition-fast-state-delay) var(--ease-exit),
+            filter var(--transition-fast-state-delay) var(--ease-exit);
 }
 
 .tooltipContent:where([data-status='open']) {
@@ -23,7 +24,7 @@
 
 @starting-style {
     .tooltipContent:where([data-status='open']) {
-        opacity: 0;
+        filter: opacity(0);
         scale: .9;
     }
 }

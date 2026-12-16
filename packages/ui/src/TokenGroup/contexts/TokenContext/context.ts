@@ -7,4 +7,4 @@ export interface TokenContextState {
   disabled: boolean
 }
 
-export const [TokenProvider, useTokenContext] = createContext<TokenContextState>('TokenContext', { value: '', disabled: false })
+export const [TokenProvider, useTokenContext] = createContext<TokenContextState>('TokenContext', () => ({ value: '', disabled: false }))

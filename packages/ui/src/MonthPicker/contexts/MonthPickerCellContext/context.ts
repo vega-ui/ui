@@ -24,10 +24,10 @@ export interface MonthPickerCellInternalContextData extends MonthPickerCellConte
   col: number
 }
 
-export const [MonthPickerCellProvider, useMonthPickerCellInternalContext] = createContext<MonthPickerCellInternalContextData>('MonthPickerCell', {
+export const [MonthPickerCellProvider, useMonthPickerCellInternalContext] = createContext<MonthPickerCellInternalContextData>('MonthPickerCell', () => ({
   col: 0,
   date: '',
   label: '',
-})
+}))
 
 export const useMonthPickerCellContext = (): MonthPickerCellContextData => useMonthPickerCellInternalContext()

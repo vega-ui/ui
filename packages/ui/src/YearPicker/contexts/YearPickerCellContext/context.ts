@@ -24,10 +24,10 @@ export interface YearPickerCellInternalContextData extends YearPickerCellContext
   col: number
 }
 
-export const [YearPickerCellProvider, useYearPickerCellInternalContext] = createContext<YearPickerCellInternalContextData>('YearPickerCell', {
+export const [YearPickerCellProvider, useYearPickerCellInternalContext] = createContext<YearPickerCellInternalContextData>('YearPickerCell', () => ({
   col: 0,
   date: '',
   label: '',
-})
+}))
 
 export const useYearPickerCellContext = (): YearPickerCellContextData => useYearPickerCellInternalContext()

@@ -1,4 +1,6 @@
-import { Action, act, collection, command, defineWidget, Entry, Input, internal, keep, layout, lifecycle, listening, matching, measure, Metrics, pointer, Rect, ROOT, ScrollBox, scroll, source, state, Step } from '@vega-ui/core'
+import { Action, collection, command, defineWidget, Entry, Input, internal, keep, layout, lifecycle, listening, matching, measure, Metrics, Rect, ROOT, ScrollBox, scroll, source, state, Step } from '@vega-ui/core'
+import * as act from '@vega-ui/core/act'
+import * as pointer from '@vega-ui/core/pointer'
 import { getOffsetIndexes } from '@vega-ui/utils'
 
 export type SnapScrollerEntry = Entry<number, undefined>

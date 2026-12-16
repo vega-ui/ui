@@ -1,4 +1,6 @@
-import { act, collection, controlled, defineWidget, Entry, internal, keep, listening, measure, pointer, roving, source, state, Step } from '@vega-ui/core'
+import { collection, controlled, defineWidget, Entry, internal, keep, listening, measure, roving, source, state, Step } from '@vega-ui/core'
+import * as act from '@vega-ui/core/act'
+import * as pointer from '@vega-ui/core/pointer'
 
 export interface PageControlItemData {
   readonly disabled: boolean

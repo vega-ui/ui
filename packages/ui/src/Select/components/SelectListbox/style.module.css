@@ -24,7 +24,8 @@
     max-block-size: 250px;
     transition:
             scale var(--duration-spring) var(--ease-spring),
-            opacity var(--duration-exit) var(--ease-smooth);
+            opacity var(--duration-exit) var(--ease-smooth),
+            filter var(--duration-exit) var(--ease-smooth);
     border-radius: calc(var(--select-size) * var(--select-listbox-br-ratio, var(--select-br-ratio)) + var(--spacing-3));
 }
 
@@ -48,7 +49,7 @@
 @starting-style {
     .listbox:where(:popover-open) {
         scale: .95;
-        opacity: 0;
+        filter: opacity(0);
     }
 }
 

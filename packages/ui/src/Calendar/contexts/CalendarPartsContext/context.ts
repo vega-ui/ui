@@ -12,8 +12,8 @@ export interface CalendarPartsContextState {
   years: YearPickerProps
 }
 
-export const [CalendarPartsProvider, useCalendarPartsContext] = createContext<CalendarPartsContextState>('CalendarPartsContext', {
+export const [CalendarPartsProvider, useCalendarPartsContext] = createContext<CalendarPartsContextState>('CalendarPartsContext', () => ({
   days: {},
   months: {},
   years: {},
-})
+}))

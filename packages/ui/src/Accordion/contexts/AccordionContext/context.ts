@@ -18,11 +18,11 @@ export interface AccordionContextState {
   changeExpanded(expanded: readonly string[]): void
 }
 
-export const [AccordionProvider, useAccordionInternalContext] = createContext<AccordionInternalContextState>('AccordionContext', {
+export const [AccordionProvider, useAccordionInternalContext] = createContext<AccordionInternalContextState>('AccordionContext', () => ({
   handle: createHandle(accordionWidget, { multiple: false, items: [] }, { id: 'accordion' }),
   size: 'md',
   multiple: false,
-})
+}))
 
 const tracked = {
   expanded: (state: typeof accordionShape.__snapshot) => state.expanded,

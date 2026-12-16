@@ -16,7 +16,7 @@ export interface MonthFieldContextState {
   max?: string
 }
 
-export const [MonthFieldProvider, useMonthFieldContext] = createContext<MonthFieldContextState>('MonthFieldContext', {
+export const [MonthFieldProvider, useMonthFieldContext] = createContext<MonthFieldContextState>('MonthFieldContext', () => ({
   handle: createHandle(dateFieldWidget, {
     type: 'month',
     format: 'MM.yyyy',
@@ -27,4 +27,4 @@ export const [MonthFieldProvider, useMonthFieldContext] = createContext<MonthFie
     disabledDates: undefined,
   }, { id: 'month-field' }),
   calendar: gregorianCalendar,
-})
+}))

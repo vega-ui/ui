@@ -92,7 +92,7 @@ describe('NumberField', () => {
         await userEvent.click(getIncrement(r));
         await userEvent.click(getIncrement(r));
 
-        await expect.element(getInput(r)).toHaveValue('1');
+        await expect.element(getInput(r)).toHaveValue('2');
       });
     });
 
@@ -125,7 +125,7 @@ describe('NumberField', () => {
       r.rerender(<NumberFieldTest onInput={onInput} />);
       
       await userEvent.click(getIncrement(r));
-      await waitFor(() => expect(getInput(r)).toHaveValue('0'));
+      await waitFor(() => expect(getInput(r)).toHaveValue('1'));
       
       await waitFor(() => expect(onInput).toHaveBeenCalled());
     });
@@ -138,7 +138,7 @@ describe('NumberField', () => {
         const notPrevented = fireEvent.wheel(input, { deltaY: -10 });
 
         expect(notPrevented).toBe(false);
-        await expect.element(input).toHaveValue('0');
+        await expect.element(input).toHaveValue('1');
       });
 
       it('leaves the value and the page scroll alone without focus', async () => {

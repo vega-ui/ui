@@ -10,9 +10,9 @@ export interface DrawerInternalContextState {
   position?: DrawerPosition
 }
 
-export const [DrawerProvider, useDrawerInternalContext] = createContext<DrawerInternalContextState>('DrawerContext', {
+export const [DrawerProvider, useDrawerInternalContext] = createContext<DrawerInternalContextState>('DrawerContext', () => ({
   handle: createHandle(drawerWidget, { position: 'end' }, { id: 'drawer' }),
-})
+}))
 
 export interface DrawerContextState {
   open: boolean

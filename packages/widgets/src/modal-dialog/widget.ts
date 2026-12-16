@@ -1,4 +1,7 @@
-import { act, browser, command, controlled, defineWidget, field, handled, internal, keep, KeyOfState, lifecycle, listening, matching, ownedField, pointer, state, Step } from '@vega-ui/core'
+import { command, controlled, defineWidget, field, handled, internal, keep, KeyOfState, lifecycle, listening, matching, ownedField, state, Step } from '@vega-ui/core'
+import * as act from '@vega-ui/core/act'
+import * as browser from '@vega-ui/core/browser'
+import * as pointer from '@vega-ui/core/pointer'
 
 /**
  * Which user actions close a modal, like the native `closedby` attribute:
@@ -6,7 +9,7 @@ import { act, browser, command, controlled, defineWidget, field, handled, intern
  */
 export type ModalDialogClosedBy = 'any' | 'closerequest' | 'none'
 
-type Stage = 'closed' | 'mounting' | 'open' | 'closedByBrowser'
+type Stage = 'closed' | 'mounting' | 'open' | 'closedByBrowser' | 'exiting' | 'leaving'
 
 export const DIALOG = 'dialog'
 
@@ -41,17 +44,19 @@ const fieldsOf = <State extends ModalDialogState>() => ({
 })
 
 const SHOW = [act.showModal(DIALOG)]
-const SETTLING = [act.awaitAnimations(DIALOG)]
+const RESHOW = [act.hidePopover(DIALOG), ...SHOW]
+const exitOf = (returnValue: string | undefined) => [act.closeDialog(DIALOG, returnValue), act.showPopover(DIALOG), act.flushStyles(DIALOG)]
+const leaving = (stage: Stage) => stage === 'exiting' || stage === 'leaving'
 
 export const isMounted = (state: ModalDialogState) => state.open || state.stage !== 'closed'
 
-export const isRendered = (state: ModalDialogState) => state.stage === 'open' || state.stage === 'closedByBrowser'
+export const isRendered = (state: ModalDialogState) => state.stage === 'open' || state.stage === 'closedByBrowser' || leaving(state.stage)
 
 export const closeModalDialog = <State extends ModalDialogState>(state: State, returnValue?: string) => {
   const fields = fieldsOf<State>()
   const next = fields.returnValue.set(fields.open.set(state, false), returnValue)
   if (fields.open.controlled(state)) return handled(next)
-  if (state.stage === 'open') return handled(next, SETTLING)
+  if (state.stage === 'open') return handled(fields.stage.set(next, 'exiting'), exitOf(returnValue))
 
   return handled(fields.stage.set(next, 'closed'))
 }
@@ -63,7 +68,7 @@ export const modalDialogSteps = <State extends ModalDialogState>(): DialogStep<S
     const next = fields.open.set(state, true)
     if (fields.open.controlled(state) || state.stage === 'open') return keep(next)
 
-    return keep(fields.stage.set(next, 'mounting'), SHOW)
+    return keep(fields.stage.set(next, 'mounting'), leaving(state.stage) ? RESHOW : SHOW)
   }
 
   const commands: DialogStep<State> = (state, input) => {
@@ -76,8 +81,9 @@ export const modalDialogSteps = <State extends ModalDialogState>(): DialogStep<S
   const following: DialogStep<State> = (state, input) => {
     if (!input.is(lifecycle.connect) && !input.is(lifecycle.options)) return undefined
     if (input.is(lifecycle.options) && !input.changed?.includes('open')) return keep(state)
-    if (state.open) return keep(fields.stage.set(state, state.stage === 'open' ? 'open' : 'mounting'), state.stage === 'open' ? [] : SHOW)
-    if (state.stage === 'open') return keep(state, SETTLING)
+    if (state.open && state.stage === 'open') return keep(state)
+    if (state.open) return keep(fields.stage.set(state, 'mounting'), leaving(state.stage) ? RESHOW : SHOW)
+    if (state.stage === 'open') return keep(fields.stage.set(state, 'exiting'), exitOf(state.returnValue))
     if (state.stage === 'closedByBrowser') return keep(fields.stage.set(state, 'closed'))
 
     return keep(state)
@@ -113,13 +119,15 @@ export const modalDialogSteps = <State extends ModalDialogState>(): DialogStep<S
 
   const settled: DialogStep<State> = (state, input) => {
     if (!input.is(browser.animationEnd) || input.part !== DIALOG) return undefined
-    if (state.open || state.stage !== 'open') return keep(state)
+    if (state.open || state.stage !== 'leaving') return keep(state)
 
-    return keep(state, [act.closeDialog(DIALOG, state.returnValue)])
+    return keep(fields.stage.set(state, 'closed'), [act.hidePopover(DIALOG)])
   }
 
   const closed = listening<State, KeyOfState<State>, typeof DIALOG>([browser.close], (state, input) => {
     if (!input.is(browser.close) || input.part !== DIALOG) return undefined
+    if (state.stage === 'exiting') return keep(fields.stage.set(state, 'leaving'), [act.awaitAnimations(DIALOG)])
+    if (state.stage === 'leaving') return keep(state)
     if (!state.open) return keep(fields.stage.set(state, 'closed'))
 
     const next = fields.open.set(state, false)
@@ -129,7 +137,7 @@ export const modalDialogSteps = <State extends ModalDialogState>(): DialogStep<S
   return [commands, following, shown, requests, settled, closed]
 }
 
-export const modalDialogStatus = (open: boolean) => ({ 'data-status': open ? 'open' : 'close' })
+export const modalDialogStatus = (open: boolean, stage: Stage) => ({ 'data-status': open || stage === 'exiting' ? 'open' : 'close', inert: leaving(stage) || undefined })
 
 type ModalDialogSnapshot = typeof modalDialogShape.__snapshot
 
@@ -142,8 +150,8 @@ export const modalDialogWidget = defineWidget({
     dialog: {
       ...modalDialogShape.part(() => [] as const, () => ({})),
       live: modalDialogShape.part(
-        (state) => [state.open] as const,
-        ([open]) => modalDialogStatus(open),
+        (state) => [state.open, state.stage] as const,
+        ([open, stage]) => modalDialogStatus(open, stage),
       ),
     },
   },

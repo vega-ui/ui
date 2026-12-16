@@ -1,11 +1,12 @@
 'use client';
 
-import { FC, HTMLAttributes, Ref } from 'react';
+import { FC, HTMLAttributes, Ref, useLayoutEffect, useRef } from 'react';
 import { useMergeRefs } from '@vega-ui/hooks';
 import { csx } from '@vega-ui/utils';
 import { LABEL, labelPart } from '@vega-ui/widgets/tree';
 import { useOutput, usePart } from '../../../internals/widget';
 import { useTreeContext, useTreeItemContext } from '../../contexts';
+import { getSpokenText } from '../../helpers';
 import style from './style.module.css';
 
 export interface TreeItemLabelProps extends Omit<HTMLAttributes<HTMLDivElement>, 'id'> {
@@ -22,11 +23,27 @@ export const TreeItemLabel: FC<TreeItemLabelProps> = ({
   ...props
 }) => {
   const { handle } = useTreeContext()
-  const { value, disabled } = useTreeItemContext()
+  const { value, disabled, announce } = useTreeItemContext()
   const key = value ?? ''
   const attrs = useOutput(handle, labelPart, key, { disabled })
   const register = usePart(handle, LABEL, labelPart, key)
-  const labelRef = useMergeRefs([register, ref])
+  const element = useRef<HTMLDivElement>(null)
+  const labelRef = useMergeRefs([register, element, ref])
+
+  useLayoutEffect(() => {
+    const row = element.current
+    if (!announce || !row) return
+
+    const reread = () => announce(getSpokenText(row))
+    reread()
+    const observer = new MutationObserver(reread)
+    observer.observe(row, { subtree: true, childList: true, characterData: true, attributeFilter: ['aria-hidden'] })
+
+    return () => {
+      observer.disconnect()
+      announce('')
+    }
+  }, [announce])
 
   return (
     <div

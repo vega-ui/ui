@@ -3,7 +3,7 @@
 import { CSSProperties, FC, HTMLAttributes, Ref } from 'react';
 import { csx } from '@vega-ui/utils';
 import { useSnapshot } from '../internals/widget';
-import { IDLE_COLOR_HANDLE, useColorPickerContext } from '../ColorPicker/contexts';
+import { idleColorHandle, useColorPickerContext } from '../ColorPicker/contexts';
 import { colorValueOf } from '@vega-ui/widgets/color';
 import { ColorSwatchSize } from './types';
 import { Slot } from '../Slot';
@@ -44,7 +44,7 @@ export interface ColorSwatchProps extends HTMLAttributes<HTMLElement> {
 export const ColorSwatch: FC<ColorSwatchProps> = ({ color, size = 'md', asChild, children, className, style: cssStyle, ...props }) => {
   const picker = useColorPickerContext()
   const followed = color === undefined ? picker?.handle : undefined
-  const current = useSnapshot(followed ?? IDLE_COLOR_HANDLE, (state) => (state.value === '' ? '' : colorValueOf(state)))
+  const current = useSnapshot(followed ?? idleColorHandle(), (state) => (state.value === '' ? '' : colorValueOf(state)))
   const shown = color ?? current
   const Element = asChild ? Slot : 'span'
 

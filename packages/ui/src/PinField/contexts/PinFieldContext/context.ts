@@ -14,12 +14,12 @@ export interface PinFieldInternalContextState {
   minLength?: number
 }
 
-export const [PinFieldProvider, usePinFieldInternalContext] = createContext<PinFieldInternalContextState>('PinFieldContext', {
+export const [PinFieldProvider, usePinFieldInternalContext] = createContext<PinFieldInternalContextState>('PinFieldContext', () => ({
   handle: createHandle(pinFieldWidget, { maxLength: 4, minLength: undefined, mask: undefined, disabled: false }, { id: 'pin-field' }),
   size: 'md',
   disabled: false,
   maxLength: 4,
-})
+}))
 
 export interface PinFieldContextState {
   value: string

@@ -13,10 +13,10 @@ export interface SegmentedControlInternalContextState {
   onChangeValue?(value: SegmentedControlValue): void
 }
 
-export const [SegmentedControlProvider, useSegmentedControlInternalContext] = createContext<SegmentedControlInternalContextState>('SegmentedControlContext', {
+export const [SegmentedControlProvider, useSegmentedControlInternalContext] = createContext<SegmentedControlInternalContextState>('SegmentedControlContext', () => ({
   size: undefined,
   disabled: undefined,
-})
+}))
 
 export interface SegmentedControlContextState {
   name: string | undefined

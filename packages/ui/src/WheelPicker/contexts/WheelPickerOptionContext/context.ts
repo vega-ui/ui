@@ -7,4 +7,4 @@ export interface WheelPickerOptionContextState {
   label: string
 }
 
-export const [WheelPickerOptionProvider, useWheelPickerOptionContext] = createContext<WheelPickerOptionContextState>('WheelPickerOptionContext', { index: 0, label: '' })
+export const [WheelPickerOptionProvider, useWheelPickerOptionContext] = createContext<WheelPickerOptionContextState>('WheelPickerOptionContext', () => ({ index: 0, label: '' }))

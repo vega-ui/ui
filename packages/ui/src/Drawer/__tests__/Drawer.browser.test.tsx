@@ -132,8 +132,9 @@ describe('Drawer', () => {
 
         await userEvent.click(r.getByRole('button', { name: 'Done' }));
 
-        expect((r.getByTestId('close-content') as HTMLDialogElement).open).toBe(true);
-        expect(r.getByTestId('close-content')).toHaveAttribute('data-status', 'close');
+        expect(r.getByTestId('close-content').matches(':modal')).toBe(false);
+        await expect.element(r.getByTestId('close-content')).toHaveAttribute('data-status', 'close');
+        expect(r.getByTestId('close-content').matches(':popover-open')).toBe(true);
         await expect.element(r.queryByTestId('close-content')).not.toBeInTheDocument();
       });
 

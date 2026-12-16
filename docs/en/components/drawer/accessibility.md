@@ -90,7 +90,7 @@ In nested drawers `Escape` closes only the top one.
 - Focus should return sensibly to the original trigger or equivalent action on close.
 - Nested drawer stacks need real integration testing instead of isolated assumptions.
 
-Focus handling comes from the native `<dialog>`: the rest of the page is inert while the drawer is open, `Tab` stays inside the drawer (it can still reach the browser UI), and closing restores focus to the element that was focused before opening.
+Focus handling comes from the native `<dialog>`: the rest of the page is inert while the drawer is open, `Tab` stays inside the drawer (it can still reach the browser UI), and closing restores focus to the element that was focused before opening. Closing frees the page and restores focus at once: the drawer plays its exit animation above the page without taking clicks or focus.
 
 On open the drawer itself takes focus, so nothing inside is highlighted and screen readers announce its title; `Tab` moves to the first control. Put `autoFocus` on a child to focus it instead, for example the first field of a form. This differs from a native `<dialog>`, which focuses its first control: that is often a close button, or a control far down a long drawer, which the drawer then scrolls to. For the native behavior, put `autoFocus` on the first control.
 

@@ -4,13 +4,13 @@ import { HTMLAttributes, Ref, useId, useState } from 'react';
 import { csx } from '@vega-ui/utils';
 import styles from './style.module.css';
 import { useMergeRefs } from '@vega-ui/hooks';
-import { useSnapshot, useWidget } from '../internals/widget';
+import { useWidget } from '../internals/widget';
 import { anchorNameOf } from '../internals/anchor';
 import { ListboxEntry, ListboxSelected } from '@vega-ui/widgets/listbox'
 import { ListboxProvider } from '../Listbox/contexts';
 import { ListboxValue } from '../Listbox';
-import { isShown, selectWidget } from '@vega-ui/widgets/select';
-import { SelectProvider } from './contexts';
+import { selectWidget } from '@vega-ui/widgets/select';
+import { SelectProvider, SelectValueElementProvider } from './contexts';
 import { SelectSize, SelectVariant } from './types';
 
 export interface SelectProps<Value extends string | number = string, Multiple extends boolean = false> extends Omit<HTMLAttributes<HTMLDivElement>, 'defaultValue'> {
@@ -99,8 +99,6 @@ export interface SelectProps<Value extends string | number = string, Multiple ex
   typeahead?: boolean
 }
 
-const readValue = (state: typeof selectWidget.shape.__snapshot) => state.value
-
 /** A Select is a UI component that provides a dropdown menu of options from which users can choose one, or several with `multiple`. It is commonly used for forms and filtering, offering a list of predefined values in a compact, accessible manner */
 export const Select = <Value extends string | number, Multiple extends boolean = false>({
   className,
@@ -134,8 +132,6 @@ export const Select = <Value extends string | number, Multiple extends boolean =
     defaultOpen,
     onChangeOpen,
   }))
-  const selected = useSnapshot(handle, readValue)
-  const open = useSnapshot(handle, isShown)
   const mergedRef = useMergeRefs([handle.root, ref])
 
   const anchorName = anchorNameOf(useId())
@@ -145,25 +141,24 @@ export const Select = <Value extends string | number, Multiple extends boolean =
       handle={handle}
       size={size}
       variant={variant}
-      open={open}
       disabled={disabled}
       readOnly={readOnly}
-      valueElement={valueElement}
       setValueElement={setValueElement}
-      selected={selected}
       multiple={multiple ?? false}
       anchorName={anchorName}
     >
-      <ListboxProvider handle={handle} size={size} disabled={disabled} multiple={multiple ?? false}>
-        <div
-          data-size={size}
-          className={csx(styles.select, className)}
-          ref={mergedRef}
-          {...handle.listen({}, props)}
-        >
-          {children}
-        </div>
-      </ListboxProvider>
+      <SelectValueElementProvider valueElement={valueElement}>
+        <ListboxProvider handle={handle} size={size} disabled={disabled} multiple={multiple ?? false}>
+          <div
+            data-size={size}
+            className={csx(styles.select, className)}
+            ref={mergedRef}
+            {...handle.listen({}, props)}
+          >
+            {children}
+          </div>
+        </ListboxProvider>
+      </SelectValueElementProvider>
     </SelectProvider>
   )
 }

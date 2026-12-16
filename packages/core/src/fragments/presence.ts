@@ -1,6 +1,8 @@
-import { browser, lifecycle } from '../input'
+import { lifecycle } from '../input'
+import * as browser from '../input/browser'
 import { Field, Reader } from '../state'
-import { act, Action, keep, KeyOfState, listening, Result, runSteps, Step } from '../step'
+import { Action, keep, KeyOfState, listening, Result, runSteps, Step } from '../step'
+import * as act from '../step/act'
 import { PartOfState } from '../state/shape'
 
 type Shown<Key> = readonly (Key | undefined)[]

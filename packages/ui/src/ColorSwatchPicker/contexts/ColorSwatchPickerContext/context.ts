@@ -1,27 +1,24 @@
 'use client';
 
 import { createContext } from '../../../internals/context';
-import { createHandle, WidgetHandle } from '../../../internals/widget';
-import { colorSwatchPickerShape, colorSwatchPickerWidget } from '@vega-ui/widgets/color-swatch-picker';
+import { WidgetHandle } from '../../../internals/widget';
+import { colorShape } from '@vega-ui/widgets/color';
 import { ColorSwatchSize } from '../../../ColorSwatch';
 
 export interface ColorSwatchPickerContextState {
-  handle: WidgetHandle<typeof colorSwatchPickerShape>
+  color?: WidgetHandle<typeof colorShape>
+  value?: string | readonly string[]
   multiple: boolean
   name?: string
   disabled?: boolean
   required?: boolean
   size: ColorSwatchSize
-  isSelected(color: string): boolean | undefined
-  isDefaultSelected(color: string): boolean
+  defaultValue?: string | readonly string[]
   select(color: string, input: HTMLInputElement): void
 }
 
-export const [ColorSwatchPickerProvider, useColorSwatchPickerContext] = createContext<ColorSwatchPickerContextState>('ColorSwatchPickerContext', {
-  handle: createHandle(colorSwatchPickerWidget, { items: [], value: undefined, format: undefined }, { id: 'color-swatch-picker' }),
+export const [ColorSwatchPickerProvider, useColorSwatchPickerContext] = createContext<ColorSwatchPickerContextState>('ColorSwatchPickerContext', () => ({
   multiple: false,
   size: 'md',
-  isSelected: () => undefined,
-  isDefaultSelected: () => false,
   select: () => {},
-})
+}))

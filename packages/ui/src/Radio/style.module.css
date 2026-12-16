@@ -13,7 +13,9 @@
     border: 1px solid var(--radio-border-color);
     cursor: pointer;
     box-sizing: border-box;
-    transition: all var(--transition-state-delay) ease-in;
+    transition-property: border-color, border-width, opacity, outline-color, outline-width, outline-offset;
+    transition-duration: var(--transition-state-delay);
+    transition-timing-function: ease-in;
 }
 
 /* sizes */

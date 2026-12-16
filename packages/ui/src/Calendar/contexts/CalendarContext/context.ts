@@ -26,22 +26,24 @@ export interface CalendarInternalContextState {
   next(): void
 }
 
-const defaultWidget = createCalendar()
+export const [CalendarProvider, useCalendarInternalContext] = createContext<CalendarInternalContextState>('CalendarContext', () => {
+  const widget = createCalendar()
 
-export const [CalendarProvider, useCalendarInternalContext] = createContext<CalendarInternalContextState>('CalendarContext', {
-  handle: createHandle(defaultWidget, { calendar: gregorianCalendar, today: undefined, min: undefined, max: undefined, isDisabled: () => false, selected: [], autoFocus: undefined, disabled: false, yearsPerPage: 12, granularity: 'day', selection: 'single' }, { id: 'calendar' }),
-  widget: defaultWidget,
-  calendar: gregorianCalendar,
-  locale: 'en-US',
-  changeFocusedDate() {},
-  closeView() {},
-  toggleView() {},
-  prev() {},
-  next() {},
-  selection: 'single',
-  size: 'sm',
-  variant: 'secondary',
-  view: 'day',
+  return {
+    handle: createHandle(widget, { calendar: gregorianCalendar, today: undefined, min: undefined, max: undefined, isDisabled: () => false, selected: [], autoFocus: undefined, disabled: false, yearsPerPage: 12, granularity: 'day', selection: 'single' }, { id: 'calendar' }),
+    widget,
+    calendar: gregorianCalendar,
+    locale: 'en-US',
+    changeFocusedDate() {},
+    closeView() {},
+    toggleView() {},
+    prev() {},
+    next() {},
+    selection: 'single',
+    size: 'sm',
+    variant: 'secondary',
+    view: 'day',
+  }
 })
 
 export interface CalendarContextState {

@@ -1,4 +1,4 @@
-import { FC, HTMLAttributes, Ref } from 'react';
+import { FC, HTMLAttributes, ReactNode, Ref } from 'react';
 import { csx } from '@vega-ui/utils';
 import style from './style.module.css';
 import { useSelectInternalContext } from '../../contexts';
@@ -14,6 +14,11 @@ export interface SelectValueProps extends HTMLAttributes<HTMLSpanElement> {
    * by the selected option’s content.
    */
   placeholder?: string;
+
+  /**
+   * Content shown while an option is selected, in place of the copy of the selected option. Unlike the copy, it renders on the server.
+   */
+  children?: ReactNode;
 
   /**
    * Ref forwarded to the root span element.

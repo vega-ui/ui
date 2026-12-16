@@ -26,10 +26,11 @@ export default defineConfig({
     })
   ],
   build: {
-    sourcemap: true,
+    target: 'es2022',
+    cssTarget: ['es2020', 'edge88', 'firefox78', 'chrome87', 'safari14'],
     lib: {
       formats: ['es'],
-      entry: [resolve(__dirname, 'src/index.ts'), ...globSync('src/**/*/index.ts')],
+      entry: [resolve(__dirname, 'src/index.ts'), ...globSync('src/**/*/index.ts', { exclude: (path) => path.includes('__tests__') })],
       fileName: (_, entryName) => {
         const path = `${entryName}.js`
         return path.startsWith('src') ? path.replace('src/', '') : path;

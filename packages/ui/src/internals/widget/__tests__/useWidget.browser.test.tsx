@@ -5,7 +5,7 @@ import { afterEach, describe, expect, it, onTestFinished, vi } from 'vitest'
 import { render } from 'vitest-browser-react'
 import { userEvent } from 'vitest/browser'
 import { collection, controlled, defineWidget, Entry, idOf, internal, keep, key, listening, matching, pointer, ROOT, roving, scroll, selection, source, state, text } from '@vega-ui/core'
-import { useItem, useOutput, useSnapshot, useWidget, WidgetHandle } from '..'
+import { createHandle, useItem, useOutput, usePart, useSnapshot, useWidget, WidgetHandle } from '..'
 
 interface Item {
   readonly id: string
@@ -140,6 +140,30 @@ describe('Critical User Paths', () => {
 })
 
 describe('Performance', () => {
+  it('does not call an item listener that unsubscribed while its notification waited for the owner render to settle', () => {
+    const handle = createHandle(listbox, { items, mode: 'single' }, { id: 'listbox' })
+    const listener = vi.fn()
+    const unsubscribe = handle.subscribePart(listbox.output.option, 'a', listener)
+
+    handle.setOptions({ items: items.slice(1), mode: 'single' })
+    unsubscribe()
+    handle.settle()
+
+    expect(listener).not.toHaveBeenCalled()
+  })
+
+  it('reads each option once on mount', async () => {
+    let reads: { mock: { calls: unknown[][] } } | undefined
+    const Probe: FC = () => {
+      const handle = useContext(ListboxContext)!
+      reads ??= vi.spyOn(handle.instance, 'render')
+      return null
+    }
+    await render(<Listbox items={items} mode='single'><Probe /><Options /></Listbox>)
+
+    expect(reads?.mock.calls.filter(([part]) => part === listbox.output.option)).toHaveLength(items.length)
+  })
+
   it('rerenders only the options whose attributes changed', async () => {
     const screen = await render(<Listbox items={items} mode='single' defaultActive='a'><Options /></Listbox>)
     renders.clear()
@@ -174,6 +198,22 @@ describe('Performance', () => {
     expect(marker('Beta')).toBe('1')
     expect(marker('Alpha')).toBe('0')
     expect(marked).toBe(0)
+  })
+
+  it('paints only the part that attaches, not every painted element', async () => {
+    const select = vi.fn((state: typeof shape.__snapshot, key: string) => [state.active === key])
+    const output = { select: () => [] as const, render: () => ({}), live: { select, render: ([active]: readonly unknown[]) => ({ '--marker': active ? 1 : 0 }) } }
+    const Section: FC<{ id: string }> = ({ id }) => {
+      const handle = useContext(ListboxContext)!
+      const ref = usePart(handle, 'section', output, id)
+
+      return <div ref={ref}>{id}</div>
+    }
+    const sections = Array.from({ length: 20 }, (_, index) => `section-${index}`)
+
+    await render(<Listbox items={items} mode='single'>{sections.map((id) => <Section key={id} id={id} />)}</Listbox>)
+
+    expect(select.mock.calls.length).toBeLessThanOrEqual(sections.length * 5)
   })
 })
 

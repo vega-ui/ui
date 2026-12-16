@@ -18,7 +18,7 @@ export interface DateRangeFieldContextState {
   max?: string
 }
 
-export const [DateRangeFieldProvider, useDateRangeFieldContext] = createContext<DateRangeFieldContextState>('DateRangeFieldContext', {
+export const [DateRangeFieldProvider, useDateRangeFieldContext] = createContext<DateRangeFieldContextState>('DateRangeFieldContext', () => ({
   handle: createHandle(dateRangeFieldWidget, {
     format: 'dd.MM.yyyy',
     rangeSeparator: ' – ',
@@ -29,4 +29,4 @@ export const [DateRangeFieldProvider, useDateRangeFieldContext] = createContext<
     disabledDates: undefined,
   }, { id: 'date-range-field' }),
   calendar: gregorianCalendar,
-})
+}))

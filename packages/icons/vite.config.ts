@@ -19,7 +19,7 @@ export default defineConfig({
     svgr()
   ],
   build: {
-    sourcemap: true,
+    target: 'es2022',
     lib: {
       formats: ['es'],
       entry: resolve(__dirname, './src/index.ts'),

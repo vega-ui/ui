@@ -11,6 +11,6 @@ export interface FileFieldContextState {
   disabled?: boolean
 }
 
-export const [FileFieldProvider, useFileFieldContext] = createContext<FileFieldContextState>('FileFieldContext', {
+export const [FileFieldProvider, useFileFieldContext] = createContext<FileFieldContextState>('FileFieldContext', () => ({
   handle: createHandle(fileFieldWidget, { disabled: false, onChangeFiles: undefined }, { id: 'file-field' }),
-})
+}))

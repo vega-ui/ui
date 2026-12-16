@@ -314,7 +314,7 @@ describe('Edge Cases', () => {
     expect(onChangeActiveSnapPoint).toHaveBeenLastCalledWith(1)
 
     sheet.setOptions({ ...options, open: false } as SheetOptions)
-    sheet.send(browser.animationEnd, { part: DIALOG }).send(browser.close, { part: DIALOG })
+    sheet.send(browser.close, { part: DIALOG }).send(browser.animationEnd, { part: DIALOG })
     expect(onChangeActiveSnapPoint).toHaveBeenLastCalledWith(0)
 
     sheet.setOptions({ ...options, open: true } as SheetOptions)
