@@ -1,5 +1,21 @@
 # @vega-ui/icons
 
+## 3.0.0
+
+### Patch Changes
+
+- 5d2c9bd: The packages are built for ES2022 instead of ES2020, so class fields and other syntax ship as written instead of transpiled: `Toggle` takes 9.2 KB gzip instead of 9.5, `Select` 20.3 instead of 20.7 and `Calendar` 32.1 instead of 32.8. Every browser that supports the components already supports ES2022. The CSS output does not change.
+- a876533: - Flags: every rendered flag gets its own ids for masks, gradients and filters. Before, two copies of one flag shared ids, so a copy inside a hidden list made the visible one lose its gradients and filters in Chromium and Firefox
+  - `Badge` no longer declares the unused `--badge-padding-inline`
+  - `FieldsetLegend` and `FieldsetHeader` JSDoc: put the legend first in `Fieldset`, not inside `FieldsetHeader`, so it names the group
+  - JSDoc for `Progress.indeterminate`, `SliderTrack.ref`, `SliderRange.ref` and `Slot.children`
+- 2f319b8: The packages no longer ship source maps, which halves what an install downloads: `@vega-ui/react` packs to 252 KB instead of 466 KB, `@vega-ui/widgets` to 91 KB instead of 263 KB and `@vega-ui/icons` to 384 KB instead of 788 KB. The published JavaScript stays unminified and readable.
+- 51fe5bc: **`Heading` whitespace.** BREAKING: `Heading` no longer sets `white-space: pre-line` and collapses whitespace like a native heading, as `Text` does. Set `whiteSpace: 'pre-line'` where a newline in the string must break the line.
+
+  **Indeterminate `Progress`.** An indeterminate `Progress` leaves out `aria-valuenow`, also when it gets a `value`, so a screen reader does not announce a number for work whose amount is unknown.
+
+  **Flag references.** `FlagCC`, `FlagCI`, `FlagHR`, `FlagKP`, `FlagKR`, `FlagNZ`, `FlagVG` and `FlagVI` no longer carry `mask` references to masks they do not contain. The browsers ignored them, so the flags look the same.
+
 ## 2.5.0
 
 ### Minor Changes
