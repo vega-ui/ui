@@ -127,7 +127,8 @@ main:focus {
     }
 }
 
-html[data-accent='blue'] {
+html[data-accent='blue'],
+[data-accent='blue'] {
     --color-primary-0: var(--color-blue-accent-0);
     --color-primary-100: var(--color-blue-accent-100);
     --color-primary-200: var(--color-blue-accent-200);
@@ -142,7 +143,8 @@ html[data-accent='blue'] {
     --focus-color: var(--color-blue-accent-300);
 }
 
-html[data-accent='purple'] {
+html[data-accent='purple'],
+[data-accent='purple'] {
     --color-primary-0: var(--color-purple-accent-0);
     --color-primary-100: var(--color-purple-accent-100);
     --color-primary-200: var(--color-purple-accent-200);
@@ -157,7 +159,8 @@ html[data-accent='purple'] {
     --focus-color: var(--color-purple-accent-300);
 }
 
-html[data-accent='pink'] {
+html[data-accent='pink'],
+[data-accent='pink'] {
     --color-primary-0: var(--color-pink-accent-0);
     --color-primary-100: var(--color-pink-accent-100);
     --color-primary-200: var(--color-pink-accent-200);
@@ -172,7 +175,8 @@ html[data-accent='pink'] {
     --focus-color: var(--color-pink-accent-300);
 }
 
-html[data-accent='red'] {
+html[data-accent='red'],
+[data-accent='red'] {
     --color-primary-0: var(--color-red-accent-0);
     --color-primary-100: var(--color-red-accent-100);
     --color-primary-200: var(--color-red-accent-200);
@@ -187,7 +191,8 @@ html[data-accent='red'] {
     --focus-color: var(--color-red-accent-300);
 }
 
-html[data-accent='orange'] {
+html[data-accent='orange'],
+[data-accent='orange'] {
     --color-primary-0: var(--color-orange-accent-0);
     --color-primary-100: var(--color-orange-accent-100);
     --color-primary-200: var(--color-orange-accent-200);
@@ -202,7 +207,8 @@ html[data-accent='orange'] {
     --focus-color: var(--color-orange-accent-300);
 }
 
-html[data-accent='yellow'] {
+html[data-accent='yellow'],
+[data-accent='yellow'] {
     --color-primary-0: var(--color-yellow-accent-0);
     --color-primary-100: var(--color-yellow-accent-100);
     --color-primary-200: var(--color-yellow-accent-200);
@@ -217,7 +223,8 @@ html[data-accent='yellow'] {
     --focus-color: var(--color-yellow-accent-300);
 }
 
-html[data-accent='green'] {
+html[data-accent='green'],
+[data-accent='green'] {
     --color-primary-0: var(--color-green-accent-0);
     --color-primary-100: var(--color-green-accent-100);
     --color-primary-200: var(--color-green-accent-200);
@@ -232,7 +239,8 @@ html[data-accent='green'] {
     --focus-color: var(--color-green-accent-300);
 }
 
-html[data-accent='beryl'] {
+html[data-accent='beryl'],
+[data-accent='beryl'] {
     --color-primary-0: var(--color-beryl-accent-0);
     --color-primary-100: var(--color-beryl-accent-100);
     --color-primary-200: var(--color-beryl-accent-200);
@@ -247,31 +255,36 @@ html[data-accent='beryl'] {
     --focus-color: var(--color-beryl-accent-300);
 }
 
-html[data-radius='sharp'] {
+html[data-radius='sharp'],
+[data-radius='sharp'] {
     --radius: 0px;
     --site-br-ratio: 0;
     --site-radius-scale: 0;
 }
 
-html[data-radius='small'] {
+html[data-radius='small'],
+[data-radius='small'] {
     --radius: 2px;
     --site-br-ratio: 0.167;
     --site-radius-scale: 0.5;
 }
 
-html[data-radius='default'] {
+html[data-radius='default'],
+[data-radius='default'] {
     --radius: 4px;
     --site-br-ratio: 0.333;
     --site-radius-scale: 1;
 }
 
-html[data-radius='large'] {
+html[data-radius='large'],
+[data-radius='large'] {
     --radius: 6px;
     --site-br-ratio: 0.417;
     --site-radius-scale: 1.25;
 }
 
-html[data-radius='full'] {
+html[data-radius='full'],
+[data-radius='full'] {
     --radius: 8px;
     --site-br-ratio: 0.5;
     --site-radius-scale: 1.5;
@@ -279,4 +292,15 @@ html[data-radius='full'] {
 
 html[data-radius]:not([data-radius='default']) {
     --br-ratio: var(--site-br-ratio);
+}
+
+:not(html)[data-radius] {
+    --br-ratio: var(--site-br-ratio);
+    --radius-1: calc(var(--radius) * 1);
+    --radius-2: calc(var(--radius) * 2);
+    --radius-3: calc(var(--radius) * 3);
+    --radius-4: calc(var(--radius) * 4);
+    --radius-5: calc(var(--radius) * 5);
+    --radius-6: calc(var(--radius) * 6);
+    --radius-8: calc(var(--radius) * 8);
 }

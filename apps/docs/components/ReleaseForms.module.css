@@ -1,14 +1,41 @@
 .screen {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
     gap: var(--spacing-24);
     padding: var(--spacing-32);
 }
 
 .form {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--spacing-12) var(--spacing-10);
+    align-content: start;
+}
+
+.wide,
+.actions {
+    grid-column: 1 / -1;
+}
+
+.setting {
     display: flex;
-    flex-direction: column;
-    gap: var(--spacing-12);
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--spacing-6);
+}
+
+.check {
+    align-self: center;
+}
+
+.picker {
+    display: grid;
+    gap: var(--spacing-8);
+    inline-size: 232px;
+}
+
+.area {
+    inline-size: 100%;
 }
 
 .field {
@@ -39,7 +66,8 @@
     flex: 1;
     margin: 0;
     padding: var(--spacing-16);
-    overflow-x: auto;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
     border: 1px solid var(--release-line);
     border-radius: 20px;
     background: var(--release-alt);
@@ -64,5 +92,9 @@
     .screen {
         grid-template-columns: minmax(0, 1fr);
         padding: var(--spacing-16);
+    }
+
+    .form {
+        grid-template-columns: minmax(0, 1fr);
     }
 }

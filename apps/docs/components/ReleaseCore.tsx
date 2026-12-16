@@ -1,6 +1,6 @@
 'use client';
 
-import { useId, type CSSProperties } from 'react';
+import { useId } from 'react';
 import { Heading, Icon, Text } from '@vega-ui/react';
 import { Boxes, Braces, FlaskConical } from '@vega-ui/icons';
 import { ReleaseCopy } from './ReleaseCopy';
@@ -37,8 +37,8 @@ export const ReleaseCore = ({ entries, widgets, dependencies, tests }: ReleaseCo
         </div>
       </div>
       <ol className={styles.pipeline} aria-label='@vega-ui/core'>
-        {STAGES.map((stage, index) => (
-          <li data-text-style='body' key={stage} className={styles.stage} style={{ '--index': index } as CSSProperties}>
+        {STAGES.map((stage) => (
+          <li data-text-style='body' key={stage} className={styles.stage}>
             <code>{stage}</code>
           </li>
         ))}

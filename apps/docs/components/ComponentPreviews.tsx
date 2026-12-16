@@ -1612,7 +1612,7 @@ export const PREVIEWS: Record<string, Preview> = {
         <Skeleton asChild style={{ '--skeleton-radius': '50%' } as CSSProperties}>
           <Avatar size='md'><AvatarFallback>DW</AvatarFallback></Avatar>
         </Skeleton>
-        <div className={styles.list}>
+        <div className={styles.lines}>
           <Text textStyle='title-sm'><Skeleton>Dana Whitfield</Skeleton></Text>
           <Text textStyle='body-sm'><Skeleton>Product designer</Skeleton></Text>
         </div>

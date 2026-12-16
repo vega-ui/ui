@@ -55,10 +55,6 @@
     font-weight: inherit;
 }
 
-.copy {
-    view-timeline: --copy block;
-}
-
 .surface {
     width: min(100%, 1260px);
     border-radius: 28px;
@@ -229,68 +225,85 @@
     color: transparent;
 }
 
-@supports (animation-timeline: view()) {
-    @media (prefers-reduced-motion: no-preference) {
-        .reveal {
-            animation: reveal var(--release-ease) both;
-            animation-timeline: view();
-            animation-range: entry 0% entry 90%;
-        }
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+    .reveal:not([data-shown]) {
+        opacity: 0;
+        translate: 0 48px;
+    }
 
-        .device {
-            animation: tilt linear both;
-            animation-timeline: view();
-            animation-range: entry 0% cover 45%;
-        }
+    .reveal[data-shown] {
+        animation: reveal 900ms var(--release-ease) backwards;
+    }
 
-        .shimmer {
-            animation: shimmer linear both;
-            animation-timeline: view();
-            animation-range: entry 20% cover 55%;
-        }
+    .reveal:nth-child(2) {
+        animation-delay: 80ms;
+    }
 
-        .lit {
-            animation: light linear both;
-            animation-timeline: view();
-            animation-range: cover 15% cover 35%;
-        }
+    .reveal:nth-child(3) {
+        animation-delay: 160ms;
+    }
 
-        .reveal:nth-child(2) {
-            animation-range: entry 10% entry 100%;
-        }
+    .reveal:nth-child(4) {
+        animation-delay: 240ms;
+    }
 
-        .reveal:nth-child(3) {
-            animation-range: entry 20% cover 14%;
-        }
+    .reveal:nth-child(5) {
+        animation-delay: 320ms;
+    }
 
-        .reveal:nth-child(4) {
-            animation-range: entry 30% cover 17%;
-        }
+    .reveal:nth-child(6) {
+        animation-delay: 400ms;
+    }
 
-        .reveal:nth-child(5) {
-            animation-range: entry 40% cover 20%;
-        }
+    .device:not([data-shown]) {
+        opacity: 0.3;
+        transform: perspective(1600px) rotateX(58deg) translateY(120px) scale(0.86);
+    }
 
-        .reveal:nth-child(6) {
-            animation-range: entry 50% cover 23%;
-        }
+    .device[data-shown] {
+        animation: tilt 1400ms var(--release-ease) backwards;
+    }
 
-        .word {
-            animation: word linear both;
-            animation-timeline: --copy;
-            animation-range: cover calc(18% + var(--index) / var(--count) * 34%) cover calc(22% + var(--index) / var(--count) * 34%);
-        }
+    .shimmer:not([data-shown]) {
+        background-position: 100% 0;
+    }
 
-        .expand {
-            animation: expand linear both;
-            animation-timeline: view();
-            animation-range: entry 0% cover 40%;
-        }
+    .shimmer[data-shown] {
+        animation: shimmer 2000ms var(--release-ease) backwards;
+    }
 
-        .zoom {
-            animation: zoom var(--release-ease) both;
-            animation-timeline: view();
-            animation-range: entry 0% cover 45%;
-        }
+    .lit:not([data-shown]) {
+        opacity: 0.25;
+    }
+
+    .lit[data-shown] {
+        animation: light 800ms var(--release-ease) backwards;
+    }
+
+    .copy:not([data-shown]) .word {
+        opacity: 0.2;
+    }
+
+    .copy[data-shown] .word {
+        animation: word 400ms linear backwards;
+        animation-delay: calc(var(--index) / var(--count) * 1200ms);
+    }
+
+    .expand:not([data-shown]) {
+        clip-path: inset(0 9% round var(--expand-radius, 36px));
+    }
+
+    .expand[data-shown] {
+        animation: expand 1200ms var(--release-ease) backwards;
+    }
+
+    .zoom:not([data-shown]) {
+        opacity: 0;
+        scale: 1.5;
+        filter: blur(12px);
+    }
+
+    .zoom[data-shown] {
+        animation: zoom 1200ms var(--release-ease) backwards;
     }
 }

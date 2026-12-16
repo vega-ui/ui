@@ -24,7 +24,7 @@
     border: 1px solid color-mix(in oklch, #ffffff 50%, transparent);
     border-radius: 24px;
     background: linear-gradient(145deg, #f5f6f8, #b9bcc2 60%, #e4e6e9);
-    box-shadow: 0 0 0 10px color-mix(in oklch, #ffffff 6%, transparent), 0 30px 80px -10px color-mix(in oklch, var(--color-primary-500) 60%, transparent);
+    box-shadow: 0 0 0 10px color-mix(in oklch, var(--label-primary) 6%, transparent), 0 30px 80px -10px color-mix(in oklch, var(--color-primary-500) 60%, transparent);
 }
 
 .package {
@@ -40,7 +40,16 @@
     margin: 0;
     padding: 0;
     list-style: none;
-    view-timeline: --pipeline block;
+    position: relative;
+    isolation: isolate;
+}
+
+.pipeline::before {
+    content: '';
+    position: absolute;
+    inset: -48px -10%;
+    z-index: -1;
+    background: radial-gradient(closest-side, color-mix(in oklch, var(--color-primary-500) 22%, transparent), transparent);
 }
 
 .stage {
@@ -52,9 +61,9 @@
 
 .stage code {
     padding: var(--spacing-4) var(--spacing-8);
-    border: 1px solid var(--color-primary-500);
+    border: 1px solid var(--release-line);
     border-radius: 999px;
-    background: color-mix(in oklch, var(--color-primary-500) 18%, transparent);
+    background: var(--release-glass);
     color: var(--label-primary);
 }
 
@@ -100,14 +109,6 @@
     }
 }
 
-@keyframes light-stage {
-    from {
-        border-color: var(--release-line);
-        background: var(--release-surface);
-        color: var(--label-tertiary);
-    }
-}
-
 @media (width < 640px) {
     .features {
         grid-template-columns: minmax(0, 1fr);
@@ -126,12 +127,6 @@
             animation: power linear both;
             animation-timeline: --chip;
             animation-range: entry 10% cover 45%;
-        }
-
-        .stage code {
-            animation: light-stage linear both;
-            animation-timeline: --pipeline;
-            animation-range: cover calc(28% + var(--index) * 5%) cover calc(33% + var(--index) * 5%);
         }
     }
 }

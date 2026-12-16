@@ -71,7 +71,7 @@ export const ReleaseChanges = ({ changes, previous }: { changes: ReleaseChange[]
   const filtered = matches.length !== changes.length;
 
   return (
-    <section id='changes' className={`${section.section} ${styles.changes}`} aria-labelledby={`${id}-title`}>
+    <section id='changes' className={section.section} aria-labelledby={`${id}-title`}>
       <div className={section.header}>
         <Text textStyle='title-lg' className={`${section.eyebrow} ${section.reveal}`}>{t.eyebrow}</Text>
         <Heading textStyle='display' id={`${id}-title`} as='h2' className={`${section.title} ${section.shimmer}`}>{t.title.replace('{count}', format.format(changes.length))}</Heading>
@@ -94,7 +94,7 @@ export const ReleaseChanges = ({ changes, previous }: { changes: ReleaseChange[]
         <div className={styles.side}>
           <Toggle size='sm' pressed={breaking} onChangePressed={setBreaking} className={styles.pill}>{t.breaking}</Toggle>
           <TextField size='sm' className={styles.search}>
-            <Icon size='sm'><Search /></Icon>
+            <Icon size='sm' className={styles.icon}><Search /></Icon>
             <TextFieldInput type='search' aria-label={t.search} placeholder={t.search} value={query} onChange={(event) => setQuery(event.target.value)} />
           </TextField>
         </div>

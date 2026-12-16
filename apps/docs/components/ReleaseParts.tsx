@@ -2,11 +2,14 @@
 
 import { useId, useState } from 'react';
 import { Heading, Slider, SliderRange, SliderThumb, SliderThumbIndicator, SliderThumbInput, SliderTrack, Text } from '@vega-ui/react';
+import { ComponentIcon, LayoutTemplateIcon, PaintbrushIcon, PuzzleIcon, ShapesIcon, UnplugIcon } from '@vega-ui/icons';
 import { ReleaseCopy } from './ReleaseCopy';
 import { ReleaseFacts } from './ReleaseFacts';
 import { useDictionary } from './LocaleProvider';
 import section from './ReleaseSection.module.css';
 import styles from './ReleaseParts.module.css';
+
+const FACT_ICONS = [ComponentIcon, ShapesIcon, LayoutTemplateIcon, PuzzleIcon, PaintbrushIcon, UnplugIcon];
 
 const LINES = [
   { part: 'Slider', depth: 0, open: true },
@@ -70,7 +73,7 @@ export const ReleaseParts = () => {
         </div>
       </div>
       <ReleaseCopy text={t.text} className={section.reveal} />
-      <ReleaseFacts facts={t.facts} />
+      <ReleaseFacts icons={FACT_ICONS} facts={t.facts} />
     </section>
   );
 };

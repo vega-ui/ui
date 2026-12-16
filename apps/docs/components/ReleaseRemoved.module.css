@@ -19,23 +19,15 @@
     padding: var(--spacing-10) var(--spacing-8);
     border-block-start: 1px solid var(--release-line);
     vertical-align: top;
+    overflow-wrap: anywhere;
 }
 
 .before {
-    position: relative;
     color: var(--label-secondary);
     text-decoration: none;
-}
-
-.before::after {
-    content: '';
-    position: absolute;
-    inset-inline: -4px;
-    inset-block-start: 55%;
-    block-size: 2px;
-    border-radius: 2px;
-    background: var(--color-error);
-    transform-origin: left center;
+    background: linear-gradient(currentColor, currentColor) no-repeat 0 55% / 100% 2px;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
 }
 
 .now {
@@ -49,7 +41,7 @@
 
 @keyframes strike {
     from {
-        scale: 0 1;
+        background-size: 0% 2px;
     }
 }
 
@@ -66,33 +58,32 @@
     }
 }
 
-@supports (animation-timeline: view()) {
-    @media (prefers-reduced-motion: no-preference) {
-        .row {
-            view-timeline: --strike block;
-        }
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+    .row:not([data-shown]) .before {
+        color: var(--label-primary);
+        background-size: 0% 2px;
+    }
 
-        .before::after {
-            animation: strike var(--release-ease) both;
-            animation-timeline: --strike;
-            animation-range: cover 20% cover 40%;
-        }
+    .row:not([data-shown]) .now {
+        opacity: 0;
+        translate: -16px 0;
+    }
 
-        .before {
-            animation: settle linear both;
-            animation-timeline: --strike;
-            animation-range: cover 20% cover 40%;
-        }
+    .row[data-shown] .before {
+        animation: settle 700ms linear backwards, strike 700ms var(--release-ease) backwards;
+    }
 
-        .now {
-            animation: arrive var(--release-ease) both;
-            animation-timeline: --strike;
-            animation-range: cover 30% cover 48%;
-        }
+    .row[data-shown] .now {
+        animation: arrive 700ms var(--release-ease) 250ms backwards;
     }
 }
 
 @media (width < 640px) {
+    .table {
+        font-size: var(--text-body-font-size);
+        line-height: var(--text-body-line-height);
+    }
+
     .table td,
     .table th {
         padding-inline: var(--spacing-3);

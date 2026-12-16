@@ -2,13 +2,17 @@
 
 import { useId, type CSSProperties } from 'react';
 import { Heading, Text } from '@vega-ui/react';
+import { BoxesIcon, Grid3x3Icon, ListChecksIcon, MoveHorizontalIcon, MoveIcon, NetworkIcon } from '@vega-ui/icons';
 import type { Release } from '@/lib/release';
 import { ReleaseBench } from './ReleaseBench';
 import { ReleaseCopy } from './ReleaseCopy';
 import { ReleaseFacts } from './ReleaseFacts';
 import { useDictionary, useLocale } from './LocaleProvider';
+import charts from './ReleaseBench.module.css';
 import section from './ReleaseSection.module.css';
 import styles from './ReleaseSpeed.module.css';
+
+const FACT_ICONS = [Grid3x3Icon, BoxesIcon, ListChecksIcon, MoveHorizontalIcon, MoveIcon, NetworkIcon];
 
 export const ReleaseSpeed = ({ speed, bench }: { speed: Release['speed'], bench: Release['bench'] }) => {
   const locale = useLocale();
@@ -25,30 +29,30 @@ export const ReleaseSpeed = ({ speed, bench }: { speed: Release['speed'], bench:
       </div>
       <ReleaseCopy text={t.text.replace('{cells}', cells)} className={section.reveal} />
       {speed.grid.length > 0 && (
-        <div className={`${styles.chart} ${section.reveal}`}>
-          <Text textStyle='body-sm' className={styles.legend}>
-            <span data-series='before'>{t.before}</span>
+        <div className={`${charts.panel} ${section.reveal}`}>
+          <Heading textStyle='heading' as='h3' className={charts.subtitle}>{t.grid.replace('{cells}', cells)}</Heading>
+          <Text textStyle='body-sm' className={charts.key}>
             <span data-series='now'>{t.now}</span>
+            <span data-series='saved'>{t.bench.saved}</span>
           </Text>
-          <dl className={styles.rows}>
+          <ol className={charts.list}>
             {speed.grid.map((metric) => (
-              <div key={metric.key} className={styles.row}>
-                <dt data-text-style='title' className={styles.metric}>
-                  {t.metrics[metric.key]}
-                  <span data-text-style='body-sm' className={styles.factor}>{t.factor.replace('{factor}', format.format(metric.before / metric.now))}</span>
-                </dt>
-                <dd className={styles.bars}>
-                  <span data-text-style='label' className={styles.bar} data-series='before' style={{ '--share': 1 } as CSSProperties}>
-                    {`${format.format(metric.before)} ${t.milliseconds}`}
+              <li key={metric.key} className={charts.row} style={{ '--share': (metric.now / metric.before).toFixed(4) } as CSSProperties}>
+                <span className={charts.rowLabel}>
+                  <span data-text-style='label-lg'>{t.metrics[metric.key]}</span>
+                  <span data-text-style='caption' className={charts.muted}>
+                    {`${format.format(metric.before)} → ${format.format(metric.now)} ${t.milliseconds}`}
                   </span>
-                  <span data-text-style='label' className={styles.bar} data-series='now' style={{ '--share': metric.now / metric.before } as CSSProperties}>
-                    {`${format.format(metric.now)} ${t.milliseconds}`}
-                  </span>
-                </dd>
-              </div>
+                </span>
+                <span className={charts.track} aria-hidden='true'>
+                  <span className={charts.bar} data-series='now' />
+                  <span className={charts.saved} />
+                </span>
+                <span data-text-style='title' className={charts.rowValue}>{`${format.format(metric.before / metric.now)}×`}</span>
+              </li>
             ))}
-          </dl>
-          <Text textStyle='caption' className={styles.note}>{t.note.replace('{cells}', cells)}</Text>
+          </ol>
+          <Text textStyle='caption' className={charts.note}>{t.note.replace('{cells}', cells)}</Text>
         </div>
       )}
       {speed.selection && (
@@ -63,7 +67,7 @@ export const ReleaseSpeed = ({ speed, bench }: { speed: Release['speed'], bench:
         </dl>
       )}
       <ReleaseBench bench={bench} />
-      <ReleaseFacts facts={t.facts} />
+      <ReleaseFacts icons={FACT_ICONS} facts={t.facts} />
     </section>
   );
 };

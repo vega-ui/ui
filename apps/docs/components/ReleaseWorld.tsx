@@ -25,7 +25,7 @@ import {
   SegmentedControlItemInput,
   Text,
 } from '@vega-ui/react';
-import { ChevronLeftIcon, ChevronRightIcon } from '@vega-ui/icons';
+import { ChevronLeftIcon, ChevronRightIcon, BinaryIcon, CalendarRangeIcon, HardDriveIcon, LanguagesIcon, PhoneIcon, ServerIcon } from '@vega-ui/icons';
 import { formatFileSize } from '@vega-ui/i18n';
 import { CALENDARS, PRESETS } from './HomeWorld';
 import { ReleaseCopy } from './ReleaseCopy';
@@ -33,6 +33,8 @@ import { ReleaseFacts } from './ReleaseFacts';
 import { useDictionary, useLocale } from './LocaleProvider';
 import section from './ReleaseSection.module.css';
 import styles from './ReleaseWorld.module.css';
+
+const FACT_ICONS = [LanguagesIcon, PhoneIcon, BinaryIcon, HardDriveIcon, CalendarRangeIcon, ServerIcon];
 
 export const ReleaseWorld = () => {
   const locale = useLocale();
@@ -121,7 +123,7 @@ export const ReleaseWorld = () => {
         {` ${caption}`}
       </p>
       <ReleaseCopy text={t.text} className={section.reveal} />
-      <ReleaseFacts facts={t.facts} />
+      <ReleaseFacts icons={FACT_ICONS} facts={t.facts} />
     </section>
   );
 };

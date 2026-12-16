@@ -11,17 +11,17 @@
     overflow-x: auto;
 }
 
-.tab {
+.panels {
+    --expand-radius: 28px;
     width: 100%;
 }
 
 .panel {
-    --expand-radius: 28px;
     display: grid;
     grid-template-rows: minmax(0, 1fr) auto;
     gap: var(--spacing-24);
     width: 100%;
-    min-block-size: 560px;
+    block-size: 560px;
     padding: var(--spacing-32) var(--spacing-24);
     border-radius: 28px;
     background: var(--background-color);
@@ -67,7 +67,7 @@
 
 @media (width < 640px) {
     .panel {
-        min-block-size: 480px;
+        block-size: 600px;
         padding-inline: var(--spacing-12);
     }
 }

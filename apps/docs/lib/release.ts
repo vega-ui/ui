@@ -62,20 +62,6 @@ const readSnapshot = (tag: string | null) => {
   };
 };
 
-const readComparisons = (previous: string | null) => {
-  if (!previous) return [];
-
-  const major = Number(previous.split('.')[0]);
-  const tags = git('tag', '--list', '@vega-ui/react@*', '--sort=-v:refname').split('\n').filter((tag) => /@\d+\.\d+\.\d+$/.test(tag));
-  const latest = (prefix: string) => tags.find((tag) => tag.startsWith(`@vega-ui/react@${prefix}`));
-  const picks = [latest(`${major}.`), tags.findLast((tag) => tag.startsWith(`@vega-ui/react@${major}.`)), latest(`${major - 1}.`)];
-
-  return [...new Set(picks.filter((tag) => tag !== undefined))].map((tag) => ({
-    version: tag.replace('@vega-ui/react@', '').split('.').slice(0, 2).join('.'),
-    ...readSnapshot(tag),
-  }));
-};
-
 const readManifest = (dir: string): Manifest & { peerDependencies?: Record<string, string> } => JSON.parse(readFileSync(join(root, 'packages', dir, 'package.json'), 'utf8'));
 
 const countTests = (dir: string) => readdirSync(join(root, dir), { recursive: true, encoding: 'utf8' })
@@ -141,6 +127,12 @@ const median = (values: number[]) => [...values].sort((a, b) => a - b)[Math.floo
 
 const ENGINES = ['chromium', 'firefox', 'webkit'] as const;
 
+const FASTER = 1.1;
+
+const LIGHTER = 8;
+
+const SHARES = 4;
+
 const geomean = (values: number[]) => Math.exp(values.reduce((total, value) => total + Math.log(value), 0) / values.length);
 
 const readBench = () => {
@@ -148,11 +140,25 @@ const readBench = () => {
     key: scenario.key,
     component: scenario.component,
     scale: scenario.scale,
+    action: scenario.action,
     renders: scenario.renders,
     engines: scenario.engines,
   }));
-  const factorOf = (scenario: typeof scenarios[number]) => scenario.engines.chromium.before / scenario.engines.chromium.after;
-  const biggest = scenarios.reduce((best, scenario) => (factorOf(scenario) > factorOf(best) ? scenario : best));
+  const speedUpOf = (scenario: typeof scenarios[number], engine: typeof ENGINES[number]) => scenario.engines[engine].before / scenario.engines[engine].after;
+  const biggest = scenarios.reduce((best, scenario) => (speedUpOf(scenario, 'chromium') > speedUpOf(best, 'chromium') ? scenario : best));
+  const interactions = scenarios.filter((scenario) => scenario.action !== 'mount');
+  const everywhere = scenarios
+    .filter((scenario) => ENGINES.every((engine) => speedUpOf(scenario, engine) > FASTER))
+    .sort((first, second) => geomean(ENGINES.map((engine) => speedUpOf(second, engine))) - geomean(ENGINES.map((engine) => speedUpOf(first, engine))));
+  const largest = Math.max(...everywhere.flatMap((scenario) => ENGINES.map((engine) => speedUpOf(scenario, engine))));
+  const rendersByComponent = new Map<string, { before: number, after: number }>();
+
+  for (const scenario of scenarios) {
+    const total = rendersByComponent.get(scenario.component) ?? { before: 0, after: 0 };
+    rendersByComponent.set(scenario.component, { before: total.before + scenario.renders.before, after: total.after + scenario.renders.after });
+  }
+
+  const largestRenders = [...rendersByComponent].sort(([, first], [, second]) => second.before - first.before);
 
   return {
     previous: PERF.previous,
@@ -160,19 +166,33 @@ const readBench = () => {
     cpu: PERF.machine.cpu,
     method: PERF.method,
     browsers: PERF.browsers,
-    library: PERF.library,
     renders: {
       before: scenarios.reduce((total, scenario) => total + scenario.renders.before, 0),
       after: scenarios.reduce((total, scenario) => total + scenario.renders.after, 0),
     },
-    biggest: { key: biggest.key, factor: factorOf(biggest) },
+    biggest: { key: biggest.key, factor: speedUpOf(biggest, 'chromium') },
+    scales: Object.fromEntries(scenarios.map((scenario) => [scenario.key, scenario.scale])),
+    interactions: interactions.length,
     engines: ENGINES.map((engine) => ({
       engine,
-      ratio: geomean(scenarios.map((scenario) => scenario.engines[engine].after / scenario.engines[engine].before)),
-      faster: scenarios.filter((scenario) => scenario.engines[engine].after < scenario.engines[engine].before).length,
+      speedUp: geomean(interactions.map((scenario) => speedUpOf(scenario, engine))),
     })),
-    scenarios,
-    sizes: Object.entries(PERF.sizes).map(([name, size]) => ({ name, size })),
+    decades: Math.ceil(Math.log10(largest)),
+    scenarios: everywhere,
+    renderShares: [
+      ...largestRenders.slice(0, SHARES).map(([name, total]) => ({ name, ...total })),
+      {
+        name: null,
+        before: largestRenders.slice(SHARES).reduce((total, [, entry]) => total + entry.before, 0),
+        after: largestRenders.slice(SHARES).reduce((total, [, entry]) => total + entry.after, 0),
+      },
+    ],
+    sizes: Object.entries(PERF.sizes)
+      .filter(([, size]) => size.after < size.before)
+      .sort(([, first], [, second]) => (second.before - second.after) - (first.before - first.after))
+      .slice(0, LIGHTER)
+      .map(([name, size]) => ({ name, ...size }))
+      .sort((first, second) => first.after / first.before - second.after / second.before),
   };
 };
 
@@ -191,7 +211,7 @@ export const getRelease = () => {
     },
     components: slugs.length,
     snapshot: readSnapshot(null),
-    comparisons: readComparisons(tag?.replace('@vega-ui/react@', '') ?? null),
+    baseline: tag ? readSnapshot(tag) : null,
     added: slugs.filter((slug) => facts[slug].added === null || facts[slug].added.version.startsWith(`${RELEASE}.`)),
     breaking: readBreaking(),
     keyboard: countKeyboardTables(),
@@ -234,7 +254,7 @@ const readUncurated = (curated: Set<string>) => {
       const [, frontmatter, ...body] = readFileSync(join(dir, file), 'utf8').split(/^---$/m);
       const bumps = [...frontmatter.matchAll(/:\s*(major|minor|patch)\s*$/gm)].map(([, type]) => type);
       const bump = ['major', 'minor', 'patch'].find((type) => bumps.includes(type)) ?? 'patch';
-      const line = body.join('---').trim().split('\n')[0].replace(/^[-*#\s]+/, '').replace(/\*\*/g, '');
+      const line = body.join('---').trim().split('\n')[0].replace(/^[-*#\s]+/, '').replace(/\*\*/g, '').replace(/\.$/, '');
 
       return { id: file, kind: KIND_BY_BUMP[bump], breaking: bump === 'major', areas: [], title: line, text: '' };
     });
@@ -249,7 +269,7 @@ export const getChanges = (locale: 'en' | 'ru') => {
     kind: change.kind,
     breaking: change.breaking,
     areas: change.areas,
-    title: change.title[locale],
+    title: change.title[locale].replace(/\.$/, ''),
     text: change.text[locale],
   }));
 

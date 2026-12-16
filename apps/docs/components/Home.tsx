@@ -22,7 +22,7 @@ import styles from './Home.module.css';
 const SHOWCASE = 'inbox';
 
 interface HomeProps {
-  version: string
+  release: string
   categories: CatalogCategory[]
   keyboard: Record<Locale, KeyboardRow[]>
   keyboardCount: number
@@ -30,7 +30,7 @@ interface HomeProps {
   snippets: { tsx: string, css: string }[]
 }
 
-export const Home = ({ version, categories, keyboard, keyboardCount, ai, snippets }: HomeProps) => {
+export const Home = ({ release, categories, keyboard, keyboardCount, ai, snippets }: HomeProps) => {
   const locale = useLocale();
   const t = useDictionary();
   const sizes = categories.flatMap((category) => category.components.map((component) => component.gzip)).sort((a, b) => a - b);
@@ -48,8 +48,9 @@ export const Home = ({ version, categories, keyboard, keyboardCount, ai, snippet
           template={SHOWCASE}
           intro={(
             <div className={styles.intro}>
-              <NextLink href={localize(locale, `/changelog/#v${version.replace(/\./g, '-')}`)} className={styles.announce}>
-                {`v${version} · ${t.home.whatsNew}`}
+              <NextLink href={localize(locale, `/releases/${release}/`)} className={styles.announce}>
+                <span className={styles.fresh}>{t.home.fresh}</span>
+                {t.release.hero.eyebrow}
                 <Icon size='sm'><ChevronRight /></Icon>
               </NextLink>
               <Heading as='h1' className={styles.title}>Vega UI</Heading>

@@ -12,16 +12,3 @@
     border-block-start: 1px solid var(--release-line);
 }
 
-.picker {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: var(--spacing-4);
-}
-
-.label {
-}
-
-.select {
-    inline-size: 280px;
-}

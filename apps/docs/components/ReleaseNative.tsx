@@ -58,18 +58,20 @@ export const ReleaseNative = ({ browsers }: { browsers: string[] }) => {
         <TabsList aria-label={t.label} className={styles.list}>
           {ITEMS.map((key) => <TabsTab key={key} value={key}>{t.items[key].name}</TabsTab>)}
         </TabsList>
-        {ITEMS.map((key) => (
-          <TabsPanel key={key} value={key} className={styles.tab}>
-            <div className={`${styles.panel} ${section.expand}`}>
-              <div className={styles.demo}>{key === 'find' ? find : PREVIEWS[key]?.node}</div>
-              <div className={styles.caption}>
-                <Heading textStyle='heading-sm' as='h3' className={styles.name}>{t.items[key].title}</Heading>
-                <Text textStyle='label-lg' className={styles.text}>{t.items[key].text.replace('{word}', t.word)}</Text>
-                {key === 'find' && browsers.length > 0 && <Text textStyle='body-sm' className={styles.support}>{t.support.replace('{browsers}', supported)}</Text>}
+        <div className={`${styles.panels} ${section.expand}`}>
+          {ITEMS.map((key) => (
+            <TabsPanel key={key} value={key}>
+              <div className={styles.panel}>
+                <div className={styles.demo}>{key === 'find' ? find : PREVIEWS[key]?.node}</div>
+                <div className={styles.caption}>
+                  <Heading textStyle='heading-sm' as='h3' className={styles.name}>{t.items[key].title}</Heading>
+                  <Text textStyle='label-lg' className={styles.text}>{t.items[key].text.replace('{word}', t.word)}</Text>
+                  {key === 'find' && browsers.length > 0 && <Text textStyle='body-sm' className={styles.support}>{t.support.replace('{browsers}', supported)}</Text>}
+                </div>
               </div>
-            </div>
-          </TabsPanel>
-        ))}
+            </TabsPanel>
+          ))}
+        </div>
       </Tabs>
     </section>
   );

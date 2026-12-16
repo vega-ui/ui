@@ -10,7 +10,7 @@ import styles from './ReleaseApi.module.css';
 const ENGINES = 3;
 
 export interface ReleaseDiff {
-  key: 'submit' | 'invalid' | 'square'
+  key: 'submit' | 'dialog' | 'checkbox'
   before: string
   after: string
 }
@@ -19,16 +19,19 @@ interface ReleaseApiProps {
   release: Release
   previous: string
   diffs: ReleaseDiff[]
-  breaking: number
 }
 
-export const ReleaseApi = ({ release, previous, diffs, breaking }: ReleaseApiProps) => {
+export const ReleaseApi = ({ release, previous, diffs }: ReleaseApiProps) => {
   const locale = useLocale();
   const t = useDictionary().release.api;
   const id = useId();
   const format = new Intl.NumberFormat(locale);
   const figures = [
-    { value: String(breaking), label: t.breaking, text: t.breakingText },
+    {
+      value: String(release.dependencies.now),
+      label: t.dependencies,
+      text: t.dependenciesText.replace('{before}', String(release.dependencies.before)).replace('{previous}', previous),
+    },
     { value: format.format(release.gzip), unit: t.kilobytes, label: t.gzip },
     { value: format.format(release.browserTests), label: t.tests },
     { value: String(ENGINES), label: t.engines },

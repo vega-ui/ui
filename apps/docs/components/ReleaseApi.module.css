@@ -86,6 +86,10 @@
 }
 
 .code :global(.shiki) span {
+    color: var(--shiki-light);
+}
+
+:global(html.dark) .code :global(.shiki) span {
     color: var(--shiki-dark);
 }
 

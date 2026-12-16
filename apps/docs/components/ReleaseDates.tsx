@@ -2,12 +2,15 @@
 
 import { useId } from 'react';
 import { Heading, Text } from '@vega-ui/react';
+import { CalendarIcon, EyeIcon, Grid3x3Icon, HashIcon, ShieldCheckIcon, TextCursorInputIcon } from '@vega-ui/icons';
 import { PREVIEWS } from './ComponentPreviews';
 import { ReleaseCopy } from './ReleaseCopy';
 import { ReleaseFacts } from './ReleaseFacts';
 import { useDictionary } from './LocaleProvider';
 import section from './ReleaseSection.module.css';
 import styles from './ReleaseDates.module.css';
+
+const FACT_ICONS = [HashIcon, ShieldCheckIcon, CalendarIcon, EyeIcon, TextCursorInputIcon, Grid3x3Icon];
 
 const FIELDS = [
   { slug: 'date-field', native: 'date' },
@@ -38,7 +41,7 @@ export const ReleaseDates = () => {
         </ul>
       </div>
       <ReleaseCopy text={t.text} className={section.reveal} />
-      <ReleaseFacts facts={t.facts} />
+      <ReleaseFacts icons={FACT_ICONS} facts={t.facts} />
     </section>
   );
 };

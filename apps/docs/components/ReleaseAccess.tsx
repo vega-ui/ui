@@ -2,12 +2,15 @@
 
 import { useId, useRef, useState, type KeyboardEvent } from 'react';
 import { Heading, Kbd, Text } from '@vega-ui/react';
+import { AccessibilityIcon, BellRingIcon, ContrastIcon, FocusIcon, MegaphoneIcon, MessageSquareIcon } from '@vega-ui/icons';
 import { PREVIEWS } from './ComponentPreviews';
 import { ReleaseCopy } from './ReleaseCopy';
 import { ReleaseFacts } from './ReleaseFacts';
 import { useDictionary } from './LocaleProvider';
 import section from './ReleaseSection.module.css';
 import styles from './ReleaseAccess.module.css';
+
+const FACT_ICONS = [MegaphoneIcon, MessageSquareIcon, BellRingIcon, AccessibilityIcon, FocusIcon, ContrastIcon];
 
 const KEY_NAMES: Record<string, string> = { ArrowDown: '↓', ArrowUp: '↑', ArrowRight: '→', ArrowLeft: '←', ' ': 'Space' };
 
@@ -52,7 +55,7 @@ export const ReleaseAccess = ({ keys, count }: { keys: string[], count: number }
         </dl>
         <ReleaseCopy text={t.text} />
       </div>
-      <ReleaseFacts title={t.heard} facts={t.facts} />
+      <ReleaseFacts icons={FACT_ICONS} title={t.heard} facts={t.facts} />
     </section>
   );
 };

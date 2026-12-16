@@ -1,15 +1,15 @@
 .main {
     --release-ease: cubic-bezier(0.16, 1, 0.3, 1);
     --release-gutter: max(16px, 4vw);
-    --release-alt: color-mix(in srgb, #ffffff 4%, var(--background-color));
+    --release-alt: var(--fills-quaternary);
     --release-surface: var(--fills-quaternary);
     --release-glass: color-mix(in oklch, var(--background-color) 50%, transparent);
     --release-line: var(--separator-non-opaque);
+    --release-page: var(--background-color);
     display: flex;
     flex-direction: column;
     background: var(--background-color);
     color: var(--label-primary);
-    color-scheme: dark;
     overflow-x: clip;
 }
 
@@ -47,7 +47,15 @@
 .chrome {
     grid-area: 1 / 1;
     padding-inline: 0.04em;
-    background: linear-gradient(172deg, #fbfbfd 6%, #8d9096 28%, #ffffff 44%, #4d5057 62%, #d6d8db 80%, #8d9096 100%) 0 0 / 100% 200%;
+    background: linear-gradient(
+        172deg,
+        light-dark(#1d1d1f, #fbfbfd) 6%,
+        light-dark(#6e6e73, #8d9096) 28%,
+        light-dark(#3a3a3c, #ffffff) 44%,
+        light-dark(#a1a1a6, #4d5057) 62%,
+        light-dark(#48484a, #d6d8db) 80%,
+        light-dark(#6e6e73, #8d9096) 100%
+    ) 0 0 / 100% 200%;
     background-clip: text;
     -webkit-background-clip: text;
     color: transparent;
@@ -82,6 +90,13 @@
 .tagline {
 }
 
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--spacing-4);
+}
+
 .offer {
     display: flex;
     align-items: center;
@@ -102,41 +117,6 @@
 
 .pill {
     --button-br-ratio: 0.5;
-}
-
-.nav {
-    position: sticky;
-    inset-block-start: calc(64px + var(--spacing-4));
-    z-index: 5;
-    display: flex;
-    justify-content: center;
-    margin-block-end: -56px;
-    padding-inline: var(--release-gutter);
-    pointer-events: none;
-}
-
-.navBar {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: var(--spacing-8);
-    width: min(100%, 1024px);
-    block-size: 52px;
-    padding: 0 var(--spacing-6) 0 var(--spacing-12);
-    border: 1px solid var(--release-line);
-    border-radius: 18px;
-    background: var(--release-glass);
-    backdrop-filter: blur(32px) saturate(1.6);
-    pointer-events: auto;
-}
-
-.navTitle {
-    white-space: nowrap;
-}
-
-.navActions {
-    display: flex;
-    gap: var(--spacing-4);
 }
 
 @keyframes rise {
@@ -208,9 +188,5 @@
     .offer code {
         font-size: var(--text-caption-font-size);
         line-height: var(--text-caption-line-height);
-    }
-
-    .navActions > :first-child {
-        display: none;
     }
 }

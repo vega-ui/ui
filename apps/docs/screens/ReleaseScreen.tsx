@@ -17,14 +17,14 @@ const DIFFS: { key: ReleaseDiff['key'], before: string, after: string }[] = [
     after: '<form>\n  <Button>Save</Button>\n</form>',
   },
   {
-    key: 'invalid',
-    before: '<TextField error>\n  <TextFieldInput />\n</TextField>',
-    after: '<TextField>\n  <TextFieldInput aria-invalid />\n</TextField>',
+    key: 'dialog',
+    before: '<DialogPortal>\n  <DialogBackdrop>\n    <DialogContent>…</DialogContent>\n  </DialogBackdrop>\n</DialogPortal>',
+    after: '<DialogContent>…</DialogContent>',
   },
   {
-    key: 'square',
-    before: '<IconButton aria-label=\'Close\'>\n  <Icon><XIcon /></Icon>\n</IconButton>',
-    after: '<Button square aria-label=\'Close\'>\n  <Icon><XIcon /></Icon>\n</Button>',
+    key: 'checkbox',
+    before: '<Checkbox checked={on}>\n  <CheckboxHiddenInput name=\'news\' />\n</Checkbox>',
+    after: '<Checkbox>\n  <CheckboxInput name=\'news\' checked={on} />\n</Checkbox>',
   },
 ];
 

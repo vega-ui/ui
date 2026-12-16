@@ -1,7 +1,3 @@
-.changes {
-    scroll-margin-block-start: calc(64px + 56px);
-}
-
 .counts {
     display: grid;
     grid-template-columns: repeat(6, minmax(0, 1fr));
@@ -12,7 +8,7 @@
 
 .toolbar {
     position: sticky;
-    inset-block-start: calc(64px + 64px);
+    inset-block-start: calc(64px + var(--spacing-8));
     z-index: 2;
     display: flex;
     flex-wrap: wrap;
@@ -23,8 +19,8 @@
     padding: var(--spacing-4);
     border: 1px solid var(--release-line);
     border-radius: 999px;
-    background: var(--release-glass);
-    backdrop-filter: blur(32px) saturate(1.6);
+    background: color-mix(in srgb, var(--site-bg) 55%, transparent);
+    backdrop-filter: blur(16px) saturate(180%);
 }
 
 .kinds {
@@ -41,8 +37,14 @@
     --button-br-ratio: 0.5;
 }
 
+.icon {
+    flex-shrink: 0;
+    margin-inline-start: var(--spacing-6);
+    color: var(--label-secondary);
+}
+
 .search {
-    --text-field-br-ratio: 0.5;
+    --input-br-ratio: 0.5;
     inline-size: 240px;
 }
 

@@ -29,6 +29,11 @@
     background: var(--release-surface);
 }
 
+.icon {
+    margin-block-end: var(--spacing-8);
+    color: var(--color-primary-400);
+}
+
 .title {
     margin: 0;
     color: var(--label-primary);

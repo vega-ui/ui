@@ -10,12 +10,14 @@ import {
   Text,
   type SnapScrollerApiRef,
 } from '@vega-ui/react';
-import { ChevronLeft, ChevronRight } from '@vega-ui/icons';
+import { ChevronLeft, ChevronRight, BellIcon, FilesIcon, ListTreeIcon, MenuIcon, NavigationIcon, PaletteIcon } from '@vega-ui/icons';
 import { PREVIEWS } from './ComponentPreviews';
 import { useDictionary, useLocale } from './LocaleProvider';
 import { ReleaseFacts } from './ReleaseFacts';
 import section from './ReleaseSection.module.css';
 import styles from './ReleaseComponents.module.css';
+
+const FACT_ICONS = [PaletteIcon, FilesIcon, MenuIcon, ListTreeIcon, NavigationIcon, BellIcon];
 
 export interface HighlightCard {
   slug: string
@@ -66,7 +68,7 @@ export const ReleaseComponents = ({ cards }: { cards: HighlightCard[] }) => {
           </Button>
         </div>
       </div>
-      <ReleaseFacts title={t.families} facts={t.groups} />
+      <ReleaseFacts icons={FACT_ICONS} title={t.families} facts={t.groups} />
     </section>
   );
 };

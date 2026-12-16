@@ -19,13 +19,15 @@ import {
   ToastRegion,
   useToastContext,
 } from '@vega-ui/react';
-import { ChevronRightIcon, XIcon } from '@vega-ui/icons';
+import { ChevronRightIcon, XIcon, LayersIcon, LockIcon, MousePointerClickIcon, PanelTopIcon, SparklesIcon, SquareStackIcon } from '@vega-ui/icons';
 import { PREVIEWS } from './ComponentPreviews';
 import { ReleaseCopy } from './ReleaseCopy';
 import { ReleaseFacts } from './ReleaseFacts';
 import { useDictionary } from './LocaleProvider';
 import section from './ReleaseSection.module.css';
 import styles from './ReleaseOverlays.module.css';
+
+const FACT_ICONS = [MousePointerClickIcon, LockIcon, LayersIcon, SquareStackIcon, PanelTopIcon, SparklesIcon];
 
 const TOASTS = createToastQueue<string>();
 
@@ -99,7 +101,7 @@ export const ReleaseOverlays = () => {
           <Text textStyle='body' className={styles.text}>{t.tiles.drawer.text}</Text>
         </li>
       </ul>
-      <ReleaseFacts facts={t.facts} />
+      <ReleaseFacts icons={FACT_ICONS} facts={t.facts} />
     </section>
   );
 };

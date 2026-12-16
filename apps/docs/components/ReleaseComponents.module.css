@@ -36,8 +36,8 @@
     background: var(--release-surface);
 }
 
-.specimen > * {
-    width: min(100%, 320px);
+.specimen > :not([popover]) {
+    max-inline-size: 320px;
 }
 
 .caption {
