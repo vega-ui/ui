@@ -27,7 +27,7 @@ const meta = {
     DayPickerScrollerContent,
     DayPickerCell,
   },
-  parameters: { layout: 'centered' },
+  parameters: { layout: 'centered', localeArg: true },
   tags: ['autodocs'],
   argTypes: {
     variant: {

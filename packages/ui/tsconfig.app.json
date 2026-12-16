@@ -9,7 +9,6 @@
     /* Bundler mode */
     "moduleResolution": "bundler",
     "customConditions": ["source"],
-    "downlevelIteration": true,
     "allowImportingTsExtensions": false,
     "isolatedModules": true,
     "moduleDetection": "force",

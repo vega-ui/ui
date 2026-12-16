@@ -17,6 +17,8 @@ export default defineConfig({
     dts({
       entryRoot: resolve(__dirname, 'src'),
       tsconfigPath: resolve(__dirname, 'tsconfig.app.json'),
+      compilerOptions: { rootDir: resolve(__dirname, '..') },
+      pathsToAliases: false,
     }),
   ],
   build: {

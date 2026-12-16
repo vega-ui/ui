@@ -14,7 +14,8 @@ export default defineConfig({
     dts({
       rollupTypes: true,
       insertTypesEntry: true,
-      tsconfigPath: './tsconfig.app.json'
+      tsconfigPath: './tsconfig.app.json',
+      compilerOptions: { rootDir: resolve(__dirname, 'src') },
     }),
     svgr()
   ],

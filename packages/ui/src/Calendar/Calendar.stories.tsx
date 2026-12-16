@@ -103,7 +103,7 @@ const meta = {
     CalendarMonths,
     CalendarYears,
   },
-  parameters: { layout: 'centered' },
+  parameters: { layout: 'centered', localeArg: true },
   tags: ['autodocs'],
   argTypes: {
     locale: {

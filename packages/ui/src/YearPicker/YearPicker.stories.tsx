@@ -27,7 +27,7 @@ const meta = {
     YearPickerScrollerContent,
     YearPickerCell,
   },
-  parameters: { layout: 'centered' },
+  parameters: { layout: 'centered', localeArg: true },
   tags: ['autodocs'],
   argTypes: {
     selection: {

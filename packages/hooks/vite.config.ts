@@ -12,6 +12,7 @@ export default defineConfig({
     dts({
       insertTypesEntry: true,
       tsconfigPath: resolve(__dirname, 'tsconfig.app.json'),
+      compilerOptions: { rootDir: resolve(__dirname, 'src') },
     }),
   ],
   build: {

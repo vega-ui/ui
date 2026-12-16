@@ -39,14 +39,6 @@ const config: StorybookConfig = {
       },
     }));
   },
-  typescript: {
-    reactDocgen: 'react-docgen-typescript',
-    reactDocgenTypescriptOptions: {
-      savePropValueAsString: true,
-      shouldRemoveUndefinedFromOptional: true,
-      shouldExtractLiteralValuesFromEnum: true,
-    },
-  },
   async viteFinal(config) {
     config.plugins = [
       ...(config.plugins ?? []),

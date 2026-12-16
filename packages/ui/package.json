@@ -71,17 +71,18 @@
   },
   "devDependencies": {
     "@testing-library/react": "^16.1.0",
-    "@vega-ui/icons": "workspace:*",
     "@types/react": "^19.0.10",
     "@types/react-dom": "^19.0.3",
+    "@vega-ui/icons": "workspace:*",
     "@vitejs/plugin-react": "^4.3.4",
     "esbuild": "0.25.12",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
     "rollup-preserve-directives": "^1.1.3",
-    "vite": "^6.3.5",
+    "typescript": "^6.0.3",
+    "vite": "^6.4.6",
     "vite-plugin-dts": "^4.5.4",
-    "vite-plugin-svgr": "^4.3.0",
+    "vite-plugin-svgr": "^4.5.0",
     "vite-tsconfig-paths": "^6.0.5"
   },
   "publishConfig": {

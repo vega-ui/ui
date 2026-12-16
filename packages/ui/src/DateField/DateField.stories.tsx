@@ -123,7 +123,7 @@ const meta = {
     DateFieldCalendar,
     DateFieldTrigger,
   },
-  parameters: { layout: 'centered' },
+  parameters: { layout: 'centered', localeArg: true },
   tags: ['autodocs'],
   argTypes: {
     size: { control: 'radio', options: ['sm', 'md', 'lg'] },
