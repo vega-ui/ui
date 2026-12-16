@@ -1,0 +1,309 @@
+.section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--spacing-32);
+    padding: 160px var(--release-gutter);
+}
+
+.section[data-tone='alt'] {
+    background: var(--release-alt);
+}
+
+.header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--spacing-8);
+    width: min(100%, 980px);
+    text-align: center;
+}
+
+.header[data-align='start'] {
+    align-items: flex-start;
+    width: min(100%, 1260px);
+    text-align: start;
+}
+
+.eyebrow {
+    color: var(--label-secondary);
+}
+
+.title {
+    margin: 0;
+    white-space: pre-line;
+    text-wrap: balance;
+}
+
+.title[data-size='md'] {
+    font-size: var(--text-heading-lg-font-size);
+    line-height: var(--text-heading-lg-line-height);
+    font-weight: var(--text-heading-lg-font-weight);
+    letter-spacing: var(--text-heading-lg-letter-spacing);
+}
+
+.copy {
+    max-width: 820px;
+    margin: 0;
+    color: var(--label-secondary);
+    text-align: center;
+    text-wrap: pretty;
+}
+
+.copy strong {
+    color: var(--label-primary);
+    font-weight: inherit;
+}
+
+.surface {
+    width: min(100%, 1260px);
+    border-radius: 28px;
+    background: var(--release-surface);
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: var(--spacing-24);
+    width: min(100%, 1000px);
+    margin: 0;
+}
+
+.stat {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--spacing-1);
+    text-align: center;
+}
+
+.statEyebrow,
+.caption {
+    margin: 0;
+    color: var(--label-secondary);
+}
+
+.stat > dt.caption {
+    order: 1;
+}
+
+.value {
+    margin: 0;
+    color: var(--label-primary);
+    font-variant-numeric: tabular-nums;
+}
+
+.unit {
+    font-size: 0.5em;
+    letter-spacing: 0;
+}
+
+.device {
+    width: min(100%, 1100px);
+    padding: var(--spacing-8);
+    border: 1px solid var(--release-line);
+    border-radius: 44px;
+    background: linear-gradient(180deg, color-mix(in oklch, var(--label-primary) 14%, transparent), color-mix(in oklch, var(--label-primary) 4%, transparent));
+    box-shadow: 0 60px 120px -40px color-mix(in oklch, var(--color-primary-500) 30%, transparent);
+}
+
+.screen {
+    border-radius: 36px;
+    background: var(--background-color);
+    overflow: clip;
+}
+
+.split {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    gap: var(--spacing-24);
+    align-items: start;
+    width: min(100%, 1000px);
+}
+
+.split > .copy {
+    text-align: start;
+}
+
+.split .stat {
+    align-items: flex-start;
+    text-align: start;
+}
+
+.tiles {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--spacing-8);
+    width: min(100%, 1260px);
+}
+
+.tile {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--spacing-8);
+    min-block-size: 220px;
+    padding: var(--spacing-12);
+    border-radius: 28px;
+    background: var(--release-surface);
+}
+
+.tile[data-stretch] > * {
+    width: min(100%, 320px);
+}
+
+@media (width < 860px) {
+    .section {
+        padding-block: 96px;
+    }
+
+    .tiles,
+    .split {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .tile {
+        min-block-size: 144px;
+    }
+}
+
+@keyframes reveal {
+    from {
+        opacity: 0;
+        translate: 0 48px;
+    }
+}
+
+@keyframes tilt {
+    from {
+        opacity: 0.3;
+        transform: perspective(1600px) rotateX(58deg) translateY(120px) scale(0.86);
+    }
+}
+
+@keyframes shimmer {
+    from {
+        background-position: 100% 0;
+    }
+}
+
+@keyframes light {
+    from {
+        opacity: 0.25;
+    }
+}
+
+@keyframes word {
+    from {
+        opacity: 0.2;
+    }
+}
+
+@keyframes expand {
+    from {
+        clip-path: inset(0 9% round var(--expand-radius, 36px));
+    }
+
+    to {
+        clip-path: inset(0 0 round var(--expand-radius, 36px));
+    }
+}
+
+@keyframes zoom {
+    from {
+        opacity: 0;
+        scale: 1.5;
+        filter: blur(12px);
+    }
+}
+
+.shimmer {
+    background: linear-gradient(90deg, var(--label-primary) 0% 40%, var(--color-primary-400) 50%, color-mix(in oklch, var(--color-primary-400) 50%, #e879f9) 56%, var(--label-primary) 66% 100%) 0 0 / 300% 100%;
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+    .reveal:not([data-shown]) {
+        opacity: 0;
+        translate: 0 48px;
+    }
+
+    .reveal[data-shown] {
+        animation: reveal 900ms var(--release-ease) backwards;
+    }
+
+    .reveal:nth-child(2) {
+        animation-delay: 80ms;
+    }
+
+    .reveal:nth-child(3) {
+        animation-delay: 160ms;
+    }
+
+    .reveal:nth-child(4) {
+        animation-delay: 240ms;
+    }
+
+    .reveal:nth-child(5) {
+        animation-delay: 320ms;
+    }
+
+    .reveal:nth-child(6) {
+        animation-delay: 400ms;
+    }
+
+    .device:not([data-shown]) {
+        opacity: 0.3;
+        transform: perspective(1600px) rotateX(58deg) translateY(120px) scale(0.86);
+    }
+
+    .device[data-shown] {
+        animation: tilt 1400ms var(--release-ease) backwards;
+    }
+
+    .shimmer:not([data-shown]) {
+        background-position: 100% 0;
+    }
+
+    .shimmer[data-shown] {
+        animation: shimmer 2000ms var(--release-ease) backwards;
+    }
+
+    .lit:not([data-shown]) {
+        opacity: 0.25;
+    }
+
+    .lit[data-shown] {
+        animation: light 800ms var(--release-ease) backwards;
+    }
+
+    .copy:not([data-shown]) .word {
+        opacity: 0.2;
+    }
+
+    .copy[data-shown] .word {
+        animation: word 400ms linear backwards;
+        animation-delay: calc(var(--index) / var(--count) * 1200ms);
+    }
+
+    .expand:not([data-shown]) {
+        clip-path: inset(0 9% round var(--expand-radius, 36px));
+    }
+
+    .expand[data-shown] {
+        animation: expand 1200ms var(--release-ease) backwards;
+    }
+
+    .zoom:not([data-shown]) {
+        opacity: 0;
+        scale: 1.5;
+        filter: blur(12px);
+    }
+
+    .zoom[data-shown] {
+        animation: zoom 1200ms var(--release-ease) backwards;
+    }
+}

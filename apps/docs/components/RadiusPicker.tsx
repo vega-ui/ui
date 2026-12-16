@@ -7,13 +7,22 @@ import { RADII, RADIUS_VALUES } from '@/lib/theme';
 import { useDictionary } from './LocaleProvider';
 import styles from './RadiusPicker.module.css';
 
-export const RadiusPicker = ({ name = 'radius' }: { name?: string }) => {
-  const t = useDictionary();
-  const radius = useRootAttribute('data-radius') ?? 'default';
+interface RadiusPickerProps {
+  name?: string
+  value?: string
+  onChangeValue?(radius: string): void
+}
 
-  const choose = (value: string) => {
-    document.documentElement.dataset.radius = value;
-    localStorage.setItem('radius', value);
+export const RadiusPicker = ({ name = 'radius', value, onChangeValue }: RadiusPickerProps) => {
+  const t = useDictionary();
+  const rootRadius = useRootAttribute('data-radius') ?? 'default';
+  const radius = value ?? rootRadius;
+
+  const choose = (step: string) => {
+    if (onChangeValue) return onChangeValue(step);
+
+    document.documentElement.dataset.radius = step;
+    localStorage.setItem('radius', step);
   };
 
   return (

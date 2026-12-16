@@ -116,6 +116,30 @@ describe('Critical User Paths', () => {
     expect(onChangeOpen).toHaveBeenLastCalledWith(false)
   })
 
+  it('closes from where it was dragged at the speed of a flick and opens again at its own pace', () => {
+    const sheet = grab(openSheet().send(browser.toggle, { part: DIALOG, to: true }), 300)
+
+    sheet.send(pointer.drag, at(350, 16)).send(pointer.drag, at(450, 32)).send(pointer.release, at(550, 48))
+    settle(sheet)
+    settle(sheet).send(browser.cancel, { part: DIALOG }).send(browser.closeRequested, { part: DIALOG })
+    expect(sheet.state.open).toBe(false)
+    expect(sheet.state.paint?.offset).toBeGreaterThan(200)
+    expect(sheet.state.releaseDuration).toBeLessThan(300)
+
+    sheet.send(browser.animationEnd, { part: DIALOG }).send(browser.close, { part: DIALOG })
+    expect(sheet.state.releaseDuration).toBeNull()
+  })
+
+  it('springs back at its own pace when the close is kept off', () => {
+    const sheet = grab(openSheet(), 300)
+
+    sheet.send(pointer.drag, at(350, 16)).send(pointer.drag, at(450, 32)).send(pointer.release, at(550, 48))
+    settle(sheet)
+    settle(sheet).send(browser.closeRequested, { part: DIALOG })
+    expect(sheet.state.open).toBe(true)
+    expect(sheet.state.releaseDuration).toBeNull()
+  })
+
   it('holds the dragged look while it asks to close and springs back when the close is kept off', () => {
     const sheet = grab(openSheet(), 300)
 

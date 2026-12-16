@@ -17,16 +17,28 @@
 .announce {
     display: inline-flex;
     align-items: center;
-    gap: var(--spacing-2);
-    margin-block-end: var(--spacing-4);
-    color: var(--site-link);
+    gap: var(--spacing-4);
+    max-width: 100%;
+    margin-block-end: var(--spacing-8);
+    padding: var(--spacing-2) var(--spacing-8) var(--spacing-2) var(--spacing-2);
+    border-radius: 999px;
+    background: color-mix(in oklch, var(--color-primary-500) 12%, transparent);
+    color: var(--color-primary-500);
     font-size: var(--site-subheadline-size);
     line-height: var(--site-subheadline-leading);
     text-decoration: none;
 }
 
 .announce:hover {
-    text-decoration: underline;
+    background: color-mix(in oklch, var(--color-primary-500) 18%, transparent);
+}
+
+.fresh {
+    padding: 0 var(--spacing-6);
+    border-radius: 999px;
+    background: var(--color-primary-500);
+    color: white;
+    font-weight: 600;
 }
 
 .title {

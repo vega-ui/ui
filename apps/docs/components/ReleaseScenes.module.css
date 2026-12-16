@@ -1,0 +1,84 @@
+.card {
+    display: grid;
+    gap: var(--spacing-8);
+    width: min(100%, 440px);
+    border: 1px solid var(--release-line);
+    background: var(--surface-primary);
+    text-align: start;
+}
+
+.head,
+.row,
+.foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--spacing-8);
+}
+
+.foot {
+    justify-content: flex-end;
+    gap: var(--spacing-4);
+}
+
+.field,
+.list {
+    display: grid;
+    gap: var(--spacing-4);
+}
+
+.editor {
+    display: grid;
+    grid-template-columns: 140px minmax(0, 1fr);
+    gap: var(--spacing-12);
+    align-items: start;
+}
+
+.picker {
+    display: grid;
+    gap: var(--spacing-8);
+}
+
+.area {
+    width: 100%;
+    block-size: 150px;
+}
+
+.tokens .swatch {
+    --color-swatch-size: 14px;
+}
+
+.toast {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-4);
+}
+
+.grow {
+    flex: 1;
+    padding-block: var(--spacing-2);
+}
+
+.close {
+    flex-shrink: 0;
+    --button-size: 24px;
+    --button-br-ratio: 0.5;
+}
+
+.icon {
+    vertical-align: -0.125em;
+}
+
+.mirrored:dir(rtl) {
+    transform: scaleX(-1);
+}
+
+@media (width < 560px) {
+    .editor {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .tokens {
+        display: none;
+    }
+}

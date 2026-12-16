@@ -7,11 +7,20 @@ import { ACCENTS } from '@/lib/accent';
 import { useDictionary } from './LocaleProvider';
 import styles from './AccentPicker.module.css';
 
-export const AccentPicker = ({ name = 'accent' }: { name?: string }) => {
+interface AccentPickerProps {
+  name?: string
+  value?: string
+  onChangeValue?(color: string): void
+}
+
+export const AccentPicker = ({ name = 'accent', value, onChangeValue }: AccentPickerProps) => {
   const t = useDictionary();
-  const accent = useRootAttribute('data-accent') ?? 'blue';
+  const rootAccent = useRootAttribute('data-accent') ?? 'blue';
+  const accent = value ?? rootAccent;
 
   const choose = (color: string) => {
+    if (onChangeValue) return onChangeValue(color);
+
     document.documentElement.dataset.accent = color;
     localStorage.setItem('accent', color);
   };

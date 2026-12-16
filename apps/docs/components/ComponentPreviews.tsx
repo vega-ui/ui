@@ -354,6 +354,624 @@ const ComboboxPreview = () => {
   );
 };
 
+const PreviewCheckboxCard = () => {
+  const id = useId();
+
+  return (
+    <CheckboxCard className={styles.wide}>
+      <CheckboxCardContent>
+        <CheckboxCardTitle>Daily backups</CheckboxCardTitle>
+        <CheckboxCardDescription>Snapshots are kept for 30 days.</CheckboxCardDescription>
+      </CheckboxCardContent>
+      <CheckboxCardControl>
+        <CheckboxCardControlInput name={`${id}-backups`} defaultChecked />
+        <CheckboxIndicator>
+          <CheckboxCheckedIcon><CheckIcon strokeWidth={4} /></CheckboxCheckedIcon>
+          <CheckboxIndeterminateIcon><MinusIcon strokeWidth={4} /></CheckboxIndeterminateIcon>
+        </CheckboxIndicator>
+      </CheckboxCardControl>
+    </CheckboxCard>
+  );
+};
+
+const PreviewDateField = () => {
+  const id = useId();
+
+  return (
+    <div className={styles.field}>
+      <Label htmlFor={`${id}-due-date`}>Due date</Label>
+      <DateField format='dd.MM.yyyy' defaultValue='2026-11-03'>
+        <DateFieldInput id={`${id}-due-date`} placeholder='dd.mm.yyyy' />
+        <Popover placement='bottom-end'>
+          <PopoverTrigger asChild>
+            <DateFieldTrigger square aria-label='Choose due date'><Icon><CalendarIcon /></Icon></DateFieldTrigger>
+          </PopoverTrigger>
+          <PopoverContent>
+            <DateFieldCalendar>
+              <CalendarHeader>
+                <CalendarPrevButton square aria-label='Previous month'><Icon><ChevronLeftIcon /></Icon></CalendarPrevButton>
+                <CalendarHeading>
+                  <CalendarViewButton view='month'><CalendarMonthLabel /></CalendarViewButton>
+                  <CalendarViewButton view='year'><CalendarYearLabel /></CalendarViewButton>
+                </CalendarHeading>
+                <CalendarNextButton square aria-label='Next month'><Icon><ChevronRightIcon /></Icon></CalendarNextButton>
+              </CalendarHeader>
+              <CalendarContent>
+                <CalendarDays>
+                  <CalendarWeekdays>
+                    <CalendarWeekday />
+                  </CalendarWeekdays>
+                  <CalendarDaysScroller>
+                    <DayPickerScrollerContent>
+                      <DayPickerScrollerLayout>
+                        <DayPickerCell />
+                      </DayPickerScrollerLayout>
+                    </DayPickerScrollerContent>
+                  </CalendarDaysScroller>
+                </CalendarDays>
+                <CalendarMonths>
+                  <MonthPickerLayout>
+                    <MonthPickerCell />
+                  </MonthPickerLayout>
+                </CalendarMonths>
+                <CalendarYears>
+                  <CalendarYearsScroller>
+                    <YearPickerScrollerContent>
+                      <YearPickerScrollerLayout>
+                        <YearPickerCell />
+                      </YearPickerScrollerLayout>
+                    </YearPickerScrollerContent>
+                  </CalendarYearsScroller>
+                </CalendarYears>
+              </CalendarContent>
+            </DateFieldCalendar>
+          </PopoverContent>
+        </Popover>
+      </DateField>
+    </div>
+  );
+};
+
+const PreviewColorSwatchPicker = () => {
+  const id = useId();
+
+  return (
+    <ColorSwatchPicker name={`${id}-accent`} aria-label='Accent color' defaultValue='#007aff'>
+      {ACCENTS.map(([color, label]) => <ColorSwatchPickerItem key={color} value={color} aria-label={label} />)}
+    </ColorSwatchPicker>
+  );
+};
+
+const PreviewColorField = () => {
+  const id = useId();
+
+  return (
+    <div className={styles.field}>
+      <Label htmlFor={`${id}-brand-color`}>Brand color</Label>
+      <ColorField defaultValue='#3b82f6'>
+        <Popover placement='bottom-start'>
+          <PopoverTrigger asChild>
+            <ColorFieldTrigger square aria-label='Choose brand color'><ColorSwatch size='xs' /></ColorFieldTrigger>
+          </PopoverTrigger>
+          <PopoverContent role='dialog' aria-label='Choose brand color'>
+            <ColorSwatchPicker name={`${id}-brand-presets`} aria-label='Brand presets' size='sm'>
+              {ACCENTS.map(([color, label]) => <ColorSwatchPickerItem key={color} value={color} aria-label={label} />)}
+            </ColorSwatchPicker>
+          </PopoverContent>
+        </Popover>
+        <ColorFieldInput id={`${id}-brand-color`} placeholder='#rrggbb' />
+      </ColorField>
+    </div>
+  );
+};
+
+const PreviewMonthField = () => {
+  const id = useId();
+
+  return (
+    <div className={styles.field}>
+      <Label htmlFor={`${id}-billing-month`}>Billing month</Label>
+      <MonthField format='MM.yyyy' defaultValue='2026-11-01'>
+        <MonthFieldInput id={`${id}-billing-month`} placeholder='mm.yyyy' />
+        <Popover placement='bottom-end'>
+          <PopoverTrigger asChild>
+            <MonthFieldTrigger square aria-label='Choose billing month'><Icon><CalendarIcon /></Icon></MonthFieldTrigger>
+          </PopoverTrigger>
+          <PopoverContent>
+            <MonthFieldCalendar aria-label='Choose billing month'>
+              <CalendarHeader>
+                <CalendarPrevButton square aria-label='Previous year'><Icon><ChevronLeftIcon /></Icon></CalendarPrevButton>
+                <CalendarHeading>
+                  <CalendarViewButton view='year'><CalendarYearLabel /></CalendarViewButton>
+                </CalendarHeading>
+                <CalendarNextButton square aria-label='Next year'><Icon><ChevronRightIcon /></Icon></CalendarNextButton>
+              </CalendarHeader>
+              <CalendarContent>
+                <CalendarMonths>
+                  <MonthPickerLayout>
+                    <MonthPickerCell />
+                  </MonthPickerLayout>
+                </CalendarMonths>
+                <CalendarYears>
+                  <CalendarYearsScroller>
+                    <YearPickerScrollerContent>
+                      <YearPickerScrollerLayout>
+                        <YearPickerCell />
+                      </YearPickerScrollerLayout>
+                    </YearPickerScrollerContent>
+                  </CalendarYearsScroller>
+                </CalendarYears>
+              </CalendarContent>
+            </MonthFieldCalendar>
+          </PopoverContent>
+        </Popover>
+      </MonthField>
+    </div>
+  );
+};
+
+const PreviewDateRangeField = () => {
+  const id = useId();
+
+  return (
+    <div className={styles.field}>
+      <Label htmlFor={`${id}-stay`}>Stay</Label>
+      <DateRangeField format='dd.MM.yyyy' rangeSeparator=' – ' defaultValue={['2026-07-10', '2026-07-14']}>
+        <DateRangeFieldInput id={`${id}-stay`} placeholder='dd.mm.yyyy – dd.mm.yyyy' />
+        <Popover placement='bottom-end'>
+          <PopoverTrigger asChild>
+            <DateRangeFieldTrigger square aria-label='Choose stay dates'><Icon><CalendarIcon /></Icon></DateRangeFieldTrigger>
+          </PopoverTrigger>
+          <PopoverContent>
+            <DateRangeFieldCalendar>
+              <CalendarHeader>
+                <CalendarPrevButton square aria-label='Previous month'><Icon><ChevronLeftIcon /></Icon></CalendarPrevButton>
+                <CalendarHeading>
+                  <CalendarViewButton view='month'><CalendarMonthLabel /></CalendarViewButton>
+                  <CalendarViewButton view='year'><CalendarYearLabel /></CalendarViewButton>
+                </CalendarHeading>
+                <CalendarNextButton square aria-label='Next month'><Icon><ChevronRightIcon /></Icon></CalendarNextButton>
+              </CalendarHeader>
+              <CalendarContent>
+                <CalendarDays>
+                  <CalendarWeekdays>
+                    <CalendarWeekday />
+                  </CalendarWeekdays>
+                  <CalendarDaysScroller>
+                    <DayPickerScrollerContent>
+                      <DayPickerScrollerLayout>
+                        <DayPickerCell />
+                      </DayPickerScrollerLayout>
+                    </DayPickerScrollerContent>
+                  </CalendarDaysScroller>
+                </CalendarDays>
+                <CalendarMonths>
+                  <MonthPickerLayout>
+                    <MonthPickerCell />
+                  </MonthPickerLayout>
+                </CalendarMonths>
+                <CalendarYears>
+                  <CalendarYearsScroller>
+                    <YearPickerScrollerContent>
+                      <YearPickerScrollerLayout>
+                        <YearPickerCell />
+                      </YearPickerScrollerLayout>
+                    </YearPickerScrollerContent>
+                  </CalendarYearsScroller>
+                </CalendarYears>
+              </CalendarContent>
+            </DateRangeFieldCalendar>
+          </PopoverContent>
+        </Popover>
+      </DateRangeField>
+    </div>
+  );
+};
+
+const PreviewDateTimeField = () => {
+  const id = useId();
+
+  return (
+    <div className={styles.field}>
+      <Label htmlFor={`${id}-starts-at`}>Starts at</Label>
+      <DateTimeField format='dd.MM.yyyy, HH:mm' defaultValue='2026-07-15T18:30'>
+        <DateTimeFieldInput id={`${id}-starts-at`} placeholder='dd.mm.yyyy, hh:mm' />
+        <Popover placement='bottom-end'>
+          <PopoverTrigger asChild>
+            <DateTimeFieldTrigger square aria-label='Choose start date'><Icon><CalendarIcon /></Icon></DateTimeFieldTrigger>
+          </PopoverTrigger>
+          <PopoverContent role='dialog' aria-label='Choose start date'>
+            <DateTimeFieldCalendar>
+              <CalendarHeader>
+                <CalendarPrevButton square aria-label='Previous month'><Icon><ChevronLeftIcon /></Icon></CalendarPrevButton>
+                <CalendarHeading>
+                  <CalendarViewButton view='month'><CalendarMonthLabel /></CalendarViewButton>
+                  <CalendarViewButton view='year'><CalendarYearLabel /></CalendarViewButton>
+                </CalendarHeading>
+                <CalendarNextButton square aria-label='Next month'><Icon><ChevronRightIcon /></Icon></CalendarNextButton>
+              </CalendarHeader>
+              <CalendarContent>
+                <CalendarDays>
+                  <CalendarWeekdays>
+                    <CalendarWeekday />
+                  </CalendarWeekdays>
+                  <CalendarDaysScroller>
+                    <DayPickerScrollerContent>
+                      <DayPickerScrollerLayout>
+                        <DayPickerCell />
+                      </DayPickerScrollerLayout>
+                    </DayPickerScrollerContent>
+                  </CalendarDaysScroller>
+                </CalendarDays>
+                <CalendarMonths>
+                  <MonthPickerLayout>
+                    <MonthPickerCell />
+                  </MonthPickerLayout>
+                </CalendarMonths>
+                <CalendarYears>
+                  <CalendarYearsScroller>
+                    <YearPickerScrollerContent>
+                      <YearPickerScrollerLayout>
+                        <YearPickerCell />
+                      </YearPickerScrollerLayout>
+                    </YearPickerScrollerContent>
+                  </CalendarYearsScroller>
+                </CalendarYears>
+              </CalendarContent>
+            </DateTimeFieldCalendar>
+          </PopoverContent>
+        </Popover>
+      </DateTimeField>
+    </div>
+  );
+};
+
+const PreviewHelperText = () => {
+  const id = useId();
+
+  return (
+    <div className={styles.field}>
+      <Label htmlFor={`${id}-helper-password`}>Password</Label>
+      <TextField>
+        <TextFieldInput id={`${id}-helper-password`} type='password' defaultValue='secret' aria-describedby={`${id}-helper-hint`} />
+      </TextField>
+      <HelperText id={`${id}-helper-hint`}>At least 8 characters.</HelperText>
+    </div>
+  );
+};
+
+const PreviewLabel = () => {
+  const id = useId();
+
+  return (
+    <div className={styles.field}>
+      <Label htmlFor={`${id}-label`}>Work email</Label>
+      <TextField><TextFieldInput id={`${id}-label`} type='email' placeholder='maria@northwind.io' /></TextField>
+    </div>
+  );
+};
+
+const PreviewNumberField = () => {
+  const id = useId();
+
+  return (
+    <div className={styles.field}>
+      <Label htmlFor={`${id}-guests`}>Guests</Label>
+      <NumberField min={1} max={10} defaultValue={2}>
+        <NumberFieldDecrementButton square aria-label='Remove guest'><Icon><MinusIcon /></Icon></NumberFieldDecrementButton>
+        <NumberFieldInput id={`${id}-guests`} />
+        <NumberFieldIncrementButton square aria-label='Add guest'><Icon><PlusIcon /></Icon></NumberFieldIncrementButton>
+      </NumberField>
+    </div>
+  );
+};
+
+const PreviewFileField = () => {
+  const id = useId();
+
+  return (
+    <div className={styles.field}>
+      <Label htmlFor={`${id}-file`}>Resume</Label>
+      <FileField accept='.pdf'>
+        <TextField>
+          <FileFieldTrigger variant='secondary' appearance='ghost'>
+            <FileFieldInput id={`${id}-file`} name='resume' />
+            Choose file
+          </FileFieldTrigger>
+          <FileFieldValue placeholder='No file chosen' />
+          <FileFieldClear square aria-label='Clear resume'><Icon size='xs'><XIcon /></Icon></FileFieldClear>
+        </TextField>
+      </FileField>
+    </div>
+  );
+};
+
+const PreviewPasswordField = () => {
+  const id = useId();
+
+  return (
+    <div className={styles.field}>
+      <Label htmlFor={`${id}-password`}>Password</Label>
+      <PasswordField>
+        <PasswordFieldInput id={`${id}-password`} defaultValue='hunter22' />
+        <PasswordFieldToggle square aria-label='Show password'>
+          <PasswordFieldShownIcon><EyeIcon /></PasswordFieldShownIcon>
+          <PasswordFieldHiddenIcon><EyeOffIcon /></PasswordFieldHiddenIcon>
+        </PasswordFieldToggle>
+      </PasswordField>
+    </div>
+  );
+};
+
+const PreviewPhoneField = () => {
+  const id = useId();
+
+  return (
+    <div className={styles.field}>
+      <Label htmlFor={`${id}-phone`}>Phone</Label>
+      <PhoneField country='US'>
+        <PhoneFieldInput id={`${id}-phone`} placeholder='+1 (___) ___-____' />
+      </PhoneField>
+    </div>
+  );
+};
+
+const PreviewRadio = () => {
+  const id = useId();
+
+  return (
+    <div role='radiogroup' aria-label='Billing period' className={styles.list}>
+      <label className={styles.row}><Radio name={`${id}-billing`} value='monthly' defaultChecked /><Text textStyle='body'>Monthly</Text></label>
+      <label className={styles.row}><Radio name={`${id}-billing`} value='yearly' /><Text textStyle='body'>Yearly</Text></label>
+    </div>
+  );
+};
+
+const PreviewSegmentedControl = () => {
+  const id = useId();
+
+  return (
+    <SegmentedControl size='sm' name={`${id}-view`} defaultValue='week' aria-label='Calendar view'>
+      {['Day', 'Week', 'Month'].map((label) => (
+        <SegmentedControlItem key={label} value={label.toLowerCase()}>
+          <SegmentedControlItemInput />
+          {label}
+        </SegmentedControlItem>
+      ))}
+      <SegmentedControlIndicator />
+    </SegmentedControl>
+  );
+};
+
+const PreviewSelect = () => {
+  const id = useId();
+
+  return (
+    <div className={styles.field}>
+      <Label id={`${id}-framework-label`}>Framework</Label>
+      <Select defaultValue='react' className={styles.wide}>
+        <SelectCombobox aria-labelledby={`${id}-framework-label`}>
+          <SelectValue placeholder='Choose a framework' />
+          <SelectIcon><ChevronDownIcon /></SelectIcon>
+        </SelectCombobox>
+        <SelectListbox>
+          <SelectOption value='react'>React</SelectOption>
+          <SelectOption value='vue'>Vue</SelectOption>
+          <SelectOption value='svelte'>Svelte</SelectOption>
+        </SelectListbox>
+      </Select>
+    </div>
+  );
+};
+
+const PreviewSwitch = () => {
+  const id = useId();
+
+  return (
+    <div className={styles.setting}>
+      <Text asChild textStyle='body'><label htmlFor={`${id}-notifications`}>Notifications</label></Text>
+      <Switch>
+        <SwitchInput id={`${id}-notifications`} defaultChecked />
+        <SwitchIndicator />
+      </Switch>
+    </div>
+  );
+};
+
+const PreviewTextArea = () => {
+  const id = useId();
+
+  return (
+    <div className={styles.field}>
+      <Label htmlFor={`${id}-issue`}>What went wrong?</Label>
+      <TextArea id={`${id}-issue`} placeholder='Steps to reproduce, expected and actual result' rows={3} className={styles.wide} />
+    </div>
+  );
+};
+
+const PreviewTextField = () => {
+  const id = useId();
+
+  return (
+    <div className={styles.field}>
+      <Label htmlFor={`${id}-email`}>Email</Label>
+      <TextField>
+        <TextFieldInput id={`${id}-email`} type='email' placeholder='name@company.com' />
+      </TextField>
+    </div>
+  );
+};
+
+const PreviewTimeField = () => {
+  const id = useId();
+
+  return (
+    <div className={styles.field}>
+      <Label htmlFor={`${id}-time`}>Reminder</Label>
+      <TimeField defaultValue='09:30'>
+        <TimeFieldInput id={`${id}-time`} placeholder='hh:mm' />
+        <Popover placement='bottom-end'>
+          <PopoverTrigger asChild>
+            <TimeFieldTrigger square aria-label='Choose reminder time'><Icon><ClockIcon /></Icon></TimeFieldTrigger>
+          </PopoverTrigger>
+          <PopoverContent role='dialog' aria-label='Choose reminder time' style={{ padding: 'var(--spacing-6)' }}>
+            <WheelPicker aria-label='Reminder time'>
+              <TimeFieldColumn unit='hour' aria-label='Hours' autoFocus><TimeFieldOption><WheelPickerFace /></TimeFieldOption></TimeFieldColumn>
+              <span aria-hidden='true' style={{ alignSelf: 'center' }}>:</span>
+              <TimeFieldColumn unit='minute' aria-label='Minutes'><TimeFieldOption><WheelPickerFace /></TimeFieldOption></TimeFieldColumn>
+            </WheelPicker>
+          </PopoverContent>
+        </Popover>
+      </TimeField>
+    </div>
+  );
+};
+
+const PreviewDialog = () => {
+  const id = useId();
+
+  return (
+    <Dialog>
+      <DialogTrigger asChild><Button variant='secondary' appearance='ghost'>Leave workspace</Button></DialogTrigger>
+      <DialogContent aria-labelledby={`${id}-dialog-title`} aria-describedby={`${id}-dialog-text`}>
+        <div className={styles.header}>
+          <Heading id={`${id}-dialog-title`} as='h2' textStyle='title'>Leave Northwind Studio?</Heading>
+          <DialogClose asChild>
+            <Button square aria-label='Close' variant='secondary' appearance='ghost' style={CLOSE_STYLE}>
+              <Icon size='xs'><XIcon strokeWidth={2.5} /></Icon>
+            </Button>
+          </DialogClose>
+        </div>
+        <Text id={`${id}-dialog-text`} textStyle='body' className={styles.body}>You will lose access to 14 projects until an admin invites you again.</Text>
+      </DialogContent>
+    </Dialog>
+  );
+};
+
+const PreviewDrawer = () => {
+  const id = useId();
+
+  return (
+    <Drawer position='end'>
+      <DrawerTrigger asChild><Button variant='secondary' appearance='ghost'>Team members</Button></DrawerTrigger>
+      <DrawerContent aria-labelledby={`${id}-drawer-title`} className={styles.drawer}>
+        <div className={styles.header}>
+          <Heading id={`${id}-drawer-title`} as='h2' textStyle='title'>Team members</Heading>
+          <DrawerClose asChild>
+            <Button square aria-label='Close' variant='secondary' appearance='ghost' style={CLOSE_STYLE}>
+              <Icon size='xs'><XIcon strokeWidth={2.5} /></Icon>
+            </Button>
+          </DrawerClose>
+        </div>
+        <Text textStyle='body' className={styles.body}>Manage roles and pending invitations.</Text>
+      </DrawerContent>
+    </Drawer>
+  );
+};
+
+const PreviewPopover = () => {
+  const id = useId();
+
+  return (
+    <Popover>
+      <PopoverTrigger asChild><Button variant='secondary' appearance='ghost'>Storage · 82% used</Button></PopoverTrigger>
+      <PopoverContent role='dialog' aria-labelledby={`${id}-popover-title`}>
+        <div className={styles.popover}>
+          <Heading id={`${id}-popover-title`} as='h2' textStyle='title-lg'>16.4 GB of 20 GB used</Heading>
+          <Text textStyle='body-sm' className={styles.secondary}>Old exports are removed after 90 days.</Text>
+        </div>
+      </PopoverContent>
+    </Popover>
+  );
+};
+
+const PreviewSheet = () => {
+  const id = useId();
+
+  return (
+    <Sheet>
+      <SheetTrigger asChild><Button>Order summary</Button></SheetTrigger>
+      <SheetContent aria-labelledby={`${id}-sheet-title`}>
+        <SheetHandle aria-label='Resize sheet' />
+        <div className={styles.header}>
+          <Heading id={`${id}-sheet-title`} as='h2' textStyle='title'>Order summary</Heading>
+          <SheetClose asChild>
+            <Button square aria-label='Close' variant='secondary' appearance='ghost' style={CLOSE_STYLE}>
+              <Icon size='xs'><XIcon strokeWidth={2.5} /></Icon>
+            </Button>
+          </SheetClose>
+        </div>
+        <Text textStyle='body' className={styles.secondary}>2 × Flat white, 1 × Almond croissant · $13.40</Text>
+      </SheetContent>
+    </Sheet>
+  );
+};
+
+const PreviewMeter = () => {
+  const id = useId();
+
+  return (
+    <div className={styles.field}>
+      <div className={styles.caption}>
+        <Text id={`${id}-meter-label`} textStyle='label'>Cloud storage</Text>
+        <Text textStyle='body-sm' className={styles.value}>36 of 50 GB</Text>
+      </div>
+      <Meter value={36} max={50} aria-valuetext='36 GB of 50 GB used' aria-labelledby={`${id}-meter-label`}>
+        <MeterTrack />
+      </Meter>
+    </div>
+  );
+};
+
+const PreviewMeterStack = () => {
+  const id = useId();
+
+  return (
+    <div className={styles.field}>
+      <div className={styles.caption}>
+        <Text id={`${id}-meter-stack-label`} textStyle='label'>Storage</Text>
+        <Text textStyle='body-sm' className={styles.value}>46 of 64 GB</Text>
+      </div>
+      <MeterStack max={64} aria-labelledby={`${id}-meter-stack-label`}>
+        {STORAGE.map((item) => (
+          <MeterStackSegment
+            key={item.label}
+            value={item.value}
+            aria-label={item.label}
+            aria-valuetext={`${item.value} GB`}
+            style={{ '--meter-stack-segment-color': item.color } as CSSProperties}
+          />
+        ))}
+      </MeterStack>
+    </div>
+  );
+};
+
+const PreviewProgress = () => {
+  const id = useId();
+
+  return (
+    <div className={styles.field}>
+      <div className={styles.caption}>
+        <Text id={`${id}-progress-label`} textStyle='label'>Uploading report.pdf</Text>
+        <Text textStyle='body-sm' className={styles.value}>64%</Text>
+      </div>
+      <Progress value={64} aria-labelledby={`${id}-progress-label`}><ProgressTrack /></Progress>
+    </div>
+  );
+};
+
+const PreviewCard = () => {
+  const id = useId();
+
+  return (
+    <Card aria-labelledby={`${id}-card-title`} className={styles.card}>
+      <Heading id={`${id}-card-title`} as='h2' textStyle='title'>Weekly report</Heading>
+      <Text textStyle='body-sm' className={styles.secondary}>Sent every Monday at 9:00 to 4 people.</Text>
+    </Card>
+  );
+};
+
 const TokenGroupPreview = () => {
   const [labels, setLabels] = useState(['Design', 'Research', 'Web']);
 
@@ -448,74 +1066,12 @@ export const PREVIEWS: Record<string, Preview> = {
   },
   'checkbox-card': {
     node: (
-      <CheckboxCard className={styles.wide}>
-        <CheckboxCardContent>
-          <CheckboxCardTitle>Daily backups</CheckboxCardTitle>
-          <CheckboxCardDescription>Snapshots are kept for 30 days.</CheckboxCardDescription>
-        </CheckboxCardContent>
-        <CheckboxCardControl>
-          <CheckboxCardControlInput name='preview-backups' defaultChecked />
-          <CheckboxIndicator>
-            <CheckboxCheckedIcon><CheckIcon strokeWidth={4} /></CheckboxCheckedIcon>
-            <CheckboxIndeterminateIcon><MinusIcon strokeWidth={4} /></CheckboxIndeterminateIcon>
-          </CheckboxIndicator>
-        </CheckboxCardControl>
-      </CheckboxCard>
+      <PreviewCheckboxCard />
     ),
   },
   'date-field': {
     node: (
-      <div className={styles.field}>
-        <Label htmlFor='preview-due-date'>Due date</Label>
-        <DateField format='dd.MM.yyyy' defaultValue='2026-11-03'>
-          <DateFieldInput id='preview-due-date' placeholder='dd.mm.yyyy' />
-          <Popover placement='bottom-end'>
-            <PopoverTrigger asChild>
-              <DateFieldTrigger square aria-label='Choose due date'><Icon><CalendarIcon /></Icon></DateFieldTrigger>
-            </PopoverTrigger>
-            <PopoverContent>
-              <DateFieldCalendar>
-                <CalendarHeader>
-                  <CalendarPrevButton square aria-label='Previous month'><Icon><ChevronLeftIcon /></Icon></CalendarPrevButton>
-                  <CalendarHeading>
-                    <CalendarViewButton view='month'><CalendarMonthLabel /></CalendarViewButton>
-                    <CalendarViewButton view='year'><CalendarYearLabel /></CalendarViewButton>
-                  </CalendarHeading>
-                  <CalendarNextButton square aria-label='Next month'><Icon><ChevronRightIcon /></Icon></CalendarNextButton>
-                </CalendarHeader>
-                <CalendarContent>
-                  <CalendarDays>
-                    <CalendarWeekdays>
-                      <CalendarWeekday />
-                    </CalendarWeekdays>
-                    <CalendarDaysScroller>
-                      <DayPickerScrollerContent>
-                        <DayPickerScrollerLayout>
-                          <DayPickerCell />
-                        </DayPickerScrollerLayout>
-                      </DayPickerScrollerContent>
-                    </CalendarDaysScroller>
-                  </CalendarDays>
-                  <CalendarMonths>
-                    <MonthPickerLayout>
-                      <MonthPickerCell />
-                    </MonthPickerLayout>
-                  </CalendarMonths>
-                  <CalendarYears>
-                    <CalendarYearsScroller>
-                      <YearPickerScrollerContent>
-                        <YearPickerScrollerLayout>
-                          <YearPickerCell />
-                        </YearPickerScrollerLayout>
-                      </YearPickerScrollerContent>
-                    </CalendarYearsScroller>
-                  </CalendarYears>
-                </CalendarContent>
-              </DateFieldCalendar>
-            </PopoverContent>
-          </Popover>
-        </DateField>
-      </div>
+      <PreviewDateField />
     ),
   },
   'color-swatch': {
@@ -527,9 +1083,7 @@ export const PREVIEWS: Record<string, Preview> = {
   },
   'color-swatch-picker': {
     node: (
-      <ColorSwatchPicker name='preview-accent' aria-label='Accent color' defaultValue='#007aff'>
-        {ACCENTS.map(([color, label]) => <ColorSwatchPickerItem key={color} value={color} aria-label={label} />)}
-      </ColorSwatchPicker>
+      <PreviewColorSwatchPicker />
     ),
   },
   'color-slider': {
@@ -574,174 +1128,22 @@ export const PREVIEWS: Record<string, Preview> = {
   },
   'color-field': {
     node: (
-      <div className={styles.field}>
-        <Label htmlFor='preview-brand-color'>Brand color</Label>
-        <ColorField defaultValue='#3b82f6'>
-          <Popover placement='bottom-start'>
-            <PopoverTrigger asChild>
-              <ColorFieldTrigger square aria-label='Choose brand color'><ColorSwatch size='xs' /></ColorFieldTrigger>
-            </PopoverTrigger>
-            <PopoverContent role='dialog' aria-label='Choose brand color'>
-              <ColorSwatchPicker name='preview-brand-presets' aria-label='Brand presets' size='sm'>
-                {ACCENTS.map(([color, label]) => <ColorSwatchPickerItem key={color} value={color} aria-label={label} />)}
-              </ColorSwatchPicker>
-            </PopoverContent>
-          </Popover>
-          <ColorFieldInput id='preview-brand-color' placeholder='#rrggbb' />
-        </ColorField>
-      </div>
+      <PreviewColorField />
     ),
   },
   'month-field': {
     node: (
-      <div className={styles.field}>
-        <Label htmlFor='preview-billing-month'>Billing month</Label>
-        <MonthField format='MM.yyyy' defaultValue='2026-11-01'>
-          <MonthFieldInput id='preview-billing-month' placeholder='mm.yyyy' />
-          <Popover placement='bottom-end'>
-            <PopoverTrigger asChild>
-              <MonthFieldTrigger square aria-label='Choose billing month'><Icon><CalendarIcon /></Icon></MonthFieldTrigger>
-            </PopoverTrigger>
-            <PopoverContent>
-              <MonthFieldCalendar aria-label='Choose billing month'>
-                <CalendarHeader>
-                  <CalendarPrevButton square aria-label='Previous year'><Icon><ChevronLeftIcon /></Icon></CalendarPrevButton>
-                  <CalendarHeading>
-                    <CalendarViewButton view='year'><CalendarYearLabel /></CalendarViewButton>
-                  </CalendarHeading>
-                  <CalendarNextButton square aria-label='Next year'><Icon><ChevronRightIcon /></Icon></CalendarNextButton>
-                </CalendarHeader>
-                <CalendarContent>
-                  <CalendarMonths>
-                    <MonthPickerLayout>
-                      <MonthPickerCell />
-                    </MonthPickerLayout>
-                  </CalendarMonths>
-                  <CalendarYears>
-                    <CalendarYearsScroller>
-                      <YearPickerScrollerContent>
-                        <YearPickerScrollerLayout>
-                          <YearPickerCell />
-                        </YearPickerScrollerLayout>
-                      </YearPickerScrollerContent>
-                    </CalendarYearsScroller>
-                  </CalendarYears>
-                </CalendarContent>
-              </MonthFieldCalendar>
-            </PopoverContent>
-          </Popover>
-        </MonthField>
-      </div>
+      <PreviewMonthField />
     ),
   },
   'date-range-field': {
     node: (
-      <div className={styles.field}>
-        <Label htmlFor='preview-stay'>Stay</Label>
-        <DateRangeField format='dd.MM.yyyy' rangeSeparator=' – ' defaultValue={['2026-07-10', '2026-07-14']}>
-          <DateRangeFieldInput id='preview-stay' placeholder='dd.mm.yyyy – dd.mm.yyyy' />
-          <Popover placement='bottom-end'>
-            <PopoverTrigger asChild>
-              <DateRangeFieldTrigger square aria-label='Choose stay dates'><Icon><CalendarIcon /></Icon></DateRangeFieldTrigger>
-            </PopoverTrigger>
-            <PopoverContent>
-              <DateRangeFieldCalendar>
-                <CalendarHeader>
-                  <CalendarPrevButton square aria-label='Previous month'><Icon><ChevronLeftIcon /></Icon></CalendarPrevButton>
-                  <CalendarHeading>
-                    <CalendarViewButton view='month'><CalendarMonthLabel /></CalendarViewButton>
-                    <CalendarViewButton view='year'><CalendarYearLabel /></CalendarViewButton>
-                  </CalendarHeading>
-                  <CalendarNextButton square aria-label='Next month'><Icon><ChevronRightIcon /></Icon></CalendarNextButton>
-                </CalendarHeader>
-                <CalendarContent>
-                  <CalendarDays>
-                    <CalendarWeekdays>
-                      <CalendarWeekday />
-                    </CalendarWeekdays>
-                    <CalendarDaysScroller>
-                      <DayPickerScrollerContent>
-                        <DayPickerScrollerLayout>
-                          <DayPickerCell />
-                        </DayPickerScrollerLayout>
-                      </DayPickerScrollerContent>
-                    </CalendarDaysScroller>
-                  </CalendarDays>
-                  <CalendarMonths>
-                    <MonthPickerLayout>
-                      <MonthPickerCell />
-                    </MonthPickerLayout>
-                  </CalendarMonths>
-                  <CalendarYears>
-                    <CalendarYearsScroller>
-                      <YearPickerScrollerContent>
-                        <YearPickerScrollerLayout>
-                          <YearPickerCell />
-                        </YearPickerScrollerLayout>
-                      </YearPickerScrollerContent>
-                    </CalendarYearsScroller>
-                  </CalendarYears>
-                </CalendarContent>
-              </DateRangeFieldCalendar>
-            </PopoverContent>
-          </Popover>
-        </DateRangeField>
-      </div>
+      <PreviewDateRangeField />
     ),
   },
   'date-time-field': {
     node: (
-      <div className={styles.field}>
-        <Label htmlFor='preview-starts-at'>Starts at</Label>
-        <DateTimeField format='dd.MM.yyyy, HH:mm' defaultValue='2026-07-15T18:30'>
-          <DateTimeFieldInput id='preview-starts-at' placeholder='dd.mm.yyyy, hh:mm' />
-          <Popover placement='bottom-end'>
-            <PopoverTrigger asChild>
-              <DateTimeFieldTrigger square aria-label='Choose start date'><Icon><CalendarIcon /></Icon></DateTimeFieldTrigger>
-            </PopoverTrigger>
-            <PopoverContent role='dialog' aria-label='Choose start date'>
-              <DateTimeFieldCalendar>
-                <CalendarHeader>
-                  <CalendarPrevButton square aria-label='Previous month'><Icon><ChevronLeftIcon /></Icon></CalendarPrevButton>
-                  <CalendarHeading>
-                    <CalendarViewButton view='month'><CalendarMonthLabel /></CalendarViewButton>
-                    <CalendarViewButton view='year'><CalendarYearLabel /></CalendarViewButton>
-                  </CalendarHeading>
-                  <CalendarNextButton square aria-label='Next month'><Icon><ChevronRightIcon /></Icon></CalendarNextButton>
-                </CalendarHeader>
-                <CalendarContent>
-                  <CalendarDays>
-                    <CalendarWeekdays>
-                      <CalendarWeekday />
-                    </CalendarWeekdays>
-                    <CalendarDaysScroller>
-                      <DayPickerScrollerContent>
-                        <DayPickerScrollerLayout>
-                          <DayPickerCell />
-                        </DayPickerScrollerLayout>
-                      </DayPickerScrollerContent>
-                    </CalendarDaysScroller>
-                  </CalendarDays>
-                  <CalendarMonths>
-                    <MonthPickerLayout>
-                      <MonthPickerCell />
-                    </MonthPickerLayout>
-                  </CalendarMonths>
-                  <CalendarYears>
-                    <CalendarYearsScroller>
-                      <YearPickerScrollerContent>
-                        <YearPickerScrollerLayout>
-                          <YearPickerCell />
-                        </YearPickerScrollerLayout>
-                      </YearPickerScrollerContent>
-                    </CalendarYearsScroller>
-                  </CalendarYears>
-                </CalendarContent>
-              </DateTimeFieldCalendar>
-            </PopoverContent>
-          </Popover>
-        </DateTimeField>
-      </div>
+      <PreviewDateTimeField />
     ),
   },
   fieldset: {
@@ -771,21 +1173,12 @@ export const PREVIEWS: Record<string, Preview> = {
   },
   'helper-text': {
     node: (
-      <div className={styles.field}>
-        <Label htmlFor='preview-helper-password'>Password</Label>
-        <TextField>
-          <TextFieldInput id='preview-helper-password' type='password' defaultValue='secret' aria-describedby='preview-helper-hint' />
-        </TextField>
-        <HelperText id='preview-helper-hint'>At least 8 characters.</HelperText>
-      </div>
+      <PreviewHelperText />
     ),
   },
   label: {
     node: (
-      <div className={styles.field}>
-        <Label htmlFor='preview-label'>Work email</Label>
-        <TextField><TextFieldInput id='preview-label' type='email' placeholder='maria@northwind.io' /></TextField>
-      </div>
+      <PreviewLabel />
     ),
   },
   listbox: {
@@ -799,31 +1192,12 @@ export const PREVIEWS: Record<string, Preview> = {
   },
   'number-field': {
     node: (
-      <div className={styles.field}>
-        <Label htmlFor='preview-guests'>Guests</Label>
-        <NumberField min={1} max={10} defaultValue={2}>
-          <NumberFieldDecrementButton square aria-label='Remove guest'><Icon><MinusIcon /></Icon></NumberFieldDecrementButton>
-          <NumberFieldInput id='preview-guests' />
-          <NumberFieldIncrementButton square aria-label='Add guest'><Icon><PlusIcon /></Icon></NumberFieldIncrementButton>
-        </NumberField>
-      </div>
+      <PreviewNumberField />
     ),
   },
   'file-field': {
     node: (
-      <div className={styles.field}>
-        <Label htmlFor='preview-file'>Resume</Label>
-        <FileField accept='.pdf'>
-          <TextField>
-            <FileFieldTrigger variant='secondary' appearance='ghost'>
-              <FileFieldInput id='preview-file' name='resume' />
-              Choose file
-            </FileFieldTrigger>
-            <FileFieldValue placeholder='No file chosen' />
-            <FileFieldClear square aria-label='Clear resume'><Icon size='xs'><XIcon /></Icon></FileFieldClear>
-          </TextField>
-        </FileField>
-      </div>
+      <PreviewFileField />
     ),
   },
   'file-target': {
@@ -842,26 +1216,12 @@ export const PREVIEWS: Record<string, Preview> = {
   },
   'password-field': {
     node: (
-      <div className={styles.field}>
-        <Label htmlFor='preview-password'>Password</Label>
-        <PasswordField>
-          <PasswordFieldInput id='preview-password' defaultValue='hunter22' />
-          <PasswordFieldToggle square aria-label='Show password'>
-            <PasswordFieldShownIcon><EyeIcon /></PasswordFieldShownIcon>
-            <PasswordFieldHiddenIcon><EyeOffIcon /></PasswordFieldHiddenIcon>
-          </PasswordFieldToggle>
-        </PasswordField>
-      </div>
+      <PreviewPasswordField />
     ),
   },
   'phone-field': {
     node: (
-      <div className={styles.field}>
-        <Label htmlFor='preview-phone'>Phone</Label>
-        <PhoneField country='US'>
-          <PhoneFieldInput id='preview-phone' placeholder='+1 (___) ___-____' />
-        </PhoneField>
-      </div>
+      <PreviewPhoneField />
     ),
   },
   'pin-field': {
@@ -877,42 +1237,18 @@ export const PREVIEWS: Record<string, Preview> = {
   },
   radio: {
     node: (
-      <div role='radiogroup' aria-label='Billing period' className={styles.list}>
-        <label className={styles.row}><Radio name='preview-billing' value='monthly' defaultChecked /><Text textStyle='body'>Monthly</Text></label>
-        <label className={styles.row}><Radio name='preview-billing' value='yearly' /><Text textStyle='body'>Yearly</Text></label>
-      </div>
+      <PreviewRadio />
     ),
   },
   'segmented-control': {
     node: (
-      <SegmentedControl size='sm' name='preview-view' defaultValue='week' aria-label='Calendar view'>
-        {['Day', 'Week', 'Month'].map((label) => (
-          <SegmentedControlItem key={label} value={label.toLowerCase()}>
-            <SegmentedControlItemInput />
-            {label}
-          </SegmentedControlItem>
-        ))}
-        <SegmentedControlIndicator />
-      </SegmentedControl>
+      <PreviewSegmentedControl />
     ),
   },
   combobox: { node: <ComboboxPreview /> },
   select: {
     node: (
-      <div className={styles.field}>
-        <Label id='preview-framework-label'>Framework</Label>
-        <Select defaultValue='react' className={styles.wide}>
-          <SelectCombobox aria-labelledby='preview-framework-label'>
-            <SelectValue placeholder='Choose a framework' />
-            <SelectIcon><ChevronDownIcon /></SelectIcon>
-          </SelectCombobox>
-          <SelectListbox>
-            <SelectOption value='react'>React</SelectOption>
-            <SelectOption value='vue'>Vue</SelectOption>
-            <SelectOption value='svelte'>Svelte</SelectOption>
-          </SelectListbox>
-        </Select>
-      </div>
+      <PreviewSelect />
     ),
   },
   slider: {
@@ -930,102 +1266,37 @@ export const PREVIEWS: Record<string, Preview> = {
   },
   switch: {
     node: (
-      <div className={styles.setting}>
-        <Text asChild textStyle='body'><label htmlFor='preview-notifications'>Notifications</label></Text>
-        <Switch>
-          <SwitchInput id='preview-notifications' defaultChecked />
-          <SwitchIndicator />
-        </Switch>
-      </div>
+      <PreviewSwitch />
     ),
   },
   'text-area': {
     node: (
-      <div className={styles.field}>
-        <Label htmlFor='preview-issue'>What went wrong?</Label>
-        <TextArea id='preview-issue' placeholder='Steps to reproduce, expected and actual result' rows={3} className={styles.wide} />
-      </div>
+      <PreviewTextArea />
     ),
   },
   'text-field': {
     node: (
-      <div className={styles.field}>
-        <Label htmlFor='preview-email'>Email</Label>
-        <TextField>
-          <TextFieldInput id='preview-email' type='email' placeholder='name@company.com' />
-        </TextField>
-      </div>
+      <PreviewTextField />
     ),
   },
   'time-field': {
     node: (
-      <div className={styles.field}>
-        <Label htmlFor='preview-time'>Reminder</Label>
-        <TimeField defaultValue='09:30'>
-          <TimeFieldInput id='preview-time' placeholder='hh:mm' />
-          <Popover placement='bottom-end'>
-            <PopoverTrigger asChild>
-              <TimeFieldTrigger square aria-label='Choose reminder time'><Icon><ClockIcon /></Icon></TimeFieldTrigger>
-            </PopoverTrigger>
-            <PopoverContent role='dialog' aria-label='Choose reminder time' style={{ padding: 'var(--spacing-6)' }}>
-              <WheelPicker aria-label='Reminder time'>
-                <TimeFieldColumn unit='hour' aria-label='Hours' autoFocus><TimeFieldOption><WheelPickerFace /></TimeFieldOption></TimeFieldColumn>
-                <span aria-hidden='true' style={{ alignSelf: 'center' }}>:</span>
-                <TimeFieldColumn unit='minute' aria-label='Minutes'><TimeFieldOption><WheelPickerFace /></TimeFieldOption></TimeFieldColumn>
-              </WheelPicker>
-            </PopoverContent>
-          </Popover>
-        </TimeField>
-      </div>
+      <PreviewTimeField />
     ),
   },
   dialog: {
     node: (
-      <Dialog>
-        <DialogTrigger asChild><Button variant='secondary' appearance='ghost'>Leave workspace</Button></DialogTrigger>
-        <DialogContent aria-labelledby='preview-dialog-title' aria-describedby='preview-dialog-text'>
-          <div className={styles.header}>
-            <Heading id='preview-dialog-title' as='h2' textStyle='title'>Leave Northwind Studio?</Heading>
-            <DialogClose asChild>
-              <Button square aria-label='Close' variant='secondary' appearance='ghost' style={CLOSE_STYLE}>
-                <Icon size='xs'><XIcon strokeWidth={2.5} /></Icon>
-              </Button>
-            </DialogClose>
-          </div>
-          <Text id='preview-dialog-text' textStyle='body' className={styles.body}>You will lose access to 14 projects until an admin invites you again.</Text>
-        </DialogContent>
-      </Dialog>
+      <PreviewDialog />
     ),
   },
   drawer: {
     node: (
-      <Drawer position='end'>
-        <DrawerTrigger asChild><Button variant='secondary' appearance='ghost'>Team members</Button></DrawerTrigger>
-        <DrawerContent aria-labelledby='preview-drawer-title' className={styles.drawer}>
-          <div className={styles.header}>
-            <Heading id='preview-drawer-title' as='h2' textStyle='title'>Team members</Heading>
-            <DrawerClose asChild>
-              <Button square aria-label='Close' variant='secondary' appearance='ghost' style={CLOSE_STYLE}>
-                <Icon size='xs'><XIcon strokeWidth={2.5} /></Icon>
-              </Button>
-            </DrawerClose>
-          </div>
-          <Text textStyle='body' className={styles.body}>Manage roles and pending invitations.</Text>
-        </DrawerContent>
-      </Drawer>
+      <PreviewDrawer />
     ),
   },
   popover: {
     node: (
-      <Popover>
-        <PopoverTrigger asChild><Button variant='secondary' appearance='ghost'>Storage · 82% used</Button></PopoverTrigger>
-        <PopoverContent role='dialog' aria-labelledby='preview-popover-title'>
-          <div className={styles.popover}>
-            <Heading id='preview-popover-title' as='h2' textStyle='title-lg'>16.4 GB of 20 GB used</Heading>
-            <Text textStyle='body-sm' className={styles.secondary}>Old exports are removed after 90 days.</Text>
-          </div>
-        </PopoverContent>
-      </Popover>
+      <PreviewPopover />
     ),
   },
   menu: {
@@ -1107,21 +1378,7 @@ export const PREVIEWS: Record<string, Preview> = {
   },
   sheet: {
     node: (
-      <Sheet>
-        <SheetTrigger asChild><Button>Order summary</Button></SheetTrigger>
-        <SheetContent aria-labelledby='preview-sheet-title'>
-          <SheetHandle aria-label='Resize sheet' />
-          <div className={styles.header}>
-            <Heading id='preview-sheet-title' as='h2' textStyle='title'>Order summary</Heading>
-            <SheetClose asChild>
-              <Button square aria-label='Close' variant='secondary' appearance='ghost' style={CLOSE_STYLE}>
-                <Icon size='xs'><XIcon strokeWidth={2.5} /></Icon>
-              </Button>
-            </SheetClose>
-          </div>
-          <Text textStyle='body' className={styles.secondary}>2 × Flat white, 1 × Almond croissant · $13.40</Text>
-        </SheetContent>
-      </Sheet>
+      <PreviewSheet />
     ),
   },
   tooltip: {
@@ -1335,47 +1592,17 @@ export const PREVIEWS: Record<string, Preview> = {
   },
   meter: {
     node: (
-      <div className={styles.field}>
-        <div className={styles.caption}>
-          <Text id='preview-meter-label' textStyle='label'>Cloud storage</Text>
-          <Text textStyle='body-sm' className={styles.value}>36 of 50 GB</Text>
-        </div>
-        <Meter value={36} max={50} aria-valuetext='36 GB of 50 GB used' aria-labelledby='preview-meter-label'>
-          <MeterTrack />
-        </Meter>
-      </div>
+      <PreviewMeter />
     ),
   },
   'meter-stack': {
     node: (
-      <div className={styles.field}>
-        <div className={styles.caption}>
-          <Text id='preview-meter-stack-label' textStyle='label'>Storage</Text>
-          <Text textStyle='body-sm' className={styles.value}>46 of 64 GB</Text>
-        </div>
-        <MeterStack max={64} aria-labelledby='preview-meter-stack-label'>
-          {STORAGE.map((item) => (
-            <MeterStackSegment
-              key={item.label}
-              value={item.value}
-              aria-label={item.label}
-              aria-valuetext={`${item.value} GB`}
-              style={{ '--meter-stack-segment-color': item.color } as CSSProperties}
-            />
-          ))}
-        </MeterStack>
-      </div>
+      <PreviewMeterStack />
     ),
   },
   progress: {
     node: (
-      <div className={styles.field}>
-        <div className={styles.caption}>
-          <Text id='preview-progress-label' textStyle='label'>Uploading report.pdf</Text>
-          <Text textStyle='body-sm' className={styles.value}>64%</Text>
-        </div>
-        <Progress value={64} aria-labelledby='preview-progress-label'><ProgressTrack /></Progress>
-      </div>
+      <PreviewProgress />
     ),
   },
   spinner: { node: <Spinner size={6} aria-label='Loading' /> },
@@ -1385,7 +1612,7 @@ export const PREVIEWS: Record<string, Preview> = {
         <Skeleton asChild style={{ '--skeleton-radius': '50%' } as CSSProperties}>
           <Avatar size='md'><AvatarFallback>DW</AvatarFallback></Avatar>
         </Skeleton>
-        <div className={styles.list}>
+        <div className={styles.lines}>
           <Text textStyle='title-sm'><Skeleton>Dana Whitfield</Skeleton></Text>
           <Text textStyle='body-sm'><Skeleton>Product designer</Skeleton></Text>
         </div>
@@ -1424,10 +1651,7 @@ export const PREVIEWS: Record<string, Preview> = {
   },
   card: {
     node: (
-      <Card aria-labelledby='preview-card-title' className={styles.card}>
-        <Heading id='preview-card-title' as='h2' textStyle='title'>Weekly report</Heading>
-        <Text textStyle='body-sm' className={styles.secondary}>Sent every Monday at 9:00 to 4 people.</Text>
-      </Card>
+      <PreviewCard />
     ),
   },
   icon: {

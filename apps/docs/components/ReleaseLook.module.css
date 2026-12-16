@@ -1,0 +1,51 @@
+.stage {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--spacing-16);
+    width: min(100%, 1260px);
+}
+
+.controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: var(--spacing-12);
+}
+
+.tile {
+    margin: 0;
+}
+
+.demo {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+}
+
+.demo > * {
+    max-inline-size: 320px;
+}
+
+.row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: var(--spacing-6);
+}
+
+.badges {
+    display: grid;
+    grid-template-columns: repeat(4, auto);
+    gap: var(--spacing-4);
+    justify-items: center;
+}
+
+.caption {
+    color: var(--label-secondary);
+    text-align: center;
+}

@@ -1,0 +1,192 @@
+.main {
+    --release-ease: cubic-bezier(0.16, 1, 0.3, 1);
+    --release-gutter: max(16px, 4vw);
+    --release-alt: var(--fills-quaternary);
+    --release-surface: var(--fills-quaternary);
+    --release-glass: color-mix(in oklch, var(--background-color) 50%, transparent);
+    --release-line: var(--separator-non-opaque);
+    --release-page: var(--background-color);
+    display: flex;
+    flex-direction: column;
+    background: var(--background-color);
+    color: var(--label-primary);
+    overflow-x: clip;
+}
+
+.main:focus {
+    outline: none;
+}
+
+.hero {
+    view-timeline: --hero block;
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    grid-template-rows: minmax(0, 1fr) auto;
+    gap: var(--spacing-24);
+    min-block-size: calc(100svh - 64px);
+    padding: var(--spacing-24) var(--release-gutter) var(--spacing-32);
+}
+
+.hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: radial-gradient(40% 36% at 50% 40%, color-mix(in oklch, var(--color-primary-500) 26%, transparent), transparent 72%);
+    pointer-events: none;
+    animation: appear 2400ms var(--release-ease) both;
+}
+
+.stage {
+    display: grid;
+    place-items: center;
+    min-block-size: 440px;
+}
+
+.chrome {
+    grid-area: 1 / 1;
+    padding-inline: 0.04em;
+    background: linear-gradient(
+        172deg,
+        light-dark(#1d1d1f, #fbfbfd) 6%,
+        light-dark(#6e6e73, #8d9096) 28%,
+        light-dark(#3a3a3c, #ffffff) 44%,
+        light-dark(#a1a1a6, #4d5057) 62%,
+        light-dark(#48484a, #d6d8db) 80%,
+        light-dark(#6e6e73, #8d9096) 100%
+    ) 0 0 / 100% 200%;
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    font-size: clamp(200px, 40vw, 600px);
+    line-height: 0.82;
+    font-weight: 800;
+    letter-spacing: -0.07em;
+    user-select: none;
+    animation: chrome 1800ms var(--release-ease) both;
+}
+
+.bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: var(--spacing-16);
+    width: min(100%, 1260px);
+    margin-inline: auto;
+    animation: rise 1200ms 300ms var(--release-ease) both;
+}
+
+.name {
+    display: flex;
+    flex-direction: column;
+}
+
+.eyebrow {
+    margin: 0;
+}
+
+.tagline {
+}
+
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--spacing-4);
+}
+
+.offer {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-2);
+    padding: var(--spacing-2) var(--spacing-2) var(--spacing-2) var(--spacing-12);
+    border: 1px solid var(--release-line);
+    border-radius: 999px;
+    background: var(--release-surface);
+}
+
+.offer code {
+    font-family: var(--site-mono);
+    font-size: var(--text-body-sm-font-size);
+    line-height: var(--text-body-sm-line-height);
+    font-weight: var(--text-body-sm-font-weight);
+    letter-spacing: var(--text-body-sm-letter-spacing);
+}
+
+.pill {
+    --button-br-ratio: 0.5;
+}
+
+@keyframes rise {
+    from {
+        opacity: 0;
+        translate: 0 40px;
+        filter: blur(8px);
+    }
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+    }
+}
+
+@keyframes chrome {
+    from {
+        opacity: 0;
+        scale: 0.92;
+        background-position: 0 100%;
+        filter: blur(12px);
+    }
+}
+
+@keyframes glow-out {
+    to {
+        opacity: 0;
+        scale: 1.4;
+    }
+}
+
+@keyframes leave {
+    to {
+        opacity: 0.2;
+        translate: 0 -12%;
+        scale: 0.92;
+    }
+}
+
+@supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+        .stage {
+            animation: leave linear both;
+            animation-timeline: --hero;
+            animation-range: exit 0% exit 100%;
+        }
+
+        .hero::before {
+            animation-name: appear, glow-out;
+            animation-duration: 2400ms, auto;
+            animation-timing-function: var(--release-ease), linear;
+            animation-fill-mode: both, both;
+            animation-timeline: auto, --hero;
+            animation-range: normal, exit 0% exit 100%;
+        }
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hero::before,
+    .chrome,
+    .bar {
+        animation: none;
+    }
+}
+
+@media (width < 860px) {
+    .offer code {
+        font-size: var(--text-caption-font-size);
+        line-height: var(--text-caption-line-height);
+    }
+}

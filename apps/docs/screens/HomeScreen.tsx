@@ -1,10 +1,11 @@
 import { Home } from '@/components/Home';
-import { countKeyboardTables, getCategories, getKeyboard, getVersion } from '@/lib/content';
+import { countKeyboardTables, getCategories, getKeyboard } from '@/lib/content';
 import { getDictionary, type Locale } from '@/lib/i18n';
 import { getLlmsFullText, getLlmsText } from '@/lib/llms';
 import { COMPOSABLE_SNIPPETS } from '@/lib/composable';
 import { codeKey } from '@/lib/code';
 import { getHighlightStyles, highlight } from '@/lib/highlight';
+import { RELEASE } from '@/lib/release';
 import { getPageMetadata } from '@/lib/site';
 import FACTS from '@/generated/facts.json';
 
@@ -30,7 +31,7 @@ export const HomeScreen = async () => {
   return (
     <>
       <style href={`code-highlight-${codeKey(highlightStyles)}`} precedence='default'>{highlightStyles}</style>
-      <Home version={getVersion()} categories={categories} keyboard={keyboard} keyboardCount={countKeyboardTables()} ai={ai} snippets={snippets} />
+      <Home release={RELEASE} categories={categories} keyboard={keyboard} keyboardCount={countKeyboardTables()} ai={ai} snippets={snippets} />
     </>
   );
 };

@@ -1,0 +1,82 @@
+.screen {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+    gap: var(--spacing-24);
+    padding: var(--spacing-32);
+}
+
+.stage {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--spacing-24);
+    padding: var(--spacing-32) var(--spacing-16);
+}
+
+.slider {
+    width: 100%;
+}
+
+.active {
+    color: var(--color-primary-400);
+    font-family: var(--site-mono);
+}
+
+.code {
+    min-width: 0;
+    margin: 0;
+    overflow-x: auto;
+    padding: var(--spacing-16);
+    border: 1px solid var(--release-line);
+    border-radius: 20px;
+    background: var(--release-alt);
+    list-style: none;
+    font-family: var(--site-mono);
+}
+
+.tag {
+    padding: 0 var(--spacing-3);
+    border: 0;
+    border-radius: 8px;
+    background: none;
+    color: var(--label-secondary);
+    font: inherit;
+    white-space: nowrap;
+}
+
+button.tag {
+    color: var(--color-primary-300);
+    cursor: pointer;
+}
+
+button.tag[aria-pressed='true'] {
+    background: color-mix(in oklch, var(--color-primary-500) 24%, transparent);
+    color: var(--label-primary);
+}
+
+.screen [data-part] {
+    transition: outline-color 200ms var(--release-ease), box-shadow 200ms var(--release-ease);
+    outline: 2px dashed transparent;
+    outline-offset: 6px;
+}
+
+.screen[data-active='Slider'] [data-part='Slider'],
+.screen[data-active='SliderTrack'] [data-part='SliderTrack'],
+.screen[data-active='SliderRange'] [data-part='SliderRange'],
+.screen[data-active='SliderThumb'] [data-part='SliderThumb'],
+.screen[data-active='SliderThumbIndicator'] [data-part='SliderThumbIndicator'] {
+    outline-color: var(--color-primary-400);
+}
+
+.screen[data-active='SliderThumbInput'] [data-part='SliderThumb'] {
+    box-shadow: 0 0 0 10px color-mix(in oklch, var(--color-primary-500) 30%, transparent);
+    border-radius: 50%;
+}
+
+@media (width < 860px) {
+    .screen {
+        grid-template-columns: minmax(0, 1fr);
+        padding: var(--spacing-16);
+    }
+}

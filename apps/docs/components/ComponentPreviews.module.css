@@ -9,6 +9,10 @@
     gap: var(--spacing-5);
 }
 
+.lines {
+    display: grid;
+}
+
 .field {
     display: grid;
     gap: var(--spacing-3);
