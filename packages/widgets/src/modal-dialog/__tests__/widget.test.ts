@@ -4,7 +4,7 @@ import { simulate } from '@vega-ui/core/test'
 import { CLOSE_DIALOG, DIALOG, isMounted, isRendered, modalDialogWidget, OPEN_DIALOG } from '../widget'
 
 const opened = (options: { open?: boolean; onChangeOpen?: (open: boolean) => void } = {}) => {
-  const dialog = simulate(modalDialogWidget, options)
+  const dialog = simulate(modalDialogWidget, { modal: true, ...options })
   dialog.send(OPEN_DIALOG).send(browser.toggle, { part: DIALOG, to: true })
   return dialog
 }
@@ -29,7 +29,7 @@ describe('Critical User Paths', () => {
   })
 
   it('shows the dialog as a modal, renders the children once it is shown, closes it at once and unmounts it after its animations', () => {
-    const dialog = simulate(modalDialogWidget, {})
+    const dialog = simulate(modalDialogWidget, { modal: true })
 
     dialog.send(OPEN_DIALOG)
     expect(dialog.actions).toEqual([act.showModal(DIALOG)])
@@ -70,13 +70,13 @@ describe('Edge Cases', () => {
     expect(onChangeOpen).toHaveBeenLastCalledWith(false)
     expect(dialog.actions).toEqual([])
 
-    dialog.setOptions({ open: true, onChangeOpen })
+    dialog.setOptions({ modal: true, open: true, onChangeOpen })
     expect(isRendered(dialog.state)).toBe(true)
   })
 
   it('reports an open request to a controlled parent without showing the dialog', () => {
     const onChangeOpen = vi.fn()
-    const dialog = simulate(modalDialogWidget, { open: false, onChangeOpen })
+    const dialog = simulate(modalDialogWidget, { modal: true, open: false, onChangeOpen })
 
     dialog.send(OPEN_DIALOG)
     expect(onChangeOpen).toHaveBeenCalledExactlyOnceWith(true)
@@ -95,7 +95,7 @@ describe('Edge Cases', () => {
   it('shows the dialog again when the parent opens it while it animates out', () => {
     const dialog = opened()
 
-    dialog.send(CLOSE_DIALOG).send(browser.close, { part: DIALOG }).setOptions({ open: true })
+    dialog.send(CLOSE_DIALOG).send(browser.close, { part: DIALOG }).setOptions({ modal: true, open: true })
     expect(dialog.actions).toEqual([act.hidePopover(DIALOG), act.showModal(DIALOG)])
 
     dialog.send(browser.toggle, { part: DIALOG, to: true }).send(browser.animationEnd, { part: DIALOG })
@@ -106,11 +106,11 @@ describe('Edge Cases', () => {
   it('treats a close the browser made as final until the parent changes open', () => {
     const dialog = opened({ open: true })
 
-    dialog.send(browser.close, { part: DIALOG }).setOptions({ open: true })
+    dialog.send(browser.close, { part: DIALOG }).setOptions({ modal: true, open: true })
     expect(isRendered(dialog.state)).toBe(true)
     expect(dialog.actions).toEqual([])
 
-    dialog.setOptions({ open: false }).setOptions({ open: true })
+    dialog.setOptions({ modal: true, open: false }).setOptions({ modal: true, open: true })
     expect(dialog.actions).toEqual([act.showModal(DIALOG)])
   })
 
