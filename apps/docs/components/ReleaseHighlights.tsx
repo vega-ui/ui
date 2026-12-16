@@ -147,7 +147,7 @@ export const ReleaseHighlights = ({ release, cards, code }: ReleaseHighlightsPro
     <section ref={root} className={section.section} data-tone='alt' aria-labelledby={`${id}-title`}>
       <div className={styles.head}>
         <Heading textStyle='display' id={`${id}-title`} as='h2' className={section.title} data-size='md'>{t.title}</Heading>
-        <NextLink data-text-style='body' href={localize(locale, '/changelog/#unreleased')} className={styles.link}>
+        <NextLink data-text-style='body' href={localize(locale, release.changelog ? `/changelog/#${release.changelog}` : '/changelog/')} className={styles.link}>
           {t.changes}
           <Icon size='sm'><ChevronRight /></Icon>
         </NextLink>

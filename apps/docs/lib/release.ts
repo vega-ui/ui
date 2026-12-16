@@ -72,11 +72,11 @@ const countWidgets = () => readdirSync(join(root, 'packages/widgets/src'))
   .filter((dir) => existsSync(join(root, 'packages/widgets/src', dir, 'widget.ts')))
   .length;
 
-const readBreaking = () => {
+const readChangelogId = () => {
   const react = getChangelog().find((item) => item.slug === 'react');
   const release = [react?.unreleased, ...(react?.releases ?? [])].find((entry) => entry?.version.startsWith(`${RELEASE}.`));
 
-  return release?.sections.find((section) => section.type === 'major')?.entries.length ?? 0;
+  return release?.id ?? null;
 };
 
 const readSupport = (id: string) => {
@@ -213,7 +213,7 @@ export const getRelease = () => {
     snapshot: readSnapshot(null),
     baseline: tag ? readSnapshot(tag) : null,
     added: slugs.filter((slug) => facts[slug].added === null || facts[slug].added.version.startsWith(`${RELEASE}.`)),
-    breaking: readBreaking(),
+    changelog: readChangelogId(),
     keyboard: countKeyboardTables(),
     widgets: countWidgets(),
     widgetTests: countTests('packages/core/src') + countTests('packages/widgets/src'),
