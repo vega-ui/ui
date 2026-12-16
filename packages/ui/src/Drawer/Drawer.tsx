@@ -31,6 +31,15 @@ export interface DrawerProps {
   position?: DrawerPosition
 
   /**
+   * Whether the drawer is modal. A non-modal drawer has no backdrop, doesn't move focus into itself or trap it,
+   * and leaves the page scrollable and interactive, like a dialog opened with `show()` instead of `showModal()`.
+   * Close requests such as `Escape` don't apply to a non-modal drawer.
+   *
+   * @default true
+   */
+  modal?: boolean
+
+  /**
    * The content to display inside the drawer.
    * Typically, includes navigation, settings, or forms.
    */
@@ -40,12 +49,13 @@ export interface DrawerProps {
 /** A Drawer is a UI component that slides in from the side of the screen to display additional content or navigation options, often used for menus or sidebars */
 export const Drawer: FC<DrawerProps> = ({
   position = 'end',
+  modal = true,
   defaultOpen = false,
   open: controlledOpen,
   onChangeOpen,
   children,
 }) => {
-  const handle = useWidget(drawerWidget, { position, open: controlledOpen, defaultOpen, onChangeOpen })
+  const handle = useWidget(drawerWidget, { position, modal, open: controlledOpen, defaultOpen, onChangeOpen })
 
   return (
     <DrawerProvider handle={handle} position={position}>

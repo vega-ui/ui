@@ -43,10 +43,12 @@ const meta = {
       control: 'select',
       options: POSITIONS,
     },
+    modal: { control: 'boolean' },
     ...content.argTypes,
   },
   args: {
     position: 'end',
+    modal: true,
     closedBy: 'any',
   },
 } satisfies Meta<DrawerStoryProps>;

@@ -4,6 +4,7 @@ import { FC, HTMLAttributes, Ref } from 'react';
 import { useMergeRefs } from '@vega-ui/hooks';
 import { Slot } from '../../../Slot';
 import { usePopoverInternalContext } from '../../contexts';
+import { withAnchorName } from '../../../internals/anchor';
 
 export interface PopoverAnchorProps extends HTMLAttributes<HTMLDivElement> {
   /**
@@ -27,7 +28,7 @@ export const PopoverAnchor: FC<PopoverAnchorProps> = ({ asChild, ref, style, chi
   const mergedRef = useMergeRefs([setAnchor, ref])
 
   return (
-    <Element style={{ anchorName, ...style }} {...props} ref={mergedRef}>
+    <Element style={withAnchorName(anchorName, style)} {...props} ref={mergedRef}>
       {children}
     </Element>
   )

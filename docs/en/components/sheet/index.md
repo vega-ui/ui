@@ -6,7 +6,7 @@
 
 ## Summary
 
-`Sheet` is a [compound component](../../glossary.md#compound-component) for panel-style overlays, usually bottom-mounted or mobile-first, with trigger, content, and handle parts. `SheetClose` turns your own button into a close button; headings and layout are plain markup you compose yourself. `SheetContent` renders a native `<dialog>` opened with `showModal()`, so the browser puts it in the top layer, makes the rest of the page inert, and draws the backdrop. It is the touch- and panel-oriented overlay in the family, especially when snap points or bottom-entry behavior matter.
+`Sheet` is a [compound component](../../glossary.md#compound-component) for panel-style overlays, usually bottom-mounted or mobile-first, with trigger, content, and handle parts. `SheetClose` turns your own button into a close button; headings and layout are plain markup you compose yourself. `SheetContent` renders a native `<dialog>` opened with `showModal()`, so the browser puts it in the top layer, makes the rest of the page inert, and draws the backdrop. With `modal={false}` on `Sheet` it opens with `showPopover()` instead: still in the top layer, but with no backdrop, no focus move, and the page behind stays scrollable and interactive. It is the touch- and panel-oriented overlay in the family, especially when snap points or bottom-entry behavior matter.
 
 ## Imports
 
@@ -188,6 +188,7 @@ export default function Recipe() {
 - Snap-point based sheets versus fully open sheets
 - `closedBy` on `SheetContent`: closed by any action, by `Escape` only, or not by the user at all
 - Dimmed versus transparent backdrop (`background: none` on the `::backdrop` of a `SheetContent` class); the sheet stays modal either way
+- Modal versus non-modal (`modal={false}` on `Sheet`): a persistent panel that leaves the page usable
 - Mobile-first presentation versus broader cross-device panel usage
 
 ## Migrating From 2.x

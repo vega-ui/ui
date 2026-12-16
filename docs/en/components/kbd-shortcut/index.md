@@ -60,6 +60,7 @@ export default function BasicUsage() {
 ## Edge Cases
 
 - A shortcut never wraps; a long one overflows a narrow column instead.
+- In right-to-left text the keys keep the left-to-right order, as in the system menus of Arabic and Hebrew: `Shift + Enter` stays `Shift + Enter`.
 - The text style of `KbdShortcut` sets the size of every key inside, and the text styles of the `Kbd` are ignored.
 - `KbdShortcut` does nothing when the keys are pressed. Handle the shortcut in your app, and expose it with `aria-keyshortcuts` on the control it triggers.
 

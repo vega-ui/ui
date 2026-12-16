@@ -7,6 +7,7 @@ import { useTooltipInternalContext } from '../../contexts';
 import { TRIGGER } from '@vega-ui/widgets/tooltip';
 import { csx } from '@vega-ui/utils';
 import { useMergeRefs } from '@vega-ui/hooks';
+import { withAnchorName } from '../../../internals/anchor';
 
 export interface TooltipTriggerProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   /**
@@ -41,7 +42,7 @@ export const TooltipTrigger: FC<TooltipTriggerProps> = ({
     <Element
       type={Element === 'button' ? 'button' : undefined}
       aria-describedby={csx(describedBy, open ? contentId : undefined) || undefined}
-      style={{ anchorName, ...style }}
+      style={withAnchorName(anchorName, style)}
       {...handle.listen({}, props)}
       ref={mergedRef}
     >

@@ -14,7 +14,7 @@
 | `value` | `Value \| null` | — | No | The value of the picked option (controlled). `null` clears it, while `undefined` makes the combobox uncontrolled. |
 | `defaultValue` | `NoInfer<Value>` | — | No | The value of the option picked initially (uncontrolled). |
 | `onChangeValue` | `(value: Value \| null) => void` | — | No | Called when an option is picked, and with `null` when the text is edited or cleared. |
-| `open` | `boolean` | — | No | Whether the list is open (controlled). The list is shown only while it has options. |
+| `open` | `boolean` | — | No | Whether the list is open (controlled). The list is shown only while it has options. Without `onChangeOpen` the list cannot close, so `Escape` is left to the page, such as a dialog around the combobox. |
 | `defaultOpen` | `boolean` | — | No | Whether the list is open initially (uncontrolled). |
 | `onChangeOpen` | `(open: boolean) => void` | — | No | Called when the list opens or closes by user interaction. |
 | `ref` | `Ref<HTMLDivElement>` | — | No | Ref to the root element. |
@@ -31,6 +31,7 @@ The text input with `role="combobox"`. Put it inside a `TextField`.
 <!-- AUTO-GENERATED:PART_API:ComboboxInput:start -->
 | Prop | Type | Default | Required | Description |
 | --- | --- | --- | --- | --- |
+| `asChild` | `boolean` | — | No | Renders the child element, such as a `<textarea>` or a `TextArea`, as the input of the combobox, with its role, ARIA attributes and keys. In a textarea the arrows move the caret while the list is closed and `Enter` picks only an active option. |
 | `ref` | `Ref<HTMLInputElement>` | — | No | Ref forwarded to the underlying native `<input>` element. |
 
 Also accepts all `<input>` attributes.
@@ -38,6 +39,7 @@ Also accepts all `<input>` attributes.
 
 - The text is a plain input value: uncontrolled, or `value` with `onChange`
 - Picking an option writes its label and fires `input`, so `onChange` receives it
+- Every write of the text, a picked label, a completion or the text `Escape` removes, first fires a cancelable `beforeinput`, like a spelling correction: `insertReplacementText` with the label as `data`, or `deleteContentBackward`. `preventDefault()` keeps the text, while the pick still calls `onChangeValue` and closes the list. React `onBeforeInput` does not receive native `beforeinput` events, so listen with `addEventListener`; these events have `isTrusted` set to false
 - `name` submits the text with a form
 - The root sets `role`, `aria-autocomplete` from the `autocomplete` prop, `aria-expanded`, `aria-controls`, `aria-activedescendant`, `autoComplete="off"`, `disabled` and `readOnly`
 
@@ -169,4 +171,4 @@ const onChange = (event: ChangeEvent<HTMLInputElement>) => {
 - Put `Label`, `HelperText` and status messages next to `Combobox`, not inside it.
 - Values are `string` or `number`. Keep objects in your own map and look them up by value.
 - The list renders in the top layer, so `overflow`, transforms and modal dialogs do not clip or cover it.
-- Inside a `Dialog`, `Escape` first closes the list, then clears the text, and only then reaches the dialog.
+- Inside a `Dialog`, `Escape` first closes the list, then clears the text, and only then reaches the dialog. A list kept open by `open` without `onChangeOpen`, like a command palette, cannot close, so `Escape` reaches the dialog at once.

@@ -9,7 +9,7 @@ export interface DialogInternalContextState {
 }
 
 export const [DialogProvider, useDialogInternalContext] = createContext<DialogInternalContextState>('DialogContext', () => ({
-  handle: createHandle(modalDialogWidget, {}, { id: 'dialog' }),
+  handle: createHandle(modalDialogWidget, { modal: true }, { id: 'dialog' }),
 }))
 
 export interface DialogContextState {

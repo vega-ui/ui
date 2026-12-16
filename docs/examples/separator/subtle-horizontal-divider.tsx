@@ -11,7 +11,7 @@ export default function SubtleHorizontalDivider() {
           {index > 0 && (
             <Separator
               aria-hidden
-              style={{ width: 'auto', marginInlineStart: 'var(--spacing-24)', background: 'var(--separator-non-opaque)' }}
+              style={{ marginInlineStart: 'var(--spacing-24)', background: 'var(--separator-non-opaque)' }}
             />
           )}
           <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--spacing-6)', paddingBlock: 'var(--spacing-5)' }}>

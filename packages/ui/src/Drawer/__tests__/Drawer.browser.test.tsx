@@ -323,6 +323,45 @@ describe('Drawer', () => {
       });
     })
 
+    describe('non-modal', () => {
+      it('leaves the page usable while it stays open', async () => {
+        const onClick = vi.fn();
+        const r = render(
+          <>
+            <button data-testid='outside' onClick={onClick}>Outside</button>
+            <DrawerTest defaultOpen modal={false} />
+          </>
+        );
+        await expect.element(getContent(r)).toHaveAttribute('data-status', 'open');
+
+        expect(getContent(r).matches(':modal')).toBe(false);
+        expect(document.documentElement.hasAttribute('data-modal-open')).toBe(false);
+
+        await userEvent.click(r.getByTestId('outside'));
+        expect(onClick).toHaveBeenCalledOnce();
+        await expect.element(getContent(r)).toHaveAttribute('data-status', 'open');
+      });
+
+      it('keeps focus where it is on open and closes with DrawerClose', async () => {
+        const r = render(
+          <Drawer modal={false}>
+            <DrawerTrigger data-testid={TESTID_TRIGGER}>Open</DrawerTrigger>
+            <DrawerContent data-testid={TESTID_CONTENT} aria-label='Panel'>
+              <DrawerClose>Done</DrawerClose>
+            </DrawerContent>
+          </Drawer>
+        );
+        getTrigger(r).focus();
+
+        await userEvent.keyboard('{Enter}');
+        await expect.element(getContent(r)).toHaveAttribute('data-status', 'open');
+        await expect.element(getTrigger(r)).toHaveFocus();
+
+        await userEvent.click(r.getByRole('button', { name: 'Done' }));
+        await waitClosed(r);
+      });
+    });
+
     describe('swipe', () => {
       it('follows a touch swipe toward its edge', async () => {
         const r = render(<DrawerTest defaultOpen position='end' />);

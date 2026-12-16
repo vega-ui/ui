@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Badge, BadgeProps } from './Badge';
 import { Text, TextStyle } from '../Text';
 
-const variants: BadgeProps['variant'][] = ['info', 'error', 'success', 'warning'];
+const variants: BadgeProps['variant'][] = ['info', 'error', 'success', 'warning', 'neutral'];
 const appearances: BadgeProps['appearance'][] = ['ghost', 'outline', 'fill', 'surface'];
 const textStyles: TextStyle[] = ['caption', 'body-sm', 'body', 'title', 'heading'];
 const rows = variants.flatMap((variant) => appearances.map((appearance) => ({ variant, appearance })));
@@ -21,7 +21,7 @@ const meta = {
   argTypes: {
     variant: {
       control: 'radio',
-      options: ['info', 'error', 'success', 'warning'],
+      options: ['info', 'error', 'success', 'warning', 'neutral'],
     },
     appearance: {
       control: 'radio',

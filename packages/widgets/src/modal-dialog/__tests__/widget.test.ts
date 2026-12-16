@@ -10,6 +10,24 @@ const opened = (options: { open?: boolean; onChangeOpen?: (open: boolean) => voi
 }
 
 describe('Critical User Paths', () => {
+  it('opens a non-modal dialog as a popover, plays its exit on close and hides it once the exit ends', () => {
+    const dialog = simulate(modalDialogWidget, { modal: false })
+
+    dialog.send(OPEN_DIALOG)
+    expect(dialog.actions).toEqual([act.showPopover(DIALOG)])
+
+    dialog.send(browser.toggle, { part: DIALOG, to: true })
+    expect(isRendered(dialog.state)).toBe(true)
+
+    dialog.send(CLOSE_DIALOG)
+    expect(dialog.actions).toEqual([act.awaitAnimations(DIALOG)])
+    expect(isRendered(dialog.state)).toBe(true)
+
+    dialog.send(browser.animationEnd, { part: DIALOG })
+    expect(dialog.actions).toEqual([act.hidePopover(DIALOG)])
+    expect(isMounted(dialog.state)).toBe(false)
+  })
+
   it('shows the dialog as a modal, renders the children once it is shown, closes it at once and unmounts it after its animations', () => {
     const dialog = simulate(modalDialogWidget, {})
 

@@ -22,6 +22,17 @@ const fruits: readonly ListboxEntry[] = [
 ]
 
 describe('Critical User Paths', () => {
+  it('starts from the first enabled autoFocus option when the focus enters, ahead of the selected value', () => {
+    const marked = letters.map((entry) => (entry.key === 'b' || entry.key === 'd' ? { ...entry, data: { ...entry.data, autoFocus: true } } : entry))
+    const listbox = simulate(listboxWidget, { ...single, items: marked, value: 'c' })
+
+    listbox.send(focus.enter)
+
+    expect(listbox.state.active).toBe('d')
+    expect(listbox.state.value).toBe('c')
+    expect(listbox.actions).toEqual([act.reveal('d')])
+  })
+
   it('starts from the selected value when the focus enters and reveals it', () => {
     const listbox = simulate(listboxWidget, { ...single, value: 'c' })
 

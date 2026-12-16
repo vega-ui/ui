@@ -56,6 +56,14 @@
     transition: opacity var(--transition-state-delay) ease;
 }
 
+.drawer:where([data-modal='false']) {
+    box-shadow: var(--surface-shadow), 0 6px 28px oklch(0% 0 0 / 0.12);
+}
+
+.drawer:where([data-modal='false'])::backdrop {
+    display: none;
+}
+
 .drawer:where([data-status='close']) {
     transform: var(--drawer-closed);
     transition-duration: var(--duration-exit);
@@ -69,7 +77,7 @@
 }
 
 @starting-style {
-    .drawer:where([open]) {
+    .drawer:where([open], [data-modal='false']:popover-open) {
         transform: var(--drawer-closed);
     }
 
@@ -178,7 +186,7 @@
     }
 
     @starting-style {
-        .drawer:where([open]) {
+        .drawer:where([open], [data-modal='false']:popover-open) {
             opacity: 0;
         }
     }

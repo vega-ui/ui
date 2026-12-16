@@ -12,6 +12,7 @@ export interface ListboxItemData {
   readonly value: ListboxValue
   readonly disabled?: boolean
   readonly label: string
+  readonly autoFocus?: boolean
 }
 
 export type ListboxEntry = Entry<string, ListboxItemData>
@@ -75,6 +76,8 @@ export const optionDataOf = (state: ListboxState, key: string) => {
 }
 
 export const valueOf = (state: ListboxState, key: string) => optionDataOf(state, key)?.value
+
+export const autoFocusOf = (state: ListboxState) => state.options.items.find((entry) => entry.data.autoFocus && collection.isNavigable(state.collection, entry.key))?.key ?? null
 
 export const emptyOf = (state: { readonly options: { readonly mode: SelectionMode } }): ListboxSelected => (state.options.mode === 'single' ? null : [])
 

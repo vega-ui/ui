@@ -58,7 +58,7 @@ export default function BasicUsage() {
 
 - Size: the `label` text style, at most the text around it, as high as the line; see Styling
 - Appearances: `fill`, `outline`, `ghost`, `surface`
-- Variants: `success`, `error`, `warning`, `info`
+- Variants: `success`, `error`, `warning`, `info`, `neutral`
 
 ## Related Docs
 

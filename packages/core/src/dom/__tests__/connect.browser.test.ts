@@ -1051,6 +1051,47 @@ describe('Critical User Paths', () => {
     expect(onChange).toHaveBeenCalledTimes(2)
   })
 
+  it('writes an edit only once the page lets its cancelable beforeinput through, and leaves its own beforeinput to the page', () => {
+    const field = document.createElement('input')
+    document.body.appendChild(field)
+    const elements = createElements<string>()
+    elements.setRoot(field)
+    const editing = defineWidget({
+      state: shape,
+      step: [listening([text.edit], (state, input) => {
+        if (input.is(command('replace'))) return handled(state, [act.editText('root', 'Apple', 'insertReplacementText', [5, 5])])
+        if (input.is(command('clear'))) return handled(state, [act.editText('root', '', 'deleteContentBackward')])
+        return input.is(text.edit) ? handled(state) : undefined
+      })],
+    })
+    const connection = connect(createWidget(editing, { items: fruits, mode: 'single' }, { id: 'widget', strict: true }), elements)
+    listen(connection, field)
+    const edits: string[] = []
+    let keepText = true
+    field.addEventListener('beforeinput', (event) => {
+      edits.push(`${event.inputType}:${event.data}:${event.cancelable}`)
+      if (keepText) event.preventDefault()
+    })
+    const onInput = vi.fn((event: InputEvent) => event.inputType)
+    field.addEventListener('input', onInput)
+
+    connection.send(createInput(command('replace')))
+    expect(field.value).toBe('')
+    expect(onInput).not.toHaveBeenCalled()
+
+    keepText = false
+    connection.send(createInput(command('replace')))
+    expect(field.value).toBe('Apple')
+    expect(onInput).toHaveLastReturnedWith('insertReplacementText')
+
+    connection.send(createInput(command('clear')))
+    expect(field.value).toBe('')
+    expect(onInput).toHaveLastReturnedWith('deleteContentBackward')
+    expect(edits).toEqual(['insertReplacementText:Apple:true', 'insertReplacementText:Apple:true', 'deleteContentBackward:null:true'])
+    connection.disconnect()
+    field.remove()
+  })
+
   it('hands a step the change a field of another widget or the user commits, but not the one it commits itself', () => {
     const field = document.createElement('input')
     document.body.appendChild(field)
@@ -1708,6 +1749,19 @@ describe('Edge Cases', () => {
     expect(instance.state.active).toBe('apple')
 
     keydown(root.appendChild(document.createElement('input')), { key: 'ArrowDown' })
+    expect(instance.state.active).toBe('banana')
+  })
+
+  it('gives the line keys of a multi-line field to the root while the field marks its popup expanded', () => {
+    const { root, instance } = mount({ items: fruits, mode: 'single', defaultActive: 'apple' })
+    const area = root.appendChild(document.createElement('textarea'))
+    area.setAttribute('aria-expanded', 'true')
+
+    keydown(area, { key: 'ArrowDown' })
+    expect(instance.state.active).toBe('banana')
+
+    area.setAttribute('aria-expanded', 'false')
+    expect(keydown(area, { key: 'ArrowDown' }).defaultPrevented).toBe(false)
     expect(instance.state.active).toBe('banana')
   })
 

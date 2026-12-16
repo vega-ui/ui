@@ -238,6 +238,23 @@ describe('Popover', () => {
       await expect.poll(() => Math.round(getContent(view).getBoundingClientRect().left)).toBe(Math.round(view.getByTestId('anchor').getBoundingClientRect().left));
     });
 
+    it.each([
+      ['bottom-start', 'right'],
+      ['bottom-end', 'left'],
+    ] as const)('grows %s from its %s edge in right-to-left text', async (placement, edge) => {
+      document.documentElement.dir = 'rtl';
+      onTestFinished(() => {
+        document.documentElement.removeAttribute('dir');
+      });
+      const view = render(<div style={{ paddingInline: 150 }}><PopoverTest defaultOpen placement={placement} /></div>);
+      await waitOpened(view);
+      const content = getContent(view);
+
+      await expect.poll(() => Math.round(content.getBoundingClientRect()[edge])).toBe(Math.round(getTrigger(view).getBoundingClientRect()[edge]));
+      const originX = parseFloat(getComputedStyle(content).transformOrigin);
+      expect(originX).toBeCloseTo(edge === 'right' ? content.offsetWidth : 0, 0);
+    });
+
     it('flips to the opposite side when there is no room', async () => {
       const view = render(
         <Popover defaultOpen>

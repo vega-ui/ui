@@ -17,9 +17,9 @@
 ## Part-Level Variables
 
 - `Tabs`: the pill and selected text colors by `data-variant`; lays the list and the panels out in a row when `data-orientation="vertical"`, otherwise it is a plain block.
-- `TabsList`: flex row (or column when vertical) with a `--spacing-4` gap between the tabs, the pill and the spacing before the panels. The spacing is a margin on the list, not a gap on the root, because hidden panels keep a box.
+- `TabsList`: flex row (or column when vertical) with a `--spacing-4` gap between the tabs, the pill and the spacing before the panels. The spacing is a margin on the list.
 - `TabsTab`: height, font size and inline padding by `data-size`, the same as a `SegmentedControl` item; secondary label color, primary on hover, the selected color while selected, dimmed while disabled. Vertical tabs align their text to the start.
-- `TabsPanel`: only the focus outline. It sets no `display`, padding or margin.
+- `TabsPanel`: only the focus outline. It sets no `display`, padding or margin. A hidden panel keeps its box for find in page, `hidden="until-found"`, but takes no room: it is out of the flow, with no size, margin, padding or border, also when your class sets them, so a padded panel, a flex or grid `gap` between the panels and `flex: 1` count only the shown one.
 
 ## State And Variant Interaction
 
@@ -51,7 +51,6 @@
 
 ## Do Not Override
 
-- Do not set `display`, padding, borders or margins on `TabsPanel`: hidden panels keep their box with `hidden="until-found"`. Put them on an element inside the panel.
-- Do not put a flex or grid `gap` on an element that holds the panels, and do not give `TabsPanel` `flex: 1`: every hidden panel adds a gap or takes its share of the space. Size a wrapper around the panels instead.
+- Do not hide panels with `display: none` through a `[hidden]` selector: find in page needs `hidden="until-found"`, and `[hidden]` also matches it.
 - Do not hard-code the pill geometry: its position and size come from the selected tab's anchor.
 - Do not remove the focus outline of the tabs or of the shown panel.

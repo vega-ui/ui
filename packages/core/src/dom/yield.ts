@@ -28,7 +28,7 @@ export const yieldsToNative = (target: Element, input: Input): boolean => {
   if (!isTextEntry(target)) return false
   if (input.mods.has('mod')) return false
   if (CARET_KEYS.has(input.name)) return true
-  if (LINE_KEYS.has(input.name) && isMultiline(target)) return true
+  if (LINE_KEYS.has(input.name) && isMultiline(target)) return target.getAttribute('aria-expanded') !== 'true'
 
   return input.char !== undefined && !input.mods.has('alt')
 }

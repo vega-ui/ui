@@ -15,8 +15,8 @@ const option = (name: string | RegExp) => ({ role: 'option', name });
 export default [
   {
     keys: ['Tab'],
-    en: 'Moves the focus to the list, which makes the selected option, or the first enabled one, active. The list is one tab stop.',
-    ru: 'Переносит фокус на список, и активным становится выбранный вариант или первый доступный. Список — одна остановка табуляции.',
+    en: 'Moves the focus to the list, which makes the option marked with `autoFocus`, the selected option, or the first enabled one active, in that order. The list is one tab stop.',
+    ru: 'Переносит фокус на список, и активным становится вариант, отмеченный через `autoFocus`, выбранный вариант или первый доступный — в этом порядке. Список — одна остановка табуляции.',
     checks: [
       { example: filtered, steps: [{ focus: { role: 'textbox', name: 'Filter labels' } }], press: 'Tab', expect: [{ focused: labels }, { active: option('bug') }] },
     ],

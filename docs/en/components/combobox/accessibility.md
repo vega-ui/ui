@@ -38,16 +38,16 @@ The placeholder is not a label: it disappears as soon as the user types.
 <!-- AUTO-GENERATED:KEYBOARD:start -->
 | Key | Action |
 | --- | --- |
-| <kbd>a</kbd> | Typing a character opens the list with the options the app renders for the new text. No option is active, and the focus stays in the input. |
+| <kbd>a</kbd> | Typing a character opens the list with the options the app renders for the new text. No option is active unless the app marks one with `autoFocus`, and the focus stays in the input. |
 | <kbd>a</kbd> | With `autocomplete` set to `both`: typing a character with the caret at the end also writes the label of the first option that starts with the text, selects the part after the typed text and makes that option active. The next character replaces the rest. With `inline` the text is completed the same way, but the list stays closed. |
 | <kbd>Backspace</kbd> / <kbd>Delete</kbd> | With completion: removes the selected completed rest without completing again, so the start of the label stays and no option is active. |
-| <kbd>↓</kbd> / <kbd>↑</kbd> | On a closed list: opens it and makes the first or last option active. |
-| <kbd>Alt</kbd> + <kbd>↓</kbd> | On a closed list: opens it without an active option. A picked option in the list is scrolled into view and keeps `aria-selected`. |
+| <kbd>↓</kbd> / <kbd>↑</kbd> | On a closed list: opens it and makes the first or last option active. In a textarea given through `asChild` they move the caret instead, and `Enter` starts a new line. |
+| <kbd>Alt</kbd> + <kbd>↓</kbd> | On a closed list: opens it without an active option, or with the option marked with `autoFocus`. A picked option in the list is scrolled into view and keeps `aria-selected`. |
 | <kbd>↓</kbd> / <kbd>↑</kbd> | In the open list: moves the active option to the next or previous enabled one and stops at the ends. Without an active option, `ArrowDown` goes to the first one and `ArrowUp` to the last. |
 | <kbd>↓</kbd> / <kbd>↑</kbd> | With `autocomplete` set to `both` or `inline`: also writes the label of the reached option into the input when it starts with the typed text, ignoring case, and selects the part after the typed text. Otherwise the text stays. |
 | <kbd>Enter</kbd> | Picks the active option: writes its label into the input, calls `onChangeValue` and closes the list. Without an active option, `Enter` is left to the page, so a form submits. With completion, `Enter` picks the completed option, also on a closed list with `inline`. |
 | <kbd>Alt</kbd> + <kbd>↑</kbd> | Picks the active option and closes the list. Without an active option it only closes the list. |
-| <kbd>Escape</kbd> | Closes the open list and keeps the text; with completion, it puts back the typed text without the completed rest, also on a closed list with `inline`. On a closed list it clears the text and the picked value. With nothing to clear, `Escape` is left to the page, so a dialog around the field closes. |
+| <kbd>Escape</kbd> | Closes the open list and keeps the text; with completion, it puts back the typed text without the completed rest, also on a closed list with `inline`. On a closed list it clears the text and the picked value. With nothing to clear, `Escape` is left to the page, so a dialog around the field closes. A list kept open by `open` without `onChangeOpen` cannot close, so `Escape` is left to the page at once. |
 | <kbd>←</kbd> / <kbd>→</kbd> / <kbd>Home</kbd> / <kbd>End</kbd> / <kbd>Backspace</kbd> / <kbd>Delete</kbd> | Keys the input handles itself return to the text: no option stays active, the list stays open, and the caret moves or the text changes as in any text field. |
 | <kbd>Space</kbd> | Types a space like any other character; it never picks an option. |
 | <kbd>Tab</kbd> | Closes the list without picking and moves the focus on. The text stays as typed. With completion, the completed option is picked. |
@@ -60,7 +60,7 @@ The placeholder is not a label: it disappears as soon as the user types.
 - Keys the input handles, such as the caret keys and typing, return to the text: the active option is cleared and the list stays open.
 - The list closes when the focus leaves the input, without picking anything. With `both` or `inline`, leaving the input with a completion in it picks the completed option.
 - `ComboboxTrigger` is not in the tab order: a press opens or closes the list and the focus stays in the input. Keyboard users open the list with `ArrowDown` or `Alt+ArrowDown`.
-- Inside a `Dialog`, the focus trap of the dialog keeps working, and `Escape` closes the list before it reaches the dialog.
+- Inside a `Dialog`, the focus trap of the dialog keeps working, and `Escape` closes the list before it reaches the dialog. A list kept open by `open` without `onChangeOpen` leaves `Escape` to the dialog.
 
 ## Screen Reader Semantics
 

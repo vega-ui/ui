@@ -1,10 +1,11 @@
 import { act, ComponentProps, FC, MouseEvent } from 'react';
 import { renderToString } from 'react-dom/server';
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, describe, expect, it, onTestFinished, vi } from 'vitest';
 import { cleanup, render } from '@testing-library/react';
 import { userEvent } from 'vitest/browser';
 
 import { Separator } from '../../Separator';
+import { Tooltip, TooltipContent, TooltipTrigger } from '../../Tooltip';
 import { CheckIcon } from '@vega-ui/icons';
 import { Menu } from '../Menu';
 import { MenuCheckboxItem, MenuContent, MenuItem, MenuItemIndicator, MenuRadioGroup, MenuRadioItem, MenuSubmenu, MenuSubmenuTrigger, MenuTrigger } from '../components';
@@ -371,6 +372,50 @@ describe('Edge Cases', () => {
     await openWithKeyboard();
     await userEvent.keyboard('{Enter}');
     expect(isOpen()).toBe(true);
+  });
+
+  it('opens next to a trigger that also shows a tooltip', async () => {
+    render(
+      <Menu>
+        <Tooltip>
+          <TooltipTrigger asChild>
+            <MenuTrigger style={{ marginLeft: 200 }}>Edit</MenuTrigger>
+          </TooltipTrigger>
+          <TooltipContent>Edit actions</TooltipContent>
+        </Tooltip>
+        <MenuContent>
+          <MenuItem>Undo</MenuItem>
+        </MenuContent>
+      </Menu>
+    );
+
+    await userEvent.click(trigger());
+    await expect.poll(() => Math.round(menu().getBoundingClientRect().left)).toBe(Math.round(trigger().getBoundingClientRect().left));
+  });
+
+  it.each([
+    ['bottom-start', 'right'],
+    ['bottom-end', 'left'],
+  ] as const)('grows %s from its %s edge in right-to-left text', async (placement, edge) => {
+    document.documentElement.dir = 'rtl';
+    onTestFinished(() => {
+      document.documentElement.removeAttribute('dir');
+    });
+    render(
+      <div style={{ paddingInline: 150 }}>
+        <Menu placement={placement}>
+          <MenuTrigger>Edit</MenuTrigger>
+          <MenuContent>
+            <MenuItem>Undo</MenuItem>
+          </MenuContent>
+        </Menu>
+      </div>
+    );
+
+    await userEvent.click(trigger());
+    await expect.poll(() => Math.round(menu().getBoundingClientRect()[edge])).toBe(Math.round(trigger().getBoundingClientRect()[edge]));
+    const originX = parseFloat(getComputedStyle(menu()).transformOrigin);
+    expect(originX).toBeCloseTo(edge === 'right' ? menu().offsetWidth : 0, 0);
   });
 
   it('shows and hides the menu when a controlled parent changes open', async () => {

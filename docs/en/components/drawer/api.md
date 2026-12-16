@@ -10,6 +10,7 @@
 | `open` | `boolean` | — | No | Controls whether the drawer is open. When provided, the component becomes controlled. |
 | `onChangeOpen` | `(value: boolean) => void` | — | No | Callback fired when the drawer's open state changes. Receives the new state as a boolean. |
 | `position` | `DrawerPosition` | `'end'` | No | Defines from which side of the screen the drawer appears. `start` and `end` follow the writing direction, like CSS logical properties: in right-to-left text `end` is the left side. |
+| `modal` | `boolean` | `true` | No | Whether the drawer is modal. A non-modal drawer has no backdrop, doesn't move focus into itself or trap it, and leaves the page scrollable and interactive, like a dialog opened with `show()` instead of `showModal()`. Close requests such as `Escape` don't apply to a non-modal drawer. |
 | `children` | `ReactNode` | — | No | The content to display inside the drawer. Typically, includes navigation, settings, or forms. |
 <!-- AUTO-GENERATED:ROOT_API:end -->
 

@@ -1,8 +1,7 @@
 import { controlled, defineWidget, focus, handled, Input, internal, key, listening, matching, nav, ROOT, state, Step } from '@vega-ui/core'
 import * as pointer from '@vega-ui/core/pointer'
 import { addWithPrecision, clamp } from '@vega-ui/utils'
-import { applyNumberEdit, blurredNumber, calibrateNumberField, formatMaskedNumber, maskedField, NumberMask, PendingText } from '../mask'
-import { getNumberValue } from './getNumberValue'
+import { applyNumberEdit, blurredNumber, calibrateNumberField, formatMaskedNumber, maskedField, NumberMask, parseMaskedNumber, PendingText } from '../mask'
 
 export const INCREMENT = 'increment'
 export const DECREMENT = 'decrement'
@@ -13,6 +12,9 @@ export const numberFieldShape = state({
     max: Number.MAX_SAFE_INTEGER,
     step: 1,
     maximumFractionDigits: 2,
+    minimumFractionDigits: 0,
+    decimalSeparator: '.',
+    groupSeparator: '\u00a0',
     allowEmpty: true,
     changeOnWheel: true,
   },
@@ -24,7 +26,14 @@ export const numberFieldShape = state({
 
 type NumberFieldSnapshot = typeof numberFieldShape.__snapshot
 
-const maskOf = ({ options }: NumberFieldSnapshot): NumberMask => ({ min: options.min, max: options.max, fractionDigits: options.maximumFractionDigits })
+const maskOf = ({ options }: NumberFieldSnapshot): NumberMask => ({
+  min: options.min,
+  max: options.max,
+  fractionDigits: options.maximumFractionDigits,
+  minimumFractionDigits: options.minimumFractionDigits,
+  decimalSeparator: options.decimalSeparator,
+  groupSeparator: options.groupSeparator,
+})
 
 const numberField = maskedField<NumberFieldSnapshot, number>({
   text: numberFieldShape.text,
@@ -34,7 +43,7 @@ const numberField = maskedField<NumberFieldSnapshot, number>({
   touched: numberFieldShape.touched,
   edit: (state, field, edit) => applyNumberEdit(field, edit, maskOf(state)),
   calibrate: (state, field) => calibrateNumberField(field, maskOf(state)),
-  parse: (_state, shown) => getNumberValue(shown),
+  parse: (state, shown) => parseMaskedNumber(shown, maskOf(state)),
   format: (state, value) => formatMaskedNumber(value, maskOf(state)),
 })
 
@@ -58,7 +67,7 @@ const startOf = (state: NumberFieldSnapshot) => {
 
 const steppedNumber = (state: NumberFieldSnapshot, direction: 1 | -1, steps = 1) => {
   const { min, max, step } = state.options
-  const current = state.text === '' ? 0 : getNumberValue(state.text)
+  const current = state.text === '' ? 0 : parseMaskedNumber(state.text, maskOf(state))
 
   return clamp(min, addWithPrecision(current, direction * step * steps), max)
 }

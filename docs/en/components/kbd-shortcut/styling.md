@@ -21,6 +21,7 @@ The root sets:
 - `background-color: var(--fills-secondary)`, `padding-inline: .35em` and `border-radius: calc(1lh * var(--br-ratio))`
 - `color: var(--label-secondary)` for the text color
 - `display: inline-flex` with a `0.2em` gap and `white-space: nowrap`
+- `direction: ltr`, so the keys keep their order in right-to-left text
 
 ### `kbd` children
 

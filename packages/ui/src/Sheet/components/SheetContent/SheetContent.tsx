@@ -35,7 +35,7 @@ export interface SheetContentProps extends DialogHTMLAttributes<HTMLDialogElemen
   container?: Element | DocumentFragment | null
 }
 
-/** The SheetContent component renders the sliding sheet as a native modal `<dialog>`, with its backdrop, drag gestures, and open and close transitions */
+/** The SheetContent component renders the sliding sheet as a native `<dialog>`, with its backdrop, drag gestures, and open and close transitions */
 export const SheetContent: FC<SheetContentProps> = ({
   className,
   ref,

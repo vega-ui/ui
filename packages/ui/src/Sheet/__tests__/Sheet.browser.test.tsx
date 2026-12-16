@@ -66,6 +66,13 @@ const waitClosed = async (r: RenderResult) => {
   await expect.element(queryContent(r)).not.toBeInTheDocument();
 };
 
+const waitShown = async (r: RenderResult) => {
+  await expect.element(queryContent(r)).toBeInTheDocument();
+  await expect.element(getContent(r)).toHaveAttribute('data-status', 'open');
+  await expect.poll(() => getContent(r).matches(':popover-open')).toBe(true);
+  await Promise.all(document.getAnimations().map((animation) => animation.finished));
+};
+
 const clickBackdrop = async (r: RenderResult) => {
   await userEvent.click(getContent(r), { position: { x: 10, y: -10 } });
 };
@@ -596,6 +603,17 @@ describe('Sheet', () => {
         expect(getSurfaceWidth(r)).toBe(innerWidth);
       });
 
+      it('lines its content up with the edges of its floating surface at its own side padding and width', async () => {
+        const r = render(<SheetTest defaultOpen style={{ '--sheet-padding-inline': '0px', '--sheet-max-width': '300px' } as CSSProperties} />);
+        await waitOpened(r);
+
+        const surface = getSurface(r).getBoundingClientRect();
+        const main = getMain(r).getBoundingClientRect();
+        expect(surface.width).toBeCloseTo(300 - 32, 0);
+        expect(main.left).toBeCloseTo(surface.left, 0);
+        expect(main.right).toBeCloseTo(surface.right, 0);
+      });
+
       it('fades the backdrop as the sheet is dragged down', async () => {
         const r = render(<SheetTest defaultOpen style={{ height: '100%' }} snapPoints={[1]} />);
         await waitOpened(r);
@@ -605,6 +623,72 @@ describe('Sheet', () => {
 
         await expect.poll(() => parseFloat(getComputedStyle(getContent(r), '::backdrop').opacity)).toBeCloseTo(0.5);
         fireEvent.pointerUp(getMain(r), { ...pointer, clientY: 500 });
+      });
+    });
+
+    describe('non-modal', () => {
+      it('leaves the page usable while it stays open', async () => {
+        const onClick = vi.fn();
+        const r = render(
+          <>
+            <button data-testid='outside' onClick={onClick}>Outside</button>
+            <SheetTest defaultOpen modal={false} />
+          </>
+        );
+        await waitShown(r);
+
+        expect(getContent(r).matches(':modal')).toBe(false);
+        expect(document.documentElement.hasAttribute('data-modal-open')).toBe(false);
+
+        await userEvent.click(r.getByTestId('outside'));
+        expect(onClick).toHaveBeenCalledOnce();
+        await expect.element(getContent(r)).toHaveAttribute('data-status', 'open');
+      });
+
+      it('moves between snap points by a drag and stays open on a flick down when closedBy=none', async () => {
+        const r = render(<SheetTest defaultOpen modal={false} closedBy='none' style={{ height: '100%' }} snapPoints={[0.5, 1]} />);
+        await waitShown(r);
+        expect(getOffset(r)).toBe(200);
+
+        await drag(getMain(r), -150);
+        await expect.poll(() => getOffset(r)).toBe(0);
+
+        await drag(getMain(r), 300, { flick: true });
+        await expect.poll(() => getOffset(r)).toBe(200);
+        await expect.element(getContent(r)).toHaveAttribute('data-status', 'open');
+      });
+
+      it('rests a pixel snap point above the bottom safe area', async () => {
+        const r = render(<SheetTest defaultOpen modal={false} style={{ height: '100%', '--sheet-safe-area-bottom': '34px' } as CSSProperties} snapPoints={['64px', 1]} />);
+        await waitShown(r);
+
+        expect(getOffset(r)).toBe(innerHeight - 34 - 64);
+      });
+
+      it('closes with SheetClose and opens again from the trigger while it animates out', async () => {
+        document.documentElement.dataset.motion = '';
+        onTestFinished(() => {
+          delete document.documentElement.dataset.motion;
+        });
+        const r = render(
+          <Sheet defaultOpen modal={false}>
+            <SheetTrigger data-testid={TESTID_TRIGGER}>Open</SheetTrigger>
+            <SheetContent data-testid={TESTID_CONTENT} aria-label='Panel'>
+              <SheetClose>Done</SheetClose>
+            </SheetContent>
+          </Sheet>
+        );
+        await waitShown(r);
+
+        await userEvent.click(r.getByRole('button', { name: 'Done' }));
+        await expect.element(getContent(r)).toHaveAttribute('data-status', 'close');
+        fireEvent.click(getTrigger(r));
+
+        await waitShown(r);
+        expect(getContent(r).matches(':modal')).toBe(false);
+
+        await userEvent.click(r.getByRole('button', { name: 'Done' }));
+        await waitClosed(r);
       });
     });
   });
@@ -744,6 +828,23 @@ describe('Sheet', () => {
       await waitClosed(r);
 
       await expect.element(getTrigger(r)).toHaveFocus();
+    });
+
+    it('keeps focus where it is when a non-modal sheet opens and lets the page take focus', async () => {
+      const r = render(
+        <>
+          <button data-testid='outside'>Outside</button>
+          <SheetTest modal={false} />
+        </>
+      );
+      getTrigger(r).focus();
+
+      await userEvent.keyboard('{Enter}');
+      await waitShown(r);
+      await expect.element(getTrigger(r)).toHaveFocus();
+
+      r.getByTestId('outside').focus();
+      await expect.element(r.getByTestId('outside')).toHaveFocus();
     });
 
     it('focuses the autoFocus element on open', async () => {

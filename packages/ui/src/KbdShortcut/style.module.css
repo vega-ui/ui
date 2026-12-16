@@ -1,5 +1,6 @@
 .kbdShortcut {
     display: inline-flex;
+    direction: ltr;
     font-family: inherit;
     align-items: baseline;
     gap: .2em;

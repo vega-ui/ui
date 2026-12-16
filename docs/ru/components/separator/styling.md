@@ -18,15 +18,15 @@
 
 ## Взаимодействие состояний и вариантов
 
-- `horizontal` использует `width: 100%` и `height: 1px`
-- `vertical` использует `width: 1px` и `height: 100%`
+- `horizontal` высотой `1px` и заполняет строку, как нативный `<hr>`, поэтому отступы укорачивают линию, а не выталкивают её за контейнер
+- `vertical` шириной `1px` и растягивается на высоту своей flex- или grid-строки через `align-self: stretch`; явная `height` делает его короче
 - локальных вариантов состояния у компонента нет
 
 ## Примеры
 
 ### Разделитель списка с отступом
 
-Цвет линии переопределён через `background` и токен `--separator-non-opaque`, а `width: 'auto'` с `marginInlineStart` начинает линию после аватара, как в нативных списках. Разделители декоративные, поэтому скрыты через `aria-hidden`.
+Цвет линии переопределён через `background` и токен `--separator-non-opaque`, а `marginInlineStart` начинает линию после аватара, как в нативных списках. Разделители декоративные, поэтому скрыты через `aria-hidden`.
 
 <!-- example: separator/subtle-horizontal-divider.tsx -->
 ```tsx
@@ -43,7 +43,7 @@ export default function SubtleHorizontalDivider() {
           {index > 0 && (
             <Separator
               aria-hidden
-              style={{ width: 'auto', marginInlineStart: 'var(--spacing-24)', background: 'var(--separator-non-opaque)' }}
+              style={{ marginInlineStart: 'var(--spacing-24)', background: 'var(--separator-non-opaque)' }}
             />
           )}
           <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--spacing-6)', paddingBlock: 'var(--spacing-5)' }}>

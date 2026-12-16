@@ -142,6 +142,23 @@ describe('Listbox', () => {
       });
     });
 
+    it('makes the autoFocus option active when the list gets focus, ahead of the selected one, and keeps it off the DOM', async () => {
+      const r = render(
+        <Listbox data-testid={LISTBOX} aria-label='Letters' defaultValue='a'>
+          <ListboxOption value='a'>Alpha</ListboxOption>
+          <ListboxOption value='c'>Gamma</ListboxOption>
+          <ListboxOption value='d' autoFocus>Delta</ListboxOption>
+        </Listbox>
+      );
+      expect(getOption(r, 'Delta').hasAttribute('autofocus')).toBe(false);
+
+      await userEvent.tab();
+
+      await toBeActive(r, 'Delta');
+      expect(document.activeElement).toBe(getListbox(r));
+      await expect.element(getOption(r, 'Alpha')).toHaveAttribute('aria-selected', 'true');
+    });
+
     it('follows the DOM order when options are reordered', async () => {
       const r = render(<Listbox data-testid={LISTBOX} aria-label='Letters'>{options}</Listbox>);
       r.rerender(<Listbox data-testid={LISTBOX} aria-label='Letters'>{[...options].reverse()}</Listbox>);

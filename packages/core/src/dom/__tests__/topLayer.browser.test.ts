@@ -67,6 +67,23 @@ describe('Critical User Paths', () => {
 })
 
 describe('Edge Cases', () => {
+  it('keeps the container in the given root while no modal dialog is open', async () => {
+    const root = document.createElement('div')
+    document.body.append(root)
+    const { container, popover } = region()
+    const stop = stayOnTop(container, popover, root)
+    expect(container.parentNode).toBe(root)
+
+    const dialog = modal()
+    await toggled()
+    expect(container.parentNode).toBe(dialog)
+
+    dialog.close()
+    await toggled()
+    expect(container.parentNode).toBe(root)
+    stop()
+  })
+
   it('raises the popover above a popover opened after it, without closing that one', async () => {
     const { container, popover } = region()
     const stop = stayOnTop(container, popover)

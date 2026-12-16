@@ -31,13 +31,13 @@ const finishStarted = (container: Element, running: ReadonlySet<Animation>) => {
   }
 }
 
-export const stayOnTop = (container: Element, popover: HTMLElement) => {
+export const stayOnTop = (container: Element, popover: HTMLElement, root: Element = document.body) => {
   const controller = new AbortController()
   let modals = [...document.querySelectorAll('dialog')].filter(isOpenModal)
 
   const place = () => {
     modals = modals.filter(isOpenModal)
-    const parent = modals.at(-1) ?? document.body
+    const parent = modals.at(-1) ?? root
     if (container.parentNode === parent) {
       raise(popover)
       return

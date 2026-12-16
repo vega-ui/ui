@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from 'vitest'
 import { act, browser, measure, pointer } from '@vega-ui/core'
 import { simulate } from '@vega-ui/core/test'
-import { DIALOG } from '../../modal-dialog'
+import { CLOSE_DIALOG, DIALOG, isMounted, isRendered, OPEN_DIALOG } from '../../modal-dialog'
 import { drawerWidget } from '../widget'
 
 const press = (y: number, extra: object = {}) => ({ part: DIALOG, point: { x: 0, y }, pointerType: 'touch', primary: true, time: 0, ...extra })
@@ -35,6 +35,24 @@ describe('Critical User Paths', () => {
 
     drawer.send(browser.cancel, { part: DIALOG })
     expect(onChangeOpen).toHaveBeenLastCalledWith(false)
+  })
+
+  it('opens a non-modal drawer as a popover, plays its exit on close and hides it once the exit ends', () => {
+    const drawer = simulate(drawerWidget, { position: 'end', modal: false })
+
+    drawer.send(OPEN_DIALOG)
+    expect(drawer.actions).toEqual([act.showPopover(DIALOG)])
+
+    drawer.send(browser.toggle, { part: DIALOG, to: true })
+    expect(isRendered(drawer.state)).toBe(true)
+
+    drawer.send(CLOSE_DIALOG)
+    expect(drawer.actions).toEqual([act.awaitAnimations(DIALOG)])
+    expect(isRendered(drawer.state)).toBe(true)
+
+    drawer.send(browser.animationEnd, { part: DIALOG })
+    expect(drawer.actions).toEqual([act.hidePopover(DIALOG)])
+    expect(isMounted(drawer.state)).toBe(false)
   })
 })
 

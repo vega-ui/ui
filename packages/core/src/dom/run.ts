@@ -269,13 +269,23 @@ export const runScrubWithScroll = (action: Of<'scrubWithScroll'>, context: Conte
   return false
 }
 
+const acceptedEdit = (context: Context, element: Element, inputType: string, value: string) => {
+  const data = inputType.startsWith('insert') ? value : null
+  const event = new InputEvent('beforeinput', { bubbles: true, cancelable: true, inputType, data })
+  dispatchOwn(context, element, event)
+
+  return !event.defaultPrevented
+}
+
 export const runSetText = (action: Of<'setText'>, context: Context, waits: boolean) => {
   const element = context.elements.part(action.part)
   if (!isTextField(element)) return waits
   if (element.value !== action.value) {
+    if (action.inputType && !acceptedEdit(context, element, action.inputType, action.value)) return false
+
     writeValue(element, action.value)
     if (action.selection && element.ownerDocument.activeElement === element) element.setSelectionRange(...action.selection)
-    dispatchOwn(context, element, new InputEvent('input', { bubbles: true, inputType: 'insertReplacementText' }))
+    dispatchOwn(context, element, new InputEvent('input', { bubbles: true, inputType: action.inputType ?? 'insertReplacementText' }))
     if (action.commit) dispatchOwn(context, element, new Event('change', { bubbles: true }))
   }
   if (action.selection && element.ownerDocument.activeElement === element) element.setSelectionRange(...action.selection)

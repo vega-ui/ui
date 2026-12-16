@@ -65,7 +65,7 @@ export type Action<Key = unknown, PartName extends string = string> = Runs & (
   | { readonly type: 'unwatchKeys' }
   | { readonly type: 'scrollTo'; readonly part: PartName; readonly to: ScrollToOptions }
   | { readonly type: 'animateScroll'; readonly part: PartName; readonly to: ScrollToOptions }
-  | { readonly type: 'setText'; readonly part: PartName; readonly value: string; readonly selection?: readonly [number, number]; readonly commit?: boolean }
+  | { readonly type: 'setText'; readonly part: PartName; readonly value: string; readonly selection?: readonly [number, number]; readonly commit?: boolean; readonly inputType?: string }
   | { readonly type: 'commit'; readonly part: PartName }
   | { readonly type: 'setFiles'; readonly part: PartName; readonly files: readonly File[] }
   | { readonly type: 'selectValues'; readonly part: PartName; readonly values: readonly string[]; readonly quiet?: boolean }

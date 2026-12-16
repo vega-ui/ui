@@ -32,9 +32,11 @@ const meta = {
   tags: ['autodocs'],
   argTypes: {
     children: { control: false },
+    modal: { control: 'boolean' },
     ...content.argTypes,
   },
   args: {
+    modal: true,
     closedBy: 'closerequest',
   },
 } satisfies Meta<DialogStoryProps>;

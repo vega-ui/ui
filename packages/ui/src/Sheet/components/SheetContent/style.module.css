@@ -4,6 +4,12 @@
     initial-value: 0px;
 }
 
+@property --sheet-safe-area-bottom {
+    syntax: '<length>';
+    inherits: false;
+    initial-value: 0px;
+}
+
 @property --sheet-offset {
     syntax: '<length>';
     inherits: false;
@@ -40,9 +46,14 @@
     --sheet-release-duration: var(--duration-spring);
     --sheet-release-easing: var(--ease-exit);
     --sheet-inset-length: var(--sheet-inset);
+    --sheet-max-width: 600px;
+    --sheet-padding-inline: clamp(var(--spacing-12), 3vw, var(--spacing-16));
+    --sheet-safe-area-bottom: env(safe-area-inset-bottom, 0px);
+    --sheet-shadow: none;
+    --sheet-shadow-reach: 0px;
     flex-direction: column;
     gap: var(--spacing-6);
-    padding: var(--spacing-10) calc(clamp(var(--spacing-12), 3vw, var(--spacing-16)) + var(--sheet-inset-length)) calc(var(--spacing-12) + env(safe-area-inset-bottom, 0px));
+    padding: var(--spacing-10) calc(var(--sheet-padding-inline) + var(--sheet-inset-length)) calc(var(--spacing-12) + var(--sheet-safe-area-bottom));
     position: fixed;
     box-sizing: border-box;
     inset: auto 0 var(--sheet-keyboard-inset);
@@ -51,7 +62,7 @@
     color: var(--text-color);
     overflow: visible;
     width: 100%;
-    max-width: 600px;
+    max-width: var(--sheet-max-width);
     max-height: calc(100% - var(--sheet-keyboard-inset) - env(safe-area-inset-top, 0px));
     background: none;
     transform: translateY(calc(var(--sheet-offset) - var(--sheet-gap)));
@@ -73,6 +84,15 @@
     transition: opacity var(--sheet-release-duration) var(--ease-smooth);
 }
 
+.content:where([data-modal='false']) {
+    --sheet-shadow: var(--surface-shadow), 0 -6px 28px oklch(0% 0 0 / 0.12);
+    --sheet-shadow-reach: var(--spacing-16);
+}
+
+.content:where([data-modal='false'])::backdrop {
+    display: none;
+}
+
 
 .surface,
 .content::after {
@@ -85,6 +105,7 @@
 .surface {
     inset: 0 var(--sheet-gap);
     border-radius: var(--radius-6);
+    box-shadow: var(--sheet-shadow);
 }
 
 .content::after {
@@ -101,11 +122,19 @@
 }
 
 .content:where([data-painted]) > .surface {
-    transition: --sheet-gap var(--sheet-release-duration) var(--sheet-release-easing);
+    transition-property: --sheet-gap, --sheet-clip, --sheet-expansion;
+    transition-duration: var(--sheet-release-duration);
+    transition-timing-function: var(--sheet-release-easing);
 }
 
 .content:where([data-clipped]) {
-    clip-path: inset(0 var(--sheet-gap) var(--sheet-clip) var(--sheet-gap) round var(--radius-6) var(--radius-6) calc(var(--radius-6) * (1 - var(--sheet-expansion))) calc(var(--radius-6) * (1 - var(--sheet-expansion))));
+    clip-path: inset(calc(0px - var(--sheet-shadow-reach)) calc(var(--sheet-gap) - var(--sheet-shadow-reach)) var(--sheet-clip) calc(var(--sheet-gap) - var(--sheet-shadow-reach)) round var(--radius-6) var(--radius-6) calc(var(--radius-6) * (1 - var(--sheet-expansion))) calc(var(--radius-6) * (1 - var(--sheet-expansion))));
+}
+
+.content:where([data-clipped][data-modal='false']) > .surface {
+    bottom: max(0px, var(--sheet-clip));
+    border-bottom-right-radius: calc(var(--radius-6) * (1 - var(--sheet-expansion)));
+    border-bottom-left-radius: calc(var(--radius-6) * (1 - var(--sheet-expansion)));
 }
 
 .content:where([data-released]) {
@@ -132,7 +161,7 @@
 }
 
 @starting-style {
-    .content:where([open]) {
+    .content:where([open], [data-modal='false']:popover-open) {
         translate: 0 calc(100% - var(--sheet-offset) + var(--sheet-gap));
     }
 
@@ -157,7 +186,7 @@
     }
 
     @starting-style {
-        .content:where([open]) {
+        .content:where([open], [data-modal='false']:popover-open) {
             translate: none;
             opacity: 0;
         }
