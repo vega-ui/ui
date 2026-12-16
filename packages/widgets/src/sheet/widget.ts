@@ -159,7 +159,7 @@ const isDragging = (state: SheetSnapshot) => {
 }
 
 const rest = (state: SheetSnapshot) => {
-  if (!isOpen(state) || isDragging(state) || state.closing) return state
+  if (!isOpen(state) || !state.open || isDragging(state) || state.closing) return state
 
   const layout = layoutOf(state)
   const paint = paintOf(state, layout, layout.resting)
@@ -170,9 +170,12 @@ const rest = (state: SheetSnapshot) => {
 
 const settle = (before: SheetSnapshot, after: SheetSnapshot) => {
   const closed = before.stage === 'open' && after.stage !== 'open'
-  if (!closed || sheetShape.activeSnapPoint.controlled(after) || after.activeSnapPoint === undefined) return rest(after)
+  if (!closed) return rest(after)
 
-  return sheetShape.activeSnapPoint.set(after, defaultSnapPointOf(after))
+  const released = sheetShape.releaseDuration.set(after, null)
+  if (sheetShape.activeSnapPoint.controlled(released) || released.activeSnapPoint === undefined) return rest(released)
+
+  return sheetShape.activeSnapPoint.set(released, defaultSnapPointOf(released))
 }
 
 const resting = (step: Step<SheetSnapshot>): Step<SheetSnapshot> => listening(step.listens ?? [], (state, input) => {
@@ -323,6 +326,8 @@ const releasing = listening<SheetSnapshot>([pointer.release, pointer.cancel], (s
 const settling: Step<SheetSnapshot> = (state, input) => {
   if (!input.is(browser.flushed) || input.part !== DIALOG) return undefined
 
+  if (state.closing) return keep(state)
+
   const { gesture } = state
   if (!gesture || gesture.phase !== 'released') return keep(sheetShape.releaseDuration.set(state, null))
 
@@ -331,7 +336,7 @@ const settling: Step<SheetSnapshot> = (state, input) => {
   const stepped = state.options.steppedSnapPoints
   const closing = state.closedByAny && resolveSnapStop(layout.stops, layout.resting, position + projectMomentum(velocity, 0.99), stepped) === state.height
   const target = resolveSnapStop(layout.offsets, layout.resting, position + projectMomentum(velocity), stepped)
-  const duration = getReleaseDuration((closing ? state.height : target) - position, velocity, { max: state.duration })
+  const duration = getReleaseDuration((closing ? state.height : target) - position, velocity, { initialSlope: 3, max: state.duration })
   const ended = sheetShape.releaseDuration.set(sheetShape.gesture.set(state, null), duration)
   const after = [act.stopScrub(DIALOG), act.flushStyles(DIALOG)]
 
@@ -345,7 +350,10 @@ const settling: Step<SheetSnapshot> = (state, input) => {
 const answered = listening<SheetSnapshot>([browser.closeRequested], (state, input) => {
   if (!input.is(browser.closeRequested) || input.part !== DIALOG) return undefined
 
-  return keep(sheetShape.closing.set(state, false))
+  const reset = sheetShape.closing.set(state, false)
+  if (!state.open) return keep(reset)
+
+  return keep(sheetShape.releaseDuration.set(reset, null))
 })
 
 const paintStyles = (paint: Paint | null) => {
@@ -367,6 +375,7 @@ const renderDialog = ([open, paint, progress, dragging, keyboardInset, releaseDu
   '--sheet-progress': `${progress}`,
   '--sheet-keyboard-inset': `${keyboardInset}px`,
   '--sheet-release-duration': releaseDuration === null ? undefined : `${releaseDuration}ms`,
+  'data-released': releaseDuration !== null || undefined,
   'data-dragging': dragging || undefined,
   'data-painted': painted || undefined,
 })

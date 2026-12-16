@@ -44,6 +44,7 @@
     --sheet-keyboard-inset: 0px;
     --sheet-progress: 1;
     --sheet-release-duration: var(--duration-spring);
+    --sheet-release-easing: var(--ease-exit);
     --sheet-inset-length: var(--sheet-inset);
     flex-direction: column;
     gap: var(--spacing-6);
@@ -62,7 +63,7 @@
     transform: translateY(calc((var(--sheet-offset) - var(--sheet-gap)) * (1 - var(--sheet-hidden)) + 100% * var(--sheet-hidden)));
     transition-property: --sheet-hidden;
     transition-duration: var(--sheet-release-duration);
-    transition-timing-function: var(--ease-exit);
+    transition-timing-function: var(--sheet-release-easing);
     will-change: transform;
     touch-action: pan-x pan-y;
 }
@@ -106,11 +107,15 @@
 }
 
 .content:where([data-painted]) > .surface {
-    transition: --sheet-gap var(--sheet-release-duration) var(--ease-exit);
+    transition: --sheet-gap var(--sheet-release-duration) var(--sheet-release-easing);
 }
 
 .content:where([data-clipped]) {
     clip-path: inset(0 var(--sheet-gap) var(--sheet-clip) var(--sheet-gap) round var(--radius-6) var(--radius-6) calc(var(--radius-6) * (1 - var(--sheet-expansion))) calc(var(--radius-6) * (1 - var(--sheet-expansion))));
+}
+
+.content:where([data-released]) {
+    --sheet-release-easing: cubic-bezier(0.2, 0.6, 0.35, 1);
 }
 
 .content:where([data-dragging]),
@@ -123,13 +128,13 @@
     --sheet-hidden: 1;
     transition-property: --sheet-hidden;
     transition-duration: var(--sheet-release-duration);
-    transition-timing-function: var(--ease-exit);
+    transition-timing-function: var(--sheet-release-easing);
 }
 
 .content:where([data-status='close'])::backdrop {
     opacity: 0;
     transition-duration: var(--sheet-release-duration);
-    transition-timing-function: var(--ease-exit);
+    transition-timing-function: var(--sheet-release-easing);
 }
 
 @starting-style {
