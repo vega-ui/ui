@@ -38,7 +38,7 @@ export const ToggleGroupToggle: FC<ToggleGroupToggleProps & ButtonShape> = ({
   className,
   ...props
 }) => {
-  const { handle, size: groupSize, disabled: groupDisabled } = useToggleGroupContext()
+  const { handle, disabled: groupDisabled } = useToggleGroupContext()
   const disabled = groupDisabled === true || _disabled === true
   const register = useItem(handle, value, { disabled })
   const toolbar = useToolbarItem<HTMLButtonElement>(disabled)
@@ -51,7 +51,7 @@ export const ToggleGroupToggle: FC<ToggleGroupToggleProps & ButtonShape> = ({
       type='button'
       ref={toggleRef}
       disabled={disabled || undefined}
-      size={size ?? groupSize}
+      size={size}
       variant='secondary'
       appearance='transparent'
       className={csx(style.toggle, className)}
@@ -66,7 +66,7 @@ export const ToggleGroupToggle: FC<ToggleGroupToggleProps & ButtonShape> = ({
       type='button'
       ref={toggleRef}
       disabled={disabled}
-      size={size ?? groupSize}
+      size={size}
       variant='secondary'
       appearance='transparent'
       className={csx(style.toggle, className)}

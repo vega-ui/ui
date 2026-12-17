@@ -1,0 +1,7 @@
+.header:where(:not([data-text-style])) {
+    font-family: var(--heading-font-family);
+    font-size: var(--accordion-header-font-size);
+    line-height: var(--accordion-header-line-height);
+    font-weight: var(--accordion-header-font-weight);
+    letter-spacing: var(--accordion-header-letter-spacing);
+}

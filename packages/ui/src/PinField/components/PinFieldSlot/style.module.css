@@ -1,5 +1,6 @@
 .slot {
     --input-br-ratio: var(--br-ratio);
+    --cursor-size: var(--input-font-size);
 
     display: flex;
     justify-content: center;
@@ -12,33 +13,11 @@
     transition: outline-color var(--transition-state-delay) ease,
                 background-color var(--transition-state-delay) ease;
     font-family: var(--font-family);
+    font-size: var(--input-font-size);
+    line-height: var(--input-line-height);
     background-color: var(--fills-tertiary);
     color: var(--text-color);
     cursor: text;
-}
-
-.slot:where([data-size='sm']) {
-    --input-size: var(--control-sm-size);
-    --cursor-size: var(--control-sm-font-size);
-
-    font-size: var(--control-sm-font-size);
-    line-height: var(--control-sm-line-height);
-}
-
-.slot:where([data-size='md']) {
-    --input-size: var(--control-md-size);
-    --cursor-size: var(--control-md-font-size);
-
-    font-size: var(--control-md-font-size);
-    line-height: var(--control-md-line-height);
-}
-
-.slot:where([data-size='lg']) {
-    --input-size: var(--control-lg-size);
-    --cursor-size: var(--control-lg-font-size);
-
-    font-size: var(--control-lg-font-size);
-    line-height: var(--control-lg-line-height);
 }
 
 .slot:before {

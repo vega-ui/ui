@@ -9,6 +9,7 @@
 | Переменная | Где используется | Назначение |
 | --- | --- | --- |
 | `--button-size` | `ColorFieldTrigger` | Выравнивает триггер по высоте поля. |
+| `--button-padding-inline`, `--button-font-size`, `--button-line-height` | `ColorFieldTrigger` | Отступы, размер шрифта и высота строки по размеру поля; корень `TextField` задаёт их вместе с `--button-size`, а `size` на триггере задаёт свои. |
 | `--button-color` | `ColorFieldTrigger` | Цвет иконки триггера. |
 | `--button-background-color` | `ColorFieldTrigger` | Фон триггера в покое, прозрачный. |
 | `--button-background-color-hover` | `ColorFieldTrigger` | Фон триггера при наведении. |
@@ -20,7 +21,7 @@
 
 - `ColorField`: наследует вид поля от `TextField`.
 - `ColorFieldInput`: использует ту же поверхность и оформление текста, что и другие текстовые поля.
-- `ColorFieldTrigger`: прозрачная вторичная `Button`, чьи локальные переменные ссылаются на токены темы, такие как `--text-color` и `--fills-quaternary-strong`. Её размер следует за `size` поля.
+- `ColorFieldTrigger`: прозрачная вторичная `Button`, чьи локальные переменные ссылаются на токены темы, такие как `--text-color` и `--fills-quaternary-strong`. Её размер следует за `size` поля через унаследованные свойства `--input-*`.
 - Цветовые части в поповере следуют своим контрактам; см. [стилизацию ColorArea](../color-area/styling.md) и [ColorSwatch](../color-swatch/index.md).
 
 ## Взаимодействие состояний и вариантов

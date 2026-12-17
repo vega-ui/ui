@@ -10,16 +10,15 @@ export interface GridItemProps extends HTMLAttributes<HTMLDivElement> {
   ref?: Ref<HTMLDivElement>
 
   /**
-   * Controls the item’s visual size.
-   *
-   * @default 'md'
+   * Controls the item’s visual size. Without it, the item takes the inherited
+   * `--grid-item-size`, `--grid-item-font-size` and `--grid-item-line-height`
+   * of a picker, and the `md` size otherwise.
    */
   size?: GridItemSize
 
   /**
-   * Color of the selected item.
-   *
-   * @default 'secondary'
+   * Color of the selected item. Without it, the item takes the inherited
+   * `--grid-item-selected-*` colors of a picker, and the `secondary` colors otherwise.
    */
   variant?: GridItemVariant
 }
@@ -30,6 +29,6 @@ export interface GridItemProps extends HTMLAttributes<HTMLDivElement> {
  * and is placed inside `<GridCell asChild>`, which gives it the role, focus,
  * `aria-selected`, `aria-disabled` and `data-range`.
  */
-export const GridItem: FC<PropsWithChildren<GridItemProps>> = ({ size = 'md', variant = 'secondary', className, ...props }) => {
+export const GridItem: FC<PropsWithChildren<GridItemProps>> = ({ size, variant, className, ...props }) => {
   return <div data-size={size} data-variant={variant} className={csx(style.item, className)} {...props} />
 }

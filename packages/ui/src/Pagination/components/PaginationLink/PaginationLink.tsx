@@ -5,7 +5,6 @@ import { Button, ButtonProps } from '../../../Button';
 import { Slot } from '../../../Slot';
 import style from './style.module.css'
 import { csx } from '@vega-ui/utils';
-import { usePaginationContext } from '../../contexts';
 import { PaginationSize, PaginationVariant } from '../../types';
 
 export interface PaginationLinkProps extends AnchorHTMLAttributes<HTMLAnchorElement> {
@@ -53,7 +52,6 @@ export const PaginationLink: FC<PaginationLinkProps> = ({
   children,
   ...props
 }) => {
-  const context = usePaginationContext()
   const Element = asChild ? Slot : 'a'
 
   return (
@@ -61,9 +59,9 @@ export const PaginationLink: FC<PaginationLinkProps> = ({
       asChild
       aria-current={current ? 'page' : undefined}
       className={csx(style.paginationLink, className)}
-      variant={variant ?? context.variant}
+      variant={variant}
       appearance={appearance ?? (current ? 'fill' : 'transparent')}
-      size={size ?? context.size}
+      size={size}
     >
       <Element {...props}>{children}</Element>
     </Button>

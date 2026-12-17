@@ -10,7 +10,8 @@ The current implementation exposes more sizing and layout behavior than stable `
 
 | Variable | Used By | Purpose |
 | --- | --- | --- |
-| spacing tokens | `CalendarContent` | size-dependent layout width |
+| `--calendar-content-min-inline-size` | `CalendarContent` | minimum width, seven controls of the size |
+| `--calendar-weekday-font-size`, `--calendar-weekday-line-height`, `--calendar-weekday-font-weight`, `--calendar-weekday-letter-spacing` | `CalendarWeekday` | text of the weekday names, unless the weekday has its own `textStyle` |
 | transition tokens | views and nav buttons | animated view changes |
 | button tokens | view buttons | inherited button-like sizing |
 
@@ -18,7 +19,7 @@ The current implementation exposes more sizing and layout behavior than stable `
 
 ### Content
 
-`CalendarContent` derives min-width from spacing tokens per size.
+The root has `data-size` and `data-variant`. For each size it sets `--calendar-content-min-inline-size` and the `--calendar-weekday-*` text variables, and `CalendarContent` and `CalendarWeekday` inherit them.
 
 ### Navigation Buttons
 
@@ -50,7 +51,7 @@ Navigation buttons rely on transition tokens and shared button styling patterns.
 
 ### Dense embedded calendar
 
-The root is always as wide as its content, and `size` and `variant` on the root reach every part through context. Shorter formats (`format='short'` on the month label and months, `format='narrow'` on the weekdays) keep the header and the month view inside the narrow width.
+The root is always as wide as its content. `size` and `variant` on the root go to the day, month and year grids as their own props. The previous, next and view buttons inherit them through the size and variant properties of [Button](../button/styling.md) and [ButtonBase](../button-base/styling.md) that the root sets, unless a button has its own `size` or `variant`; the other parts inherit the size through custom properties. Shorter formats (`format='short'` on the month label and months, `format='narrow'` on the weekdays) keep the header and the month view inside the narrow width.
 
 <!-- example: calendar/dense-embedded-calendar.tsx -->
 ```tsx

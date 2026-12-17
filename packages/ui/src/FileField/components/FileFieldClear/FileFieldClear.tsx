@@ -3,7 +3,6 @@ import { useMergeRefs } from '@vega-ui/hooks';
 import { csx } from '@vega-ui/utils';
 import { Button, ButtonProps, ButtonShape } from '../../../Button';
 import { useOutput } from '../../../internals/widget';
-import { useTextFieldContext } from '../../../TextField/contexts';
 import { useFileFieldContext } from '../../contexts';
 import { CLEAR, fileFieldWidget } from '@vega-ui/widgets/file-field';
 import style from './style.module.css';
@@ -17,8 +16,7 @@ export type FileFieldClearProps = ButtonProps & ButtonShape
  * It is `hidden` while the input holds no files. Pass its glyph as children,
  * with `square` and a name for an icon alone.
  */
-export const FileFieldClear: FC<FileFieldClearProps> = ({ ref, size, disabled, className, type = 'button', ...props }) => {
-  const { size: fieldSize } = useTextFieldContext()
+export const FileFieldClear: FC<FileFieldClearProps> = ({ ref, disabled, className, type = 'button', ...props }) => {
   const { handle, disabled: fieldDisabled } = useFileFieldContext()
   const attrs = useOutput(handle, fileFieldWidget.output.clear)
   const mergedRef = useMergeRefs([handle.part(CLEAR), ref])
@@ -27,7 +25,6 @@ export const FileFieldClear: FC<FileFieldClearProps> = ({ ref, size, disabled, c
     <Button
       ref={mergedRef}
       type={type}
-      size={size ?? fieldSize}
       disabled={disabled ?? fieldDisabled}
       variant='secondary'
       appearance='transparent'

@@ -47,7 +47,7 @@ A `Select` bound to the field country: its value is the PhoneField `country`, pi
 | `ref` | `Ref<HTMLDivElement>` | — | No | Ref to the root element. |
 | `disabled` | `boolean` | — | No | Whether the select is disabled. Prevents interaction and applies a disabled style. |
 | `readOnly` | `boolean` | — | No | If true, the select cannot be changed but remains focusable. |
-| `size` | `SelectSize` | — | No | Visual size of the select control. |
+| `size` | `SelectSize` | — | No | Visual size of the select control and its options. Without it, the select takes the inherited `--select-*` and `--option-*` values of the field it is in, such as a PhoneField, and the `md` size otherwise. |
 | `variant` | `SelectVariant` | — | No | Visual style variant for the select control. |
 | `onChangeValue` | `(value: ListboxValue<Value, Multiple>) => void` | — | No | Callback fired when the selection changes. |
 | `open` | `boolean` | — | No | Controls the open state of the Select dropdown. When provided, the Select becomes a controlled component and relies on this value to determine whether the listbox is open or closed. |

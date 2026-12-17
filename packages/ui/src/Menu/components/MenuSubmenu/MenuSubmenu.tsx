@@ -39,7 +39,7 @@ export const MenuSubmenu: FC<MenuSubmenuProps> = ({
   const anchorName = anchorNameOf(useId())
 
   return (
-    <MenuProvider handle={handle} size={parent.size} side='inline-end' align='start' anchorName={anchorName} parent={parent}>
+    <MenuProvider handle={handle} side='inline-end' align='start' anchorName={anchorName} parent={parent}>
       {children}
     </MenuProvider>
   )

@@ -42,7 +42,7 @@ export const ColorSwatchPickerItem: FC<ColorSwatchPickerItemProps> = ({ value, c
   }, [checked])
 
   return (
-    <ColorSwatch asChild color={value} size={picker.size} className={style.item}>
+    <ColorSwatch asChild color={value} className={style.item}>
       <input
         type={picker.multiple ? 'checkbox' : 'radio'}
         name={picker.name}

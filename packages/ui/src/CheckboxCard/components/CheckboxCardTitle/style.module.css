@@ -5,3 +5,11 @@
     text-overflow: ellipsis;
     white-space: nowrap;
 }
+
+.title:where(:not([data-text-style])) {
+    font-family: var(--heading-font-family);
+    font-size: var(--checkbox-card-title-font-size);
+    line-height: var(--checkbox-card-title-line-height);
+    font-weight: var(--checkbox-card-title-font-weight);
+    letter-spacing: var(--checkbox-card-title-letter-spacing);
+}

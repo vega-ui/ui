@@ -72,8 +72,6 @@ export const SegmentedControl = <Value extends SegmentedControlValue = Segmented
 }: SegmentedControlProps<Value>) => {
   return (
     <SegmentedControlProvider
-      variant={variant}
-      size={size}
       disabled={disabled}
       onChangeValue={onChangeValue}
       selected={value}

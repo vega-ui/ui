@@ -3,6 +3,10 @@
     transition: transform var(--transition-fast-state-delay) ease-in-out;
 }
 
+.icon:where(:not([data-size])) {
+    --icon-size: var(--input-icon-size, 16px);
+}
+
 :where([aria-expanded='true']) > .icon {
     transform: rotate(180deg);
 }

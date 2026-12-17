@@ -34,7 +34,7 @@ export const TabsTab: FC<TabsTabProps> = ({
   ref,
   ...props
 }) => {
-  const { handle, size: _size } = useTabsContext()
+  const { handle } = useTabsContext()
   const register = useItem(handle, value, { disabled: disabled === true })
   const tabRef = useMergeRefs([register, ref])
   const attrs = useOutput(handle, tabPart, value, { disabled: disabled === true })
@@ -44,7 +44,7 @@ export const TabsTab: FC<TabsTabProps> = ({
       type='button'
       ref={tabRef}
       disabled={disabled}
-      data-size={size ?? _size}
+      data-size={size}
       className={csx(style.tab, className)}
       {...handle.merge(attrs, props)}
     />

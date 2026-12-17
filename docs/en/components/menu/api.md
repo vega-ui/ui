@@ -130,7 +130,7 @@ Also accepts all `<div>` attributes.
 Also accepts all HTML attributes.
 <!-- AUTO-GENERATED:PART_API:MenuItemIndicator:end -->
 
-- Its size follows the size of the menu: `xs` in a `sm` menu, `sm` in a `md` menu, `md` in a `lg` menu. Pass `size` to change it.
+- Its size follows the size of the menu through `--menu-item-indicator-size`: 14px in a `sm` menu, 16px in a `md` menu, 18px in a `lg` menu. Pass `size` to change it.
 - It draws no icon of its own: pass one as its children, such as a check mark, or a dot for radio items.
 
 ### `MenuSubmenu`
@@ -179,7 +179,7 @@ Also accepts all `<button>` attributes.
 - When a controlled parent sets `open` to `true`, the menu opens with the focus on its first item.
 - A `MenuCheckboxItem` is uncontrolled through `defaultChecked` or controlled through `checked` and `onChangeChecked`. A `MenuRadioGroup` is uncontrolled through `defaultValue` or controlled through `value` and `onChangeValue`; a disabled radio item is never checked.
 - The items take their `id`, `role`, `tabIndex`, `aria-disabled` and `aria-checked` from the menu; `id` is not a prop of the trigger, the content or the items.
-- `aria-expanded` marks the trigger of a shown menu, `aria-checked` a checked item, `data-size` the content and the items, and `data-side` and `data-align` the content.
+- `aria-expanded` marks the trigger of a shown menu, `aria-checked` a checked item, and `data-size`, `data-side` and `data-align` the content.
 
 ## Integration Notes
 

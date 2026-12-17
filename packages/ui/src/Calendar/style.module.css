@@ -3,3 +3,96 @@
     gap: var(--spacing-6);
     inline-size: min-content;
 }
+
+.calendar:where([data-size='sm']) {
+    --calendar-content-min-inline-size: calc(7 * var(--control-sm-size) + 4px);
+    --calendar-weekday-font-size: var(--text-body-sm-font-size);
+    --calendar-weekday-line-height: var(--text-body-sm-line-height);
+    --calendar-weekday-font-weight: var(--text-body-sm-font-weight);
+    --calendar-weekday-letter-spacing: var(--text-body-sm-letter-spacing);
+}
+
+.calendar:where([data-size='md']) {
+    --calendar-content-min-inline-size: calc(7 * var(--control-md-size) + 4px);
+    --calendar-weekday-font-size: var(--text-body-lg-font-size);
+    --calendar-weekday-line-height: var(--text-body-lg-line-height);
+    --calendar-weekday-font-weight: var(--text-body-lg-font-weight);
+    --calendar-weekday-letter-spacing: var(--text-body-lg-letter-spacing);
+}
+
+.calendar:where([data-size='lg']) {
+    --calendar-content-min-inline-size: calc(7 * var(--control-lg-size) + 4px);
+    --calendar-weekday-font-size: var(--text-body-lg-font-size);
+    --calendar-weekday-line-height: var(--text-body-lg-line-height);
+    --calendar-weekday-font-weight: var(--text-body-lg-font-weight);
+    --calendar-weekday-letter-spacing: var(--text-body-lg-letter-spacing);
+}
+
+.calendar:where([data-size='sm']) {
+    --button-size: var(--control-sm-size);
+    --button-padding-inline: var(--spacing-8);
+    --button-font-size: var(--control-sm-font-size);
+    --button-line-height: var(--control-sm-line-height);
+}
+
+.calendar:where([data-size='md']) {
+    --button-size: var(--control-md-size);
+    --button-padding-inline: var(--spacing-12);
+    --button-font-size: var(--control-md-font-size);
+    --button-line-height: var(--control-md-line-height);
+}
+
+.calendar:where([data-size='lg']) {
+    --button-size: var(--control-lg-size);
+    --button-padding-inline: var(--spacing-14);
+    --button-font-size: var(--control-lg-font-size);
+    --button-line-height: var(--control-lg-line-height);
+}
+
+.calendar:where([data-variant='primary']) {
+    --button-chroma-ratio: 0.03;
+
+    --button-fill-color: var(--color-white);
+    --button-fill-background-color: var(--color-primary-500);
+    --button-fill-background-color-hover: var(--color-primary-600);
+    --button-fill-background-color-active: var(--color-primary-700);
+
+    --button-accent-color: var(--color-primary-500);
+    --button-accent-color-hover: var(--color-primary-600);
+    --button-accent-color-active: var(--color-primary-700);
+
+    --button-outline-border-color: var(--color-primary-500);
+    --button-outline-border-color-hover: var(--color-primary-600);
+    --button-outline-border-color-active: var(--color-primary-700);
+
+    --button-ghost-background-color: oklch(from var(--color-primary-500) l calc(c + var(--button-chroma-ratio)) h / 0.10);
+    --button-ghost-background-color-hover: oklch(from var(--color-primary-500) l calc(c + var(--button-chroma-ratio)) h / 0.15);
+    --button-ghost-background-color-active: oklch(from var(--color-primary-500) l calc(c + var(--button-chroma-ratio)) h / 0.20);
+
+    --button-tint-background-color-hover: oklch(from var(--color-primary-500) l calc(c + var(--button-chroma-ratio)) h / 0.10);
+    --button-tint-background-color-active: oklch(from var(--color-primary-500) l calc(c + var(--button-chroma-ratio)) h / 0.15);
+}
+
+.calendar:where([data-variant='secondary']) {
+    --button-chroma-ratio: 0.05;
+
+    --button-fill-color: var(--text-color-inverse);
+    --button-fill-background-color: var(--color-secondary-500);
+    --button-fill-background-color-hover: var(--color-secondary-600);
+    --button-fill-background-color-active: var(--color-secondary-700);
+
+    --button-accent-color: var(--color-secondary-500);
+    --button-accent-color-hover: var(--color-secondary-600);
+    --button-accent-color-active: var(--color-secondary-700);
+
+    --button-outline-border-color: var(--color-secondary-500);
+    --button-outline-border-color-hover: var(--color-secondary-600);
+    --button-outline-border-color-active: var(--color-secondary-700);
+
+    --button-ghost-background-color: oklch(from var(--color-secondary-500) l calc(c + var(--button-chroma-ratio)) h / 0.10);
+    --button-ghost-background-color-hover: oklch(from var(--color-secondary-500) l calc(c + var(--button-chroma-ratio)) h / 0.15);
+    --button-ghost-background-color-active: oklch(from var(--color-secondary-500) l calc(c + var(--button-chroma-ratio)) h / 0.20);
+
+    --button-tint-background-color-hover: oklch(from var(--color-secondary-500) l calc(c + var(--button-chroma-ratio)) h / 0.10);
+    --button-tint-background-color-active: oklch(from var(--color-secondary-500) l calc(c + var(--button-chroma-ratio)) h / 0.15);
+}

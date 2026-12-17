@@ -31,12 +31,11 @@ export const ListboxOption = <Value extends string | number>({
   value,
   label,
   autoFocus,
-  size,
   disabled,
   ref,
   ...props
 }: ListboxOptionProps<Value>) => {
-  const { handle, size: listSize, disabled: listDisabled, option = optionPart } = useListboxInternalContext()
+  const { handle, disabled: listDisabled, option = optionPart } = useListboxInternalContext()
   const { disabled: groupDisabled } = useListboxGroupContext()
   const key = useId()
   const optionDisabled = disabled || groupDisabled || listDisabled
@@ -47,5 +46,5 @@ export const ListboxOption = <Value extends string | number>({
   const attrs = handle.instance.render(option, key, { value, disabled: optionDisabled })
   const optionRef = useMergeRefs([register, ref])
 
-  return <Option size={size ?? listSize} disabled={optionDisabled} ref={optionRef} {...handle.merge(attrs, props)} />
+  return <Option disabled={optionDisabled} ref={optionRef} {...handle.merge(attrs, props)} />
 }

@@ -1,5 +1,5 @@
 .icon {
-    --icon-size: calc(var(--checkbox-size) / 2);
+    --icon-size: calc(var(--checkbox-size, var(--spacing-10)) / 2);
 
     position: absolute;
     opacity: var(--checkbox-checked);

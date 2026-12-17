@@ -69,7 +69,7 @@ With `asChild`, the props of `PaginationLink` go to the child, and the child kee
 
 ## State Model
 
-- `Pagination` owns no state. It only shares `size` and `variant` with the links.
+- `Pagination` owns no state and no context. It has `data-size` and `data-variant`, and the links inherit its `size` and `variant` through custom properties.
 - The current page, the boundaries and routing are owned by the parent feature: in the URL or in React state.
 - `PaginationLink current` sets `aria-current='page'` and the `fill` appearance.
 - At the boundaries the parent disables the arrow: a link without `href` and with `aria-disabled='true'`, or `disabled` on a `<button>` rendered through `asChild`.

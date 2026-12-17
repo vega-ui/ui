@@ -137,6 +137,7 @@ export const DateRangeField: FC<DateRangeFieldProps> = ({
   value,
   defaultValue = ['', ''],
   onChangeValue,
+  size = 'md',
   children,
   ...props
 }) => {
@@ -159,6 +160,7 @@ export const DateRangeField: FC<DateRangeFieldProps> = ({
   return (
     <DateRangeFieldProvider
       handle={handle}
+      size={size}
       max={max}
       min={min}
       disabled={disabled}
@@ -168,7 +170,7 @@ export const DateRangeField: FC<DateRangeFieldProps> = ({
       locale={locale}
       today={today}
     >
-      <TextField {...props}>
+      <TextField size={size} {...props}>
         {children}
       </TextField>
     </DateRangeFieldProvider>

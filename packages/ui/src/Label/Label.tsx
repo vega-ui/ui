@@ -3,7 +3,6 @@ import { FC, LabelHTMLAttributes } from 'react';
 import style from './style.module.css'
 import { csx } from '@vega-ui/utils';
 import { Text, TextProps } from '../Text';
-import { sizeMapper } from './helpers';
 import { LabelSize } from './types';
 
 export interface LabelProps extends
@@ -27,8 +26,8 @@ export const Label: FC<LabelProps> = ({ className, size = 'md', htmlFor, childre
   return (
     <Text
       asChild
+      data-size={size}
       className={csx(style.label, className)}
-      textStyle={sizeMapper(size)}
       {...props}
     >
       <label htmlFor={htmlFor}>{children}</label>

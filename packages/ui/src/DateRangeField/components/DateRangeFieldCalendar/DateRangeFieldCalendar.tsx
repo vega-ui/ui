@@ -1,5 +1,4 @@
 import { FC } from 'react';
-import { useTextFieldContext } from '../../../TextField/contexts';
 import { useSnapshot } from '../../../internals/widget';
 import { Calendar, CalendarProps, CalendarSize } from '../../../Calendar';
 import { usePopoverInternalContext } from '../../../Popover/contexts';
@@ -31,8 +30,7 @@ export interface DateRangeFieldCalendarProps extends Omit<CalendarProps<'range'>
  * A read-only field or input keeps its range.
  */
 export const DateRangeFieldCalendar: FC<DateRangeFieldCalendarProps> = ({ onChangeValue: _onChangeValue, ...props }) => {
-  const { size } = useTextFieldContext()
-  const { handle, max, min, calendar, locale, today, disabledDates, readOnly } = useDateRangeFieldContext()
+  const { handle, size, max, min, calendar, locale, today, disabledDates, readOnly } = useDateRangeFieldContext()
   const date = useSnapshot(handle, (state) => state.value)
   const popover = usePopoverInternalContext()
   const open = useSnapshot(popover.handle, (state) => state.open)

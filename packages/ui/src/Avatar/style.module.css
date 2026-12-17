@@ -1,7 +1,6 @@
 .avatar {
-    --avatar-size: var(--spacing-8);
     --avatar-br-ratio: 1;
-    --size: var(--avatar-size);
+    --size: var(--avatar-size, var(--spacing-16));
 
     display: flex;
     flex-shrink: 0;
@@ -11,19 +10,21 @@
     object-fit: cover;
     position: relative;
 
-    block-size: var(--avatar-size);
-    inline-size: var(--avatar-size);
-    border-radius: calc(var(--avatar-size) * var(--avatar-br-ratio));
+    block-size: var(--avatar-size, var(--spacing-16));
+    inline-size: var(--avatar-size, var(--spacing-16));
+    border-radius: calc(var(--avatar-size, var(--spacing-16)) * var(--avatar-br-ratio));
+    background-color: var(--avatar-background-color, var(--color-primary-0));
+    color: var(--avatar-color, var(--color-primary-500));
 }
 
 .avatar:where([data-variant='primary']) {
-    background-color: var(--color-primary-0);
-    color: var(--color-primary-500);
+    --avatar-background-color: var(--color-primary-0);
+    --avatar-color: var(--color-primary-500);
 }
 
 .avatar:where([data-variant='secondary']) {
-    background-color: var(--color-secondary-0);
-    color: var(--text-color);
+    --avatar-background-color: var(--color-secondary-0);
+    --avatar-color: var(--text-color);
 }
 
 .avatar:where([data-size='2xs']) {

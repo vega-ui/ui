@@ -1,8 +1,8 @@
 .avatar:not(:first-child) {
-    --avatar-stack-item-gap: calc(var(--avatar-size) * 0.125);
-    --r: calc(var(--avatar-size) / 2);
-    --x: calc(var(--avatar-size) / -2 + var(--avatar-stack-item-gap));
-    --y: calc(var(--avatar-size) / 2);
+    --avatar-stack-item-gap: calc(var(--avatar-size, var(--spacing-16)) * 0.125);
+    --r: calc(var(--avatar-size, var(--spacing-16)) / 2);
+    --x: calc(var(--avatar-size, var(--spacing-16)) / -2 + var(--avatar-stack-item-gap));
+    --y: calc(var(--avatar-size, var(--spacing-16)) / 2);
 
     mask-image: radial-gradient(
             circle at var(--x) var(--y),
@@ -15,7 +15,7 @@
 }
 
 .avatar:not(:first-child):dir(rtl) {
-    --x: calc(var(--avatar-size) * 1.5 - var(--avatar-stack-item-gap));
+    --x: calc(var(--avatar-size, var(--spacing-16)) * 1.5 - var(--avatar-stack-item-gap));
 }
 
 .avatar:not(:first-child):hover {

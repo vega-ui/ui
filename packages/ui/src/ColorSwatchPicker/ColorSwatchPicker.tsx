@@ -123,13 +123,13 @@ export const ColorSwatchPicker = <Multiple extends boolean = false>({
       name={name}
       disabled={disabled}
       required={required}
-      size={size}
       defaultValue={defaultValue}
       select={select}
     >
       <div
         role={multiple ? 'group' : 'radiogroup'}
         className={csx(style.picker, className)}
+        data-size={size}
         ref={mergedRef}
         {...props}
       >

@@ -4,7 +4,6 @@ import { createContext } from '../../../internals/context';
 import { createHandle, useChange, useTracked, WidgetHandle } from '../../../internals/widget';
 import { ListboxItemData, ListboxValue } from '@vega-ui/widgets/listbox';
 import { ComboboxAutocomplete, comboboxShape, comboboxWidget } from '@vega-ui/widgets/combobox';
-import { ComboboxSize } from '../../types';
 
 export type ComboboxHandle = WidgetHandle<typeof comboboxShape, ListboxItemData>
 
@@ -13,7 +12,6 @@ export interface ComboboxInternalContextState {
   anchorName?: string
   disabled: boolean
   readOnly: boolean
-  size: ComboboxSize
   autocomplete: ComboboxAutocomplete
 }
 
@@ -21,7 +19,6 @@ export const [ComboboxProvider, useComboboxInternalContext] = createContext<Comb
   handle: createHandle(comboboxWidget, { items: [], disabled: false, readOnly: false, autocomplete: 'list' }, { id: 'combobox' }),
   disabled: false,
   readOnly: false,
-  size: 'md',
   autocomplete: 'list',
 }))
 
@@ -30,7 +27,6 @@ export interface ComboboxContextState {
   open: boolean
   disabled: boolean
   readOnly: boolean
-  size: ComboboxSize
   autocomplete: ComboboxAutocomplete
   changeValue(value: ListboxValue | null): void
   changeOpen(open: boolean): void
@@ -42,9 +38,9 @@ const tracked = {
 }
 
 export const useComboboxContext = (): ComboboxContextState => {
-  const { handle, disabled, readOnly, size, autocomplete } = useComboboxInternalContext()
+  const { handle, disabled, readOnly, autocomplete } = useComboboxInternalContext()
   const changeValue = useChange(handle, 'value')
   const changeOpen = useChange(handle, 'open')
 
-  return useTracked(handle, tracked, { disabled, readOnly, size, autocomplete, changeValue, changeOpen })
+  return useTracked(handle, tracked, { disabled, readOnly, autocomplete, changeValue, changeOpen })
 }

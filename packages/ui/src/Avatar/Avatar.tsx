@@ -13,6 +13,7 @@ export interface AvatarProps extends HTMLAttributes<HTMLSpanElement> {
   /**
    * Defines the size of the avatar.
    * Affects both the container and any nested content (image, initials, etc.).
+   * Without it, the avatar takes the inherited `--avatar-size` of an `AvatarStack`, and the `md` size otherwise.
    */
   size?: AvatarSize
 
@@ -22,6 +23,8 @@ export interface AvatarProps extends HTMLAttributes<HTMLSpanElement> {
    *
    * - 'primary': Default visual style
    * - 'secondary': Alternate or less prominent style
+   *
+   * Without it, the avatar takes the inherited `--avatar-background-color` and `--avatar-color` of an `AvatarStack`, and the `primary` colors otherwise.
    */
   variant?: AvatarVariant
 }
@@ -29,8 +32,8 @@ export interface AvatarProps extends HTMLAttributes<HTMLSpanElement> {
 /** An Avatar is a UI component that displays a user's profile image, initials, or an icon, commonly used in social profiles, chat applications, and dashboards to represent a person or entity. */
 export const Avatar: FC<AvatarProps> = ({
   className,
-  size = 'md',
-  variant = 'primary',
+  size,
+  variant,
   ref,
   children,
   ...props

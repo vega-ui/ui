@@ -59,7 +59,7 @@ export default function WorkEmailField() {
 
 ## Required Parts
 
-- `TextField`: layout wrapper with size context
+- `TextField`: layout wrapper that sets the size of the parts inside through custom properties
 - `TextFieldInput`: native input element
 
 ## Optional Parts

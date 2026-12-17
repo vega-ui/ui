@@ -16,6 +16,8 @@ Global color and surface semantics should come from [Themes](../../styling/theme
 
 The root is behavioral and layout-neutral. It owns month selection state, not a separate style layer.
 
+The root has `data-size` and `data-variant`. For each size it sets `--grid-item-size`, `--grid-item-font-size` and `--grid-item-line-height`, and for each variant `--grid-item-selected-color` and `--grid-item-selected-background-color` with its `-hover` and `-active`; the items inherit them unless they set their own `size` or `variant`.
+
 ### Layout
 
 Visual month arrangement is driven by the composed row and item grid parts plus locale formatting.

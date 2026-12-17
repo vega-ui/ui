@@ -24,7 +24,7 @@
 
 ## Взаимодействие состояний и вариантов
 
-- `[data-size]` на `WheelPicker` задаёт высоту строки и текст: строки `sm` 32px, `md` 38px и `lg` 44px из `--control-<size>-size`, с текстом из `--control-<size>-font-size` и `--control-<size>-line-height`, как у полей того же размера.
+- `[data-size]` на `WheelPicker` задаёт высоту строки и текст: строки `sm` 32px, `md` 38px и `lg` 44px из `--control-<size>-size`, с текстом из `--control-<size>-font-size` и `--control-<size>-line-height`, как у полей того же размера. Без `size` у `WheelPicker` нет `data-size`, и он берёт `--input-size`, `--input-font-size` и `--input-line-height` из `TextField` вокруг него, например поля TimeField, в поповере которого он лежит, а вне поля — значения `md`.
 - `[data-disabled]` на опции приглушает её через `opacity: var(--disabled-opacity)`. Отключённая колонка приглушается целиком и задаёт `--disabled-opacity: 1` внутри, поэтому её опции не приглушаются дважды.
 - `[aria-disabled='true']` на колонке приглушает все её опции; `[aria-disabled='true']` и `[aria-readonly='true']` не дают колонке прокручиваться.
 - `:focus-visible` на колонке рисует вокруг неё кольцо фокуса.

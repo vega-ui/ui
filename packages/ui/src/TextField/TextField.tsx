@@ -2,7 +2,6 @@ import { FC, HTMLAttributes, Ref } from 'react';
 import style from './style.module.css'
 import { csx } from '@vega-ui/utils';
 import { TextFieldSize } from './types';
-import { TextFieldProvider } from './contexts';
 
 export interface TextFieldProps extends HTMLAttributes<HTMLDivElement> {
   /**
@@ -30,14 +29,12 @@ export const TextField: FC<TextFieldProps> = ({
   ...props
 }) => {
   return (
-    <TextFieldProvider size={size}>
-      <div
-        data-size={size}
-        className={csx(style.field, className)}
-        {...props}
-      >
-        {children}
-      </div>
-    </TextFieldProvider>
+    <div
+      data-size={size}
+      className={csx(style.field, className)}
+      {...props}
+    >
+      {children}
+    </div>
   )
 }

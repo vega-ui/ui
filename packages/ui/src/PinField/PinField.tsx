@@ -86,10 +86,9 @@ export const PinField: FC<PinFieldProps> = ({
       maxLength={maxLength}
       minLength={minLength}
       disabled={disabled}
-      size={size}
       placeholder={placeholder}
     >
-      <div className={csx(style.field, className)} ref={ref} {...props}>
+      <div data-size={size} className={csx(style.field, className)} ref={ref} {...props}>
         {children}
       </div>
     </PinFieldProvider>

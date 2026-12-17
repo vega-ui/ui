@@ -354,8 +354,6 @@ export const Calendar = <SelectionMode extends CalendarSelection = 'single'>({
       calendar={calendar}
       locale={locale}
       selection={selection}
-      size={size}
-      variant={variant}
       view={view}
       headingId={headingId}
       handle={handle}
@@ -371,6 +369,8 @@ export const Calendar = <SelectionMode extends CalendarSelection = 'single'>({
           <div
             ref={handle.root}
             className={csx(style.calendar, className)}
+            data-size={size}
+            data-variant={variant}
             aria-disabled={disabled || undefined}
             lang={_locale}
             {...handle.listen({}, props)}

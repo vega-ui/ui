@@ -9,6 +9,8 @@
 | Variable | Used By | Purpose |
 | --- | --- | --- |
 | `--menu-item-size` | `MenuContent`, items | Minimum height of an item; `size` sets it on the content. The corner radius of the items and of the content follows it. |
+| `--menu-item-font-size`, `--menu-item-line-height` | `MenuContent`, items | Type of an item; `size` sets them on the content. |
+| `--menu-item-indicator-size` | `MenuContent`, `MenuItemIndicator` | Size of an indicator without its own `size`; `size` sets it on the content. |
 | `--menu-max-height` | `MenuContent` | Maximum height of the menu before its items scroll; 320px when not set. |
 | `--surface-floating-base` | `MenuContent` | Menu surface color, glass over the content beneath. |
 | `--surface-floating-veil` | `MenuContent` | How much of the surface color the glass keeps, `80%`; `100%` with `prefers-reduced-transparency: reduce`; see [floating surfaces](../../styling/themes.md#floating-surfaces). |
@@ -27,7 +29,7 @@
 
 - `data-open` marks the area while its menu is shown; style an area whose menu is open with it.
 - `data-side="point"` marks a `MenuContent` that opens at a point.
-- `:focus`, `:active`, `[aria-disabled="true"]` and `[aria-checked="true"]` on the items, and `data-size` on the content and the items, work as in `Menu`.
+- `:focus`, `:active`, `[aria-disabled="true"]` and `[aria-checked="true"]` on the items, and `data-size` on the content, work as in `Menu`.
 - `:popover-open` on the content is true while the menu is shown.
 
 ## Examples

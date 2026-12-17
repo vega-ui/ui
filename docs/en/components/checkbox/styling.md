@@ -8,7 +8,10 @@
 
 | Variable | Used By | Purpose |
 | --- | --- | --- |
-| `--checkbox-size` | `Checkbox`, `CheckboxIndicator` | Visual size. |
+| `--checkbox-size` | `Checkbox`, `CheckboxIndicator` | Visual size. Set by `size` or inherited from a `CheckboxCard`; `md` without either. |
+| `--checkbox-checked-background-color` | `Checkbox` | Background and border color when checked or indeterminate. Set by `variant` or inherited from a `CheckboxCard`; `primary` without either. |
+| `--checkbox-checked-border-color-hover`, `--checkbox-checked-border-color-active` | `Checkbox` | Border color on hover and while pressed when checked or indeterminate. Set like the color above. |
+| `--checkbox-checked-color` | `Checkbox` | Icon color when checked or indeterminate. Set like the color above. |
 | `--checkbox-border-color` | `Checkbox`, `CheckboxIndicator` | Current border color. |
 | `--checkbox-background-color` | `Checkbox`, `CheckboxIndicator` | Current background color. |
 | `--checkbox-color` | `CheckboxIndicator` | Icon color. |
@@ -24,7 +27,8 @@
 
 ## State And Variant Interaction
 
-- `variant` changes the checked and indeterminate color family.
+- `variant` changes the checked and indeterminate color family through the `--checkbox-checked-*` variables.
+- The root has `data-size` and `data-variant` only when `size` and `variant` are passed. Without them it reads the inherited `--checkbox-size` and `--checkbox-checked-*`, so a `CheckboxCard`, or your own container, can set them for the checkboxes inside.
 - Disabled keeps the checked, unchecked or indeterminate look and dims the control with `opacity: var(--disabled-opacity)`.
 - Focus lives on the visually hidden input but is rendered through the indicator.
 - `aria-invalid='true'` on `CheckboxInput` or its `:user-invalid`, for example a `required` box left unchecked after a submit attempt, switches the border to `--color-error`. The component never sets `aria-invalid` itself.

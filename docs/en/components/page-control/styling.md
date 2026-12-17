@@ -8,7 +8,7 @@
 
 | Variable | Used By | Purpose |
 | --- | --- | --- |
-| `--page-control-item-size` | items and progress | base dot size |
+| `--page-control-item-size` | root, items and progress | base dot size; `size` sets it on the root through `data-size`, and the items inherit it |
 | `--page-item-background-color` | items/progress | default background |
 | `--page-item-background-color-hover` | items | hover state |
 | `--page-item-background-color-active` | items/progress | active state |
@@ -19,11 +19,11 @@
 
 ### Root
 
-The root sets row layout, gap, and `touch-action: none`.
+The root sets row layout, gap, and `touch-action: none`. `size` sets `data-size` on the root, which sets `--page-control-item-size`: 8px for `sm`, 12px for `md`, 16px for `lg`.
 
 ### Item
 
-`PageControlItem` maps size to circular dot dimensions and active background.
+`PageControlItem` takes its circular dot dimensions from the inherited `--page-control-item-size` and sets the active background. `size` on an item sets `data-size` on it and overrides the size of the root.
 
 ### Progress Item
 

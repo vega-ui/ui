@@ -19,6 +19,19 @@
 | `--button-border-color-active` | active border color |
 | `--button-chroma-ratio` | Chroma added to the accent color in tinted backgrounds. |
 
+### Variant Properties
+
+Each `[data-variant]` rule sets these properties, and the `appearance` rules build the `--button-*` colors above from them. A button without `variant` has no `data-variant` and inherits them from the group around it, like `Pagination` or `Calendar`, with the `primary` values outside one.
+
+| Variable | Used By |
+| --- | --- |
+| `--button-fill-color` | text of `fill` |
+| `--button-fill-background-color`, `-hover`, `-active` | background of `fill` |
+| `--button-accent-color`, `-hover`, `-active` | text of `outline`, `ghost` and `transparent` |
+| `--button-outline-border-color`, `-hover`, `-active` | border of `outline` |
+| `--button-ghost-background-color`, `-hover`, `-active` | background of `ghost` |
+| `--button-tint-background-color-hover`, `-active` | hover and active background of `outline` and `transparent` |
+
 ## Part-Level Variables
 
 ### Root
@@ -31,7 +44,7 @@ When `asChild` is used, the slotted element receives the same classes and data a
 
 ## State And Variant Interaction
 
-- `data-variant='primary' | 'secondary'` switches the color family.
+- `data-variant='primary' | 'secondary' | 'neutral'` switches the color family. Without `variant` there is no `data-variant`, and the button follows the variant of the group around it, `primary` outside one; an explicit `variant` wins.
 - `data-appearance='fill' | 'outline' | 'ghost' | 'transparent'` switches the structural treatment.
 - Disabled keeps the look of its variant and appearance and is dimmed with `opacity: var(--disabled-opacity)`; hover and active colors do not apply.
 - Focus uses `--focus-color`.

@@ -1,5 +1,5 @@
-.paginationLink:where([data-size]) {
+.paginationLink {
     aspect-ratio: 1 / 1;
     --padding-inline: 0;
-    --icon-size: calc(var(--button-size) / 3);
+    --icon-size: calc(var(--button-size, var(--control-md-size)) / 3);
 }

@@ -21,7 +21,7 @@ The input follows the shared field styling model used by other text-entry contro
 
 ### Select Family
 
-The country picker is built from the ordinary [Select](../select/styling.md) parts, so `SelectCombobox`, `SelectListbox`, and `SelectOption` are styled as in `Select`. `PhoneFieldSelect` sets `--select-combobox-gap` to `var(--spacing-6)` to keep the code close to the icon on every size. When an option holds a flag or name next to a calling code, set its spacing yourself, for example `style={{ justifyContent: 'space-between', gap: 'var(--spacing-6)' }}` on `SelectOption`.
+The country picker is built from the ordinary [Select](../select/styling.md) parts, so `SelectCombobox`, `SelectListbox`, and `SelectOption` are styled as in `Select`. `PhoneFieldSelect` sets `--select-combobox-gap` to `var(--spacing-6)` to keep the code close to the icon on every size. Without its own `size` it follows the field: it sets `--select-size`, `--select-font-size`, `--select-line-height`, `--select-icon-size` and the `--option-*` size variables from the `--input-*` variables of the field, and `size` on `PhoneFieldSelect` overrides them. When an option holds a flag or name next to a calling code, set its spacing yourself, for example `style={{ justifyContent: 'space-between', gap: 'var(--spacing-6)' }}` on `SelectOption`.
 
 ## State And Variant Interaction
 

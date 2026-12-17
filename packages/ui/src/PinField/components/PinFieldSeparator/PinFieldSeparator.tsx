@@ -1,5 +1,4 @@
 import { FC, HTMLAttributes } from 'react';
-import { usePinFieldInternalContext } from '../../contexts';
 import style from './style.module.css'
 import { csx } from '@vega-ui/utils';
 import { PinFieldSize } from '../../types';
@@ -19,12 +18,10 @@ export const PinFieldSeparator: FC<PinFieldSeparatorProps> = ({
   className,
   ...props
 }) => {
-  const { size: _size } = usePinFieldInternalContext()
-
   return (
     <span
       aria-hidden='true'
-      data-size={size ?? _size}
+      data-size={size}
       className={csx(style.separator, className)}
       {...props}
     />

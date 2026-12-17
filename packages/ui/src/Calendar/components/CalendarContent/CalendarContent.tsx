@@ -1,22 +1,18 @@
 import { FC, HTMLAttributes } from 'react';
 import style from './style.module.css'
 import { csx } from '@vega-ui/utils';
-import { useCalendarInternalContext } from '../../contexts';
 
 export type CalendarContentProps = HTMLAttributes<HTMLDivElement>
 
 /**
  * `CalendarContent` is the main layout container for the calendar body.
- * It is typically used to wrap day, month, and year pickers, and
- * propagates the `size` of the `Calendar` via the
- * `data-size` attribute so that the internal layout and density can be
- * styled consistently.
+ * It is typically used to wrap day, month, and year pickers. Its minimum
+ * width follows the size of the `Calendar` through the inherited
+ * `--calendar-content-min-inline-size` custom property.
  */
 export const CalendarContent: FC<CalendarContentProps> = ({ className, children, ...props }) => {
-  const { size } = useCalendarInternalContext()
- 
   return (
-    <div className={csx(style.content, className)} data-size={size} {...props}>
+    <div className={csx(style.content, className)} {...props}>
       {children}
     </div>
   )

@@ -9,7 +9,7 @@
 | `selected` | `boolean` | — | No | Whether this option is currently selected. |
 | `children` | `ReactNode` | — | No | The content displayed for this option. Can include text, icons, or complex markup. |
 | `active` | `boolean` | — | No | Whether this option is the current target of keyboard navigation. The focus stays on the owner of the list, which points here with `aria-activedescendant`. |
-| `size` | `OptionSize` | `'md'` | No | Size of the option for visual styling. |
+| `size` | `OptionSize` | — | No | Size of the option. Without it, the option takes the inherited `--option-size`, `--option-font-size` and `--option-line-height` of its list, and the `md` size otherwise. |
 | `ref` | `Ref<HTMLDivElement>` | — | No | Ref forwarded to the root div of the option. |
 | `disabled` | `boolean` | — | No | Disables the entire Option. |
 

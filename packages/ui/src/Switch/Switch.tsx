@@ -2,7 +2,6 @@ import { FC, LabelHTMLAttributes, Ref } from 'react'
 import style from './style.module.css'
 import { csx } from '@vega-ui/utils'
 import { SwitchSize, SwitchVariant } from './types';
-import { SwitchProvider } from './contexts';
 import { Slot } from '../Slot';
 
 export interface SwitchProps extends LabelHTMLAttributes<HTMLLabelElement> {
@@ -40,16 +39,14 @@ export const Switch: FC<SwitchProps> = ({
   const Element = asChild ? Slot : 'label'
 
   return (
-    <SwitchProvider size={size} variant={variant}>
-      <Element
-        ref={ref}
-        data-size={size}
-        data-variant={variant}
-        className={csx(style.switch, className)}
-        {...props}
-      >
-        {children}
-      </Element>
-    </SwitchProvider>
+    <Element
+      ref={ref}
+      data-size={size}
+      data-variant={variant}
+      className={csx(style.switch, className)}
+      {...props}
+    >
+      {children}
+    </Element>
   )
 }

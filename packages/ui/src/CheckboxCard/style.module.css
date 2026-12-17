@@ -10,6 +10,56 @@
                 background-color var(--transition-state-delay) ease;
 }
 
+.checkboxCard:where([data-size='sm']) {
+    --checkbox-size: var(--spacing-10);
+    --checkbox-card-title-font-size: var(--text-title-sm-font-size);
+    --checkbox-card-title-line-height: var(--text-title-sm-line-height);
+    --checkbox-card-title-font-weight: var(--text-title-sm-font-weight);
+    --checkbox-card-title-letter-spacing: var(--text-title-sm-letter-spacing);
+    --checkbox-card-description-font-size: var(--text-body-sm-font-size);
+    --checkbox-card-description-line-height: var(--text-body-sm-line-height);
+    --checkbox-card-description-font-weight: var(--text-body-sm-font-weight);
+    --checkbox-card-description-letter-spacing: var(--text-body-sm-letter-spacing);
+}
+
+.checkboxCard:where([data-size='md']) {
+    --checkbox-size: var(--spacing-10);
+    --checkbox-card-title-font-size: var(--text-title-font-size);
+    --checkbox-card-title-line-height: var(--text-title-line-height);
+    --checkbox-card-title-font-weight: var(--text-title-font-weight);
+    --checkbox-card-title-letter-spacing: var(--text-title-letter-spacing);
+    --checkbox-card-description-font-size: var(--text-body-font-size);
+    --checkbox-card-description-line-height: var(--text-body-line-height);
+    --checkbox-card-description-font-weight: var(--text-body-font-weight);
+    --checkbox-card-description-letter-spacing: var(--text-body-letter-spacing);
+}
+
+.checkboxCard:where([data-size='lg']) {
+    --checkbox-size: var(--spacing-12);
+    --checkbox-card-title-font-size: var(--text-title-lg-font-size);
+    --checkbox-card-title-line-height: var(--text-title-lg-line-height);
+    --checkbox-card-title-font-weight: var(--text-title-lg-font-weight);
+    --checkbox-card-title-letter-spacing: var(--text-title-lg-letter-spacing);
+    --checkbox-card-description-font-size: var(--text-body-lg-font-size);
+    --checkbox-card-description-line-height: var(--text-body-lg-line-height);
+    --checkbox-card-description-font-weight: var(--text-body-lg-font-weight);
+    --checkbox-card-description-letter-spacing: var(--text-body-lg-letter-spacing);
+}
+
+.checkboxCard:where([data-variant='primary']) {
+    --checkbox-checked-background-color: var(--color-primary-500);
+    --checkbox-checked-border-color-hover: var(--color-primary-600);
+    --checkbox-checked-border-color-active: var(--color-primary-700);
+    --checkbox-checked-color: var(--color-white);
+}
+
+.checkboxCard:where([data-variant='secondary']) {
+    --checkbox-checked-background-color: var(--color-secondary-500);
+    --checkbox-checked-border-color-hover: var(--color-secondary-600);
+    --checkbox-checked-border-color-active: var(--color-secondary-700);
+    --checkbox-checked-color: var(--text-color-inverse);
+}
+
 .checkboxCard:where([data-orientation='vertical']) {
     gap: var(--spacing-8);
 }

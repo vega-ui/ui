@@ -8,7 +8,10 @@
 
 | Переменная | Где используется | Назначение |
 | --- | --- | --- |
-| `--checkbox-size` | `Checkbox`, `CheckboxIndicator` | Визуальный размер. |
+| `--checkbox-size` | `Checkbox`, `CheckboxIndicator` | Визуальный размер. Задаётся через `size` или наследуется от `CheckboxCard`; без них — `md`. |
+| `--checkbox-checked-background-color` | `Checkbox` | Цвет фона и рамки в отмеченном и неопределённом состояниях. Задаётся через `variant` или наследуется от `CheckboxCard`; без них — `primary`. |
+| `--checkbox-checked-border-color-hover`, `--checkbox-checked-border-color-active` | `Checkbox` | Цвет рамки при наведении и нажатии в отмеченном и неопределённом состояниях. Задаётся так же, как цвет выше. |
+| `--checkbox-checked-color` | `Checkbox` | Цвет иконки в отмеченном и неопределённом состояниях. Задаётся так же, как цвет выше. |
 | `--checkbox-border-color` | `Checkbox`, `CheckboxIndicator` | Текущий цвет рамки. |
 | `--checkbox-background-color` | `Checkbox`, `CheckboxIndicator` | Текущий цвет фона. |
 | `--checkbox-color` | `CheckboxIndicator` | Цвет иконки. |
@@ -24,7 +27,8 @@
 
 ## Взаимодействие состояний и вариантов
 
-- `variant` меняет семейство цветов для отмеченного и неопределённого состояний.
+- `variant` меняет семейство цветов для отмеченного и неопределённого состояний через переменные `--checkbox-checked-*`.
+- `data-size` и `data-variant` есть у корня, только когда переданы `size` и `variant`. Без них он читает наследуемые `--checkbox-size` и `--checkbox-checked-*`, поэтому `CheckboxCard` или ваш собственный контейнер может задать их чекбоксам внутри.
 - Отключённое состояние сохраняет вид отмеченного, неотмеченного или неопределённого чекбокса и приглушает его через `opacity: var(--disabled-opacity)`.
 - Фокус находится на визуально скрытом input, но отображается через индикатор.
 - `aria-invalid='true'` на `CheckboxInput` или его `:user-invalid`, например у `required` чекбокса, оставшегося неотмеченным после попытки отправки, переключает рамку на `--color-error`. Сам компонент `aria-invalid` не ставит.

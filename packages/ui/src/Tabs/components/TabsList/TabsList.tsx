@@ -20,14 +20,13 @@ export const TabsList: FC<TabsListProps> = ({
   className,
   ...props
 }) => {
-  const { handle, size } = useTabsContext()
+  const { handle } = useTabsContext()
   const attrs = useOutput(handle, tabsWidget.output.list)
   const listRef = useMergeRefs([handle.root, ref])
 
   return (
     <div
       ref={listRef}
-      data-size={size}
       className={csx(style.list, className)}
       {...handle.listen(attrs, props)}
     />

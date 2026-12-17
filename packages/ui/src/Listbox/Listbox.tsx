@@ -86,7 +86,7 @@ export const Listbox = <Value extends string | number, Multiple extends boolean 
   const rootRef = useMergeRefs([handle.rootAt(ROOT, listboxWidget.output.root), ref])
 
   return (
-    <ListboxProvider handle={handle} size={size} disabled={disabled} multiple={multiple ?? false}>
+    <ListboxProvider handle={handle} disabled={disabled} multiple={multiple ?? false}>
       <div ref={rootRef} className={csx(styles.listbox, className)} data-size={size} {...handle.listen(attrs, props)}>
         {children}
       </div>

@@ -101,8 +101,6 @@ Root state, available anywhere inside `Slider`:
 | `orientation` | `SliderOrientation` | Root `orientation`. |
 | `disabled` | `boolean` | Root `disabled`. |
 | `name` | `string \| undefined` | Root `name`. |
-| `size` | `SliderSize` | Root `size`. |
-| `variant` | `SliderVariant` | Root `variant`. |
 | `changeValue(value)` | `(value: number \| number[]) => void` | Works like the parent changing a controlled `value`: an uncontrolled slider moves its thumbs and calls `onChangeValue`; a controlled one only calls `onChangeValue`, and the parent decides. Fires no DOM events. |
 
 ### `useSliderThumbContext`

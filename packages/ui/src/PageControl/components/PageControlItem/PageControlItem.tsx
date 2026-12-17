@@ -41,7 +41,7 @@ export const PageControlItem: FC<PageControlItemProps> = ({
   ref,
   ...props
 }) => {
-  const { handle, size: _size } = usePageControlInternalContext()
+  const { handle } = usePageControlInternalContext()
   const register = useItem(handle, index, { disabled: disabled === true })
   const itemRef = useMergeRefs([register, ref])
   const attrs = useOutput(handle, tabPart, index, { disabled: disabled === true })
@@ -53,7 +53,7 @@ export const PageControlItem: FC<PageControlItemProps> = ({
       ref={itemRef}
       disabled={disabled}
       className={csx(style.pageControlItem, className)}
-      data-size={size ?? _size}
+      data-size={size}
       {...handle.merge(attrs, { ...forced, ...props })}
     />
   )

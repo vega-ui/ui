@@ -7,8 +7,8 @@
 | Prop | Type | Default | Required | Description |
 | --- | --- | --- | --- | --- |
 | `ref` | `Ref<HTMLSpanElement>` | — | No | Ref forwarded to the root `span` element of the avatar. Enables access to the DOM node, e.g., for focus or measurements. |
-| `size` | `AvatarSize` | `'md'` | No | Defines the size of the avatar. Affects both the container and any nested content (image, initials, etc.). |
-| `variant` | `AvatarVariant` | `'primary'` | No | Visual variant of the avatar. Can be used to differentiate between roles, types, or contexts. 'primary': Default visual style; 'secondary': Alternate or less prominent style |
+| `size` | `AvatarSize` | — | No | Defines the size of the avatar. Affects both the container and any nested content (image, initials, etc.). Without it, the avatar takes the inherited `--avatar-size` of an `AvatarStack`, and the `md` size otherwise. |
+| `variant` | `AvatarVariant` | — | No | Visual variant of the avatar. Can be used to differentiate between roles, types, or contexts. 'primary': Default visual style; 'secondary': Alternate or less prominent style. Without it, the avatar takes the inherited `--avatar-background-color` and `--avatar-color` of an `AvatarStack`, and the `primary` colors otherwise. |
 
 Also accepts all `<span>` attributes.
 <!-- AUTO-GENERATED:ROOT_API:end -->
@@ -67,3 +67,4 @@ Also accepts all `<img>` attributes.
 
 - `Avatar` is stateless from the component API perspective.
 - Consumer content determines whether image, fallback, or icon is shown.
+- `size` and `variant` are reflected as `data-size` and `data-variant` when they are passed. Without them the avatar follows an enclosing `AvatarStack` through `--avatar-size`, `--avatar-background-color` and `--avatar-color`, and is `md` and `primary` otherwise.

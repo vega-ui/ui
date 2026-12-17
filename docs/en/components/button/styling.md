@@ -9,6 +9,9 @@
 | Variable | Used By | Purpose |
 | --- | --- | --- |
 | `--button-size` | `Button` | Control height, and the width of a `square` button. |
+| `--button-padding-inline` | `Button` | Inline padding. |
+| `--button-font-size` | `Button` | Font size. |
+| `--button-line-height` | `Button` | Line height. |
 | `--button-br-ratio` | `Button` | Border-radius ratio. |
 | `--button-color` | `ButtonBase` | Current text color. |
 | `--button-background-color` | `ButtonBase` | Current background color. |
@@ -18,12 +21,14 @@
 ## Part-Level Variables
 
 - `Button`: local size, padding and `square` behavior. `[data-square]` sets the width to `--button-size` and removes the inline padding.
+- A `Button` with `size` has `data-size`, and its own `[data-size]` rule sets `--button-size`, `--button-padding-inline`, `--button-font-size` and `--button-line-height`. Without `size` it has no `data-size` and inherits these properties from the group around it, with the `md` values outside one.
 - `ButtonBase`: shared variant, appearance, disabled, hover, active, and focus styling.
 
 ## State And Variant Interaction
 
 - `size` changes height, padding, and font size.
 - `variant` and `appearance` are mostly handled by `ButtonBase`.
+- Without `size` and `variant`, the button follows the group around it: `ToggleGroup`, `Pagination`, `Calendar` and `TextField` set the size properties for the buttons inside, and `Pagination` and `Calendar` also the variant properties of [ButtonBase](../button-base/styling.md). An explicit `size` or `variant` on the button wins.
 - Disabled state is handled at the button-base layer across all appearances.
 
 ## Examples

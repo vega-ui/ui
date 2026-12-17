@@ -110,8 +110,8 @@ Also accepts all `<div>` attributes.
 | Prop | Type | Default | Required | Description |
 | --- | --- | --- | --- | --- |
 | `ref` | `Ref<HTMLDivElement>` | — | No | Ref to the item element. |
-| `size` | `GridItemSize` | `'md'` | No | Controls the item’s visual size. |
-| `variant` | `GridItemVariant` | `'secondary'` | No | Color of the selected item. |
+| `size` | `GridItemSize` | — | No | Controls the item’s visual size. Without it, the item takes the inherited `--grid-item-size`, `--grid-item-font-size` and `--grid-item-line-height` of a picker, and the `md` size otherwise. |
+| `variant` | `GridItemVariant` | — | No | Color of the selected item. Without it, the item takes the inherited `--grid-item-selected-*` colors of a picker, and the `secondary` colors otherwise. |
 
 Also accepts all `<div>` attributes.
 <!-- AUTO-GENERATED:PART_API:GridItem:end -->

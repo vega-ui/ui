@@ -88,7 +88,7 @@ export default function Recipe() {
 
 ## Required Parts
 
-- `Switch`: root track and context surface
+- `Switch`: root track with `data-size` and `data-variant`
 - `SwitchInput`: the native `role='switch'` checkbox — focus, keyboard, state and form value
 - `SwitchIndicator`: visible switch thumb and track state
 

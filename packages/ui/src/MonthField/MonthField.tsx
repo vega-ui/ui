@@ -108,6 +108,7 @@ export const MonthField: FC<MonthFieldProps> = ({
   value,
   defaultValue = '',
   onChangeValue,
+  size = 'md',
   children,
   ...props
 }) => {
@@ -119,6 +120,7 @@ export const MonthField: FC<MonthFieldProps> = ({
   return (
     <MonthFieldProvider
       handle={handle}
+      size={size}
       max={max}
       min={min}
       disabled={disabled}
@@ -127,7 +129,7 @@ export const MonthField: FC<MonthFieldProps> = ({
       locale={locale}
       today={today}
     >
-      <TextField {...props}>
+      <TextField size={size} {...props}>
         {children}
       </TextField>
     </MonthFieldProvider>

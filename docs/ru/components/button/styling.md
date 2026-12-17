@@ -9,6 +9,9 @@
 | Переменная | Где используется | Назначение |
 | --- | --- | --- |
 | `--button-size` | `Button` | Высота контрола и ширина кнопки с `square`. |
+| `--button-padding-inline` | `Button` | Внутренние отступы по горизонтали. |
+| `--button-font-size` | `Button` | Размер шрифта. |
+| `--button-line-height` | `Button` | Высота строки. |
 | `--button-br-ratio` | `Button` | Коэффициент скругления углов. |
 | `--button-color` | `ButtonBase` | Текущий цвет текста. |
 | `--button-background-color` | `ButtonBase` | Текущий цвет фона. |
@@ -18,12 +21,14 @@
 ## Переменные частей
 
 - `Button`: локальные размер, внутренние отступы и поведение `square`. `[data-square]` задаёт ширину равной `--button-size` и убирает внутренние отступы по горизонтали.
+- У `Button` с `size` есть `data-size`, и его правило `[data-size]` задаёт `--button-size`, `--button-padding-inline`, `--button-font-size` и `--button-line-height`. Без `size` у кнопки нет `data-size`, и она наследует эти свойства от группы вокруг, а вне группы берёт значения `md`.
 - `ButtonBase`: общие стили вариантов, оформления, отключённого состояния, наведения, нажатия и фокуса.
 
 ## Взаимодействие состояний и вариантов
 
 - `size` меняет высоту, внутренние отступы и размер шрифта.
 - `variant` и `appearance` в основном обрабатывает `ButtonBase`.
+- Без `size` и `variant` кнопка следует группе вокруг: `ToggleGroup`, `Pagination`, `Calendar` и `TextField` задают свойства размера для кнопок внутри, а `Pagination` и `Calendar` ещё и свойства варианта [ButtonBase](../button-base/styling.md). Явные `size` или `variant` на кнопке важнее.
 - Отключённое состояние обрабатывается на уровне `ButtonBase` для всех вариантов оформления.
 
 ## Примеры

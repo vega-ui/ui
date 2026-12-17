@@ -10,6 +10,10 @@
 | --- | --- |
 | `--card-background-color` | фон карточки, из `Card` |
 | `--card-border-color` | основной цвет границы, меняется в зависимости от состояния |
+| `--checkbox-card-title-font-size`, `--checkbox-card-title-line-height`, `--checkbox-card-title-font-weight`, `--checkbox-card-title-letter-spacing` | текст `CheckboxCardTitle` для размера корня, если у заголовка нет своего `textStyle` |
+| `--checkbox-card-description-font-size`, `--checkbox-card-description-line-height`, `--checkbox-card-description-font-weight`, `--checkbox-card-description-letter-spacing` | текст `CheckboxCardDescription` для размера корня, если у описания нет своего `textStyle` |
+| `--checkbox-size` | размер чекбокса в `CheckboxCardControl`: `md` для размеров карточки `sm` и `md`, `lg` для `lg`, если у контрола нет своего `size` |
+| `--checkbox-checked-background-color`, `--checkbox-checked-border-color-hover`, `--checkbox-checked-border-color-active`, `--checkbox-checked-color` | цвета отмеченного чекбокса в `CheckboxCardControl` для `variant` корня, если у контрола нет своего `variant` |
 
 ## Переменные уровня частей
 
@@ -23,7 +27,7 @@
 
 ### Контрол
 
-Внешний вид контрола определяется составными частями контрола карточки-чекбокса.
+`CheckboxCardControl` — это `Checkbox` без своих `size` и `variant`, поэтому он наследует `--checkbox-size` и цвета `--checkbox-checked-*`, которые корень задаёт для своих размера и варианта.
 
 ## Взаимодействие состояний и вариантов
 

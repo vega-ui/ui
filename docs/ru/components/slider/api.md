@@ -101,8 +101,6 @@
 | `orientation` | `SliderOrientation` | `orientation` корня. |
 | `disabled` | `boolean` | `disabled` корня. |
 | `name` | `string \| undefined` | `name` корня. |
-| `size` | `SliderSize` | `size` корня. |
-| `variant` | `SliderVariant` | `variant` корня. |
 | `changeValue(value)` | `(value: number \| number[]) => void` | Работает так, будто родитель поменял контролируемый `value`: неконтролируемый слайдер двигает бегунки и вызывает `onChangeValue`; контролируемый только вызывает `onChangeValue`, а решает родитель. DOM-событий не вызывает. |
 
 ### `useSliderThumbContext`

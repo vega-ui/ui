@@ -45,6 +45,5 @@ Also accepts all `<span>` attributes.
 
 ## State Model
 
-- The visible root mostly provides size and variant context.
+- The visible root has `data-size` and `data-variant`; the parts inherit the size through `--switch-size`.
 - Checked and disabled semantics typically live on `SwitchInput`.
-- `useSwitchContext` returns `{ size, variant }` of the root for advanced wrappers and custom compositions.

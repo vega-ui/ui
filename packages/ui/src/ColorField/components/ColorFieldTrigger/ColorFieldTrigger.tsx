@@ -3,7 +3,6 @@
 import { FC } from 'react';
 import { Button, ButtonProps, ButtonShape } from '../../../Button';
 import { useColorFieldContext } from '../../contexts';
-import { useTextFieldContext } from '../../../TextField/contexts';
 import { csx } from '@vega-ui/utils';
 import style from './style.module.css';
 
@@ -21,13 +20,11 @@ export const ColorFieldTrigger: FC<ColorFieldTriggerProps & ButtonShape> = ({
   'aria-haspopup': ariaHasPopup = 'dialog',
   ...props
 }) => {
-  const { size } = useTextFieldContext()
   const { disabled } = useColorFieldContext()
 
   return (
     <Button
       type={type}
-      size={size}
       variant='secondary'
       appearance='transparent'
       disabled={disabled}

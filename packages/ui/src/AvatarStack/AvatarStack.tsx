@@ -1,7 +1,4 @@
-'use client';
-
 import { FC, HTMLAttributes, Ref } from 'react';
-import { AvatarStackProvider } from './contexts';
 import style from './style.module.css'
 import { csx } from '@vega-ui/utils';
 import { AvatarStackSize, AvatarStackVariant } from './types';
@@ -35,10 +32,8 @@ export const AvatarStack: FC<AvatarStackProps> = ({
   ...props
 }) => {
   return (
-    <AvatarStackProvider size={size} variant={variant}>
-      <div className={csx(style.stack, className)} {...props}>
-        {children}
-      </div>
-    </AvatarStackProvider>
+    <div className={csx(style.stack, className)} data-size={size} data-variant={variant} {...props}>
+      {children}
+    </div>
   )
 }

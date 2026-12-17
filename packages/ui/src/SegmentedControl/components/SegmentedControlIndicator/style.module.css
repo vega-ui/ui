@@ -11,19 +11,12 @@
     position-anchor: --segmented-control-active;
     left: anchor(left);
     width: anchor-size(width);
+    background-color: var(--segmented-control-indicator-color);
 
     transition:
             left var(--transition-fast-state-delay) ease-in-out,
             width var(--transition-fast-state-delay) ease-in-out,
             height var(--transition-fast-state-delay) ease-in-out;
-}
-
-.indicator:where([data-variant='primary']) {
-    background-color: var(--color-primary-500);
-}
-
-.indicator:where([data-variant='secondary']) {
-    background-color: var(--color-secondary-500);
 }
 
 .indicator:where([data-disabled]) {

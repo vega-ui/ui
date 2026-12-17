@@ -61,8 +61,8 @@
 | Проп | Тип | По умолчанию | Обязательный | Описание |
 | --- | --- | --- | --- | --- |
 | `ref` | `Ref<HTMLSpanElement>` | — | Нет | Ref на `<span>`, который держит чекбокс внутри метки карточки. |
-| `size` | `CheckboxSize` | — | Нет | Размер чекбокса и его визуального маркера. |
-| `variant` | `CheckboxVariant` | — | Нет | Визуальный вариант чекбокса для переключения темы или контекста. |
+| `size` | `CheckboxSize` | — | Нет | Размер чекбокса и его визуального маркера. Без него чекбокс берёт наследуемый `--checkbox-size` из `CheckboxCard`, а иначе размер `md`. |
+| `variant` | `CheckboxVariant` | — | Нет | Визуальный вариант чекбокса для переключения темы или контекста. Без него чекбокс берёт наследуемые цвета `--checkbox-checked-*` из `CheckboxCard`, а иначе цвета `primary`. |
 
 Также принимает все атрибуты `<span>`.
 <!-- AUTO-GENERATED:PART_API:CheckboxCardControl:end -->
@@ -84,12 +84,6 @@
 
 `CheckboxIndicator`, `CheckboxCheckedIcon` и `CheckboxIndeterminateIcon` внутри `CheckboxCardControl` — части [Checkbox](../checkbox/api.md) с теми же пропсами. Своих иконок у частей-иконок нет: передайте галочку и минус дочерними элементами, например `<CheckIcon strokeWidth={4} />` и `<MinusIcon strokeWidth={4} />` из любого набора иконок.
 
-## Хуки
-
-## `useCheckboxCardContext`
-
-Продвинутый хук для собственных обёрток контрола карточки, которым нужны размер или вариант: возвращает `{ size, variant }` корня.
-
 ## Типы
 
 | Тип | Определение | Примечания |
@@ -104,7 +98,7 @@
 
 - Отмеченное состояние живёт на `CheckboxCardControlInput`, как у нативного чекбокса: неконтролируемое через `defaultChecked`, контролируемое через `checked` и `onChange`.
 - `indeterminate` на `CheckboxCardControlInput` — визуальное и семантическое смешанное состояние поверх поведения чекбокса.
-- Вариант и размер передаются через контекст карточки-чекбокса.
+- У корня есть `data-size` и `data-variant`. `CheckboxCardTitle` и `CheckboxCardDescription` наследуют размер текста через пользовательские свойства; чекбокс `CheckboxCardControl` наследует `--checkbox-size` и цвета `--checkbox-checked-*`. Размеры карточки `sm` и `md` дают ему размер чекбокса `md`, а `lg` — `lg`. `size` или `variant` на `CheckboxCardControl` важнее карточки.
 
 ## Заметки по интеграции
 

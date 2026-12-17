@@ -43,14 +43,14 @@ export const SegmentedControlItem: FC<SegmentedControlItemProps> = ({
   ref,
   ...props
 }) => {
-  const { size: _size, variant: _variant, disabled: _disabled } = useSegmentedControlInternalContext()
+  const { disabled: _disabled } = useSegmentedControlInternalContext()
   const itemDisabled = disabled ?? _disabled
 
   return (
     <SegmentedControlItemProvider value={value} disabled={itemDisabled}>
       <label
-        data-size={size ?? _size}
-        data-variant={variant ?? _variant}
+        data-size={size}
+        data-variant={variant}
         className={csx(style.item, className)}
         ref={ref}
         {...props}

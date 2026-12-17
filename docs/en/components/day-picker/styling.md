@@ -16,6 +16,8 @@ Theme-level color and surface behavior should come from [Themes](../../styling/t
 
 The root is primarily behavioral, not visual. It coordinates date math, selection mode, and visible period.
 
+The root has `data-size` and `data-variant`. For each size it sets `--grid-item-size`, `--grid-item-font-size` and `--grid-item-line-height`, and for each variant `--grid-item-selected-color` and `--grid-item-selected-background-color` with its `-hover` and `-active`; the items inherit them unless they set their own `size` or `variant`.
+
 ### Layout / Scroller Content
 
 Visual layout comes from composed grid and scroller parts rather than a dedicated root style module.

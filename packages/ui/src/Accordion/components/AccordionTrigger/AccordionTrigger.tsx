@@ -3,7 +3,6 @@ import { FC, PropsWithChildren } from 'react';
 import { csx } from '@vega-ui/utils';
 import style from './style.module.css';
 import { CollapsibleTrigger, CollapsibleTriggerProps } from '../../../Collapsible';
-import { useAccordionItemContext } from '../../contexts';
 
 export type AccordionTriggerProps = CollapsibleTriggerProps
 
@@ -18,10 +17,8 @@ export const AccordionTrigger: FC<PropsWithChildren<AccordionTriggerProps>> = ({
   ref,
   ...props
 }) => {
-  const { size } = useAccordionItemContext()
-
   return (
-    <CollapsibleTrigger ref={ref} className={csx(style.triggerButton, className)} data-size={size} {...props}>
+    <CollapsibleTrigger ref={ref} className={csx(style.triggerButton, className)} {...props}>
       {children}
     </CollapsibleTrigger>
   )

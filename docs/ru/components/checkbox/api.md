@@ -6,8 +6,8 @@
 <!-- AUTO-GENERATED:ROOT_API:start -->
 | Проп | Тип | По умолчанию | Обязательный | Описание |
 | --- | --- | --- | --- | --- |
-| `variant` | `CheckboxVariant` | `'primary'` | Нет | Визуальный вариант чекбокса для переключения темы или контекста. |
-| `size` | `CheckboxSize` | `'md'` | Нет | Размер чекбокса и его визуального маркера. |
+| `variant` | `CheckboxVariant` | — | Нет | Визуальный вариант чекбокса для переключения темы или контекста. Без него чекбокс берёт наследуемые цвета `--checkbox-checked-*` из `CheckboxCard`, а иначе цвета `primary`. |
+| `size` | `CheckboxSize` | — | Нет | Размер чекбокса и его визуального маркера. Без него чекбокс берёт наследуемый `--checkbox-size` из `CheckboxCard`, а иначе размер `md`. |
 | `ref` | `Ref<HTMLLabelElement>` | — | Нет | Ref на нативный элемент label или, с `asChild`, на дочерний элемент. |
 | `asChild` | `boolean` | — | Нет | Рендерит чекбокс как его единственный дочерний элемент вместо `<label>` — для чекбокса внутри другой метки. |
 
@@ -78,4 +78,4 @@
 
 - Состояние отметки живёт на `CheckboxInput`, как у нативного чекбокса: неконтролируемое через `defaultChecked`, контролируемое через `checked` и `onChange`.
 - `indeterminate` на `CheckboxInput` задаёт нативное свойство `indeterminate`. Обычно это визуальное состояние частичного выбора.
-- `Checkbox` отвечает только за `size` и `variant`; `useCheckboxContext` передаёт их собственным частям.
+- `Checkbox` отвечает только за `size` и `variant` и отражает их в `data-size` и `data-variant`, когда они переданы; части наследуют размер через `--checkbox-size`. Без них чекбокс следует окружающему `CheckboxCard` через `--checkbox-size` и цвета `--checkbox-checked-*`, а иначе он `md` и `primary`.

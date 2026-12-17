@@ -5,7 +5,10 @@
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
+    padding-inline: var(--input-padding-inline, var(--spacing-12));
     font-family: var(--font-family);
+    font-size: var(--input-font-size, var(--control-md-font-size));
+    line-height: var(--input-line-height, var(--control-md-line-height));
     color: var(--text-color);
 }
 
@@ -16,22 +19,4 @@
 .value:where([data-disabled]) {
     cursor: not-allowed;
     opacity: var(--disabled-opacity);
-}
-
-.value:where([data-size='sm']) {
-    padding-inline: var(--spacing-8);
-    font-size: var(--control-sm-font-size);
-    line-height: var(--control-sm-line-height);
-}
-
-.value:where([data-size='md']) {
-    padding-inline: var(--spacing-12);
-    font-size: var(--control-md-font-size);
-    line-height: var(--control-md-line-height);
-}
-
-.value:where([data-size='lg']) {
-    padding-inline: var(--spacing-14);
-    font-size: var(--control-lg-font-size);
-    line-height: var(--control-lg-line-height);
 }

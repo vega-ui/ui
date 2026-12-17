@@ -3,3 +3,10 @@
     color: var(--label-tertiary);
     max-inline-size: 350px;
 }
+
+.description:where(:not([data-text-style])) {
+    font-size: var(--checkbox-card-description-font-size);
+    line-height: var(--checkbox-card-description-line-height);
+    font-weight: var(--checkbox-card-description-font-weight);
+    letter-spacing: var(--checkbox-card-description-letter-spacing);
+}

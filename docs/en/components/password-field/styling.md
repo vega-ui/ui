@@ -8,7 +8,7 @@
 
 | Variable | Used By | Purpose |
 | --- | --- | --- |
-| `--input-size` | toggle button | keeps the toggle square with the field height |
+| `--button-size` | toggle button | the field height, set by the `TextField` root; keeps the toggle square |
 | `--text-color` | toggle button | color of the icons inside |
 | `--fills-quaternary-strong` | toggle button | hover surface |
 | `--fills-quaternary-stronger` | toggle button | active surface |
@@ -27,7 +27,7 @@ The root inherits the same wrapper contract as `TextField`.
 
 ### Toggle Button
 
-`PasswordFieldToggle` maps `--button-size` to `--input-size` and uses transparent background until hover or active state.
+`PasswordFieldToggle` takes the height, font size, line height and padding of the field from the inherited `--button-size`, `--button-font-size`, `--button-line-height` and `--button-padding-inline` that the `TextField` root sets, or of its own `size`, and uses transparent background until hover or active state.
 
 ## State And Variant Interaction
 

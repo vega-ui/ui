@@ -5,7 +5,6 @@ import { csx } from '@vega-ui/utils';
 import { WheelPickerProvider } from './contexts';
 import style from './style.module.css';
 import { WheelPickerSize } from './types';
-import { useTextFieldContext } from '../TextField/contexts';
 
 export interface WheelPickerProps extends HTMLAttributes<HTMLDivElement> {
   /**
@@ -29,14 +28,12 @@ export interface WheelPickerProps extends HTMLAttributes<HTMLDivElement> {
 
 /** WheelPicker lays out columns of options that turn like wheels around one selection band, for a time, a duration or a value with its unit. Name it with aria-label or aria-labelledby, and each column too */
 export const WheelPicker: FC<WheelPickerProps> = ({ rows = 5, size, className, style: inline, children, ref, ...props }) => {
-  const field = useTextFieldContext()
-
   return (
     <WheelPickerProvider rows={rows}>
       <div
         ref={ref}
         role='group'
-        data-size={size ?? field.size ?? 'md'}
+        data-size={size}
         className={csx(style.picker, className)}
         style={{ '--wheel-picker-rows': rows, ...inline } as CSSProperties}
         {...props}

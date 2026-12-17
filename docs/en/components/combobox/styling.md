@@ -9,6 +9,7 @@
 | Variable | Used By | Purpose |
 | --- | --- | --- |
 | `--combobox-size` | root, `ComboboxListbox` | Base for the list radius, set by `size` |
+| `--option-size`, `--option-font-size`, `--option-line-height` | root, `ListboxOption` | Option height and text size, set by `size` |
 | `--combobox-br-ratio` | root, `ComboboxListbox` | Shared radius ratio, `--br-ratio` by default |
 | `--combobox-listbox-br-ratio` | `ComboboxListbox` | List-specific radius ratio override |
 | `--combobox-icon-color` | `ComboboxIcon` | Icon color, `--label-tertiary` by default |
@@ -33,7 +34,7 @@ Defined in `packages/ui/src/Combobox/style.module.css`. `size` maps `--combobox-
 - `md`: `var(--control-md-size)`, the default
 - `lg`: `var(--control-lg-size)`
 
-The same `size` sets the height of every `ListboxOption`. The field height comes from `size` on `TextField`, so set both to the same token.
+The same `size` declares `--option-size`, `--option-font-size` and `--option-line-height` on the root, and every `ListboxOption` without its own `size` inherits them. The field height comes from `size` on `TextField`, so set both to the same token.
 
 ### ComboboxListbox
 
@@ -41,15 +42,15 @@ The list is positioned under the root with CSS anchor positioning and flips abov
 
 ### ComboboxTrigger
 
-A `Button` as tall as the field (`--button-size: var(--input-size)`), and as wide with `square`, transparent, in the text color, with the quaternary fills on hover and press.
+A `Button` as tall as the field, and as wide with `square`, with the height, font size, line height and padding of the field from the `--button-size`, `--button-font-size`, `--button-line-height` and `--button-padding-inline` that the `TextField` root sets, or of its own `size`, transparent, in the text color, with the quaternary fills on hover and press.
 
 ### ComboboxIcon
 
-The icon takes its size from the `TextField` size: `xs` for `sm` fields, `sm` for `md`, `md` for `lg`. Its color is `var(--combobox-icon-color, var(--label-tertiary))`, and it turns upside down while the list is shown.
+Without its own `size`, the icon takes `--input-icon-size` from the `TextField`: `14px` for `sm` fields, `16px` for `md`, `18px` for `lg`, and `16px` outside a field. Its color is `var(--combobox-icon-color, var(--label-tertiary))`, and it turns upside down while the list is shown.
 
 ### ListboxOption
 
-Rows define all `--option-*` variables on themselves, so values set on the root or the list do not reach them. Override them with a selector that targets the rows, or with `style` on each option. Rows with two lines of content need `height: 'auto'`.
+Rows inherit `--option-size`, `--option-font-size` and `--option-line-height` from the root, and `size` on an option overrides them. The colors and `--option-br-ratio` are defined on the rows themselves, so values set on the root or the list do not reach them; override them with a selector that targets the rows, or with `style` on each option. Rows with two lines of content need `height: 'auto'`.
 
 ## State And Variant Interaction
 

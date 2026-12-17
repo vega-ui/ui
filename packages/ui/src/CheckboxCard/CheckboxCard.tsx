@@ -1,9 +1,7 @@
-'use client';
 import { FC } from 'react';
 import { Card, CardProps } from '../Card';
 import { csx } from '@vega-ui/utils';
 import style from './style.module.css'
-import { CheckboxCardProvider } from './contexts';
 import { CheckboxCardOrientation, CheckboxVariant } from './types';
 
 export interface CheckboxCardProps extends Omit<CardProps, 'appearance'> {
@@ -29,17 +27,15 @@ export const CheckboxCard: FC<CheckboxCardProps> = ({
   ...props
 }) => {
   return (
-    <CheckboxCardProvider variant={variant} size={size}>
-      <Card
-        data-orientation={orientation}
-        data-variant={variant}
-        className={csx(className, style.checkboxCard)}
-        size={size}
-        asChild
-        {...props}
-      >
-        <label>{children}</label>
-      </Card>
-    </CheckboxCardProvider>
+    <Card
+      data-orientation={orientation}
+      data-variant={variant}
+      className={csx(className, style.checkboxCard)}
+      size={size}
+      asChild
+      {...props}
+    >
+      <label>{children}</label>
+    </Card>
   )
 }

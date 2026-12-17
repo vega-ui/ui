@@ -318,16 +318,12 @@ describe('DateTimeField', () => {
   });
   
   describe('Edge Cases', () => {
-    it('sizes the calendar and the time wheels by the field', async () => {
+    it('sizes the calendar by the field', async () => {
       const view = render(<DateTimeFieldTest size='lg' defaultValue='2026-01-15T12:30' />);
 
       getTrigger(view).focus();
       await userEvent.keyboard('{Enter}');
       await expect.element(getCalendar(view).querySelector<HTMLElement>('[data-size]')).toHaveAttribute('data-size', 'lg');
-
-      view.getByRole('button', { name: 'Time 12:30' }).focus();
-      await userEvent.keyboard('{Enter}');
-      await expect.element(view.getByRole('group', { name: 'Time' })).toHaveAttribute('data-size', 'lg');
     });
 
     describe('typing', () => {

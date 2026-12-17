@@ -1,9 +1,6 @@
-'use client';
-
 import { FC } from 'react';
 import { csx } from '@vega-ui/utils';
 import { Avatar, AvatarProps } from '../../../Avatar';
-import { useAvatarStackContext } from '../../contexts';
 import style from './style.module.css'
 
 export type AvatarStackItemProps = AvatarProps
@@ -15,7 +12,5 @@ export const AvatarStackItem: FC<AvatarStackItemProps> = ({
   className,
   ...props
 }) => {
-  const { size, variant } = useAvatarStackContext()
-
-  return <Avatar className={csx(style.avatar, className)} size={size} variant={variant} {...props} />
+  return <Avatar className={csx(style.avatar, className)} {...props} />
 }

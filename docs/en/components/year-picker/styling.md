@@ -16,6 +16,8 @@ Theme semantics should come from [Themes](../../styling/themes.md) and [CSS Vari
 
 The root is primarily behavioral and context-driven. It owns visible year range and selection state.
 
+The root has `data-size` and `data-variant`. For each size it sets `--grid-item-size`, `--grid-item-font-size` and `--grid-item-line-height`, and for each variant `--grid-item-selected-color` and `--grid-item-selected-background-color` with its `-hover` and `-active`; the items inherit them unless they set their own `size` or `variant`.
+
 ### Layout / Scroller Content
 
 Grid and scroller presentation come from the composed row, item, and scroller parts rather than a dedicated root style module.

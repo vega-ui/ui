@@ -147,7 +147,6 @@ export const NumberField: FC<NumberFieldProps> = ({
   return (
     <NumberFieldProvider
       handle={handle}
-      size={size}
       isMax={isMax}
       isMin={isMin}
       max={max}

@@ -1,6 +1,5 @@
 import { FC, InputHTMLAttributes, Ref } from 'react';
 import { VisuallyHidden } from '../../../VisuallyHidden';
-import { useSwitchContext } from '../../contexts';
 
 export interface SwitchInputProps extends InputHTMLAttributes<HTMLInputElement> {
   /**
@@ -22,15 +21,12 @@ export interface SwitchInputProps extends InputHTMLAttributes<HTMLInputElement> 
  * - Separates visual presentation (custom switch UI) from semantics
  */
 export const SwitchInput: FC<SwitchInputProps> = ({ ref, ...props }) => {
-  const { size } = useSwitchContext()
-  
   return (
     <VisuallyHidden asChild>
       <input
         ref={ref}
         role='switch'
         type='checkbox'
-        data-size={size}
         {...props}
       />
     </VisuallyHidden>

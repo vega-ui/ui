@@ -1,7 +1,6 @@
 'use client';
 
 import { FC, HTMLAttributes, Ref } from 'react';
-import { PaginationProvider } from './contexts';
 import style from './style.module.css'
 import { csx } from '@vega-ui/utils';
 import { PaginationSize, PaginationVariant } from './types';
@@ -32,10 +31,8 @@ export const Pagination: FC<PaginationProps> = ({
   ...props
 }) => {
   return (
-    <PaginationProvider variant={variant} size={size}>
-      <nav className={csx(style.pagination, className)} data-size={size} data-variant={variant} {...props}>
-        {children}
-      </nav>
-    </PaginationProvider>
+    <nav className={csx(style.pagination, className)} data-size={size} data-variant={variant} {...props}>
+      {children}
+    </nav>
   )
 }

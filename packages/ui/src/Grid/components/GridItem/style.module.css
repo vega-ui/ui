@@ -1,5 +1,4 @@
 .item {
-    --grid-item-size: var(--control-sm-size);
     --grid-item-br-ratio: var(--br-ratio);
 
     --grid-item-color: var(--text-color);
@@ -7,47 +6,42 @@
     --grid-item-background-color-hover: var(--fills-quaternary-strong);
     --grid-item-background-color-active: var(--fills-quaternary-stronger);
 
-    --grid-item-selected-color: var(--text-color-inverse);
-    --grid-item-selected-background-color: transparent;
-    --grid-item-selected-background-color-hover: transparent;
-    --grid-item-selected-background-color-active: transparent;
-
     --grid-item-range-background-color: var(--fills-tertiary);
     --grid-item-range-background-color-hover: var(--fills-tertiary-strong);
     --grid-item-range-background-color-active: var(--fills-tertiary-stronger);
 
     position: relative;
-    font-size: var(--control-md-font-size);
-    line-height: var(--control-md-line-height);
+    font-size: var(--grid-item-font-size, var(--control-md-font-size));
+    line-height: var(--grid-item-line-height, var(--control-md-line-height));
     font-family: var(--font-family);
     color: var(--grid-item-color);
     background-color: var(--grid-item-background-color);
     box-sizing: border-box;
-    block-size: var(--grid-item-size);
-    min-inline-size: var(--grid-item-size);
+    block-size: var(--grid-item-size, var(--control-md-size));
+    min-inline-size: var(--grid-item-size, var(--control-md-size));
     padding-inline: var(--spacing-3);
     cursor: pointer;
-    border-radius: calc(var(--grid-item-size) * var(--grid-item-br-ratio));
+    border-radius: calc(var(--grid-item-size, var(--control-md-size)) * var(--grid-item-br-ratio));
 }
 
 /* sizes */
 
 .item:where([data-size='sm']) {
     --grid-item-size: var(--control-sm-size);
-    font-size: var(--control-sm-font-size);
-    line-height: var(--control-sm-line-height);
+    --grid-item-font-size: var(--control-sm-font-size);
+    --grid-item-line-height: var(--control-sm-line-height);
 }
 
 .item:where([data-size='md']) {
     --grid-item-size: var(--control-md-size);
-    font-size: var(--control-md-font-size);
-    line-height: var(--control-md-line-height);
+    --grid-item-font-size: var(--control-md-font-size);
+    --grid-item-line-height: var(--control-md-line-height);
 }
 
 .item:where([data-size='lg']) {
     --grid-item-size: var(--control-lg-size);
-    font-size: var(--control-lg-font-size);
-    line-height: var(--control-lg-line-height);
+    --grid-item-font-size: var(--control-lg-font-size);
+    --grid-item-line-height: var(--control-lg-line-height);
 }
 
 /* variants */
@@ -69,10 +63,10 @@
 /* selected */
 
 .item[aria-selected='true']:not([data-range='between']) {
-    --grid-item-color: var(--grid-item-selected-color);
-    --grid-item-background-color: var(--grid-item-selected-background-color);
-    --grid-item-background-color-hover: var(--grid-item-selected-background-color-hover);
-    --grid-item-background-color-active: var(--grid-item-selected-background-color-active);
+    --grid-item-color: var(--grid-item-selected-color, var(--text-color-inverse));
+    --grid-item-background-color: var(--grid-item-selected-background-color, var(--color-secondary-500));
+    --grid-item-background-color-hover: var(--grid-item-selected-background-color-hover, var(--color-secondary-600));
+    --grid-item-background-color-active: var(--grid-item-selected-background-color-active, var(--color-secondary-700));
 }
 
 /* range between */

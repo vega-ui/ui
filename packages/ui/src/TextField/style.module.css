@@ -2,6 +2,11 @@
     --input-size: 0;
     --input-br-ratio: var(--br-ratio);
 
+    --button-size: var(--input-size);
+    --button-padding-inline: var(--input-padding-inline);
+    --button-font-size: var(--input-font-size);
+    --button-line-height: var(--input-line-height);
+
     display: flex;
     align-items: center;
     position: relative;
@@ -17,14 +22,26 @@
 
 .field:where([data-size='sm']) {
     --input-size: var(--control-sm-size);
+    --input-padding-inline: var(--spacing-8);
+    --input-font-size: var(--control-sm-font-size);
+    --input-line-height: var(--control-sm-line-height);
+    --input-icon-size: 14px;
 }
 
 .field:where([data-size='md']) {
     --input-size: var(--control-md-size);
+    --input-padding-inline: var(--spacing-12);
+    --input-font-size: var(--control-md-font-size);
+    --input-line-height: var(--control-md-line-height);
+    --input-icon-size: 16px;
 }
 
 .field:where([data-size='lg']) {
     --input-size: var(--control-lg-size);
+    --input-padding-inline: var(--spacing-14);
+    --input-font-size: var(--control-lg-font-size);
+    --input-line-height: var(--control-lg-line-height);
+    --input-icon-size: 18px;
 }
 
 /* textField/hover */

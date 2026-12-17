@@ -3,13 +3,11 @@
 import { createContext } from '../../../internals/context';
 import { createHandle, WidgetHandle } from '../../../internals/widget';
 import { ToggleGroupItemData, toggleGroupShape, toggleGroupWidget } from '@vega-ui/widgets/toggle-group';
-import { ButtonSize } from '../../../Button';
 
 export type ToggleGroupHandle = WidgetHandle<typeof toggleGroupShape, ToggleGroupItemData>
 
 export interface ToggleGroupContextState {
   handle: ToggleGroupHandle
-  size?: ButtonSize
   disabled?: boolean
 }
 

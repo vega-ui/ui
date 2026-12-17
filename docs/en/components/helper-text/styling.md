@@ -10,18 +10,19 @@
 | --- | --- | --- |
 | `--label-tertiary` | root default | neutral helper-copy color |
 | `--color-error` | root error state | validation/adverse tone |
+| `--text-caption-*`, `--text-body-sm-*`, `--text-body-*` | root, by `data-size` | values of the text styles |
 
 ## Part-Level Variables
 
 ### Root
 
-The root sets `display: inline-block` and changes color based on `data-invalid`.
+The root sets `display: inline-block`, reflects `size` as `data-size` and changes color based on `data-invalid`.
 
 ## State And Variant Interaction
 
 - default state uses `--label-tertiary`
 - `invalid` uses `--color-error`
-- font size comes from the text style its `size` picks: `caption`, `body-sm` or `body`
+- font size, line height, weight and letter spacing come from the tokens of the text style its `size` picks: `caption`, `body-sm` or `body`, in a zero-specificity rule that any class overrides
 
 ## Examples
 

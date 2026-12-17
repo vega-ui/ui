@@ -21,7 +21,7 @@
 
 ### Семейство select
 
-Выбор страны собирается из обычных частей [Select](../select/styling.md), поэтому `SelectCombobox`, `SelectListbox` и `SelectOption` стилизуются так же, как в `Select`. `PhoneFieldSelect` задаёт `--select-combobox-gap: var(--spacing-6)`, чтобы код стоял близко к иконке на любом размере. Если в опции рядом с флагом или названием стоит телефонный код, задайте отступы сами, например `style={{ justifyContent: 'space-between', gap: 'var(--spacing-6)' }}` на `SelectOption`.
+Выбор страны собирается из обычных частей [Select](../select/styling.md), поэтому `SelectCombobox`, `SelectListbox` и `SelectOption` стилизуются так же, как в `Select`. `PhoneFieldSelect` задаёт `--select-combobox-gap: var(--spacing-6)`, чтобы код стоял близко к иконке на любом размере. Без собственного `size` он следует за полем: задаёт `--select-size`, `--select-font-size`, `--select-line-height`, `--select-icon-size` и размерные переменные `--option-*` из переменных `--input-*` поля, а `size` на `PhoneFieldSelect` их переопределяет. Если в опции рядом с флагом или названием стоит телефонный код, задайте отступы сами, например `style={{ justifyContent: 'space-between', gap: 'var(--spacing-6)' }}` на `SelectOption`.
 
 ## Взаимодействие состояний и вариантов
 

@@ -20,7 +20,7 @@ export const PinFieldSlot: FC<PinFieldSlotProps> = ({
   onPointerDown: _onPointerDown,
   ...props
 }) => {
-  const { handle, placeholder, size } = usePinFieldInternalContext()
+  const { handle, placeholder } = usePinFieldInternalContext()
   const attrs = useOutput(handle, slotPart, index)
   const glyph = useSnapshot(handle, (state) => slotGlyphOf(state, index))
 
@@ -33,7 +33,6 @@ export const PinFieldSlot: FC<PinFieldSlotProps> = ({
 
   return (
     <div
-      data-size={size}
       className={csx(style.slot, className)}
       onPointerDown={onPointerDown}
       {...handle.merge(attrs, props)}

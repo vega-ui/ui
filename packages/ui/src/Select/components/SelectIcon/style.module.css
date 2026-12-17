@@ -1,3 +1,7 @@
+.icon:where(:not([data-size])) {
+    --icon-size: var(--select-icon-size, 16px);
+}
+
 .icon {
     color: var(--select-icon-color, var(--label-tertiary));
     transition: transform var(--transition-fast-state-delay) ease-in-out;

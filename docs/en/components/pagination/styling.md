@@ -2,7 +2,7 @@
 
 ## Overview
 
-`PaginationLink` takes its look from `Button`, with `size` and `variant` from `Pagination`. The pagination-specific layer controls the row layout and the square shape of the links.
+`PaginationLink` takes its look from `Button`, with `size` and `variant` inherited from `Pagination` through custom properties. The pagination-specific layer controls the row layout and the square shape of the links.
 
 ## Public CSS Variables
 
@@ -11,6 +11,8 @@
 | `--pagination-item-size` | `Pagination`, `PaginationItem` | the side of a link for the `size` of `Pagination`, and the minimum width of every item |
 | `--pagination-font-size` | `Pagination`, `PaginationItem` | the font size of a link for the `size` of `Pagination` |
 | `--pagination-color` | `Pagination`, `PaginationItem` | the text color of a link for the `variant` of `Pagination` |
+| `--button-size`, `--button-padding-inline`, `--button-font-size`, `--button-line-height` | `Pagination`, `PaginationLink` | the size properties of [Button](../button/styling.md) for the `size` of `Pagination` |
+| `--button-fill-color`, `--button-fill-background-color`, `--button-accent-color`, `--button-outline-border-color`, `--button-ghost-background-color`, `--button-tint-background-color` and their states | `Pagination`, `PaginationLink` | the variant properties of [ButtonBase](../button-base/styling.md) for the `variant` of `Pagination` |
 | `--spacing-2` | `PaginationList` | gap between items |
 | `--padding-inline` | `PaginationLink` | set to `0` so the box is square |
 | `--icon-size` | `PaginationLink` | icon size, a third of the button height |
@@ -19,7 +21,7 @@
 
 ### `Pagination`
 
-The `<nav>` styles nothing itself. For its `size` and `variant`, through `data-size` and `data-variant`, it sets `--pagination-item-size`, `--pagination-font-size` and `--pagination-color` to the side, font size and color of a link, so content placed next to the list keeps its own look. Put layout styles on it when it holds more than the list, for example a status `Text` next to `PaginationList`.
+The `<nav>` styles nothing itself. For its `size` and `variant`, through `data-size` and `data-variant`, it sets `--pagination-item-size`, `--pagination-font-size` and `--pagination-color` to the side, font size and color of a link, so content placed next to the list keeps its own look. It also sets the size and variant properties of `Button` and `ButtonBase`, which the links inherit. Put layout styles on it when it holds more than the list, for example a status `Text` next to `PaginationList`.
 
 ### `PaginationList`
 
@@ -35,7 +37,7 @@ A square `Button` with the `transparent` appearance, and `fill` when `current`; 
 
 ## State And Variant Interaction
 
-- `size` and `variant` flow from `Pagination` into every `PaginationLink`, which can override them
+- `size` and `variant` flow from `Pagination` into every `PaginationLink` through the inherited properties; a link with its own `size` or `variant` has its own `data-size` or `data-variant` and overrides them
 - the current page changes the link appearance to `fill`
 - the ellipsis stays visually passive; a status text is your own `Text`, styled by you
 

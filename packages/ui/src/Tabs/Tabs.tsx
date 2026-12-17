@@ -74,8 +74,8 @@ export const Tabs: FC<TabsProps> = ({
   }))
 
   return (
-    <TabsProvider handle={handle} size={size}>
-      <div data-orientation={orientation} data-variant={variant} className={csx(style.tabs, className)} {...props}>
+    <TabsProvider handle={handle}>
+      <div data-orientation={orientation} data-size={size} data-variant={variant} className={csx(style.tabs, className)} {...props}>
         {children}
       </div>
     </TabsProvider>

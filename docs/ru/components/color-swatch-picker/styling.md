@@ -10,14 +10,14 @@
 | --- | --- | --- |
 | `--color-swatch-br-ratio` | `ColorSwatchPickerItem` | Скругление углов как доля размера образца: радиус равен размеру, умноженному на коэффициент. `1`, по умолчанию, рисует круг; `0.25` — скруглённый квадрат. Задайте на корне, чтобы изменить все образцы. |
 | `--color-swatch-color` | `ColorSwatchPickerItem` | Цвет образца, задаётся из его `value`. |
-| `--color-swatch-size` | `ColorSwatchPickerItem` | Ширина и высота образца, задаётся из `size`. |
+| `--color-swatch-size` | `ColorSwatchPickerItem` | Ширина и высота образца, задаётся на корне из его `size`. |
 | `--color-swatch-checker` | `ColorSwatchPickerItem` | Цвет шахматной подложки под полупрозрачным цветом. |
 | `--color-swatch-ring` | `ColorSwatchPickerItem` | Цвет кольца отмеченного образца: цвет образца, `--label-tertiary` у образца «без цвета», а при ошибке — цвет ошибки. |
 
 ## Переменные частей
 
-- `ColorSwatchPicker`: `display: flex`, `flex-wrap: wrap` и `gap` в `--spacing-6`; задайте свой `gap` или сетку через `className` или `style`.
-- `ColorSwatchPickerItem`: переменные выше и `data-size` для размера; размеры образцов: `xs` 20px, `sm` 24px, `md` 32px, `lg` 40px и `xl` 48px.
+- `ColorSwatchPicker`: `display: flex`, `flex-wrap: wrap` и `gap` в `--spacing-6`; задайте свой `gap` или сетку через `className` или `style`. У него есть `data-size`, и он задаёт для него `--color-swatch-size`; размеры образцов: `xs` 20px, `sm` 24px, `md` 32px, `lg` 40px и `xl` 48px.
+- `ColorSwatchPickerItem`: переменные выше; `--color-swatch-size` он наследует от корня.
 
 ## Взаимодействие состояний и вариантов
 

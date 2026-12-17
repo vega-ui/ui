@@ -34,7 +34,7 @@ Also accepts all `<input>` attributes.
 
 ## State Model
 
-- `TextField` exposes size through context.
+- `TextField` has `data-size`; the parts inside inherit the size through the `--input-*` custom properties.
 - The error look follows `aria-invalid='true'` or `:user-invalid` on `TextFieldInput`.
 - Real input state is managed on `TextFieldInput`.
 - Controlled and uncontrolled behavior follow native input rules on the child input.

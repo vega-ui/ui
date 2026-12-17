@@ -19,6 +19,19 @@
 | `--button-border-color-active` | цвет рамки при нажатии |
 | `--button-chroma-ratio` | Насыщенность, добавляемая к акцентному цвету в тонированных фонах. |
 
+### Свойства варианта
+
+Каждое правило `[data-variant]` задаёт эти свойства, а правила `appearance` собирают из них цвета `--button-*` выше. У кнопки без `variant` нет `data-variant`, и она наследует их от группы вокруг, например `Pagination` или `Calendar`, а вне группы берёт значения `primary`.
+
+| Переменная | Где используется |
+| --- | --- |
+| `--button-fill-color` | текст `fill` |
+| `--button-fill-background-color`, `-hover`, `-active` | фон `fill` |
+| `--button-accent-color`, `-hover`, `-active` | текст `outline`, `ghost` и `transparent` |
+| `--button-outline-border-color`, `-hover`, `-active` | рамка `outline` |
+| `--button-ghost-background-color`, `-hover`, `-active` | фон `ghost` |
+| `--button-tint-background-color-hover`, `-active` | фон `outline` и `transparent` при наведении и нажатии |
+
 ## Переменные частей
 
 ### Корень
@@ -31,7 +44,7 @@
 
 ## Взаимодействие состояний и вариантов
 
-- `data-variant='primary' | 'secondary'` переключает цветовое семейство.
+- `data-variant='primary' | 'secondary' | 'neutral'` переключает цветовое семейство. Без `variant` атрибута `data-variant` нет, и кнопка следует варианту группы вокруг, а вне группы — `primary`; явный `variant` важнее.
 - `data-appearance='fill' | 'outline' | 'ghost' | 'transparent'` переключает структурное оформление.
 - Отключённое состояние сохраняет вид своего варианта и оформления и приглушается через `opacity: var(--disabled-opacity)`; цвета наведения и нажатия не применяются.
 - Фокус использует `--focus-color`.

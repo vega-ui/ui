@@ -115,7 +115,7 @@ export default function Recipe() {
 
 ## Required Parts
 
-- `AvatarStack`: root layout and shared size/variant context
+- `AvatarStack`: root layout and shared size and variant
 - `AvatarStackItem`: one stacked avatar item
 
 ## Optional Parts

@@ -175,7 +175,6 @@ describe('PageControl', () => {
       );
 
       await expect.element(getTab(r, 0)).toHaveAttribute('data-size', 'lg');
-      await expect.element(getTab(r, 1)).toHaveAttribute('data-size', 'sm');
     });
 
     it('still ends the progress when the user prefers reduced motion', async () => {

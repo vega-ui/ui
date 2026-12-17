@@ -8,7 +8,7 @@
 
 ### `Switch`
 
-Required. Owns size and variant context for the switch.
+Required. Owns `size` and `variant` as `data-size` and `data-variant`.
 
 ### `SwitchIndicator`
 

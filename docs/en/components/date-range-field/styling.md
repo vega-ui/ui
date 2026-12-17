@@ -9,6 +9,7 @@
 | Variable | Used By | Purpose |
 | --- | --- | --- |
 | `--button-size` | `DateRangeFieldTrigger` | Keeps the trigger aligned with input height. |
+| `--button-padding-inline`, `--button-font-size`, `--button-line-height` | `DateRangeFieldTrigger` | Padding, font size and line height of the field size; the `TextField` root sets them with `--button-size`, and a `size` on the trigger sets its own. |
 | `--button-color` | `DateRangeFieldTrigger` | Trigger icon color. |
 | `--button-background-color-hover` | `DateRangeFieldTrigger` | Hover background for the trigger. |
 | `--button-color-hover` | `DateRangeFieldTrigger` | Trigger icon color on hover. |

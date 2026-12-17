@@ -2,17 +2,18 @@ import { FC, LabelHTMLAttributes, Ref } from 'react';
 import style from './style.module.css'
 import { csx } from '@vega-ui/utils';
 import { CheckboxSize, CheckboxVariant } from './types';
-import { CheckboxProvider } from './contexts';
 import { Slot } from '../Slot';
 
 export interface CheckboxProps extends LabelHTMLAttributes<HTMLLabelElement> {
   /**
    * Visual variant of the checkbox, for theme or context switching.
+   * Without it, the checkbox takes the inherited `--checkbox-checked-*` colors of a `CheckboxCard`, and the `primary` colors otherwise.
    */
   variant?: CheckboxVariant
 
   /**
    * Size of the checkbox input and its visual marker.
+   * Without it, the checkbox takes the inherited `--checkbox-size` of a `CheckboxCard`, and the `md` size otherwise.
    */
   size?: CheckboxSize
 
@@ -31,8 +32,8 @@ export interface CheckboxProps extends LabelHTMLAttributes<HTMLLabelElement> {
 export const Checkbox: FC<CheckboxProps> = ({
   ref,
   asChild,
-  variant = 'primary',
-  size = 'md',
+  variant,
+  size,
   className,
   children,
  ...props
@@ -40,16 +41,14 @@ export const Checkbox: FC<CheckboxProps> = ({
   const Element = asChild ? Slot : 'label'
 
   return (
-    <CheckboxProvider size={size} variant={variant}>
-      <Element
-        className={csx(style.checkbox, className)}
-        data-size={size}
-        data-variant={variant}
-        ref={ref}
-        {...props}
-      >
-        {children}
-      </Element>
-    </CheckboxProvider>
+    <Element
+      className={csx(style.checkbox, className)}
+      data-size={size}
+      data-variant={variant}
+      ref={ref}
+      {...props}
+    >
+      {children}
+    </Element>
   )
 }

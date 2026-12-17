@@ -9,6 +9,9 @@
 | Переменная | Где используется | Назначение |
 | --- | --- | --- |
 | `--segmented-control-size` | `SegmentedControl` | Общая высота контрола. |
+| `--segmented-control-item-padding-inline` | `SegmentedControl` | Внутренний отступ элемента по строке; его задаёт `size` на корне. |
+| `--segmented-control-item-font-size`, `--segmented-control-item-line-height` | `SegmentedControl` | Шрифт элемента; их задаёт `size` на корне. |
+| `--segmented-control-indicator-color` | `SegmentedControl` | Цвет индикатора; его задаёт `variant` на корне. |
 | `--segmented-control-background-color` | `SegmentedControl` | Фон дорожки. |
 | `--segmented-control-br-ratio` | `SegmentedControl` | Коэффициент радиуса контрола. |
 | `--segmented-control-background-color-hover` | `SegmentedControl` | Фон элемента по умолчанию при наведении. |
@@ -27,8 +30,8 @@
 
 ## Взаимодействие состояний и вариантов
 
-- `size` меняет высоту, размер шрифта и модель внутренних отступов.
-- `variant` меняет цветовое семейство индикатора.
+- `size` ставит корню `data-size`, который задаёт высоту, размер шрифта и внутренние отступы элементов; элементы наследуют их через пользовательские свойства. `size` на элементе ставит ему `data-size` и перекрывает их.
+- `variant` ставит корню `data-variant`, который задаёт `--segmented-control-indicator-color`; индикатор его наследует.
 - Отключённое состояние влияет и на стили элементов, и на вид индикатора.
 
 ## Примеры

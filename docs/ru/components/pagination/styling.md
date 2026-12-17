@@ -2,7 +2,7 @@
 
 ## Обзор
 
-`PaginationLink` берёт оформление у `Button`, а `size` и `variant` — у `Pagination`. Слой, специфичный для пагинации, управляет раскладкой ряда и квадратной формой ссылок.
+`PaginationLink` берёт оформление у `Button`, а `size` и `variant` наследует от `Pagination` через пользовательские свойства. Слой, специфичный для пагинации, управляет раскладкой ряда и квадратной формой ссылок.
 
 ## Публичные CSS-переменные
 
@@ -11,6 +11,8 @@
 | `--pagination-item-size` | `Pagination`, `PaginationItem` | сторона ссылки для `size` у `Pagination` и минимальная ширина каждого элемента |
 | `--pagination-font-size` | `Pagination`, `PaginationItem` | размер шрифта ссылки для `size` у `Pagination` |
 | `--pagination-color` | `Pagination`, `PaginationItem` | цвет текста ссылки для `variant` у `Pagination` |
+| `--button-size`, `--button-padding-inline`, `--button-font-size`, `--button-line-height` | `Pagination`, `PaginationLink` | свойства размера [Button](../button/styling.md) для `size` у `Pagination` |
+| `--button-fill-color`, `--button-fill-background-color`, `--button-accent-color`, `--button-outline-border-color`, `--button-ghost-background-color`, `--button-tint-background-color` и их состояния | `Pagination`, `PaginationLink` | свойства варианта [ButtonBase](../button-base/styling.md) для `variant` у `Pagination` |
 | `--spacing-2` | `PaginationList` | промежуток между элементами |
 | `--padding-inline` | `PaginationLink` | равна `0`, чтобы блок был квадратным |
 | `--icon-size` | `PaginationLink` | размер иконки, треть высоты кнопки |
@@ -19,7 +21,7 @@
 
 ### `Pagination`
 
-`<nav>` сам ничего не стилизует. Для своих `size` и `variant` через `data-size` и `data-variant` он задаёт `--pagination-item-size`, `--pagination-font-size` и `--pagination-color` — сторону, размер шрифта и цвет ссылки, поэтому содержимое рядом со списком сохраняет свой вид. Задайте ему стили раскладки, если в нём есть что-то кроме списка, например `Text` со статусом рядом с `PaginationList`.
+`<nav>` сам ничего не стилизует. Для своих `size` и `variant` через `data-size` и `data-variant` он задаёт `--pagination-item-size`, `--pagination-font-size` и `--pagination-color` — сторону, размер шрифта и цвет ссылки, поэтому содержимое рядом со списком сохраняет свой вид. Ещё он задаёт свойства размера и варианта `Button` и `ButtonBase`, которые наследуют ссылки. Задайте ему стили раскладки, если в нём есть что-то кроме списка, например `Text` со статусом рядом с `PaginationList`.
 
 ### `PaginationList`
 
@@ -35,7 +37,7 @@ Flex-элемент `<li>`, который центрирует содержим
 
 ## Взаимодействие состояний и вариантов
 
-- `size` и `variant` передаются из `Pagination` в каждый `PaginationLink`, который может их переопределить
+- `size` и `variant` передаются из `Pagination` в каждый `PaginationLink` через наследуемые свойства; ссылка со своими `size` или `variant` получает свои `data-size` или `data-variant` и переопределяет их
 - текущая страница меняет оформление ссылки на `fill`
 - многоточие остаётся визуально пассивным; текст статуса — ваш собственный `Text`, и стилизуете его вы
 

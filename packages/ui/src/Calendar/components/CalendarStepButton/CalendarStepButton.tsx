@@ -12,7 +12,7 @@ export type CalendarStepButtonProps = ButtonProps & ButtonShape & {
 }
 
 export const CalendarStepButton: FC<CalendarStepButtonProps> = ({ step, ref, children, disabled, className, ...props }) => {
-  const { handle, widget, size, variant } = useCalendarInternalContext()
+  const { handle, widget } = useCalendarInternalContext()
 
   const backward = step < 0
   const attrs = useOutput(handle, backward ? widget.output.previous : widget.output.next)
@@ -23,8 +23,6 @@ export const CalendarStepButton: FC<CalendarStepButtonProps> = ({ step, ref, chi
       ref={mergedRef}
       type='button'
       appearance='ghost'
-      variant={variant satisfies ButtonProps['variant']}
-      size={size satisfies ButtonProps['size']}
       disabled={disabled || attrs.disabled}
       className={csx(style.button, backward ? style.prev : style.next, className)}
       data-visible={attrs['data-visible']}

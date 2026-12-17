@@ -110,8 +110,8 @@
 | Проп | Тип | По умолчанию | Обязательный | Описание |
 | --- | --- | --- | --- | --- |
 | `ref` | `Ref<HTMLDivElement>` | — | Нет | Ref на элемент. |
-| `size` | `GridItemSize` | `'md'` | Нет | Управляет визуальным размером элемента. |
-| `variant` | `GridItemVariant` | `'secondary'` | Нет | Цвет выбранного элемента. |
+| `size` | `GridItemSize` | — | Нет | Управляет визуальным размером элемента. Без него элемент берёт наследуемые `--grid-item-size`, `--grid-item-font-size` и `--grid-item-line-height` пикера, а иначе размер `md`. |
+| `variant` | `GridItemVariant` | — | Нет | Цвет выбранного элемента. Без него элемент берёт наследуемые цвета `--grid-item-selected-*` пикера, а иначе цвета `secondary`. |
 
 Также принимает все атрибуты `<div>`.
 <!-- AUTO-GENERATED:PART_API:GridItem:end -->

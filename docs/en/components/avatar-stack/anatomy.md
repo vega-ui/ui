@@ -2,13 +2,13 @@
 
 ## Overview
 
-`AvatarStack` shares size and variant context with a sequence of `AvatarStackItem` children. Each item is still a real `Avatar`, but the stack-specific overlap behavior comes from the item class.
+`AvatarStack` sets the size and variant of a sequence of `AvatarStackItem` children through inherited custom properties. Each item is still a real `Avatar`, but the stack-specific overlap behavior comes from the item class.
 
 ## Required Parts
 
 ### `AvatarStack`
 
-Required. Owns layout direction and shared avatar context.
+Required. Owns layout direction and the shared avatar size and variant.
 
 ### `AvatarStackItem`
 
@@ -75,7 +75,7 @@ export default function Reviewers() {
 
 ### Avatars rendered directly without `AvatarStackItem`
 
-The group loses overlap and shared context behavior.
+The group loses the overlap behavior.
 
 ### Mixed arbitrary child markup
 

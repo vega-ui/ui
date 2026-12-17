@@ -61,8 +61,8 @@ Visual control region for the checkbox affordance.
 | Prop | Type | Default | Required | Description |
 | --- | --- | --- | --- | --- |
 | `ref` | `Ref<HTMLSpanElement>` | — | No | Ref to the `<span>` that holds the checkbox inside the card's label. |
-| `size` | `CheckboxSize` | — | No | Size of the checkbox input and its visual marker. |
-| `variant` | `CheckboxVariant` | — | No | Visual variant of the checkbox, for theme or context switching. |
+| `size` | `CheckboxSize` | — | No | Size of the checkbox input and its visual marker. Without it, the checkbox takes the inherited `--checkbox-size` of a `CheckboxCard`, and the `md` size otherwise. |
+| `variant` | `CheckboxVariant` | — | No | Visual variant of the checkbox, for theme or context switching. Without it, the checkbox takes the inherited `--checkbox-checked-*` colors of a `CheckboxCard`, and the `primary` colors otherwise. |
 
 Also accepts all `<span>` attributes.
 <!-- AUTO-GENERATED:PART_API:CheckboxCardControl:end -->
@@ -84,12 +84,6 @@ Also accepts all `<input>` attributes.
 
 `CheckboxIndicator`, `CheckboxCheckedIcon` and `CheckboxIndeterminateIcon` inside `CheckboxCardControl` are the parts of [Checkbox](../checkbox/api.md), with the same props. The icon parts draw no icon of their own: pass the check mark and the minus as their children, such as `<CheckIcon strokeWidth={4} />` and `<MinusIcon strokeWidth={4} />` from any icon set.
 
-## Hooks
-
-## `useCheckboxCardContext`
-
-Advanced hook for custom card-control wrappers that need size or variant: returns `{ size, variant }` of the root.
-
 ## Types
 
 | Type | Definition | Notes |
@@ -104,7 +98,7 @@ Advanced hook for custom card-control wrappers that need size or variant: return
 
 - Checked state lives on `CheckboxCardControlInput`, like on a native checkbox: uncontrolled through `defaultChecked`, controlled through `checked` and `onChange`.
 - `indeterminate` on `CheckboxCardControlInput` is a visual and semantic mixed state on top of checkbox behavior.
-- Variant and size flow through checkbox-card context.
+- The root has `data-size` and `data-variant`. `CheckboxCardTitle` and `CheckboxCardDescription` inherit their text size through custom properties; the checkbox of `CheckboxCardControl` inherits `--checkbox-size` and the `--checkbox-checked-*` colors. The card sizes `sm` and `md` give it the checkbox size `md`, and `lg` gives it `lg`. `size` or `variant` on `CheckboxCardControl` wins over the card.
 
 ## Integration Notes
 

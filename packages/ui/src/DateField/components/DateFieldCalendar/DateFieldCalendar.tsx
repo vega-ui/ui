@@ -1,5 +1,4 @@
 import { FC } from 'react';
-import { useTextFieldContext } from '../../../TextField/contexts';
 import { useSnapshot } from '../../../internals/widget';
 import { Calendar, CalendarProps, CalendarSize } from '../../../Calendar';
 import { usePopoverInternalContext } from '../../../Popover/contexts';
@@ -30,8 +29,7 @@ export interface DateFieldCalendarProps extends Omit<CalendarProps, 'size'> {
  * A read-only field or input keeps its date.
  */
 export const DateFieldCalendar: FC<DateFieldCalendarProps> = ({ onChangeValue: _onChangeValue, ...props }) => {
-  const { size } = useTextFieldContext()
-  const { handle, max, min, calendar, locale, today, disabledDates, readOnly } = useDateFieldContext()
+  const { handle, size, max, min, calendar, locale, today, disabledDates, readOnly } = useDateFieldContext()
   const date = useSnapshot(handle, (state) => state.value)
   const popover = usePopoverInternalContext()
   const open = useSnapshot(popover.handle, (state) => state.open)

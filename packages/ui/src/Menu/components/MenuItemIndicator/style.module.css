@@ -1,3 +1,7 @@
+.indicator:where(:not([data-size])) {
+    --icon-size: var(--menu-item-indicator-size, 16px);
+}
+
 .indicator {
     color: var(--label-primary);
 }

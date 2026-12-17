@@ -9,6 +9,7 @@
 | Variable | Used By | Purpose |
 | --- | --- | --- |
 | `--button-size` | `ColorFieldTrigger` | Keeps the trigger aligned with the input height. |
+| `--button-padding-inline`, `--button-font-size`, `--button-line-height` | `ColorFieldTrigger` | Padding, font size and line height of the field size; the `TextField` root sets them with `--button-size`, and a `size` on the trigger sets its own. |
 | `--button-color` | `ColorFieldTrigger` | Trigger icon color. |
 | `--button-background-color` | `ColorFieldTrigger` | Trigger background at rest, transparent. |
 | `--button-background-color-hover` | `ColorFieldTrigger` | Hover background for the trigger. |
@@ -20,7 +21,7 @@
 
 - `ColorField`: inherits the field visuals from `TextField`.
 - `ColorFieldInput`: uses the same field surface and text treatment as other text-entry controls.
-- `ColorFieldTrigger`: a transparent secondary `Button` whose local variables reference theme tokens such as `--text-color` and `--fills-quaternary-strong`. Its size follows the `size` of the field.
+- `ColorFieldTrigger`: a transparent secondary `Button` whose local variables reference theme tokens such as `--text-color` and `--fills-quaternary-strong`. Its size follows the `size` of the field through the inherited `--input-*` properties.
 - Color parts in the popover follow their own contracts; see [ColorArea Styling](../color-area/styling.md) and [ColorSwatch](../color-swatch/index.md).
 
 ## State And Variant Interaction

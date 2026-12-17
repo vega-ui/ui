@@ -4,13 +4,11 @@ import { CalendarValue, createPeriodPicker, dayRules, PeriodShape } from '@vega-
 import { createContext } from '../../../internals/context';
 import { createHandle, useChange, useTracked, WidgetHandle } from '../../../internals/widget';
 import { CalendarSystem, gregorianCalendar } from '@vega-ui/i18n';
-import { GridItemSize, GridItemVariant, GridSelection } from '../../../Grid';
+import { GridSelection } from '../../../Grid';
 
 export interface DayPickerInternalContextData {
   handle: WidgetHandle<PeriodShape, unknown>
   calendar: CalendarSystem
-  size: GridItemSize
-  variant: GridItemVariant
   locale: string
   today?: string
   show(date: string, page: HTMLElement): void
@@ -22,8 +20,6 @@ export const [DayPickerProvider, useDayPickerInternalContext] = createContext<Da
   return {
     handle: createHandle(picker, picker.emptyOptions, { id: 'dayPicker' }),
     calendar: gregorianCalendar,
-    size: 'sm',
-    variant: 'secondary',
     locale: 'en-US',
     show() {},
   }
@@ -55,8 +51,6 @@ export interface DayPickerContextState {
   today: string | undefined
   calendar: CalendarSystem
   locale: string
-  size: GridItemSize
-  variant: GridItemVariant
   changeValue(value: CalendarValue<GridSelection>): void
   changeFocusedDate(date: string): void
 }
@@ -71,10 +65,10 @@ const tracked = {
 }
 
 export const useDayPickerContext = (): DayPickerContextState => {
-  const { handle, today, calendar, locale, size, variant } = useDayPickerInternalContext()
+  const { handle, today, calendar, locale } = useDayPickerInternalContext()
   const { month } = useDayPickerMonthContext()
   const changeValue = useChange(handle, 'value')
   const changeFocusedDate = useChange(handle, 'focusedDate')
 
-  return useTracked(handle, tracked, { month, today, calendar, locale, size, variant, changeValue, changeFocusedDate })
+  return useTracked(handle, tracked, { month, today, calendar, locale, changeValue, changeFocusedDate })
 }

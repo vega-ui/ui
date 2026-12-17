@@ -1,16 +1,23 @@
 .combobox {
     --combobox-size: 0;
     --combobox-br-ratio: var(--br-ratio);
+    --option-size: var(--combobox-size);
 }
 
 .combobox:where([data-size='sm']) {
     --combobox-size: var(--control-sm-size);
+    --option-font-size: var(--control-sm-font-size);
+    --option-line-height: var(--control-sm-line-height);
 }
 
 .combobox:where([data-size='md']) {
     --combobox-size: var(--control-md-size);
+    --option-font-size: var(--control-md-font-size);
+    --option-line-height: var(--control-md-line-height);
 }
 
 .combobox:where([data-size='lg']) {
     --combobox-size: var(--control-lg-size);
+    --option-font-size: var(--control-lg-font-size);
+    --option-line-height: var(--control-lg-line-height);
 }

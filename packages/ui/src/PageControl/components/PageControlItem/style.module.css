@@ -1,6 +1,4 @@
 .pageControlItem {
-    --page-control-item-size: 8px;
-
     --page-item-background-color: oklch(from var(--label-primary) l c h / 0.3);
     --page-item-background-color-hover: oklch(from var(--label-primary) l c h / 0.5);
     --page-item-background-color-active: oklch(from var(--label-primary) l c h / 0.7);

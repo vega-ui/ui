@@ -1,5 +1,6 @@
 .separator {
     display: block;
+    width: var(--pin-field-separator-size, var(--spacing-12));
     height: 1px;
     background-color: var(--separator-opaque);
 }

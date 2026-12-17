@@ -18,7 +18,7 @@ export interface AccordionItemProps extends HTMLAttributes<HTMLLIElement> {
   
   /**
    * Controls the size of the trigger and affects typography and spacing.
-   * Falls back to context value if not provided.
+   * Falls back to the size of the Accordion if not provided.
    */
   size?: AccordionSize
 }
@@ -31,15 +31,15 @@ export const AccordionItem: FC<AccordionItemProps> = ({
   children,
   ...props
 }) => {
-  const { handle, size: _size } = useAccordionInternalContext()
+  const { handle } = useAccordionInternalContext()
   const open = useSnapshot(handle, (state) => isOpen(state, value))
   const register = useItem(handle, value)
 
   const changeOpen = (next: boolean) => handle.send(createInput(TOGGLE_ITEM, { value, to: next }))
 
   return (
-    <AccordionItemProvider value={value} open={open} size={size ?? _size} changeOpen={changeOpen}>
-      <li className={csx(className, style.item)} {...props} ref={register}>
+    <AccordionItemProvider value={value} open={open} changeOpen={changeOpen}>
+      <li data-size={size} className={csx(className, style.item)} {...props} ref={register}>
         <Collapsible open={open} onChangeOpen={changeOpen}>
           {children}
         </Collapsible>

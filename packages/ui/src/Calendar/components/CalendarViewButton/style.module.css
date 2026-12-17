@@ -1,3 +1,3 @@
 .button {
-    padding-inline: calc((var(--button-size) - 1lh) / 2);
+    padding-inline: calc((var(--button-size, var(--control-md-size)) - 1lh) / 2);
 }

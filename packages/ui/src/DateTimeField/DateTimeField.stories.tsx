@@ -6,7 +6,6 @@ import { FC, ReactNode, useId } from 'react';
 import { DateTimeField, DateTimeFieldProps } from './DateTimeField';
 import { DateTimeFieldCalendar, DateTimeFieldColumn, DateTimeFieldInput, DateTimeFieldInputProps, DateTimeFieldTime, DateTimeFieldTrigger } from './components';
 import { Text } from '../Text';
-import { useTextFieldContext } from '../TextField/contexts';
 import { Button } from '../Button';
 import { TimeFieldOption } from '../TimeField';
 import { WheelPicker, WheelPickerFace } from '../WheelPicker';
@@ -58,8 +57,7 @@ const states = [
   { label: 'disabled', invalid: false, disabled: true },
 ];
 
-const DateTimeFieldParts: FC<DateTimeFieldInputProps & { seconds?: boolean }> = ({ seconds, ...props }) => {
-  const { size } = useTextFieldContext()
+const DateTimeFieldParts: FC<DateTimeFieldInputProps & { seconds?: boolean, fieldSize?: DateTimeFieldProps['size'] }> = ({ seconds, fieldSize, ...props }) => {
   const timeLabelId = useId()
   const timeButtonId = useId()
 
@@ -117,7 +115,7 @@ const DateTimeFieldParts: FC<DateTimeFieldInputProps & { seconds?: boolean }> = 
             <Text id={timeLabelId}>Time</Text>
             <Popover placement='top-end'>
               <PopoverTrigger asChild>
-                <Button id={timeButtonId} aria-labelledby={`${timeLabelId} ${timeButtonId}`} aria-haspopup='dialog' size={size} variant='secondary' appearance='ghost'>
+                <Button id={timeButtonId} aria-labelledby={`${timeLabelId} ${timeButtonId}`} aria-haspopup='dialog' size={fieldSize} variant='secondary' appearance='ghost'>
                   <DateTimeFieldTime placeholder='--:--' />
                 </Button>
               </PopoverTrigger>
@@ -171,7 +169,7 @@ const meta = {
   render: (args) => (
     <FormItem id='date-time' label='Date and time'>
       <DateTimeField {...args}>
-        <DateTimeFieldParts seconds={args.format.includes('ss')} id='date-time' placeholder={args.format.toUpperCase()} />
+        <DateTimeFieldParts seconds={args.format.includes('ss')} fieldSize={args.size} id='date-time' placeholder={args.format.toUpperCase()} />
       </DateTimeField>
     </FormItem>
   ),
@@ -187,7 +185,7 @@ export const Matrix: Story = {
     <div style={{ display: 'grid', gridTemplateColumns: `repeat(${states.length}, 280px)`, gap: 12, alignItems: 'center' }}>
       {sizes.map((size) => states.map((state) => (
         <DateTimeField key={`${size}-${state.label}`} {...args} size={size} disabled={state.disabled}>
-          <DateTimeFieldParts seconds={args.format.includes('ss')} aria-label={`${size} / ${state.label}`} aria-invalid={state.invalid} placeholder={args.format.toUpperCase()} />
+          <DateTimeFieldParts seconds={args.format.includes('ss')} fieldSize={size} aria-label={`${size} / ${state.label}`} aria-invalid={state.invalid} placeholder={args.format.toUpperCase()} />
         </DateTimeField>
       )))}
     </div>

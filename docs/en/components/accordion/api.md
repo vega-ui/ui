@@ -20,7 +20,7 @@ Also accepts all `<ul>` attributes.
 ## Child Parts
 
 - `AccordionItem`: one expandable item with a stable `value`.
-- `AccordionHeader`: semantic header wrapper for each item.
+- `AccordionHeader`: semantic header wrapper for each item. Its text follows the accordion size; a `textStyle` passed to it wins over the size.
 - `AccordionTrigger`: toggle button for the item.
 - `AccordionContent`: expandable content region.
 - `AccordionIcon`: optional state indicator that shows the icon passed as its children.
@@ -31,7 +31,7 @@ Also accepts all `<ul>` attributes.
 | Prop | Type | Default | Required | Description |
 | --- | --- | --- | --- | --- |
 | `value` | `string` | — | Yes | Unique identifier for this accordion item. Used for managing open state within the accordion group. |
-| `size` | `AccordionSize` | — | No | Controls the size of the trigger and affects typography and spacing. Falls back to context value if not provided. |
+| `size` | `AccordionSize` | — | No | Controls the size of the trigger and affects typography and spacing. Falls back to the size of the Accordion if not provided. |
 
 Also accepts all `<li>` attributes.
 <!-- AUTO-GENERATED:PART_API:AccordionItem:end -->
@@ -98,4 +98,4 @@ Also accepts all HTML attributes.
 - `multiple={true}` allows the root to behave like a grouped disclosure surface.
 - `aria-expanded` on the trigger and `data-open` on the content follow what is shown; `AccordionIcon` turns while its trigger has `aria-expanded="true"`. Collapsed content has `hidden="until-found"`; when find in page reveals it, the item opens without animation and `onChangeExpanded` is called, and the item stays open even if a controlled parent keeps its `expanded`, until the parent passes a new one.
 - The trigger runs your `onClick` first: `event.preventDefault()` in it keeps the item as it is.
-- `useAccordionContext` returns `{ expanded, multiple, size, changeExpanded }`, with `expanded` the values of the open items, controlled or not, and `useAccordionItemContext` returns `{ value, open, size, changeOpen }` of its item, for advanced wrappers and custom compositions. `changeExpanded(expanded)` works like the parent changing a controlled `expanded`: an uncontrolled accordion opens and closes the items and calls `onChangeExpanded`; a controlled one only calls `onChangeExpanded`, and the parent decides. `changeOpen(open)` of an item does the same for its item. Like a native property setter, they fire no DOM events.
+- `useAccordionContext` returns `{ expanded, multiple, changeExpanded }`, with `expanded` the values of the open items, controlled or not, and `useAccordionItemContext` returns `{ value, open, changeOpen }` of its item, for advanced wrappers and custom compositions. `changeExpanded(expanded)` works like the parent changing a controlled `expanded`: an uncontrolled accordion opens and closes the items and calls `onChangeExpanded`; a controlled one only calls `onChangeExpanded`, and the parent decides. `changeOpen(open)` of an item does the same for its item. Like a native property setter, they fire no DOM events.

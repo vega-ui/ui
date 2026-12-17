@@ -1,3 +1,13 @@
 .select {
     --select-combobox-gap: var(--spacing-6);
 }
+
+.select:where(:not([data-size])) {
+    --select-size: var(--input-size);
+    --select-font-size: var(--input-font-size);
+    --select-line-height: var(--input-line-height);
+    --select-icon-size: var(--input-icon-size);
+    --option-size: var(--input-size);
+    --option-font-size: var(--input-font-size);
+    --option-line-height: var(--input-line-height);
+}

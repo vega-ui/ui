@@ -48,7 +48,7 @@ describe('Pagination', () => {
   });
 
   describe('Edge Cases', () => {
-    it('takes size and variant from the root, and a link overrides them and its appearance', async () => {
+    it('lets a link override the size and variant of the root, and its appearance', async () => {
       const r = render(
         <Pagination aria-label='Pages' size='sm' variant='secondary'>
           <PaginationList>
@@ -58,8 +58,6 @@ describe('Pagination', () => {
         </Pagination>
       );
 
-      await expect.element(getLink(r, '1')).toHaveAttribute('data-size', 'sm');
-      await expect.element(getLink(r, '1')).toHaveAttribute('data-variant', 'secondary');
       await expect.element(getLink(r, '1')).toHaveAttribute('data-appearance', 'fill');
       await expect.element(getLink(r, '2')).toHaveAttribute('data-size', 'lg');
       await expect.element(getLink(r, '2')).toHaveAttribute('data-variant', 'primary');

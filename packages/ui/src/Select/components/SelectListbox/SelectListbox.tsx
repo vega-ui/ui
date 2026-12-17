@@ -32,7 +32,7 @@ export const SelectListbox: FC<SelectListboxProps> = ({
   ref,
   ...props
 }) => {
-  const { handle, variant, anchorName } = useSelectInternalContext()
+  const { handle, anchorName } = useSelectInternalContext()
   const attrs = useOutput(handle, selectWidget.output.listbox)
   const mergedRef = useMergeRefs([handle.part(LISTBOX), ref])
 
@@ -44,7 +44,6 @@ export const SelectListbox: FC<SelectListboxProps> = ({
     <div
       popover='auto'
       ref={mergedRef}
-      data-variant={variant}
       className={csx(styles.listbox, className)}
       style={{ positionAnchor: anchorName, ...style }}
       onMouseDown={mergeEventHandlers(_onMouseDown, onMouseDown)}

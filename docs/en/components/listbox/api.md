@@ -46,7 +46,7 @@ A visually hidden native `<select>` with the selection, for forms. It takes the 
 | `children` | `ReactNode` | — | No | The content displayed for this option. Can include text, icons, or complex markup. |
 | `ref` | `Ref<HTMLDivElement>` | — | No | Ref forwarded to the root div of the option. |
 | `disabled` | `boolean` | — | No | Disables the entire Option. |
-| `size` | `OptionSize` | — | No | Size of the option for visual styling. |
+| `size` | `OptionSize` | — | No | Size of the option. Without it, the option takes the inherited `--option-size`, `--option-font-size` and `--option-line-height` of its list, and the `md` size otherwise. |
 
 Also accepts all `<div>` attributes.
 <!-- AUTO-GENERATED:PART_API:ListboxOption:end -->

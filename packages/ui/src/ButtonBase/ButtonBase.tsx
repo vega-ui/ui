@@ -7,6 +7,7 @@ import { ButtonBaseVariant, ButtonBaseAppearance } from './types';
 export interface ButtonBaseProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   /**
    * Defines the visual style of the button, affecting color schemes and emphasis.
+   * Without it the button follows the variant of the group around it, `'primary'` outside one.
    */
   variant?: ButtonBaseVariant
 
@@ -52,7 +53,7 @@ export const ButtonBase: FC<ButtonBaseProps> = ({
  asChild,
  children,
  disabled,
- variant = 'primary',
+ variant,
  appearance = 'fill',
  ref,
  ...props

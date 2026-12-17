@@ -205,9 +205,9 @@ export const YearPicker = <SelectionMode extends GridSelection = 'single'>({
   const rootRef = useMergeRefs([handle.root, ref])
 
   return (
-    <YearPickerProvider handle={handle} size={size} variant={variant} year={year} anchor={anchor} calendar={calendar} locale={locale} show={show} period={period} pages={handle.part(PAGES)}>
+    <YearPickerProvider handle={handle} year={year} anchor={anchor} calendar={calendar} locale={locale} show={show} period={period} pages={handle.part(PAGES)}>
       <GridProvider {...eraseKey({ handle, grid: widget })}>
-        <Element ref={rootRef} className={csx(style.grid, className)} {...handle.listen(attrs, props)}>
+        <Element ref={rootRef} className={csx(style.grid, className)} data-size={size} data-variant={variant} {...handle.listen(attrs, props)}>
           {children}
         </Element>
       </GridProvider>

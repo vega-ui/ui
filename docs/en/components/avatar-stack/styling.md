@@ -2,20 +2,21 @@
 
 ## Overview
 
-`AvatarStack` styling is intentionally small. The root only establishes horizontal layout, and the overlap effect is driven by `AvatarStackItem` mask and margin behavior.
+`AvatarStack` styling is intentionally small. The root establishes horizontal layout and sets the avatar variables for its `size` and `variant`, and the overlap effect is driven by `AvatarStackItem` mask and margin behavior.
 
 ## Public CSS Variables
 
 | Variable | Used By | Purpose |
 | --- | --- | --- |
-| `--avatar-size` | item overlap math | base size for overlap and hover spread |
+| `--avatar-size` | items, item overlap math | avatar size, set by the root for its `size`; also the base for overlap and hover spread |
+| `--avatar-background-color`, `--avatar-color` | items | avatar colors, set by the root for its `variant` |
 | `--avatar-stack-item-gap` | item overlap math | inner overlap offset |
 
 ## Part-Level Variables
 
 ### Root
 
-The root uses `display: flex`.
+The root uses `display: flex`. It has `data-size` and `data-variant` and sets `--avatar-size`, `--avatar-background-color` and `--avatar-color` for them; the items inherit these variables.
 
 ### Item
 
@@ -23,9 +24,8 @@ Non-first items compute a radial mask from `--avatar-size`, creating the overlap
 
 ## State And Variant Interaction
 
-- size comes from shared avatar context
+- size and variant come from the variables the root sets; `size` or `variant` on an item sets them on that item and wins over the stack
 - hover affects overlap spacing for the hovered item and its neighbor
-- variant is inherited from the avatar context rather than stack-specific CSS
 
 ## Examples
 

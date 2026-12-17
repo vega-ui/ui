@@ -2,12 +2,10 @@
 
 import { createContext } from '../../../internals/context';
 import { createHandle, useChange, useTracked, WidgetHandle } from '../../../internals/widget';
-import { NumberFieldSize } from '../../types';
 import { numberFieldShape, numberFieldWidget } from '@vega-ui/widgets/number-field';
 
 export interface NumberFieldInternalContextState {
   handle: WidgetHandle<typeof numberFieldShape>
-  size?: NumberFieldSize
   isMin?: boolean
   isMax?: boolean
   disabled?: boolean
@@ -28,7 +26,6 @@ export const [NumberFieldProvider, useNumberFieldInternalContext] = createContex
     allowEmpty: true,
     changeOnWheel: true,
   }, { id: 'number-field' }),
-  size: 'md',
 }))
 
 export interface NumberFieldContextState {
@@ -37,7 +34,6 @@ export interface NumberFieldContextState {
   max: number
   step: number
   disabled: boolean
-  size: NumberFieldSize
   changeValue(value: number): void
 }
 
@@ -46,8 +42,8 @@ const tracked = {
 }
 
 export const useNumberFieldContext = (): NumberFieldContextState => {
-  const { handle, min = Number.MIN_SAFE_INTEGER, max = Number.MAX_SAFE_INTEGER, step = 1, disabled = false, size = 'md' } = useNumberFieldInternalContext()
+  const { handle, min = Number.MIN_SAFE_INTEGER, max = Number.MAX_SAFE_INTEGER, step = 1, disabled = false } = useNumberFieldInternalContext()
   const changeValue = useChange(handle, 'value')
 
-  return useTracked(handle, tracked, { min, max, step, disabled, size, changeValue })
+  return useTracked(handle, tracked, { min, max, step, disabled, changeValue })
 }

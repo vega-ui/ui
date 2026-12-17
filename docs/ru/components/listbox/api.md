@@ -46,7 +46,7 @@
 | `children` | `ReactNode` | — | Нет | Содержимое, отображаемое для этого варианта. Может включать текст, иконки или сложную разметку. |
 | `ref` | `Ref<HTMLDivElement>` | — | Нет | Ref, передаваемый на корневой div варианта. |
 | `disabled` | `boolean` | — | Нет | Отключает весь Option. |
-| `size` | `OptionSize` | — | Нет | Размер варианта для визуальной стилизации. |
+| `size` | `OptionSize` | — | Нет | Размер варианта. Без него вариант берёт унаследованные `--option-size`, `--option-font-size` и `--option-line-height` своего списка, а иначе размер `md`. |
 
 Также принимает все атрибуты `<div>`.
 <!-- AUTO-GENERATED:PART_API:ListboxOption:end -->

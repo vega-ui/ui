@@ -88,7 +88,7 @@ export default function Recipe() {
 
 ## Обязательные части
 
-- `Switch`: корневая дорожка и поверхность контекста
+- `Switch`: корневая дорожка с `data-size` и `data-variant`
 - `SwitchInput`: нативный чекбокс с `role='switch'` — фокус, клавиатура, состояние и значение в форме
 - `SwitchIndicator`: видимый бегунок и состояние дорожки
 

@@ -3,6 +3,27 @@
     color: var(--label-tertiary);
 }
 
+:where(.helperText) {
+    font-size: var(--text-body-sm-font-size);
+    line-height: var(--text-body-sm-line-height);
+    font-weight: var(--text-body-sm-font-weight);
+    letter-spacing: var(--text-body-sm-letter-spacing);
+}
+
+:where(.helperText[data-size='sm']) {
+    font-size: var(--text-caption-font-size);
+    line-height: var(--text-caption-line-height);
+    font-weight: var(--text-caption-font-weight);
+    letter-spacing: var(--text-caption-letter-spacing);
+}
+
+:where(.helperText[data-size='lg']) {
+    font-size: var(--text-body-font-size);
+    line-height: var(--text-body-line-height);
+    font-weight: var(--text-body-font-weight);
+    letter-spacing: var(--text-body-letter-spacing);
+}
+
 .helperText:where([data-invalid]) {
     color: var(--color-error);
 }

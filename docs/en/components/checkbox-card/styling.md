@@ -10,6 +10,10 @@
 | --- | --- |
 | `--card-background-color` | card surface, from `Card` |
 | `--card-border-color` | main border color, adjusted by state |
+| `--checkbox-card-title-font-size`, `--checkbox-card-title-line-height`, `--checkbox-card-title-font-weight`, `--checkbox-card-title-letter-spacing` | text of `CheckboxCardTitle` for the size of the root, unless the title has its own `textStyle` |
+| `--checkbox-card-description-font-size`, `--checkbox-card-description-line-height`, `--checkbox-card-description-font-weight`, `--checkbox-card-description-letter-spacing` | text of `CheckboxCardDescription` for the size of the root, unless the description has its own `textStyle` |
+| `--checkbox-size` | size of the checkbox in `CheckboxCardControl`: `md` for the card sizes `sm` and `md`, `lg` for `lg`, unless the control has its own `size` |
+| `--checkbox-checked-background-color`, `--checkbox-checked-border-color-hover`, `--checkbox-checked-border-color-active`, `--checkbox-checked-color` | checked colors of the checkbox in `CheckboxCardControl` for the `variant` of the root, unless the control has its own `variant` |
 
 ## Part-Level Variables
 
@@ -23,7 +27,7 @@ The root `.checkboxCard` element owns orientation, hover, active and checked bor
 
 ### Control
 
-The control visuals are driven by the composed checkbox-card control parts.
+`CheckboxCardControl` is a `Checkbox` without its own `size` and `variant`, so it inherits `--checkbox-size` and the `--checkbox-checked-*` colors that the root sets for its size and variant.
 
 ## State And Variant Interaction
 

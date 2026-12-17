@@ -9,6 +9,7 @@
 | Variable | Used By | Purpose |
 | --- | --- | --- |
 | `--button-size` | `MonthFieldTrigger` | Keeps the trigger aligned with the input height. |
+| `--button-padding-inline`, `--button-font-size`, `--button-line-height` | `MonthFieldTrigger` | Padding, font size and line height of the field size; the `TextField` root sets them with `--button-size`, and a `size` on the trigger sets its own. |
 | `--button-color` | `MonthFieldTrigger` | Trigger icon color. |
 | `--button-background-color-hover` | `MonthFieldTrigger` | Hover background for the trigger. |
 | `--button-color-hover` | `MonthFieldTrigger` | Trigger icon color on hover. |

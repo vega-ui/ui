@@ -8,7 +8,7 @@
 
 | Variable | Used By | Purpose |
 | --- | --- | --- |
-| `--input-size` | stepper buttons | keeps controls square with the field |
+| `--button-size` | stepper buttons | the field height, set by the `TextField` root; keeps controls square with the field |
 | `--text-color` | stepper buttons | icon color |
 | `--fills-quaternary-strong` | stepper buttons | hover state |
 | `--fills-quaternary-stronger` | stepper buttons | active state |
@@ -27,7 +27,7 @@ The root adds centered text alignment through `.numberTextField`.
 
 ### Buttons
 
-Increment and decrement buttons map `--button-size` to `--input-size`.
+Increment and decrement buttons take the height, font size, line height and padding of the field from the inherited `--button-size`, `--button-font-size`, `--button-line-height` and `--button-padding-inline` that the `TextField` root sets, or of their own `size`.
 
 ### Input
 

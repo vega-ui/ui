@@ -24,7 +24,7 @@ The columns bend into one drum: each option sits on a face that turns away from 
 
 ## State And Variant Interaction
 
-- `[data-size]` on `WheelPicker` sets the row height and the text: `sm` 32px, `md` 38px and `lg` 44px rows from `--control-<size>-size`, with the text of `--control-<size>-font-size` and `--control-<size>-line-height`, like the fields of the same size.
+- `[data-size]` on `WheelPicker` sets the row height and the text: `sm` 32px, `md` 38px and `lg` 44px rows from `--control-<size>-size`, with the text of `--control-<size>-font-size` and `--control-<size>-line-height`, like the fields of the same size. Without `size`, `WheelPicker` has no `data-size` and takes `--input-size`, `--input-font-size` and `--input-line-height` from a `TextField` around it, such as the field of a TimeField whose popover holds it, and the `md` values outside one.
 - `[data-disabled]` on an option dims it with `opacity: var(--disabled-opacity)`. A disabled column is dimmed as a whole and sets `--disabled-opacity: 1` inside, so its options are not dimmed twice.
 - `[aria-disabled='true']` on a column dims all its options; `[aria-disabled='true']` and `[aria-readonly='true']` stop the column from scrolling.
 - `:focus-visible` on a column draws the focus ring around it.

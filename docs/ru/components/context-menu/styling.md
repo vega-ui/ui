@@ -9,6 +9,8 @@
 | Переменная | Где используется | Назначение |
 | --- | --- | --- |
 | `--menu-item-size` | `MenuContent`, пункты | Минимальная высота пункта; `size` задаёт её на содержимом. От неё зависит радиус скругления пунктов и содержимого. |
+| `--menu-item-font-size`, `--menu-item-line-height` | `MenuContent`, пункты | Шрифт пункта; их задаёт `size` на содержимом. |
+| `--menu-item-indicator-size` | `MenuContent`, `MenuItemIndicator` | Размер индикатора без собственного `size`; его задаёт `size` на содержимом. |
 | `--menu-max-height` | `MenuContent` | Максимальная высота меню, после которой пункты прокручиваются; 320px, если не задана. |
 | `--surface-floating-base` | `MenuContent` | Цвет поверхности меню, стекла поверх содержимого под ним. |
 | `--surface-floating-veil` | `MenuContent` | Какую долю цвета поверхности сохраняет стекло, `80%`; `100%` при `prefers-reduced-transparency: reduce`; смотрите [плавающие поверхности](../../styling/themes.md#плавающие-поверхности). |
@@ -27,7 +29,7 @@
 
 - `data-open` отмечает область, пока её меню показано; стилизуйте по нему область с открытым меню.
 - `data-side="point"` отмечает `MenuContent`, который открывается в точке.
-- `:focus`, `:active`, `[aria-disabled="true"]` и `[aria-checked="true"]` у пунктов, а также `data-size` у содержимого и пунктов работают как в `Menu`.
+- `:focus`, `:active`, `[aria-disabled="true"]` и `[aria-checked="true"]` у пунктов, а также `data-size` у содержимого работают как в `Menu`.
 - `:popover-open` у содержимого срабатывает, пока меню показано.
 
 ## Примеры

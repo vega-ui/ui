@@ -6,7 +6,7 @@
 
 ## Summary
 
-`CheckboxCard` combines checkbox behavior with a richer card surface for plans, templates, and selectable settings tiles. It wraps `Card`, exposes card-specific content parts, and syncs control state through checkbox-card context. It is the rich-content multi-select option layer when compact checkbox rows are no longer enough.
+`CheckboxCard` combines checkbox behavior with a richer card surface for plans, templates, and selectable settings tiles. It wraps `Card`, exposes card-specific content parts, and sets the size and variant of its checkbox through inherited custom properties. It is the rich-content multi-select option layer when compact checkbox rows are no longer enough.
 
 ## Imports
 
@@ -133,7 +133,7 @@ export default function Recipe() {
 
 ## Required Parts
 
-- `CheckboxCard`: root card surface and checkbox-card context
+- `CheckboxCard`: root card surface
 - `CheckboxCardContent`: text content region
 - `CheckboxCardControl`: control region for input and indicator
 - `CheckboxCardControlInput`: the native checkbox inside the control

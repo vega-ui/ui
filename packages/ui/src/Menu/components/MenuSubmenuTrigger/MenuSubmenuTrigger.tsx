@@ -37,7 +37,7 @@ export const MenuSubmenuTrigger: FC<MenuSubmenuTriggerProps> = ({
   ...props
 }) => {
   const { handle, anchorName } = useMenuContext()
-  const { size, register, attrs, onClick } = useMenuItem('submenu', disabled, label, _onClick)
+  const { register, attrs, onClick } = useMenuItem('submenu', disabled, label, _onClick)
   const triggerAttrs = useOutput(handle, submenuWidget.output.trigger)
   const triggerRef = useMergeRefs([handle.rootAt(TRIGGER), register, ref])
 
@@ -45,7 +45,6 @@ export const MenuSubmenuTrigger: FC<MenuSubmenuTriggerProps> = ({
     <button
       type='button'
       ref={triggerRef}
-      data-size={size}
       className={csx(style.item, className)}
       style={withAnchorName(anchorName, _style)}
       {...handle.listen({ ...attrs, ...triggerAttrs }, { ...props, onClick })}

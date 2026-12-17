@@ -11,7 +11,7 @@
 | `disabled` | `boolean` | `false` | No | Whether the select is disabled. Prevents interaction and applies a disabled style. |
 | `readOnly` | `boolean` | `false` | No | If true, the select cannot be changed but remains focusable. |
 | `variant` | `SelectVariant` | `'field'` | No | Visual style variant for the select control. |
-| `size` | `SelectSize` | `'md'` | No | Visual size of the select control. |
+| `size` | `SelectSize` | — | No | Visual size of the select control and its options. Without it, the select takes the inherited `--select-*` and `--option-*` values of the field it is in, such as a PhoneField, and the `md` size otherwise. |
 | `multiple` | `Multiple` | — | No | Allows selecting several options, like a native `select` with `multiple`. Determines the structure of `value`: an array when true. |
 | `value` | `Multiple extends true ? Value[] : Value \| null` | — | No | The currently selected value (controlled). Without `multiple`, `null` clears the selection, while `undefined` makes the select uncontrolled. |
 | `defaultValue` | `NoInfer<Multiple extends true ? Value[] : Value>` | — | No | The default selected value (uncontrolled). |
@@ -62,7 +62,7 @@ Also accepts all `<span>` attributes.
 
 ## `SelectIcon`
 
-Optional trigger icon. Pass the icon as its children, such as a chevron from any icon set; it is sized by the Select and turns while `SelectCombobox`, its parent, has `aria-expanded="true"`; style the turn with `[aria-expanded='true'] > .myIcon`.
+Optional trigger icon. Pass the icon as its children, such as a chevron from any icon set; it takes `--select-icon-size` from the root unless it has its own `size`, and turns while `SelectCombobox`, its parent, has `aria-expanded="true"`; style the turn with `[aria-expanded='true'] > .myIcon`.
 
 <!-- AUTO-GENERATED:PART_API:SelectIcon:start -->
 | Prop | Type | Default | Required | Description |
@@ -105,7 +105,7 @@ Selectable list item.
 | `ref` | `Ref<HTMLDivElement>` | — | No | Ref forwarded to the root div of the option. |
 | `value` | `Value` | — | Yes | The value of this option, passed to the change callback when it is selected. |
 | `disabled` | `boolean` | — | No | Disables the entire Option. |
-| `size` | `OptionSize` | — | No | Size of the option for visual styling. |
+| `size` | `OptionSize` | — | No | Size of the option. Without it, the option takes the inherited `--option-size`, `--option-font-size` and `--option-line-height` of its list, and the `md` size otherwise. |
 | `label` | `string` | — | No | Plain text of this option, used instead of the text of its content for typeahead and as the text a Combobox writes into its input. |
 
 Also accepts all `<div>` attributes.
@@ -138,7 +138,7 @@ Also accepts all `<select>` attributes.
 
 Advanced hook for custom wrappers around the shipped parts.
 
-Returns the state of the root, controlled or not: `value` (an array with `multiple`), `multiple`, `open`, `disabled`, `readOnly`, `size` and `variant`, with `changeValue(value)` and `changeOpen(open)`. They work like the parent changing a controlled `value` or `open`: an uncontrolled select takes the value or shows and hides its list and calls `onChangeValue` or `onChangeOpen`; a controlled one only calls the callback, and the parent decides. Like a native property setter, they fire no DOM events.
+Returns the state of the root, controlled or not: `value` (an array with `multiple`), `multiple`, `open`, `disabled` and `readOnly`, with `changeValue(value)` and `changeOpen(open)`. They work like the parent changing a controlled `value` or `open`: an uncontrolled select takes the value or shows and hides its list and calls `onChangeValue` or `onChangeOpen`; a controlled one only calls the callback, and the parent decides. Like a native property setter, they fire no DOM events.
 
 Use it only when the exported parts are insufficient for the desired composition.
 

@@ -58,7 +58,7 @@ export const MenuCheckboxItem: FC<MenuCheckboxItemProps> = ({
   ref,
   ...props
 }) => {
-  const { handle, size, register, attrs, onClick } = useMenuItem('checkbox', disabled, label, _onClick, { keepOpen })
+  const { handle, register, attrs, onClick } = useMenuItem('checkbox', disabled, label, _onClick, { keepOpen })
   const check = useWidget(menuCheckboxWidget, { checked, defaultChecked, onChangeChecked })
   const checkAttrs = useOutput(check, menuCheckboxWidget.output.item)
   const itemRef = useMergeRefs([check.root, register, ref])
@@ -67,7 +67,6 @@ export const MenuCheckboxItem: FC<MenuCheckboxItemProps> = ({
     <button
       type='button'
       ref={itemRef}
-      data-size={size}
       className={csx(style.item, className)}
       onClick={onClick}
       {...handle.merge({ ...attrs, ...checkAttrs }, props)}

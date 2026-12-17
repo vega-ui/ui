@@ -1,3 +1,17 @@
 .label {
     display: inline-block;
 }
+
+:where(.label) {
+    font-size: var(--text-label-lg-font-size);
+    line-height: var(--text-label-lg-line-height);
+    font-weight: var(--text-label-lg-font-weight);
+    letter-spacing: var(--text-label-lg-letter-spacing);
+}
+
+:where(.label[data-size='sm']) {
+    font-size: var(--text-label-font-size);
+    line-height: var(--text-label-line-height);
+    font-weight: var(--text-label-font-weight);
+    letter-spacing: var(--text-label-letter-spacing);
+}

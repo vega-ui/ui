@@ -8,14 +8,15 @@
 
 | Variable | Used By | Purpose |
 | --- | --- | --- |
-| `--button-size` | items | Height, and the width with `square`; `size` sets it. |
+| `--button-size` | `ToggleGroup`, items | Height, and the width with `square`; `size` sets it. |
+| `--button-padding-inline`, `--button-font-size`, `--button-line-height` | `ToggleGroup`, items | Inline padding, font size and line height; `size` sets them. |
 | `--button-color` | items | Text and icon color, with `--button-color-hover` and `--button-color-active`. |
 | `--button-background-color` | items | Background, with `--button-background-color-hover` and `--button-background-color-active`. |
 | `--button-border-color` | items | Border color, with `-hover` and `-active`. |
 
 ## Part-Level Variables
 
-- `ToggleGroup`: `display: inline-flex`, `align-items: center`, `gap: var(--spacing-1)`. Set `flex-direction: column` yourself for a column, like in a vertical [Toolbar](../toolbar/).
+- `ToggleGroup`: `display: inline-flex`, `align-items: center`, `gap: var(--spacing-1)`. Set `flex-direction: column` yourself for a column, like in a vertical [Toolbar](../toolbar/). It has `data-size` and sets the size properties of [Button](../button/styling.md) for its `size`; the items inherit them, and an item with its own `size` sets its own.
 - Items: the released and pressed variables of [Toggle](../toggle/styling.md#part-level-variables).
 
 ## State And Variant Interaction

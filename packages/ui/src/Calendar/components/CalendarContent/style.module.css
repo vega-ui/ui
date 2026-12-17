@@ -2,16 +2,5 @@
     position: relative;
     overflow: clip;
     contain: inline-size;
-}
-
-.content:where([data-size='sm']) {
-    min-inline-size: calc(7 * var(--control-sm-size) + 4px);
-}
-
-.content:where([data-size='md']) {
-    min-inline-size: calc(7 * var(--control-md-size) + 4px);
-}
-
-.content:where([data-size='lg']) {
-    min-inline-size: calc(7 * var(--control-lg-size) + 4px);
+    min-inline-size: var(--calendar-content-min-inline-size);
 }

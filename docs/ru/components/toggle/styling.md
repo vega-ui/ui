@@ -8,7 +8,7 @@
 
 | Переменная | Где используется | Назначение |
 | --- | --- | --- |
-| `--button-size` | `Toggle` | Высота и ширина с `square`; её задаёт `size`. |
+| `--button-size` | `Toggle` | Высота и ширина с `square`; её задаёт `size`. Без `size` переключатель наследует её и остальные свойства размера [Button](../button/styling.md) от группы вокруг, а вне группы берёт `md`. |
 | `--button-br-ratio` | `Toggle` | Радиус скругления как доля высоты. |
 | `--button-color` | `Toggle` | Цвет текста и иконки, с `--button-color-hover` и `--button-color-active`. |
 | `--button-background-color` | `Toggle` | Фон, с `--button-background-color-hover` и `--button-background-color-active`. |

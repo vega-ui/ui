@@ -150,6 +150,7 @@ export const DateTimeField: FC<DateTimeFieldProps> = ({
   value,
   defaultValue = '',
   onChangeValue,
+  size = 'md',
   children,
   ...props
 }) => {
@@ -172,6 +173,7 @@ export const DateTimeField: FC<DateTimeFieldProps> = ({
   return (
     <DateTimeFieldProvider
       handle={handle}
+      size={size}
       max={max}
       min={min}
       disabled={disabled}
@@ -181,7 +183,7 @@ export const DateTimeField: FC<DateTimeFieldProps> = ({
       locale={locale}
       today={today}
     >
-      <TextField {...props}>
+      <TextField size={size} {...props}>
         {children}
       </TextField>
     </DateTimeFieldProvider>

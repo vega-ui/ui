@@ -31,7 +31,9 @@ export interface SelectProps<Value extends string | number = string, Multiple ex
   variant?: SelectVariant
 
   /**
-   * Visual size of the select control.
+   * Visual size of the select control and its options. Without it, the select
+   * takes the inherited `--select-*` and `--option-*` values of the field it
+   * is in, such as a PhoneField, and the `md` size otherwise.
    */
   size?: SelectSize
 
@@ -107,7 +109,7 @@ export const Select = <Value extends string | number, Multiple extends boolean =
   readOnly = false,
   children,
   variant = 'field',
-  size = 'md',
+  size,
   value,
   defaultValue,
   onChangeValue,
@@ -139,8 +141,6 @@ export const Select = <Value extends string | number, Multiple extends boolean =
   return (
     <SelectProvider
       handle={handle}
-      size={size}
-      variant={variant}
       disabled={disabled}
       readOnly={readOnly}
       setValueElement={setValueElement}
@@ -148,9 +148,10 @@ export const Select = <Value extends string | number, Multiple extends boolean =
       anchorName={anchorName}
     >
       <SelectValueElementProvider valueElement={valueElement}>
-        <ListboxProvider handle={handle} size={size} disabled={disabled} multiple={multiple ?? false}>
+        <ListboxProvider handle={handle} disabled={disabled} multiple={multiple ?? false}>
           <div
             data-size={size}
+            data-variant={variant}
             className={csx(styles.select, className)}
             ref={mergedRef}
             {...handle.listen({}, props)}

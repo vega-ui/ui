@@ -1,7 +1,6 @@
 import { FC } from 'react';
 import { Button, ButtonProps, ButtonShape } from '../../../Button';
 import { useMonthFieldContext } from '../../contexts';
-import { useTextFieldContext } from '../../../TextField/contexts';
 import { csx } from '@vega-ui/utils';
 import style from './style.module.css';
 
@@ -17,13 +16,11 @@ export const MonthFieldTrigger: FC<MonthFieldTriggerProps & ButtonShape> = ({
   'aria-haspopup': ariaHasPopup = 'dialog',
   ...props
 }) => {
-  const { size } = useTextFieldContext()
   const { disabled } = useMonthFieldContext()
 
   return (
     <Button
       type={type}
-      size={size}
       variant='secondary'
       appearance='transparent'
       disabled={disabled}

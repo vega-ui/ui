@@ -8,7 +8,7 @@
 
 ### `Tabs`
 
-Owns the selected tab (`value`, `defaultValue`, `onChangeValue`), the activation mode, the orientation and the size. Renders a `<div>` with `data-orientation`.
+Owns the selected tab (`value`, `defaultValue`, `onChangeValue`), the activation mode, the orientation and the size. Renders a `<div>` with `data-orientation`, `data-size` and `data-variant`.
 
 ### `TabsList`
 

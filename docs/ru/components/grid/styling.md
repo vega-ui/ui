@@ -13,6 +13,7 @@
 | свойства раскладки сетки | корень сетки | общий поток строк |
 | локальные стили ячеек | `GridCell` | ширина, высота, локальные отступы |
 | `--grid-item-size` | `GridItem` | Высота и минимальная ширина элемента с учётом отступов. |
+| `--grid-item-font-size`, `--grid-item-line-height` | `GridItem` | Размер текста элемента. |
 | `--grid-item-br-ratio` | `GridItem` | Коэффициент радиуса элемента. |
 | `--grid-item-color` | `GridItem` | Цвет текста элемента. |
 | `--grid-item-background-color` | `GridItem` | Фон элемента. |

@@ -47,7 +47,7 @@ export const MenuRadioItem: FC<MenuRadioItemProps> = ({
   ref,
   ...props
 }) => {
-  const { handle, size, register, attrs, onClick } = useMenuItem('radio', disabled, label, _onClick, { value, keepOpen })
+  const { handle, register, attrs, onClick } = useMenuItem('radio', disabled, label, _onClick, { value, keepOpen })
   const { handle: group } = useMenuRadioGroupContext()
   const radioAttrs = useOutput(group, menuRadioGroupWidget.output.radio, value)
   const registerRadio = useItem(group, value, { disabled })
@@ -57,7 +57,6 @@ export const MenuRadioItem: FC<MenuRadioItemProps> = ({
     <button
       type='button'
       ref={itemRef}
-      data-size={size}
       className={csx(style.item, className)}
       onClick={onClick}
       {...handle.merge({ ...attrs, ...radioAttrs }, props)}

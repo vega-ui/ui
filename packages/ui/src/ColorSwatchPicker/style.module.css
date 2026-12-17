@@ -3,3 +3,23 @@
     flex-wrap: wrap;
     gap: var(--spacing-6);
 }
+
+.picker:where([data-size='xs']) {
+    --color-swatch-size: var(--spacing-10);
+}
+
+.picker:where([data-size='sm']) {
+    --color-swatch-size: var(--spacing-12);
+}
+
+.picker:where([data-size='md']) {
+    --color-swatch-size: var(--spacing-16);
+}
+
+.picker:where([data-size='lg']) {
+    --color-swatch-size: var(--spacing-20);
+}
+
+.picker:where([data-size='xl']) {
+    --color-swatch-size: var(--spacing-24);
+}

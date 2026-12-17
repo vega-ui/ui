@@ -15,13 +15,11 @@ export type SegmentedControlIndicatorProps = HTMLAttributes<HTMLDivElement>
  * element that animates between segments
  */
 export const SegmentedControlIndicator: FC<SegmentedControlIndicatorProps> = ({ className, ...props }) => {
-  const { size, disabled, variant } = useSegmentedControlInternalContext()
+  const { disabled } = useSegmentedControlInternalContext()
   
   return (
     <div
       data-disabled={disabled || undefined}
-      data-variant={variant}
-      data-size={size}
       className={csx(style.indicator, className)}
       {...props}
     />

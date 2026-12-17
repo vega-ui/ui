@@ -9,6 +9,11 @@
 | Variable | Used By | Purpose |
 | --- | --- | --- |
 | `--input-size` | wrapper and children | shared field height |
+| `--input-padding-inline` | `TextFieldInput` | inline padding of the text |
+| `--input-font-size` | `TextFieldInput` | font size |
+| `--input-line-height` | `TextFieldInput` | line height |
+| `--button-size`, `--button-padding-inline`, `--button-font-size`, `--button-line-height` | the buttons inside | the size properties of [Button](../button/styling.md), from the `--input-*` values; a button with its own `size` sets its own |
+| `--input-icon-size` | icons sized by the field, such as `ComboboxIcon` | icon size |
 | `--input-br-ratio` | wrapper | border-radius ratio |
 | `--fills-tertiary` | wrapper | default field surface |
 | `--fills-tertiary-strong` | wrapper | hover surface |
@@ -20,15 +25,15 @@
 
 ### Root
 
-The wrapper defines `--input-size` by size and applies surface, focus, error, and disabled states.
+The wrapper has `data-size` and defines `--input-size`, `--input-padding-inline`, `--input-font-size`, `--input-line-height` and `--input-icon-size` by size, and the `--button-*` size properties from them; the parts inside inherit them. It applies surface, focus, error, and disabled states.
 
 ### Input
 
-`TextFieldInput` inherits the wrapper radius and uses text tokens for padding, font size, text color, and placeholder color.
+`TextFieldInput` inherits the wrapper radius, takes its padding, font size and line height from the inherited variables (`md` values outside a `TextField`), and uses text tokens for text and placeholder color.
 
 ## State And Variant Interaction
 
-- size sets `--input-size` and input typography
+- size sets `--input-size` and the input typography variables
 - wrapper hover is driven by `:has(input:hover)`
 - focus is driven by `:has(input:focus-visible)`
 - error is driven by `:has(input:is([aria-invalid='true'], :user-invalid, [data-user-edited]:invalid))`
@@ -38,7 +43,7 @@ The wrapper defines `--input-size` by size and applies surface, focus, error, an
 
 ### Field sizes
 
-Each `size` sets `--input-size` and the input typography. Match the size of an adjacent `Button` so the row lines up.
+Each `size` sets `--input-size` and the input typography variables. Match the size of an adjacent `Button` so the row lines up.
 
 <!-- example: text-field/field-sizes.tsx -->
 ```tsx

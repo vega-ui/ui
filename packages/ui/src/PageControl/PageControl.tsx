@@ -59,10 +59,11 @@ export const PageControl: FC<PropsWithChildren<PageControlProps>> = ({
   const current = useSnapshot(handle, activeOf)
 
   return (
-    <PageControlProvider handle={handle} size={size} active={current ?? undefined}>
+    <PageControlProvider handle={handle} active={current ?? undefined}>
       <div
         ref={rootRef}
         className={csx(style.pageControl, className)}
+        data-size={size}
         {...handle.listen(attrs, props)}
       >
         {children}

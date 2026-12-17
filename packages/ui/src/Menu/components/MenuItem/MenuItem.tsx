@@ -39,7 +39,7 @@ export const MenuItem: FC<MenuItemProps> = ({
   children,
   ...props
 }) => {
-  const { handle, size, register, attrs, onClick } = useMenuItem('item', disabled, label, _onClick)
+  const { handle, register, attrs, onClick } = useMenuItem('item', disabled, label, _onClick)
   const itemRef = useMergeRefs([register, ref])
   const Element = asChild ? Slot : 'button'
 
@@ -47,7 +47,6 @@ export const MenuItem: FC<MenuItemProps> = ({
     <Element
       type={asChild ? undefined : 'button'}
       ref={itemRef}
-      data-size={size}
       className={csx(style.item, className)}
       onClick={onClick}
       {...handle.merge(attrs, props)}

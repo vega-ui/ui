@@ -2,7 +2,7 @@
 
 ## Overview
 
-`Label` has a minimal local styling contract. Its `size` picks a theme text style: `label` for `sm`, `label-lg` for `md` and `lg`. It only adds `display: inline-block`.
+`Label` has a minimal local styling contract. Its `size` is reflected as `data-size`, and its CSS takes the values of a theme text style: `label` for `sm`, `label-lg` for `md` and `lg`. It also adds `display: inline-block`.
 
 ## Public CSS Variables
 
@@ -14,17 +14,17 @@ The component inherits the `Text` token model, including:
 | --- | --- | --- |
 | `--font-family` | `Text` foundation | base label font family |
 | `--text-color` | inherited text color | readable label color |
-| `--text-label-*`, `--text-label-lg-*` | `[data-text-style]` | values of the label styles |
+| `--text-label-*`, `--text-label-lg-*` | root, by `data-size` | values of the label styles |
 
 ## Part-Level Variables
 
 ### Root
 
-`Label` itself only sets `display: inline-block`. The typography comes from its text style.
+`Label` sets `display: inline-block` and its font size, line height, weight and letter spacing from the `--text-label-*` or `--text-label-lg-*` tokens, in a zero-specificity rule that any class overrides.
 
 ## State And Variant Interaction
 
-- `size` maps to `data-text-style`
+- `size` maps to `data-size`
 - no dedicated disabled or error styling is defined on the label root
 - disabled presentation usually comes from surrounding layout or the associated control
 

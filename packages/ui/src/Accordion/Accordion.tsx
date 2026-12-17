@@ -70,8 +70,8 @@ export const Accordion: FC<AccordionProps> = ({
   }))
 
   return (
-    <AccordionProvider handle={handle} size={size} multiple={multiple}>
-      <ul {...props} className={csx(className, style.accordion)}>
+    <AccordionProvider handle={handle} multiple={multiple}>
+      <ul data-size={size} {...props} className={csx(className, style.accordion)}>
         {children}
       </ul>
     </AccordionProvider>

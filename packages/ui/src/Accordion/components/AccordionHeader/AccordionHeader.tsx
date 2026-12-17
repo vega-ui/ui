@@ -1,7 +1,7 @@
 import { FC } from 'react';
-import { sizeMapper } from './helpers';
+import { csx } from '@vega-ui/utils';
 import { Heading, HeadingProps } from '../../../Heading';
-import { useAccordionItemContext } from '../../contexts';
+import style from './style.module.css';
 
 export type AccordionHeaderProps = HeadingProps
 
@@ -10,17 +10,13 @@ export type AccordionHeaderProps = HeadingProps
  * It renders a semantic heading element and displays the item’s title.
  *
  * The heading level is fixed to `h3` to ensure consistent document
- * structure, while the visual size is derived from the AccordionItem
- * size for proper alignment with other accordion parts.
- *
- * This component is presentational and obtains all contextual data
- * (such as size) from the AccordionItem context.
+ * structure, while the text size follows the size of the Accordion or
+ * AccordionItem through inherited custom properties, unless a
+ * `textStyle` is passed.
  */
-export const AccordionHeader: FC<AccordionHeaderProps> = ({ children, ...props }) => {
-  const { size } = useAccordionItemContext()
-  
+export const AccordionHeader: FC<AccordionHeaderProps> = ({ className, textStyle, children, ...props }) => {
   return (
-    <Heading as='h3' textStyle={sizeMapper(size)} {...props}>
+    <Heading as='h3' className={csx(style.header, className)} data-text-style={textStyle} {...props}>
       {children}
     </Heading>
   )

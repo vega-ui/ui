@@ -4,7 +4,7 @@ import { CalendarValue, createPeriodPicker, yearRules, PeriodShape } from '@vega
 import { createContext } from '../../../internals/context';
 import { createHandle, useChange, useTracked, WidgetHandle } from '../../../internals/widget';
 import { CalendarSystem, gregorianCalendar } from '@vega-ui/i18n';
-import { GridItemSize, GridItemVariant, GridSelection } from '../../../Grid';
+import { GridSelection } from '../../../Grid';
 
 export interface YearPickerInternalContextData {
   handle: WidgetHandle<PeriodShape, unknown>
@@ -20,8 +20,6 @@ export interface YearPickerInternalContextData {
    */
   anchor?: string
   calendar: CalendarSystem
-  size: GridItemSize
-  variant: GridItemVariant
   locale: string
   show(date: string, page: HTMLElement): void
 
@@ -42,8 +40,6 @@ export const [YearPickerProvider, useYearPickerInternalContext] = createContext<
   return {
     handle: createHandle(picker, picker.emptyOptions, { id: 'yearPicker' }),
     calendar: gregorianCalendar,
-    size: 'sm',
-    variant: 'secondary',
     locale: 'en-US',
     show() {},
     period: 12,
@@ -61,8 +57,6 @@ export interface YearPickerContextState {
   max: string | undefined
   calendar: CalendarSystem
   locale: string
-  size: GridItemSize
-  variant: GridItemVariant
   changeValue(value: CalendarValue<GridSelection>): void
   changeFocusedDate(date: string): void
 }
@@ -77,9 +71,9 @@ const tracked = {
 }
 
 export const useYearPickerContext = (): YearPickerContextState => {
-  const { handle, year, calendar, locale, size, variant } = useYearPickerInternalContext()
+  const { handle, year, calendar, locale } = useYearPickerInternalContext()
   const changeValue = useChange(handle, 'value')
   const changeFocusedDate = useChange(handle, 'focusedDate')
 
-  return useTracked(handle, tracked, { year, calendar, locale, size, variant, changeValue, changeFocusedDate })
+  return useTracked(handle, tracked, { year, calendar, locale, changeValue, changeFocusedDate })
 }

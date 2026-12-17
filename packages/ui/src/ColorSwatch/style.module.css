@@ -1,13 +1,12 @@
 .swatch {
-    --color-swatch-size: var(--spacing-16);
     --color-swatch-checker: var(--fills-secondary);
 
     display: inline-block;
     flex-shrink: 0;
     box-sizing: border-box;
-    inline-size: var(--color-swatch-size);
-    block-size: var(--color-swatch-size);
-    border-radius: calc(var(--color-swatch-size) * var(--color-swatch-br-ratio, 1));
+    inline-size: var(--color-swatch-size, var(--spacing-16));
+    block-size: var(--color-swatch-size, var(--spacing-16));
+    border-radius: calc(var(--color-swatch-size, var(--spacing-16)) * var(--color-swatch-br-ratio, 1));
 
     background:
         linear-gradient(var(--color-swatch-color), var(--color-swatch-color)),

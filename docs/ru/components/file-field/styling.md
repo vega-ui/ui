@@ -2,7 +2,7 @@
 
 ## Обзор
 
-`FileFieldTrigger` и `FileFieldClear` стилизуются классами [Button](../button/). Внутри [TextField](../text-field/) триггер берёт размер поля, `FileFieldValue` — его отступы и размер текста, а `FileFieldClear` становится прозрачной кнопкой его высоты; поле показывает ошибку и отключённый вид файлового поля. `FileFieldTarget`, как любой [FileTarget](../file-target/), ничего не рисует: задайте ему свой вид через его `data-dragging`, `data-rejecting` и `data-disabled`.
+`FileFieldTrigger` и `FileFieldClear` стилизуются классами [Button](../button/). Внутри [TextField](../text-field/) триггер и `FileFieldClear` без собственного `size` берут размер поля из унаследованных `--button-size`, `--button-padding-inline`, `--button-font-size` и `--button-line-height`, которые задаёт поле, `FileFieldValue` берёт его отступы и размер текста из `--input-padding-inline`, `--input-font-size` и `--input-line-height`, а `FileFieldClear` прозрачный; вне поля — значения `md`; поле показывает ошибку и отключённый вид файлового поля. `FileFieldTarget`, как любой [FileTarget](../file-target/), ничего не рисует: задайте ему свой вид через его `data-dragging`, `data-rejecting` и `data-disabled`.
 
 ## Публичные CSS-переменные
 

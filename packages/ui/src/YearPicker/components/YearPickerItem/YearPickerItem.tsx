@@ -1,6 +1,5 @@
 import { FC } from 'react';
 import { GridCell, GridCellProps, GridItem, GridItemSize, GridItemVariant } from '../../../Grid';
-import { useYearPickerInternalContext } from '../../contexts';
 
 export interface YearPickerItemProps extends Omit<GridCellProps, 'value' | 'asChild'> {
   /**
@@ -31,11 +30,9 @@ export interface YearPickerItemProps extends Omit<GridCellProps, 'value' | 'asCh
  * come from the YearPicker unless set on the item.
  */
 export const YearPickerItem: FC<YearPickerItemProps> = ({ value, size, variant, children, ...props }) => {
-  const { size: _size, variant: _variant } = useYearPickerInternalContext()
-
   return (
     <GridCell value={value} {...props} asChild>
-      <GridItem size={size ?? _size} variant={variant ?? _variant}>
+      <GridItem size={size} variant={variant}>
         {children}
       </GridItem>
     </GridCell>

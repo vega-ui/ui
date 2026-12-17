@@ -6,7 +6,7 @@
 
 ## Required Parts
 
-- `CheckboxCard`: root labeled card and shared checkbox context
+- `CheckboxCard`: root labeled card that sets the size and variant of its checkbox
 - `CheckboxCardContent`: content column for the main message
 - `CheckboxCardControl`: control area for the checkbox affordance
 - `CheckboxCardControlInput`: the native checkbox inside the control

@@ -10,14 +10,14 @@ The root is a wrapping flex row of swatches. Every `ColorSwatchPickerItem` is a 
 | --- | --- | --- |
 | `--color-swatch-br-ratio` | `ColorSwatchPickerItem` | Corner rounding as a share of the swatch size: the border radius is the size times the ratio. `1`, the default, draws a circle; `0.25` a rounded square. Set it on the root to change every swatch. |
 | `--color-swatch-color` | `ColorSwatchPickerItem` | The color of the swatch, set from its `value`. |
-| `--color-swatch-size` | `ColorSwatchPickerItem` | Width and height of the swatch, set from `size`. |
+| `--color-swatch-size` | `ColorSwatchPickerItem` | Width and height of the swatch, set on the root from its `size`. |
 | `--color-swatch-checker` | `ColorSwatchPickerItem` | Color of the checkerboard behind a translucent color. |
 | `--color-swatch-ring` | `ColorSwatchPickerItem` | Color of the ring of a checked swatch: the swatch color, `--label-tertiary` for a "no color" swatch, or the error color when invalid. |
 
 ## Part-Level Variables
 
-- `ColorSwatchPicker`: `display: flex`, `flex-wrap: wrap` and a `gap` of `--spacing-6`; set your own `gap` or a grid through `className` or `style`.
-- `ColorSwatchPickerItem`: the variables above, with `data-size` for the size; the swatch sizes are `xs` 20px, `sm` 24px, `md` 32px, `lg` 40px and `xl` 48px.
+- `ColorSwatchPicker`: `display: flex`, `flex-wrap: wrap` and a `gap` of `--spacing-6`; set your own `gap` or a grid through `className` or `style`. It has `data-size` and sets `--color-swatch-size` for it; the swatch sizes are `xs` 20px, `sm` 24px, `md` 32px, `lg` 40px and `xl` 48px.
+- `ColorSwatchPickerItem`: the variables above; it inherits `--color-swatch-size` from the root.
 
 ## State And Variant Interaction
 

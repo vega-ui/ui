@@ -1,7 +1,17 @@
 .pageControl {
+    --page-control-item-size: 8px;
+
     display: flex;
     flex-direction: row;
     align-items: center;
     gap: var(--spacing-4);
     touch-action: none;
+}
+
+.pageControl:where([data-size='md']) {
+    --page-control-item-size: 12px;
+}
+
+.pageControl:where([data-size='lg']) {
+    --page-control-item-size: 16px;
 }

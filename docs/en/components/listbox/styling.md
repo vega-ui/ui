@@ -10,7 +10,8 @@ These variables belong to the option rows that `ListboxOption` renders.
 
 | Variable | Used By | Purpose |
 | --- | --- | --- |
-| `--option-size` | `ListboxOption` | Row height, set by `size` |
+| `--option-size` | `Listbox`, `ListboxOption` | Row height, set by `size` |
+| `--option-font-size`, `--option-line-height` | `Listbox`, `ListboxOption` | Row text size, set by `size` |
 | `--option-br-ratio` | `ListboxOption` | Row radius as a share of its height |
 | `--option-color` | `ListboxOption` | Text color |
 | `--option-background-color` | `ListboxOption` | Default background |
@@ -44,9 +45,9 @@ A flex column that inherits the gap of the list, so grouped and ungrouped option
 
 ### ListboxOption
 
-`ListboxOption` defines all `--option-*` variables on the row itself, so values set on `Listbox` do not reach it. Override them with a selector that targets the rows, or with `style` on each option.
+`Listbox` declares `--option-size`, `--option-font-size` and `--option-line-height` for its `size`, and the rows inherit them, so these three can be overridden on the list. The colors and `--option-br-ratio` are defined on the row itself, so values set on `Listbox` do not reach them; override them with a selector that targets the rows, or with `style` on each option.
 
-`size` on the list sets `--option-size` and the type scale of every row, and `size` on an option overrides it:
+`size` on the list sets the height and type scale of every row, and `size` on an option sets its own `data-size` and overrides it:
 
 - `sm`: `var(--control-sm-size)`
 - `md`: `var(--control-md-size)`, the default

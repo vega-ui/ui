@@ -60,8 +60,8 @@
     "ru": "Толщина обводки линий и фигур SVG (в px или pt)."
   },
   "AccordionItem.size": {
-    "en": "Controls the size of the trigger and affects typography and spacing. Falls back to context value if not provided.",
-    "ru": "Управляет размером триггера и влияет на типографику и интервалы. Если не задан, берётся значение из контекста."
+    "en": "Controls the size of the trigger and affects typography and spacing. Falls back to the size of the Accordion if not provided.",
+    "ru": "Управляет размером триггера и влияет на типографику и интервалы. Если не задан, берётся размер Accordion."
   },
   "AccordionItem.value": {
     "en": "Unique identifier for this accordion item. Used for managing open state within the accordion group.",
@@ -108,12 +108,12 @@
     "ru": "Ref, передаваемый на корневой элемент `span` аватара. Даёт доступ к DOM-узлу, например для фокуса или измерений."
   },
   "Avatar.size": {
-    "en": "Defines the size of the avatar. Affects both the container and any nested content (image, initials, etc.).",
-    "ru": "Определяет размер аватара. Влияет и на контейнер, и на вложенное содержимое (изображение, инициалы и т. д.)."
+    "en": "Defines the size of the avatar. Affects both the container and any nested content (image, initials, etc.). Without it, the avatar takes the inherited `--avatar-size` of an `AvatarStack`, and the `md` size otherwise.",
+    "ru": "Определяет размер аватара. Влияет и на контейнер, и на вложенное содержимое (изображение, инициалы и т. д.). Без него аватар берёт наследуемый `--avatar-size` из `AvatarStack`, а иначе размер `md`."
   },
   "Avatar.variant": {
-    "en": "Visual variant of the avatar. Can be used to differentiate between roles, types, or contexts. 'primary': Default visual style; 'secondary': Alternate or less prominent style",
-    "ru": "Визуальный вариант аватара. Позволяет различать роли, типы или контексты. 'primary': визуальный стиль по умолчанию; 'secondary': альтернативный или менее заметный стиль"
+    "en": "Visual variant of the avatar. Can be used to differentiate between roles, types, or contexts. 'primary': Default visual style; 'secondary': Alternate or less prominent style. Without it, the avatar takes the inherited `--avatar-background-color` and `--avatar-color` of an `AvatarStack`, and the `primary` colors otherwise.",
+    "ru": "Визуальный вариант аватара. Позволяет различать роли, типы или контексты. 'primary': визуальный стиль по умолчанию; 'secondary': альтернативный или менее заметный стиль. Без него аватар берёт наследуемые `--avatar-background-color` и `--avatar-color` из `AvatarStack`, а иначе цвета `primary`."
   },
   "AvatarFallback.asChild": {
     "en": "If true, renders the text as a child component using `Slot`. Useful for compatibility with native elements or other components.",
@@ -164,12 +164,12 @@
     "ru": "Ref, передаваемый на корневой элемент `span` аватара. Даёт доступ к DOM-узлу, например для фокуса или измерений."
   },
   "AvatarStackItem.size": {
-    "en": "Defines the size of the avatar. Affects both the container and any nested content (image, initials, etc.).",
-    "ru": "Определяет размер аватара. Влияет и на контейнер, и на вложенное содержимое (изображение, инициалы и т. д.)."
+    "en": "Defines the size of the avatar. Affects both the container and any nested content (image, initials, etc.). Without it, the avatar takes the inherited `--avatar-size` of an `AvatarStack`, and the `md` size otherwise.",
+    "ru": "Определяет размер аватара. Влияет и на контейнер, и на вложенное содержимое (изображение, инициалы и т. д.). Без него аватар берёт наследуемый `--avatar-size` из `AvatarStack`, а иначе размер `md`."
   },
   "AvatarStackItem.variant": {
-    "en": "Visual variant of the avatar. Can be used to differentiate between roles, types, or contexts. 'primary': Default visual style; 'secondary': Alternate or less prominent style",
-    "ru": "Визуальный вариант аватара. Позволяет различать роли, типы или контексты. 'primary': визуальный стиль по умолчанию; 'secondary': альтернативный или менее заметный стиль"
+    "en": "Visual variant of the avatar. Can be used to differentiate between roles, types, or contexts. 'primary': Default visual style; 'secondary': Alternate or less prominent style. Without it, the avatar takes the inherited `--avatar-background-color` and `--avatar-color` of an `AvatarStack`, and the `primary` colors otherwise.",
+    "ru": "Визуальный вариант аватара. Позволяет различать роли, типы или контексты. 'primary': визуальный стиль по умолчанию; 'secondary': альтернативный или менее заметный стиль. Без него аватар берёт наследуемые `--avatar-background-color` и `--avatar-color` из `AvatarStack`, а иначе цвета `primary`."
   },
   "Badge.appearance": {
     "en": "Visual appearance of the badge. Defines how the badge is styled (background, border, etc.).",
@@ -240,12 +240,12 @@
     "ru": "Ref, передаваемый на нативный элемент `<button>`. Даёт прямой доступ к DOM для управления фокусом или измерений."
   },
   "Button.size": {
-    "en": "Defines the size of the button. Affects padding, font size, and overall dimensions.",
-    "ru": "Определяет размер кнопки. Влияет на отступы, размер шрифта и общие габариты."
+    "en": "Defines the size of the button. Affects padding, font size, and overall dimensions. Without it the button follows the size of the group around it, `'md'` outside one.",
+    "ru": "Определяет размер кнопки. Влияет на отступы, размер шрифта и общие габариты. Без него кнопка берёт размер группы вокруг, `'md'` вне группы."
   },
   "Button.variant": {
-    "en": "Defines the visual style of the button, affecting color schemes and emphasis.",
-    "ru": "Определяет визуальный стиль кнопки: цветовую схему и акцент."
+    "en": "Defines the visual style of the button, affecting color schemes and emphasis. Without it the button follows the variant of the group around it, `'primary'` outside one.",
+    "ru": "Определяет визуальный стиль кнопки: цветовую схему и акцент. Без него кнопка берёт вариант группы вокруг, `'primary'` вне группы."
   },
   "Button.square": {
     "en": "Makes the button a square as wide as it is high, for a single icon. Name it with `aria-label` or `aria-labelledby`.",
@@ -276,8 +276,8 @@
     "ru": "Ref, передаваемый на нативный элемент `<button>`. Даёт прямой доступ к DOM для управления фокусом или измерений."
   },
   "ButtonBase.variant": {
-    "en": "Defines the visual style of the button, affecting color schemes and emphasis.",
-    "ru": "Определяет визуальный стиль кнопки: цветовую схему и акцент."
+    "en": "Defines the visual style of the button, affecting color schemes and emphasis. Without it the button follows the variant of the group around it, `'primary'` outside one.",
+    "ru": "Определяет визуальный стиль кнопки: цветовую схему и акцент. Без него кнопка берёт вариант группы вокруг, `'primary'` вне группы."
   },
   "Calendar.autoFocus": {
     "en": "Moves the focus into the calendar when it mounts, onto the tab stop of the shown view: the focused day, otherwise the selected day or today, otherwise the first available day.",
@@ -448,12 +448,12 @@
     "ru": "Ref, передаваемый на нативный элемент `<button>`. Даёт прямой доступ к DOM для управления фокусом или измерений."
   },
   "CalendarNextButton.size": {
-    "en": "Defines the size of the button. Affects padding, font size, and overall dimensions.",
-    "ru": "Определяет размер кнопки. Влияет на отступы, размер шрифта и общие габариты."
+    "en": "Defines the size of the button. Affects padding, font size, and overall dimensions. Without it the button follows the size of the group around it, `'md'` outside one.",
+    "ru": "Определяет размер кнопки. Влияет на отступы, размер шрифта и общие габариты. Без него кнопка берёт размер группы вокруг, `'md'` вне группы."
   },
   "CalendarNextButton.variant": {
-    "en": "Defines the visual style of the button, affecting color schemes and emphasis.",
-    "ru": "Определяет визуальный стиль кнопки: цветовую схему и акцент."
+    "en": "Defines the visual style of the button, affecting color schemes and emphasis. Without it the button follows the variant of the group around it, `'primary'` outside one.",
+    "ru": "Определяет визуальный стиль кнопки: цветовую схему и акцент. Без него кнопка берёт вариант группы вокруг, `'primary'` вне группы."
   },
   "CalendarNextButton.square": {
     "en": "Makes the button a square as wide as it is high, for a single icon. Name it with `aria-label` or `aria-labelledby`.",
@@ -484,12 +484,12 @@
     "ru": "Ref, передаваемый на нативный элемент `<button>`. Даёт прямой доступ к DOM для управления фокусом или измерений."
   },
   "CalendarPrevButton.size": {
-    "en": "Defines the size of the button. Affects padding, font size, and overall dimensions.",
-    "ru": "Определяет размер кнопки. Влияет на отступы, размер шрифта и общие габариты."
+    "en": "Defines the size of the button. Affects padding, font size, and overall dimensions. Without it the button follows the size of the group around it, `'md'` outside one.",
+    "ru": "Определяет размер кнопки. Влияет на отступы, размер шрифта и общие габариты. Без него кнопка берёт размер группы вокруг, `'md'` вне группы."
   },
   "CalendarPrevButton.variant": {
-    "en": "Defines the visual style of the button, affecting color schemes and emphasis.",
-    "ru": "Определяет визуальный стиль кнопки: цветовую схему и акцент."
+    "en": "Defines the visual style of the button, affecting color schemes and emphasis. Without it the button follows the variant of the group around it, `'primary'` outside one.",
+    "ru": "Определяет визуальный стиль кнопки: цветовую схему и акцент. Без него кнопка берёт вариант группы вокруг, `'primary'` вне группы."
   },
   "CalendarPrevButton.square": {
     "en": "Makes the button a square as wide as it is high, for a single icon. Name it with `aria-label` or `aria-labelledby`.",
@@ -520,12 +520,12 @@
     "ru": "Ref, передаваемый на нативный элемент `<button>`. Даёт прямой доступ к DOM для управления фокусом или измерений."
   },
   "CalendarViewButton.size": {
-    "en": "Defines the size of the button. Affects padding, font size, and overall dimensions.",
-    "ru": "Определяет размер кнопки. Влияет на отступы, размер шрифта и общие габариты."
+    "en": "Defines the size of the button. Affects padding, font size, and overall dimensions. Without it the button follows the size of the group around it, `'md'` outside one.",
+    "ru": "Определяет размер кнопки. Влияет на отступы, размер шрифта и общие габариты. Без него кнопка берёт размер группы вокруг, `'md'` вне группы."
   },
   "CalendarViewButton.variant": {
-    "en": "Defines the visual style of the button, affecting color schemes and emphasis.",
-    "ru": "Определяет визуальный стиль кнопки: цветовую схему и акцент."
+    "en": "Defines the visual style of the button, affecting color schemes and emphasis. Without it the button follows the variant of the group around it, `'primary'` outside one.",
+    "ru": "Определяет визуальный стиль кнопки: цветовую схему и акцент. Без него кнопка берёт вариант группы вокруг, `'primary'` вне группы."
   },
   "CalendarViewButton.view": {
     "en": "View the button opens: `'month'` for `CalendarMonths`, `'year'` for `CalendarYears`. Pressing it again goes back to the days, or to the months with `granularity=\"month\"`, where the month button is disabled.",
@@ -632,12 +632,12 @@
     "ru": "Рендерит чекбокс как его единственный дочерний элемент вместо `<label>` — для чекбокса внутри другой метки."
   },
   "Checkbox.size": {
-    "en": "Size of the checkbox input and its visual marker.",
-    "ru": "Размер чекбокса и его визуального маркера."
+    "en": "Size of the checkbox input and its visual marker. Without it, the checkbox takes the inherited `--checkbox-size` of a `CheckboxCard`, and the `md` size otherwise.",
+    "ru": "Размер чекбокса и его визуального маркера. Без него чекбокс берёт наследуемый `--checkbox-size` из `CheckboxCard`, а иначе размер `md`."
   },
   "Checkbox.variant": {
-    "en": "Visual variant of the checkbox, for theme or context switching.",
-    "ru": "Визуальный вариант чекбокса для переключения темы или контекста."
+    "en": "Visual variant of the checkbox, for theme or context switching. Without it, the checkbox takes the inherited `--checkbox-checked-*` colors of a `CheckboxCard`, and the `primary` colors otherwise.",
+    "ru": "Визуальный вариант чекбокса для переключения темы или контекста. Без него чекбокс берёт наследуемые цвета `--checkbox-checked-*` из `CheckboxCard`, а иначе цвета `primary`."
   },
   "CheckboxCard.asChild": {
     "en": "If true, renders the trigger as a child element using `Slot`. This enables custom wrappers (e.g., `<a>`, `<div>`) to inherit behavior.",
@@ -664,12 +664,12 @@
     "ru": "Ref на `<span>`, который держит чекбокс внутри метки карточки."
   },
   "CheckboxCardControl.size": {
-    "en": "Size of the checkbox input and its visual marker.",
-    "ru": "Размер чекбокса и его визуального маркера."
+    "en": "Size of the checkbox input and its visual marker. Without it, the checkbox takes the inherited `--checkbox-size` of a `CheckboxCard`, and the `md` size otherwise.",
+    "ru": "Размер чекбокса и его визуального маркера. Без него чекбокс берёт наследуемый `--checkbox-size` из `CheckboxCard`, а иначе размер `md`."
   },
   "CheckboxCardControl.variant": {
-    "en": "Visual variant of the checkbox, for theme or context switching.",
-    "ru": "Визуальный вариант чекбокса для переключения темы или контекста."
+    "en": "Visual variant of the checkbox, for theme or context switching. Without it, the checkbox takes the inherited `--checkbox-checked-*` colors of a `CheckboxCard`, and the `primary` colors otherwise.",
+    "ru": "Визуальный вариант чекбокса для переключения темы или контекста. Без него чекбокс берёт наследуемые цвета `--checkbox-checked-*` из `CheckboxCard`, а иначе цвета `primary`."
   },
   "CheckboxCardControlInput.indeterminate": {
     "en": "Sets the native `indeterminate` property of the input. Often used when only some nested items are selected. It has no HTML attribute, so it is applied imperatively.",
@@ -884,12 +884,12 @@
     "ru": "Ref, передаваемый на нативный элемент `<button>`. Даёт прямой доступ к DOM для управления фокусом или измерений."
   },
   "ComboboxTrigger.size": {
-    "en": "Defines the size of the button. Affects padding, font size, and overall dimensions.",
-    "ru": "Определяет размер кнопки. Влияет на отступы, размер шрифта и общие габариты."
+    "en": "Defines the size of the button. Affects padding, font size, and overall dimensions. Without it the button follows the size of the group around it, `'md'` outside one.",
+    "ru": "Определяет размер кнопки. Влияет на отступы, размер шрифта и общие габариты. Без него кнопка берёт размер группы вокруг, `'md'` вне группы."
   },
   "ComboboxTrigger.variant": {
-    "en": "Defines the visual style of the button, affecting color schemes and emphasis.",
-    "ru": "Определяет визуальный стиль кнопки: цветовую схему и акцент."
+    "en": "Defines the visual style of the button, affecting color schemes and emphasis. Without it the button follows the variant of the group around it, `'primary'` outside one.",
+    "ru": "Определяет визуальный стиль кнопки: цветовую схему и акцент. Без него кнопка берёт вариант группы вокруг, `'primary'` вне группы."
   },
   "ComboboxTrigger.square": {
     "en": "Makes the button a square as wide as it is high, for a single icon. Name it with `aria-label` or `aria-labelledby`.",
@@ -1860,12 +1860,12 @@
     "ru": "Ref на элемент."
   },
   "GridItem.size": {
-    "en": "Controls the item’s visual size.",
-    "ru": "Управляет визуальным размером элемента."
+    "en": "Controls the item’s visual size. Without it, the item takes the inherited `--grid-item-size`, `--grid-item-font-size` and `--grid-item-line-height` of a picker, and the `md` size otherwise.",
+    "ru": "Управляет визуальным размером элемента. Без него элемент берёт наследуемые `--grid-item-size`, `--grid-item-font-size` и `--grid-item-line-height` пикера, а иначе размер `md`."
   },
   "GridItem.variant": {
-    "en": "Color of the selected item.",
-    "ru": "Цвет выбранного элемента."
+    "en": "Color of the selected item. Without it, the item takes the inherited `--grid-item-selected-*` colors of a picker, and the `secondary` colors otherwise.",
+    "ru": "Цвет выбранного элемента. Без него элемент берёт наследуемые цвета `--grid-item-selected-*` пикера, а иначе цвета `secondary`."
   },
   "GridRow.asChild": {
     "en": "When `true`, renders the child element instead of a `<div>`, merging the props, for example a `<tr>`.",
@@ -2144,8 +2144,8 @@
     "ru": "Ref, передаваемый на корневой div варианта."
   },
   "ListboxOption.size": {
-    "en": "Size of the option for visual styling.",
-    "ru": "Размер варианта для визуальной стилизации."
+    "en": "Size of the option. Without it, the option takes the inherited `--option-size`, `--option-font-size` and `--option-line-height` of its list, and the `md` size otherwise.",
+    "ru": "Размер варианта. Без него вариант берёт унаследованные `--option-size`, `--option-font-size` и `--option-line-height` своего списка, а иначе размер `md`."
   },
   "ListboxOption.value": {
     "en": "The value of this option, passed to the change callback when it is selected.",
@@ -2620,12 +2620,12 @@
     "ru": "Ref, передаваемый на нативный элемент `<button>`. Даёт прямой доступ к DOM для управления фокусом или измерений."
   },
   "NumberFieldDecrementButton.size": {
-    "en": "Defines the size of the button. Affects padding, font size, and overall dimensions.",
-    "ru": "Определяет размер кнопки. Влияет на отступы, размер шрифта и общие габариты."
+    "en": "Defines the size of the button. Affects padding, font size, and overall dimensions. Without it the button follows the size of the group around it, `'md'` outside one.",
+    "ru": "Определяет размер кнопки. Влияет на отступы, размер шрифта и общие габариты. Без него кнопка берёт размер группы вокруг, `'md'` вне группы."
   },
   "NumberFieldDecrementButton.variant": {
-    "en": "Defines the visual style of the button, affecting color schemes and emphasis.",
-    "ru": "Определяет визуальный стиль кнопки: цветовую схему и акцент."
+    "en": "Defines the visual style of the button, affecting color schemes and emphasis. Without it the button follows the variant of the group around it, `'primary'` outside one.",
+    "ru": "Определяет визуальный стиль кнопки: цветовую схему и акцент. Без него кнопка берёт вариант группы вокруг, `'primary'` вне группы."
   },
   "NumberFieldDecrementButton.square": {
     "en": "Makes the button a square as wide as it is high, for a single icon. Name it with `aria-label` or `aria-labelledby`.",
@@ -2656,12 +2656,12 @@
     "ru": "Ref, передаваемый на нативный элемент `<button>`. Даёт прямой доступ к DOM для управления фокусом или измерений."
   },
   "NumberFieldIncrementButton.size": {
-    "en": "Defines the size of the button. Affects padding, font size, and overall dimensions.",
-    "ru": "Определяет размер кнопки. Влияет на отступы, размер шрифта и общие габариты."
+    "en": "Defines the size of the button. Affects padding, font size, and overall dimensions. Without it the button follows the size of the group around it, `'md'` outside one.",
+    "ru": "Определяет размер кнопки. Влияет на отступы, размер шрифта и общие габариты. Без него кнопка берёт размер группы вокруг, `'md'` вне группы."
   },
   "NumberFieldIncrementButton.variant": {
-    "en": "Defines the visual style of the button, affecting color schemes and emphasis.",
-    "ru": "Определяет визуальный стиль кнопки: цветовую схему и акцент."
+    "en": "Defines the visual style of the button, affecting color schemes and emphasis. Without it the button follows the variant of the group around it, `'primary'` outside one.",
+    "ru": "Определяет визуальный стиль кнопки: цветовую схему и акцент. Без него кнопка берёт вариант группы вокруг, `'primary'` вне группы."
   },
   "NumberFieldIncrementButton.square": {
     "en": "Makes the button a square as wide as it is high, for a single icon. Name it with `aria-label` or `aria-labelledby`.",
@@ -2692,8 +2692,8 @@
     "ru": "Выбран ли этот вариант сейчас."
   },
   "Option.size": {
-    "en": "Size of the option for visual styling.",
-    "ru": "Размер варианта для визуальной стилизации."
+    "en": "Size of the option. Without it, the option takes the inherited `--option-size`, `--option-font-size` and `--option-line-height` of its list, and the `md` size otherwise.",
+    "ru": "Размер варианта. Без него вариант берёт унаследованные `--option-size`, `--option-font-size` и `--option-line-height` своего списка, а иначе размер `md`."
   },
   "PageControl.active": {
     "en": "Controlled active index.",
@@ -2932,8 +2932,8 @@
     "ru": "Ref на корневой элемент."
   },
   "PhoneFieldSelect.size": {
-    "en": "Visual size of the select control.",
-    "ru": "Визуальный размер элемента выбора."
+    "en": "Visual size of the select control and its options. Without it, the select takes the inherited `--select-*` and `--option-*` values of the field it is in, such as a PhoneField, and the `md` size otherwise.",
+    "ru": "Визуальный размер элемента выбора и его вариантов. Без него select берёт унаследованные значения `--select-*` и `--option-*` поля, в котором стоит, например PhoneField, а иначе размер `md`."
   },
   "PhoneFieldSelect.typeahead": {
     "en": "Enables moving to an option by typing the start of its label.",
@@ -3172,8 +3172,8 @@
     "ru": "Ref на корневой элемент."
   },
   "Select.size": {
-    "en": "Visual size of the select control.",
-    "ru": "Визуальный размер элемента выбора."
+    "en": "Visual size of the select control and its options. Without it, the select takes the inherited `--select-*` and `--option-*` values of the field it is in, such as a PhoneField, and the `md` size otherwise.",
+    "ru": "Визуальный размер элемента выбора и его вариантов. Без него select берёт унаследованные значения `--select-*` и `--option-*` поля, в котором стоит, например PhoneField, а иначе размер `md`."
   },
   "Select.typeahead": {
     "en": "Enables moving to an option by typing the start of its label.",
@@ -3228,8 +3228,8 @@
     "ru": "Ref, передаваемый на корневой div варианта."
   },
   "SelectOption.size": {
-    "en": "Size of the option for visual styling.",
-    "ru": "Размер варианта для визуальной стилизации."
+    "en": "Size of the option. Without it, the option takes the inherited `--option-size`, `--option-font-size` and `--option-line-height` of its list, and the `md` size otherwise.",
+    "ru": "Размер варианта. Без него вариант берёт унаследованные `--option-size`, `--option-font-size` и `--option-line-height` своего списка, а иначе размер `md`."
   },
   "SelectOption.value": {
     "en": "The value of this option, passed to the change callback when it is selected.",
@@ -4092,16 +4092,16 @@
     "ru": "Ref, передаваемый на нативный элемент `<button>`. Даёт прямой доступ к DOM для управления фокусом или измерений."
   },
   "DateFieldTrigger.size": {
-    "en": "Defines the size of the button. Affects padding, font size, and overall dimensions.",
-    "ru": "Определяет размер кнопки. Влияет на отступы, размер шрифта и общие габариты."
+    "en": "Defines the size of the button. Affects padding, font size, and overall dimensions. Without it the button follows the size of the group around it, `'md'` outside one.",
+    "ru": "Определяет размер кнопки. Влияет на отступы, размер шрифта и общие габариты. Без него кнопка берёт размер группы вокруг, `'md'` вне группы."
   },
   "DateFieldTrigger.square": {
     "en": "Makes the button a square as wide as it is high, for a single icon. Name it with `aria-label` or `aria-labelledby`.",
     "ru": "Делает кнопку квадратной — такой же ширины, как высоты, — для одной иконки. Назовите её через `aria-label` или `aria-labelledby`."
   },
   "DateFieldTrigger.variant": {
-    "en": "Defines the visual style of the button, affecting color schemes and emphasis.",
-    "ru": "Определяет визуальный стиль кнопки: цветовую схему и акцент."
+    "en": "Defines the visual style of the button, affecting color schemes and emphasis. Without it the button follows the variant of the group around it, `'primary'` outside one.",
+    "ru": "Определяет визуальный стиль кнопки: цветовую схему и акцент. Без него кнопка берёт вариант группы вокруг, `'primary'` вне группы."
   },
   "DateRangeFieldTrigger.appearance": {
     "en": "Adjusts the button's structural appearance (background, border, etc.).",
@@ -4128,16 +4128,16 @@
     "ru": "Ref, передаваемый на нативный элемент `<button>`. Даёт прямой доступ к DOM для управления фокусом или измерений."
   },
   "DateRangeFieldTrigger.size": {
-    "en": "Defines the size of the button. Affects padding, font size, and overall dimensions.",
-    "ru": "Определяет размер кнопки. Влияет на отступы, размер шрифта и общие габариты."
+    "en": "Defines the size of the button. Affects padding, font size, and overall dimensions. Without it the button follows the size of the group around it, `'md'` outside one.",
+    "ru": "Определяет размер кнопки. Влияет на отступы, размер шрифта и общие габариты. Без него кнопка берёт размер группы вокруг, `'md'` вне группы."
   },
   "DateRangeFieldTrigger.square": {
     "en": "Makes the button a square as wide as it is high, for a single icon. Name it with `aria-label` or `aria-labelledby`.",
     "ru": "Делает кнопку квадратной — такой же ширины, как высоты, — для одной иконки. Назовите её через `aria-label` или `aria-labelledby`."
   },
   "DateRangeFieldTrigger.variant": {
-    "en": "Defines the visual style of the button, affecting color schemes and emphasis.",
-    "ru": "Определяет визуальный стиль кнопки: цветовую схему и акцент."
+    "en": "Defines the visual style of the button, affecting color schemes and emphasis. Without it the button follows the variant of the group around it, `'primary'` outside one.",
+    "ru": "Определяет визуальный стиль кнопки: цветовую схему и акцент. Без него кнопка берёт вариант группы вокруг, `'primary'` вне группы."
   },
   "DateTimeFieldTrigger.appearance": {
     "en": "Adjusts the button's structural appearance (background, border, etc.).",
@@ -4164,16 +4164,16 @@
     "ru": "Ref, передаваемый на нативный элемент `<button>`. Даёт прямой доступ к DOM для управления фокусом или измерений."
   },
   "DateTimeFieldTrigger.size": {
-    "en": "Defines the size of the button. Affects padding, font size, and overall dimensions.",
-    "ru": "Определяет размер кнопки. Влияет на отступы, размер шрифта и общие габариты."
+    "en": "Defines the size of the button. Affects padding, font size, and overall dimensions. Without it the button follows the size of the group around it, `'md'` outside one.",
+    "ru": "Определяет размер кнопки. Влияет на отступы, размер шрифта и общие габариты. Без него кнопка берёт размер группы вокруг, `'md'` вне группы."
   },
   "DateTimeFieldTrigger.square": {
     "en": "Makes the button a square as wide as it is high, for a single icon. Name it with `aria-label` or `aria-labelledby`.",
     "ru": "Делает кнопку квадратной — такой же ширины, как высоты, — для одной иконки. Назовите её через `aria-label` или `aria-labelledby`."
   },
   "DateTimeFieldTrigger.variant": {
-    "en": "Defines the visual style of the button, affecting color schemes and emphasis.",
-    "ru": "Определяет визуальный стиль кнопки: цветовую схему и акцент."
+    "en": "Defines the visual style of the button, affecting color schemes and emphasis. Without it the button follows the variant of the group around it, `'primary'` outside one.",
+    "ru": "Определяет визуальный стиль кнопки: цветовую схему и акцент. Без него кнопка берёт вариант группы вокруг, `'primary'` вне группы."
   },
   "PasswordFieldToggle.appearance": {
     "en": "Adjusts the button's structural appearance (background, border, etc.).",
@@ -4200,16 +4200,16 @@
     "ru": "Ref, передаваемый на нативный элемент `<button>`. Даёт прямой доступ к DOM для управления фокусом или измерений."
   },
   "PasswordFieldToggle.size": {
-    "en": "Defines the size of the button. Affects padding, font size, and overall dimensions.",
-    "ru": "Определяет размер кнопки. Влияет на отступы, размер шрифта и общие габариты."
+    "en": "Defines the size of the button. Affects padding, font size, and overall dimensions. Without it the button follows the size of the group around it, `'md'` outside one.",
+    "ru": "Определяет размер кнопки. Влияет на отступы, размер шрифта и общие габариты. Без него кнопка берёт размер группы вокруг, `'md'` вне группы."
   },
   "PasswordFieldToggle.square": {
     "en": "Makes the button a square as wide as it is high, for a single icon. Name it with `aria-label` or `aria-labelledby`.",
     "ru": "Делает кнопку квадратной — такой же ширины, как высоты, — для одной иконки. Назовите её через `aria-label` или `aria-labelledby`."
   },
   "PasswordFieldToggle.variant": {
-    "en": "Defines the visual style of the button, affecting color schemes and emphasis.",
-    "ru": "Определяет визуальный стиль кнопки: цветовую схему и акцент."
+    "en": "Defines the visual style of the button, affecting color schemes and emphasis. Without it the button follows the variant of the group around it, `'primary'` outside one.",
+    "ru": "Определяет визуальный стиль кнопки: цветовую схему и акцент. Без него кнопка берёт вариант группы вокруг, `'primary'` вне группы."
   },
   "Toggle.asChild": {
     "en": "Renders the only child element as the toggle instead of a Button, like a link.",
@@ -4244,8 +4244,8 @@
     "ru": "Ref, передаваемый на нативный элемент `<button>`. Даёт прямой доступ к DOM для управления фокусом или измерений."
   },
   "Toggle.size": {
-    "en": "Defines the size of the button. Affects padding, font size, and overall dimensions.",
-    "ru": "Определяет размер кнопки. Влияет на отступы, размер шрифта и общие габариты."
+    "en": "Defines the size of the button. Affects padding, font size, and overall dimensions. Without it the button follows the size of the group around it, `'md'` outside one.",
+    "ru": "Определяет размер кнопки. Влияет на отступы, размер шрифта и общие габариты. Без него кнопка берёт размер группы вокруг, `'md'` вне группы."
   },
   "Toggle.square": {
     "en": "Makes the button a square as wide as it is high, for a single icon. Name it with `aria-label` or `aria-labelledby`.",
@@ -4300,8 +4300,8 @@
     "ru": "Ref, передаваемый на нативный элемент `<button>`. Даёт прямой доступ к DOM для управления фокусом или измерений."
   },
   "ToggleGroupToggle.size": {
-    "en": "Defines the size of the button. Affects padding, font size, and overall dimensions.",
-    "ru": "Определяет размер кнопки. Влияет на отступы, размер шрифта и общие габариты."
+    "en": "Defines the size of the button. Affects padding, font size, and overall dimensions. Without it the button follows the size of the group around it, `'md'` outside one.",
+    "ru": "Определяет размер кнопки. Влияет на отступы, размер шрифта и общие габариты. Без него кнопка берёт размер группы вокруг, `'md'` вне группы."
   },
   "ToggleGroupToggle.square": {
     "en": "Makes the button a square as wide as it is high, for a single icon. Name it with `aria-label` or `aria-labelledby`.",
@@ -4484,16 +4484,16 @@
     "ru": "Ref, передаваемый на нативный элемент `<button>`. Даёт прямой доступ к DOM для управления фокусом или измерений."
   },
   "TimeFieldTrigger.size": {
-    "en": "Defines the size of the button. Affects padding, font size, and overall dimensions.",
-    "ru": "Определяет размер кнопки. Влияет на отступы, размер шрифта и общие габариты."
+    "en": "Defines the size of the button. Affects padding, font size, and overall dimensions. Without it the button follows the size of the group around it, `'md'` outside one.",
+    "ru": "Определяет размер кнопки. Влияет на отступы, размер шрифта и общие габариты. Без него кнопка берёт размер группы вокруг, `'md'` вне группы."
   },
   "TimeFieldTrigger.square": {
     "en": "Makes the button a square as wide as it is high, for a single icon. Name it with `aria-label` or `aria-labelledby`.",
     "ru": "Делает кнопку квадратной — такой же ширины, как высоты, — для одной иконки. Назовите её через `aria-label` или `aria-labelledby`."
   },
   "TimeFieldTrigger.variant": {
-    "en": "Defines the visual style of the button, affecting color schemes and emphasis.",
-    "ru": "Определяет визуальный стиль кнопки: цветовую схему и акцент."
+    "en": "Defines the visual style of the button, affecting color schemes and emphasis. Without it the button follows the variant of the group around it, `'primary'` outside one.",
+    "ru": "Определяет визуальный стиль кнопки: цветовую схему и акцент. Без него кнопка берёт вариант группы вокруг, `'primary'` вне группы."
   },
   "WheelPickerColumn.autoFocus": {
     "en": "If true, the column takes the focus once it mounts, like a native control with `autofocus`, for example as the first column in a popover.",
@@ -4692,16 +4692,16 @@
     "ru": "Ref, передаваемый на нативный элемент `<button>`. Даёт прямой доступ к DOM для управления фокусом или измерений."
   },
   "MonthFieldTrigger.size": {
-    "en": "Defines the size of the button. Affects padding, font size, and overall dimensions.",
-    "ru": "Определяет размер кнопки. Влияет на отступы, размер шрифта и общие габариты."
+    "en": "Defines the size of the button. Affects padding, font size, and overall dimensions. Without it the button follows the size of the group around it, `'md'` outside one.",
+    "ru": "Определяет размер кнопки. Влияет на отступы, размер шрифта и общие габариты. Без него кнопка берёт размер группы вокруг, `'md'` вне группы."
   },
   "MonthFieldTrigger.square": {
     "en": "Makes the button a square as wide as it is high, for a single icon. Name it with `aria-label` or `aria-labelledby`.",
     "ru": "Делает кнопку квадратной — такой же ширины, как высоты, — для одной иконки. Назовите её через `aria-label` или `aria-labelledby`."
   },
   "MonthFieldTrigger.variant": {
-    "en": "Defines the visual style of the button, affecting color schemes and emphasis.",
-    "ru": "Определяет визуальный стиль кнопки: цветовую схему и акцент."
+    "en": "Defines the visual style of the button, affecting color schemes and emphasis. Without it the button follows the variant of the group around it, `'primary'` outside one.",
+    "ru": "Определяет визуальный стиль кнопки: цветовую схему и акцент. Без него кнопка берёт вариант группы вокруг, `'primary'` вне группы."
   },
   "Calendar.granularity": {
     "en": "What a pick selects: 'day' — a day of `CalendarDays`; the month and year views only navigate; 'week' — a week of `CalendarDays`, as the `YYYY-MM-DD` of its first day,. which follows `locale`; picking any day selects its whole week, and `disabledDates` is checked against the first day of each week 'month' — a month of `CalendarMonths`, as the `YYYY-MM-DD` of its first. day; the months are the base view instead of the days, the previous and next buttons step years, and the year view goes back to the months; `disabledDates` is checked against the first day of each month",
@@ -4888,8 +4888,8 @@
     "ru": "Показываемый цвет, любой цвет CSS, или `''` — «без цвета», нарисованный перечёркнутым. По умолчанию — цвет окружающего `ColorPicker` или `ColorField`, «без цвета», пока их значение `''`, иначе чёрный."
   },
   "ColorSwatch.size": {
-    "en": "Size of the swatch.",
-    "ru": "Размер образца."
+    "en": "Size of the swatch. Without it, the swatch takes the inherited `--color-swatch-size` of a `ColorSwatchPicker`, and the `md` size otherwise.",
+    "ru": "Размер образца. Без него образец берёт наследуемый `--color-swatch-size` из `ColorSwatchPicker`, а иначе размер `md`."
   },
   "ColorSwatch.ref": {
     "en": "Ref to the swatch element (`<span>`, or the child element with `asChild`).",
@@ -4976,16 +4976,16 @@
     "ru": "Ref, передаваемый на нативный элемент `<button>`. Даёт прямой доступ к DOM для управления фокусом или измерений."
   },
   "ColorFieldTrigger.size": {
-    "en": "Defines the size of the button. Affects padding, font size, and overall dimensions.",
-    "ru": "Определяет размер кнопки. Влияет на отступы, размер шрифта и общие габариты."
+    "en": "Defines the size of the button. Affects padding, font size, and overall dimensions. Without it the button follows the size of the group around it, `'md'` outside one.",
+    "ru": "Определяет размер кнопки. Влияет на отступы, размер шрифта и общие габариты. Без него кнопка берёт размер группы вокруг, `'md'` вне группы."
   },
   "ColorFieldTrigger.square": {
     "en": "Makes the button a square as wide as it is high, for a single icon. Name it with `aria-label` or `aria-labelledby`.",
     "ru": "Делает кнопку квадратной — такой же ширины, как высоты, — для одной иконки. Назовите её через `aria-label` или `aria-labelledby`."
   },
   "ColorFieldTrigger.variant": {
-    "en": "Defines the visual style of the button, affecting color schemes and emphasis.",
-    "ru": "Определяет визуальный стиль кнопки: цветовую схему и акцент."
+    "en": "Defines the visual style of the button, affecting color schemes and emphasis. Without it the button follows the variant of the group around it, `'primary'` outside one.",
+    "ru": "Определяет визуальный стиль кнопки: цветовую схему и акцент. Без него кнопка берёт вариант группы вокруг, `'primary'` вне группы."
   },
   "ColorArea.value": {
     "en": "Controlled color: a lowercase `#rrggbb`, like a native `<input type=\"color\">`; `#rrggbbaa` with `alpha`, where a native input gives `color(srgb r g b / a)`; or `color(display-p3 r g b)` with `colorSpace=\"display-p3\"`; `''` for no color. Ignored inside a `ColorPicker` or `ColorField`, whose color the part changes.",
@@ -5068,12 +5068,12 @@
     "ru": "Если true, рендерит кнопку как дочерний компонент через `Slot` (например, из Radix UI). Включает полиморфный рендер — полезно, чтобы кнопка работала как ссылка или собственный тег."
   },
   "FileFieldClear.size": {
-    "en": "Defines the size of the button. Affects padding, font size, and overall dimensions.",
-    "ru": "Определяет размер кнопки. Влияет на отступы, размер шрифта и общие габариты."
+    "en": "Defines the size of the button. Affects padding, font size, and overall dimensions. Without it the button follows the size of the group around it, `'md'` outside one.",
+    "ru": "Определяет размер кнопки. Влияет на отступы, размер шрифта и общие габариты. Без него кнопка берёт размер группы вокруг, `'md'` вне группы."
   },
   "FileFieldClear.variant": {
-    "en": "Defines the visual style of the button, affecting color schemes and emphasis.",
-    "ru": "Определяет визуальный стиль кнопки: цветовую схему и акцент."
+    "en": "Defines the visual style of the button, affecting color schemes and emphasis. Without it the button follows the variant of the group around it, `'primary'` outside one.",
+    "ru": "Определяет визуальный стиль кнопки: цветовую схему и акцент. Без него кнопка берёт вариант группы вокруг, `'primary'` вне группы."
   },
   "FileFieldClear.appearance": {
     "en": "Adjusts the button's structural appearance (background, border, etc.).",

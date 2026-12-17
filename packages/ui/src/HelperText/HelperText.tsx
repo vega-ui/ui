@@ -3,7 +3,6 @@ import { FC } from 'react';
 import style from './style.module.css'
 import { csx } from '@vega-ui/utils';
 import { Text, TextProps } from '../Text';
-import { sizeMapper } from './helpers';
 import { HelperTextSize } from './types';
 
 export interface HelperTextProps extends Omit<TextProps, 'textStyle'> {
@@ -24,9 +23,9 @@ export const HelperText: FC<HelperTextProps> = ({ className, size = 'md', invali
   return (
     <Text
       asChild
+      data-size={size}
       className={csx(style.helperText, className)}
       data-invalid={invalid || undefined}
-      textStyle={sizeMapper(size)}
       {...props}
     >
       <p>{children}</p>

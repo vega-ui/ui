@@ -1,5 +1,4 @@
 import { FC } from 'react';
-import { useTextFieldContext } from '../../../TextField/contexts';
 import { useSnapshot } from '../../../internals/widget';
 import { Calendar, CalendarProps, CalendarSize } from '../../../Calendar';
 import { usePopoverInternalContext } from '../../../Popover/contexts';
@@ -32,8 +31,7 @@ export interface MonthFieldCalendarProps extends Omit<CalendarProps, 'size' | 'g
  * field or input keeps its month.
  */
 export const MonthFieldCalendar: FC<MonthFieldCalendarProps> = ({ onChangeValue: _onChangeValue, ...props }) => {
-  const { size } = useTextFieldContext()
-  const { handle, max, min, calendar, locale, today, readOnly } = useMonthFieldContext()
+  const { handle, size, max, min, calendar, locale, today, readOnly } = useMonthFieldContext()
   const month = useSnapshot(handle, valueOf)
   const popover = usePopoverInternalContext()
   const open = useSnapshot(popover.handle, (state) => state.open)

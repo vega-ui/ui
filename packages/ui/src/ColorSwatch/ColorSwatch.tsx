@@ -18,8 +18,8 @@ export interface ColorSwatchProps extends HTMLAttributes<HTMLElement> {
   color?: string
 
   /**
-   * Size of the swatch.
-   * @default "md"
+   * Size of the swatch. Without it, the swatch takes the inherited
+   * `--color-swatch-size` of a `ColorSwatchPicker`, and the `md` size otherwise.
    */
   size?: ColorSwatchSize
 
@@ -41,7 +41,7 @@ export interface ColorSwatchProps extends HTMLAttributes<HTMLElement> {
  * a rounded square. It is decorative: give it `role="img"` and an
  * `aria-label` when the color carries meaning of its own.
  */
-export const ColorSwatch: FC<ColorSwatchProps> = ({ color, size = 'md', asChild, children, className, style: cssStyle, ...props }) => {
+export const ColorSwatch: FC<ColorSwatchProps> = ({ color, size, asChild, children, className, style: cssStyle, ...props }) => {
   const picker = useColorPickerContext()
   const followed = color === undefined ? picker?.handle : undefined
   const current = useSnapshot(followed ?? idleColorHandle(), (state) => (state.value === '' ? '' : colorValueOf(state)))

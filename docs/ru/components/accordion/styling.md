@@ -11,12 +11,14 @@
 | `--disabled-opacity` | `AccordionTrigger` | Приглушение отключённого триггера. |
 | `--focus-color` | `AccordionTrigger` | Цвет обводки фокуса. |
 | `--spacing-4` | `AccordionContent` | Нижний отступ открытого содержимого. |
-| `--spacing-6`, `--spacing-7`, `--spacing-8` | `AccordionTrigger` | Внутренние отступы триггера в зависимости от размера. |
+| `--accordion-trigger-padding-block` | `AccordionTrigger` | Вертикальные отступы триггера в зависимости от размера. |
+| `--accordion-header-font-size`, `--accordion-header-line-height`, `--accordion-header-font-weight`, `--accordion-header-letter-spacing` | `AccordionHeader` | Текст заголовка в зависимости от размера, пока у заголовка нет `textStyle`. |
+| `--accordion-icon-size` | `AccordionIcon` | Размер иконки в зависимости от размера, если у иконки нет своего `size`. |
 | `--transition-state-delay` | `AccordionIcon` | Длительность поворота при открытии и закрытии. |
 
 ## Переменные на уровне частей
 
-- `Accordion`: сбрасывает раскладку и отступы списка.
+- `Accordion`: сбрасывает раскладку и отступы списка. У него есть `data-size`, и он задаёт переменные `--accordion-*` для своего размера; `AccordionItem` со своим `size` получает `data-size` и задаёт их для себя. Части их наследуют.
 - `AccordionTrigger`: управляет раскладкой на всю ширину, унаследованной типографикой и кольцом фокуса.
 - `AccordionContent`: добавляет отступы в открытом состоянии, а не владеет крупной визуальной поверхностью.
 - `AccordionIcon`: поворачивается, пока у его триггера `aria-expanded="true"`, `:where([aria-expanded='true']) > .icon`, и наследует цвет окружения. Стилизуйте поворот через `[aria-expanded='true'] > .myIcon`.

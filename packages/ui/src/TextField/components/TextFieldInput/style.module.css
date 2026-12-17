@@ -2,7 +2,9 @@
     box-sizing: border-box;
     padding: 0;
     font-family: var(--font-family);
-    padding-inline: var(--spacing-10);
+    padding-inline: var(--input-padding-inline, var(--spacing-12));
+    font-size: var(--input-font-size, var(--control-md-font-size));
+    line-height: var(--input-line-height, var(--control-md-line-height));
     border-radius: inherit;
     background: none;
     color: var(--text-color);
@@ -18,22 +20,4 @@
 
 .input:disabled {
     cursor: not-allowed;
-}
-
-.input:where([data-size='sm']) {
-    padding-inline: var(--spacing-8);
-    font-size: var(--control-sm-font-size);
-    line-height: var(--control-sm-line-height);
-}
-
-.input:where([data-size='md']) {
-    padding-inline: var(--spacing-12);
-    font-size: var(--control-md-font-size);
-    line-height: var(--control-md-line-height);
-}
-
-.input:where([data-size='lg']) {
-    padding-inline: var(--spacing-14);
-    font-size: var(--control-lg-font-size);
-    line-height: var(--control-lg-line-height);
 }

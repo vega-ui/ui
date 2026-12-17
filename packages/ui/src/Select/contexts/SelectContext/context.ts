@@ -4,14 +4,11 @@ import { createContext } from '../../../internals/context';
 import { createHandle, useChange, useTracked, WidgetHandle } from '../../../internals/widget';
 import { ListboxItemData, ListboxSelected } from '@vega-ui/widgets/listbox';
 import { isShown, selectShape, selectWidget } from '@vega-ui/widgets/select';
-import { SelectSize, SelectVariant } from '../../types';
 
 export type SelectHandle = WidgetHandle<typeof selectShape, ListboxItemData>
 
 export interface SelectInternalContextState {
   handle: SelectHandle
-  size?: SelectSize
-  variant?: SelectVariant
   multiple?: boolean
   disabled?: boolean
   readOnly?: boolean
@@ -21,7 +18,6 @@ export interface SelectInternalContextState {
 
 export const [SelectProvider, useSelectInternalContext] = createContext<SelectInternalContextState>('SelectContext', () => ({
   handle: createHandle(selectWidget, { items: [], mode: 'single', disabled: false, readOnly: false, typeahead: true }, { id: 'select' }),
-  size: 'md',
 }))
 
 export interface SelectValueElementContextState {
@@ -38,8 +34,6 @@ export interface SelectContextState {
   open: boolean
   disabled: boolean
   readOnly: boolean
-  size: SelectSize
-  variant: SelectVariant
   changeValue(value: ListboxSelected): void
   changeOpen(open: boolean): void
 }
@@ -50,9 +44,9 @@ const tracked = {
 }
 
 export const useSelectContext = (): SelectContextState => {
-  const { handle, multiple = false, disabled = false, readOnly = false, size = 'md', variant = 'field' } = useSelectInternalContext()
+  const { handle, multiple = false, disabled = false, readOnly = false } = useSelectInternalContext()
   const changeValue = useChange(handle, 'value')
   const changeOpen = useChange(handle, 'open')
 
-  return useTracked(handle, tracked, { multiple, disabled, readOnly, size, variant, changeValue, changeOpen })
+  return useTracked(handle, tracked, { multiple, disabled, readOnly, changeValue, changeOpen })
 }

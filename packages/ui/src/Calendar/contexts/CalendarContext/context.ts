@@ -2,7 +2,7 @@
 
 import { CalendarSystem, gregorianCalendar } from '@vega-ui/i18n';
 import { createContext } from '../../../internals/context';
-import { CalendarSelection, CalendarSize, CalendarValue, CalendarVariant, CalendarView } from '../../types';
+import { CalendarSelection, CalendarValue, CalendarView } from '../../types';
 import { createHandle, useChange, useTracked, WidgetHandle } from '../../../internals/widget';
 import { createCalendar, CalendarShape, CalendarWidget } from '@vega-ui/widgets/calendar';
 
@@ -12,8 +12,6 @@ export interface CalendarInternalContextState {
   locale: string
   view: CalendarView
   selection: CalendarSelection
-  size: CalendarSize
-  variant: CalendarVariant
   disabled?: boolean
   readOnly?: boolean
   headingId?: string
@@ -40,8 +38,6 @@ export const [CalendarProvider, useCalendarInternalContext] = createContext<Cale
     prev() {},
     next() {},
     selection: 'single',
-    size: 'sm',
-    variant: 'secondary',
     view: 'day',
   }
 })
@@ -58,8 +54,6 @@ export interface CalendarContextState {
   today: string | undefined
   calendar: CalendarSystem
   locale: string
-  size: CalendarSize
-  variant: CalendarVariant
   changeValue(value: CalendarValue<CalendarSelection>): void
   changeFocusedDate(date: string): void
   changeView(view: CalendarView): void
@@ -77,10 +71,10 @@ const tracked = {
 }
 
 export const useCalendarContext = (): CalendarContextState => {
-  const { handle, view, selection, disabled = false, readOnly = false, today, calendar, locale, size, variant, prev, next } = useCalendarInternalContext()
+  const { handle, view, selection, disabled = false, readOnly = false, today, calendar, locale, prev, next } = useCalendarInternalContext()
   const changeValue = useChange(handle, 'value')
   const changeFocusedDate = useChange(handle, 'focusedDate')
   const changeView = useChange(handle, 'view')
 
-  return useTracked(handle, tracked, { view, selection, disabled, readOnly, today, calendar, locale, size, variant, changeValue, changeFocusedDate, changeView, prev, next })
+  return useTracked(handle, tracked, { view, selection, disabled, readOnly, today, calendar, locale, changeValue, changeFocusedDate, changeView, prev, next })
 }

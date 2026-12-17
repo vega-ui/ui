@@ -1,3 +1,41 @@
 .stack {
     display: flex;
 }
+
+.stack:where([data-variant='primary']) {
+    --avatar-background-color: var(--color-primary-0);
+    --avatar-color: var(--color-primary-500);
+}
+
+.stack:where([data-variant='secondary']) {
+    --avatar-background-color: var(--color-secondary-0);
+    --avatar-color: var(--text-color);
+}
+
+.stack:where([data-size='2xs']) {
+    --avatar-size: var(--spacing-8);
+}
+
+.stack:where([data-size='xs']) {
+    --avatar-size: var(--spacing-10);
+}
+
+.stack:where([data-size='sm']) {
+    --avatar-size: var(--spacing-12);
+}
+
+.stack:where([data-size='md']) {
+    --avatar-size: var(--spacing-16);
+}
+
+.stack:where([data-size='lg']) {
+    --avatar-size: var(--spacing-21);
+}
+
+.stack:where([data-size='xl']) {
+    --avatar-size: var(--spacing-24);
+}
+
+.stack:where([data-size='2xl']) {
+    --avatar-size: var(--spacing-27);
+}

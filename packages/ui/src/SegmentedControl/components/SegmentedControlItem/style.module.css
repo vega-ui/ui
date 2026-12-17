@@ -1,5 +1,5 @@
 .item {
-    --padding-inline: 0;
+    --padding-inline: var(--segmented-control-item-padding-inline);
 
     --item-color: var(--text-color);
     --item-background-color: transparent;
@@ -17,6 +17,8 @@
     outline: none;
     white-space: nowrap;
     font-family: var(--font-family);
+    font-size: var(--segmented-control-item-font-size);
+    line-height: var(--segmented-control-item-line-height);
     font-weight: 500;
     block-size: 100%;
     cursor: pointer;

@@ -14,6 +14,11 @@ These variables are directly consumed by the current implementation and are the 
 | `--select-br-ratio` | root, combobox, listbox | Shared border-radius ratio |
 | `--select-combobox-br-ratio` | `SelectCombobox` | Trigger-specific radius ratio override |
 | `--select-combobox-gap` | `SelectCombobox` | Gap between the value and the icon, by default from the size |
+| `--select-font-size`, `--select-line-height` | root, combobox | Trigger type; `size` sets them on the root |
+| `--select-icon-size` | root, `SelectIcon` | Icon size without its own `size`; `size` sets it on the root |
+| `--option-size`, `--option-font-size`, `--option-line-height` | root, `SelectOption` | Option height and text size; `size` sets them on the root |
+| `--select-combobox-background-color`, `--select-combobox-background-color-hover` | root, combobox | Trigger fill and its hover; `variant` sets them on the root |
+| `--select-listbox-position-area` | root, listbox | Where the list opens; `variant` sets it on the root |
 | `--select-listbox-br-ratio` | `SelectListbox` | Panel-specific radius ratio override |
 | `--select-value-color` | `SelectValue` | Selected value text color |
 | `--select-placeholder-color` | `SelectValue` | Placeholder text color |
@@ -37,11 +42,15 @@ Defined in `packages/ui/src/Select/style.module.css`:
 - `--select-size`
 - `--select-br-ratio`
 
+`size` and `variant` set `data-size` and `data-variant` on the root, and the parts inherit them through custom properties. `size` has no default: without it the root has no `data-size`, takes `--select-*` and `--option-*` from an enclosing field, such as `PhoneField`, and falls back to the `md` values outside one. An explicit `size` always wins over the field.
+
 Default behavior:
 
-- `sm` maps `--select-size` to `var(--control-sm-size)`
-- `md` maps `--select-size` to `var(--control-md-size)`
-- `lg` maps `--select-size` to `var(--control-lg-size)`
+- `sm` maps `--select-size` and `--option-size` to `var(--control-sm-size)`, the type to the `--control-sm-*` tokens and `--select-icon-size` to 14px
+- `md` maps `--select-size` and `--option-size` to `var(--control-md-size)`, the type to the `--control-md-*` tokens and `--select-icon-size` to 16px
+- `lg` maps `--select-size` and `--option-size` to `var(--control-lg-size)`, the type to the `--control-lg-*` tokens and `--select-icon-size` to 18px
+- `field` sets the trigger fill to `--fills-tertiary`, `--fills-tertiary-strong` on hover
+- `inline` leaves the trigger transparent and opens the list centered under it
 
 ### Combobox
 
@@ -55,7 +64,7 @@ Default behavior:
 
 State behavior in source:
 
-- `field` variant uses `--fills-tertiary` and `--fills-tertiary-strong`
+- the fill and its hover come from `--select-combobox-background-color` and `--select-combobox-background-color-hover`
 - focus and open states use `--color-primary-500`
 - disabled keeps the icon, placeholder and value colors, dims the combobox with `opacity: var(--disabled-opacity)` and turns off the hover fill
 
@@ -94,16 +103,7 @@ It also depends on global surface tokens. The list is glass, `--surface-floating
 
 ## State And Variant Interaction
 
-`field` and `inline` variants do not expose separate `--select-*` variant variables in the current implementation. Their behavior is driven mostly by:
-
-- `data-variant`
-- global surface tokens
-- the focus token and `--disabled-opacity`
-
-That means:
-
-- size and text-color customization are straightforward
-- variant-level restyling still depends partly on global theme tokens rather than component-local variables
+`data-size` and `data-variant` mark only the root. The parts follow them through the custom properties the root sets, so overriding a property on the root or on a part restyles a size or a variant without matching the attribute.
 
 The invalid state sets `--select-outline-color` to `--color-error` on the root while `SelectCombobox` has `aria-invalid='true'` or `SelectHiddenSelect` matches `:user-invalid`, for example a `required` select left empty after a submit attempt. The component never sets `aria-invalid` itself.
 

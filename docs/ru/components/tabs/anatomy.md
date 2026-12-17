@@ -8,7 +8,7 @@
 
 ### `Tabs`
 
-Хранит выбранную вкладку (`value`, `defaultValue`, `onChangeValue`), режим активации, ориентацию и размер. Рендерит `<div>` с `data-orientation`.
+Хранит выбранную вкладку (`value`, `defaultValue`, `onChangeValue`), режим активации, ориентацию и размер. Рендерит `<div>` с `data-orientation`, `data-size` и `data-variant`.
 
 ### `TabsList`
 

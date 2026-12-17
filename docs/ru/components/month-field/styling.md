@@ -9,6 +9,7 @@
 | Переменная | Где используется | Назначение |
 | --- | --- | --- |
 | `--button-size` | `MonthFieldTrigger` | Выравнивает триггер по высоте поля. |
+| `--button-padding-inline`, `--button-font-size`, `--button-line-height` | `MonthFieldTrigger` | Отступы, размер шрифта и высота строки по размеру поля; корень `TextField` задаёт их вместе с `--button-size`, а `size` на триггере задаёт свои. |
 | `--button-color` | `MonthFieldTrigger` | Цвет иконки триггера. |
 | `--button-background-color-hover` | `MonthFieldTrigger` | Фон триггера при наведении. |
 | `--button-color-hover` | `MonthFieldTrigger` | Цвет иконки триггера при наведении. |

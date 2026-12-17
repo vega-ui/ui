@@ -2,7 +2,7 @@
 
 ## Overview
 
-`FileFieldTrigger` and `FileFieldClear` are styled by the [Button](../button/) classes. Inside a [TextField](../text-field/), the trigger takes the size of the field, `FileFieldValue` takes its padding and text size, and `FileFieldClear` becomes a transparent button of its height; the field shows the error and the disabled look of the input. A `FileFieldTarget`, like any [FileTarget](../file-target/), draws nothing: give it your own look with its `data-dragging`, `data-rejecting` and `data-disabled`.
+`FileFieldTrigger` and `FileFieldClear` are styled by the [Button](../button/) classes. Inside a [TextField](../text-field/), the trigger and `FileFieldClear` without their own `size` take the size of the field from the inherited `--button-size`, `--button-padding-inline`, `--button-font-size` and `--button-line-height` that the field sets, `FileFieldValue` takes its padding and text size from `--input-padding-inline`, `--input-font-size` and `--input-line-height`, and `FileFieldClear` is transparent; outside a field they take the `md` values; the field shows the error and the disabled look of the input. A `FileFieldTarget`, like any [FileTarget](../file-target/), draws nothing: give it your own look with its `data-dragging`, `data-rejecting` and `data-disabled`.
 
 ## Public CSS Variables
 

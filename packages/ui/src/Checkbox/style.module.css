@@ -4,7 +4,6 @@
     gap: var(--spacing-4);
     cursor: pointer;
 
-    --checkbox-size: var(--spacing-8);
     --checkbox-br-ratio: var(--br-ratio);
 
     --checkbox-border-color: var(--fills-primary);
@@ -33,26 +32,31 @@
     --checkbox-size: var(--spacing-12);
 }
 
-/* primary/checked | primary/indeterminate */
+/* variants */
 
-.checkbox:has(input[type='checkbox']:checked):where([data-variant='primary']),
-.checkbox:has(input[type='checkbox']:indeterminate):where([data-variant='primary']) {
-    --checkbox-background-color: var(--color-primary-500);
-    --checkbox-border-color: var(--color-primary-500);
-    --checkbox-border-color-hover: var(--color-primary-600);
-    --checkbox-border-color-active: var(--color-primary-700);
-    --checkbox-color: var(--color-white);
+.checkbox:where([data-variant='primary']) {
+    --checkbox-checked-background-color: var(--color-primary-500);
+    --checkbox-checked-border-color-hover: var(--color-primary-600);
+    --checkbox-checked-border-color-active: var(--color-primary-700);
+    --checkbox-checked-color: var(--color-white);
 }
 
-/* secondary/checked | secondary/indeterminate */
+.checkbox:where([data-variant='secondary']) {
+    --checkbox-checked-background-color: var(--color-secondary-500);
+    --checkbox-checked-border-color-hover: var(--color-secondary-600);
+    --checkbox-checked-border-color-active: var(--color-secondary-700);
+    --checkbox-checked-color: var(--text-color-inverse);
+}
 
-.checkbox:has(input[type='checkbox']:checked):where([data-variant='secondary']),
-.checkbox:has(input[type='checkbox']:indeterminate):where([data-variant='secondary']) {
-    --checkbox-background-color: var(--color-secondary-500);
-    --checkbox-border-color: var(--color-secondary-500);
-    --checkbox-border-color-hover: var(--color-secondary-600);
-    --checkbox-border-color-active: var(--color-secondary-700);
-    --checkbox-color: var(--text-color-inverse);
+/* checked | indeterminate */
+
+.checkbox:has(input[type='checkbox']:checked),
+.checkbox:has(input[type='checkbox']:indeterminate) {
+    --checkbox-background-color: var(--checkbox-checked-background-color, var(--color-primary-500));
+    --checkbox-border-color: var(--checkbox-checked-background-color, var(--color-primary-500));
+    --checkbox-border-color-hover: var(--checkbox-checked-border-color-hover, var(--color-primary-600));
+    --checkbox-border-color-active: var(--checkbox-checked-border-color-active, var(--color-primary-700));
+    --checkbox-color: var(--checkbox-checked-color, var(--color-white));
 }
 
 /* invalid */

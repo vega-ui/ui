@@ -5,3 +5,10 @@
     text-align: center;
     color: var(--label-tertiary);
 }
+
+.label:where(:not([data-text-style])) {
+    font-size: var(--calendar-weekday-font-size);
+    line-height: var(--calendar-weekday-line-height);
+    font-weight: var(--calendar-weekday-font-weight);
+    letter-spacing: var(--calendar-weekday-letter-spacing);
+}

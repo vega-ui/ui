@@ -8,29 +8,32 @@
 
 | Variable | Used By | Purpose |
 | --- | --- | --- |
-| `--input-size` | slot | slot size baseline |
+| `--input-size` | root, slot | slot size baseline, set by `size` |
+| `--input-font-size` | root, slot | slot font size and caret height, set by `size` |
+| `--input-line-height` | root, slot | slot line height, set by `size` |
+| `--pin-field-separator-size` | root, separator | separator width, set by `size` |
 | `--input-br-ratio` | slot | slot radius ratio |
 | `--fills-tertiary` | slot | default slot surface |
 | `--fills-tertiary-strong` | slot | hover slot surface |
 | `--color-primary-500` | slot active | active outline |
 | `--color-error` | slot error | error outline |
 | `--separator-opaque` | separator | group divider color |
-| `--cursor-size` | `PinFieldSlot` | Height of the caret in the active slot. |
+| `--cursor-size` | `PinFieldSlot` | Height of the caret in the active slot, `--input-font-size` by default. |
 | `--pin-field-slot-outline-color` | `PinFieldSlot` | Outline of the slots. The root sets it to `--color-error` while `PinFieldInput` has `aria-invalid='true'` or matches `:user-invalid` or `[data-user-edited]:invalid`. |
 
 ## Part-Level Variables
 
 ### Root
 
-The root is a flex row that spaces slots with `gap: var(--spacing-3)`.
+The root is a flex row that spaces slots with `gap: var(--spacing-3)`. It has `data-size` and sets `--input-size`, `--input-font-size`, `--input-line-height` and `--pin-field-separator-size` by size; the slots and the separator inherit them.
 
 ### Slot
 
-Slots map size to both square dimensions and type scale, and render a blinking caret for active placeholder state.
+Slots take their square dimensions and type scale from the inherited variables, and render a blinking caret for active placeholder state.
 
 ### Separator
 
-The separator uses size-specific width tokens and a 1px line.
+The separator is a 1px line as wide as `--pin-field-separator-size`; its own `size` overrides that width.
 
 ## State And Variant Interaction
 

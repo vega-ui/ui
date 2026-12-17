@@ -11,12 +11,14 @@
 | `--disabled-opacity` | `AccordionTrigger` | Dimming of a disabled trigger. |
 | `--focus-color` | `AccordionTrigger` | Focus outline color. |
 | `--spacing-4` | `AccordionContent` | Open content bottom spacing. |
-| `--spacing-6`, `--spacing-7`, `--spacing-8` | `AccordionTrigger` | Size-driven trigger padding. |
+| `--accordion-trigger-padding-block` | `AccordionTrigger` | Size-driven block padding of the trigger. |
+| `--accordion-header-font-size`, `--accordion-header-line-height`, `--accordion-header-font-weight`, `--accordion-header-letter-spacing` | `AccordionHeader` | Size-driven heading text, used while the header has no `textStyle`. |
+| `--accordion-icon-size` | `AccordionIcon` | Size-driven icon size, unless the icon has its own `size`. |
 | `--transition-state-delay` | `AccordionIcon` | Open and close rotation timing. |
 
 ## Part-Level Variables
 
-- `Accordion`: resets list layout and spacing.
+- `Accordion`: resets list layout and spacing. It has `data-size` and sets the `--accordion-*` variables for its size; an `AccordionItem` with its own `size` has `data-size` and sets them for itself. The parts inherit them.
 - `AccordionTrigger`: controls full-width layout, inherited typography, and focus ring.
 - `AccordionContent`: adds open-state spacing rather than owning a large visual surface.
 - `AccordionIcon`: rotates while its trigger has `aria-expanded="true"`, `:where([aria-expanded='true']) > .icon`, and inherits surrounding color. Style the turn with `[aria-expanded='true'] > .myIcon`.

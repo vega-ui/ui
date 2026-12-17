@@ -22,7 +22,9 @@ export interface OptionProps extends Omit<HTMLAttributes<HTMLDivElement>, 'size'
   active?: boolean
 
   /**
-   * Size of the option for visual styling.
+   * Size of the option. Without it, the option takes the inherited
+   * `--option-size`, `--option-font-size` and `--option-line-height`
+   * of its list, and the `md` size otherwise.
    */
   size?: OptionSize
 
@@ -41,7 +43,7 @@ export interface OptionProps extends Omit<HTMLAttributes<HTMLDivElement>, 'size'
 export const Option: FC<OptionProps> = ({
   selected,
   active,
-  size = 'md',
+  size,
   children,
   className,
   disabled,

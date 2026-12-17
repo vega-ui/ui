@@ -9,6 +9,7 @@
 | Переменная | Где используется | Назначение |
 | --- | --- | --- |
 | `--button-size` | `DateRangeFieldTrigger` | Выравнивает триггер по высоте поля ввода. |
+| `--button-padding-inline`, `--button-font-size`, `--button-line-height` | `DateRangeFieldTrigger` | Отступы, размер шрифта и высота строки по размеру поля; корень `TextField` задаёт их вместе с `--button-size`, а `size` на триггере задаёт свои. |
 | `--button-color` | `DateRangeFieldTrigger` | Цвет иконки триггера. |
 | `--button-background-color-hover` | `DateRangeFieldTrigger` | Фон триггера при наведении. |
 | `--button-color-hover` | `DateRangeFieldTrigger` | Цвет иконки кнопки при наведении. |

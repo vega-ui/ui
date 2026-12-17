@@ -8,14 +8,15 @@
 
 | Переменная | Где используется | Назначение |
 | --- | --- | --- |
-| `--button-size` | элементы | Высота и ширина с `square`; её задаёт `size`. |
+| `--button-size` | `ToggleGroup`, элементы | Высота и ширина с `square`; её задаёт `size`. |
+| `--button-padding-inline`, `--button-font-size`, `--button-line-height` | `ToggleGroup`, элементы | Внутренние отступы по горизонтали, размер шрифта и высота строки; их задаёт `size`. |
 | `--button-color` | элементы | Цвет текста и иконки, с `--button-color-hover` и `--button-color-active`. |
 | `--button-background-color` | элементы | Фон, с `--button-background-color-hover` и `--button-background-color-active`. |
 | `--button-border-color` | элементы | Цвет рамки, с `-hover` и `-active`. |
 
 ## Переменные на уровне частей
 
-- `ToggleGroup`: `display: inline-flex`, `align-items: center`, `gap: var(--spacing-1)`. Для столбца, например в вертикальной [Toolbar](../toolbar/), задайте `flex-direction: column` сами.
+- `ToggleGroup`: `display: inline-flex`, `align-items: center`, `gap: var(--spacing-1)`. Для столбца, например в вертикальной [Toolbar](../toolbar/), задайте `flex-direction: column` сами. У него есть `data-size`, и он задаёт свойства размера [Button](../button/styling.md) для своего `size`; элементы наследуют их, а элемент со своим `size` задаёт свои.
 - Элементы: переменные отжатого и нажатого состояний [Toggle](../toggle/styling.md#переменные-на-уровне-частей).
 
 ## Взаимодействие состояний и вариантов

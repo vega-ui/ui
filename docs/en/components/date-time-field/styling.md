@@ -9,6 +9,7 @@
 | Variable | Used By | Purpose |
 | --- | --- | --- |
 | `--button-size` | `DateTimeFieldTrigger` | Keeps the trigger aligned with input height. |
+| `--button-padding-inline`, `--button-font-size`, `--button-line-height` | `DateTimeFieldTrigger` | Padding, font size and line height of the field size; the `TextField` root sets them with `--button-size`, and a `size` on the trigger sets its own. |
 | `--button-color` | `DateTimeFieldTrigger` | Trigger icon color. |
 | `--button-background-color-hover` | `DateTimeFieldTrigger` | Hover background for the trigger. |
 | `--button-color-hover` | `DateTimeFieldTrigger` | Trigger icon color on hover. |
@@ -24,7 +25,7 @@
 
 ## State And Variant Interaction
 
-- `size` on the root also sizes `DateTimeFieldCalendar`, on the same scale; `size` on the calendar overrides it. The time wheels in its popover take the size of the field as it is, and the time button should too: pass the `size` of the field to that `Button`.
+- `size` on the root also sizes `DateTimeFieldCalendar`, on the same scale; `size` on the calendar overrides it. The time wheels in its popover take the size of the field through the inherited `--input-*` properties, and a `Button` without `size` there, like the time button, through the inherited `--button-*` properties.
 - Disabled state should dim the input and trigger together.
 - Error styling should come from the surrounding field state.
 - Time-specific semantics should remain readable even when the control is compressed into dense forms.

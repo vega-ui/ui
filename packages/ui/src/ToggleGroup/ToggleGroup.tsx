@@ -73,9 +73,10 @@ export const ToggleGroup = <Multiple extends boolean = false>({
   const rootRef = useMergeRefs([handle.root, ref])
 
   return (
-    <ToggleGroupProvider handle={handle} size={size} disabled={disabled}>
+    <ToggleGroupProvider handle={handle} disabled={disabled}>
       <div
         ref={rootRef}
+        data-size={size}
         className={csx(style.group, className)}
         {...handle.listen(attrs, props)}
       />

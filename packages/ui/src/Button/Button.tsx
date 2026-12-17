@@ -14,16 +14,17 @@ export interface ButtonProps extends ButtonBaseProps {
   /**
    * Defines the size of the button.
    * Affects padding, font size, and overall dimensions.
+   * Without it the button follows the size of the group around it, `'md'` outside one.
    */
   size?: ButtonSize
 }
 
 /** Primary UI component for user interaction */
 export const Button: FC<ButtonProps & ButtonShape> = ({
-   size = 'md',
+   size,
    disabled,
    children,
-   variant = 'primary',
+   variant,
    appearance = 'fill',
    className,
    square,

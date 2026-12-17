@@ -1,4 +1,9 @@
 .field {
+    --input-size: var(--control-md-size);
+    --input-font-size: var(--control-md-font-size);
+    --input-line-height: var(--control-md-line-height);
+    --pin-field-separator-size: var(--spacing-12);
+
     display: flex;
     flex-direction: row;
     align-items: center;
@@ -6,6 +11,20 @@
     border-radius: inherit;
     position: relative;
     box-sizing: border-box;
+}
+
+.field:where([data-size='sm']) {
+    --input-size: var(--control-sm-size);
+    --input-font-size: var(--control-sm-font-size);
+    --input-line-height: var(--control-sm-line-height);
+    --pin-field-separator-size: var(--spacing-10);
+}
+
+.field:where([data-size='lg']) {
+    --input-size: var(--control-lg-size);
+    --input-font-size: var(--control-lg-font-size);
+    --input-line-height: var(--control-lg-line-height);
+    --pin-field-separator-size: var(--spacing-14);
 }
 
 .field:where(:has(input:is([aria-invalid='true'], :user-invalid, [data-user-edited]:invalid))) {

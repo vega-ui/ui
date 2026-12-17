@@ -14,6 +14,11 @@
 | `--select-br-ratio` | корень, combobox, listbox | Общий коэффициент радиуса скругления |
 | `--select-combobox-br-ratio` | `SelectCombobox` | Переопределение коэффициента радиуса для триггера |
 | `--select-combobox-gap` | `SelectCombobox` | Отступ между значением и иконкой, по умолчанию зависит от размера |
+| `--select-font-size`, `--select-line-height` | корень, combobox | Шрифт триггера; их задаёт `size` на корне |
+| `--select-icon-size` | корень, `SelectIcon` | Размер иконки без собственного `size`; его задаёт `size` на корне |
+| `--option-size`, `--option-font-size`, `--option-line-height` | корень, `SelectOption` | Высота и размер текста вариантов; их задаёт `size` на корне |
+| `--select-combobox-background-color`, `--select-combobox-background-color-hover` | корень, combobox | Заливка триггера и она же при наведении; их задаёт `variant` на корне |
+| `--select-listbox-position-area` | корень, listbox | Где открывается список; его задаёт `variant` на корне |
 | `--select-listbox-br-ratio` | `SelectListbox` | Переопределение коэффициента радиуса для панели |
 | `--select-value-color` | `SelectValue` | Цвет текста выбранного значения |
 | `--select-placeholder-color` | `SelectValue` | Цвет текста плейсхолдера |
@@ -37,11 +42,15 @@
 - `--select-size`
 - `--select-br-ratio`
 
+`size` и `variant` ставят корню `data-size` и `data-variant`, а части наследуют их через пользовательские свойства. У `size` нет значения по умолчанию: без него у корня нет `data-size`, он берёт `--select-*` и `--option-*` у поля вокруг, например `PhoneField`, а вне поля действуют значения `md`. Явный `size` всегда важнее поля.
+
 Поведение по умолчанию:
 
-- `sm` сопоставляет `--select-size` с `var(--control-sm-size)`
-- `md` сопоставляет `--select-size` с `var(--control-md-size)`
-- `lg` сопоставляет `--select-size` с `var(--control-lg-size)`
+- `sm` сопоставляет `--select-size` и `--option-size` с `var(--control-sm-size)`, шрифт с токенами `--control-sm-*`, а `--select-icon-size` с 14px
+- `md` сопоставляет `--select-size` и `--option-size` с `var(--control-md-size)`, шрифт с токенами `--control-md-*`, а `--select-icon-size` с 16px
+- `lg` сопоставляет `--select-size` и `--option-size` с `var(--control-lg-size)`, шрифт с токенами `--control-lg-*`, а `--select-icon-size` с 18px
+- `field` задаёт заливку триггера `--fills-tertiary`, при наведении `--fills-tertiary-strong`
+- `inline` оставляет триггер прозрачным и открывает список по центру под ним
 
 ### Combobox
 
@@ -55,7 +64,7 @@
 
 Поведение состояний в исходниках:
 
-- вариант `field` использует `--fills-tertiary` и `--fills-tertiary-strong`
+- заливка и она же при наведении берутся из `--select-combobox-background-color` и `--select-combobox-background-color-hover`
 - состояния фокуса и открытия используют `--color-primary-500`
 - отключённое состояние сохраняет цвета иконки, плейсхолдера и значения, приглушает комбобокс через `opacity: var(--disabled-opacity)` и отключает заливку при наведении
 
@@ -94,16 +103,7 @@
 
 ## Взаимодействие состояний и вариантов
 
-В текущей реализации варианты `field` и `inline` не предоставляют отдельных переменных `--select-*` для вариантов. Их поведение в основном определяется:
-
-- `data-variant`
-- глобальными токенами поверхности
-- токеном фокуса и `--disabled-opacity`
-
-Это значит:
-
-- настройка размера и цвета текста проста
-- перестилизация на уровне вариантов всё ещё частично зависит от глобальных токенов темы, а не от локальных переменных компонента
+`data-size` и `data-variant` есть только у корня. Части следуют им через пользовательские свойства, которые задаёт корень, поэтому свойство, переопределённое на корне или на части, меняет вид размера или варианта без селектора по атрибуту.
 
 Невалидное состояние задаёт на корне `--select-outline-color` значение `--color-error`, пока у `SelectCombobox` есть `aria-invalid='true'` или `SelectHiddenSelect` подходит под `:user-invalid`, например у `required` выбора, оставшегося пустым после попытки отправки. Сам компонент `aria-invalid` не ставит.
 

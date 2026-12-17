@@ -3,7 +3,6 @@ import { csx } from '@vega-ui/utils';
 import { useMergeRefs } from '@vega-ui/hooks';
 import { GridCellProps, GridItem, GridItemSize, GridItemVariant } from '../../../Grid';
 import { useGridCell } from '../../../Grid/hooks';
-import { useDayPickerInternalContext } from '../../contexts';
 import style from '../../style.module.css';
 
 export interface DayPickerItemProps extends Omit<GridCellProps, 'value' | 'asChild'> {
@@ -42,8 +41,7 @@ export interface DayPickerItemProps extends Omit<GridCellProps, 'value' | 'asChi
  * come from the DayPicker unless set on the item. An item without `value` is an empty cell
  * with `data-empty`: out of the keyboard navigation, the selection and the pointer.
  */
-export const DayPickerItem: FC<DayPickerItemProps> = ({ value, col, disabled, outsideMonth, ref, size, variant, className, children, ...props }) => {
-  const { size: _size, variant: _variant } = useDayPickerInternalContext()
+export const DayPickerItem: FC<DayPickerItemProps> = ({ value, col, disabled, outsideMonth, ref, className, children, ...props }) => {
   const key = outsideMonth ? undefined : value
   const data = outsideMonth ? { date: value } : undefined
   const cell = useGridCell({ value: key, col, disabled, selectable: true, data })
@@ -53,8 +51,6 @@ export const DayPickerItem: FC<DayPickerItemProps> = ({ value, col, disabled, ou
     <GridItem
       {...cell.props}
       ref={cellRef}
-      size={size ?? _size}
-      variant={variant ?? _variant}
       data-outside-month={outsideMonth || undefined}
       data-empty={value === undefined || undefined}
       className={csx(style.item, className)}

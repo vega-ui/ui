@@ -6,8 +6,8 @@
 <!-- AUTO-GENERATED:ROOT_API:start -->
 | Prop | Type | Default | Required | Description |
 | --- | --- | --- | --- | --- |
-| `variant` | `CheckboxVariant` | `'primary'` | No | Visual variant of the checkbox, for theme or context switching. |
-| `size` | `CheckboxSize` | `'md'` | No | Size of the checkbox input and its visual marker. |
+| `variant` | `CheckboxVariant` | — | No | Visual variant of the checkbox, for theme or context switching. Without it, the checkbox takes the inherited `--checkbox-checked-*` colors of a `CheckboxCard`, and the `primary` colors otherwise. |
+| `size` | `CheckboxSize` | — | No | Size of the checkbox input and its visual marker. Without it, the checkbox takes the inherited `--checkbox-size` of a `CheckboxCard`, and the `md` size otherwise. |
 | `ref` | `Ref<HTMLLabelElement>` | — | No | Ref to the native label element, or to the child element with `asChild`. |
 | `asChild` | `boolean` | — | No | Renders the checkbox as its only child instead of a `<label>`, for a checkbox inside another label. |
 
@@ -78,4 +78,4 @@ Also accepts all HTML attributes.
 
 - Checked state lives on `CheckboxInput`, like on a native checkbox: uncontrolled through `defaultChecked`, controlled through `checked` and `onChange`.
 - `indeterminate` on `CheckboxInput` sets the native `indeterminate` property. It is usually a visual partial-selection state.
-- `Checkbox` owns only `size` and `variant`; `useCheckboxContext` exposes them to custom parts.
+- `Checkbox` owns only `size` and `variant` and has them as `data-size` and `data-variant` when they are passed; the parts inherit the size through `--checkbox-size`. Without them the checkbox follows an enclosing `CheckboxCard` through `--checkbox-size` and the `--checkbox-checked-*` colors, and is `md` and `primary` otherwise.

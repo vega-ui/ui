@@ -1,48 +1,46 @@
 .button {
-    --button-size: 0;
     --button-br-ratio: var(--br-ratio);
+    --padding-inline: var(--button-padding-inline, var(--spacing-12));
 
     display: flex;
     align-items: center;
     justify-content: center;
     flex-direction: row;
     gap: var(--spacing-5);
-    block-size: var(--button-size);
+    block-size: var(--button-size, var(--control-md-size));
     box-sizing: border-box;
+    font-size: var(--button-font-size, var(--control-md-font-size));
+    line-height: var(--button-line-height, var(--control-md-line-height));
 
     padding-inline: var(--padding-inline);
-    border-radius: calc(var(--button-size) * var(--button-br-ratio));
+    border-radius: calc(var(--button-size, var(--control-md-size)) * var(--button-br-ratio));
 }
 
 .button:where([data-size='sm']) {
     --button-size: var(--control-sm-size);
-    --padding-inline: var(--spacing-8);
-
-    font-size: var(--control-sm-font-size);
-    line-height: var(--control-sm-line-height);
+    --button-padding-inline: var(--spacing-8);
+    --button-font-size: var(--control-sm-font-size);
+    --button-line-height: var(--control-sm-line-height);
 }
 
 .button:where([data-size='md']) {
     --button-size: var(--control-md-size);
-    --padding-inline: var(--spacing-12);
-
-    font-size: var(--control-md-font-size);
-    line-height: var(--control-md-line-height);
+    --button-padding-inline: var(--spacing-12);
+    --button-font-size: var(--control-md-font-size);
+    --button-line-height: var(--control-md-line-height);
 }
 
 .button:where([data-size='lg']) {
     --button-size: var(--control-lg-size);
-    --padding-inline: var(--spacing-14);
-
-    font-size: var(--control-lg-font-size);
-    line-height: var(--control-lg-line-height);
+    --button-padding-inline: var(--spacing-14);
+    --button-font-size: var(--control-lg-font-size);
+    --button-line-height: var(--control-lg-line-height);
 }
 
 .button:where([data-square]) {
     --padding-inline: 0;
-    --icon-size: calc(var(--button-size) / 3);
+    --icon-size: calc(var(--button-size, var(--control-md-size)) / 3);
 
     aspect-ratio: 1 / 1;
-    inline-size: var(--button-size);
+    inline-size: var(--button-size, var(--control-md-size));
 }
-

@@ -9,6 +9,9 @@
 | Variable | Used By | Purpose |
 | --- | --- | --- |
 | `--segmented-control-size` | `SegmentedControl` | Overall control height. |
+| `--segmented-control-item-padding-inline` | `SegmentedControl` | Inline padding of an item; `size` sets it on the root. |
+| `--segmented-control-item-font-size`, `--segmented-control-item-line-height` | `SegmentedControl` | Type of an item; `size` sets them on the root. |
+| `--segmented-control-indicator-color` | `SegmentedControl` | Indicator color; `variant` sets it on the root. |
 | `--segmented-control-background-color` | `SegmentedControl` | Track background. |
 | `--segmented-control-br-ratio` | `SegmentedControl` | Radius ratio of the control. |
 | `--segmented-control-background-color-hover` | `SegmentedControl` | Default item background on hover. |
@@ -27,8 +30,8 @@
 
 ## State And Variant Interaction
 
-- `size` changes height, font size, and padding model.
-- `variant` changes the indicator color family.
+- `size` sets `data-size` on the root, which sets the height and the item font size and padding; the items inherit them through custom properties. `size` on an item sets `data-size` on it and overrides them.
+- `variant` sets `data-variant` on the root, which sets `--segmented-control-indicator-color`; the indicator inherits it.
 - Disabled state affects both the item styling and the indicator appearance.
 
 ## Examples

@@ -34,7 +34,7 @@ export const SelectCombobox: FC<SelectComboboxProps> = ({
   ref,
   ...props
 }) => {
-  const { handle, size, variant, anchorName } = useSelectInternalContext()
+  const { handle, anchorName } = useSelectInternalContext()
   const attrs = useOutput(handle, selectWidget.output.combobox)
   const mergedRef = useMergeRefs([ref, handle.part(COMBOBOX)])
 
@@ -43,8 +43,6 @@ export const SelectCombobox: FC<SelectComboboxProps> = ({
   return (
     <button
       type='button'
-      data-size={size}
-      data-variant={variant}
       ref={mergedRef}
       className={csx(style.combobox, className)}
       style={withAnchorName(anchorName, _style)}

@@ -1,24 +1,51 @@
 .select {
     position: relative;
 
-    --select-size: 0;
-    --select-gap: var(--spacing-10);
     --select-br-ratio: var(--br-ratio);
 }
 
 .select:where([data-size='sm']) {
     --select-gap: var(--spacing-6);
     --select-size: var(--control-sm-size);
+    --select-font-size: var(--control-sm-font-size);
+    --select-line-height: var(--control-sm-line-height);
+    --select-icon-size: 14px;
+    --option-size: var(--control-sm-size);
+    --option-font-size: var(--control-sm-font-size);
+    --option-line-height: var(--control-sm-line-height);
 }
 
 .select:where([data-size='md']) {
     --select-gap: var(--spacing-10);
     --select-size: var(--control-md-size);
+    --select-font-size: var(--control-md-font-size);
+    --select-line-height: var(--control-md-line-height);
+    --select-icon-size: 16px;
+    --option-size: var(--control-md-size);
+    --option-font-size: var(--control-md-font-size);
+    --option-line-height: var(--control-md-line-height);
 }
 
 .select:where([data-size='lg']) {
     --select-gap: var(--spacing-12);
     --select-size: var(--control-lg-size);
+    --select-font-size: var(--control-lg-font-size);
+    --select-line-height: var(--control-lg-line-height);
+    --select-icon-size: 18px;
+    --option-size: var(--control-lg-size);
+    --option-font-size: var(--control-lg-font-size);
+    --option-line-height: var(--control-lg-line-height);
+}
+
+.select:where([data-variant='field']) {
+    --select-combobox-background-color: var(--fills-tertiary);
+    --select-combobox-background-color-hover: var(--fills-tertiary-strong);
+}
+
+.select:where([data-variant='inline']) {
+    --select-combobox-background-color: transparent;
+    --select-combobox-background-color-hover: transparent;
+    --select-listbox-position-area: bottom;
 }
 
 .select:where(:has(:is([role='combobox'][aria-invalid='true'], select:user-invalid))) {

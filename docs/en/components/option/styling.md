@@ -9,6 +9,7 @@
 | Variable | Used By | Purpose |
 | --- | --- | --- |
 | `--option-size` | root | row height |
+| `--option-font-size`, `--option-line-height` | root | text size |
 | `--option-br-ratio` | root | radius ratio |
 | `--option-color` | root | text color |
 | `--option-background-color` | root | default background |
@@ -19,7 +20,7 @@
 
 ### Root
 
-The root maps size to row height, padding, and text scale. Selected state remaps color and background tokens to the primary palette.
+`size` sets `data-size` on the root, which maps `--option-size`, `--option-font-size` and `--option-line-height` to the `--control-<size>-*` tokens. Without `size` the option has no `data-size` and reads these three variables from its list, so `Listbox`, `Select` and `Combobox` size their rows by declaring them; outside a list it falls back to the `md` values. `size` on the option always wins over the list. Selected state remaps color and background tokens to the primary palette.
 
 ## State And Variant Interaction
 

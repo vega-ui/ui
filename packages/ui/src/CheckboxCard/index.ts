@@ -6,4 +6,3 @@ export {
   CheckboxCardControl, type CheckboxCardControlProps,
   CheckboxCardControlInput, type CheckboxCardControlInputProps,
 } from './components'
-export { useCheckboxCardContext, type CheckboxCardContextState } from './contexts'

@@ -1,20 +1,10 @@
 .list {
-    --tabs-tab-size: var(--control-md-size);
-
     display: flex;
     position: relative;
     isolation: isolate;
     anchor-scope: --tabs-selected;
     gap: var(--spacing-4);
     margin-block-end: var(--spacing-8);
-}
-
-.list:where([data-size='sm']) {
-    --tabs-tab-size: var(--control-sm-size);
-}
-
-.list:where([data-size='lg']) {
-    --tabs-tab-size: var(--control-lg-size);
 }
 
 .list::after {
