@@ -1,8 +1,8 @@
 ---
-'@vega-ui/react': patch
-'@vega-ui/core': patch
+'@vega-ui/react': minor
+'@vega-ui/core': minor
 '@vega-ui/widgets': minor
-'@vega-ui/i18n': patch
+'@vega-ui/i18n': minor
 ---
 
 **A menu, popover or select opens next to a trigger that also shows a tooltip.** Each trigger set its own `anchor-name` and the outer one replaced the inner one, so with `TooltipTrigger asChild` around a `MenuTrigger` the menu lost its anchor and opened in the top-left corner of the window. Triggers, `PopoverAnchor`, `SelectCombobox` and `Combobox` now add their anchor name to the one they receive, and the element anchors every popup it opens.
