@@ -21,6 +21,17 @@ export function CloseButton({ label = 'Close', ...props }: ButtonProps & { label
   );
 }
 
+export type StatusTone = 'positive' | 'attention' | 'critical' | 'neutral';
+
+export function Status({ tone, children }: { tone: StatusTone, children: ReactNode }) {
+  return (
+    <span className='workspaceStatus' data-tone={tone}>
+      <span className='workspaceDot' aria-hidden='true' />
+      <Text textStyle='body-sm' className='workspaceNoWrap'>{children}</Text>
+    </span>
+  );
+}
+
 interface PageHeaderProps {
   title: string
   description: string
@@ -51,7 +62,7 @@ export function Panel({ title, description, actions, children, busy }: PanelProp
   const titleId = useId();
 
   return (
-    <Card asChild size='sm' className='workspacePanel'>
+    <Card asChild size='sm' appearance='transparent' className='workspacePanel'>
       <section aria-labelledby={titleId} aria-busy={busy || undefined}>
         <div className='workspacePanelHeader'>
           <div className='workspaceStack'>

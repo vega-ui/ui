@@ -10,7 +10,7 @@ import {
   Spinner,
   Text,
 } from '@vega-ui/react';
-import { BrainIcon, CircleAlertIcon, Trash2Icon } from '@vega-ui/icons';
+import { CircleAlertIcon, Trash2Icon } from '@vega-ui/icons';
 import { formatCount, type Api, type Memory } from '../data';
 import { Hint } from './Controls';
 import { ResponsiveDialog, ResponsiveDialogClose, ResponsiveDialogContent, ResponsiveDialogTrigger } from './ResponsiveDialog';
@@ -52,7 +52,7 @@ function ForgetAll({ api, count, container, compact, onForgotten }: ForgetAllPro
   return (
     <ResponsiveDialog compact={compact} open={open} onChangeOpen={setOpen}>
       <ResponsiveDialogTrigger asChild>
-        <Button type='button' size='sm' variant='secondary' appearance='ghost' className='aiChatDanger aiChatSettingControl'>Delete all</Button>
+        <Button type='button' size='sm' variant='secondary' appearance='transparent' className='aiChatDanger aiChatSettingControl'>Delete all…</Button>
       </ResponsiveDialogTrigger>
       <ResponsiveDialogContent container={container} aria-labelledby={`${id}-title`} aria-describedby={`${id}-text`} className='aiChatDialog aiChatConfirm'>
         <Heading id={`${id}-title`} as='h2' textStyle='title'>Delete all memories?</Heading>
@@ -60,7 +60,7 @@ function ForgetAll({ api, count, container, compact, onForgotten }: ForgetAllPro
           <p>{`Vega forgets ${count === 1 ? 'the 1 thing' : `all ${formatCount.format(count)} things`} it remembers about you. Your chats stay. You can’t undo this.`}</p>
         </Text>
         {failed && (
-          <Alert variant='error' appearance='surface' textStyle='label' className='aiChatConfirmAlert'>
+          <Alert variant='error' textStyle='label' className='aiChatConfirmAlert'>
             <AlertIcon><CircleAlertIcon /></AlertIcon>
             <AlertContent>
               <Text>Couldn’t delete memories</Text>
@@ -87,7 +87,7 @@ interface MemoryListProps {
   container: HTMLElement | null
   compact: boolean
   enabled: boolean
-  onNotify: (message: string) => void
+  onNotify: (title: string, undo?: () => void) => void
 }
 
 export function MemoryList({ api, container, compact, enabled, onNotify }: MemoryListProps) {
@@ -118,7 +118,7 @@ export function MemoryList({ api, container, compact, enabled, onNotify }: Memor
     return (
       <ul className='aiChatMemories' aria-busy='true' aria-label='Loading memories'>
         {skeletonRows.map((row) => (
-          <li key={row} className='aiChatMemory'>
+          <li key={row} className='aiChatGroupItem aiChatMemory'>
             <Text textStyle='body-sm'><Skeleton>{row}</Skeleton></Text>
           </li>
         ))}
@@ -128,7 +128,7 @@ export function MemoryList({ api, container, compact, enabled, onNotify }: Memor
 
   if (load.status === 'error') {
     return (
-      <Alert variant='error' appearance='surface' textStyle='label'>
+      <Alert variant='error' textStyle='label' className='aiChatGroupItem'>
         <AlertIcon><CircleAlertIcon /></AlertIcon>
         <AlertContent>
           <Text>Couldn’t load memories</Text>
@@ -141,9 +141,13 @@ export function MemoryList({ api, container, compact, enabled, onNotify }: Memor
 
   const memories = load.memories;
 
-  const forget = (memory: Memory) => {
+  const forget = (memory: Memory, index: number) => {
     setLoad({ status: 'ready', memories: memories.filter((item) => item.id !== memory.id) });
-    onNotify('Memory deleted');
+    onNotify('Memory deleted', () => setLoad((current) => {
+      if (current.status !== 'ready') return current;
+
+      return { status: 'ready', memories: [...current.memories.slice(0, index), memory, ...current.memories.slice(index)] };
+    }));
   };
 
   const forgetAll = () => {
@@ -153,8 +157,7 @@ export function MemoryList({ api, container, compact, enabled, onNotify }: Memor
 
   if (memories.length === 0) {
     return (
-      <div className='aiChatMemoryEmpty'>
-        <span className='aiChatEmptyIcon' aria-hidden='true'><Icon><BrainIcon /></Icon></span>
+      <div className='aiChatGroupItem aiChatMemoryEmpty'>
         <Text textStyle='label'>Nothing remembered yet</Text>
         <Text textStyle='body-sm' className='aiChatMuted'>
           {enabled ? 'As you chat, Vega saves details that help later. You can delete them here anytime.' : 'Turn memory on to let Vega save details that help later.'}
@@ -164,23 +167,23 @@ export function MemoryList({ api, container, compact, enabled, onNotify }: Memor
   }
 
   return (
-    <div className='aiChatSettingField'>
-      <div className='aiChatSettingRow'>
+    <>
+      <div className='aiChatGroupItem aiChatSettingRow'>
         <Text textStyle='body-sm' className='aiChatMuted aiChatNumber'>{`${formatCount.format(memories.length)} ${memories.length === 1 ? 'memory' : 'memories'}`}</Text>
         <ForgetAll api={api} count={memories.length} container={container} compact={compact} onForgotten={forgetAll} />
       </div>
       <ul className='aiChatMemories' aria-label='Memories' data-disabled={enabled ? undefined : true}>
-        {memories.map((memory) => (
-          <li key={memory.id} className='aiChatMemory'>
+        {memories.map((memory, index) => (
+          <li key={memory.id} className='aiChatGroupItem aiChatMemory'>
             <Text textStyle='body-sm' className='aiChatBreak' dir='auto'>{memory.text}</Text>
             <Hint label='Delete'>
-              <Button type='button' square size='sm' variant='secondary' appearance='transparent' aria-label={`Delete memory: ${memory.text}`} className='aiChatMemoryDelete' onClick={() => forget(memory)}>
+              <Button type='button' square size='sm' variant='secondary' appearance='transparent' aria-label={`Delete memory: ${memory.text}`} className='aiChatMemoryDelete' onClick={() => forget(memory, index)}>
                 <Icon size='sm'><Trash2Icon /></Icon>
               </Button>
             </Hint>
           </li>
         ))}
       </ul>
-    </div>
+    </>
   );
 }

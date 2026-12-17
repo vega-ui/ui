@@ -1,6 +1,5 @@
 import { useId, useState } from 'react';
 import {
-  Badge,
   Button,
   Card,
   Heading,
@@ -19,6 +18,7 @@ import type { ReportFormat, ReportRequest, ReportRun, ReportStatus, ReportTempla
 import { dateTime, fileSize, mediumDate } from '../format';
 import { PageHeader } from '../parts/CardHeader';
 import { Pager } from '../parts/Pager';
+import { Status, type Tone } from '../parts/Status';
 import { EmptyState, ErrorState } from '../parts/States';
 import { useRequest } from '../parts/useRequest';
 import { GenerateReportDialog } from './reports/GenerateReportDialog';
@@ -26,10 +26,10 @@ import type { PageProps } from './types';
 
 const formatLabels: Record<ReportFormat, string> = { csv: 'CSV', xlsx: 'XLSX', pdf: 'PDF' };
 
-const statusBadges: Record<ReportStatus, { label: string, variant: 'success' | 'warning' | 'error' }> = {
-  ready: { label: 'Ready', variant: 'success' },
-  scheduled: { label: 'Scheduled', variant: 'warning' },
-  failed: { label: 'Failed', variant: 'error' },
+const statuses: Record<ReportStatus, { label: string, tone: Tone }> = {
+  ready: { label: 'Ready', tone: 'positive' },
+  scheduled: { label: 'Scheduled', tone: 'active' },
+  failed: { label: 'Failed', tone: 'critical' },
 };
 
 const skeletonCards = ['profit', 'balance', 'cash', 'sales', 'tax', 'aging'];
@@ -39,7 +39,7 @@ function TemplateCard({ template, onGenerate }: { template: ReportTemplate, onGe
   const titleId = useId();
 
   return (
-    <Card size='sm' appearance='outline' aria-labelledby={titleId} role='article' className='dataConsoleCard dataConsoleReportCard'>
+    <Card size='sm' aria-labelledby={titleId} role='article' className='dataConsoleCard dataConsoleReportCard'>
       <span aria-hidden='true' className='dataConsoleReportIcon'>
         <Icon size='sm'><FileChartColumnIcon /></Icon>
       </span>
@@ -59,7 +59,7 @@ function TemplateCard({ template, onGenerate }: { template: ReportTemplate, onGe
 
 function TemplateSkeleton() {
   return (
-    <Card size='sm' appearance='outline' className='dataConsoleCard dataConsoleReportCard'>
+    <Card size='sm' className='dataConsoleCard dataConsoleReportCard'>
       <Skeleton className='dataConsoleReportIcon' />
       <div className='dataConsoleCardTitle'>
         <Text textStyle='label-lg'><Skeleton>Profit and loss</Skeleton></Text>
@@ -105,7 +105,7 @@ function History({ runs, onDownload, onRetry }: HistoryProps) {
             </TableRow>
           ))}
           {runs !== null && runs.map((run) => {
-            const badge = statusBadges[run.status];
+            const status = statuses[run.status];
             return (
               <TableRow key={run.id}>
                 <TableData className='dataConsoleReportName'>
@@ -119,7 +119,7 @@ function History({ runs, onDownload, onRetry }: HistoryProps) {
                 <TableData className='dataConsoleEnd dataConsoleHideNarrow dataConsoleNoWrap dataConsoleNumeric'>
                   {run.status === 'ready' ? fileSize.format(run.size / 1_000_000) : '—'}
                 </TableData>
-                <TableData><Badge variant={badge.variant}>{badge.label}</Badge></TableData>
+                <TableData><Status tone={status.tone}>{status.label}</Status></TableData>
                 <TableData className='dataConsoleEnd'>
                   {run.status === 'ready' && (
                     <Button square size='sm' variant='secondary' appearance='transparent' aria-label={`Download ${run.name}, ${run.period}`} onClick={() => onDownload(run)}>

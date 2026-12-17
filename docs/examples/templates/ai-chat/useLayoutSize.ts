@@ -14,9 +14,12 @@ const sizeOf = (width: number): LayoutSize => {
 export const useLayoutSize = (element: HTMLElement | null) => {
   const [size, setSize] = useState<LayoutSize>('wide');
   const [fullSidebar, setFullSidebar] = useState(true);
+  const [touch, setTouch] = useState(false);
 
   useLayoutEffect(() => {
     if (!element) return;
+
+    setTouch(window.matchMedia('(hover: none)').matches);
 
     const observer = new ResizeObserver(([entry]) => {
       setSize(sizeOf(entry.contentRect.width));
@@ -27,5 +30,5 @@ export const useLayoutSize = (element: HTMLElement | null) => {
     return () => observer.disconnect();
   }, [element]);
 
-  return { size, fullSidebar };
+  return { size, fullSidebar, touch };
 };

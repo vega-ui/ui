@@ -1,6 +1,5 @@
 import type { MouseEvent, ReactNode } from 'react';
 import {
-  Badge,
   Button,
   Icon,
   Skeleton,
@@ -17,6 +16,7 @@ import { ArrowDownIcon, ArrowUpDownIcon, ArrowUpIcon, FlagIcon } from '@vega-ui/
 import type { Order, OrderStatus } from '../../data';
 import { count, dateTime, money } from '../../format';
 import { CheckboxField } from '../../parts/fields';
+import { Status, type Tone } from '../../parts/Status';
 
 export type SortKey = 'number' | 'customer' | 'date' | 'total';
 
@@ -27,17 +27,16 @@ export interface Sort {
   direction: Direction
 }
 
-const statusBadges: Record<OrderStatus, { label: string, variant: string }> = {
-  pending: { label: 'Pending', variant: 'warning' },
-  paid: { label: 'Paid', variant: 'info' },
-  fulfilled: { label: 'Fulfilled', variant: 'success' },
-  refunded: { label: 'Refunded', variant: 'info' },
-  cancelled: { label: 'Cancelled', variant: 'error' },
+const statuses: Record<OrderStatus, { label: string, tone: Tone }> = {
+  pending: { label: 'Pending', tone: 'warning' },
+  paid: { label: 'Paid', tone: 'active' },
+  fulfilled: { label: 'Fulfilled', tone: 'positive' },
+  refunded: { label: 'Refunded', tone: 'neutral' },
+  cancelled: { label: 'Cancelled', tone: 'neutral' },
 };
 
-export function StatusBadge({ status }: { status: OrderStatus }) {
-  const badge = statusBadges[status];
-  return <Badge variant={badge.variant}>{badge.label}</Badge>;
+export function OrderStatusLabel({ status }: { status: OrderStatus }) {
+  return <Status tone={statuses[status].tone}>{statuses[status].label}</Status>;
 }
 
 interface SortHeadingProps extends TableHeadingProps {
@@ -158,7 +157,7 @@ export function OrdersTable({ orders, sort, selected, empty, onSort, onSelect, o
                   </div>
                 </TableData>
                 <TableData className='dataConsoleNoWrap dataConsoleNumeric dataConsoleHideNarrow'>{dateTime.format(new Date(order.date))}</TableData>
-                <TableData><StatusBadge status={order.status} /></TableData>
+                <TableData><OrderStatusLabel status={order.status} /></TableData>
                 <TableData className='dataConsoleEnd dataConsoleNumeric dataConsoleHideNarrow'>{count.format(items)}</TableData>
                 <TableData className='dataConsoleEnd dataConsoleNumeric dataConsoleNoWrap'>{money.format(order.total)}</TableData>
               </TableRow>

@@ -83,6 +83,7 @@ function WorkspaceApp({ scenario, root }: { scenario: Scenario, root: HTMLElemen
   const initialPage: PageId = scenario === 'empty' ? 'team' : 'profile';
   const [page, setPage] = useState<PageId>(initialPage);
   const [navOpen, setNavOpen] = useState(false);
+  const [collapsed, setCollapsed] = useState(false);
   const compact = useCompact(root);
 
   useHashRoute(page, (path) => {
@@ -119,8 +120,8 @@ function WorkspaceApp({ scenario, root }: { scenario: Scenario, root: HTMLElemen
     if (stage === 'onboarding') return <Onboarding email={api.account.email} onDone={() => navigate('team')} />;
 
     return (
-      <div className='workspaceShell'>
-        <Sidebar account={api.account} page={page} onNavigate={navigate} onSignOut={signOut} />
+      <div className='workspaceShell' data-sidebar={collapsed ? 'collapsed' : 'expanded'}>
+        <Sidebar account={api.account} page={page} collapsed={collapsed} onToggle={() => setCollapsed(!collapsed)} onNavigate={navigate} onSignOut={signOut} />
         <div className='workspaceMain'>
           <div className='workspaceTopbar'>
             <Button square size='sm' variant='secondary' appearance='ghost' aria-label='Open navigation' className='workspaceMenuButton' onClick={() => setNavOpen(true)}>

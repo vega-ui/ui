@@ -94,7 +94,7 @@ export function RefundDialog({ order, api, notices, container, compact, onRefund
   return (
     <ResponsiveDialog compact={compact} open={open} onChangeOpen={changeOpen}>
       <ResponsiveDialogTrigger asChild>
-        <Button size='sm' variant='secondary' appearance='ghost' disabled={remaining <= 0 || order.status === 'pending' || order.status === 'cancelled'}>
+        <Button size='sm' variant='secondary' appearance='ghost' className='dataConsoleDangerText' disabled={remaining <= 0 || order.status === 'pending' || order.status === 'cancelled'}>
           <Icon size='sm'><Undo2Icon /></Icon>
           Refund
         </Button>

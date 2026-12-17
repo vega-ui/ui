@@ -174,8 +174,22 @@ export function Editor({ doc, people, meId, onChange, uploadFails, notify, onApp
     }
 
     const neighbor = textNeighbor(id, -1) ?? textNeighbor(id, 1);
+    const threads = doc.threads.filter((thread) => thread.blockId === id);
     remove(id);
     if (neighbor) setFocus({ id: neighbor.id, caret: 'end' });
+    notify({
+      text: 'Block deleted',
+      actionLabel: 'Undo',
+      action: () => onChange((current) => {
+        if (current.blocks.some((item) => item.id === id)) return current;
+
+        return {
+          ...current,
+          blocks: [...current.blocks.slice(0, index), block, ...current.blocks.slice(index)],
+          threads: [...current.threads, ...threads],
+        };
+      }),
+    });
   };
 
   const pick = (kind: BlockKind) => {
@@ -379,9 +393,19 @@ export function Editor({ doc, people, meId, onChange, uploadFails, notify, onApp
   };
 
   const resolve = (blockId: string) => {
+    const resolved = doc.threads.find((thread) => thread.blockId === blockId);
     setCommentFor(null);
     onChange((current) => ({ ...current, threads: current.threads.filter((thread) => thread.blockId !== blockId) }));
-    notify({ text: 'Thread resolved' });
+    if (!resolved) return;
+    notify({
+      text: 'Thread resolved',
+      actionLabel: 'Undo',
+      action: () => onChange((current) => {
+        if (current.threads.some((thread) => thread.blockId === blockId)) return current;
+
+        return { ...current, threads: [...current.threads, resolved] };
+      }),
+    });
   };
 
   const copy = (text: string) => {

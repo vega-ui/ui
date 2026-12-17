@@ -90,6 +90,7 @@ export function OrdersPage({ api, layout, notices, container, intent, orderId, o
   const pageOrders = visible === null ? null : visible.slice((page - 1) * pageSize, page * pageSize);
   const details = orders === null ? null : orders.find((order) => order.id === detailsId) ?? null;
   const detailsOpen = orderId !== null && details !== null;
+  const selectedOrders = orders === null ? [] : orders.filter((order) => selected.has(order.id));
   const filtered = filters.query !== '' || filters.status !== 'all' || filters.flagged || filters.range[0] !== '';
 
   const changeFilters = (change: Partial<Filters>) => {
@@ -119,15 +120,32 @@ export function OrdersPage({ api, layout, notices, container, intent, orderId, o
   };
 
   const markFulfilled = () => {
-    const ready = orders === null ? 0 : orders.filter((order) => selected.has(order.id) && order.status === 'paid').length;
-    changeOrders((order) => (order.status === 'paid' ? { ...order, status: 'fulfilled' } : order), selected);
-    notices.add({ title: ready === 0 ? 'Nothing to fulfil' : `${plural(ready, 'order')} marked fulfilled`, description: ready === 0 ? 'Only paid orders can be fulfilled.' : undefined, tone: ready === 0 ? 'error' : 'success' }, { timeout: 4000 });
+    const ready = new Set(selectedOrders.filter((order) => order.status === 'paid').map((order) => order.id));
     setSelected(new Set());
+
+    if (ready.size === 0) {
+      notices.add({ title: 'Nothing to fulfil', description: 'Only paid orders can be fulfilled.', tone: 'error' }, { timeout: 4000 });
+      return;
+    }
+
+    changeOrders((order) => ({ ...order, status: 'fulfilled' }), ready);
+    notices.add({
+      title: `${plural(ready.size, 'order')} marked fulfilled`,
+      tone: 'success',
+      action: { label: 'Undo', onAction: () => changeOrders((order) => (order.status === 'fulfilled' ? { ...order, status: 'paid' } : order), ready) },
+    }, { timeout: 6000 });
   };
 
   const setFlag = (flagged: boolean) => {
-    changeOrders((order) => ({ ...order, flagged }), selected);
+    const previous = new Map(selectedOrders.map((order) => [order.id, order.flagged]));
+    const ids = new Set(previous.keys());
+    changeOrders((order) => ({ ...order, flagged }), ids);
     setSelected(new Set());
+    notices.add({
+      title: flagged ? `${plural(ids.size, 'order')} flagged` : `Flag removed from ${plural(ids.size, 'order')}`,
+      tone: 'success',
+      action: { label: 'Undo', onAction: () => changeOrders((order) => ({ ...order, flagged: previous.get(order.id) ?? order.flagged }), ids) },
+    }, { timeout: 6000 });
   };
 
   const toggleFlag = (id: string) => {
@@ -195,7 +213,7 @@ export function OrdersPage({ api, layout, notices, container, intent, orderId, o
           <DateRangeInput label='Placed between' placeholder='Placed between' value={filters.range} onChangeValue={(range) => changeFilters({ range })} />
         </div>
         <CheckboxField checked={filters.flagged} onChange={(event) => changeFilters({ flagged: event.currentTarget.checked })}>
-          Only flagged
+          <Text textStyle='body-sm'>Only flagged</Text>
         </CheckboxField>
       </div>
 

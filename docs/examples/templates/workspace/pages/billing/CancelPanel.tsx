@@ -104,7 +104,7 @@ function CancelForm({ billing, onCancelled }: CancelFormProps) {
         <ResponsiveDialogClose asChild>
           <Button type='button' size='sm' variant='secondary' appearance='ghost'>Keep my plan</Button>
         </ResponsiveDialogClose>
-        <Button type='submit' size='sm' className='workspaceDanger' disabled={pending}>{pending ? 'Cancelling…' : 'Cancel subscription'}</Button>
+        <Button type='submit' size='sm' variant='secondary' appearance='ghost' className='workspaceDangerText' disabled={pending}>{pending ? 'Cancelling…' : 'Cancel subscription'}</Button>
       </div>
     </form>
   );
@@ -124,7 +124,7 @@ export function CancelPanel({ billing, onChanged }: CancelPanelProps) {
   const cancelled = (next: Billing) => {
     setOpen(false);
     onChanged(next);
-    notify({ tone: 'info', title: 'Subscription cancelled', description: `Everything keeps working until ${formatDate(billing.renewsAt)}.` });
+    notify({ tone: 'info', title: 'Subscription cancelled', description: `Everything keeps working until ${formatDate(billing.renewsAt)}.`, action: { label: 'Undo', onAction: resume } });
   };
 
   const resume = async () => {

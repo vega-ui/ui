@@ -569,8 +569,8 @@
 
 .cloudConsoleSearch {
   --button-background-color: var(--fills-tertiary);
-  --button-background-color-hover: var(--fills-tertiary-hover);
-  --button-background-color-active: var(--fills-tertiary-hover);
+  --button-background-color-hover: var(--fills-tertiary-strong);
+  --button-background-color-active: var(--fills-tertiary-strong);
   gap: var(--spacing-4);
   min-inline-size: 168px;
   justify-content: flex-start;

@@ -48,7 +48,7 @@ export function ActivityCard({ activity }: { activity: ActivityDay[] | null }) {
 
   if (activity === null) {
     return (
-      <Card size='sm' appearance='outline' aria-labelledby={titleId} aria-busy='true' className='dataConsoleCard dataConsoleActivity'>
+      <Card size='sm' aria-labelledby={titleId} aria-busy='true' className='dataConsoleCard dataConsoleActivity'>
         <CardHeader id={titleId} title='Order activity' description={<Skeleton>0,000 orders in 24 weeks</Skeleton>} />
         <Skeleton className='dataConsoleHeatSkeleton' />
         <HeatLegend />
@@ -60,7 +60,7 @@ export function ActivityCard({ activity }: { activity: ActivityDay[] | null }) {
   const weeks = Array.from({ length: ACTIVITY_WEEKS }, (_, week) => week);
 
   return (
-    <Card size='sm' appearance='outline' aria-labelledby={titleId} className='dataConsoleCard dataConsoleActivity'>
+    <Card size='sm' aria-labelledby={titleId} className='dataConsoleCard dataConsoleActivity'>
       <CardHeader
         id={titleId}
         title='Order activity'

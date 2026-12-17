@@ -1,16 +1,8 @@
-import type { Artifact, StepKind } from './data';
+import type { Artifact } from './data';
 
 export type Hue = 'blue' | 'purple' | 'green' | 'orange' | 'pink' | 'ruby' | 'beryl' | 'amber' | 'gray';
 
 const projectHues: Hue[] = ['green', 'orange', 'pink', 'amber'];
-
-export const stepHues: Record<StepKind, Hue> = {
-  search: 'blue',
-  read: 'beryl',
-  code: 'purple',
-  edit: 'orange',
-  email: 'pink',
-};
 
 export const artifactHues: Record<Artifact['kind'], Hue> = {
   code: 'purple',

@@ -94,7 +94,7 @@ export function TimeStep({ specialists, specialistId, date, onChangeDate, timeZo
           </div>
         )}
         {!stripShown && (
-          <div className='appointmentsCalendarCard'>
+          <div className='appointmentsCard appointmentsCalendarCard'>
             <MonthCalendar
               label='Session day'
               describedBy={`${id}-legend`}

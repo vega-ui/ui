@@ -1,5 +1,5 @@
 import { useId, useState } from 'react';
-import { Button, Heading, Icon, Sheet, SheetClose, SheetContent, SheetHandle, SheetTrigger, Text } from '@vega-ui/react';
+import { Button, Card, Heading, Icon, Sheet, SheetClose, SheetContent, SheetHandle, SheetTrigger, Text } from '@vega-ui/react';
 import { BadgeCheckIcon, CalendarX2Icon, ChevronLeftIcon, WalletIcon } from '@vega-ui/icons';
 import { ANY_SPECIALIST, STUDIO_ZONE, addOns, findService, type Booking, type BookingRequest } from '../data';
 import { formatMoney } from '../dates';
@@ -216,8 +216,10 @@ export function BookPage() {
         </footer>
       </div>
       <aside className='appointmentsBookAside' aria-label='Booking summary'>
-        <Heading as='h2' textStyle='title-sm'>Your booking</Heading>
-        {summary}
+        <Card appearance='transparent' size='sm' className='appointmentsCard appointmentsSummaryCard'>
+          <Heading as='h2' textStyle='title-sm'>Your booking</Heading>
+          {summary}
+        </Card>
         <ul className='appointmentsPromises'>
           <li className='appointmentsInline appointmentsGapMedium'>
             <Icon size='xs' aria-hidden='true'><WalletIcon /></Icon>

@@ -70,7 +70,7 @@ export function EmptyTemplates({ onApply }: { onApply: (title: string, blocks: B
           <ButtonBase
             key={template.title}
             variant='secondary'
-            appearance='transparent'
+            appearance='ghost'
             className='docsTemplate'
             onClick={() => onApply(template.title, template.blocks())}
           >

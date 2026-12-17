@@ -18,7 +18,7 @@ export function AuthLayout({ titleId, title, description, children, footer, wide
           <span className='workspaceLogo' aria-hidden='true'>W</span>
           <Text textStyle='label'>Workspace</Text>
         </div>
-        <Card asChild size='md' className='workspaceAuthCard'>
+        <Card asChild size='md' appearance='transparent' className='workspaceAuthCard'>
           <section aria-labelledby={titleId}>
             <div className='workspaceStack'>
               <Heading id={titleId} as='h1' textStyle='title'>{title}</Heading>

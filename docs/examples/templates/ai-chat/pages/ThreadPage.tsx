@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 import { Alert, AlertContent, AlertIcon, Button, Icon, Text } from '@vega-ui/react';
 import { ArrowDownIcon, CircleAlertIcon, MessageCircleDashedIcon } from '@vega-ui/icons';
 import type { Decision, Feedback } from '../data';
@@ -16,6 +16,7 @@ interface ThreadPageProps {
   showReasoning: boolean
   openArtifactId: string | null
   temporary: boolean
+  touch: boolean
   composer: ReactNode
   onRetry: () => void
   onCopy: (text: string) => void
@@ -26,12 +27,12 @@ interface ThreadPageProps {
   onOpenArtifact: (id: string, version: number) => void
   onShowBranch: (id: string, index: number) => void
   onDecide: (id: string, decision: Decision) => void
-  onFollowUp: (text: string) => void
 }
 
 export function ThreadPage(props: ThreadPageProps) {
-  const { status, thread, streamingId, shown, busy, showReasoning, openArtifactId, temporary, composer, onRetry, onCopy, onRegenerate, onFeedback, onEdit, onRetrySend, onOpenArtifact, onShowBranch, onDecide, onFollowUp } = props;
+  const { status, thread, streamingId, shown, busy, showReasoning, openArtifactId, temporary, touch, composer, onRetry, onCopy, onRegenerate, onFeedback, onEdit, onRetrySend, onOpenArtifact, onShowBranch, onDecide } = props;
   const scroller = useRef<HTMLDivElement>(null);
+  const dock = useRef<HTMLDivElement>(null);
   const stick = useRef(true);
   const previousLast = useRef<string | undefined>(undefined);
   const [atBottom, setAtBottom] = useState(true);
@@ -58,6 +59,19 @@ export function ThreadPage(props: ThreadPageProps) {
     if (stick.current) element.scrollTop = element.scrollHeight;
   }, [lastId, shown, status, streamingId, progress]);
 
+  useEffect(() => {
+    const element = scroller.current;
+    const panel = dock.current;
+    if (!element || !panel) return;
+
+    const observer = new ResizeObserver(() => {
+      if (stick.current) element.scrollTop = element.scrollHeight;
+    });
+    observer.observe(panel);
+
+    return () => observer.disconnect();
+  }, []);
+
   const handleScroll = () => {
     const element = scroller.current;
     if (!element) return;
@@ -81,7 +95,7 @@ export function ThreadPage(props: ThreadPageProps) {
   } else if (status === 'error') {
     content = (
       <div className='aiChatThread aiChatThreadError'>
-        <Alert variant='error' appearance='surface' textStyle='label'>
+        <Alert variant='error' textStyle='label'>
           <AlertIcon><CircleAlertIcon /></AlertIcon>
           <AlertContent>
             <Text>Couldn’t load this conversation</Text>
@@ -100,13 +114,16 @@ export function ThreadPage(props: ThreadPageProps) {
             <Text textStyle='body-sm'>Temporary chat. It won’t appear in your history, and Vega won’t remember it.</Text>
           </div>
         )}
-        {messages.map((message) => {
+        {messages.map((message, index) => {
           if (message.role === 'user') {
+            const next = messages[index + 1];
             return (
               <UserMessage
                 key={message.id}
                 message={message}
                 busy={busy}
+                sent={next?.role === 'assistant' && next.status === 'thinking'}
+                touch={touch}
                 onCopy={onCopy}
                 onEdit={(text) => onEdit(message.id, text)}
                 onRetry={() => onRetrySend(message.id)}
@@ -125,11 +142,10 @@ export function ThreadPage(props: ThreadPageProps) {
               artifactOpen={artifact !== undefined && artifact.id === openArtifactId}
               showReasoning={showReasoning}
               busy={busy}
-              latest={message.id === lastId}
+              touch={touch}
               onCopy={onCopy}
               onRegenerate={() => onRegenerate(message.id)}
               onDecide={(decision) => onDecide(message.id, decision)}
-              onFollowUp={onFollowUp}
               onFeedback={(feedback) => onFeedback(message.id, feedback)}
               onOpenArtifact={(version) => onOpenArtifact(message.artifactId ?? '', version)}
             />
@@ -140,18 +156,16 @@ export function ThreadPage(props: ThreadPageProps) {
   }
 
   return (
-    <>
-      <div className='aiChatThreadArea'>
-        <div ref={scroller} className='aiChatScroll' onScroll={handleScroll}>
-          {content}
-        </div>
+    <div ref={scroller} className='aiChatScroll' onScroll={handleScroll}>
+      {content}
+      <div ref={dock} className='aiChatDock'>
         {!atBottom && (
           <Button square size='sm' variant='secondary' appearance='ghost' className='aiChatJump' aria-label='Scroll to latest message' onClick={jumpToEnd}>
             <Icon size='sm'><ArrowDownIcon /></Icon>
           </Button>
         )}
+        {composer}
       </div>
-      {composer}
-    </>
+    </div>
   );
 }

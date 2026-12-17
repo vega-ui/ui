@@ -1,4 +1,4 @@
-import { useEffect, useId, useLayoutEffect, useRef, useState, type CSSProperties, type MouseEvent, type ReactElement, type Ref } from 'react';
+import { useEffect, useId, useLayoutEffect, useRef, useState, type CSSProperties, type ReactElement, type Ref, type SyntheticEvent } from 'react';
 import {
   Alert,
   AlertContent,
@@ -6,7 +6,6 @@ import {
   Avatar,
   AvatarFallback,
   AvatarIcon,
-  Badge,
   Button,
   ContextMenu,
   ContextMenuTrigger,
@@ -34,52 +33,115 @@ import {
   FolderIcon,
   LogOutIcon,
   MessageSquareIcon,
+  PinIcon,
   PlusIcon,
   SearchIcon,
   SettingsIcon,
   SquarePenIcon,
+  Trash2Icon,
   UserIcon,
 } from '@vega-ui/icons';
-import { formatCount, type Account, type Conversation, type Project } from '../data';
+import { dateLabel, daysAgo, formatCount, type Account, type Conversation, type Project } from '../data';
 import { projectHue } from '../hues';
 import type { Status } from '../useChat';
 import { CloseButton, Hint } from './Controls';
 import { ConversationActions, type ConversationAction } from './ConversationActions';
 import { HistorySkeleton } from './Skeletons';
 
-const startOfToday = () => {
-  const today = new Date();
-  today.setHours(0, 0, 0, 0);
+const formatMonth = new Intl.DateTimeFormat('en-US', { month: 'long' });
 
-  return today.getTime();
+const groupLabel = (date: Date) => {
+  const days = daysAgo(date);
+  if (days === 0) return 'Today';
+  if (days === 1) return 'Yesterday';
+  if (days < 7) return 'Previous 7 days';
+  if (days < 30) return 'Previous 30 days';
+  if (date.getFullYear() === new Date().getFullYear()) return formatMonth.format(date);
+
+  return String(date.getFullYear());
 };
 
 const groupConversations = (conversations: Conversation[]) => {
-  const today = startOfToday();
-  const week = today - 6 * 24 * 60 * 60 * 1000;
-  const groups = [
-    { label: 'Pinned', items: [] as Conversation[] },
-    { label: 'Today', items: [] as Conversation[] },
-    { label: 'Previous 7 days', items: [] as Conversation[] },
-    { label: 'Older', items: [] as Conversation[] },
-  ];
+  const groups: { label: string, items: Conversation[] }[] = [];
   const sorted = [...conversations].sort((first, second) => second.updatedAt.getTime() - first.updatedAt.getTime());
 
   for (const conversation of sorted) {
-    const time = conversation.updatedAt.getTime();
-    if (conversation.pinned) {
-      groups[0].items.push(conversation);
-    } else if (time >= today) {
-      groups[1].items.push(conversation);
-    } else if (time >= week) {
-      groups[2].items.push(conversation);
-    } else {
-      groups[3].items.push(conversation);
+    const label = groupLabel(conversation.updatedAt);
+    const last = groups.at(-1);
+    if (last?.label === label) {
+      last.items.push(conversation);
+      continue;
     }
+
+    groups.push({ label, items: [conversation] });
   }
 
-  return groups.filter((group) => group.items.length > 0);
+  return groups;
 };
+
+const useChatMenu = (conversations: Conversation[], fallbackId: string | null) => {
+  const [targetId, setTargetId] = useState<string | null>(null);
+  const [open, setOpen] = useState(false);
+  const target = conversations.find((conversation) => conversation.id === (targetId ?? fallbackId));
+
+  const pickTarget = (event: SyntheticEvent<HTMLElement>) => {
+    const active = event.currentTarget.getAttribute('aria-activedescendant');
+    const origin = event.target instanceof Element ? event.target : null;
+    const row = origin?.closest<HTMLElement>('[data-conversation]') ?? (active ? document.getElementById(active) : null);
+    setTargetId(row?.dataset.conversation ?? null);
+  };
+
+  return { target, marked: open ? target?.id : undefined, pickTarget, setOpen };
+};
+
+interface ChatMenuContentProps {
+  target?: Conversation
+  onAction: (action: ConversationAction, id: string) => void
+}
+
+function ChatMenuContent({ target, onAction }: ChatMenuContentProps) {
+  return (
+    <MenuContent aria-label={target ? target.title : 'Chat actions'}>
+      {target && <ConversationActions conversation={target} onAction={(action) => onAction(action, target.id)} />}
+    </MenuContent>
+  );
+}
+
+interface PinsProps {
+  conversations: Conversation[]
+  activeId: string | null
+  onSelect: (id: string) => void
+  onAction: (action: ConversationAction, id: string) => void
+}
+
+function Pins({ conversations, activeId, onSelect, onAction }: PinsProps) {
+  const menu = useChatMenu(conversations, null);
+
+  return (
+    <ContextMenu size='sm' onChangeOpen={menu.setOpen}>
+      <ContextMenuTrigger asChild onContextMenu={menu.pickTarget} onPointerDown={menu.pickTarget}>
+        <ul className='aiChatPins' aria-label='Pinned'>
+          {conversations.map((conversation) => (
+            <li key={conversation.id}>
+              <button
+                type='button'
+                className='aiChatPin'
+                data-conversation={conversation.id}
+                data-menu-target={menu.marked === conversation.id || undefined}
+                aria-current={conversation.id === activeId ? 'page' : undefined}
+                onClick={() => onSelect(conversation.id)}
+              >
+                <span className='aiChatPinMark' aria-hidden='true'>{Array.from(conversation.title)[0] ?? ''}</span>
+                <Text textStyle='caption' className='aiChatPinTitle' dir='auto'>{conversation.title}</Text>
+              </button>
+            </li>
+          ))}
+        </ul>
+      </ContextMenuTrigger>
+      <ChatMenuContent target={menu.target} onAction={onAction} />
+    </ContextMenu>
+  );
+}
 
 interface HistoryProps {
   status: Status
@@ -93,14 +155,13 @@ interface HistoryProps {
 
 function History({ status, conversations, activeId, query, onRetry, onSelect, onAction }: HistoryProps) {
   const id = useId();
-  const [menuTarget, setMenuTarget] = useState<string | null>(null);
-  const [menuOpen, setMenuOpen] = useState(false);
+  const menu = useChatMenu(conversations, activeId);
 
   if (status === 'loading') return <HistorySkeleton />;
 
   if (status === 'error') {
     return (
-      <Alert variant='error' appearance='surface' textStyle='label' className='aiChatHistoryAlert'>
+      <Alert variant='error' textStyle='label' className='aiChatHistoryAlert'>
         <AlertIcon><CircleAlertIcon /></AlertIcon>
         <AlertContent>
           <Text>Couldn’t load your chats</Text>
@@ -121,6 +182,7 @@ function History({ status, conversations, activeId, query, onRetry, onSelect, on
     );
   }
 
+  const searching = query.trim() !== '';
   const filtered = conversations.filter((conversation) => conversation.title.toLowerCase().includes(query.trim().toLowerCase()));
   if (filtered.length === 0) {
     return (
@@ -131,36 +193,55 @@ function History({ status, conversations, activeId, query, onRetry, onSelect, on
     );
   }
 
-  const target = conversations.find((conversation) => conversation.id === (menuTarget ?? activeId));
-
-  const pickTarget = (event: MouseEvent<HTMLDivElement>) => {
-    const option = event.target instanceof Element ? event.target.closest<HTMLElement>('[data-conversation]') : null;
-    setMenuTarget(option?.dataset.conversation ?? activeId);
-  };
+  const listed = searching ? filtered : filtered.filter((conversation) => !conversation.pinned);
+  if (listed.length === 0) return null;
 
   const reopen = (conversationId: string) => {
     if (conversationId === activeId) onSelect(conversationId);
   };
 
   return (
-    <ContextMenu size='sm' onChangeOpen={setMenuOpen}>
-      <ContextMenuTrigger asChild onContextMenu={pickTarget}>
+    <ContextMenu size='sm' onChangeOpen={menu.setOpen}>
+      <ContextMenuTrigger asChild onContextMenu={menu.pickTarget} onPointerDown={menu.pickTarget}>
         <Listbox aria-label='Chats' size='sm' className='aiChatHistory' value={activeId} onChangeValue={(value) => value !== null && onSelect(value)}>
-          {groupConversations(filtered).map((group) => (
+          {groupConversations(listed).map((group) => (
             <ListboxGroup key={group.label} aria-labelledby={`${id}-${group.label}`} className='aiChatHistoryGroup'>
               <Text id={`${id}-${group.label}`} textStyle='caption' className='aiChatGroupLabel'>{group.label}</Text>
               {group.items.map((conversation) => (
-                <ListboxOption key={conversation.id} value={conversation.id} label={conversation.title} data-conversation={conversation.id} data-menu-target={(menuOpen && conversation.id === target?.id) || undefined} className='aiChatHistoryOption' onClick={() => reopen(conversation.id)}>
-                  <span className='aiChatTruncate' dir='auto'>{conversation.title}</span>
-                </ListboxOption>
+                <div key={conversation.id} className='aiChatSwipe'>
+                  <ListboxOption
+                    value={conversation.id}
+                    label={conversation.title}
+                    data-conversation={conversation.id}
+                    data-menu-target={menu.marked === conversation.id || undefined}
+                    className='aiChatHistoryOption'
+                    onClick={() => reopen(conversation.id)}
+                  >
+                    <span className='aiChatRowText'>
+                      <span className='aiChatRowTop'>
+                        <span className='aiChatTruncate aiChatRowTitle' dir='auto'>{conversation.title}</span>
+                        <Text textStyle='caption' className='aiChatRowDate aiChatNumber' dir='auto'>{dateLabel(conversation.updatedAt)}</Text>
+                      </span>
+                      <Text textStyle='body-sm' className='aiChatTruncate aiChatRowSnippet' dir='auto'>{conversation.snippet ?? 'No reply yet'}</Text>
+                    </span>
+                  </ListboxOption>
+                  <span className='aiChatSwipeActions' aria-hidden='true'>
+                    <button type='button' tabIndex={-1} className='aiChatSwipeAction' onClick={() => onAction('pin', conversation.id)}>
+                      <Icon size='sm'><PinIcon /></Icon>
+                      Pin
+                    </button>
+                    <button type='button' tabIndex={-1} className='aiChatSwipeAction' data-destructive='' onClick={() => onAction('delete', conversation.id)}>
+                      <Icon size='sm'><Trash2Icon /></Icon>
+                      Delete
+                    </button>
+                  </span>
+                </div>
               ))}
             </ListboxGroup>
           ))}
         </Listbox>
       </ContextMenuTrigger>
-      <MenuContent aria-label={target ? target.title : 'Chat actions'}>
-        {target && <ConversationActions conversation={target} onAction={(action) => onAction(action, target.id)} />}
-      </MenuContent>
+      <ChatMenuContent target={menu.target} onAction={onAction} />
     </ContextMenu>
   );
 }
@@ -254,7 +335,7 @@ function AccountMenu({ account, status, collapsed, onSettings, onSignOut }: Acco
               {account?.initials ? <AvatarFallback>{account.initials}</AvatarFallback> : <AvatarIcon><UserIcon /></AvatarIcon>}
             </Avatar>
             <span className='aiChatTruncate aiChatAccountName aiChatSidebarLabel' style={indexStyle(4)}>{name}</span>
-            {account && <Badge variant='info' appearance='ghost' className='aiChatSidebarLabel' style={indexStyle(4)}>{account.plan}</Badge>}
+            {account && <Text textStyle='caption' className='aiChatMuted aiChatSidebarLabel' style={indexStyle(4)}>{account.plan}</Text>}
             <Icon size='xs' className='aiChatMuted aiChatSidebarLabel' style={indexStyle(4)}><ChevronsUpDownIcon /></Icon>
           </Button>
         </MenuTrigger>
@@ -295,10 +376,38 @@ interface SidebarProps extends SidebarContentProps {
   onHide: () => void
 }
 
-export function Sidebar(props: SidebarProps) {
-  const { status, conversations, projects, account, activeId, activeProjectId, onRetry, onSelect, onNewChat, onAction, onOpenProject, onCreateProject, onSettings, onSignOut, onHide } = props;
-  const [query, setQuery] = useState('');
+interface ListsProps extends SidebarContentProps {
+  query: string
+  projectsRef?: Ref<HTMLElement>
+}
+
+function Lists({ status, conversations, projects, activeId, activeProjectId, query, projectsRef, onRetry, onSelect, onAction, onOpenProject, onCreateProject }: ListsProps) {
   const visible = conversations.filter((conversation) => !conversation.temporary);
+  const selectedId = activeProjectId === null ? activeId : null;
+  const pinned = query.trim() === '' ? visible.filter((conversation) => conversation.pinned) : [];
+
+  return (
+    <>
+      {status === 'ready' && pinned.length > 0 && <Pins conversations={pinned} activeId={selectedId} onSelect={onSelect} onAction={onAction} />}
+      {status === 'ready' && <Projects ref={projectsRef} projects={projects} activeId={activeProjectId} onOpen={onOpenProject} onCreate={onCreateProject} />}
+      <History status={status} conversations={visible} activeId={selectedId} query={query} onRetry={onRetry} onSelect={onSelect} onAction={onAction} />
+    </>
+  );
+}
+
+function ComposeButton({ onNewChat, className }: { onNewChat: () => void, className?: string }) {
+  return (
+    <Hint label='New chat' placement='bottom'>
+      <Button square size='sm' variant='secondary' appearance='transparent' aria-label='New chat' className={className} onClick={onNewChat}>
+        <Icon size='md'><SquarePenIcon /></Icon>
+      </Button>
+    </Hint>
+  );
+}
+
+export function Sidebar(props: SidebarProps) {
+  const { status, account, onNewChat, onSettings, onSignOut, onHide } = props;
+  const [query, setQuery] = useState('');
 
   return (
     <div className='aiChatSidebarInner'>
@@ -306,20 +415,16 @@ export function Sidebar(props: SidebarProps) {
         <div className='aiChatBrand'>
           <span className='aiChatLogo' aria-hidden='true' />
           <Text textStyle='label-lg'>Vega Chat</Text>
-          <CloseButton label='Close chats' className='aiChatBrandAction' onClick={onHide} />
+          <ComposeButton onNewChat={onNewChat} className='aiChatBrandAction' />
+          <CloseButton label='Close chats' onClick={onHide} />
         </div>
-        <Button size='sm' variant='secondary' appearance='transparent' className='aiChatNewChat' onClick={onNewChat}>
-          <Icon size='sm'><SquarePenIcon /></Icon>
-          New chat
-        </Button>
         <TextField size='sm' className='aiChatSearch'>
           <Icon size='sm' aria-hidden='true' className='aiChatSearchIcon'><SearchIcon /></Icon>
           <TextFieldInput type='search' aria-label='Search chats' placeholder='Search chats' value={query} disabled={status !== 'ready'} onChange={(event) => setQuery(event.currentTarget.value)} />
         </TextField>
       </div>
       <div className='aiChatSidebarScroll'>
-        {status === 'ready' && <Projects projects={projects} activeId={activeProjectId} onOpen={onOpenProject} onCreate={onCreateProject} />}
-        <History status={status} conversations={visible} activeId={activeProjectId === null ? activeId : null} query={query} onRetry={onRetry} onSelect={onSelect} onAction={onAction} />
+        <Lists {...props} query={query} />
       </div>
       <div className='aiChatSidebarFooter'>
         <AccountMenu account={account} status={status} collapsed={false} onSettings={onSettings} onSignOut={onSignOut} />
@@ -336,9 +441,8 @@ interface FloatingSidebarProps extends SidebarContentProps {
 }
 
 export function FloatingSidebar(props: FloatingSidebarProps) {
-  const { collapsed, status, conversations, projects, account, activeId, activeProjectId, onToggle, onRetry, onSelect, onNewChat, onAction, onOpenProject, onCreateProject, onSettings, onSignOut } = props;
+  const { collapsed, status, conversations, projects, account, activeId, activeProjectId, onToggle, onNewChat, onSettings, onSignOut } = props;
   const [query, setQuery] = useState('');
-  const visible = conversations.filter((conversation) => !conversation.temporary);
   const searchRef = useRef<HTMLInputElement>(null);
   const projectsRef = useRef<HTMLElement>(null);
   const scrollRef = useRef<HTMLDivElement>(null);
@@ -350,7 +454,7 @@ export function FloatingSidebar(props: FloatingSidebarProps) {
     const highlight = highlightRef.current;
     if (scroller === null || highlight === null) return;
 
-    const row = scroller.querySelector<HTMLElement>('[aria-selected="true"], [aria-current="page"]');
+    const row = scroller.querySelector<HTMLElement>('.aiChatHistoryOption[aria-selected="true"], .aiChatProject[aria-current="page"]');
     if (row === null) {
       delete highlight.dataset.shown;
       return;
@@ -391,6 +495,9 @@ export function FloatingSidebar(props: FloatingSidebarProps) {
       <div className='aiChatSidebarHead'>
         <span className='aiChatLogo' aria-hidden='true' />
         <Text textStyle='label-lg' className='aiChatSidebarLabel' style={indexStyle(0)}>Vega Chat</Text>
+        <div className='aiChatSidebarLabel aiChatSidebarCompose' style={indexStyle(0)} inert={collapsed}>
+          <ComposeButton onNewChat={onNewChat} />
+        </div>
         <Button
           square
           size='sm'
@@ -405,32 +512,30 @@ export function FloatingSidebar(props: FloatingSidebarProps) {
         </Button>
       </div>
       <div className='aiChatSidebarActions'>
-        <RailHint label='New chat' collapsed={collapsed}>
-          <button type='button' className='aiChatSidebarRow' onClick={onNewChat}>
-            <Icon size='lg'><SquarePenIcon /></Icon>
-            <span className='aiChatSidebarLabel' style={indexStyle(1)}>New chat</span>
-          </button>
-        </RailHint>
         <div className='aiChatSidebarSearch'>
-          <TextField size='md' className='aiChatSearch aiChatSidebarLabel' style={indexStyle(2)} inert={collapsed}>
+          <TextField size='md' className='aiChatSearch aiChatSidebarLabel' style={indexStyle(1)} inert={collapsed}>
             <Icon size='sm' aria-hidden='true' className='aiChatSearchIcon'><SearchIcon /></Icon>
             <TextFieldInput ref={searchRef} type='search' aria-label='Search chats' placeholder='Search chats' value={query} disabled={status !== 'ready'} onChange={(event) => setQuery(event.currentTarget.value)} />
           </TextField>
-          <RailHint label='Search chats' collapsed={collapsed}>
-            <button type='button' className='aiChatSidebarRow aiChatSidebarRailButton' aria-label='Search chats' inert={!collapsed} disabled={status !== 'ready'} onClick={() => expandTo('search')}>
-              <Icon size='lg'><SearchIcon /></Icon>
+          <RailHint label='New chat' collapsed={collapsed}>
+            <button type='button' className='aiChatSidebarRow aiChatSidebarRailButton' aria-label='New chat' inert={!collapsed} onClick={onNewChat}>
+              <Icon size='lg'><SquarePenIcon /></Icon>
             </button>
           </RailHint>
         </div>
       </div>
       <div className='aiChatSidebarBody'>
-        <div ref={scrollRef} className='aiChatSidebarScroll aiChatSidebarLabel' style={indexStyle(3)} inert={collapsed}>
+        <div ref={scrollRef} className='aiChatSidebarScroll aiChatSidebarLabel' style={indexStyle(2)} inert={collapsed}>
           <span ref={highlightRef} className='aiChatSidebarHighlight' aria-hidden='true' />
-          {status === 'ready' && <Projects ref={projectsRef} projects={projects} activeId={activeProjectId} onOpen={onOpenProject} onCreate={onCreateProject} />}
-          <History status={status} conversations={visible} activeId={activeProjectId === null ? activeId : null} query={query} onRetry={onRetry} onSelect={onSelect} onAction={onAction} />
+          <Lists {...props} query={query} projectsRef={projectsRef} />
         </div>
         {status === 'ready' && (
           <div className='aiChatSidebarRail' inert={!collapsed}>
+            <RailHint label='Search chats' collapsed={collapsed}>
+              <button type='button' className='aiChatSidebarRow' aria-label='Search chats' onClick={() => expandTo('search')}>
+                <Icon size='lg'><SearchIcon /></Icon>
+              </button>
+            </RailHint>
             <RailHint label='Projects' collapsed={collapsed}>
               <button type='button' className='aiChatSidebarRow' aria-label='Projects' onClick={() => expandTo('projects')}>
                 <Icon size='lg'><FolderIcon /></Icon>

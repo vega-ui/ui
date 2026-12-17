@@ -88,7 +88,7 @@ export function PlanPanel({ billing, loading, onSaved }: PlanPanelProps) {
             </SegmentedControlItem>
             <SegmentedControlIndicator />
           </SegmentedControl>
-          <Badge appearance='ghost' variant='success' className='workspaceBadgeSm'>Save 20%</Badge>
+          <Badge appearance='ghost' variant='neutral' className='workspaceBadgeSm'>Save 20%</Badge>
         </div>
       )}
     >
@@ -100,7 +100,7 @@ export function PlanPanel({ billing, loading, onSaved }: PlanPanelProps) {
               <label key={item.id} className='workspacePlanCard' htmlFor={`${id}-${item.id}`}>
                 <span className='workspacePlanTop'>
                   <Text textStyle='label'>{item.name}</Text>
-                  {item.id === billing.plan && <Badge appearance='ghost' variant='info' className='workspaceBadgeSm'>Current</Badge>}
+                  {item.id === billing.plan && <Badge appearance='ghost' variant='neutral' className='workspaceBadgeSm'>Current</Badge>}
                   <Radio
                     size='sm'
                     id={`${id}-${item.id}`}

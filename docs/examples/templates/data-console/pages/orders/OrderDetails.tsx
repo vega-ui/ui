@@ -19,7 +19,7 @@ import { dateTime, money } from '../../format';
 import { CloseButton } from '../../parts/CloseButton';
 import type { Notices } from '../../parts/notices';
 import type { Layout } from '../../parts/useLayout';
-import { StatusBadge } from './OrdersTable';
+import { OrderStatusLabel } from './OrdersTable';
 import { RefundDialog } from './RefundDialog';
 
 interface DetailsBodyProps {
@@ -53,7 +53,7 @@ function DetailsBody({ order, titleId, close, api, notices, container, compact, 
         <div className='dataConsoleCardTitle'>
           <div className='dataConsoleDetailsTitle'>
             <Heading id={titleId} as='h2' textStyle='title-sm'>Order #{order.number}</Heading>
-            <StatusBadge status={order.status} />
+            <OrderStatusLabel status={order.status} />
           </div>
           <Text textStyle='body-sm' className='dataConsoleMuted dataConsoleNumeric'>Placed {dateTime.format(new Date(order.date))}</Text>
         </div>

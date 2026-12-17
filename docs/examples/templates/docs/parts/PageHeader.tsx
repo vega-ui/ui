@@ -227,7 +227,7 @@ export function PageHeader(props: PageHeaderProps) {
 
   return (
     <header className='docsHeader'>
-      <Button square size='sm' variant='secondary' appearance='transparent' className='docsNavButton' aria-label='Open navigation' onClick={props.onOpenNav}>
+      <Button square size='sm' variant='secondary' appearance='transparent' className='docsNavButton' aria-label='Show sidebar' onClick={props.onOpenNav}>
         <Icon><PanelLeftIcon /></Icon>
       </Button>
       <Crumbs pages={pages} pageId={pageId} actions={actions} />

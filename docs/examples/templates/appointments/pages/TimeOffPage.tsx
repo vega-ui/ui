@@ -3,7 +3,6 @@ import {
   Alert,
   AlertContent,
   AlertIcon,
-  Badge,
   Button,
   Card,
   Heading,
@@ -105,12 +104,9 @@ function EntryRow({ entry, onRemove, past }: { entry: TimeOff, onRemove: () => v
     <li className='appointmentsEntry' data-past={past ? '' : undefined}>
       <span className='appointmentsEntryIcon' aria-hidden='true'><Icon size='sm'><PalmtreeIcon /></Icon></span>
       <div className='appointmentsChoiceBody'>
-        <div className='appointmentsChoiceTitle'>
-          <Text textStyle='label' className='appointmentsNumeric'>{formatDateRange(entry.start, entry.end)}</Text>
-          <Badge variant={entry.reason === 'sick' ? 'warning' : 'info'} appearance='ghost'>{reasonLabel(entry.reason)}</Badge>
-        </div>
+        <Text textStyle='label' className='appointmentsNumeric'>{formatDateRange(entry.start, entry.end)}</Text>
         <Text textStyle='body-sm' className='appointmentsMuted appointmentsWrap'>
-          {plural(days, 'day', 'days')}
+          {reasonLabel(entry.reason)} · {plural(days, 'day', 'days')}
           {entry.note ? ` · ${entry.note}` : ''}
         </Text>
       </div>
@@ -191,7 +187,7 @@ function TimeOffManager({ initial, appointments }: { initial: TimeOff[], appoint
 
   return (
     <div className='appointmentsTimeOff'>
-      <Card appearance='outline' size='sm' className='appointmentsTimeOffForm' aria-labelledby={`${id}-form-title`}>
+      <Card appearance='transparent' size='sm' className='appointmentsCard appointmentsTimeOffForm' aria-labelledby={`${id}-form-title`}>
         <Heading id={`${id}-form-title`} as='h2' textStyle='title-sm'>Add time off</Heading>
         <div className='appointmentsField'>
           <Label htmlFor={`${id}-range`}>Dates</Label>

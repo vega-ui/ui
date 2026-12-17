@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { Badge, Button, Heading, Icon, Text } from '@vega-ui/react';
+import { Button, Heading, Icon, Text } from '@vega-ui/react';
 import { CalendarIcon, ClockIcon, MailIcon, NotebookTextIcon, PhoneIcon } from '@vega-ui/icons';
 import type { Appointment } from '../data';
 import { formatDuration, formatLongDay, formatTime, fromMinutes, toMinutes } from '../dates';
@@ -24,7 +24,10 @@ export function AppointmentDetails({ appointment, titleId, close, onMarkDone, on
         <PersonAvatar name={appointment.client.name} src={appointment.client.avatar} decorative />
         <div className='appointmentsStack'>
           <Heading id={titleId} as='h3' textStyle='title-sm' className='appointmentsWrap'>{appointment.client.name}</Heading>
-          <Badge variant={done ? 'success' : 'info'} appearance='ghost' className='appointmentsStatusBadge'>{done ? 'Done' : 'Booked'}</Badge>
+          <Text textStyle='body-sm' className='appointmentsStatus' data-status={done ? 'done' : 'confirmed'}>
+            <span className='appointmentsDot' aria-hidden='true' />
+            {done ? 'Done' : 'Booked'}
+          </Text>
         </div>
         {close}
       </div>

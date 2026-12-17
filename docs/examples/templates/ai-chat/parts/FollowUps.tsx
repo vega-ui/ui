@@ -1,5 +1,4 @@
-import { Button, Icon } from '@vega-ui/react';
-import { CornerDownRightIcon } from '@vega-ui/icons';
+import { Button } from '@vega-ui/react';
 
 interface FollowUpsProps {
   items: string[]
@@ -12,7 +11,6 @@ export function FollowUps({ items, onPick }: FollowUpsProps) {
       {items.map((item) => (
         <li key={item}>
           <Button size='sm' variant='secondary' appearance='ghost' className='aiChatFollowUp' onClick={() => onPick(item)}>
-            <Icon size='xs' className='aiChatMirror aiChatMuted'><CornerDownRightIcon /></Icon>
             <span className='aiChatTruncate' dir='auto'>{item}</span>
           </Button>
         </li>

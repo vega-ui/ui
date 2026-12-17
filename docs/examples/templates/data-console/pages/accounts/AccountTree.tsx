@@ -1,6 +1,5 @@
 import type { MouseEvent } from 'react';
 import {
-  Badge,
   ContextMenu,
   ContextMenuTrigger,
   Icon,
@@ -17,6 +16,7 @@ import {
 import { ArchiveIcon, ArchiveRestoreIcon, ChevronRightIcon, FolderPlusIcon, PencilIcon } from '@vega-ui/icons';
 import type { Account } from '../../data';
 import { compactMoney } from '../../format';
+import { Status } from '../../parts/Status';
 
 export type AccountAction = 'rename' | 'add' | 'archive';
 
@@ -24,7 +24,7 @@ function AccountRow({ account }: { account: Account }) {
   return (
     <>
       <span className='dataConsoleTreeName' title={account.name}>{account.name}</span>
-      {account.archived && <Badge variant='info' className='dataConsoleTreeBadge'>Archived</Badge>}
+      {account.archived && <Status tone='neutral'>Archived</Status>}
       <Text textStyle='caption' className='dataConsoleTreeBalance'>{compactMoney.format(account.balance)}</Text>
     </>
   );

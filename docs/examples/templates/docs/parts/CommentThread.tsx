@@ -1,6 +1,5 @@
 import { useId, useState, type KeyboardEvent } from 'react';
 import {
-  Badge,
   Button,
   ButtonBase,
   Icon,
@@ -49,7 +48,7 @@ export function CommentThread({ thread, people, open, onChangeOpen, onReply, onR
       <PopoverTrigger asChild>
         <ButtonBase variant='secondary' appearance='transparent' className='docsCommentButton' data-open={open || undefined}>
           <Icon size='xs'><MessageSquareIcon /></Icon>
-          {!empty && <Badge variant='info' className='docsCount'><span aria-hidden='true'>{count.format(total)}</span></Badge>}
+          {!empty && <Text textStyle='caption' className='docsCount' aria-hidden='true'>{count.format(total)}</Text>}
           <VisuallyHidden>{empty ? 'New comment' : `${count.format(total)} ${total === 1 ? 'comment' : 'comments'}`}</VisuallyHidden>
         </ButtonBase>
       </PopoverTrigger>

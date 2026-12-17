@@ -51,7 +51,7 @@ export function RevenueChart({ series }: RevenueChartProps) {
 
   if (series === null) {
     return (
-      <Card size='sm' appearance='outline' aria-labelledby={titleId} aria-busy='true' className='dataConsoleCard dataConsoleChartCard'>
+      <Card size='sm' aria-labelledby={titleId} aria-busy='true' className='dataConsoleCard dataConsoleChartCard'>
         <CardHeader id={titleId} title='Revenue' description={<Skeleton>Total $000,000.00</Skeleton>} action={<Legend />} />
         <ChartFrame max={30_000} dates={['', '', '']}>
           <Skeleton className='dataConsoleChartSkeleton' />
@@ -93,7 +93,7 @@ export function RevenueChart({ series }: RevenueChartProps) {
   }
 
   return (
-    <Card size='sm' appearance='outline' aria-labelledby={titleId} className='dataConsoleCard dataConsoleChartCard'>
+    <Card size='sm' aria-labelledby={titleId} className='dataConsoleCard dataConsoleChartCard'>
       <CardHeader id={titleId} title='Revenue' description={description} action={<Legend />} />
       <ChartFrame max={max} dates={[formatDay(first.date), formatDay(middle.date), formatDay(last.date)]}>
         <div

@@ -1,6 +1,5 @@
 import { useId, useState, type KeyboardEvent, type ReactNode } from 'react';
 import {
-  Badge,
   CalendarContent,
   CalendarDays,
   CalendarDaysScroller,
@@ -66,13 +65,15 @@ import {
 } from '@vega-ui/icons';
 import { formatRelative, isoDate, statusLabels, type PageDoc, type PageStatus, type Person } from '../data';
 import { PersonAvatar } from './common';
+import type { Notify } from './types';
 
 interface PropertiesProps {
   doc: PageDoc
   people: Person[]
   editedAt: number
   editedBy: string
-  onChange: (patch: Partial<PageDoc>) => void
+  notify: Notify
+  onChange: (update: (current: PageDoc) => Partial<PageDoc>) => void
 }
 
 const statuses: PageStatus[] = ['draft', 'review', 'published', 'archived'];
@@ -172,12 +173,19 @@ function DueField({ id, value, onChange }: { id: string, value: string, onChange
   );
 }
 
-function TagsField({ labelId, tags, onChange }: { labelId: string, tags: string[], onChange: (tags: string[]) => void }) {
+interface TagsFieldProps {
+  labelId: string
+  tags: string[]
+  onChange: (tags: string[]) => void
+  onRemove: (tag: string) => void
+}
+
+function TagsField({ labelId, tags, onChange, onRemove }: TagsFieldProps) {
   const [draft, setDraft] = useState('');
 
   const onKeyDown = (event: KeyboardEvent<HTMLInputElement>) => {
     if (event.key === 'Backspace' && draft === '' && tags.length > 0) {
-      onChange(tags.slice(0, -1));
+      onRemove(tags[tags.length - 1]);
       return;
     }
     if (event.key !== 'Enter' && event.key !== ',') return;
@@ -196,7 +204,7 @@ function TagsField({ labelId, tags, onChange }: { labelId: string, tags: string[
             {tags.map((tag) => (
               <Token key={tag} value={tag}>
                 <span className='docsEllipsis'>{tag}</span>
-                <TokenRemove aria-label={`Remove ${tag}`} onClick={() => onChange(tags.filter((item) => item !== tag))}>
+                <TokenRemove aria-label={`Remove ${tag}`} onClick={() => onRemove(tag)}>
                   <Icon><XIcon strokeWidth={2.5} /></Icon>
                 </TokenRemove>
               </Token>
@@ -217,15 +225,29 @@ function TagsField({ labelId, tags, onChange }: { labelId: string, tags: string[
   );
 }
 
-export function Properties({ doc, people, editedAt, editedBy, onChange }: PropertiesProps) {
+export function Properties({ doc, people, editedAt, editedBy, notify, onChange }: PropertiesProps) {
   const id = useId();
   const editor = people.find((person) => person.id === editedBy);
   const overdue = doc.due !== '' && doc.due < isoDate(Date.now()) && doc.status !== 'published';
 
+  const removeTag = (tag: string) => {
+    const index = doc.tags.indexOf(tag);
+    onChange((current) => ({ tags: current.tags.filter((item) => item !== tag) }));
+    notify({
+      text: `Removed the “${tag}” tag`,
+      actionLabel: 'Undo',
+      action: () => onChange((current) => {
+        if (current.tags.includes(tag)) return {};
+
+        return { tags: [...current.tags.slice(0, index), tag, ...current.tags.slice(index)] };
+      }),
+    });
+  };
+
   return (
     <section className='docsProps' aria-label='Page properties'>
       <Row icon={<CircleDotIcon />} label='Status' htmlFor={`${id}-status`}>
-        <Select size='sm' value={doc.status} onChangeValue={(status) => onChange({ status: status ?? 'draft' })} className='docsPropControl'>
+        <Select size='sm' value={doc.status} onChangeValue={(status) => onChange(() => ({ status: status ?? 'draft' }))} className='docsPropControl'>
           <SelectCombobox id={`${id}-status`}>
             <span className='docsStatusDot' data-status={doc.status} aria-hidden='true' />
             <SelectValue />
@@ -233,7 +255,7 @@ export function Properties({ doc, people, editedAt, editedBy, onChange }: Proper
           </SelectCombobox>
           <SelectListbox>
             {statuses.map((status) => (
-              <SelectOption key={status} value={status} label={statusLabels[status]}>
+              <SelectOption key={status} value={status} label={statusLabels[status]} className='docsStatusOption'>
                 <span className='docsStatusDot' data-status={status} aria-hidden='true' />
                 {statusLabels[status]}
               </SelectOption>
@@ -242,16 +264,21 @@ export function Properties({ doc, people, editedAt, editedBy, onChange }: Proper
         </Select>
       </Row>
       <Row icon={<UserIcon />} label='Owner' htmlFor={`${id}-owner`}>
-        <OwnerField id={`${id}-owner`} people={people} ownerId={doc.ownerId} onChange={(ownerId) => onChange({ ownerId })} />
+        <OwnerField id={`${id}-owner`} people={people} ownerId={doc.ownerId} onChange={(ownerId) => onChange(() => ({ ownerId }))} />
       </Row>
       <Row icon={<CalendarIcon />} label='Due' htmlFor={`${id}-due`}>
         <div className='docsDue'>
-          <DueField id={`${id}-due`} value={doc.due} onChange={(due) => onChange({ due })} />
-          {overdue && <Badge variant='error'>Overdue</Badge>}
+          <DueField id={`${id}-due`} value={doc.due} onChange={(due) => onChange(() => ({ due }))} />
+          {overdue && (
+            <span className='docsStatus'>
+              <span className='docsStatusDot' data-status='overdue' aria-hidden='true' />
+              <Text textStyle='body-sm'>Overdue</Text>
+            </span>
+          )}
         </div>
       </Row>
       <Row icon={<TagIcon />} label='Tags' labelId={`${id}-tags`}>
-        <TagsField labelId={`${id}-tags`} tags={doc.tags} onChange={(tags) => onChange({ tags })} />
+        <TagsField labelId={`${id}-tags`} tags={doc.tags} onChange={(tags) => onChange(() => ({ tags }))} onRemove={removeTag} />
       </Row>
       <Row icon={<ClockIcon />} label='Last edited'>
         <Text textStyle='body-sm' className='docsMuted docsPropText'>

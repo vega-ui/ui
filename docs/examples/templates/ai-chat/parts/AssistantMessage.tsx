@@ -1,11 +1,17 @@
 import { useId } from 'react';
 import {
   Button,
-  Card,
   Collapsible,
   CollapsibleContent,
   CollapsibleTrigger,
+  ContextMenu,
+  ContextMenuTrigger,
   Icon,
+  MenuCheckboxItem,
+  MenuContent,
+  MenuItem,
+  MenuItemIndicator,
+  Separator,
   Spinner,
   Text,
   Toggle,
@@ -13,14 +19,13 @@ import {
   VisuallyHidden,
 } from '@vega-ui/react';
 import type { ReactNode } from 'react';
-import { ChevronDownIcon, ChevronRightIcon, CopyIcon, FileCodeIcon, FileTextIcon, RefreshCwIcon, TableIcon, ThumbsDownIcon, ThumbsUpIcon } from '@vega-ui/icons';
+import { CheckIcon, ChevronDownIcon, CopyIcon, FileCodeIcon, FileTextIcon, RefreshCwIcon, TableIcon, ThumbsDownIcon, ThumbsUpIcon } from '@vega-ui/icons';
 import { blocksToText, models, type Artifact, type AssistantMessage as Message, type Decision, type Feedback } from '../data';
 import { takeTokens } from '../stream';
 import { AgentSteps } from './AgentSteps';
 import { artifactHues } from '../hues';
 import { Blocks } from './Blocks';
 import { ToolbarHint } from './Controls';
-import { FollowUps } from './FollowUps';
 import { Sources } from './Sources';
 
 const artifactKinds: Record<Artifact['kind'], { label: string, icon: ReactNode }> = {
@@ -28,8 +33,6 @@ const artifactKinds: Record<Artifact['kind'], { label: string, icon: ReactNode }
   document: { label: 'Document', icon: <FileTextIcon /> },
   table: { label: 'Table', icon: <TableIcon /> },
 };
-
-export const artifactIcon = (kind: Artifact['kind']) => artifactKinds[kind].icon;
 
 function Reasoning({ seconds, steps }: { seconds: number, steps: string[] }) {
   return (
@@ -64,18 +67,50 @@ function ArtifactCard({ artifact, version, open, onOpen }: ArtifactCardProps) {
   const kind = artifactKinds[artifact.kind].label;
 
   return (
-    <Card asChild size='sm' className='aiChatArtifactCard' data-open={open || undefined}>
-      <button type='button' onClick={onOpen} aria-label={`Open ${artifact.title}, version ${version + 1}`}>
-        <span className='aiChatArtifactIcon' data-hue={artifactHues[artifact.kind]} aria-hidden='true'>
-          <Icon>{artifactKinds[artifact.kind].icon}</Icon>
-        </span>
-        <span className='aiChatArtifactCardText'>
-          <Text textStyle='label' className='aiChatTruncate'>{artifact.title}</Text>
-          <Text textStyle='caption' className='aiChatMuted aiChatTruncate'>{`${kind} · Version ${version + 1} · ${artifact.versions[version]?.summary ?? ''}`}</Text>
-        </span>
-        <Icon size='sm' className='aiChatMuted aiChatMirror'><ChevronRightIcon /></Icon>
-      </button>
-    </Card>
+    <button type='button' className='aiChatArtifactCard' data-open={open || undefined} onClick={onOpen} aria-label={`Open ${artifact.title}, version ${version + 1}`}>
+      <span className='aiChatArtifactIcon' data-hue={artifactHues[artifact.kind]} aria-hidden='true'>
+        <Icon>{artifactKinds[artifact.kind].icon}</Icon>
+      </span>
+      <span className='aiChatArtifactCardText'>
+        <Text textStyle='label' className='aiChatTruncate'>{artifact.title}</Text>
+        <Text textStyle='body-sm' className='aiChatMuted aiChatTruncate'>{`${kind} · ${artifact.versions[version]?.summary ?? ''}`}</Text>
+      </span>
+      <Text textStyle='caption' className='aiChatQuiet aiChatNumber'>{`v${version + 1}`}</Text>
+    </button>
+  );
+}
+
+interface ResponseMenuProps {
+  message: Message
+  busy: boolean
+  onCopy: (text: string) => void
+  onRegenerate: () => void
+  onFeedback: (feedback: Feedback) => void
+}
+
+function ResponseMenu({ message, busy, onCopy, onRegenerate, onFeedback }: ResponseMenuProps) {
+  return (
+    <MenuContent aria-label='Response actions'>
+      <MenuItem onClick={() => onCopy(blocksToText(message.blocks))}>
+        <Icon size='sm' className='aiChatMuted'><CopyIcon /></Icon>
+        Copy
+      </MenuItem>
+      <MenuItem disabled={busy} onClick={onRegenerate}>
+        <Icon size='sm' className='aiChatMuted'><RefreshCwIcon /></Icon>
+        Regenerate
+      </MenuItem>
+      <Separator />
+      <MenuCheckboxItem checked={message.feedback === 'like'} onChangeChecked={(checked) => onFeedback(checked ? 'like' : null)}>
+        <Icon size='sm' className='aiChatMuted'><ThumbsUpIcon /></Icon>
+        <span className='aiChatMenuGrow'>Good response</span>
+        <MenuItemIndicator><CheckIcon /></MenuItemIndicator>
+      </MenuCheckboxItem>
+      <MenuCheckboxItem checked={message.feedback === 'dislike'} onChangeChecked={(checked) => onFeedback(checked ? 'dislike' : null)}>
+        <Icon size='sm' className='aiChatMuted'><ThumbsDownIcon /></Icon>
+        <span className='aiChatMenuGrow'>Bad response</span>
+        <MenuItemIndicator><CheckIcon /></MenuItemIndicator>
+      </MenuCheckboxItem>
+    </MenuContent>
   );
 }
 
@@ -86,17 +121,16 @@ interface AssistantMessageProps {
   artifactOpen: boolean
   showReasoning: boolean
   busy: boolean
-  latest: boolean
+  touch: boolean
   onCopy: (text: string) => void
   onRegenerate: () => void
   onFeedback: (feedback: Feedback) => void
   onOpenArtifact: (version: number) => void
   onDecide: (decision: Decision) => void
-  onFollowUp: (text: string) => void
 }
 
 export function AssistantMessage(props: AssistantMessageProps) {
-  const { message, shown, artifact, artifactOpen, showReasoning, busy, latest, onCopy, onRegenerate, onFeedback, onOpenArtifact, onDecide, onFollowUp } = props;
+  const { message, shown, artifact, artifactOpen, showReasoning, busy, touch, onCopy, onRegenerate, onFeedback, onOpenArtifact, onDecide } = props;
   const headingId = useId();
   const streaming = message.status === 'streaming';
   const blocks = streaming && shown !== null ? takeTokens(message.blocks, shown) : message.blocks;
@@ -105,9 +139,9 @@ export function AssistantMessage(props: AssistantMessageProps) {
   const version = message.artifactVersion ?? 0;
 
   const working = message.status === 'working';
-  const followUps = latest && done && !busy ? message.followUps ?? [] : [];
+  const settled = done || message.status === 'stopped';
 
-  return (
+  const article = (
     <article className='aiChatAssistant' aria-labelledby={headingId} aria-busy={message.status === 'thinking' || working || streaming}>
       <VisuallyHidden asChild>
         <h2 id={headingId}>{`${modelName} said`}</h2>
@@ -126,13 +160,13 @@ export function AssistantMessage(props: AssistantMessageProps) {
           <Text textStyle='body-sm' className='aiChatShimmer'>Planning the steps…</Text>
         </div>
       )}
-      {blocks.length > 0 && <Blocks blocks={blocks} caret={streaming} onCopy={onCopy} />}
+      {blocks.length > 0 && <Blocks blocks={blocks} sources={done ? message.sources : []} caret={streaming} onCopy={onCopy} />}
       {message.status === 'stopped' && (
         <Text textStyle='caption' className='aiChatMuted aiChatStopped'>You stopped this response</Text>
       )}
       {done && artifact && <ArtifactCard artifact={artifact} version={Math.min(version, artifact.versions.length - 1)} open={artifactOpen} onOpen={() => onOpenArtifact(version)} />}
       {done && message.sources.length > 0 && <Sources sources={message.sources} />}
-      {(done || message.status === 'stopped') && (
+      {settled && !touch && (
         <Toolbar aria-label='Response actions' className='aiChatMessageToolbar'>
           <ToolbarHint label='Copy'>
             <Button square size='sm' variant='secondary' appearance='transparent' aria-label='Copy response' onClick={() => onCopy(blocksToText(message.blocks))}>
@@ -157,7 +191,15 @@ export function AssistantMessage(props: AssistantMessageProps) {
           <Text textStyle='caption' className='aiChatMuted aiChatModelName'>{modelName}</Text>
         </Toolbar>
       )}
-      {followUps.length > 0 && <FollowUps items={followUps} onPick={onFollowUp} />}
     </article>
+  );
+
+  if (!settled || !touch) return article;
+
+  return (
+    <ContextMenu size='sm'>
+      <ContextMenuTrigger asChild>{article}</ContextMenuTrigger>
+      <ResponseMenu message={message} busy={busy} onCopy={onCopy} onRegenerate={onRegenerate} onFeedback={onFeedback} />
+    </ContextMenu>
   );
 }

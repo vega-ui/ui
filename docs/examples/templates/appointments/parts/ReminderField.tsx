@@ -26,26 +26,32 @@ interface ReminderFieldProps extends Omit<DateTimeFieldProps, 'format'> {
   describedBy?: string
 }
 
-export function ReminderField({ id, name, invalid, describedBy, ...props }: ReminderFieldProps) {
+export function ReminderField({ id, name, invalid, describedBy, value = '', min = '', max = '', onChangeValue, ...props }: ReminderFieldProps) {
   const timeLabelId = useId();
   const timeButtonId = useId();
 
+  const keepInRange = (date: string) => {
+    const picked = `${date}T${value.slice(11) || '00:00'}`;
+    if (min !== '' && picked < min) onChangeValue?.(min);
+    if (max !== '' && picked > max) onChangeValue?.(max);
+  };
+
   return (
-    <DateTimeField format='MM/dd/yyyy, HH:mm' size='sm' {...props}>
+    <DateTimeField format='MM/dd/yyyy, HH:mm' size='sm' value={value} min={min} max={max} onChangeValue={onChangeValue} {...props}>
       <DateTimeFieldInput id={id} name={name} placeholder='mm/dd/yyyy, hh:mm' aria-invalid={invalid} aria-describedby={describedBy} />
       <Popover placement='bottom-end'>
         <PopoverTrigger asChild>
           <DateTimeFieldTrigger square aria-label='Choose reminder date and time'><Icon><CalendarClockIcon /></Icon></DateTimeFieldTrigger>
         </PopoverTrigger>
         <PopoverContent role='dialog' aria-label='Choose reminder date and time'>
-          <DateTimeFieldCalendar>
+          <DateTimeFieldCalendar onChangeValue={keepInRange}>
             <CalendarPopupParts />
           </DateTimeFieldCalendar>
           <div className='appointmentsPopupTime'>
             <Text id={timeLabelId} textStyle='body-sm'>Time</Text>
             <Popover placement='top-end'>
               <PopoverTrigger asChild>
-                <Button id={timeButtonId} aria-labelledby={`${timeLabelId} ${timeButtonId}`} aria-haspopup='dialog' size='sm' variant='secondary' appearance='ghost'>
+                <Button type='button' id={timeButtonId} aria-labelledby={`${timeLabelId} ${timeButtonId}`} aria-haspopup='dialog' size='sm' variant='secondary' appearance='ghost'>
                   <DateTimeFieldTime placeholder='--:--' />
                 </Button>
               </PopoverTrigger>

@@ -1,6 +1,5 @@
 import { useState, type ReactNode } from 'react';
 import {
-  Badge,
   Button,
   Icon,
   Table,
@@ -15,7 +14,7 @@ import { MonitorIcon, SmartphoneIcon, TabletIcon } from '@vega-ui/icons';
 import type { DeviceKind, Security, Session } from '../../data';
 import { useWorkspace } from '../../lib/context';
 import { formatRelative, pluralize } from '../../lib/format';
-import { Panel } from '../../parts/common';
+import { Panel, Status } from '../../parts/common';
 import { PagedFooter, usePaged } from '../../parts/PagedFooter';
 
 const PAGE_SIZE = 5;
@@ -37,16 +36,18 @@ export function SessionsPanel({ security, onSaved }: SessionsPanelProps) {
   const others = security.sessions.filter((session) => !session.current);
   const paged = usePaged(security.sessions, PAGE_SIZE);
 
+  const restore = async (sessions: Session[]) => onSaved(await api.restoreSessions(sessions));
+
   const revoke = async (session: Session) => {
     onSaved(await api.revokeSessions([session.id]));
-    notify({ tone: 'success', title: 'Session revoked', description: `${session.browser} on ${session.system} is signed out.` });
+    notify({ tone: 'success', title: 'Session revoked', description: `${session.browser} on ${session.system} is signed out.`, action: { label: 'Undo', onAction: () => restore([session]) } });
   };
 
   const revokeOthers = async () => {
     setPending(true);
     onSaved(await api.revokeSessions(others.map((session) => session.id)));
     setPending(false);
-    notify({ tone: 'success', title: 'Signed out everywhere else', description: `${pluralize(others.length, 'session was', 'sessions were')} ended.` });
+    notify({ tone: 'success', title: 'Signed out everywhere else', description: `${pluralize(others.length, 'session was', 'sessions were')} ended.`, action: { label: 'Undo', onAction: () => restore(others) } });
   };
 
   return (
@@ -81,7 +82,7 @@ export function SessionsPanel({ security, onSaved }: SessionsPanelProps) {
                   </TableData>
                   <TableData>
                     {session.current
-                      ? <Badge appearance='ghost' variant='success' className='workspaceBadgeSm'>This device</Badge>
+                      ? <Status tone='positive'>This device</Status>
                       : <Text textStyle='body-sm' className='workspaceMuted workspaceNoWrap'>{formatRelative(session.lastSeen)}</Text>}
                   </TableData>
                   <TableData className='workspaceEnd'>

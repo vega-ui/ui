@@ -1,6 +1,5 @@
 import { useId, useState } from 'react';
 import {
-  Badge,
   Button,
   Combobox,
   ComboboxIcon,
@@ -47,6 +46,15 @@ const earliest = (specialists: SpecialistCard[]) => {
   return sorted[0];
 };
 
+function NextSlot({ slot }: { slot: SpecialistCard['nextSlot'] }) {
+  return (
+    <Text textStyle='body-sm' className='appointmentsStatus appointmentsNextSlot' data-status={slot === undefined ? 'full' : 'free'}>
+      <span className='appointmentsDot' aria-hidden='true' />
+      {describeNext(slot)}
+    </Text>
+  );
+}
+
 function SpecialistSkeleton() {
   return (
     <div className='appointmentsChoices' aria-hidden='true'>
@@ -82,16 +90,14 @@ function SpecialistChoice({ specialist, name, checked, onCheck }: SpecialistChoi
           {specialist.title && <span className='appointmentsWrap'>{specialist.title}</span>}
           {specialist.rating !== undefined && (
             <span className='appointmentsInline appointmentsNumeric'>
-              <Icon size='xs' aria-hidden='true' className='appointmentsStar'><StarIcon /></Icon>
+              <Icon size='xs' aria-hidden='true'><StarIcon /></Icon>
               {specialist.rating.toFixed(1)} ({formatCount(specialist.reviews)})
             </span>
           )}
           {specialist.rating === undefined && <span>New on Slate</span>}
         </Text>
       </span>
-      <Badge variant={specialist.nextSlot === undefined ? 'warning' : 'success'} appearance='ghost' className='appointmentsNextBadge'>
-        {describeNext(specialist.nextSlot)}
-      </Badge>
+      <NextSlot slot={specialist.nextSlot} />
     </label>
   );
 }
@@ -164,7 +170,7 @@ export function SpecialistStep({ request, service, specialistId, onChangeSpecial
                   <Text textStyle='label'>Any available</Text>
                   <Text textStyle='body-sm' className='appointmentsMuted'>The most free times. We match you with a specialist.</Text>
                 </span>
-                <Badge variant={first === undefined ? 'warning' : 'success'} appearance='ghost' className='appointmentsNextBadge'>{describeNext(first)}</Badge>
+                <NextSlot slot={first} />
               </label>
             )}
             {matches.map((specialist) => (

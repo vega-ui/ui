@@ -1,9 +1,8 @@
-import { useRef, useState } from 'react';
-import { Icon, Sheet, SheetContent, Text, Toast, ToastRegion, createToastQueue, useToastContext } from '@vega-ui/react';
+import { useId, useRef, useState } from 'react';
+import { Button, Drawer, DrawerContent, Icon, Sheet, SheetContent, Text, Toast, ToastClose, ToastRegion, createToastQueue, useToastContext } from '@vega-ui/react';
 import { CircleCheckIcon } from '@vega-ui/icons';
 import { useComposerData } from './commands';
 import { createApi, csvAttachment, defaultSettings, type Artifact, type Conversation, type Scenario, type Settings, type Suggestion } from './data';
-import { projectHue } from './hues';
 import { toMarkdown } from './markdown';
 import { NewChatPage } from './pages/NewChatPage';
 import { ProjectPage } from './pages/ProjectPage';
@@ -12,7 +11,8 @@ import { ArtifactPanel } from './parts/ArtifactPanel';
 import { ChatHeader } from './parts/ChatHeader';
 import { Composer, type Draft } from './parts/Composer';
 import type { ConversationAction } from './parts/ConversationActions';
-import { ConversationDialogs, type ConversationDialog } from './parts/ConversationDialogs';
+import { CloseButton } from './parts/Controls';
+import { RenameDialog } from './parts/RenameDialog';
 import { SettingsDialog } from './parts/SettingsDialog';
 import { ShareDialog } from './parts/ShareDialog';
 import { FloatingSidebar, Sidebar } from './parts/Sidebar';
@@ -37,13 +37,27 @@ interface ArtifactView {
   version: number
 }
 
-function ToastMessage() {
-  const { content } = useToastContext<string>();
+interface Notice {
+  title: string
+  undo?: () => void
+}
+
+function NoticeToast() {
+  const { content } = useToastContext<Notice>();
+  const titleId = useId();
 
   return (
-    <Toast className='aiChatToast'>
+    <Toast aria-labelledby={titleId} className='aiChatToast'>
       <Icon size='sm' className='aiChatToastIcon'><CircleCheckIcon /></Icon>
-      <Text textStyle='label'>{content}</Text>
+      <Text id={titleId} textStyle='label' className='aiChatToastText'>{content.title}</Text>
+      {content.undo && (
+        <ToastClose asChild onClick={content.undo}>
+          <Button size='sm' variant='primary' appearance='ghost'>Undo</Button>
+        </ToastClose>
+      )}
+      <ToastClose asChild>
+        <CloseButton label='Dismiss' />
+      </ToastClose>
     </Toast>
   );
 }
@@ -61,10 +75,10 @@ function AiChatApp({ scenario }: { scenario: Scenario }) {
   const [root, setRoot] = useState<HTMLDivElement | null>(null);
   const inputRef = useRef<HTMLTextAreaElement>(null);
   const [api] = useState(() => createApi(scenario));
-  const [toasts] = useState(() => createToastQueue<string>());
+  const [toasts] = useState(() => createToastQueue<Notice>());
   const chat = useChat(api);
   const commands = useComposerData(api);
-  const { size: layoutSize, fullSidebar } = useLayoutSize(root);
+  const { size: layoutSize, fullSidebar, touch } = useLayoutSize(root);
   const compact = layoutSize === 'compact';
   const [draft, setDraft] = useState<Draft>({ text: '', files: [], context: [], model: 'vega-2-reasoning', tools: [] });
   const [focusComposer, setFocusComposer] = useState(false);
@@ -76,7 +90,7 @@ function AiChatApp({ scenario }: { scenario: Scenario }) {
   const [settings, setSettings] = useState<Settings>(defaultSettings);
   const [saving, setSaving] = useState(false);
   const [saveFailed, setSaveFailed] = useState(false);
-  const [dialog, setDialog] = useState<ConversationDialog | null>(null);
+  const [renaming, setRenaming] = useState<Conversation | null>(null);
   const [shareTarget, setShareTarget] = useState<Conversation | null>(null);
   const [artifactView, setArtifactView] = useState<ArtifactView | null>(null);
   const [lastArtifact, setLastArtifact] = useState<Artifact | null>(null);
@@ -93,8 +107,8 @@ function AiChatApp({ scenario }: { scenario: Scenario }) {
   const shownArtifact = artifact ?? lastArtifact;
   const busy = thread?.messages.some((message) => message.role === 'assistant' && (message.status === 'thinking' || message.status === 'working' || message.status === 'streaming')) ?? false;
 
-  const notify = (message: string) => {
-    toasts.add(message, { timeout: 2500 });
+  const notify = (title: string, undo?: () => void) => {
+    toasts.add({ title, undo }, { timeout: undo ? 5000 : 2500 });
   };
 
   const copy = (text: string, done = 'Copied') => {
@@ -227,12 +241,17 @@ function AiChatApp({ scenario }: { scenario: Scenario }) {
 
     if (action === 'pin') {
       chat.togglePin(id);
-      notify(target.pinned ? 'Chat unpinned' : 'Chat pinned');
+      notify(target.pinned ? 'Chat unpinned' : 'Chat pinned', () => chat.togglePin(id));
       return;
     }
 
     if (action === 'export') {
       exportChat(target);
+      return;
+    }
+
+    if (action === 'delete') {
+      remove(target);
       return;
     }
 
@@ -242,13 +261,18 @@ function AiChatApp({ scenario }: { scenario: Scenario }) {
       return;
     }
 
-    setDialog({ kind: action, conversation: target });
+    setRenaming(target);
   };
 
-  const remove = (id: string) => {
-    if (id === chat.activeId) closeArtifact();
-    chat.remove(id);
-    notify('Chat deleted');
+  const remove = (target: Conversation) => {
+    const index = chat.conversations.indexOf(target);
+    const wasActive = target.id === chat.activeId;
+    if (wasActive) closeArtifact();
+    chat.remove(target.id);
+    notify('Chat deleted', () => {
+      chat.restore(target, index);
+      if (wasActive) select(target.id);
+    });
   };
 
   const saveSettings = (next: Settings) => {
@@ -281,6 +305,8 @@ function AiChatApp({ scenario }: { scenario: Scenario }) {
   };
 
   const showThread = !project && (chat.historyStatus === 'loading' || chat.activeId !== null);
+  const lastMessage = thread?.messages.at(-1);
+  const followUps = showThread && !busy && lastMessage?.role === 'assistant' && lastMessage.status === 'done' ? lastMessage.followUps ?? [] : [];
 
   const composer = (
     <Composer
@@ -288,10 +314,12 @@ function AiChatApp({ scenario }: { scenario: Scenario }) {
       busy={busy}
       inputRef={inputRef}
       autoFocus={focusComposer}
-      placeholder={temporary ? 'Message Vega, temporarily' : 'Message Vega'}
+      placeholder={temporary ? 'Ask anything in a temporary chat' : 'Ask anything, @ to mention, / for prompts'}
       commands={commands}
       projects={chat.projects}
       menuPlacement={showThread ? 'top' : 'bottom'}
+      suggestions={followUps}
+      onSuggestion={sendText}
       onChange={setDraft}
       onSend={send}
       onStop={chat.stop}
@@ -336,7 +364,6 @@ function AiChatApp({ scenario }: { scenario: Scenario }) {
         key={project.id}
         api={api}
         project={project}
-        hue={projectHue(project.id)}
         chats={chat.conversations.filter((item) => item.projectId === project.id && !item.temporary)}
         onOpenChat={select}
         onNewChat={() => newChat(project.id)}
@@ -355,6 +382,7 @@ function AiChatApp({ scenario }: { scenario: Scenario }) {
         showReasoning={settings.showReasoning}
         openArtifactId={artifact?.id ?? null}
         temporary={conversation?.temporary ?? false}
+        touch={touch}
         composer={composer}
         onRetry={chat.retryThread}
         onCopy={copy}
@@ -365,7 +393,6 @@ function AiChatApp({ scenario }: { scenario: Scenario }) {
         onOpenArtifact={openArtifact}
         onShowBranch={chat.showBranch}
         onDecide={chat.decide}
-        onFollowUp={sendText}
       />
     );
   }
@@ -399,8 +426,14 @@ function AiChatApp({ scenario }: { scenario: Scenario }) {
           />
           {page}
         </main>
-        {artifact && !compact && <div className='aiChatArtifact'>{artifactPanel}</div>}
       </div>
+      {!compact && (
+        <Drawer modal={false} position='end' open={artifact !== undefined} onChangeOpen={(open) => !open && closeArtifact()}>
+          <DrawerContent container={root} aria-label={shownArtifact?.title ?? 'Artifact'} className='aiChatArtifactDrawer'>
+            {artifactPanel}
+          </DrawerContent>
+        </Drawer>
+      )}
       {compact && (
         <Sheet open={artifact !== undefined} onChangeOpen={(open) => !open && closeArtifact()}>
           <SheetContent container={root} aria-label={shownArtifact?.title ?? 'Artifact'} className='aiChatSheet aiChatArtifactSheet'>
@@ -426,10 +459,10 @@ function AiChatApp({ scenario }: { scenario: Scenario }) {
         onNotify={notify}
         api={api}
       />
-      <ConversationDialogs container={root} compact={compact} dialog={dialog} onClose={() => setDialog(null)} onRename={chat.rename} onDelete={remove} />
+      <RenameDialog container={root} compact={compact} conversation={renaming} onClose={() => setRenaming(null)} onRename={chat.rename} />
       <ShareDialog api={api} container={root} compact={compact} conversation={shareTarget} onClose={() => setShareTarget(null)} onCopy={(link) => copy(link, 'Link copied')} />
-      <ToastRegion queue={toasts} container={root} placement='bottom' aria-label='Notifications'>
-        <ToastMessage />
+      <ToastRegion queue={toasts} container={root} placement='top' aria-label='Notifications'>
+        <NoticeToast />
       </ToastRegion>
     </div>
   );

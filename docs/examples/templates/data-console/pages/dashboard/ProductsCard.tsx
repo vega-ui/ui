@@ -26,7 +26,7 @@ export function ProductsCard({ products }: { products: TopProduct[] | null }) {
 
   if (products !== null && products.length === 0) {
     return (
-      <Card size='sm' appearance='outline' aria-labelledby={titleId} className='dataConsoleCard dataConsoleProducts'>
+      <Card size='sm' aria-labelledby={titleId} className='dataConsoleCard dataConsoleProducts'>
         <CardHeader id={titleId} title='Top products' />
         <EmptyState icon={<PackageIcon />} title='No products sold yet' description='Best sellers of the period show up here with units and revenue.' />
       </Card>
@@ -36,7 +36,7 @@ export function ProductsCard({ products }: { products: TopProduct[] | null }) {
   const total = products === null ? 0 : products.reduce((sum, product) => sum + product.revenue, 0);
 
   return (
-    <Card size='sm' appearance='outline' aria-labelledby={titleId} aria-busy={products === null || undefined} className='dataConsoleCard dataConsoleProducts'>
+    <Card size='sm' aria-labelledby={titleId} aria-busy={products === null || undefined} className='dataConsoleCard dataConsoleProducts'>
       <CardHeader id={titleId} title='Top products' description='By revenue in this period' />
       <div className='dataConsoleTableScroll' role='region' aria-labelledby={titleId} tabIndex={0}>
         <Table aria-labelledby={titleId} className='dataConsoleTable'>

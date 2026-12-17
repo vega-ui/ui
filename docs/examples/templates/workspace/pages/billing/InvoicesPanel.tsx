@@ -1,5 +1,4 @@
 import {
-  Badge,
   Link,
   Skeleton,
   Table,
@@ -14,31 +13,31 @@ import { ReceiptIcon } from '@vega-ui/icons';
 import type { Invoice, InvoiceStatus } from '../../data';
 import { formatDate, formatMoney } from '../../lib/format';
 import { useResource } from '../../lib/useResource';
-import { EmptyState, LoadError, Panel } from '../../parts/common';
+import { EmptyState, LoadError, Panel, Status, type StatusTone } from '../../parts/common';
 import { PagedFooter, usePaged } from '../../parts/PagedFooter';
 
 const PAGE_SIZE = 6;
 const skeletonRows = Array.from({ length: PAGE_SIZE }, (_, index) => index);
 
-const statusBadges: Record<InvoiceStatus, { label: string, variant: string }> = {
-  paid: { label: 'Paid', variant: 'success' },
-  open: { label: 'Due', variant: 'info' },
-  failed: { label: 'Failed', variant: 'error' },
-  refunded: { label: 'Refunded', variant: 'warning' },
+const statuses: Record<InvoiceStatus, { label: string, tone: StatusTone }> = {
+  paid: { label: 'Paid', tone: 'positive' },
+  open: { label: 'Due', tone: 'attention' },
+  failed: { label: 'Failed', tone: 'critical' },
+  refunded: { label: 'Refunded', tone: 'neutral' },
 };
 
 const receiptOf = (invoice: Invoice) => {
-  const lines = [`Invoice ${invoice.number}`, `Issued ${formatDate(invoice.issuedAt)}`, `Amount ${formatMoney(invoice.amount)}`, `Status ${statusBadges[invoice.status].label}`];
+  const lines = [`Invoice ${invoice.number}`, `Issued ${formatDate(invoice.issuedAt)}`, `Amount ${formatMoney(invoice.amount)}`, `Status ${statuses[invoice.status].label}`];
   return `data:text/plain;charset=utf-8,${encodeURIComponent(lines.join('\n'))}`;
 };
 
 function InvoiceRows({ invoices }: { invoices: Invoice[] }) {
   return invoices.map((invoice) => (
     <TableRow key={invoice.id}>
-      <TableData><Text textStyle='label' className='workspaceNumeric workspaceNoWrap'>{invoice.number}</Text></TableData>
+      <TableData><Text textStyle='label' className='workspaceNumeric workspaceTruncate'>{invoice.number}</Text></TableData>
       <TableData className='workspaceHideNarrow'><Text textStyle='body-sm' className='workspaceMuted workspaceNoWrap'>{formatDate(invoice.issuedAt)}</Text></TableData>
       <TableData className='workspaceEnd'><Text textStyle='body-sm' className='workspaceNumeric workspaceBreak'>{formatMoney(invoice.amount)}</Text></TableData>
-      <TableData><Badge appearance='ghost' variant={statusBadges[invoice.status].variant} className='workspaceBadgeSm'>{statusBadges[invoice.status].label}</Badge></TableData>
+      <TableData><Status tone={statuses[invoice.status].tone}>{statuses[invoice.status].label}</Status></TableData>
       <TableData className='workspaceEnd'>
         <Link href={receiptOf(invoice)} download={`${invoice.number}.txt`} className='workspaceSmallLink' aria-label={`Download ${invoice.number}`}>Download</Link>
       </TableData>

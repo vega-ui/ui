@@ -145,7 +145,7 @@ export function ApiKeysPanel({ security, onSaved }: ApiKeysPanelProps) {
 
   const revoke = async (key: ApiKey) => {
     onSaved(await api.revokeApiKey(key.id));
-    notify({ tone: 'info', title: 'Key revoked', description: `Requests signed with “${key.name}” now fail.` });
+    notify({ tone: 'info', title: 'Key revoked', description: `Requests signed with “${key.name}” now fail.`, action: { label: 'Undo', onAction: async () => onSaved(await api.restoreApiKey(key)) } });
   };
 
   const createButton = (

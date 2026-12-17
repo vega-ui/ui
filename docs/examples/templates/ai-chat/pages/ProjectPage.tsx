@@ -1,20 +1,10 @@
 import { useId } from 'react';
 import { Alert, AlertContent, AlertIcon, Button, Heading, Icon, Skeleton, Text } from '@vega-ui/react';
-import { ChevronRightIcon, CircleAlertIcon, FolderIcon, MessageSquareIcon, SquarePenIcon } from '@vega-ui/icons';
-import { formatCount, formatTime, type Api, type Conversation, type Project } from '../data';
-import type { Hue } from '../hues';
+import { ChevronRightIcon, CircleAlertIcon, MessageSquareIcon, SquarePenIcon } from '@vega-ui/icons';
+import { dateLabel, formatCount, type Api, type Conversation, type Project } from '../data';
 import { KnowledgeFiles } from './project/KnowledgeFiles';
 import { ProjectInstructions } from './project/ProjectInstructions';
 import { useProject } from './project/useProject';
-
-const shortDate = new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric' });
-
-const updatedLabel = (date: Date) => {
-  const today = new Date();
-  if (date.toDateString() === today.toDateString()) return formatTime.format(date);
-
-  return shortDate.format(date);
-};
 
 const plural = (count: number, noun: string) => `${formatCount.format(count)} ${count === 1 ? noun : `${noun}s`}`;
 
@@ -22,10 +12,10 @@ function ProjectChats({ chats, onOpen, onNewChat }: { chats: Conversation[], onO
   const id = useId();
 
   return (
-    <section className='aiChatProjectChats' aria-labelledby={`${id}-title`}>
-      <Heading id={`${id}-title`} as='h2' textStyle='label' className='aiChatProjectSectionTitle'>Chats</Heading>
+    <section className='aiChatGroup' aria-labelledby={`${id}-title`}>
+      <Heading id={`${id}-title`} as='h2' textStyle='label' className='aiChatGroupTitle'>Chats</Heading>
       {chats.length === 0 ? (
-        <div className='aiChatProjectEmpty'>
+        <div className='aiChatGroupBody aiChatProjectEmpty'>
           <span className='aiChatEmptyIcon' aria-hidden='true'><Icon><MessageSquareIcon /></Icon></span>
           <Text textStyle='label'>No chats in this project yet</Text>
           <Text textStyle='body-sm' className='aiChatMuted'>Chats you start here use the instructions and files of the project.</Text>
@@ -35,15 +25,19 @@ function ProjectChats({ chats, onOpen, onNewChat }: { chats: Conversation[], onO
           </Button>
         </div>
       ) : (
-        <ul className='aiChatProjectChatList'>
+        <ul className='aiChatGroupBody'>
           {chats.map((chat) => (
-            <li key={chat.id}>
-              <Button size='sm' variant='secondary' appearance='transparent' className='aiChatProjectChat' onClick={() => onOpen(chat.id)}>
-                <Icon size='sm' className='aiChatMuted'><MessageSquareIcon /></Icon>
-                <span className='aiChatTruncate' dir='auto'>{chat.title}</span>
-                <Text textStyle='caption' className='aiChatMuted aiChatNumber'>{updatedLabel(chat.updatedAt)}</Text>
-                <Icon size='xs' className='aiChatMuted aiChatMirror'><ChevronRightIcon /></Icon>
-              </Button>
+            <li key={chat.id} className='aiChatGroupItem'>
+              <button type='button' className='aiChatGroupRow' onClick={() => onOpen(chat.id)}>
+                <span className='aiChatRowText'>
+                  <span className='aiChatRowTop'>
+                    <Text textStyle='label' className='aiChatTruncate aiChatRowTitle' dir='auto'>{chat.title}</Text>
+                    <Text textStyle='caption' className='aiChatRowDate aiChatNumber' dir='auto'>{dateLabel(chat.updatedAt)}</Text>
+                  </span>
+                  <Text textStyle='body-sm' className='aiChatTruncate aiChatRowSnippet' dir='auto'>{chat.snippet ?? 'No reply yet'}</Text>
+                </span>
+                <Icon size='xs' className='aiChatQuiet aiChatMirror'><ChevronRightIcon /></Icon>
+              </button>
             </li>
           ))}
         </ul>
@@ -52,19 +46,16 @@ function ProjectChats({ chats, onOpen, onNewChat }: { chats: Conversation[], onO
   );
 }
 
-function SideSkeleton() {
+function DetailsSkeleton() {
   return (
-    <div className='aiChatProjectSide' aria-busy='true' aria-label='Loading project'>
-      <div className='aiChatProjectCard'>
-        <Text textStyle='label'><Skeleton>Instructions</Skeleton></Text>
+    <div className='aiChatProjectDetails' aria-busy='true' aria-label='Loading project'>
+      <div className='aiChatGroup'>
+        <Text textStyle='label' className='aiChatGroupTitle'><Skeleton>Instructions</Skeleton></Text>
         <Skeleton className='aiChatProjectSkeletonBox' />
       </div>
-      <div className='aiChatProjectCard'>
-        <Text textStyle='label'><Skeleton>Knowledge</Skeleton></Text>
+      <div className='aiChatGroup'>
+        <Text textStyle='label' className='aiChatGroupTitle'><Skeleton>Knowledge</Skeleton></Text>
         <Skeleton className='aiChatProjectSkeletonDrop' />
-        {['tokens-reference.pdf', 'component-guidelines.md'].map((name) => (
-          <Text key={name} textStyle='body-sm'><Skeleton>{name}</Skeleton></Text>
-        ))}
       </div>
     </div>
   );
@@ -73,25 +64,33 @@ function SideSkeleton() {
 interface ProjectPageProps {
   api: Api
   project: Project
-  hue: Hue
   chats: Conversation[]
   onOpenChat: (id: string) => void
   onNewChat: () => void
-  onNotify: (message: string) => void
+  onNotify: (title: string, undo?: () => void) => void
 }
 
-export function ProjectPage({ api, project, hue, chats, onOpenChat, onNewChat, onNotify }: ProjectPageProps) {
+export function ProjectPage({ api, project, chats, onOpenChat, onNewChat, onNotify }: ProjectPageProps) {
   const state = useProject(api, project.id);
   const { load } = state;
   const files = load.status === 'ready' ? load.details.files.length : null;
   let meta = plural(project.chats, 'chat');
   if (files !== null) meta = `${meta} · ${plural(files, 'file')}`;
 
-  let side = <SideSkeleton />;
+  const removeFile = (id: string) => {
+    if (load.status !== 'ready') return;
+
+    const index = load.details.files.findIndex((file) => file.id === id);
+    const file = load.details.files[index];
+    state.removeFile(id);
+    if (file?.status === 'ready') onNotify(`Removed ${file.name}`, () => state.restoreFile(file, index));
+  };
+
+  let details = <DetailsSkeleton />;
   if (load.status === 'error') {
-    side = (
-      <div className='aiChatProjectSide'>
-        <Alert variant='error' appearance='surface' textStyle='label'>
+    details = (
+      <div className='aiChatProjectDetails'>
+        <Alert variant='error' textStyle='label'>
           <AlertIcon><CircleAlertIcon /></AlertIcon>
           <AlertContent>
             <Text>Couldn’t load the project</Text>
@@ -103,15 +102,15 @@ export function ProjectPage({ api, project, hue, chats, onOpenChat, onNewChat, o
     );
   }
   if (load.status === 'ready') {
-    side = (
-      <div className='aiChatProjectSide'>
+    details = (
+      <div className='aiChatProjectDetails'>
         <ProjectInstructions
           instructions={load.details.instructions}
           saving={state.saving}
           failed={state.saveFailed}
           onSave={(text) => state.saveInstructions(text, () => onNotify('Instructions saved'))}
         />
-        <KnowledgeFiles files={load.details.files} onAdd={state.addFiles} onRetry={state.retryFile} onRemove={state.removeFile} />
+        <KnowledgeFiles files={load.details.files} onAdd={state.addFiles} onRetry={state.retryFile} onRemove={removeFile} />
       </div>
     );
   }
@@ -120,20 +119,17 @@ export function ProjectPage({ api, project, hue, chats, onOpenChat, onNewChat, o
     <div className='aiChatScroll'>
       <div className='aiChatProjectPage'>
         <header className='aiChatProjectHeader'>
-          <span className='aiChatProjectIcon' data-hue={hue} aria-hidden='true'><Icon><FolderIcon /></Icon></span>
           <div className='aiChatProjectTitle'>
-            <Heading as='h1' textStyle='title' className='aiChatBreak' dir='auto'>{project.name}</Heading>
-            <Text textStyle='caption' className='aiChatMuted aiChatNumber'>{meta}</Text>
+            <Heading as='h1' textStyle='heading' className='aiChatBreak' dir='auto'>{project.name}</Heading>
+            <Text textStyle='body-sm' className='aiChatMuted aiChatNumber'>{meta}</Text>
           </div>
           <Button size='sm' className='aiChatProjectNew' onClick={onNewChat}>
             <Icon size='sm'><SquarePenIcon /></Icon>
-            New chat in project
+            New chat
           </Button>
         </header>
-        <div className='aiChatProjectGrid'>
-          <ProjectChats chats={chats} onOpen={onOpenChat} onNewChat={onNewChat} />
-          {side}
-        </div>
+        <ProjectChats chats={chats} onOpen={onOpenChat} onNewChat={onNewChat} />
+        {details}
       </div>
     </div>
   );

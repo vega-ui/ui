@@ -31,9 +31,9 @@ export function UsagePanel({ billing, loading }: { billing: Billing, loading: bo
         <div className='workspaceStack workspaceMeterBlock'>
           <div className='workspaceSplit workspaceSplitWrap'>
             <Text id={apiId} textStyle='label'>API calls</Text>
-            <Skeleton loading={loading}>
-              <Text textStyle='body-sm' className='workspaceMuted workspaceNumeric'>{apiText}</Text>
-            </Skeleton>
+            <Text textStyle='body-sm' className='workspaceMuted workspaceNumeric'>
+              <Skeleton loading={loading}>{apiText}</Skeleton>
+            </Text>
           </div>
           <Meter
             size='sm'
@@ -54,9 +54,9 @@ export function UsagePanel({ billing, loading }: { billing: Billing, loading: bo
         <div className='workspaceStack workspaceMeterBlock'>
           <div className='workspaceSplit workspaceSplitWrap'>
             <Text id={storageId} textStyle='label'>Storage</Text>
-            <Skeleton loading={loading}>
-              <Text textStyle='body-sm' className='workspaceMuted workspaceNumeric'>{storageText}</Text>
-            </Skeleton>
+            <Text textStyle='body-sm' className='workspaceMuted workspaceNumeric'>
+              <Skeleton loading={loading}>{storageText}</Skeleton>
+            </Text>
           </div>
           <MeterStack size='sm' max={billing.storageLimit} aria-labelledby={storageId} aria-valuetext={storageText}>
             {billing.storage.map((item) => (

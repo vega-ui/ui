@@ -1,10 +1,8 @@
 import { useId, useState } from 'react';
-import { Button, Heading, Icon, Separator, Tabs, TabsList, TabsPanel, TabsTab, Text, Toolbar } from '@vega-ui/react';
+import { Button, Heading, Icon, Tabs, TabsList, TabsPanel, TabsTab, Text, Toolbar } from '@vega-ui/react';
 import { ChevronLeftIcon, ChevronRightIcon, CopyIcon, DownloadIcon } from '@vega-ui/icons';
 import type { Artifact } from '../data';
-import { artifactHues } from '../hues';
 import { ArtifactPreview } from './ArtifactPreview';
-import { artifactIcon } from './AssistantMessage';
 import { CloseButton, ToolbarHint } from './Controls';
 import { DataChart } from './DataChart';
 import { DataGrid } from './DataGrid';
@@ -30,54 +28,47 @@ export function ArtifactPanel({ artifact, version, onVersion, onCopy, onDownload
   return (
     <section className='aiChatArtifactPanel' aria-labelledby={titleId}>
       <header className='aiChatArtifactHeader'>
-        <span className='aiChatArtifactIcon' data-hue={artifactHues[artifact.kind]} aria-hidden='true'>
-          <Icon size='sm'>{artifactIcon(artifact.kind)}</Icon>
-        </span>
+        <CloseButton label='Close artifact' onClick={onClose} />
         <div className='aiChatArtifactTitle'>
           <Heading id={titleId} as='h2' textStyle='label' className='aiChatTruncate'>{artifact.title}</Heading>
-          <Text textStyle='caption' className='aiChatMuted aiChatTruncate'>{current.summary}</Text>
+          <Text textStyle='caption' className='aiChatMuted aiChatTruncate aiChatNumber' aria-live='polite'>{`Version ${version + 1} of ${total} · ${current.summary}`}</Text>
         </div>
-        <CloseButton label='Close artifact' onClick={onClose} />
+        <Toolbar aria-label='Artifact actions' className='aiChatArtifactActions'>
+          <ToolbarHint label='Previous version' placement='bottom'>
+            <Button square size='sm' variant='secondary' appearance='transparent' aria-label='Previous version' disabled={version === 0} onClick={() => onVersion(version - 1)}>
+              <Icon size='sm' className='aiChatMirror'><ChevronLeftIcon /></Icon>
+            </Button>
+          </ToolbarHint>
+          <ToolbarHint label='Next version' placement='bottom'>
+            <Button square size='sm' variant='secondary' appearance='transparent' aria-label='Next version' disabled={version === total - 1} onClick={() => onVersion(version + 1)}>
+              <Icon size='sm' className='aiChatMirror'><ChevronRightIcon /></Icon>
+            </Button>
+          </ToolbarHint>
+          <ToolbarHint label='Copy' placement='bottom'>
+            <Button square size='sm' variant='secondary' appearance='transparent' aria-label={`Copy ${artifact.title}`} onClick={() => onCopy(current.code)}>
+              <Icon size='sm'><CopyIcon /></Icon>
+            </Button>
+          </ToolbarHint>
+          <ToolbarHint label='Download' placement='bottom'>
+            <Button square size='sm' variant='secondary' appearance='transparent' aria-label={`Download ${artifact.title}`} onClick={() => onDownload(artifact, version)}>
+              <Icon size='sm'><DownloadIcon /></Icon>
+            </Button>
+          </ToolbarHint>
+        </Toolbar>
       </header>
       <Tabs size='sm' value={tab} onChangeValue={setTab} className='aiChatArtifactTabs'>
-        <div className='aiChatArtifactBar'>
-          {table ? (
-            <TabsList aria-label='View'>
-              <TabsTab value='table'>Table</TabsTab>
-              <TabsTab value='chart'>Chart</TabsTab>
-              <TabsTab value='code'>CSV</TabsTab>
-            </TabsList>
-          ) : (
-            <TabsList aria-label='View'>
-              <TabsTab value='preview'>Preview</TabsTab>
-              <TabsTab value='code'>Code</TabsTab>
-            </TabsList>
-          )}
-          <Toolbar aria-label='Artifact actions' className='aiChatArtifactActions'>
-            <ToolbarHint label='Previous version'>
-              <Button square size='sm' variant='secondary' appearance='transparent' aria-label='Previous version' disabled={version === 0} onClick={() => onVersion(version - 1)}>
-                <Icon size='sm' className='aiChatMirror'><ChevronLeftIcon /></Icon>
-              </Button>
-            </ToolbarHint>
-            <Text textStyle='caption' className='aiChatVersion aiChatNumber' aria-live='polite'>{`v${version + 1} of ${total}`}</Text>
-            <ToolbarHint label='Next version'>
-              <Button square size='sm' variant='secondary' appearance='transparent' aria-label='Next version' disabled={version === total - 1} onClick={() => onVersion(version + 1)}>
-                <Icon size='sm' className='aiChatMirror'><ChevronRightIcon /></Icon>
-              </Button>
-            </ToolbarHint>
-            <Separator orientation='vertical' className='aiChatToolbarSeparator' />
-            <ToolbarHint label='Copy'>
-              <Button square size='sm' variant='secondary' appearance='transparent' aria-label={`Copy ${artifact.title}`} onClick={() => onCopy(current.code)}>
-                <Icon size='sm'><CopyIcon /></Icon>
-              </Button>
-            </ToolbarHint>
-            <ToolbarHint label='Download'>
-              <Button square size='sm' variant='secondary' appearance='transparent' aria-label={`Download ${artifact.title}`} onClick={() => onDownload(artifact, version)}>
-                <Icon size='sm'><DownloadIcon /></Icon>
-              </Button>
-            </ToolbarHint>
-          </Toolbar>
-        </div>
+        {table ? (
+          <TabsList aria-label='View' className='aiChatArtifactViews'>
+            <TabsTab value='table'>Table</TabsTab>
+            <TabsTab value='chart'>Chart</TabsTab>
+            <TabsTab value='code'>CSV</TabsTab>
+          </TabsList>
+        ) : (
+          <TabsList aria-label='View' className='aiChatArtifactViews'>
+            <TabsTab value='preview'>Preview</TabsTab>
+            <TabsTab value='code'>Code</TabsTab>
+          </TabsList>
+        )}
         {table ? (
           <>
             <TabsPanel value='table' className='aiChatArtifactBody aiChatArtifactBodyFixed'>

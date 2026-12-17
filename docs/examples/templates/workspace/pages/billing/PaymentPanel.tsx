@@ -226,12 +226,12 @@ export function PaymentPanel({ billing, loading, onSaved }: PaymentPanelProps) {
         <div className='workspaceCardRow'>
           <span className='workspaceCardIcon' aria-hidden='true'><Icon size='sm'><CreditCardIcon /></Icon></span>
           <div className='workspaceStack'>
-            <Skeleton loading={loading}>
-              <Text textStyle='label'>{card?.brand} ending in {card?.last4}</Text>
-            </Skeleton>
-            <Skeleton loading={loading}>
-              <Text textStyle='caption' className='workspaceMuted workspaceNumeric'>Expires {card ? formatExpiry(card.expiry) : '00/00'}</Text>
-            </Skeleton>
+            <Text textStyle='label'>
+              <Skeleton loading={loading}>{card?.brand} ending in {card?.last4}</Skeleton>
+            </Text>
+            <Text textStyle='caption' className='workspaceMuted workspaceNumeric'>
+              <Skeleton loading={loading}>Expires {card ? formatExpiry(card.expiry) : '00/00'}</Skeleton>
+            </Text>
           </div>
         </div>
       )}

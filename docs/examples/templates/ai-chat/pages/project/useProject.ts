@@ -127,5 +127,9 @@ export const useProject = (api: Api, projectId: string) => {
     updateFiles((current) => current.filter((file) => file.id !== id));
   };
 
-  return { load, saving, saveFailed, retryLoad, saveInstructions, addFiles, retryFile, removeFile };
+  const restoreFile = (file: KnowledgeFile, index: number) => {
+    updateFiles((current) => [...current.slice(0, index), file, ...current.slice(index)]);
+  };
+
+  return { load, saving, saveFailed, retryLoad, saveInstructions, addFiles, retryFile, removeFile, restoreFile };
 };

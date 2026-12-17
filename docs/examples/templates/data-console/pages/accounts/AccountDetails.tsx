@@ -1,6 +1,5 @@
 import { Fragment, useId, type MouseEvent } from 'react';
 import {
-  Badge,
   Breadcrumb,
   BreadcrumbItem,
   BreadcrumbLink,
@@ -26,6 +25,7 @@ import { ArrowLeftIcon, ChevronRightIcon, EllipsisIcon, ReceiptIcon } from '@veg
 import { fromIsoDate, getEntries, type Account } from '../../data';
 import { mediumDate, money } from '../../format';
 import { EmptyState } from '../../parts/States';
+import { Status } from '../../parts/Status';
 import type { AccountAction } from './AccountTree';
 import { getAccountType } from './tree';
 
@@ -153,7 +153,7 @@ export function AccountDetails({ path, showBack, onBack, onSelect, onAction }: A
         <div className='dataConsoleCardTitle'>
           <div className='dataConsoleDetailsTitle'>
             <Heading id={titleId} as='h2' textStyle='title' className='dataConsoleWrap'>{account.name}</Heading>
-            {account.archived && <Badge variant='info'>Archived</Badge>}
+            {account.archived && <Status tone='neutral'>Archived</Status>}
           </div>
           <Text textStyle='body-sm' className='dataConsoleMuted dataConsoleNumeric'>{getAccountType(account)} · {account.code}</Text>
         </div>
@@ -170,7 +170,7 @@ export function AccountDetails({ path, showBack, onBack, onSelect, onAction }: A
           </MenuContent>
         </Menu>
       </div>
-      <Card size='sm' appearance='outline' className='dataConsoleCard dataConsoleBalance'>
+      <Card size='sm' className='dataConsoleCard dataConsoleBalance'>
         <Text textStyle='caption' className='dataConsoleMuted'>{group ? 'Balance of all sub-accounts' : 'Balance today'}</Text>
         <Text textStyle='title-lg' className='dataConsoleNumeric dataConsoleWrap' data-negative={account.balance < 0 || undefined}>{money.format(account.balance)}</Text>
       </Card>

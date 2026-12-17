@@ -225,7 +225,7 @@ export function BlockView(props: BlockViewProps) {
     if (block.type === 'callout') {
       return (
         <Alert variant='info' className='docsCallout'>
-          <AlertIcon><LightbulbIcon /></AlertIcon>
+          <AlertIcon className='docsMuted'><LightbulbIcon /></AlertIcon>
           <AlertContent>{input}</AlertContent>
         </Alert>
       );

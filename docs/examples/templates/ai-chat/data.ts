@@ -29,6 +29,7 @@ export interface Conversation {
   title: string
   updatedAt: Date
   pinned: boolean
+  snippet?: string
   projectId?: string
   temporary?: boolean
 }
@@ -281,8 +282,6 @@ export const suggestions: Suggestion[] = [
   { id: 'component', title: 'Build a React component', description: 'A usage meter with a warning state', prompt: 'Build a React component that shows API usage against a monthly limit.' },
   { id: 'research', title: 'Research and email', description: 'Competitor pricing, sent to the team', prompt: 'Research how three competitors price their team plans and email a summary to team@example.com.' },
   { id: 'csv', title: 'Analyze a spreadsheet', description: 'Sort and chart regional sales', prompt: 'Analyze this CSV and show which regions and plans bring the most revenue.', file: 'regional-sales.csv' },
-  { id: 'fix', title: 'Fix a failing test', description: 'Find the bug and update the file', prompt: 'Fix the failing UsageMeter test and update the file.' },
-  { id: 'plan', title: 'Draft a launch plan', description: 'One page, with owners and dates', prompt: 'Draft a one-page launch plan for a new mobile app release.' },
   { id: 'compare', title: 'Compare with sources', description: 'Popover API vs. a custom overlay', prompt: 'Compare the Popover API with a custom overlay and search for current browser support.' },
 ];
 
@@ -598,22 +597,22 @@ export const titleFromPrompt = (text: string) => {
 };
 
 const defaultConversations = (): Conversation[] => [
-  { id: 'usage-meter', title: 'Usage meter component', updatedAt: ago(0, 0), pinned: false, projectId: 'design-system' },
-  { id: 'research', title: 'Team plan pricing research', updatedAt: ago(0, 1), pinned: false, projectId: 'research' },
-  { id: 'signups', title: 'Q3 signups by region', updatedAt: ago(0, 2), pinned: false, projectId: 'research' },
-  { id: 'roadmap', title: 'Q3 roadmap summary', updatedAt: ago(0, 2), pinned: false },
-  { id: 'regex', title: 'Regex for order numbers', updatedAt: ago(0, 5), pinned: false },
-  { id: 'brand-voice', title: 'Brand voice guidelines', updatedAt: ago(12), pinned: true },
-  { id: 'release-notes', title: 'Release notes template', updatedAt: ago(20), pinned: true, projectId: 'mobile-app' },
-  { id: 'launch', title: 'Launch plan for the mobile app', updatedAt: ago(1), pinned: false, projectId: 'mobile-app' },
-  { id: 'anchor', title: 'Explain CSS anchor positioning', updatedAt: ago(2), pinned: false, projectId: 'design-system' },
-  { id: 'agenda', title: 'Weekly sync agenda', updatedAt: ago(3), pinned: false },
-  { id: 'sql', title: 'SQL for churned accounts', updatedAt: ago(4), pinned: false, projectId: 'research' },
-  { id: 'onboarding', title: 'Rewrite onboarding emails', updatedAt: ago(6), pinned: false },
-  { id: 'oklch', title: 'Color tokens in oklch', updatedAt: ago(9), pinned: false, projectId: 'design-system' },
-  { id: 'interview', title: 'Interview questions for designers', updatedAt: ago(15), pinned: false, projectId: 'research' },
-  { id: 'script', title: 'Rename variables in a script', updatedAt: ago(24), pinned: false },
-  { id: 'itinerary', title: 'Conference trip itinerary', updatedAt: ago(40), pinned: false },
+  { id: 'usage-meter', title: 'Usage meter component', updatedAt: ago(0, 0), pinned: false, snippet: 'Added a compact prop. In the sidebar the meter drops the card and the title.', projectId: 'design-system' },
+  { id: 'research', title: 'Team plan pricing research', updatedAt: ago(0, 1), pinned: false, snippet: 'Three of the four competitors price the team plan per seat, with a discount from ten seats.', projectId: 'research' },
+  { id: 'signups', title: 'Q3 signups by region', updatedAt: ago(0, 2), pinned: false, snippet: 'EMEA grew fastest this quarter, up 18% on Q2, while North America stayed flat.', projectId: 'research' },
+  { id: 'roadmap', title: 'Q3 roadmap summary', updatedAt: ago(0, 2), pinned: false, snippet: 'Q3 has three themes: onboarding, usage-based billing and the mobile beta.' },
+  { id: 'regex', title: 'Regex for order numbers', updatedAt: ago(0, 5), pinned: false, snippet: 'This pattern matches ORD- followed by six digits and rejects anything longer.' },
+  { id: 'brand-voice', title: 'Brand voice guidelines', updatedAt: ago(12), pinned: true, snippet: 'Write like a helpful colleague: short sentences, plain words, no exclamation marks.' },
+  { id: 'release-notes', title: 'Release notes template', updatedAt: ago(20), pinned: true, snippet: 'Start with what changed for the user, then link to the details for developers.', projectId: 'mobile-app' },
+  { id: 'launch', title: 'Launch plan for the mobile app', updatedAt: ago(1), pinned: false, snippet: 'Here is a first draft. I kept it to one page so the team can review it in a single pass.', projectId: 'mobile-app' },
+  { id: 'anchor', title: 'Explain CSS anchor positioning', updatedAt: ago(2), pinned: false, snippet: 'CSS anchor positioning lets one element place itself relative to another.', projectId: 'design-system' },
+  { id: 'agenda', title: 'Weekly sync agenda', updatedAt: ago(3), pinned: false, snippet: 'Wins of the week, blockers, then one decision to make before Friday.' },
+  { id: 'sql', title: 'SQL for churned accounts', updatedAt: ago(4), pinned: false, snippet: 'Join accounts to subscriptions and keep the ones cancelled in the last 90 days.', projectId: 'research' },
+  { id: 'onboarding', title: 'Rewrite onboarding emails', updatedAt: ago(6), pinned: false, snippet: 'The new welcome email leads with one task the user can finish in two minutes.' },
+  { id: 'oklch', title: 'Color tokens in oklch', updatedAt: ago(9), pinned: false, snippet: 'oklch keeps lightness even across hues, so tints line up without manual tweaks.', projectId: 'design-system' },
+  { id: 'interview', title: 'Interview questions for designers', updatedAt: ago(15), pinned: false, snippet: 'Ask about a decision they changed their mind on, and what made them change it.', projectId: 'research' },
+  { id: 'script', title: 'Rename variables in a script', updatedAt: ago(24), pinned: false, snippet: 'Renamed 42 variables to camelCase and kept the public names as they were.' },
+  { id: 'itinerary', title: 'Conference trip itinerary', updatedAt: ago(40), pinned: false, snippet: 'Day one is travel and check-in, talks start on day two at nine.' },
 ];
 
 const defaultProjects: Project[] = [
@@ -636,7 +635,7 @@ const stressTitles = [
 
 const stressConversations = (): Conversation[] => {
   const list: Conversation[] = [
-    { id: 'stress-thread', title: stressTitles[0], updatedAt: ago(0), pinned: false, projectId: 'stress-project-0' },
+    { id: 'stress-thread', title: stressTitles[0], updatedAt: ago(0), pinned: false, snippet: 'I found 1,234 failed partitions out of 9,999,999 rows checked. The key is billing_events_partition_identifier_with_a_very_long_name_0123456789.', projectId: 'stress-project-0' },
     { id: 'stress-run', title: 'Agent run with twenty-four steps across every migration log in every region of the platform', updatedAt: ago(0), pinned: false, projectId: 'stress-project-0' },
     { id: 'stress-table', title: 'every-account-export-with-a-very-long-file-name-2026-12-final-final-v12.csv', updatedAt: ago(0), pinned: false, projectId: 'stress-project-0' },
     { id: 'stress-branches', title: 'Twelve versions of the migration announcement', updatedAt: ago(0), pinned: false },
@@ -647,6 +646,7 @@ const stressConversations = (): Conversation[] => {
       title: `${stressTitles[index % stressTitles.length]}${index % 3 === 0 ? ` #${index}` : ''}`,
       updatedAt: ago(Math.floor(index / 6), index % 24),
       pinned: index % 37 === 0,
+      snippet: stressTitles[(index + 3) % stressTitles.length],
       projectId: index % 5 === 0 ? `stress-project-${index % 4}` : undefined,
     });
   }
@@ -752,9 +752,40 @@ const stressThread = (): Thread => {
   };
 };
 
-export const formatTime = new Intl.DateTimeFormat('en-US', { hour: 'numeric', minute: '2-digit' });
+const formatTime = new Intl.DateTimeFormat('en-US', { hour: 'numeric', minute: '2-digit' });
+
+const formatWeekday = new Intl.DateTimeFormat('en-US', { weekday: 'long' });
+
+const formatShortDate = new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric' });
+
+const formatFullDate = new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+
+export const daysAgo = (date: Date) => {
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+  const day = new Date(date);
+  day.setHours(0, 0, 0, 0);
+
+  return Math.round((today.getTime() - day.getTime()) / (24 * 60 * 60 * 1000));
+};
+
+export const dateLabel = (date: Date) => {
+  const days = daysAgo(date);
+  if (days === 0) return formatTime.format(date);
+  if (days === 1) return 'Yesterday';
+  if (days < 7) return formatWeekday.format(date);
+  if (date.getFullYear() === new Date().getFullYear()) return formatShortDate.format(date);
+
+  return formatFullDate.format(date);
+};
 
 export const formatCount = new Intl.NumberFormat('en-US');
+
+export const snippetOf = (blocks: Block[]) => {
+  const first = blocks.find((block) => block.kind === 'paragraph');
+
+  return first?.kind === 'paragraph' ? first.text.replaceAll('`', '') : undefined;
+};
 
 export const blocksToText = (blocks: Block[]) => blocks.map((block) => {
   if (block.kind === 'list') return block.items.map((item) => `• ${item}`).join('\n');

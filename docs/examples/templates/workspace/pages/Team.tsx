@@ -5,7 +5,6 @@ import {
   AvatarStackItem,
   Badge,
   Button,
-  Heading,
   Icon,
   Meter,
   MeterTrack,
@@ -22,8 +21,7 @@ import { roleLabels } from '../data';
 import { useWorkspace } from '../lib/context';
 import { formatCompact, formatNumber, initialsOf } from '../lib/format';
 import { useResource } from '../lib/useResource';
-import { CloseButton, EmptyState, LoadError, PageHeader, Panel } from '../parts/common';
-import { ResponsiveDialog, ResponsiveDialogClose, ResponsiveDialogContent } from '../parts/ResponsiveDialog';
+import { EmptyState, LoadError, PageHeader, Panel } from '../parts/common';
 import { InviteDialog } from './team/InviteDialog';
 import { InvitesTab } from './team/InvitesTab';
 import { MembersTab } from './team/MembersTab';
@@ -65,9 +63,9 @@ function SeatsPanel({ team, loading }: { team: Team | null, loading: boolean }) 
       <div className='workspaceStack workspaceMeterBlock'>
         <div className='workspaceSplit'>
           <Text id={labelId} textStyle='body-sm'>Used seats</Text>
-          <Skeleton loading={loading}>
-            <Text textStyle='body-sm' className='workspaceMuted workspaceNumeric'>{valueText}</Text>
-          </Skeleton>
+          <Text textStyle='body-sm' className='workspaceMuted workspaceNumeric'>
+            <Skeleton loading={loading}>{valueText}</Skeleton>
+          </Text>
         </div>
         <Meter size='sm' value={used} max={seats} high={seats * 0.9} optimum={0} aria-labelledby={labelId} aria-valuetext={valueText}>
           <MeterTrack />
@@ -77,55 +75,11 @@ function SeatsPanel({ team, loading }: { team: Team | null, loading: boolean }) 
   );
 }
 
-interface RemoveDialogProps {
-  member: Member | null
-  onClose(): void
-  onRemoved(team: Team, member: Member): void
-}
-
-function RemoveDialog({ member, onClose, onRemoved }: RemoveDialogProps) {
-  const { api } = useWorkspace();
-  const titleId = useId();
-  const descriptionId = useId();
-  const [removing, setRemoving] = useState(false);
-
-  const remove = async () => {
-    if (member === null) return;
-    setRemoving(true);
-    const team = await api.removeMember(member.id);
-    setRemoving(false);
-    onRemoved(team, member);
-  };
-
-  return (
-    <ResponsiveDialog open={member !== null} onChangeOpen={(open) => { if (!open) onClose(); }}>
-      <ResponsiveDialogContent aria-labelledby={titleId} aria-describedby={descriptionId} className='workspaceDialog' data-size='sm'>
-        <div className='workspaceDialogHeader'>
-          <Heading id={titleId} as='h2' textStyle='title' className='workspaceBreak'>Remove {member?.name}?</Heading>
-          <ResponsiveDialogClose asChild>
-            <CloseButton />
-          </ResponsiveDialogClose>
-        </div>
-        <Text id={descriptionId} textStyle='body-sm' className='workspaceMuted workspaceBreak'>
-          {member?.email} loses access right away. Their projects and comments stay in the workspace, and the seat becomes free.
-        </Text>
-        <div className='workspaceDialogFooter'>
-          <ResponsiveDialogClose asChild>
-            <Button size='sm' variant='secondary' appearance='ghost'>Cancel</Button>
-          </ResponsiveDialogClose>
-          <Button size='sm' className='workspaceDanger' disabled={removing} onClick={remove}>{removing ? 'Removing…' : 'Remove member'}</Button>
-        </div>
-      </ResponsiveDialogContent>
-    </ResponsiveDialog>
-  );
-}
-
 export function TeamPage() {
   const { api, notify } = useWorkspace();
   const { state, retry, update } = useResource('team');
   const [tab, setTab] = useState('members');
   const [inviting, setInviting] = useState(false);
-  const [removing, setRemoving] = useState<Member | null>(null);
   const team = state.status === 'ready' ? state.data : null;
   const loading = state.status === 'loading';
   const alone = team !== null && team.members.length === 1;
@@ -144,10 +98,10 @@ export function TeamPage() {
     }
   };
 
-  const removed = (next: Team, member: Member) => {
-    setRemoving(null);
-    update(next);
-    notify({ tone: 'success', title: 'Member removed', description: `${member.name} no longer has access.` });
+  const remove = async (member: Member) => {
+    const index = team?.members.indexOf(member) ?? 0;
+    update(await api.removeMember(member.id));
+    notify({ tone: 'success', title: 'Member removed', description: `${member.name} no longer has access.`, action: { label: 'Undo', onAction: async () => update(await api.restoreMember(member, index)) } });
   };
 
   const sent = (next: Team, count: number) => {
@@ -161,7 +115,7 @@ export function TeamPage() {
 
   const revoke = async (invite: Invite) => {
     update(await api.revokeInvite(invite.id));
-    notify({ tone: 'info', title: 'Invite revoked', description: `${invite.email} can no longer join with the old link.` });
+    notify({ tone: 'info', title: 'Invite revoked', description: `${invite.email} can no longer join with the old link.`, action: { label: 'Undo', onAction: async () => update(await api.restoreInvite(invite)) } });
   };
 
   const inviteButton = (
@@ -202,15 +156,15 @@ export function TeamPage() {
               <TabsList aria-label='Team lists'>
                 <TabsTab value='members'>
                   Members
-                  <Badge appearance='ghost' variant='info' className='workspaceNumeric'>{team ? formatCompact(team.members.length) : '–'}</Badge>
+                  <Badge appearance='ghost' variant='neutral' className='workspaceNumeric'>{team ? formatCompact(team.members.length) : '–'}</Badge>
                 </TabsTab>
                 <TabsTab value='invites'>
                   Pending invites
-                  <Badge appearance='ghost' variant='info' className='workspaceNumeric'>{team ? formatCompact(team.invites.length) : '–'}</Badge>
+                  <Badge appearance='ghost' variant='neutral' className='workspaceNumeric'>{team ? formatCompact(team.invites.length) : '–'}</Badge>
                 </TabsTab>
               </TabsList>
               <TabsPanel value='members'>
-                <MembersTab members={team?.members ?? null} onChangeRole={changeRole} onRemove={setRemoving} onCopy={copyEmail} />
+                <MembersTab members={team?.members ?? null} onChangeRole={changeRole} onRemove={remove} onCopy={copyEmail} />
               </TabsPanel>
               <TabsPanel value='invites'>
                 <InvitesTab invites={team?.invites ?? []} onResend={resend} onRevoke={revoke} onInvite={() => setInviting(true)} />
@@ -225,7 +179,6 @@ export function TeamPage() {
         </div>
       )}
       <InviteDialog open={inviting} onChangeOpen={setInviting} onSent={sent} />
-      <RemoveDialog member={removing} onClose={() => setRemoving(null)} onRemoved={removed} />
     </>
   );
 }
