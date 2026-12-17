@@ -1,5 +1,12 @@
 # @vega-ui/utils
 
+## 3.1.0
+
+### Patch Changes
+
+- Updated dependencies [90940d7]
+  - @vega-ui/i18n@3.1.0
+
 ## 3.0.0
 
 ### Major Changes

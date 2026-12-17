@@ -1,5 +1,11 @@
 # @vega-ui/hooks
 
+## 3.1.0
+
+### Patch Changes
+
+- @vega-ui/utils@3.1.0
+
 ## 3.0.0
 
 ### Major Changes

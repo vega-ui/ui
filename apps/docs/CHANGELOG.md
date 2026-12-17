@@ -1,5 +1,18 @@
 # @vega-ui/docs
 
+## 3.1.0
+
+### Patch Changes
+
+- Updated dependencies [b7d3a6b]
+- Updated dependencies [90940d7]
+  - @vega-ui/react@3.1.0
+  - @vega-ui/theme-core@3.1.0
+  - @vega-ui/i18n@3.1.0
+  - @vega-ui/utils@3.1.0
+  - @vega-ui/hooks@3.1.0
+  - @vega-ui/icons@3.1.0
+
 ## 3.0.0
 
 ### Patch Changes
