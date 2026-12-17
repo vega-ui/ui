@@ -53,7 +53,7 @@
 /* slot/hover */
 
 .slot:not([data-disabled]):hover {
-    background-color: var(--fills-tertiary-hover);
+    background-color: var(--fills-tertiary-strong);
 }
 
 /* slot/active */

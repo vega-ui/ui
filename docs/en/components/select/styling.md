@@ -55,7 +55,7 @@ Default behavior:
 
 State behavior in source:
 
-- `field` variant uses `--fills-tertiary` and `--fills-tertiary-hover`
+- `field` variant uses `--fills-tertiary` and `--fills-tertiary-strong`
 - focus and open states use `--color-primary-500`
 - disabled keeps the icon, placeholder and value colors, dims the combobox with `opacity: var(--disabled-opacity)` and turns off the hover fill
 

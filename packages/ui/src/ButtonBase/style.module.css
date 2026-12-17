@@ -188,3 +188,67 @@
     --button-background-color-hover: oklch(from var(--color-secondary-500) l calc(c + var(--button-chroma-ratio)) h / 0.10);
     --button-background-color-active: oklch(from var(--color-secondary-500) l calc(c + var(--button-chroma-ratio)) h / 0.15);
 }
+
+/* Neutral Fill */
+
+.buttonBase:where([data-variant='neutral'][data-appearance='fill']) {
+    --button-color: var(--text-color-inverse);
+    --button-color-hover: var(--text-color-inverse);
+    --button-color-active: var(--text-color-inverse);
+
+    --button-background-color: var(--color-gray-accent-600);
+    --button-background-color-hover: var(--color-gray-accent-700);
+    --button-background-color-active: var(--color-gray-accent-800);
+
+    --button-border-color: transparent;
+    --button-border-color-hover: transparent;
+    --button-border-color-active: transparent;
+}
+
+/* Neutral Outline */
+
+.buttonBase:where([data-variant='neutral'][data-appearance='outline']) {
+    --button-border-color: var(--color-gray-accent-500);
+    --button-border-color-hover: var(--color-gray-accent-600);
+    --button-border-color-active: var(--color-gray-accent-700);
+
+    --button-color: var(--label-primary);
+    --button-color-hover: var(--label-primary);
+    --button-color-active: var(--label-primary);
+
+    --button-background-color: transparent;
+    --button-background-color-hover: var(--fills-tertiary-strong);
+    --button-background-color-active: var(--fills-tertiary-stronger);
+}
+
+/* Neutral Ghost */
+
+.buttonBase:where([data-variant='neutral'][data-appearance='ghost']) {
+    --button-border-color: transparent;
+    --button-border-color-hover: transparent;
+    --button-border-color-active: transparent;
+
+    --button-color: var(--label-primary);
+    --button-color-hover: var(--label-primary);
+    --button-color-active: var(--label-primary);
+
+    --button-background-color: var(--fills-tertiary);
+    --button-background-color-hover: var(--fills-tertiary-strong);
+    --button-background-color-active: var(--fills-tertiary-stronger);
+}
+
+/* Neutral Transparent */
+
+.buttonBase:where([data-variant='neutral'][data-appearance='transparent']) {
+    --button-border-color: transparent;
+    --button-border-color-hover: transparent;
+    --button-border-color-active: transparent;
+
+    --button-color: var(--label-primary);
+    --button-color-hover: var(--label-primary);
+    --button-color-active: var(--label-primary);
+
+    --button-background-color: transparent;
+    --button-background-color-hover: var(--fills-tertiary-strong);
+    --button-background-color-active: var(--fills-tertiary-stronger);
+}

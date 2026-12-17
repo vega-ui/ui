@@ -3,8 +3,8 @@
     --segmented-control-br-ratio: var(--br-ratio);
 
     --segmented-control-background-color: var(--fills-tertiary);
-    --segmented-control-background-color-hover: var(--fills-tertiary-hover);
-    --segmented-control-background-color-active: var(--fills-tertiary-active);
+    --segmented-control-background-color-hover: var(--fills-tertiary-strong);
+    --segmented-control-background-color-active: var(--fills-tertiary-stronger);
 
     --segmented-control-indicator-display: none;
 

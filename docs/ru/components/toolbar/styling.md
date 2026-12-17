@@ -48,8 +48,8 @@
 .editorToolbar [aria-pressed='true'],
 .editorToolbar [aria-checked='true'] {
   --button-background-color: var(--fills-primary);
-  --button-background-color-hover: var(--fills-primary-hover);
-  --button-background-color-active: var(--fills-primary-active);
+  --button-background-color-hover: var(--fills-primary-strong);
+  --button-background-color-active: var(--fills-primary-stronger);
   --button-color: var(--label-primary);
   --button-color-hover: var(--label-primary);
   --button-color-active: var(--label-primary);

@@ -3,22 +3,22 @@ import { ReactNode } from 'react';
 const fillGroups = [
     {
         label: 'Primary',
-        tokens: ['--fills-primary', '--fills-primary-hover', '--fills-primary-active'],
+        tokens: ['--fills-primary', '--fills-primary-strong', '--fills-primary-stronger'],
         sublabels: ['default', 'hover', 'active'],
     },
     {
         label: 'Secondary',
-        tokens: ['--fills-secondary', '--fills-secondary-hover', '--fills-secondary-active'],
+        tokens: ['--fills-secondary', '--fills-secondary-strong', '--fills-secondary-stronger'],
         sublabels: ['default', 'hover', 'active'],
     },
     {
         label: 'Tertiary',
-        tokens: ['--fills-tertiary', '--fills-tertiary-hover', '--fills-tertiary-active'],
+        tokens: ['--fills-tertiary', '--fills-tertiary-strong', '--fills-tertiary-stronger'],
         sublabels: ['default', 'hover', 'active'],
     },
     {
         label: 'Quaternary',
-        tokens: ['--fills-quaternary', '--fills-quaternary-hover', '--fills-quaternary-active'],
+        tokens: ['--fills-quaternary', '--fills-quaternary-strong', '--fills-quaternary-stronger'],
         sublabels: ['default', 'hover', 'active'],
     },
 ];

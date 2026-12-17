@@ -24,7 +24,7 @@
 
 .treeItemLabel:where([data-selected]) {
     --tree-item-background-color: var(--fills-secondary);
-    --tree-item-background-color-hover: var(--fills-secondary-hover);
+    --tree-item-background-color-hover: var(--fills-secondary-strong);
 }
 
 .treeItemLabel:where(:not([data-disabled])):hover {

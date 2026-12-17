@@ -50,16 +50,16 @@ VegaUI поставляет отдельный слой темы в `@vega-ui/th
 | Токен | Семантический тип | Значение в интерфейсе |
 | --- | --- | --- |
 | `--fills-primary` | `accent-soft-fill` | основная акцентная заливка для выбранного или активного интерфейса |
-| `--fills-primary-hover` | `accent-soft-fill-hover` | состояние наведения основной акцентной заливки |
-| `--fills-primary-active` | `accent-soft-fill-active` | активное состояние основной акцентной заливки |
+| `--fills-primary-strong` | `accent-soft-fill-strong` | на ступень сильнее основной акцентной заливки, например для наведения |
+| `--fills-primary-stronger` | `accent-soft-fill-stronger` | на две ступени сильнее основной акцентной заливки, например для нажатия |
 | `--fills-secondary` | `neutral-track-fill` | нейтральная заливка для дорожек, направляющих и приглушённых контейнеров |
-| `--fills-secondary-hover` | `neutral-track-fill-hover` | состояние наведения нейтральных поверхностей-дорожек |
-| `--fills-secondary-active` | `neutral-track-fill-active` | активное состояние нейтральных поверхностей-дорожек |
-| `--fills-tertiary` | `field-surface` | фон по умолчанию для полей ввода и похожих на поля элементов управления |
-| `--fills-tertiary-hover` | `field-surface-hover` | состояние наведения поверхностей полей |
-| `--fills-tertiary-active` | `field-surface-active` | активное состояние поверхностей полей |
-| `--fills-quaternary-hover` | `micro-surface-hover` | лёгкая заливка при наведении для действий-иконок и микровзаимодействий |
-| `--fills-quaternary-active` | `micro-surface-active` | активное состояние микровзаимодействий |
+| `--fills-secondary-strong` | `neutral-track-fill-strong` | на ступень сильнее нейтральной заливки дорожек, например для наведения |
+| `--fills-secondary-stronger` | `neutral-track-fill-stronger` | на две ступени сильнее нейтральной заливки дорожек, например для нажатия |
+| `--fills-tertiary` | `field-surface` | фон по умолчанию для полей ввода и вторичных кнопок |
+| `--fills-tertiary-strong` | `field-surface-strong` | на ступень сильнее заливки полей, например для наведения |
+| `--fills-tertiary-stronger` | `field-surface-stronger` | на две ступени сильнее заливки полей, например для нажатия |
+| `--fills-quaternary-strong` | `micro-surface-strong` | на ступень сильнее лёгкой заливки, например для наведения |
+| `--fills-quaternary-stronger` | `micro-surface-stronger` | на две ступени сильнее лёгкой заливки, например для нажатия |
 | `--surface-primary` | `container-surface` | основная приподнятая поверхность для контейнеров, таких как диалоги или шторки |
 | `--surface-secondary` | `floating-surface` | плавающая поверхность для списков, поповеров и тултипов |
 | `--surface-shadow` | `elevation-shadow` | тень для приподнятых поверхностей |
@@ -164,7 +164,7 @@ body {
   --border-color: #e7d7c2;
   --focus-color: var(--color-orange-accent-400);
   --fills-primary: color-mix(in oklab, var(--color-orange-accent-500) 16%, transparent);
-  --fills-primary-hover: color-mix(in oklab, var(--color-orange-accent-500) 22%, transparent);
+  --fills-primary-strong: color-mix(in oklab, var(--color-orange-accent-500) 22%, transparent);
   --label-secondary: #7a6653;
 }
 ```

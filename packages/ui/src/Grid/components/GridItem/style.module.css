@@ -4,8 +4,8 @@
 
     --grid-item-color: var(--text-color);
     --grid-item-background-color: transparent;
-    --grid-item-background-color-hover: var(--fills-quaternary-hover);
-    --grid-item-background-color-active: var(--fills-quaternary-active);
+    --grid-item-background-color-hover: var(--fills-quaternary-strong);
+    --grid-item-background-color-active: var(--fills-quaternary-stronger);
 
     --grid-item-selected-color: var(--text-color-inverse);
     --grid-item-selected-background-color: transparent;
@@ -13,8 +13,8 @@
     --grid-item-selected-background-color-active: transparent;
 
     --grid-item-range-background-color: var(--fills-tertiary);
-    --grid-item-range-background-color-hover: var(--fills-tertiary-hover);
-    --grid-item-range-background-color-active: var(--fills-tertiary-active);
+    --grid-item-range-background-color-hover: var(--fills-tertiary-strong);
+    --grid-item-range-background-color-active: var(--fills-tertiary-stronger);
 
     position: relative;
     font-size: var(--control-md-font-size);

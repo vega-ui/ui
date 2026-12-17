@@ -325,7 +325,7 @@ export default function BrandColoredPickerMatrix() {
 }
 
 .selectableGrid [role='gridcell']:hover {
-  background: var(--fills-tertiary-hover);
+  background: var(--fills-tertiary-strong);
 }
 
 .selectableGrid [role='columnheader'],
@@ -513,7 +513,7 @@ export default function BrandColoredPickerMatrix() {
 }
 
 .calculatorKeys button:hover {
-  background: var(--fills-tertiary-hover);
+  background: var(--fills-tertiary-strong);
 }
 
 .calculatorKeys button:focus-visible {

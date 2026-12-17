@@ -19,7 +19,7 @@
 
 ## State And Variant Interaction
 
-- A row rendered as a link or a button with `asChild` takes `--fills-tertiary-hover` on hover, `--fills-tertiary-active` while pressed and the focus ring of a `Button`.
+- A row rendered as a link or a button with `asChild` takes `--fills-tertiary-strong` on hover, `--fills-tertiary-stronger` while pressed and the focus ring of a `Button`.
 - `aria-invalid='true'` on the row draws an inset outline in `--color-error`.
 - `aria-busy` changes nothing in the look; the `Progress` you render shows it.
 - `data-status='loaded'` on `AttachmentImage` shows the image over the fill and the icon of the thumbnail; with `initial` and `error` the image is hidden and the icon stays. A transparent image shows them through.

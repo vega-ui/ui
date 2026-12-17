@@ -8,6 +8,6 @@
 
 .trigger:hover,
 .trigger[aria-expanded='true'] {
-    background-color: var(--fills-tertiary-hover);
+    background-color: var(--fills-tertiary-strong);
     color: var(--site-text);
 }

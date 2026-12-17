@@ -46,7 +46,7 @@
 /* textArea/hover */
 
 .textarea:not(:disabled):hover {
-    background-color: var(--fills-tertiary-hover);
+    background-color: var(--fills-tertiary-strong);
 }
 
 /* textArea/focus | textArea/active */

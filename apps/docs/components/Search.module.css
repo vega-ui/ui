@@ -1,7 +1,7 @@
 .trigger {
     --button-background-color: var(--fills-tertiary);
-    --button-background-color-hover: var(--fills-tertiary-hover);
-    --button-background-color-active: var(--fills-tertiary-hover);
+    --button-background-color-hover: var(--fills-tertiary-strong);
+    --button-background-color-active: var(--fills-tertiary-strong);
     --button-br-ratio: var(--input-br-ratio, 0.333);
     gap: var(--spacing-4);
     min-width: 200px;

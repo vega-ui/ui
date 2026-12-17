@@ -19,7 +19,7 @@
 
 - `DateField`: inherits most field visuals from `TextField`.
 - `DateFieldInput`: uses the same field surface and text treatment as other text-entry controls.
-- `DateFieldTrigger`: defines local button variables that reference theme tokens such as `--text-color` and `--fills-quaternary-hover`.
+- `DateFieldTrigger`: defines local button variables that reference theme tokens such as `--text-color` and `--fills-quaternary-strong`.
 - `DateFieldCalendar`: mostly follows `Calendar` and `Popover` styling contracts instead of a separate field-local variable set.
 
 ## State And Variant Interaction
@@ -44,7 +44,7 @@
 ```css
 .billingDateFieldTrigger {
   --button-color: var(--label-secondary);
-  --button-background-color-hover: var(--fills-secondary-hover);
+  --button-background-color-hover: var(--fills-secondary-strong);
 }
 ```
 <!-- /example -->

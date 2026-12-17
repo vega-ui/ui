@@ -325,7 +325,7 @@ Shared by the Grid examples: borders, header styling, focus ring, the look of pl
 }
 
 .selectableGrid [role='gridcell']:hover {
-  background: var(--fills-tertiary-hover);
+  background: var(--fills-tertiary-strong);
 }
 
 .selectableGrid [role='columnheader'],
@@ -513,7 +513,7 @@ Shared by the Grid examples: borders, header styling, focus ring, the look of pl
 }
 
 .calculatorKeys button:hover {
-  background: var(--fills-tertiary-hover);
+  background: var(--fills-tertiary-strong);
 }
 
 .calculatorKeys button:focus-visible {
