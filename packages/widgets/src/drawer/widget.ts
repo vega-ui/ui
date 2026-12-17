@@ -16,7 +16,7 @@ interface Gesture {
 const SIZE = 'drawerSize'
 
 export const drawerShape = state({
-  options: { position: 'end' as DrawerPosition },
+  options: { position: 'end' as DrawerPosition, modal: true as boolean },
   owns: modalDialogValues.owns,
   internal: {
     ...modalDialogValues.internal,
@@ -137,9 +137,9 @@ export const drawerWidget = defineWidget({
     dialog: {
       ...drawerShape.part(() => [] as const, () => ({})),
       live: drawerShape.part(
-        (state) => [state.open, state.stage, state.drag] as const,
-        ([open, stage, drag]) => ({
-          ...modalDialogStatus(open, stage),
+        (state) => [state.open, state.stage, state.drag, state.options.modal !== false] as const,
+        ([open, stage, drag, modal]) => ({
+          ...modalDialogStatus(open, stage, modal),
           '--drawer-drag': `${drag ?? 0}px`,
           'data-dragging': drag !== null || undefined,
         }),

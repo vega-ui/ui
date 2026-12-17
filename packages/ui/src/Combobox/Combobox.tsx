@@ -7,7 +7,7 @@ import { ListboxEntry, ListboxValue } from '@vega-ui/widgets/listbox';
 import { ComboboxAutocomplete, comboboxWidget } from '@vega-ui/widgets/combobox';
 import styles from './style.module.css';
 import { useWidget } from '../internals/widget';
-import { anchorNameOf } from '../internals/anchor';
+import { anchorNameOf, withAnchorName } from '../internals/anchor';
 import { ListboxProvider } from '../Listbox/contexts';
 import { ComboboxProvider } from './contexts';
 import { ComboboxSize } from './types';
@@ -58,6 +58,8 @@ export interface ComboboxProps<Value extends string | number = string> extends H
 
   /**
    * Whether the list is open (controlled). The list is shown only while it has options.
+   * Without `onChangeOpen` the list cannot close, so `Escape` is left to the page, such as
+   * a dialog around the combobox.
    */
   open?: boolean
 
@@ -118,7 +120,7 @@ export const Combobox = <Value extends string | number>({
         <div
           data-size={size}
           className={csx(styles.combobox, className)}
-          style={{ anchorName, ...style }}
+          style={withAnchorName(anchorName, style)}
           ref={mergedRef}
           {...handle.listen({}, props)}
         >

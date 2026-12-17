@@ -10,6 +10,9 @@ const options = (overrides: Partial<NumberFieldOptions> = {}): NumberFieldOption
   max: Number.MAX_SAFE_INTEGER,
   step: 1,
   maximumFractionDigits: 2,
+  minimumFractionDigits: 0,
+  decimalSeparator: '.',
+  groupSeparator: '\u00a0',
   allowEmpty: true,
   changeOnWheel: true,
   ...overrides,
@@ -130,6 +133,35 @@ describe('Critical User Paths', () => {
 
     expect(typeInto(simulateNumber(), '.5').send(focus.leave).state.text).toBe('0.5')
   })
+
+  it('reads, steps and writes the number with the separators of the field', () => {
+    const onChangeValue = vi.fn()
+    const numberField = typeInto(simulateNumber({ decimalSeparator: ',', groupSeparator: '.', step: 0.5, onChangeValue }), '1234,5')
+
+    expect(numberField.state.text).toBe('1.234,5')
+    expect(onChangeValue).toHaveBeenLastCalledWith(1234.5)
+
+    numberField.send(key.arrowUp)
+    expect(numberField.state.value).toBe(1235)
+    expect(numberField.actions).toEqual([act.commitText(ROOT, '1.235')])
+    expect(rootOf(numberField.state)).toMatchObject({ 'aria-valuenow': 1235 })
+
+    const controlled = simulateNumber({ decimalSeparator: ',', groupSeparator: '.', value: 9876.5 })
+    controlled.send(lifecycle.connect)
+    expect(controlled.actions).toEqual([act.setText(ROOT, '9.876,5')])
+  })
+
+  it('pads the fraction to minimumFractionDigits when the focus leaves and when it writes a number', () => {
+    const numberField = typeInto(simulateNumber({ minimumFractionDigits: 2 }), '12.5')
+    expect(numberField.state.text).toBe('12.5')
+
+    numberField.send(focus.leave)
+    expect(numberField.state.text).toBe('12.50')
+    expect(numberField.state.value).toBe(12.5)
+
+    numberField.send(key.arrowUp)
+    expect(numberField.state.text).toBe('13.50')
+  })
 })
 
 describe('Edge Cases', () => {
@@ -192,6 +224,11 @@ describe('Edge Cases', () => {
   it('reads a comma as the decimal point and digits of other scripts', () => {
     expect(typeInto(simulateNumber(), '1,5').state.value).toBe(1.5)
     expect(typeInto(simulateNumber(), '١٢').state.value).toBe(12)
+  })
+
+  it('ignores a typed group separator and groups nothing without one', () => {
+    expect(typeInto(simulateNumber({ groupSeparator: ',' }), '1,5').state.value).toBe(15)
+    expect(typeInto(simulateNumber({ groupSeparator: '' }), '2026').state.text).toBe('2026')
   })
 
   it('leaves the keys on a stepper button to the browser, since only the field takes them', () => {

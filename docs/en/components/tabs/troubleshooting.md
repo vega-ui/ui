@@ -8,15 +8,16 @@ The gap under the list is larger for some tabs than for others, borders and padd
 
 ### Likely Cause
 
-Hidden panels use `hidden="until-found"`, which hides their content but keeps their box. Padding, borders, margins and `flex: 1` on `TabsPanel`, and a flex or grid `gap` on the element around the panels, apply to every hidden panel too.
+Hidden panels use `hidden="until-found"`, which hides their content but keeps their box. The default styles take a hidden panel out of the flow with no size, margin, padding or border. Without them, or under a selector of yours more specific than one class and an attribute, padding, borders, margins and `flex: 1` on `TabsPanel`, and a flex or grid `gap` on the element around the panels, apply to every hidden panel too.
 
 ### How To Verify
 
-- Inspect a hidden panel: it has `hidden="until-found"` and a zero-height box with your padding or border.
+- Inspect a hidden panel: it has `hidden="until-found"` and a zero-height box with your padding or border, and no `position: absolute`.
 - Check whether the element that holds the panels has `gap`.
 
 ### Fix
 
+- Load the default styles, or keep your panel styles to one class.
 - Move the spacing to an element inside `TabsPanel`, or to a wrapper around the whole tabs.
 - Size one wrapper around all the panels, for example with `flex: 1` beside a vertical list, instead of each `TabsPanel`.
 - Replace a `gap` around the panels with a margin on `TabsList`; the default styles already do this.

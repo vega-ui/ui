@@ -1,15 +1,15 @@
 import { describe, expect, it, vi } from 'vitest'
 import { act, browser, createInput, measure, pointer } from '@vega-ui/core'
 import { simulate } from '@vega-ui/core/test'
-import { DIALOG } from '../../modal-dialog'
+import { CLOSE_DIALOG, DIALOG, isMounted, isRendered, OPEN_DIALOG } from '../../modal-dialog'
 import { MEASURE_SHEET, NEXT_SNAP_POINT, sheetWidget } from '../widget'
 
 type SheetOptions = Parameters<typeof simulate<typeof sheetWidget.shape>>[1]
 
-const laid = (height = 600) => ({
+const laid = (height = 600, safeArea = '0px') => ({
   measured: {
     name: 'sheetLayout',
-    parts: { [DIALOG]: { rect: { x: 0, y: 0, width: 400, height }, styles: { '--sheet-inset-length': '0', 'transition-duration': '0.3s' } } },
+    parts: { [DIALOG]: { rect: { x: 0, y: 0, width: 400, height }, styles: { '--sheet-inset-length': '0', '--sheet-safe-area-bottom': safeArea, 'transition-duration': '0.3s' } } },
     items: [],
     viewport: { width: 400, height: 800, keyboardInset: 0 },
   },
@@ -37,7 +37,7 @@ describe('Critical User Paths', () => {
     const sheet = simulate(sheetWidget, { snapPoints: [1, 0.5], steppedSnapPoints: false, open: true } as SheetOptions)
 
     sheet.send(createInput(MEASURE_SHEET))
-    expect(sheet.actions).toEqual([act.measure({ name: 'sheetLayout', parts: [DIALOG], rect: true, styles: ['--sheet-inset-length', 'transition-duration'], viewport: true })])
+    expect(sheet.actions).toEqual([act.measure({ name: 'sheetLayout', parts: [DIALOG], rect: true, styles: ['--sheet-inset-length', '--sheet-safe-area-bottom', 'transition-duration'], viewport: true })])
 
     sheet.send(measure.done, laid())
     expect(sheet.state.paint).toMatchObject({ offset: 200, clip: 200, clipped: true })
@@ -177,6 +177,25 @@ describe('Critical User Paths', () => {
     expect(onChangeOpen).toHaveBeenLastCalledWith(false)
   })
 
+  it('opens a non-modal sheet as a popover, plays its exit on close and hides it once the exit ends', () => {
+    const sheet = simulate(sheetWidget, { snapPoints: [0.5, 1], steppedSnapPoints: false, modal: false } as SheetOptions)
+
+    sheet.send(OPEN_DIALOG)
+    expect(sheet.actions).toEqual([act.showPopover(DIALOG)])
+
+    sheet.send(browser.toggle, { part: DIALOG, to: true })
+    expect(isRendered(sheet.state)).toBe(true)
+
+    sheet.send(CLOSE_DIALOG)
+    expect(sheet.state.open).toBe(false)
+    expect(sheet.actions).toEqual([act.awaitAnimations(DIALOG)])
+    expect(isRendered(sheet.state)).toBe(true)
+
+    sheet.send(browser.animationEnd, { part: DIALOG })
+    expect(sheet.actions).toEqual([act.hidePopover(DIALOG)])
+    expect(isMounted(sheet.state)).toBe(false)
+  })
+
   it('moves to the next snap point on the command, from the lowest up and back', () => {
     const sheet = openSheet({ snapPoints: [0.25, 0.5, 1] })
 
@@ -197,7 +216,7 @@ describe('Edge Cases', () => {
     const sheet = openSheet()
     expect(sheet.state.paint?.offset).toBe(200)
 
-    sheet.setOptions({ snapPoints: [0.25, 1], steppedSnapPoints: false, open: true })
+    sheet.setOptions({ snapPoints: [0.25, 1], steppedSnapPoints: false, modal: true, open: true })
     expect(sheet.state.paint?.offset).toBe(400)
   })
 
@@ -247,6 +266,12 @@ describe('Edge Cases', () => {
     sheet.send(pointer.release, at(100, 1000))
     settle(sheet)
     expect(sheet.state.paint?.offset).toBe(0)
+  })
+
+  it('rests a pixel snap point above the bottom safe area and a fraction of the viewport over it', () => {
+    expect(openSheet({ snapPoints: ['64px', 1] }).send(measure.done, laid(600, '34px')).state.paint?.offset).toBe(502)
+    expect(openSheet({ snapPoints: [0.25, 1] }).send(measure.done, laid(600, '34px')).state.paint?.offset).toBe(400)
+    expect(openSheet({ snapPoints: ['2000px', 1], defaultActiveSnapPoint: 0 }).send(measure.done, laid(900, '34px')).state.paint?.offset).toBe(100)
   })
 
   it('reports the last of the snap points that share an offset and keeps the active one when a drag returns to its offset', () => {
@@ -306,7 +331,7 @@ describe('Edge Cases', () => {
 
   it('opens again at the lowest snap point after the parent closes it and reports that point once it closed', () => {
     const onChangeActiveSnapPoint = vi.fn()
-    const options = { snapPoints: [0.5, 1], steppedSnapPoints: false, onChangeActiveSnapPoint }
+    const options = { snapPoints: [0.5, 1], steppedSnapPoints: false, modal: true, onChangeActiveSnapPoint }
     const sheet = openSheet()
 
     sheet.setOptions({ ...options, open: true } as SheetOptions)
@@ -323,6 +348,18 @@ describe('Edge Cases', () => {
     expect(sheet.state.paint?.offset).toBe(200)
   })
 
+  it('turns a non-modal sheet back in place when it opens while it animates out', () => {
+    const sheet = simulate(sheetWidget, { snapPoints: [0.5, 1], steppedSnapPoints: false, modal: false } as SheetOptions)
+
+    sheet.send(OPEN_DIALOG).send(browser.toggle, { part: DIALOG, to: true }).send(CLOSE_DIALOG).send(OPEN_DIALOG)
+    expect(sheet.actions).toEqual([])
+    expect(sheet.state.stage).toBe('open')
+
+    sheet.send(browser.animationEnd, { part: DIALOG })
+    expect(sheet.actions).toEqual([])
+    expect(isRendered(sheet.state)).toBe(true)
+  })
+
   it('keeps the snap point the parent controls', () => {
     const onChangeActiveSnapPoint = vi.fn()
     const sheet = openSheet({ activeSnapPoint: 0, onChangeActiveSnapPoint })
@@ -330,10 +367,10 @@ describe('Edge Cases', () => {
     sheet.send(createInput(NEXT_SNAP_POINT))
     expect(onChangeActiveSnapPoint).toHaveBeenLastCalledWith(1)
 
-    sheet.setOptions({ snapPoints: [0.5, 1], steppedSnapPoints: false, open: true, activeSnapPoint: 0, onChangeActiveSnapPoint } as SheetOptions)
+    sheet.setOptions({ snapPoints: [0.5, 1], steppedSnapPoints: false, modal: true, open: true, activeSnapPoint: 0, onChangeActiveSnapPoint } as SheetOptions)
     expect(sheet.state.paint?.offset).toBe(200)
 
-    sheet.setOptions({ snapPoints: [0.5, 1], steppedSnapPoints: false, open: true, activeSnapPoint: 1, onChangeActiveSnapPoint } as SheetOptions)
+    sheet.setOptions({ snapPoints: [0.5, 1], steppedSnapPoints: false, modal: true, open: true, activeSnapPoint: 1, onChangeActiveSnapPoint } as SheetOptions)
     expect(sheet.state.paint?.offset).toBe(0)
   })
 })

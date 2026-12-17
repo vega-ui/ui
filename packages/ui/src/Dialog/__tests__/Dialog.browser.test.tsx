@@ -186,6 +186,52 @@ describe('Dialog', () => {
 
     });
 
+    describe('non-modal', () => {
+      it('leaves the page usable while it stays open', async () => {
+        const onClick = vi.fn();
+        const r = render(
+          <>
+            <button data-testid={TESTID_OUTSIDE} onClick={onClick}>Outside</button>
+            <DialogTest defaultOpen modal={false} />
+          </>
+        );
+        await expect.element(getContent(r)).toHaveAttribute('data-status', 'open');
+
+        expect(getContent(r).matches(':modal')).toBe(false);
+        expect(document.documentElement.hasAttribute('data-modal-open')).toBe(false);
+
+        await userEvent.click(r.getByTestId(TESTID_OUTSIDE));
+        expect(onClick).toHaveBeenCalledOnce();
+        await expect.element(getContent(r)).toHaveAttribute('data-status', 'open');
+      });
+
+      it('keeps focus where it is on open and closes with a dialog form', async () => {
+        const r = render(<DialogTest modal={false} />);
+        getTrigger(r).focus();
+
+        await userEvent.keyboard('{Enter}');
+        await expect.element(getContent(r)).toHaveAttribute('data-status', 'open');
+        await expect.element(getTrigger(r)).toHaveFocus();
+
+        await closeByCloseButton(r);
+        await toBeClosed(r);
+      });
+
+      it('closes with DialogClose', async () => {
+        const r = render(
+          <Dialog defaultOpen modal={false}>
+            <DialogContent data-testid={TESTID_CONTENT} aria-label='Panel'>
+              <DialogClose>Done</DialogClose>
+            </DialogContent>
+          </Dialog>
+        );
+        await expect.element(getContent(r)).not.toHaveAttribute('inert');
+
+        await userEvent.click(r.getByRole('button', { name: 'Done' }));
+        await toBeClosed(r);
+      });
+    });
+
     describe('controlled', () => {
       let r: RenderResult;
 

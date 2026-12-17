@@ -10,7 +10,7 @@
 <!-- AUTO-GENERATED:KEYBOARD:start -->
 | Key | Action |
 | --- | --- |
-| <kbd>Tab</kbd> | Moves the focus to the list, which makes the selected option, or the first enabled one, active. The list is one tab stop. |
+| <kbd>Tab</kbd> | Moves the focus to the list, which makes the option marked with `autoFocus`, the selected option, or the first enabled one active, in that order. The list is one tab stop. |
 | <kbd>↓</kbd> / <kbd>↑</kbd> | Selects the next or previous enabled option and makes it active, like a native `select` with `size`, skipping disabled ones and stopping at the ends. With `multiple`, only makes it active. The focus stays on the list. |
 | <kbd>Home</kbd> / <kbd>End</kbd> | Selects the first or last enabled option and makes it active. With `multiple`, only makes it active. |
 | <kbd>Page Down</kbd> / <kbd>Page Up</kbd> | Moves the active option down or up by the options that fit in the visible height of the list less one, like a native `select` with `size` (10 when the list has no layout), stopping at the last or first enabled one, and selects it. With `multiple`, only moves it. |

@@ -18,7 +18,7 @@ import {
   typeahead,
 } from '@vega-ui/core'
 import * as act from '@vega-ui/core/act'
-import { activeIdOf, announcing, entries, filling, ListboxEntry, ListboxSelected, optionInvariants, optionPart, passingFocus, resetting, selectedKeys, whenEnabled } from './items'
+import { activeIdOf, announcing, autoFocusOf, entries, filling, ListboxEntry, ListboxSelected, optionInvariants, optionPart, passingFocus, resetting, selectedKeys, whenEnabled } from './items'
 
 const listboxShape = state({
   options: { items: [] as readonly ListboxEntry[], mode: 'single' as SelectionMode, disabled: false, typeahead: true },
@@ -30,6 +30,15 @@ const listboxShape = state({
 type ListboxSnapshot = typeof listboxShape.__snapshot
 
 const selected = selectedKeys(listboxShape.value)
+
+const startFromAutoFocus: Step<ListboxSnapshot> = (state, input) => {
+  if (!input.is(focus.enter) || state.active != null) return undefined
+
+  const marked = autoFocusOf(state)
+  if (marked === null) return undefined
+
+  return handled(listboxShape.active.set(state, marked), [act.reveal(marked)])
+}
 
 const startFromSelected: Step<ListboxSnapshot> = (state, input) => {
   if (!input.is(focus.enter) || state.active != null) return undefined
@@ -68,6 +77,7 @@ export const listboxWidget = defineWidget({
     passingFocus(ROOT),
     whenEnabled,
     filling(selected),
+    startFromAutoFocus,
     startFromSelected,
     announcing(moving),
     announcing(selection({

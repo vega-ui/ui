@@ -43,7 +43,23 @@
     color: var(--site-text);
 }
 
-.back:focus-visible {
+.source {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--spacing-2);
+    align-self: flex-start;
+    color: var(--site-link);
+    font-size: var(--site-subheadline-size);
+    line-height: var(--site-subheadline-leading);
+    text-decoration: none;
+}
+
+.source:hover {
+    text-decoration: underline;
+}
+
+.back:focus-visible,
+.source:focus-visible {
     outline: 2px solid var(--focus-color);
     outline-offset: 2px;
     border-radius: 4px;
@@ -59,17 +75,6 @@
     margin: 0;
     font-size: var(--site-title-2-size);
     line-height: var(--site-title-2-leading);
-}
-
-.file {
-    color: var(--site-faint);
-    font-family: var(--site-mono);
-    font-size: var(--site-footnote-size);
-    line-height: var(--site-footnote-leading);
-}
-
-.code > * {
-    margin-block: 0;
 }
 
 .chips {

@@ -120,6 +120,14 @@
     --popover-origin-x: right;
 }
 
+.content:where([data-side='top'], [data-side='bottom'])[data-align='start']:dir(rtl) {
+    --popover-origin-x: right;
+}
+
+.content:where([data-side='top'], [data-side='bottom'])[data-align='end']:dir(rtl) {
+    --popover-origin-x: left;
+}
+
 .content:where([data-side='left'], [data-side='right'])[data-align='start'] {
     --popover-origin-y: top;
 }

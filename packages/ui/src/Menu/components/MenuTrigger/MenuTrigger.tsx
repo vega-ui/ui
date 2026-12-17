@@ -5,6 +5,7 @@ import { menuWidget, TRIGGER } from '@vega-ui/widgets/menu';
 import { useOutput } from '../../../internals/widget';
 import { Slot } from '../../../Slot';
 import { useMenuContext } from '../../contexts';
+import { withAnchorName } from '../../../internals/anchor';
 
 export interface MenuTriggerProps extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'id'> {
   /**
@@ -35,7 +36,7 @@ export const MenuTrigger: FC<MenuTriggerProps> = ({
     <Element
       type={asChild ? undefined : 'button'}
       ref={triggerRef}
-      style={{ anchorName, ...style }}
+      style={withAnchorName(anchorName, style)}
       {...handle.listen(attrs, props)}
     >
       {children}

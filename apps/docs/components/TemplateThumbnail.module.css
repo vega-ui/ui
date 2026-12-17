@@ -7,11 +7,9 @@
     user-select: none;
 }
 
-.canvas {
-    position: absolute;
-    inset-block-start: 0;
-    inset-inline-start: 0;
-    padding: var(--spacing-24) var(--spacing-24);
-    transform-origin: top left;
-    color: var(--text-color);
+.image {
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+    object-position: top;
 }

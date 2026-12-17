@@ -13,14 +13,20 @@
 | `--separator-opaque` | `SheetHandle` | Handle color. |
 | `--overlay` | `SheetContent::backdrop` | Backdrop dimming. |
 | `--sheet-inset` | `SheetContent` | Gap at the sides and the bottom while the sheet rests below the top of the viewport; `0` keeps the sheet full width. |
+| `--sheet-max-width` | `SheetContent` | Widest the sheet gets, centered on a wider screen; `600px` by default. |
+| `--sheet-padding-inline` | `SheetContent` | Side padding of the content inside the floating surface, `clamp(var(--spacing-12), 3vw, var(--spacing-16))` by default; `--sheet-inset` is added to it. |
+| `--sheet-safe-area-bottom` | `SheetContent` | Bottom safe area: added to the bottom padding and to pixel snap points; `env(safe-area-inset-bottom, 0px)` by default. Set it when your page keeps its own bottom inset. |
+| `--sheet-shadow` | `SheetContent` | Shadow of the surface; `none` on a modal sheet, a soft shadow on a non-modal one, which has no backdrop to set it apart. |
+| `--sheet-shadow-reach` | `SheetContent` | How far past the top and the sides of the surface the shadow may paint; `0px` on a modal sheet, `var(--spacing-16)` on a non-modal one. Raise it with a larger `--sheet-shadow`. The shadow is cut at the bottom edge of the card, which clips the content below it. |
 
 ## Part-Level Variables
 
-- `SheetContent` uses theme surface tokens plus internal sizing rules. It is a flex column with horizontal padding `clamp(var(--spacing-12), 3vw, var(--spacing-16))` and bottom padding `var(--spacing-12)` plus the safe-area inset, so content needs no wrapper; a scrollable region is an element with `overflow: auto`.
+- `SheetContent` uses theme surface tokens plus internal sizing rules. It is a flex column with horizontal padding `--sheet-padding-inline` and bottom padding `var(--spacing-12)` plus `--sheet-safe-area-bottom`, so content needs no wrapper; a scrollable region is an element with `overflow: auto`.
 - `SheetHandle` relies on separator styling semantics.
 - Give a scrollable area inside the sheet `overscroll-behavior: contain`, so that its scroll does not chain to the page behind.
 - The surface of the sheet is a separate layer behind its content. Set its color with `--sheet-background` on `SheetContent`, not `background`. The `::after` of `SheetContent` is part of it, so it is not available for your own styles.
-- Set `--sheet-inset` and `--sheet-background` on `SheetContent` itself: a value from an ancestor does not reach them.
+- Set the `--sheet-*` variables on `SheetContent` itself: a value from an ancestor does not reach them.
+- Change the side padding with `--sheet-padding-inline`, not `padding` or `padding-inline`: these replace the `--sheet-inset` that `SheetContent` adds to its side padding, and the content no longer keeps clear of the edges of the floating surface.
 - The backdrop is the `::backdrop` of `SheetContent`. It always uses `--overlay` and has no blur. Style it through the `SheetContent` class: `.my-sheet::backdrop { background: none; }` leaves the page visible while the sheet stays modal, and `backdrop-filter: blur(16px)` adds a blur.
 - Like an iOS sheet, `SheetContent` floats as a card with rounded corners, `--sheet-inset` (default `var(--spacing-8)`) clear of the sides and the bottom, while it rests below the top of the viewport, and widens to the edges as it rises to the top. The content keeps its width throughout, so it does not reflow between snap points: `SheetContent` adds `--sheet-inset` to its side padding. At a lower snap point the part below the gap is clipped, so the card grows from its bottom edge as it rises. Set `--sheet-inset: 0` to keep it full width. A sheet as tall as the viewport is always full width.
 - `SheetContent` sets `--sheet-expansion` on itself, and it is not inherited: `0` at its lowest position and `1` when its top reaches the top of the viewport, following the drag. Use it for your own styles that change as the sheet rises, and read `data-dragging` to skip transitions while the finger moves. To read it in a child or `::before`, copy it to your own variable on `SheetContent`; that variable is inherited, so everything inside recalculates its style on every move of a drag.

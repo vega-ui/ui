@@ -72,6 +72,8 @@ export const setText = <PartName extends string>(part: PartName, value: string, 
 
 export const commitText = <PartName extends string>(part: PartName, value: string): Action<never, PartName> => ({ type: 'setText', part, value, commit: true, run: runSetText })
 
+export const editText = <PartName extends string>(part: PartName, value: string, inputType: string, selection?: readonly [number, number]): Action<never, PartName> => ({ type: 'setText', part, value, selection, inputType, run: runSetText })
+
 export const commit = <PartName extends string>(part: PartName): Action<never, PartName> => ({ type: 'commit', part, run: runCommit })
 
 export const setFiles = <PartName extends string>(part: PartName, files: readonly File[]): Action<never, PartName> => ({ type: 'setFiles', part, files, run: runSetFiles })

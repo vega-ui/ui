@@ -574,6 +574,7 @@ export default function SelectedValues() {
 - размещайте форму, подпись и combobox внутри `DialogContent`
 - сбрасывайте текст и значение при открытии диалога
 - отключайте кнопку отправки, пока вариант не выбран, чтобы `Enter` без него ничего не делал
+- список, который держит открытым `open` без `onChangeOpen`, как в командной палитре, закрыться не может, поэтому `Escape` сразу уходит диалогу
 
 Компромиссы:
 
@@ -674,6 +675,104 @@ export default function ComboboxInsideDialog() {
         </DialogContent>
       </Dialog>
       {requested && <Text textStyle='body-sm' role='status' style={{ color: 'var(--label-secondary)' }}>{requested}</Text>}
+    </div>
+  );
+}
+```
+<!-- /example -->
+
+## Команды и упоминания в textarea
+
+Когда использовать:
+
+- символ-триггер, например `/` для команд или `@` для упоминаний, открывает список внутри длинного текста
+
+Заметки о композиции:
+
+- передайте `<textarea>` или `TextArea` в `ComboboxInput` с `asChild`: элемент получит роль, ARIA-атрибуты и клавиши combobox
+- управляйте `open`: ищите триггер перед кареткой в `onChange`, а закрывайте список в `onChangeOpen`, который сообщает об `Escape`, уходе из поля и выборе; ввод только просит открыть список
+- передайте `value={null}` и `autocomplete='none'`, чтобы значение не сохранялось и текст не дополнялся
+- Combobox предлагает каждую запись текста как отменяемое событие `beforeinput`, как исправление орфографии, поэтому отменяйте его записи в нативном обработчике `beforeinput`: только у них `isTrusted` равно false. React `onBeforeInput` не получает нативные события `beforeinput`, поэтому добавьте обработчик через `addEventListener`
+- вставляйте фрагмент у каретки в `onChangeValue` через состояние textarea, чтобы React знал её текст
+- пока список закрыт, стрелки двигают каретку, а `Enter` начинает новую строку; пока открыт — стрелки ходят по вариантам, а `Enter` выбирает активный
+- отметьте первое совпадение через `autoFocus={index === 0}`: оно станет активным, как только список покажется, и `Enter` сразу после `/su` выберет его; вариант, к которому пользователь перешёл стрелками, остаётся активным, пока подходит
+
+Компромиссы:
+
+- поиск триггера и фильтрация остаются у вас, поэтому подходит любой символ, граница слова или ранжирование
+- список открывается под всем полем, а не у каретки
+
+<!-- example: combobox/textarea-commands.tsx -->
+```tsx
+import type { ChangeEvent } from 'react';
+import { Combobox, ComboboxInput, ComboboxListbox, HelperText, Label, ListboxOption, TextArea } from '@vega-ui/react';
+import { useEffect, useId, useRef, useState } from 'react';
+
+const commands = [
+  { value: 'heading', label: 'Heading', text: '## ' },
+  { value: 'checklist', label: 'Checklist', text: '- [ ] ' },
+  { value: 'quote', label: 'Quote', text: '> ' },
+  { value: 'divider', label: 'Divider', text: '---\n' },
+];
+
+const commandBeforeCaret = (text: string, caret: number) => /(?:^|\s)\/(\w*)$/.exec(text.slice(0, caret))?.[1] ?? null;
+
+const keepOwnText = (event: InputEvent) => {
+  if (!event.isTrusted) event.preventDefault();
+};
+
+export default function TextareaCommands() {
+  const id = useId();
+  const textarea = useRef<HTMLTextAreaElement>(null);
+  const [text, setText] = useState('');
+  const [query, setQuery] = useState<string | null>(null);
+  const matches = query === null ? [] : commands.filter((command) => command.label.toLowerCase().startsWith(query.toLowerCase()));
+
+  useEffect(() => {
+    const element = textarea.current;
+    element?.addEventListener('beforeinput', keepOwnText);
+
+    return () => element?.removeEventListener('beforeinput', keepOwnText);
+  }, []);
+
+  const onChange = (event: ChangeEvent<HTMLTextAreaElement>) => {
+    setText(event.target.value);
+    setQuery(commandBeforeCaret(event.target.value, event.target.selectionStart));
+  };
+
+  const insertCommand = (value: string | null) => {
+    const command = commands.find((entry) => entry.value === value);
+    const element = textarea.current;
+    if (!command || !element || query === null) return;
+
+    const caret = element.selectionStart;
+    const start = caret - query.length - 1;
+    const position = start + command.text.length;
+    setText(text.slice(0, start) + command.text + text.slice(caret));
+    setQuery(null);
+    requestAnimationFrame(() => element.setSelectionRange(position, position));
+  };
+
+  return (
+    <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--spacing-3)', width: '100%', maxWidth: 360 }}>
+      <Label htmlFor={id}>Note</Label>
+      <Combobox
+        autocomplete='none'
+        value={null}
+        open={query !== null}
+        onChangeOpen={(next) => {
+          if (!next) setQuery(null);
+        }}
+        onChangeValue={insertCommand}
+      >
+        <ComboboxInput asChild id={id} aria-describedby={`${id}-hint`}>
+          <TextArea ref={textarea} rows={4} value={text} onChange={onChange} style={{ width: '100%', resize: 'vertical' }} />
+        </ComboboxInput>
+        <ComboboxListbox aria-label='Commands'>
+          {matches.map((command, index) => <ListboxOption key={command.value} value={command.value} autoFocus={index === 0}>{command.label}</ListboxOption>)}
+        </ComboboxListbox>
+      </Combobox>
+      <HelperText id={`${id}-hint`}>Type / to insert a heading, a checklist, a quote or a divider.</HelperText>
     </div>
   );
 }

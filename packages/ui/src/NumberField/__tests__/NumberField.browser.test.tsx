@@ -3,6 +3,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, fireEvent, render, type RenderResult, waitFor } from '@testing-library/react';
 import { userEvent } from 'vitest/browser';
 
+import { getNumberSeparators } from '@vega-ui/i18n';
 import { NumberField } from '../NumberField';
 import { NumberFieldDecrementButton } from '../components/NumberFieldDecrementButton';
 import { NumberFieldIncrementButton } from '../components/NumberFieldIncrementButton';
@@ -170,6 +171,76 @@ describe('NumberField', () => {
       await waitFor(() => {
         expect(getDecrement(r)).toBeDisabled();
       })
+    });
+
+    describe('separators', () => {
+      const paste = async (input: HTMLInputElement, text: string) => {
+        const source = document.createElement('textarea');
+        source.value = text;
+        document.body.append(source);
+        source.select();
+        await userEvent.copy();
+        source.remove();
+        await userEvent.click(input);
+        await userEvent.paste();
+      };
+
+      it('groups and reads the typed number with the separators of a locale, leaving a typed group separator out', async () => {
+        cleanup();
+        const onChangeValue = vi.fn();
+        const { decimal, group } = getNumberSeparators('en-US');
+        const r = render(<NumberFieldTest decimalSeparator={decimal} groupSeparator={group} onChangeValue={onChangeValue} />);
+
+        await userEvent.type(getInput(r), '1,234.5');
+
+        await expect.element(getInput(r)).toHaveValue('1,234.5');
+        expect(onChangeValue).toHaveBeenLastCalledWith(1234.5);
+      });
+
+      it('reads a pasted number and steps it with the separators of the field', async () => {
+        cleanup();
+        const onChangeValue = vi.fn();
+        const r = render(<NumberFieldTest decimalSeparator=',' groupSeparator='.' onChangeValue={onChangeValue} />);
+
+        await paste(getInput(r), '1.234,56');
+        await expect.element(getInput(r)).toHaveValue('1.234,56');
+        expect(onChangeValue).toHaveBeenLastCalledWith(1234.56);
+
+        await userEvent.keyboard('{ArrowUp}');
+        await expect.element(getInput(r)).toHaveValue('1.235,56');
+        await expect.element(getInput(r)).toHaveAttribute('aria-valuenow', '1235.56');
+      });
+
+      it('takes a dot and a comma as the decimal separator when neither groups the digits', async () => {
+        cleanup();
+        const r = render(<NumberFieldTest decimalSeparator=',' />);
+
+        await userEvent.type(getInput(r), '1234.5');
+
+        await expect.element(getInput(r)).toHaveValue('1\u00a0234,5');
+      });
+
+      it('pads the fraction to minimumFractionDigits when the focus leaves', async () => {
+        cleanup();
+        const onChangeValue = vi.fn();
+        const r = render(<NumberFieldTest minimumFractionDigits={2} onChangeValue={onChangeValue} />);
+
+        await userEvent.type(getInput(r), '12.5');
+        await expect.element(getInput(r)).toHaveValue('12.5');
+
+        await userEvent.tab();
+        await expect.element(getInput(r)).toHaveValue('12.50');
+        expect(onChangeValue).toHaveBeenLastCalledWith(12.5);
+      });
+
+      it('groups nothing with an empty group separator', async () => {
+        cleanup();
+        const r = render(<NumberFieldTest groupSeparator='' />);
+
+        await userEvent.type(getInput(r), '20261');
+
+        await expect.element(getInput(r)).toHaveValue('20261');
+      });
     });
   });
   

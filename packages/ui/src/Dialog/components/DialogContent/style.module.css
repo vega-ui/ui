@@ -25,6 +25,13 @@
     transition: opacity var(--duration-spring) var(--ease-smooth);
 }
 
+.dialog:where([data-modal='false']) {
+    box-shadow: var(--surface-shadow), 0 6px 28px oklch(0% 0 0 / 0.12);
+}
+
+.dialog:where([data-modal='false'])::backdrop {
+    display: none;
+}
 
 .dialog:where([data-status='close']),
 .dialog:where([data-status='close'])::backdrop {
@@ -38,7 +45,7 @@
 }
 
 @starting-style {
-    .dialog:where([open]) {
+    .dialog:where([open], [data-modal='false']:popover-open) {
         scale: var(--dialog-scale-from);
         opacity: 0;
     }

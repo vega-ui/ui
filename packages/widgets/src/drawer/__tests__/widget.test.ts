@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from 'vitest'
 import { act, browser, measure, pointer } from '@vega-ui/core'
 import { simulate } from '@vega-ui/core/test'
-import { DIALOG } from '../../modal-dialog'
+import { CLOSE_DIALOG, DIALOG, isMounted, isRendered, OPEN_DIALOG } from '../../modal-dialog'
 import { drawerWidget } from '../widget'
 
 const press = (y: number, extra: object = {}) => ({ part: DIALOG, point: { x: 0, y }, pointerType: 'touch', primary: true, time: 0, ...extra })
@@ -11,7 +11,7 @@ const sized = { measured: { name: 'drawerSize', parts: { [DIALOG]: { rect: { x: 
 const scroller = (top: number) => ({ top, left: 0, width: 300, height: 600, clientWidth: 300, clientHeight: 200 })
 
 const open = (onChangeOpen = vi.fn()) =>
-  simulate(drawerWidget, { position: 'bottom', open: true, onChangeOpen }).observe({ closedByAny: true })
+  simulate(drawerWidget, { position: 'bottom', modal: true, open: true, onChangeOpen }).observe({ closedByAny: true })
 
 describe('Critical User Paths', () => {
   it('claims the pointer once a swipe passes the threshold and closes past half its size', () => {
@@ -36,6 +36,24 @@ describe('Critical User Paths', () => {
     drawer.send(browser.cancel, { part: DIALOG })
     expect(onChangeOpen).toHaveBeenLastCalledWith(false)
   })
+
+  it('opens a non-modal drawer as a popover, plays its exit on close and hides it once the exit ends', () => {
+    const drawer = simulate(drawerWidget, { position: 'end', modal: false })
+
+    drawer.send(OPEN_DIALOG)
+    expect(drawer.actions).toEqual([act.showPopover(DIALOG)])
+
+    drawer.send(browser.toggle, { part: DIALOG, to: true })
+    expect(isRendered(drawer.state)).toBe(true)
+
+    drawer.send(CLOSE_DIALOG)
+    expect(drawer.actions).toEqual([act.awaitAnimations(DIALOG)])
+    expect(isRendered(drawer.state)).toBe(true)
+
+    drawer.send(browser.animationEnd, { part: DIALOG })
+    expect(drawer.actions).toEqual([act.hidePopover(DIALOG)])
+    expect(isMounted(drawer.state)).toBe(false)
+  })
 })
 
 describe('Edge Cases', () => {
@@ -56,7 +74,7 @@ describe('Edge Cases', () => {
 
   it('closes on a flick toward its edge and springs back after a short slow swipe', () => {
     const onChangeOpen = vi.fn()
-    const drawer = simulate(drawerWidget, { position: 'start', open: true, onChangeOpen }).observe({ closedByAny: true })
+    const drawer = simulate(drawerWidget, { position: 'start', modal: true, open: true, onChangeOpen }).observe({ closedByAny: true })
     const from = press(0, { point: { x: 200, y: 0 } })
 
     drawer.send(pointer.down, from).send(measure.done, sized).send(pointer.drag, { point: { x: 170, y: 0 }, time: 16 })
@@ -86,6 +104,6 @@ describe('Edge Cases', () => {
     drawer.send(pointer.down, press(100, { backdrop: true }))
 
     expect(drawer.state.gesture).toBe(null)
-    expect(simulate(drawerWidget, { position: 'bottom', open: true }).send(pointer.down, press(100)).state.gesture).toBe(null)
+    expect(simulate(drawerWidget, { position: 'bottom', modal: true, open: true }).send(pointer.down, press(100)).state.gesture).toBe(null)
   })
 })

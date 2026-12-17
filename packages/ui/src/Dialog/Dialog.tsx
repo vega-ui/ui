@@ -24,6 +24,16 @@ export interface DialogProps {
   onChangeOpen?(state: boolean): void
 
   /**
+   * Whether the dialog is modal. A non-modal dialog has no backdrop, doesn't move focus into itself or trap it,
+   * and leaves the page scrollable and interactive, like a dialog opened with `show()` instead of `showModal()`.
+   * Unlike `show()`, it still opens in the top layer, above every stacking context.
+   * Close requests such as `Escape` don't apply to a non-modal dialog.
+   *
+   * @default true
+   */
+  modal?: boolean
+
+  /**
    * The content rendered inside the dialog.
    * Can include headings, text, actions, and nested components.
    */
@@ -35,9 +45,10 @@ export const Dialog: FC<DialogProps> = ({
   open: controlledOpen,
   onChangeOpen,
   defaultOpen = false,
+  modal = true,
   children,
 }) => {
-  const handle = useWidget(modalDialogWidget, { open: controlledOpen, defaultOpen, onChangeOpen })
+  const handle = useWidget(modalDialogWidget, { modal, open: controlledOpen, defaultOpen, onChangeOpen })
 
   return (
     <DialogProvider handle={handle}>

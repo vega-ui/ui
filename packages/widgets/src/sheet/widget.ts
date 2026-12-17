@@ -56,6 +56,7 @@ export const sheetShape = state({
   options: {
     snapPoints: undefined as Array<`${number}px` | number> | undefined,
     steppedSnapPoints: false as boolean,
+    modal: true as boolean,
   },
   owns: { ...modalDialogValues.owns, activeSnapPoint: controlled(undefined as number | undefined) },
   internal: {
@@ -64,6 +65,7 @@ export const sheetShape = state({
     viewport: internal(0),
     keyboardInset: internal(0),
     inset: internal(0),
+    safeArea: internal(0),
     duration: internal(0),
     painted: internal(false),
     gesture: internal(null as Gesture | null),
@@ -97,7 +99,11 @@ const offsetsOf = (state: SheetSnapshot) => {
   const { snapPoints } = state.options
   if (!snapPoints) return [0]
 
-  return snapPoints.map((point) => Math.max(0, state.height - resolveLength(point, state.viewport)))
+  return snapPoints.map((point) => {
+    if (typeof point === 'number') return Math.max(0, state.height - resolveLength(point, state.viewport))
+
+    return Math.max(0, state.height - state.safeArea - resolveLength(point, state.viewport - state.safeArea))
+  })
 }
 
 const defaultSnapPointOf = (state: SheetSnapshot, offsets = offsetsOf(state)) => state.options.defaultActiveSnapPoint ?? offsets.indexOf(Math.max(...offsets))
@@ -209,7 +215,7 @@ const move = (state: SheetSnapshot, gesture: Gesture, delta: number) => {
 
 const measuring = listening<SheetSnapshot>([layoutInput.resize, layoutInput.viewport], (state, input) => {
   if (input.is(MEASURE_SHEET) || input.is(layoutInput.resize) || input.is(layoutInput.viewport)) {
-    return keep(state, [act.measure({ name: LAYOUT, parts: [DIALOG], rect: true, styles: ['--sheet-inset-length', 'transition-duration'], viewport: true })])
+    return keep(state, [act.measure({ name: LAYOUT, parts: [DIALOG], rect: true, styles: ['--sheet-inset-length', '--sheet-safe-area-bottom', 'transition-duration'], viewport: true })])
   }
 
   if (!input.is(measure.done) || input.measured?.name !== LAYOUT) return undefined
@@ -226,6 +232,7 @@ const measuring = listening<SheetSnapshot>([layoutInput.resize, layoutInput.view
     viewport: viewport.height,
     keyboardInset: Math.round(viewport.keyboardInset),
     inset: parseFloat(metrics.styles['--sheet-inset-length']),
+    safeArea: parseFloat(metrics.styles['--sheet-safe-area-bottom']) || 0,
     duration: measuresDuration ? parseFloat(metrics.styles['transition-duration']) * 1000 : state.duration,
     painted: state.open && isRendered(state) && settledHeight,
   }
@@ -373,8 +380,18 @@ const paintStyles = (paint: Paint | null) => {
   }
 }
 
-const renderDialog = ([open, stage, paint, progress, dragging, keyboardInset, releaseDuration, painted]: readonly [boolean, SheetSnapshot['stage'], Paint | null, number, boolean, number, number | null, boolean]) => ({
-  ...modalDialogStatus(open, stage),
+const surfaceStyles = (paint: Paint | null) => {
+  if (!paint) return {}
+
+  return {
+    '--sheet-gap': `${paint.gap}px`,
+    '--sheet-clip': `${paint.clip}px`,
+    '--sheet-expansion': `${paint.expansion}`,
+  }
+}
+
+const renderDialog = ([open, stage, paint, progress, dragging, keyboardInset, releaseDuration, painted, modal]: readonly [boolean, SheetSnapshot['stage'], Paint | null, number, boolean, number, number | null, boolean, boolean]) => ({
+  ...modalDialogStatus(open, stage, modal),
   ...paintStyles(paint),
   '--sheet-progress': `${progress}`,
   '--sheet-keyboard-inset': `${keyboardInset}px`,
@@ -393,15 +410,15 @@ export const sheetWidget = defineWidget({
     dialog: {
       ...sheetShape.part(() => [] as const, () => ({})),
       live: sheetShape.part(
-        (state) => [state.open, state.stage, state.paint, state.progress, isDragging(state), state.keyboardInset, state.releaseDuration, state.painted] as const,
+        (state) => [state.open, state.stage, state.paint, state.progress, isDragging(state), state.keyboardInset, state.releaseDuration, state.painted, state.options.modal !== false] as const,
         renderDialog,
       ),
     },
     surface: {
       ...sheetShape.part(() => [] as const, () => ({})),
       live: sheetShape.part(
-        (state) => [state.paint?.gap] as const,
-        ([gap]) => ({ '--sheet-gap': gap === undefined ? undefined : `${gap}px` }),
+        (state) => [state.paint] as const,
+        ([paint]) => surfaceStyles(paint),
       ),
     },
   },

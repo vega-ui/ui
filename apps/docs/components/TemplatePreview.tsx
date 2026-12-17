@@ -1,74 +1,30 @@
 'use client';
 
-import { useEffect, useState } from 'react';
-import { Icon, Button, SegmentedControl, SegmentedControlIndicator, SegmentedControlItem, SegmentedControlItemInput } from '@vega-ui/react';
-import { Monitor, Moon, RotateCcw, Smartphone, Sun, Tablet } from '@vega-ui/icons';
-import { useTheme } from 'next-themes';
-import { EXAMPLES } from '@/generated/examples';
-import { useDictionary } from './LocaleProvider';
+import NextLink from 'next/link';
+import { Button, Icon } from '@vega-ui/react';
+import { Maximize2 } from '@vega-ui/icons';
+import { localize } from '@/lib/i18n';
+import { useDictionary, useLocale } from './LocaleProvider';
+import { TemplateShot } from './TemplateShot';
 import styles from './TemplatePreview.module.css';
 
 export const TemplatePreview = ({ name }: { name: string }) => {
+  const locale = useLocale();
   const t = useDictionary().templates;
-  const Template = EXAMPLES[`templates/${name}.tsx`];
-  const { resolvedTheme } = useTheme();
-  const [theme, setTheme] = useState('light');
-  const [dir, setDir] = useState('ltr');
-  const [viewport, setViewport] = useState('desktop');
-  const [run, setRun] = useState(0);
-
-  useEffect(() => setTheme(resolvedTheme === 'dark' ? 'dark' : 'light'), [resolvedTheme]);
-
-  if (!Template) return null;
 
   return (
     <div role='group' aria-label={t.preview} className={styles.preview}>
       <div className={styles.toolbar}>
-        <SegmentedControl size='sm' variant='secondary' name={`${name}-theme`} aria-label={t.theme} value={theme} onChangeValue={setTheme}>
-          <SegmentedControlItem value='light'>
-            <SegmentedControlItemInput aria-label={t.light} />
-            <Icon size='xs'><Sun /></Icon>
-          </SegmentedControlItem>
-          <SegmentedControlItem value='dark'>
-            <SegmentedControlItemInput aria-label={t.dark} />
-            <Icon size='xs'><Moon /></Icon>
-          </SegmentedControlItem>
-          <SegmentedControlIndicator />
-        </SegmentedControl>
-        <SegmentedControl size='sm' variant='secondary' className={styles.viewports} name={`${name}-viewport`} aria-label={t.viewport} value={viewport} onChangeValue={setViewport}>
-          <SegmentedControlItem value='desktop'>
-            <SegmentedControlItemInput aria-label={t.desktop} />
-            <Icon size='xs'><Monitor /></Icon>
-          </SegmentedControlItem>
-          <SegmentedControlItem value='tablet'>
-            <SegmentedControlItemInput aria-label={t.tablet} />
-            <Icon size='xs'><Tablet /></Icon>
-          </SegmentedControlItem>
-          <SegmentedControlItem value='mobile'>
-            <SegmentedControlItemInput aria-label={t.mobile} />
-            <Icon size='xs'><Smartphone /></Icon>
-          </SegmentedControlItem>
-          <SegmentedControlIndicator />
-        </SegmentedControl>
-        <SegmentedControl size='sm' variant='secondary' name={`${name}-dir`} aria-label={t.direction} value={dir} onChangeValue={setDir}>
-          <SegmentedControlItem value='ltr'>
-            <SegmentedControlItemInput />
-            LTR
-          </SegmentedControlItem>
-          <SegmentedControlItem value='rtl'>
-            <SegmentedControlItemInput />
-            RTL
-          </SegmentedControlItem>
-          <SegmentedControlIndicator />
-        </SegmentedControl>
-        <Button square size='sm' variant='secondary' appearance='ghost' aria-label={t.reset} onClick={() => setRun(run + 1)}>
-          <Icon size='xs'><RotateCcw /></Icon>
+        <Button asChild size='sm'>
+          <NextLink href={localize(locale, `/templates/${name}/app/`)}>
+            <Icon size='xs'><Maximize2 /></Icon>
+            {t.fullscreen}
+          </NextLink>
         </Button>
       </div>
       <div className={styles.stage}>
-        <div key={run} dir={dir} lang='en' data-viewport={viewport} className={`${styles.frame} ${theme}`}>
-          <Template />
-        </div>
+        <TemplateShot name={name} viewport='desktop' className={styles.shot} />
+        <TemplateShot name={name} viewport='mobile' className={`${styles.shot} ${styles.mobile}`} />
       </div>
     </div>
   );

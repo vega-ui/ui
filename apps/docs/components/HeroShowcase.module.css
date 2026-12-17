@@ -10,10 +10,6 @@
     overflow: hidden;
 }
 
-.window[data-tuned] {
-    --br-ratio: var(--theme-ratio);
-}
-
 .bar {
     display: flex;
     gap: var(--spacing-4);
@@ -53,14 +49,15 @@
 }
 
 .canvas {
+    display: block;
     box-sizing: border-box;
-    padding: var(--spacing-24) var(--spacing-20);
-    color: var(--text-color);
+    block-size: 780px;
+    border: 0;
     transform-origin: top left;
 }
 
 .canvas[data-size='mobile'] {
-    padding: var(--spacing-16) var(--spacing-8);
+    block-size: 720px;
 }
 
 .mark {

@@ -189,7 +189,7 @@ const anchorAt = (state: SnapScrollerSnapshot, key: number) => {
 
 const scrollToIndex = (state: SnapScrollerSnapshot, key: number, behavior?: ScrollBehavior): Outcome => {
   const position = positionOf(state, key)
-  if (position !== undefined && Math.abs(position - state.position) < 1) return { state, actions: [] }
+  if (state.target === null && position !== undefined && Math.abs(position - state.position) < 1) return { state, actions: [] }
 
   const targeted = snapScrollerShape.target.set(state, key)
   if (position === undefined) return { state: snapScrollerShape.queued.set(targeted, { key, behavior }), actions: [] }

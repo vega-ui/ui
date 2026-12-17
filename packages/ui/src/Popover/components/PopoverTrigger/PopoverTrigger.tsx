@@ -5,6 +5,7 @@ import { Slot } from '../../../Slot';
 import { usePopoverInternalContext } from '../../contexts';
 import { useOutput } from '../../../internals/widget';
 import { popoverWidget } from '@vega-ui/widgets/popover';
+import { withAnchorName } from '../../../internals/anchor';
 
 export interface PopoverTriggerProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   /**
@@ -38,7 +39,7 @@ export const PopoverTrigger: FC<PopoverTriggerProps> = ({
       type={Element === 'button' ? 'button' : undefined}
       popoverTarget={contentId}
       {...attrs}
-      style={anchored ? style : { anchorName, ...style }}
+      style={anchored ? style : withAnchorName(anchorName, style)}
       {...props}
       ref={ref}
     >

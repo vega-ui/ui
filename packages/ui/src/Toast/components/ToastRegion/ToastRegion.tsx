@@ -37,6 +37,13 @@ export interface ToastRegionProps<Content> extends Omit<HTMLAttributes<HTMLEleme
   swipeDirections?: readonly SwipeDirection[]
 
   /**
+   * The element the region is rendered into through a portal. While a modal dialog is open, the region moves into it to stay above it.
+   *
+   * @default document.body
+   */
+  container?: Element | null
+
+  /**
    * The template of one toast: rendered once per shown toast, which reads its content with `useToastContext()`.
    */
   children: ReactNode
@@ -53,6 +60,7 @@ export const ToastRegion = <Content,>({
   limit = 3,
   placement = 'top-end',
   swipeDirections,
+  container,
   children,
   className,
   ref,
@@ -62,24 +70,24 @@ export const ToastRegion = <Content,>({
   const handle = useWidget(toastRegionWidget, { toasts, limit, placement, swipeDirections, onClose: queue.close })
   const attrs = useOutput(handle, toastRegionWidget.output.root)
   const rendered = useSnapshot(handle, renderedOf)
-  const [container, setContainer] = useState<HTMLElement | null>(null)
+  const [portal, setPortal] = useState<HTMLElement | null>(null)
   const region = useRef<HTMLElement>(null)
   const regionRef = useMergeRefs([handle.root, region, ref])
 
   useEffect(() => {
     const created = document.createElement('div')
-    setContainer(created)
+    setPortal(created)
 
     return () => created.remove()
   }, [])
 
   useEffect(() => {
-    if (!container || !region.current) return
+    if (!portal || !region.current) return
 
-    return stayOnTop(container, region.current)
-  }, [container])
+    return stayOnTop(portal, region.current, container ?? document.body)
+  }, [portal, container])
 
-  if (!container) return null
+  if (!portal) return null
 
   return createPortal(
     <ToastRegionProvider handle={handle}>
@@ -91,6 +99,6 @@ export const ToastRegion = <Content,>({
         ))}
       </section>
     </ToastRegionProvider>,
-    container,
+    portal,
   )
 }

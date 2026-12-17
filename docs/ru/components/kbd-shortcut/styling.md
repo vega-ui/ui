@@ -21,6 +21,7 @@
 - `background-color: var(--fills-secondary)`, `padding-inline: .35em` и `border-radius: calc(1lh * var(--br-ratio))`
 - `color: var(--label-secondary)` для цвета текста
 - `display: inline-flex` с промежутком `0.2em` и `white-space: nowrap`
+- `direction: ltr`, чтобы клавиши сохраняли порядок в тексте справа налево
 
 ### Дочерние `kbd`
 

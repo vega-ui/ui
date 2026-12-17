@@ -6,6 +6,9 @@ export interface NumberMask {
   readonly min: number
   readonly max: number
   readonly fractionDigits: number
+  readonly minimumFractionDigits: number
+  readonly decimalSeparator: string
+  readonly groupSeparator: string
 }
 
 const THOUSAND = ' '
@@ -13,7 +16,7 @@ const DECIMAL = '.'
 const MINUS = '-'
 const MINUSES = '\\-\\u2013\\u2014\\u30FC\\u2212'
 const PSEUDO_MINUSES = /[–—ー−]/gi
-const PSEUDO_DECIMALS = /[,бю]/gi
+const DECIMAL_KEYS = ['.', ',', 'б', 'ю', 'Б', 'Ю']
 const LEADING_MINUS = new RegExp(`^([${MINUSES}])?(.*)`)
 const NEGATIVE = new RegExp(`^\\D*[${MINUSES}]`)
 const SPACE = /\s/
@@ -46,10 +49,30 @@ const partsOf = (value: string, { fractionDigits }: NumberMask): NumberParts => 
 
 const joined = ({ minus, integer, separator, fraction }: NumberParts) => `${minus}${integer}${fraction ? DECIMAL : separator}${fraction}`
 
-/**
- * Reads the number a masked text shows, `NaN` when it shows none.
- */
-const parseMaskedNumber = (value: string) => {
+const canonicalChar = (char: string, { decimalSeparator, groupSeparator }: NumberMask) => {
+  if (char === decimalSeparator) return DECIMAL
+  if (char === groupSeparator) return THOUSAND
+  if (DECIMAL_KEYS.includes(char)) return DECIMAL
+
+  return char
+}
+
+const canonicalText = (value: string, mask: NumberMask) => Array.from(value, (char) => canonicalChar(char, mask)).join('')
+
+const canonicalField = (field: TextState, mask: NumberMask): TextState => ({ value: canonicalText(field.value, mask), selection: field.selection })
+
+const displayedChar = (char: string, { decimalSeparator, groupSeparator }: NumberMask) => {
+  if (char === DECIMAL) return decimalSeparator
+  if (char === THOUSAND && groupSeparator) return groupSeparator
+
+  return char
+}
+
+const displayedText = (value: string, mask: NumberMask) => Array.from(value, (char) => displayedChar(char, mask)).join('')
+
+const displayedField = (field: TextState, mask: NumberMask): TextState => ({ value: displayedText(field.value, mask), selection: field.selection })
+
+const numberOf = (value: string) => {
   const unmasked = value.replace(/\.(?!\d)/g, '').replace(/[^\d.]/g, '')
   if (!unmasked) return NaN
 
@@ -72,7 +95,7 @@ const calibrated = ({ value, selection: [from, to] }: TextState, expression: Reg
 }
 
 const clamped = (state: TextState, { min, max }: NumberMask): TextState => {
-  const parsed = parseMaskedNumber(state.value)
+  const parsed = numberOf(state.value)
   const limited = parsed > 0 ? Math.min(parsed, max) : Math.max(parsed, min)
   if (!parsed || limited === parsed) return state
 
@@ -91,11 +114,12 @@ const grouped = (state: TextState, mask: NumberMask): TextState => {
   if (deleted > 0 && initialTo && initialTo <= deleted) to -= deleted
 
   const chars = Array.from(integer)
+  const grouping = mask.groupSeparator !== ''
   let result = ''
   for (let index = chars.length - 1; index >= 0; index--) {
     const char = chars[index]
     const leading = index === 0 && char === THOUSAND
-    const atSeparator = !leading && result.length > 0 && (result.length + 1) % 4 === 0
+    const atSeparator = grouping && !leading && result.length > 0 && (result.length + 1) % 4 === 0
     const isSeparator = char === THOUSAND || SPACE.test(char)
 
     if (atSeparator && isSeparator) {
@@ -133,7 +157,7 @@ const emptied = (state: TextState, mask: NumberMask): TextState => {
 const postprocessed = (state: TextState, mask: NumberMask) => emptied(grouped(clamped(state, mask), mask), mask)
 
 const normalizedValue = (value: string, mask: NumberMask) => {
-  const latin = toLatinDigits(value).replace(PSEUDO_MINUSES, MINUS).replace(PSEUDO_DECIMALS, DECIMAL)
+  const latin = toLatinDigits(value).replace(PSEUDO_MINUSES, MINUS)
   if (mask.fractionDigits > 0) return latin
 
   return latin.replace(/\..*$/, '')
@@ -219,36 +243,54 @@ const remove = (initial: TextState, type: string, mask: NumberMask): TextState =
 
 /**
  * Applies an edit of the browser to a number field: digits are grouped by
- * thousands with a no-break space, a comma or another decimal separator
- * becomes a dot, a dash becomes a minus, a second dot is ignored, a number
- * beyond `max`, or below `min` when negative, is replaced by the bound, and
- * deleting a thousands separator only moves the caret. Returns `undefined`
- * for an edit it does not apply, like an undo.
+ * thousands with `groupSeparator`, none when it is `''`, the
+ * `decimalSeparator` starts the fraction, and so do a dot and a comma that
+ * are not the `groupSeparator`, a dash becomes a minus, a second decimal
+ * separator is ignored, a number beyond `max`, or below `min` when negative,
+ * is replaced by the bound, and deleting a group separator only moves the
+ * caret. Returns `undefined` for an edit it does not apply, like an undo.
  */
 export const applyNumberEdit = (field: TextState, edit: TextEdit, mask: NumberMask): TextState | undefined => {
-  if (INSERTS.has(edit.type)) return insert(field, edit.data, mask)
-  if (edit.type.startsWith('delete')) return remove(field, edit.type, mask)
+  const canonical = canonicalField(field, mask)
+  if (INSERTS.has(edit.type)) return displayedField(insert(canonical, canonicalText(edit.data, mask), mask), mask)
+  if (edit.type.startsWith('delete')) return displayedField(remove(canonical, edit.type, mask), mask)
 
   return undefined
 }
 
+const calibratedNumber = (field: TextState, mask: NumberMask) => postprocessed(calibrated(normalizedField(field, mask), expressionOf(mask)), mask)
+
 /**
  * Calibrates a number text the browser already changed, like after a
- * composition or autofill, or a text written from a number.
+ * composition or autofill.
  */
 export const calibrateNumberField = (field: TextState, mask: NumberMask): TextState =>
-  postprocessed(calibrated(normalizedField(field, mask), expressionOf(mask)), mask)
+  displayedField(calibratedNumber(canonicalField(field, mask), mask), mask)
 
 /**
- * Formats a number the way typing it would show it, `''` for `NaN`.
+ * Reads the number a masked text shows, `NaN` when it shows none.
  */
-export const formatMaskedNumber = (value: number, mask: NumberMask) => {
+export const parseMaskedNumber = (value: string, mask: NumberMask) => numberOf(canonicalText(value, mask))
+
+const withMinimumFraction = (value: string, mask: NumberMask) => {
+  const parts = partsOf(value, mask)
+  const fraction = parts.fraction.padEnd(Math.min(mask.minimumFractionDigits, mask.fractionDigits), '0')
+  if (!parts.integer || fraction === parts.fraction) return value
+
+  return joined({ ...parts, fraction })
+}
+
+const formattedNumber = (value: number, mask: NumberMask) => {
   if (Number.isNaN(value)) return ''
 
-  const text = String(value)
-
-  return calibrateNumberField({ value: text, selection: [0, 0] }, mask).value
+  return withMinimumFraction(calibratedNumber({ value: String(value), selection: [0, 0] }, mask).value, mask)
 }
+
+/**
+ * Formats a number the way the field shows it once the focus leaves, `''`
+ * for `NaN`.
+ */
+export const formatMaskedNumber = (value: number, mask: NumberMask) => displayedText(formattedNumber(value, mask), mask)
 
 const withoutLeadingZeros = (value: string, mask: NumberMask) => {
   const parts = partsOf(value, mask)
@@ -261,21 +303,25 @@ const withoutLeadingZeros = (value: string, mask: NumberMask) => {
 const rewritten = (before: string, after: string, mask: NumberMask) => {
   if (after === before) return before
 
-  return calibrateNumberField({ value: after, selection: [0, 0] }, mask).value
+  return calibratedNumber({ value: after, selection: [0, 0] }, mask).value
+}
+
+const blurredCanonical = (value: string, mask: NumberMask) => {
+  const trimmed = rewritten(value, withoutLeadingZeros(value, mask), mask)
+  const padded = rewritten(trimmed, trimmed.replace(/^(\D+)?\./, '$10.'), mask)
+
+  const parsed = numberOf(padded)
+  const bounded = Math.min(Math.max(parsed, mask.min), mask.max)
+  if (Number.isNaN(parsed)) return padded
+  if (parsed === bounded) return withMinimumFraction(padded, mask)
+
+  return formattedNumber(bounded, mask)
 }
 
 /**
  * Applies what a number field does when it loses the focus: drops repeated
- * leading zeros, pads a missing integer part with a zero and clamps the
- * number to `min` and `max`.
+ * leading zeros, pads a missing integer part with a zero, clamps the number
+ * to `min` and `max` and pads the fraction with zeros to
+ * `minimumFractionDigits`.
  */
-export const blurredNumber = (value: string, mask: NumberMask) => {
-  const trimmed = rewritten(value, withoutLeadingZeros(value, mask), mask)
-  const padded = rewritten(trimmed, trimmed.replace(/^(\D+)?\./, '$10.'), mask)
-
-  const parsed = parseMaskedNumber(padded)
-  const bounded = Math.min(Math.max(parsed, mask.min), mask.max)
-  if (Number.isNaN(parsed) || parsed === bounded) return padded
-
-  return formatMaskedNumber(bounded, mask)
-}
+export const blurredNumber = (value: string, mask: NumberMask) => displayedText(blurredCanonical(canonicalText(value, mask), mask), mask)

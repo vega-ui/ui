@@ -20,8 +20,8 @@ const pickedPolish = [{ focus: subtitles }, { press: 'p' }, { press: 'o' }, { pr
 export default [
   {
     keys: ['a'],
-    en: 'Typing a character opens the list with the options the app renders for the new text. No option is active, and the focus stays in the input.',
-    ru: 'Ввод символа открывает список с вариантами, которые приложение рендерит для нового текста. Активного варианта нет, фокус остаётся в поле.',
+    en: 'Typing a character opens the list with the options the app renders for the new text. No option is active unless the app marks one with `autoFocus`, and the focus stays in the input.',
+    ru: 'Ввод символа открывает список с вариантами, которые приложение рендерит для нового текста. Активного варианта нет, если приложение не отметило вариант через `autoFocus`; фокус остаётся в поле.',
     checks: [
       { example, steps: [{ focus: combobox }], press: 'a', before: [closed], expect: [opened, inText, { value: 'a', of: combobox }, { focused: combobox }] },
     ],
@@ -45,8 +45,8 @@ export default [
   },
   {
     keys: ['ArrowDown', 'ArrowUp'],
-    en: 'On a closed list: opens it and makes the first or last option active.',
-    ru: 'На закрытом списке: открывает его и делает активным первый или последний вариант.',
+    en: 'On a closed list: opens it and makes the first or last option active. In a textarea given through `asChild` they move the caret instead, and `Enter` starts a new line.',
+    ru: 'На закрытом списке: открывает его и делает активным первый или последний вариант. В textarea, переданной через `asChild`, они вместо этого двигают каретку, а `Enter` начинает новую строку.',
     checks: [
       { example, steps: [{ focus: combobox }], press: 'ArrowDown', before: [closed], expect: [opened, { active: option('Amsterdam') }, { focused: combobox }] },
       { example, steps: [{ focus: combobox }], press: 'ArrowUp', before: [closed], expect: [opened, { active: option('Vienna') }] },
@@ -56,8 +56,8 @@ export default [
   },
   {
     keys: ['Alt+ArrowDown'],
-    en: 'On a closed list: opens it without an active option. A picked option in the list is scrolled into view and keeps `aria-selected`.',
-    ru: 'На закрытом списке: открывает его без активного варианта. Выбранный вариант в списке прокручивается в видимую область и сохраняет `aria-selected`.',
+    en: 'On a closed list: opens it without an active option, or with the option marked with `autoFocus`. A picked option in the list is scrolled into view and keeps `aria-selected`.',
+    ru: 'На закрытом списке: открывает его без активного варианта или с вариантом, отмеченным через `autoFocus`. Выбранный вариант в списке прокручивается в видимую область и сохраняет `aria-selected`.',
     checks: [
       { example, steps: [{ focus: combobox }], press: 'Alt+ArrowDown', before: [closed], expect: [opened, inText] },
       { example: languages, steps: pickedPolish, press: 'Alt+ArrowDown', before: [{ value: 'Polish', of: subtitles }], expect: [{ attr: 'aria-activedescendant', of: subtitles, is: null }, { attr: 'aria-selected', of: polish, is: 'true' }, { visible: polish }] },
@@ -103,8 +103,8 @@ export default [
   },
   {
     keys: ['Escape'],
-    en: 'Closes the open list and keeps the text; with completion, it puts back the typed text without the completed rest, also on a closed list with `inline`. On a closed list it clears the text and the picked value. With nothing to clear, `Escape` is left to the page, so a dialog around the field closes.',
-    ru: 'Закрывает открытый список, сохраняя текст; с дополнением возвращает набранный текст без дополненного остатка, в том числе на закрытом списке с `inline`. На закрытом списке очищает текст и выбранное значение. Если очищать нечего, `Escape` остаётся странице, и диалог вокруг поля закрывается.',
+    en: 'Closes the open list and keeps the text; with completion, it puts back the typed text without the completed rest, also on a closed list with `inline`. On a closed list it clears the text and the picked value. With nothing to clear, `Escape` is left to the page, so a dialog around the field closes. A list kept open by `open` without `onChangeOpen` cannot close, so `Escape` is left to the page at once.',
+    ru: 'Закрывает открытый список, сохраняя текст; с дополнением возвращает набранный текст без дополненного остатка, в том числе на закрытом списке с `inline`. На закрытом списке очищает текст и выбранное значение. Если очищать нечего, `Escape` остаётся странице, и диалог вокруг поля закрывается. Список, который держит открытым `open` без `onChangeOpen`, закрыться не может, поэтому `Escape` сразу остаётся странице.',
     checks: [
       { example, steps: typed, press: 'Escape', before: [opened], expect: [closed, { value: 'a', of: combobox }, { focused: combobox }] },
       { example: completion, steps: completed, press: 'Escape', before: [{ value: 'California', of: state }], expect: [{ value: 'c', of: state }, { attr: 'aria-expanded', of: state, is: 'false' }] },

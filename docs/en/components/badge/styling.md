@@ -9,7 +9,7 @@
 | Variable | Used By | Purpose |
 | --- | --- | --- |
 | `--badge-size` | `Badge` | Height and minimum width, `1lh` by default: the line height of the text around the badge. The padding and corners follow it. |
-| `--badge-font-size` | `Badge` | Text size; by default the size of the `label` style, 14px, and never larger than the text around the badge. |
+| `--badge-font-size` | `Badge` | Text size; by default the size of the `label` style, 14px, never larger than the text around the badge and at most the line height less `--spacing-3`. |
 | `--badge-background-color` | `Badge` | Background color. |
 | `--badge-border-color` | `Badge` | Outline color. |
 | `--badge-color` | `Badge` | Text color. |
@@ -21,7 +21,7 @@
 
 ## State And Variant Interaction
 
-- The badge inherits the font from the text around it and takes the size of the `label` style, 14px, shrinking to the text around it when that is smaller: 14px next to `body` text, 12px inside `caption`. `--badge-font-size` sets a size of its own, also for every badge of a theme.
+- The badge inherits the font from the text around it and takes the size of the `label` style, 14px, shrinking to the text around it when that is smaller: 14px next to `body` text. On a tight line it also leaves `--spacing-3` of the line height around its text, so inside `caption`, 12px on a 16px line, it is 10px. `--badge-font-size` sets a size of its own, also for every badge of a theme.
 - The badge is as high as the line it sits in, so inside text it does not push the lines apart: 26px in the `body` style of the theme, 24px on a 24px line. It inherits the line height for that, so the text inside follows the line height of its surroundings too.
 - `appearance` changes fill, surface, outline, or ghost treatment.
 - `variant` changes the semantic color family.

@@ -11,7 +11,8 @@ export interface BadgeProps extends DetailedHTMLProps<HTMLAttributes<HTMLSpanEle
    * - 'success': For positive/confirmed status
    * - 'error': For error/negative status
    * - 'warning': For cautionary/in-progress status
-   * - 'info': For neutral/informational status
+   * - 'info': For informational status
+   * - 'neutral': For labels without a status, like tags, counts or plain states
    */
   variant?: BadgeVariant
 

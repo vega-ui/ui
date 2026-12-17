@@ -2,12 +2,13 @@
 
 ## Overview
 
-`ToastRegion` places the toasts: in the top-right corner, or centered at the top on a screen up to 40rem wide, 22rem wide and inset from the edges and the safe area. `Toast` is a compact card on the surface of the floating components, `--surface-floating-base` glass like `Menu` and `Tooltip`, with `--toast-shadow`, with 8px of padding, 16px before the text and corners rounded around an `sm` button; the layout inside it is yours, like a flex row of a title, an action and a dismiss button. The toasts stack as a deck: the front toast in full, the older ones scaled down behind it with only their edges peeking out, until the pointer or the focus on the toasts expands them into a list. They move with springs, follow a swipe and fall back to a fade with reduced motion. `ToastClose` has no look of its own: render your own `Button` inside it with `asChild`.
+`ToastRegion` places the toasts: in the top-right corner, or centered at the top on a screen up to 40rem wide, `--toast-region-width` (22rem) wide and inset from the edges and the safe area. `Toast` is a compact card on the surface of the floating components, `--surface-floating-base` glass like `Menu` and `Tooltip`, with `--toast-shadow`, with 8px of padding, 16px before the text and corners rounded around an `sm` button; the layout inside it is yours, like a flex row of a title, an action and a dismiss button. The toasts stack as a deck: the front toast in full, the older ones scaled down behind it with only their edges peeking out, until the pointer or the focus on the toasts expands them into a list. They move with springs, follow a swipe and fall back to a fade with reduced motion. `ToastClose` has no look of its own: render your own `Button` inside it with `asChild`.
 
 ## Public CSS Variables
 
 | Variable | Used By | Purpose |
 | --- | --- | --- |
+| `--toast-region-width` | `ToastRegion` | Width of the region and its toasts, 22rem by default; never wider than the viewport less `--toast-inset` on both sides. |
 | `--toast-inset` | `ToastRegion` | Distance of the region from the edges of the viewport, at least the safe area; 16px by default. A toast that enters or leaves moves by it too. |
 | `--toast-gap` | `ToastRegion`, `Toast` | Gap between the toasts of the expanded list; 8px by default. |
 | `--toast-peek` | `ToastRegion`, `Toast` | How far each older toast peeks out below the front one in the collapsed deck; 12px by default. |

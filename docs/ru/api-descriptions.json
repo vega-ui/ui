@@ -82,7 +82,8 @@
   "Alert.textStyle": {
     "en": "Text style from the theme for the content of the alert: font size, line height, weight and letter spacing. `AlertIcon` takes its size from it and sits in the middle of its first line, so set the style of the first line, usually the title.",
     "ru": "Стиль текста из темы для содержимого алерта: размер, межстрочный интервал, насыщенность и трекинг. `AlertIcon` берёт от него размер и стоит по центру его первой строки, поэтому задайте стиль первой строки, обычно заголовка."
-  },  "AlertIcon.children": {
+  },
+  "AlertIcon.children": {
     "en": "Icon content. Accepts: icons from `@vega-ui/icons`; custom inline SVG; third-party icon components (e.g. Lucide, Tabler)",
     "ru": "Содержимое иконки. Принимает: иконки из `@vega-ui/icons`; собственный встроенный SVG; компоненты иконок сторонних библиотек (например, Lucide, Tabler)"
   },
@@ -98,7 +99,6 @@
     "en": "Stroke thickness for SVG lines and shapes (in px or pt).",
     "ru": "Толщина обводки линий и фигур SVG (в px или pt)."
   },
-
   "Alert.variant": {
     "en": "Visual style of the alert. Determines background color, border, and icon style. 'success': Indicates a positive or successful action; 'error': Indicates an error or failure; 'warning': Indicates a caution or risk; 'info': Neutral informational message",
     "ru": "Визуальный стиль алерта. Определяет цвет фона, рамку и стиль иконки. 'success': обозначает положительное или успешное действие; 'error': обозначает ошибку или сбой; 'warning': обозначает предупреждение или риск; 'info': нейтральное информационное сообщение"
@@ -176,8 +176,8 @@
     "ru": "Внешний вид бейджа. Определяет стилизацию бейджа (фон, рамка и т. д.)."
   },
   "Badge.variant": {
-    "en": "Semantic color style of the badge. Indicates the meaning or status represented by the badge. 'success': For positive/confirmed status; 'error': For error/negative status; 'warning': For cautionary/in-progress status; 'info': For neutral/informational status",
-    "ru": "Семантический цветовой стиль бейджа. Обозначает смысл или статус, который представляет бейдж. 'success': для положительного/подтверждённого статуса; 'error': для статуса ошибки/отрицательного; 'warning': для предупреждающего статуса/статуса «в процессе»; 'info': для нейтрального/информационного статуса"
+    "en": "Semantic color style of the badge. Indicates the meaning or status represented by the badge. 'success': For positive/confirmed status; 'error': For error/negative status; 'warning': For cautionary/in-progress status; 'info': For informational status; 'neutral': For labels without a status, like tags, counts or plain states",
+    "ru": "Семантический цветовой стиль бейджа. Обозначает смысл или статус, который представляет бейдж. 'success': для положительного/подтверждённого статуса; 'error': для статуса ошибки/отрицательного; 'warning': для предупреждающего статуса/статуса «в процессе»; 'info': для информационного статуса; 'neutral': для меток без статуса — тегов, счётчиков или простых состояний"
   },
   "Breadcrumb.ref": {
     "en": "Ref forwarded to the underlying `<nav>` element.",
@@ -812,8 +812,8 @@
     "ru": "Вызывается при выборе варианта, а с `null` — когда текст правят или очищают."
   },
   "Combobox.open": {
-    "en": "Whether the list is open (controlled). The list is shown only while it has options.",
-    "ru": "Открыт ли список (контролируемо). Список показывается, только пока в нём есть варианты."
+    "en": "Whether the list is open (controlled). The list is shown only while it has options. Without `onChangeOpen` the list cannot close, so `Escape` is left to the page, such as a dialog around the combobox.",
+    "ru": "Открыт ли список (контролируемо). Список показывается, только пока в нём есть варианты. Без `onChangeOpen` список не может закрыться, поэтому `Escape` остаётся странице, например диалогу вокруг combobox."
   },
   "Combobox.readOnly": {
     "en": "If true, the text cannot be changed and the list stays closed, but the input remains focusable.",
@@ -846,6 +846,10 @@
   "ComboboxIcon.strokeWidth": {
     "en": "Stroke thickness for SVG lines and shapes (in px or pt).",
     "ru": "Толщина обводки линий и фигур SVG (в px или pt)."
+  },
+  "ComboboxInput.asChild": {
+    "en": "Renders the child element, such as a `<textarea>` or a `TextArea`, as the input of the combobox, with its role, ARIA attributes and keys. In a textarea the arrows move the caret while the list is closed and `Enter` picks only an active option.",
+    "ru": "Отрисовывает дочерний элемент, например `<textarea>` или `TextArea`, как поле combobox — с его ролью, ARIA-атрибутами и клавишами. В textarea стрелки двигают каретку, пока список закрыт, а `Enter` выбирает только активный вариант."
   },
   "ComboboxInput.ref": {
     "en": "Ref forwarded to the underlying native `<input>` element.",
@@ -1631,6 +1635,10 @@
     "en": "Whether the modal is default open.",
     "ru": "Открыто ли модальное окно по умолчанию."
   },
+  "Dialog.modal": {
+    "en": "Whether the dialog is modal. A non-modal dialog has no backdrop, doesn't move focus into itself or trap it, and leaves the page scrollable and interactive, like a dialog opened with `show()` instead of `showModal()`. Unlike `show()`, it still opens in the top layer, above every stacking context. Close requests such as `Escape` don't apply to a non-modal dialog.",
+    "ru": "Модален ли диалог. У немодального диалога нет подложки, он не переносит в себя фокус и не удерживает его, а страница остаётся прокручиваемой и интерактивной — как диалог, открытый через `show()` вместо `showModal()`. В отличие от `show()`, он всё равно открывается в верхнем слое, поверх любых контекстов наложения. Запросы закрытия, например `Escape`, к немодальному диалогу не применяются."
+  },
   "Dialog.onChangeOpen": {
     "en": "Callback fired when the modal's open state changes. Receives the next boolean state.",
     "ru": "Колбэк, вызываемый при изменении состояния открытия модального окна. Получает следующее состояние в виде boolean."
@@ -1678,6 +1686,10 @@
   "Drawer.defaultOpen": {
     "en": "Controls whether the drawer is default open.",
     "ru": "Определяет, открыта ли выдвижная панель по умолчанию."
+  },
+  "Drawer.modal": {
+    "en": "Whether the drawer is modal. A non-modal drawer has no backdrop, doesn't move focus into itself or trap it, and leaves the page scrollable and interactive, like a dialog opened with `show()` instead of `showModal()`. Close requests such as `Escape` don't apply to a non-modal drawer.",
+    "ru": "Модальна ли выдвижная панель. У немодальной панели нет подложки, она не переносит в себя фокус и не удерживает его, а страница остаётся прокручиваемой и интерактивной — как диалог, открытый через `show()` вместо `showModal()`. Запросы закрытия, например `Escape`, к немодальной панели не применяются."
   },
   "Drawer.onChangeOpen": {
     "en": "Callback fired when the drawer's open state changes. Receives the new state as a boolean.",
@@ -2111,6 +2123,10 @@
     "en": "Ref forwarded to the group element.",
     "ru": "Ref, передаваемый на элемент группы."
   },
+  "ListboxOption.autoFocus": {
+    "en": "Makes this option the active one when the list shows or gets focus without one, like the `autofocus` element of a dialog: the first enabled option with it wins. In a Combobox it replaces an active option that left the list, never one the user moved to, so `Enter` right after typing picks it. The focus stays in the field.",
+    "ru": "Делает этот вариант активным, когда список показывается или получает фокус без активного варианта, как элемент с `autofocus` в диалоге: побеждает первый доступный вариант с этим флагом. В Combobox он заменяет активный вариант, который ушёл из списка, но никогда не тот, к которому перешёл пользователь, поэтому `Enter` сразу после ввода выбирает его. Фокус остаётся в поле."
+  },
   "ListboxOption.children": {
     "en": "The content displayed for this option. Can include text, icons, or complex markup.",
     "ru": "Содержимое, отображаемое для этого варианта. Может включать текст, иконки или сложную разметку."
@@ -2527,6 +2543,10 @@
     "en": "Enables changing the value with the mouse wheel when focused.",
     "ru": "Включает изменение значения колесом мыши, когда поле в фокусе."
   },
+  "NumberField.decimalSeparator": {
+    "en": "Character that separates the fraction. Typing it starts the fraction, and so do a dot and a comma that are not the `groupSeparator`. Use `getNumberSeparators(locale).decimal` from `@vega-ui/i18n` for the separator of a locale.",
+    "ru": "Символ, отделяющий дробную часть. Ввод этого символа начинает дробную часть, как и точка или запятая, если они не `groupSeparator`. Разделитель локали даёт `getNumberSeparators(locale).decimal` из `@vega-ui/i18n`."
+  },
   "NumberField.defaultValue": {
     "en": "Initial value for uncontrolled usage. Defaults to `NaN`, an empty field.",
     "ru": "Начальное значение для неконтролируемого использования. По умолчанию `NaN` — пустое поле."
@@ -2534,6 +2554,10 @@
   "NumberField.disabled": {
     "en": "Disables the entire NumberField.",
     "ru": "Отключает весь NumberField."
+  },
+  "NumberField.groupSeparator": {
+    "en": "Character the field groups thousands with; `''` turns grouping off, for years and IDs. The user never types it: the field inserts it. Use `getNumberSeparators(locale).group` from `@vega-ui/i18n` for the separator of a locale.",
+    "ru": "Символ, которым поле разделяет разряды; `''` отключает группировку — для годов и идентификаторов. Пользователь его не вводит: поле вставляет его само. Разделитель локали даёт `getNumberSeparators(locale).group` из `@vega-ui/i18n`."
   },
   "NumberField.max": {
     "en": "Maximum allowed value for the input.",
@@ -2546,6 +2570,10 @@
   "NumberField.min": {
     "en": "Minimum allowed value for the input. Enforced both via HTML attributes and internal logic.",
     "ru": "Минимально допустимое значение поля. Соблюдается и через HTML-атрибуты, и во внутренней логике."
+  },
+  "NumberField.minimumFractionDigits": {
+    "en": "Minimum number of digits after the decimal separator. When the focus leaves, and when the field writes a number, the fraction is padded with zeros: `12.5` becomes `12.50` with `2`. Typing is not padded.",
+    "ru": "Минимальное количество цифр после десятичного разделителя. Когда фокус уходит и когда поле само записывает число, дробная часть дополняется нулями: `12.5` становится `12.50` при `2`. При вводе нули не добавляются."
   },
   "NumberField.onChangeValue": {
     "en": "Called with the number when it changes, `NaN` when the field is emptied.",
@@ -3243,6 +3271,10 @@
     "en": "The snap point the sheet opens at when uncontrolled, as an index into `snapPoints`. Defaults to the lowest one.",
     "ru": "Точка привязки, в которой открывается шторка в неконтролируемом режиме, — индекс в `snapPoints`. По умолчанию — самая нижняя."
   },
+  "Sheet.modal": {
+    "en": "Whether the sheet is modal. A non-modal sheet has no backdrop, doesn't move focus into itself or trap it, and leaves the page scrollable and interactive, like a dialog opened with `show()` instead of `showModal()`. Close requests such as `Escape` don't apply to a non-modal sheet.",
+    "ru": "Модальна ли шторка. У немодальной шторки нет подложки, она не переносит в себя фокус и не удерживает его, а страница остаётся прокручиваемой и интерактивной — как диалог, открытый через `show()` вместо `showModal()`. Запросы закрытия, например `Escape`, к немодальной шторке не применяются."
+  },
   "Sheet.onChangeActiveSnapPoint": {
     "en": "Callback fired when the active snap point changes: the user moves the sheet to another snap point, or an uncontrolled sheet returns to its default snap point once it closes.",
     "ru": "Колбэк, вызываемый при смене активной точки привязки: пользователь перемещает шторку к другой точке, или неуправляемая шторка после закрытия возвращается в точку по умолчанию."
@@ -3256,8 +3288,8 @@
     "ru": "Управляет тем, открыта ли шторка сейчас (контролируемо)."
   },
   "Sheet.snapPoints": {
-    "en": "The heights the sheet rests at, like the detents of a native sheet: a fraction of the viewport height (`0.5`) or a pixel height (`'200px'`). The sheet fits its content unless `SheetContent` has a CSS height, and a snap point above its height rests at its top. Without snap points the sheet rests fully open.",
-    "ru": "Высоты, на которых останавливается шторка, как детенты нативной шторки: доля высоты области просмотра (`0.5`) или высота в пикселях (`'200px'`). Шторка подстраивается под содержимое, если у `SheetContent` нет CSS-высоты, а точка привязки выше её высоты останавливается на её верхнем краю. Без точек привязки шторка открывается полностью."
+    "en": "The heights the sheet rests at, like the detents of a native sheet: a fraction of the viewport height (`0.5`) or a pixel height (`'200px'`). A pixel height is measured above the bottom safe area, so `'64px'` shows 64px of content on a phone with a home indicator too. The sheet fits its content unless `SheetContent` has a CSS height, and a snap point above its height rests at its top. Without snap points the sheet rests fully open.",
+    "ru": "Высоты, на которых останавливается шторка, как детенты нативной шторки: доля высоты области просмотра (`0.5`) или высота в пикселях (`'200px'`). Высота в пикселях отсчитывается над нижней безопасной зоной, поэтому `'64px'` показывает 64px содержимого и на телефоне с индикатором «Домой». Шторка подстраивается под содержимое, если у `SheetContent` нет CSS-высоты, а точка привязки выше её высоты останавливается на её верхнем краю. Без точек привязки шторка открывается полностью."
   },
   "Sheet.steppedSnapPoints": {
     "en": "Moves at most one snap point per drag, however far or fast the drag is.",
@@ -3566,6 +3598,10 @@
   "ToastRegion.ref": {
     "en": "Ref forwarded to the region element.",
     "ru": "Ref, передаваемый элементу области."
+  },
+  "ToastRegion.container": {
+    "en": "The element the region is rendered into through a portal. While a modal dialog is open, the region moves into it to stay above it.",
+    "ru": "Элемент, в который порталится регион. Пока открыт модальный диалог, регион переносится в него, чтобы оставаться поверх."
   },
   "ToastRegion.swipeDirections": {
     "en": "The directions a swipe closes a toast in. A swipe the other way resists and springs back.",

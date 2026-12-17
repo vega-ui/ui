@@ -8,7 +8,8 @@ import { sheetWidget } from '@vega-ui/widgets/sheet';
 export interface SheetProps {
   /**
    * The heights the sheet rests at, like the detents of a native sheet: a fraction of the viewport height
-   * (`0.5`) or a pixel height (`'200px'`). The sheet fits its content unless `SheetContent`
+   * (`0.5`) or a pixel height (`'200px'`). A pixel height is measured above the bottom safe area, so `'64px'` shows
+   * 64px of content on a phone with a home indicator too. The sheet fits its content unless `SheetContent`
    * has a CSS height, and a snap point above its height rests at its top.
    * Without snap points the sheet rests fully open.
    */
@@ -36,6 +37,15 @@ export interface SheetProps {
    * Moves at most one snap point per drag, however far or fast the drag is.
    */
   steppedSnapPoints?: boolean
+
+  /**
+   * Whether the sheet is modal. A non-modal sheet has no backdrop, doesn't move focus into itself or trap it,
+   * and leaves the page scrollable and interactive, like a dialog opened with `show()` instead of `showModal()`.
+   * Close requests such as `Escape` don't apply to a non-modal sheet.
+   *
+   * @default true
+   */
+  modal?: boolean
 
   /**
    * Controls whether the sheet is initially open (uncontrolled).
@@ -68,6 +78,7 @@ export const Sheet: FC<SheetProps> = ({
   defaultOpen = false,
   defaultSnapPoint,
   steppedSnapPoints = false,
+  modal = true,
   activeSnapPoint: controlledActiveSnapPoint,
   onChangeActiveSnapPoint,
   open: controlledOpen,
@@ -76,6 +87,7 @@ export const Sheet: FC<SheetProps> = ({
   const handle = useWidget(sheetWidget, {
     snapPoints,
     steppedSnapPoints,
+    modal,
     open: controlledOpen,
     defaultOpen,
     onChangeOpen,

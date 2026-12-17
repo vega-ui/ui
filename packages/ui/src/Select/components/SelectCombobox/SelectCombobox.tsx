@@ -5,6 +5,7 @@ import { useOutput } from '../../../internals/widget';
 import style from './style.module.css';
 import { useSelectInternalContext } from '../../contexts';
 import { COMBOBOX, selectWidget } from '@vega-ui/widgets/select';
+import { withAnchorName } from '../../../internals/anchor';
 
 export interface SelectComboboxProps extends HTMLAttributes<HTMLButtonElement> {
   /**
@@ -46,7 +47,7 @@ export const SelectCombobox: FC<SelectComboboxProps> = ({
       data-variant={variant}
       ref={mergedRef}
       className={csx(style.combobox, className)}
-      style={{ anchorName, ..._style }}
+      style={withAnchorName(anchorName, _style)}
       onMouseDown={mergeEventHandlers(_onMouseDown, onMouseDown)}
       {...handle.merge(attrs, props)}
     >

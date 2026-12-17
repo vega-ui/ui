@@ -97,6 +97,14 @@
     --menu-origin-y: bottom;
 }
 
+.content:where([data-side='top'][data-align='start'], [data-side='bottom'][data-align='start']):dir(rtl) {
+    --menu-origin-x: right;
+}
+
+.content:where([data-side='top'][data-align='end'], [data-side='bottom'][data-align='end']):dir(rtl) {
+    --menu-origin-x: left;
+}
+
 .content:where([data-side='inline-end']) {
     position-area: inline-end span-block-end;
     margin-block-start: calc(var(--spacing-3) * -1);

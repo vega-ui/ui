@@ -7,6 +7,7 @@ import { useOutput } from '../../../internals/widget';
 import { useMenuContext } from '../../contexts';
 import { useMenuItem } from '../../hooks';
 import style from '../MenuItem/style.module.css'
+import { withAnchorName } from '../../../internals/anchor'
 
 export interface MenuSubmenuTriggerProps extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'id'> {
   /**
@@ -46,7 +47,7 @@ export const MenuSubmenuTrigger: FC<MenuSubmenuTriggerProps> = ({
       ref={triggerRef}
       data-size={size}
       className={csx(style.item, className)}
-      style={{ anchorName, ..._style }}
+      style={withAnchorName(anchorName, _style)}
       {...handle.listen({ ...attrs, ...triggerAttrs }, { ...props, onClick })}
     />
   )

@@ -42,6 +42,7 @@ A visually hidden native `<select>` with the selection, for forms. It takes the 
 | --- | --- | --- | --- | --- |
 | `value` | `Value` | — | Yes | The value of this option, passed to the change callback when it is selected. |
 | `label` | `string` | — | No | Plain text of this option, used instead of the text of its content for typeahead and as the text a Combobox writes into its input. |
+| `autoFocus` | `boolean` | — | No | Makes this option the active one when the list shows or gets focus without one, like the `autofocus` element of a dialog: the first enabled option with it wins. In a Combobox it replaces an active option that left the list, never one the user moved to, so `Enter` right after typing picks it. The focus stays in the field. |
 | `children` | `ReactNode` | — | No | The content displayed for this option. Can include text, icons, or complex markup. |
 | `ref` | `Ref<HTMLDivElement>` | — | No | Ref forwarded to the root div of the option. |
 | `disabled` | `boolean` | — | No | Disables the entire Option. |

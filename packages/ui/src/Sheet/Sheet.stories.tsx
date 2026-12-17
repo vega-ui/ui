@@ -40,11 +40,13 @@ const meta = {
     children: { control: false },
     snapPoints: { control: 'object' },
     steppedSnapPoints: { control: 'boolean' },
+    modal: { control: 'boolean' },
     ...content.argTypes,
     style: { control: 'object' },
   },
   args: {
     steppedSnapPoints: false,
+    modal: true,
     closedBy: 'any',
   },
 } satisfies Meta<SheetStoryProps>;

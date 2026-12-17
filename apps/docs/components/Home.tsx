@@ -19,7 +19,7 @@ import { localize, type Locale } from '@/lib/i18n';
 import { useDictionary, useLocale } from './LocaleProvider';
 import styles from './Home.module.css';
 
-const SHOWCASE = 'inbox';
+const SHOWCASE = 'ai-chat';
 
 interface HomeProps {
   release: string
@@ -73,7 +73,7 @@ export const Home = ({ release, categories, keyboard, keyboardCount, ai, snippet
             <figcaption className={styles.caption}>
               {t.home.showcase.replace('{name}', t.templates.items[SHOWCASE].title)}
               {' '}
-              <NextLink href={localize(locale, `/templates/${SHOWCASE}/`)} className={styles.captionLink}>
+              <NextLink href={localize(locale, `/templates/${SHOWCASE}/app/`)} className={styles.captionLink}>
                 {t.home.openTemplate}
                 <Icon size='sm'><ChevronRight /></Icon>
               </NextLink>

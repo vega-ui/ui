@@ -5,7 +5,7 @@ import { useOutput } from '../../../internals/widget';
 import { ListboxOption, ListboxOptionProps } from '../../../Listbox';
 import { SelectOptionCopy } from './SelectOptionCopy';
 
-export type SelectOptionProps<Value> = ListboxOptionProps<Value>
+export type SelectOptionProps<Value> = Omit<ListboxOptionProps<Value>, 'autoFocus'>
 
 /** The SelectOption component represents a single selectable item within a Select dropdown, supporting optional selection state, custom content, and ARIA roles for accessibility compliance */
 export const SelectOption = <Value extends string | number>({ children, ...props }: SelectOptionProps<Value>) => {

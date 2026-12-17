@@ -236,7 +236,7 @@ export default function AccountSettingsForm() {
 
 ### Layout/Overlay: vertical settings sections
 
-`orientation='vertical'` puts the list beside the panels and makes ArrowUp and ArrowDown move between the tabs. The panels sit in one wrapper with `flex: 1` that takes the remaining width; `flex: 1` on each `TabsPanel` would let the hidden panels take their share too.
+`orientation='vertical'` puts the list beside the panels and makes ArrowUp and ArrowDown move between the tabs. The panels sit in one wrapper with `flex: 1` that takes the remaining width.
 
 <!-- example: tabs/vertical-settings.tsx -->
 ```tsx

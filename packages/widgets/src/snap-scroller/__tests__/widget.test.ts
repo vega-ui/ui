@@ -167,6 +167,17 @@ describe('Edge Cases', () => {
     expect(snapScroller.actions).toEqual([act.scrollTo(ROOT, { left: 200 })])
   })
 
+  it('stops a scroll that has not left the shown item when a step leads back to it, so the scroll does not report the item it was going to', () => {
+    const snapScroller = shown().send(createInput(SNAP_NEXT))
+
+    snapScroller.send(createInput(SNAP_PREVIOUS))
+    expect(snapScroller.actions).toEqual([act.scrollTo(ROOT, { left: 0 })])
+    expect(snapScroller.state.target).toBe(0)
+
+    snapScroller.send(scroll.move, scrolled(90, 5))
+    expect(snapScroller.actions).toEqual([])
+  })
+
   it('does not scroll to the item it already shows and keeps reporting the scroll of the user', () => {
     const snapScroller = shown()
 

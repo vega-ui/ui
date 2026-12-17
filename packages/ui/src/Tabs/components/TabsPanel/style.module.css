@@ -3,3 +3,15 @@
     outline-offset: 2px;
     border-radius: var(--radius-1);
 }
+
+.panel[hidden='until-found'] {
+    position: absolute;
+    inline-size: 0;
+    block-size: 0;
+    min-inline-size: 0;
+    min-block-size: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    overflow: clip;
+}

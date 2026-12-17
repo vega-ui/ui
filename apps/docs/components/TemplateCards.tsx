@@ -11,7 +11,6 @@ export interface TemplateCardEntry {
   name: string
   title: string
   description: string
-  components?: string[]
 }
 
 export const TemplateCards = ({ templates, headingLevel = 'h2' }: { templates: TemplateCardEntry[], headingLevel?: 'h2' | 'h3' }) => {
@@ -24,10 +23,9 @@ export const TemplateCards = ({ templates, headingLevel = 'h2' }: { templates: T
           <TemplateThumbnail name={template.name} />
           <div className={styles.body}>
             <Heading as={headingLevel} className={styles.title}>
-              <NextLink href={localize(locale, `/templates/${template.name}/`)} className={styles.link}>{template.title}</NextLink>
+              <NextLink href={localize(locale, `/templates/${template.name}/app/`)} className={styles.link}>{template.title}</NextLink>
             </Heading>
             <Text className={styles.description}>{template.description}</Text>
-            {template.components && <Text className={styles.components}>{template.components.join(' · ')}</Text>}
           </div>
         </li>
       ))}

@@ -70,7 +70,36 @@ export interface NumberFieldProps extends Omit<TextFieldProps, 'defaultValue'> {
    * - `maximumFractionDigits={2}` → up to two decimal places
    */
   maximumFractionDigits?: number
-  
+
+  /**
+   * Minimum number of digits after the decimal separator. When the focus
+   * leaves, and when the field writes a number, the fraction is padded with
+   * zeros: `12.5` becomes `12.50` with `2`. Typing is not padded.
+   *
+   * @default 0
+   */
+  minimumFractionDigits?: number
+
+  /**
+   * Character that separates the fraction. Typing it starts the fraction, and
+   * so do a dot and a comma that are not the `groupSeparator`. Use
+   * `getNumberSeparators(locale).decimal` from `@vega-ui/i18n` for the
+   * separator of a locale.
+   *
+   * @default '.'
+   */
+  decimalSeparator?: string
+
+  /**
+   * Character the field groups thousands with; `''` turns grouping off, for
+   * years and IDs. The user never types it: the field inserts it. Use
+   * `getNumberSeparators(locale).group` from `@vega-ui/i18n` for the
+   * separator of a locale.
+   *
+   * @default '\u00a0'
+   */
+  groupSeparator?: string
+
   /**
    * Disables the entire NumberField.
    */
@@ -88,6 +117,9 @@ export const NumberField: FC<NumberFieldProps> = ({
   allowEmpty = true,
   changeOnWheel = true,
   maximumFractionDigits = 2,
+  minimumFractionDigits = 0,
+  decimalSeparator = '.',
+  groupSeparator = '\u00a0',
   children,
   ref,
   value: controlledValue,
@@ -100,6 +132,9 @@ export const NumberField: FC<NumberFieldProps> = ({
     max,
     step,
     maximumFractionDigits,
+    minimumFractionDigits,
+    decimalSeparator,
+    groupSeparator,
     allowEmpty,
     changeOnWheel,
     value: controlledValue,

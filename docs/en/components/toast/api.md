@@ -13,13 +13,14 @@ The toasts start at the queue and `ToastRegion`, which you render once; `Toast` 
 | `limit` | `number` | `3` | No | How many of the newest toasts are shown at once; the older ones wait until a shown one closes. |
 | `placement` | `ToastPlacement` | `'top-end'` | No | Where the toasts appear: `top-start`, `top`, `top-end`, `bottom-start`, `bottom` or `bottom-end`. On a screen up to 40rem wide they are always centered. |
 | `swipeDirections` | `readonly SwipeDirection[]` | `up, or down at the bottom, and toward the nearer side edge, the end edge when centered` | No | The directions a swipe closes a toast in. A swipe the other way resists and springs back. |
+| `container` | `Element \| null` | `document.body` | No | The element the region is rendered into through a portal. While a modal dialog is open, the region moves into it to stay above it. |
 | `children` | `ReactNode` | — | Yes | The template of one toast: rendered once per shown toast, which reads its content with `useToastContext()`. |
 | `ref` | `Ref<HTMLElement>` | — | No | Ref forwarded to the region element. |
 
 Also accepts all HTML attributes.
 <!-- AUTO-GENERATED:PART_API:ToastRegion:end -->
 
-- A `<section role="region" aria-live="polite" aria-relevant="additions text" popover="manual">`, rendered into a container of its own at the end of `<body>` and shown in the top layer before the first toast. Name it with `aria-label`, and pass `aria-live="assertive"` for a region of urgent toasts.
+- A `<section role="region" aria-live="polite" aria-relevant="additions text" popover="manual">`, rendered into a container of its own at the end of `<body>`, or of `container` when given, and shown in the top layer before the first toast. Name it with `aria-label`, and pass `aria-live="assertive"` for a region of urgent toasts.
 - Over an open modal `<dialog>` it moves its container into the topmost one, and back when the dialog closes, so the toasts stay above the dialog and take the pointer and the focus.
 - `data-expanded` is present while the pointer or the focus is on the toasts.
 - `limit` and `swipeDirections` can change at any time; a lower `limit` sends the older shown toasts back to wait.
@@ -102,6 +103,6 @@ To close the toast from the template, use a `ToastClose` or `queue.close(key)` w
 ## Integration Notes
 
 - The queue is not tied to React: an API client, a store or a service worker message handler can call `add()`. Keep the content serializable when you can, and put callbacks, like the action of an Undo, into it only when they make sense for as long as the toast is shown.
-- The region renders into a container of its own, not into the React tree around it, so CSS of a parent does not reach the toasts: style them through the template and the region.
+- The region renders into a container of its own, not into the React tree around it, so CSS of a parent does not reach the toasts: style them through the template and the region. To inherit a theme set on a part of the page, such as a `.dark` wrapper, pass that element as `container`.
 - `ToastRegion` renders nothing on the server and mounts its region after hydration.
 - `@vega-ui/widgets/toast` exports `createToastQueue` and `toastRegionWidget`, the framework-free queue and behavior of the region.

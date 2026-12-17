@@ -1,6 +1,6 @@
 import { act, ComponentProps, FC } from 'react';
 import { renderToString } from 'react-dom/server';
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, describe, expect, it, onTestFinished, vi } from 'vitest';
 import { cleanup, render } from '@testing-library/react';
 import { userEvent } from 'vitest/browser';
 
@@ -96,6 +96,34 @@ describe('Edge Cases', () => {
     await expect.poll(() => tab('Billing').getAttribute('aria-selected')).toBe('true');
     expect(panelOf('Billing').hasAttribute('aria-hidden')).toBe(false);
     expect(panelOf('Account').getAttribute('hidden')).toBe('until-found');
+  });
+
+  it('takes no room for the hidden panels, also when a class pads and lays them out as flex items with a gap', async () => {
+    const panelStyle = document.createElement('style');
+    panelStyle.textContent = '.padded-panel { display: block; position: relative; margin: 4px; padding: 20px; border: 1px solid; }';
+    document.head.append(panelStyle);
+    onTestFinished(() => panelStyle.remove());
+    const result = render(
+      <Tabs defaultValue='account' data-testid='tabs' style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+        <TabsList aria-label='Settings'>
+          <TabsTab value='account'>Account</TabsTab>
+          <TabsTab value='billing'>Billing</TabsTab>
+        </TabsList>
+        <TabsPanel value='account' className='padded-panel'>Account details</TabsPanel>
+        <TabsPanel value='billing' className='padded-panel'>Invoices and the card</TabsPanel>
+      </Tabs>
+    );
+    const roomAbove = (panel: Element) => panel.getBoundingClientRect().top - result.getByRole('tablist').getBoundingClientRect().bottom;
+    const roomBelow = (panel: Element) => result.getByTestId('tabs').getBoundingClientRect().bottom - panel.getBoundingClientRect().bottom;
+    const above = roomAbove(panelOf('Account'));
+
+    expect(roomBelow(panelOf('Account'))).toBeCloseTo(4, 0);
+    expect(panelOf('Billing').getBoundingClientRect().height).toBe(0);
+
+    await userEvent.click(tab('Billing'));
+    expect(roomAbove(panelOf('Billing'))).toBeCloseTo(above, 0);
+    expect(roomBelow(panelOf('Billing'))).toBeCloseTo(4, 0);
+    expect(panelOf('Account').getBoundingClientRect().height).toBe(0);
   });
 
   it('hides a panel the page search revealed again when a controlled parent keeps its tab', async () => {

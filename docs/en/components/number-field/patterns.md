@@ -157,6 +157,60 @@ export default function DiscountPercentage({ locale = 'en-US' }: { locale?: stri
 ```
 <!-- /example -->
 
+## Locale Separators
+
+When to use:
+
+- the app shows numbers the way a locale writes them: `1,234.50` in `en-US`, `1.234,50` in `de-DE`, `1 234,50` in `ru-RU`
+
+Composition notes:
+
+- pass `getNumberSeparators(locale)` from `@vega-ui/i18n` to `decimalSeparator` and `groupSeparator`
+- the user types only digits and a decimal separator: the field inserts the group separators, and a dot or a comma that does not group the digits also starts the fraction
+- `minimumFractionDigits` pads the fraction once the focus leaves, for amounts with cents
+- `groupSeparator=''` turns grouping off, for years and IDs
+- `value` and `onChangeValue` stay numbers in every locale
+
+Trade-offs:
+
+- familiar to the user in any locale
+- `name` on `NumberFieldInput` submits the shown text with its separators, so mirror the number in a hidden input for a form
+
+<!-- example: number-field/locale-separators.tsx -->
+```tsx
+import { Label, NumberField, NumberFieldInput, Text } from '@vega-ui/react';
+import { getNumberSeparators } from '@vega-ui/i18n';
+import { useId, useState } from 'react';
+
+export const locales = ['en-US', 'de-DE', 'ru-RU', 'de-CH'];
+
+export default function LocaleSeparators({ locale = 'en-US' }: { locale?: string }) {
+  const id = useId();
+  const { decimal, group } = getNumberSeparators(locale);
+  const [amount, setAmount] = useState(1234.5);
+
+  return (
+    <div style={{ display: 'grid', gap: 'var(--spacing-3)', width: '100%', maxWidth: 240 }}>
+      <Label htmlFor={id}>Invoice amount</Label>
+      <NumberField
+        min={0}
+        minimumFractionDigits={2}
+        decimalSeparator={decimal}
+        groupSeparator={group}
+        value={amount}
+        onChangeValue={setAmount}
+      >
+        <NumberFieldInput id={id} aria-describedby={`${id}-value`} />
+      </NumberField>
+      <Text id={`${id}-value`} textStyle='body-sm' style={{ color: 'var(--label-secondary)', fontVariantNumeric: 'tabular-nums' }}>
+        Value: {Number.isNaN(amount) ? 'empty' : amount}
+      </Text>
+    </div>
+  );
+}
+```
+<!-- /example -->
+
 ## Form-Friendly Numeric Row
 
 When to use:

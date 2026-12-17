@@ -221,3 +221,30 @@ export default function BlockingStepSheet() {
 }
 ```
 <!-- /example -->
+
+## Persistent Non-Modal Panel
+
+When to use:
+
+- A panel stays on screen next to the page, like a mobile tab bar or a map's results panel, and expands when the user drags it up.
+
+Composition notes:
+
+- Set `modal={false}` on `Sheet`: there is no backdrop, focus stays where it is, and the page behind stays scrollable and interactive.
+- Open it with `defaultOpen` and put `closedBy='none'` on `SheetContent`, so a swipe down settles at the lowest snap point instead of closing it.
+- Use the lowest snap point for the collapsed bar and the higher ones for the expanded states. A pixel snap point is the height of the bar above the bottom safe area, so `'72px'` stays 72px of bar above the home indicator of a phone.
+- `Escape` and other close requests don't apply to a non-modal sheet; close it from your own state or a `SheetClose` if it needs closing.
+
+Trade-offs:
+
+- The page stays usable while the panel is open.
+- No focus containment: keyboard users reach the panel in the normal tab order, so place it sensibly in the DOM through `container`.
+
+```tsx
+<Sheet modal={false} defaultOpen snapPoints={['72px', 0.5, 1]}>
+  <SheetContent closedBy='none' aria-label='Navigation'>
+    <SheetHandle aria-label='Resize panel' />
+    <nav>…</nav>
+  </SheetContent>
+</Sheet>
+```

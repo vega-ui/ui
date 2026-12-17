@@ -9,6 +9,7 @@ import { ChevronDownIcon } from '@vega-ui/icons';
 import { ComboboxIcon, ComboboxInput, ComboboxListbox, ComboboxTrigger } from '../components';
 import { ListboxGroup, ListboxOption } from '../../Listbox';
 import { TextField } from '../../TextField';
+import { Dialog, DialogContent } from '../../Dialog';
 
 afterEach(cleanup);
 
@@ -20,7 +21,7 @@ const fruits = [
 
 const manyFruits = Array.from({ length: 12 }, (_, index) => ({ value: `apple-${index}`, label: `Apple ${index}` }));
 
-const ComboboxTest: FC<ComboboxProps & { onText?(text: string): void, options?: typeof fruits }> = ({ onText, options = fruits, ...props }) => {
+const ComboboxTest: FC<ComboboxProps & { onText?(text: string): void, options?: typeof fruits, focusFirst?: boolean }> = ({ onText, options = fruits, focusFirst = false, ...props }) => {
   const [text, setText] = useState('');
   const [query, setQuery] = useState('');
   const matches = options.filter((fruit) => fruit.label.toLowerCase().startsWith(query.toLowerCase()));
@@ -41,7 +42,55 @@ const ComboboxTest: FC<ComboboxProps & { onText?(text: string): void, options?: 
         <ComboboxTrigger square aria-label='Show fruits'><ComboboxIcon><ChevronDownIcon /></ComboboxIcon></ComboboxTrigger>
       </TextField>
       <ComboboxListbox aria-label='Fruits'>
-        {matches.map((fruit) => <ListboxOption key={fruit.value} value={fruit.value}>{fruit.label}</ListboxOption>)}
+        {matches.map((fruit, index) => <ListboxOption key={fruit.value} value={fruit.value} autoFocus={focusFirst && index === 0}>{fruit.label}</ListboxOption>)}
+      </ComboboxListbox>
+    </Combobox>
+  );
+};
+
+const commands = [
+  { value: 'heading', label: 'Heading' },
+  { value: 'quote', label: 'Quote' },
+];
+
+const keepOwnText = (element: HTMLTextAreaElement | null) => {
+  if (!element) return;
+
+  const keepText = (event: InputEvent) => {
+    if (!event.isTrusted) event.preventDefault();
+  };
+  element.addEventListener('beforeinput', keepText);
+
+  return () => element.removeEventListener('beforeinput', keepText);
+};
+
+const CommandsTest: FC<{ onChangeValue?(value: string | null): void }> = ({ onChangeValue }) => {
+  const [text, setText] = useState('');
+  const [open, setOpen] = useState(false);
+
+  return (
+    <Combobox
+      autocomplete='none'
+      value={null}
+      open={open}
+      onChangeOpen={(next) => {
+        if (!next) setOpen(false);
+      }}
+      onChangeValue={onChangeValue}
+    >
+      <ComboboxInput
+        asChild
+        aria-label='Message'
+        value={text}
+        onChange={(event) => {
+          setText(event.target.value);
+          setOpen(event.target.value.endsWith('/'));
+        }}
+      >
+        <textarea ref={keepOwnText} />
+      </ComboboxInput>
+      <ComboboxListbox aria-label='Commands'>
+        {commands.map((command) => <ListboxOption key={command.value} value={command.value}>{command.label}</ListboxOption>)}
       </ComboboxListbox>
     </Combobox>
   );
@@ -151,6 +200,137 @@ describe('Combobox', () => {
       expect(r.getAllByRole('option')).toHaveLength(2);
     });
 
+    it('drives a textarea through asChild: the app opens the list, ArrowDown and Enter pick and leave the text to the app', async () => {
+      const onChangeValue = vi.fn();
+      const r = render(<CommandsTest onChangeValue={onChangeValue} />);
+      const message = r.getByRole('combobox', { name: 'Message' }) as HTMLTextAreaElement;
+
+      await userEvent.click(message);
+      await userEvent.keyboard('Hi /');
+      await expect.element(getListbox(r)).toBeVisible();
+      await expect.element(message).toHaveAttribute('aria-expanded', 'true');
+
+      await userEvent.keyboard('{ArrowDown}');
+      await expect.element(message).toHaveAttribute('aria-activedescendant', getOption(r, 'Heading').id);
+
+      await userEvent.keyboard('{Enter}');
+      expect(onChangeValue).toHaveBeenCalledExactlyOnceWith('heading');
+      await expect.element(getListbox(r)).not.toBeVisible();
+      await expect.element(message).toHaveValue('Hi /');
+
+      await userEvent.keyboard(' /');
+      await expect.element(getListbox(r)).toBeVisible();
+      await userEvent.keyboard('{ArrowDown}{Enter}');
+      expect(onChangeValue).toHaveBeenLastCalledWith('heading');
+      expect(onChangeValue).toHaveBeenCalledTimes(2);
+      await expect.element(message).toHaveValue('Hi / /');
+    });
+
+    it('closes the list of a textarea on Escape and keeps the text on the next one', async () => {
+      const onChangeValue = vi.fn();
+      const r = render(<CommandsTest onChangeValue={onChangeValue} />);
+      const message = r.getByRole('combobox', { name: 'Message' }) as HTMLTextAreaElement;
+
+      await userEvent.click(message);
+      await userEvent.keyboard('Hi /');
+      await expect.element(getListbox(r)).toBeVisible();
+
+      await userEvent.keyboard('{Escape}');
+      await expect.element(getListbox(r)).not.toBeVisible();
+
+      await userEvent.keyboard('{Escape}');
+      await expect.element(message).toHaveValue('Hi /');
+      expect(onChangeValue).not.toHaveBeenCalled();
+    });
+
+    it('offers every text write as a cancelable beforeinput: completion, Escape and pick', async () => {
+      const edits: string[] = [];
+      const r = render(<ComboboxTest autocomplete='both' />);
+      getInput(r).addEventListener('beforeinput', (event) => {
+        if (!event.isTrusted) edits.push(`${event.inputType}:${event.data}:${event.cancelable}`);
+      });
+
+      await typeInto(r, 'ap');
+      await expect.element(getInput(r)).toHaveValue('Apple');
+      await userEvent.keyboard('{Escape}');
+      await expect.element(getInput(r)).toHaveValue('Ap');
+      await userEvent.keyboard('{Escape}');
+      await expect.element(getInput(r)).toHaveValue('');
+      await userEvent.keyboard('{ArrowDown}{Enter}');
+      await expect.element(getInput(r)).toHaveValue('Apple');
+
+      expect(edits).toEqual([
+        'insertReplacementText:Apple:true',
+        'insertReplacementText:Apple:true',
+        'deleteContentBackward:null:true',
+        'deleteContentBackward:null:true',
+        'insertReplacementText:Apple:true',
+      ]);
+    });
+
+    it('keeps the text when the page cancels the write of a pick, and still reports the value and closes the list', async () => {
+      const onChangeValue = vi.fn();
+      const r = render(<ComboboxTest onChangeValue={onChangeValue} />);
+      getInput(r).addEventListener('beforeinput', (event) => {
+        if (event.inputType === 'insertReplacementText') event.preventDefault();
+      });
+
+      await typeInto(r, 'ap');
+      await userEvent.keyboard('{ArrowDown}{Enter}');
+
+      expect(onChangeValue).toHaveBeenCalledExactlyOnceWith('apple');
+      await expect.element(getListbox(r)).not.toBeVisible();
+      await expect.element(getInput(r)).toHaveValue('ap');
+    });
+
+    it('leaves Enter and the arrows to a textarea while the list is closed', async () => {
+      const onChangeValue = vi.fn();
+      const r = render(<CommandsTest onChangeValue={onChangeValue} />);
+      const message = r.getByRole('combobox', { name: 'Message' }) as HTMLTextAreaElement;
+
+      await userEvent.click(message);
+      await userEvent.keyboard('one{Enter}two');
+      await expect.element(message).toHaveValue('one\ntwo');
+
+      await userEvent.keyboard('{ArrowUp}');
+      expect(message.selectionStart).toBeLessThanOrEqual(3);
+
+      await userEvent.keyboard('{ArrowDown}');
+      expect(message.selectionStart).toBeGreaterThan(3);
+      await expect.element(message).toHaveAttribute('aria-expanded', 'false');
+      expect(onChangeValue).not.toHaveBeenCalled();
+    });
+
+    it('makes the autoFocus option active when the list shows, so Enter picks it, and keeps the focus in the input', async () => {
+      const onChangeValue = vi.fn();
+      const r = render(<ComboboxTest focusFirst onChangeValue={onChangeValue} />);
+
+      await typeInto(r, 'ap');
+      await expect.element(getInput(r)).toHaveAttribute('aria-activedescendant', getOption(r, 'Apple').id);
+      expect(document.activeElement).toBe(getInput(r));
+      expect(getOption(r, 'Apple').hasAttribute('autofocus')).toBe(false);
+
+      await userEvent.keyboard('{Enter}');
+      expect(onChangeValue).toHaveBeenCalledExactlyOnceWith('apple');
+      await expect.element(getInput(r)).toHaveValue('Apple');
+    });
+
+    it('keeps the option the user moved to while typing, and marks the new first match once it is filtered out', async () => {
+      const r = render(<ComboboxTest focusFirst />);
+
+      await typeInto(r, 'a');
+      await expect.element(getInput(r)).toHaveAttribute('aria-activedescendant', getOption(r, 'Apple').id);
+
+      await userEvent.keyboard('{ArrowDown}');
+      await expect.element(getInput(r)).toHaveAttribute('aria-activedescendant', getOption(r, 'Apricot').id);
+
+      await userEvent.keyboard('p');
+      await expect.element(getInput(r)).toHaveAttribute('aria-activedescendant', getOption(r, 'Apricot').id);
+
+      await userEvent.keyboard('p');
+      await expect.element(getInput(r)).toHaveAttribute('aria-activedescendant', getOption(r, 'Apple').id);
+    });
+
     it('opens and closes the list from the trigger and keeps the focus in the input', async () => {
       const r = render(<ComboboxTest />);
       const trigger = r.getByRole('button', { name: 'Show fruits' });
@@ -253,6 +433,39 @@ describe('Combobox', () => {
 
       await userEvent.keyboard('{Backspace}');
       await expect.element(getListbox(r)).toBeVisible();
+    });
+
+    it('leaves Escape to the dialog around a list the parent keeps open', async () => {
+      const r = render(
+        <Dialog defaultOpen>
+          <DialogContent aria-label='Search' data-testid='dialog'>
+            <ComboboxTest open />
+          </DialogContent>
+        </Dialog>
+      );
+
+      await typeInto(r, 'ap');
+      await expect.element(getListbox(r)).toBeVisible();
+
+      await userEvent.keyboard('{Escape}');
+      await expect.element(r.getByTestId('dialog')).not.toHaveAttribute('data-status', 'open');
+    });
+
+    it('closes only the list on the first Escape inside a dialog', async () => {
+      const r = render(
+        <Dialog defaultOpen>
+          <DialogContent aria-label='Search' data-testid='dialog'>
+            <ComboboxTest />
+          </DialogContent>
+        </Dialog>
+      );
+
+      await typeInto(r, 'ap');
+      await expect.element(getListbox(r)).toBeVisible();
+
+      await userEvent.keyboard('{Escape}');
+      await expect.element(getListbox(r)).not.toBeVisible();
+      await expect.element(r.getByTestId('dialog')).toHaveAttribute('data-status', 'open');
     });
 
     it('lets Enter submit the form when no option is active', async () => {

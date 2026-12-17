@@ -287,6 +287,26 @@ describe('Collapsible', () => {
       expect(content.getBoundingClientRect().height).toBeLessThan(300);
     });
 
+    it.each([
+      ['flex', { display: 'flex', flexDirection: 'column' }],
+      ['grid', { display: 'grid', gridTemplateRows: 'auto' }],
+    ] as const)('takes the height of its content as a %s item of a container shorter than its items', async (_layout, layout) => {
+      const r = render(
+        <div style={{ ...layout, height: 100 }}>
+          <CollapsibleTest>
+            <CollapsibleTrigger data-testid='trigger'>Toggle</CollapsibleTrigger>
+            <CollapsibleContent data-testid='content'><div style={{ height: 300 }} /></CollapsibleContent>
+          </CollapsibleTest>
+        </div>
+      );
+      const content = getContent(r);
+
+      await userEvent.click(getTrigger(r));
+
+      await expect.element(content).toHaveAttribute('data-open');
+      await expect.poll(() => content.getBoundingClientRect().height).toBe(300);
+    });
+
     it('reverses from the current height when toggled mid-animation', async () => {
       playMotion();
       const r = render(

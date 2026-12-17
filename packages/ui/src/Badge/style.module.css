@@ -19,7 +19,7 @@
 
     background-color: var(--badge-background-color);
     color: var(--badge-color);
-    font-size: var(--badge-font-size, min(var(--text-label-font-size), 1em));
+    font-size: var(--badge-font-size, min(var(--text-label-font-size), 1em, calc(1lh - var(--spacing-3))));
 
     block-size: var(--badge-size);
     min-inline-size: var(--badge-size);
@@ -97,6 +97,30 @@
     --badge-color: var(--color-red-accent-700);
     --badge-background-color: var(--color-red-accent-0);
     --badge-border-color: var(--color-red-accent-700);
+}
+
+/* Neutral variant */
+
+.badge:where([data-variant='neutral'][data-appearance='ghost']) {
+    --badge-color: var(--label-secondary);
+    --badge-background-color: var(--fills-tertiary);
+}
+
+.badge:where([data-variant='neutral'][data-appearance='outline']) {
+    --badge-color: var(--label-secondary);
+    --badge-background-color: transparent;
+    --badge-border-color: var(--color-gray-accent-500);
+}
+
+.badge:where([data-variant='neutral'][data-appearance='fill']) {
+    --badge-color: var(--color-white);
+    --badge-background-color: var(--color-gray-accent-500);
+}
+
+.badge:where([data-variant='neutral'][data-appearance='surface']) {
+    --badge-color: var(--color-gray-accent-700);
+    --badge-background-color: var(--color-gray-accent-0);
+    --badge-border-color: var(--color-gray-accent-700);
 }
 
 /* Warning variant */

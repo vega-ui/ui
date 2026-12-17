@@ -11,6 +11,7 @@
 | `open` | `boolean` | — | No | Whether the modal is currently open. When provided, the modal becomes a controlled component. |
 | `defaultOpen` | `boolean` | `false` | No | Whether the modal is default open. |
 | `onChangeOpen` | `(state: boolean) => void` | — | No | Callback fired when the modal's open state changes. Receives the next boolean state. |
+| `modal` | `boolean` | `true` | No | Whether the dialog is modal. A non-modal dialog has no backdrop, doesn't move focus into itself or trap it, and leaves the page scrollable and interactive, like a dialog opened with `show()` instead of `showModal()`. Unlike `show()`, it still opens in the top layer, above every stacking context. Close requests such as `Escape` don't apply to a non-modal dialog. |
 | `children` | `ReactNode \| ReactNode[]` | — | No | The content rendered inside the dialog. Can include headings, text, actions, and nested components. |
 <!-- AUTO-GENERATED:ROOT_API:end -->
 

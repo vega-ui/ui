@@ -35,6 +35,7 @@
     "docs:keyboard": "node --experimental-strip-types scripts/generate-doc-keyboard.mts",
     "docs:keyboard:check": "node --experimental-strip-types scripts/generate-doc-keyboard.mts --check",
     "docs:keyboard:verify": "node --experimental-strip-types scripts/verify-doc-keyboard.mts",
+    "docs:screenshots": "pnpm --filter @vega-ui/docs screenshots",
     "docs:examples:check": "node --experimental-strip-types scripts/sync-doc-examples.mts --check && tsc -p docs/tsconfig.json",
     "ci:version": "changeset version",
     "ci:publish": "changeset publish",

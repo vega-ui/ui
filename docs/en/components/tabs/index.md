@@ -155,5 +155,4 @@ export default function Recipe() {
 
 - Forgetting `aria-label` or `aria-labelledby` on `TabsList`.
 - Using tabs to switch between pages: links that change the URL are navigation, not tabs.
-- Putting padding, a border or a margin on `TabsPanel` itself: hidden panels keep their box, so the spacing shows up for every hidden panel.
 - Using `TabsTab` to pick a value for a form; use [SegmentedControl](../segmented-control/) or [Radio](../radio/) for that.

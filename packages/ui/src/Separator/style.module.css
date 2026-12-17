@@ -6,17 +6,12 @@
 }
 
 .separator {
-    width: 100%;
+    align-self: stretch;
     height: 1px;
     background: var(--color-gray-accent-200);
 }
 
-.separator:where([data-orientation='horizontal']) {
-    height: 1px;
-    width: 100%;
-}
-
 .separator:where([data-orientation='vertical']) {
-    height: 100%;
+    height: auto;
     width: 1px;
 }

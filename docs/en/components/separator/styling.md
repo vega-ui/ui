@@ -18,15 +18,15 @@ The root starts as a full-width horizontal line and switches dimensions based on
 
 ## State And Variant Interaction
 
-- `horizontal` uses `width: 100%` and `height: 1px`
-- `vertical` uses `width: 1px` and `height: 100%`
+- `horizontal` is `1px` high and fills the line like a native `<hr>`, so margins shorten it instead of pushing it out of its container
+- `vertical` is `1px` wide and stretches to the height of its flex or grid row with `align-self: stretch`; an explicit `height` makes it shorter
 - there are no component-local state variants
 
 ## Examples
 
 ### Inset list divider
 
-The line color is overridden with `background` and the `--separator-non-opaque` token, and `width: 'auto'` with `marginInlineStart` makes the line start after the avatar, like a native list. The dividers are decorative, so they are hidden with `aria-hidden`.
+The line color is overridden with `background` and the `--separator-non-opaque` token, and `marginInlineStart` makes the line start after the avatar, like a native list. The dividers are decorative, so they are hidden with `aria-hidden`.
 
 <!-- example: separator/subtle-horizontal-divider.tsx -->
 ```tsx
@@ -43,7 +43,7 @@ export default function SubtleHorizontalDivider() {
           {index > 0 && (
             <Separator
               aria-hidden
-              style={{ width: 'auto', marginInlineStart: 'var(--spacing-24)', background: 'var(--separator-non-opaque)' }}
+              style={{ marginInlineStart: 'var(--spacing-24)', background: 'var(--separator-non-opaque)' }}
             />
           )}
           <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--spacing-6)', paddingBlock: 'var(--spacing-5)' }}>

@@ -1,0 +1,5045 @@
+.cloudConsole,
+.cloudConsoleLayer {
+  --health-healthy: var(--color-green-accent-500);
+  --health-warning: var(--color-amber-accent-500);
+  --health-critical: var(--color-red-accent-500);
+  --health-draining: var(--color-purple-accent-500);
+  --health-offline: var(--color-gray-accent-400);
+  --health-healthy-text: var(--color-green-accent-700);
+  --health-warning-text: var(--color-amber-accent-700);
+  --health-critical-text: var(--color-red-accent-700);
+  --health-draining-text: var(--color-purple-accent-700);
+  --health-offline-text: var(--label-secondary);
+}
+
+.cloudConsole {
+  --sidebar-expanded: 212px;
+  --sidebar-collapsed: 64px;
+  --sidebar-inset: var(--spacing-8);
+  --sidebar-row: 44px;
+  --sidebar-heading: 28px;
+  --sidebar-gap: 2px;
+  --sidebar-width-duration: 553ms;
+  --sidebar-width-easing: linear(0, 0.027 2.7%, 0.093 5.4%, 0.184 8.1%, 0.288 10.8%, 0.394 13.6%, 0.499 16.3%, 0.596 19.0%, 0.683 21.7%, 0.760 24.4%, 0.825 27.1%, 0.879 29.8%, 0.922 32.5%, 0.956 35.3%, 0.982 38.0%, 1.001 40.7%, 1.014 43.4%, 1.023 46.1%, 1.027 48.8%, 1.029 51.5%, 1.029 54.2%, 1.028 57.0%, 1.025 59.7%, 1.022 62.4%, 1.019 65.1%, 1.016 67.8%, 1.013 70.5%, 1.010 73.2%, 1.008 75.9%, 1.006 78.7%, 1.004 81.4%, 1.003 84.1%, 1.002 86.8%, 1.001 89.5%, 1);
+  --sidebar-label-duration: 519ms;
+  --sidebar-label-easing: linear(0, 0.027 2.7%, 0.094 5.4%, 0.185 8.1%, 0.288 10.8%, 0.395 13.5%, 0.498 16.2%, 0.595 18.9%, 0.682 21.6%, 0.758 24.3%, 0.823 26.9%, 0.876 29.6%, 0.919 32.3%, 0.953 35.0%, 0.979 37.7%, 0.998 40.4%, 1.011 43.1%, 1.020 45.8%, 1.025 48.5%, 1.027 51.2%, 1.027 53.9%, 1.026 56.6%, 1.024 59.3%, 1.021 62.0%, 1.018 64.7%, 1.016 67.4%, 1.013 70.1%, 1.010 72.8%, 1.008 75.5%, 1.006 78.2%, 1.004 80.8%, 1.003 83.5%, 1.002 86.2%, 1.001 88.9%, 1);
+  --sidebar-toggle-duration: 654ms;
+  --sidebar-toggle-easing: linear(0, 0.044 2.8%, 0.150 5.5%, 0.289 8.3%, 0.439 11.0%, 0.585 13.8%, 0.716 16.5%, 0.827 19.3%, 0.915 22.0%, 0.981 24.8%, 1.027 27.5%, 1.056 30.3%, 1.070 33.0%, 1.075 35.8%, 1.072 38.5%, 1.064 41.3%, 1.053 44.0%, 1.042 46.8%, 1.031 49.5%, 1.022 52.3%, 1.013 55.0%, 1.007 57.8%, 1.002 60.5%, 0.998 63.3%, 0.996 66.0%, 0.995 68.8%, 0.994 71.5%, 0.995 74.3%, 0.995 77.0%, 0.996 79.8%, 0.997 82.5%, 0.998 85.3%, 0.998 88.0%, 0.999 90.8%, 1);
+  --sidebar-highlight-duration: 561ms;
+  --sidebar-highlight-easing: linear(0, 0.041 2.8%, 0.138 5.5%, 0.265 8.3%, 0.401 11.0%, 0.533 13.8%, 0.653 16.6%, 0.756 19.3%, 0.841 22.1%, 0.907 24.8%, 0.957 27.6%, 0.992 30.4%, 1.016 33.1%, 1.030 35.9%, 1.036 38.6%, 1.038 41.4%, 1.036 44.2%, 1.033 46.9%, 1.028 49.7%, 1.023 52.4%, 1.018 55.2%, 1.013 58.0%, 1.009 60.7%, 1.006 63.5%, 1.003 66.3%, 1.002 69.0%, 1);
+
+  block-size: 100%;
+  container-type: inline-size;
+  overflow: hidden;
+  background: var(--background-color);
+  color: var(--label-primary);
+}
+
+:is(.cloudConsole, .cloudConsoleLayer) [data-health='healthy'] {
+  --health: var(--health-healthy);
+  --hue: var(--color-green-500);
+  --health-text: var(--health-healthy-text);
+}
+
+:is(.cloudConsole, .cloudConsoleLayer) [data-health='warning'] {
+  --health: var(--health-warning);
+  --hue: var(--color-amber-500);
+  --health-text: var(--health-warning-text);
+}
+
+:is(.cloudConsole, .cloudConsoleLayer) [data-health='critical'] {
+  --health: var(--health-critical);
+  --hue: var(--color-red-500);
+  --health-text: var(--health-critical-text);
+}
+
+:is(.cloudConsole, .cloudConsoleLayer) [data-health='draining'] {
+  --health: var(--health-draining);
+  --hue: var(--color-purple-500);
+  --health-text: var(--health-draining-text);
+}
+
+:is(.cloudConsole, .cloudConsoleLayer) [data-hue='primary'] {
+  --hue: var(--color-primary-500);
+}
+
+:is(.cloudConsole, .cloudConsoleLayer) [data-hue='red'] {
+  --hue: var(--color-red-500);
+}
+
+:is(.cloudConsole, .cloudConsoleLayer) [data-hue='green'] {
+  --hue: var(--color-green-500);
+}
+
+:is(.cloudConsole, .cloudConsoleLayer) [data-hue='amber'] {
+  --hue: var(--color-amber-500);
+}
+
+:is(.cloudConsole, .cloudConsoleLayer) [data-hue='purple'] {
+  --hue: var(--color-purple-500);
+}
+
+:is(.cloudConsole, .cloudConsoleLayer) [data-health='offline'] {
+  --health: var(--health-offline);
+  --hue: var(--color-gray-500);
+  --health-text: var(--health-offline-text);
+}
+
+.cloudConsoleMarker {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  inline-size: 24px;
+  block-size: 24px;
+  border-radius: 50%;
+  background: var(--fills-tertiary);
+  color: var(--label-secondary);
+}
+
+.cloudConsoleMarker:is([data-health]:not([data-health='offline']), [data-hue]) {
+  background: oklch(from var(--hue) l calc(c + 0.03) h / 0.10);
+  color: var(--hue);
+}
+
+.cloudConsoleTypeMarker {
+  inline-size: 32px;
+  block-size: 32px;
+}
+
+.cloudConsoleShell {
+  display: grid;
+  grid-template-columns: calc(var(--sidebar-expanded) + var(--sidebar-inset)) minmax(0, 1fr);
+  block-size: 100%;
+  min-block-size: 0;
+  transition: grid-template-columns var(--sidebar-width-duration) var(--sidebar-width-easing);
+}
+
+.cloudConsoleShell[data-sidebar='collapsed'] {
+  grid-template-columns: calc(var(--sidebar-collapsed) + var(--sidebar-inset)) minmax(0, 1fr);
+}
+
+.cloudConsoleMuted {
+  color: var(--label-secondary);
+}
+
+.cloudConsoleNumeric {
+  font-variant-numeric: tabular-nums;
+}
+
+.cloudConsoleNoWrap {
+  white-space: nowrap;
+}
+
+.cloudConsoleShrink {
+  min-inline-size: 0;
+}
+
+.cloudConsoleStack {
+  display: grid;
+  gap: var(--spacing-1);
+  align-content: start;
+}
+
+.cloudConsoleTruncate {
+  display: block;
+  min-inline-size: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cloudConsoleClamp {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow-wrap: anywhere;
+}
+
+.cloudConsoleBreak {
+  overflow-wrap: anywhere;
+}
+
+.cloudConsoleDirectional:dir(rtl) {
+  transform: scaleX(-1);
+}
+
+.cloudConsoleEnd {
+  text-align: end;
+}
+
+.cloudConsoleWide {
+  inline-size: 100%;
+}
+
+.cloudConsoleActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--spacing-4);
+}
+
+.cloudConsoleField {
+  display: grid;
+  gap: var(--spacing-3);
+  align-content: start;
+  min-inline-size: 0;
+}
+
+.cloudConsoleRow {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-4);
+  min-inline-size: 0;
+}
+
+.cloudConsoleSpread {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-6);
+  min-inline-size: 0;
+}
+
+:is(.cloudConsole, .cloudConsoleLayer) :is(.cloudConsoleCard, .cloudConsoleGroupedSection, .cloudConsolePanel, .cloudConsoleTableScroll, .cloudConsoleStats, .cloudConsoleTopologySide, .cloudConsoleZone, .cloudConsoleGridFrame, .cloudConsoleLogFrame, .cloudConsolePool) {
+  --card-background-color: var(--fills-quaternary);
+  --card-border-color: transparent;
+
+  border: 0;
+  border-radius: var(--radius-5);
+  background: var(--fills-quaternary);
+}
+
+:is(.cloudConsole, .cloudConsoleLayer) .cloudConsoleCard {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-8);
+  padding: var(--spacing-8);
+  min-inline-size: 0;
+}
+
+.cloudConsoleCardHeader {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--spacing-6);
+}
+
+.cloudConsolePageHeader {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--spacing-6) var(--spacing-12);
+}
+
+.cloudConsoleAlert {
+  align-items: center;
+}
+
+.cloudConsoleAlert > div {
+  flex: 1;
+  min-inline-size: 0;
+}
+
+.cloudConsoleAlertAction {
+  flex-shrink: 0;
+}
+
+.cloudConsoleEmpty {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: var(--spacing-3);
+  padding: var(--spacing-20) var(--spacing-12);
+  text-align: center;
+}
+
+.cloudConsoleEmptyText {
+  max-inline-size: 360px;
+}
+
+.cloudConsoleEmptyAction {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--spacing-4);
+  margin-block-start: var(--spacing-5);
+}
+
+.cloudConsoleEmptyIcon {
+  display: grid;
+  place-items: center;
+  inline-size: 40px;
+  block-size: 40px;
+  margin-block-end: var(--spacing-3);
+  border-radius: 50%;
+  background: var(--fills-tertiary);
+  color: var(--label-secondary);
+}
+
+.cloudConsoleStatus {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-3);
+  min-inline-size: 0;
+  max-inline-size: 100%;
+}
+
+.cloudConsoleDot {
+  flex-shrink: 0;
+  inline-size: 8px;
+  block-size: 8px;
+  border-radius: 50%;
+  background: var(--health, var(--health-offline));
+}
+
+.cloudConsoleSidebar {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-10);
+  min-block-size: 0;
+  margin-block: var(--sidebar-inset);
+  margin-inline-start: var(--sidebar-inset);
+  padding: 10px;
+  overflow: hidden;
+  border-radius: var(--radius-6);
+  background: var(--surface-secondary);
+  box-shadow: var(--surface-shadow);
+}
+
+.cloudConsoleLogo {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  inline-size: 28px;
+  block-size: 28px;
+  border-radius: var(--radius-2);
+  background: var(--color-primary-500);
+  color: var(--color-white);
+}
+
+.cloudConsoleNav {
+  display: grid;
+  gap: var(--spacing-1);
+}
+
+.cloudConsoleNavItem {
+  justify-content: flex-start;
+  gap: var(--spacing-5);
+  inline-size: 100%;
+}
+
+.cloudConsoleNavItem[aria-current='page'] {
+  --button-color: var(--label-primary);
+
+  font-weight: 600;
+}
+
+.cloudConsoleNavItem:not([aria-current='page']) {
+  --button-color: var(--label-secondary);
+}
+
+.cloudConsoleNavLabel {
+  min-inline-size: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cloudConsoleSidebarCardAction {
+  justify-self: start;
+  margin-block-start: var(--spacing-3);
+}
+
+.cloudConsoleLayer.cloudConsoleTabSheet {
+  --sheet-padding-inline: var(--spacing-4);
+
+  gap: var(--spacing-8);
+  padding-block-start: var(--spacing-10);
+}
+
+.cloudConsoleTabs {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.cloudConsoleTab {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-1);
+  min-inline-size: 0;
+  min-block-size: 48px;
+  padding: var(--spacing-2) var(--spacing-1);
+  border: 0;
+  border-radius: var(--radius-4);
+  background: none;
+  color: var(--label-secondary);
+  font: inherit;
+  font-size: var(--text-caption-font-size);
+  line-height: var(--text-caption-line-height);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.cloudConsoleTab[aria-current='page'] {
+  color: var(--color-primary-500);
+  font-weight: 500;
+}
+
+.cloudConsoleTab:focus-visible {
+  outline: 2px solid var(--focus-color);
+  outline-offset: -2px;
+}
+
+.cloudConsoleTabIcon {
+  position: relative;
+  display: grid;
+}
+
+.cloudConsoleTabIcon .cloudConsoleBellBadge {
+  inset-block-start: -6px;
+  inset-inline-end: -10px;
+}
+
+.cloudConsoleTabLabel {
+  max-inline-size: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cloudConsoleTabSheetMore {
+  display: grid;
+  gap: var(--spacing-8);
+  padding-inline: var(--spacing-4);
+}
+
+.cloudConsoleSheetAccount {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-5);
+  min-inline-size: 0;
+}
+
+.cloudConsoleFrame {
+  display: flex;
+  flex-direction: column;
+  min-inline-size: 0;
+  min-block-size: 0;
+}
+
+.cloudConsoleHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-8);
+  flex-shrink: 0;
+  block-size: 52px;
+  box-sizing: border-box;
+  padding-inline: var(--spacing-12) var(--spacing-8);
+  border-block-end: 1px solid var(--separator-opaque);
+}
+
+.cloudConsoleTrail {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-3);
+  min-inline-size: 0;
+}
+
+.cloudConsoleBack {
+  display: none;
+}
+
+.cloudConsoleBreadcrumb {
+  min-inline-size: 0;
+}
+
+.cloudConsoleBreadcrumb ol {
+  flex-wrap: nowrap;
+}
+
+.cloudConsoleCrumbCurrent {
+  min-inline-size: 0;
+}
+
+.cloudConsoleCrumb {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.cloudConsoleHeaderTools {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-4);
+  flex-shrink: 0;
+}
+
+.cloudConsoleScope {
+  inline-size: 132px;
+}
+
+.cloudConsoleOptionSplit {
+  justify-content: space-between;
+  gap: var(--spacing-6);
+}
+
+.cloudConsoleOptionHint {
+  color: var(--label-secondary);
+}
+
+.cloudConsoleConnection {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-3);
+  block-size: var(--control-sm-size);
+  padding-inline: var(--spacing-5);
+  border: 0;
+  border-radius: calc(var(--control-sm-size) * var(--br-ratio));
+  background: var(--fills-tertiary);
+  color: var(--label-primary);
+  font: inherit;
+  cursor: default;
+}
+
+.cloudConsoleConnection:focus-visible {
+  outline: 2px solid var(--focus-color);
+  outline-offset: 2px;
+}
+
+.cloudConsoleConnectionDot {
+  position: relative;
+  inline-size: 8px;
+  block-size: 8px;
+  border-radius: 50%;
+  background: var(--health-offline);
+}
+
+.cloudConsoleConnection[data-connection='live'] .cloudConsoleConnectionDot {
+  background: var(--health-healthy);
+}
+
+.cloudConsoleConnection[data-connection='live'] .cloudConsoleConnectionDot::after {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: var(--health-healthy);
+  content: '';
+  animation: cloudConsolePing 2s ease-out infinite;
+}
+
+.cloudConsoleConnection[data-connection='offline'] {
+  background: var(--fills-tertiary);
+}
+
+.cloudConsoleConnection[data-connection='reconnecting'] {
+  --hue: var(--color-amber-500);
+
+  background: oklch(from var(--hue) l calc(c + 0.03) h / 0.10);
+}
+
+.cloudConsoleConnection[data-connection='reconnecting'] .cloudConsoleConnectionSpinner {
+  --spinner-color: var(--hue);
+}
+
+.cloudConsoleConnectionSpinner {
+  --spinner-color: currentColor;
+}
+
+@keyframes cloudConsolePing {
+  0% {
+    opacity: 0.6;
+    transform: scale(1);
+  }
+
+  80%,
+  100% {
+    opacity: 0;
+    transform: scale(2.6);
+  }
+}
+
+.cloudConsoleSearch {
+  --button-background-color: var(--fills-tertiary);
+  --button-background-color-hover: var(--fills-tertiary-hover);
+  --button-background-color-active: var(--fills-tertiary-hover);
+  gap: var(--spacing-4);
+  min-inline-size: 168px;
+  justify-content: flex-start;
+  color: var(--label-secondary);
+}
+
+.cloudConsoleSearchKeys {
+  margin-inline-start: auto;
+}
+
+.cloudConsoleSearchLabel {
+  color: var(--label-secondary);
+}
+
+.cloudConsoleBell {
+  position: relative;
+}
+
+.cloudConsoleBellBadge {
+  position: absolute;
+  inset-block-start: 2px;
+  inset-inline-end: 2px;
+  display: grid;
+  place-items: center;
+  min-inline-size: 14px;
+  block-size: 14px;
+  padding-inline: 3px;
+  box-sizing: border-box;
+  border-radius: 7px;
+  background: var(--health-critical);
+  color: var(--color-white);
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.cloudConsoleNotifications {
+  inline-size: 340px;
+  max-block-size: 440px;
+  padding: var(--spacing-6) var(--spacing-4);
+  overflow-y: auto;
+  box-sizing: border-box;
+}
+
+.cloudConsoleNotificationsHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-6);
+  padding: 0 var(--spacing-4) var(--spacing-4);
+}
+
+.cloudConsoleNotificationsEmpty {
+  display: block;
+  padding: var(--spacing-6) var(--spacing-4);
+}
+
+.cloudConsoleNotificationList {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cloudConsoleNotification {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: var(--spacing-5);
+  inline-size: 100%;
+  padding: var(--spacing-4);
+  border: 0;
+  border-radius: var(--radius-3);
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+.cloudConsoleNotification:hover {
+  background: var(--fills-quaternary);
+}
+
+.cloudConsoleNotification:focus-visible {
+  outline: 2px solid var(--focus-color);
+  outline-offset: -2px;
+}
+
+.cloudConsoleNotification:not([data-unread]) .cloudConsoleDot {
+  opacity: 0.35;
+}
+
+.cloudConsoleAccount {
+  border-radius: 50%;
+}
+
+.cloudConsoleAccountMenu {
+  min-inline-size: 220px;
+}
+
+.cloudConsoleAccountHeader {
+  display: grid;
+  padding: var(--spacing-3) var(--spacing-6);
+}
+
+.cloudConsoleMain {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-block-size: 0;
+}
+
+.cloudConsolePage {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-12);
+  flex: 1;
+  min-block-size: 0;
+  padding: var(--spacing-12);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.cloudConsoleFieldIcon {
+  flex-shrink: 0;
+  margin-inline-start: var(--spacing-5);
+  color: var(--label-secondary);
+}
+
+.cloudConsoleDialog.cloudConsolePalette {
+  inline-size: min(580px, calc(100vw - 32px));
+  margin-block-start: 12vh;
+  padding: var(--spacing-10);
+}
+
+.cloudConsolePaletteHeader {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-8);
+  margin-block-end: var(--spacing-8);
+}
+
+.cloudConsolePaletteHints {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-6);
+  margin-inline-start: auto;
+  color: var(--label-secondary);
+}
+
+.cloudConsolePaletteHints > span {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-2);
+}
+
+.cloudConsolePaletteList {
+  min-inline-size: anchor-size(width);
+  max-block-size: 360px;
+}
+
+.cloudConsoleCommand {
+  gap: var(--spacing-5);
+}
+
+.cloudConsoleCommandLabel {
+  flex: 1;
+}
+
+.cloudConsoleCommandKeys {
+  margin-inline-start: auto;
+}
+
+.cloudConsoleCommandGroup {
+  display: block;
+  padding: var(--spacing-3) var(--spacing-5) var(--spacing-1);
+  color: var(--label-secondary);
+}
+
+.cloudConsolePaletteEmpty {
+  display: block;
+  margin-block-start: var(--spacing-6);
+  color: var(--label-secondary);
+  overflow-wrap: anywhere;
+}
+
+.cloudConsoleDialog {
+  inline-size: min(480px, calc(100vw - 32px));
+  box-sizing: border-box;
+}
+
+.cloudConsoleDialog.cloudConsoleDialogWide {
+  inline-size: min(600px, calc(100vw - 32px));
+}
+
+.cloudConsoleDialogSheet {
+  gap: var(--spacing-6);
+}
+
+.cloudConsoleDialogHeader {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--spacing-8);
+  margin-block-end: var(--spacing-8);
+}
+
+.cloudConsoleDialogBody {
+  display: grid;
+  gap: var(--spacing-10);
+}
+
+.cloudConsoleDialogFooter {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--spacing-4);
+  margin-block-start: var(--spacing-12);
+}
+
+.cloudConsoleShortcuts {
+  display: grid;
+  gap: var(--spacing-1);
+  margin: 0 0 var(--spacing-8);
+}
+
+.cloudConsoleShortcut {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-8);
+  padding-block: var(--spacing-3);
+  border-block-end: 1px solid var(--separator-non-opaque);
+}
+
+.cloudConsoleShortcut dd {
+  margin: 0;
+}
+
+.cloudConsoleToast {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-4);
+}
+
+.cloudConsoleToastIcon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  block-size: var(--spacing-16);
+}
+
+.cloudConsoleToastIcon[data-tone='success'] {
+  color: var(--health-healthy);
+}
+
+.cloudConsoleToastIcon[data-tone='error'] {
+  color: var(--health-critical);
+}
+
+.cloudConsoleToastIcon[data-tone='info'] {
+  color: var(--color-primary-500);
+}
+
+.cloudConsoleToastText {
+  display: grid;
+  flex: 1;
+  min-inline-size: 0;
+  padding-block: var(--spacing-2);
+  overflow-wrap: anywhere;
+}
+
+.cloudConsoleUsage {
+  display: grid;
+  grid-template-columns: minmax(40px, 1fr) 36px;
+  align-items: center;
+  gap: var(--spacing-4);
+  min-inline-size: 0;
+}
+
+.cloudConsoleUsageValue {
+  font-size: var(--text-caption-font-size);
+  line-height: var(--text-caption-line-height);
+  color: var(--label-secondary);
+  text-align: end;
+}
+
+.cloudConsoleSpark {
+  --area-color: var(--spark-color, var(--color-primary-500));
+  --area-strength: 0.6;
+
+  display: block;
+  inline-size: 100%;
+  block-size: 56px;
+  overflow: hidden;
+}
+
+.cloudConsoleSparkSlide {
+  animation: cloudConsoleSlide 1s linear;
+}
+
+.cloudConsoleSparkLine {
+  fill: none;
+  stroke: var(--spark-color, var(--color-primary-500));
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+}
+
+.cloudConsoleAreaTop {
+  stop-color: var(--area-color);
+  stop-opacity: calc(var(--area-opacity) * var(--area-strength, 1));
+}
+
+.cloudConsoleAreaBottom {
+  stop-color: var(--area-color);
+  stop-opacity: 0;
+}
+
+:is(.cloudConsole, .cloudConsoleLayer) {
+  --area-opacity: 0.18;
+}
+
+.dark :is(.cloudConsole, .cloudConsoleLayer) {
+  --area-opacity: 0.28;
+}
+
+.cloudConsoleSpark [data-series='1'] .cloudConsoleSparkLine {
+  stroke: var(--color-purple-accent-500);
+}
+
+@keyframes cloudConsoleSlide {
+  from {
+    transform: translateX(1px);
+  }
+
+  to {
+    transform: none;
+  }
+}
+
+.cloudConsoleGauge {
+  display: block;
+  inline-size: 88px;
+  block-size: auto;
+  overflow: visible;
+}
+
+.cloudConsoleGaugeTrack,
+.cloudConsoleGaugeValue {
+  fill: none;
+  stroke-width: 8;
+  stroke-linecap: round;
+}
+
+.cloudConsoleGaugeTrack {
+  stroke: var(--fills-secondary);
+}
+
+.cloudConsoleGaugeValue {
+  stroke: var(--health);
+  stroke-dasharray: 100 100;
+  transition: stroke-dashoffset 0.9s cubic-bezier(0.25, 1, 0.5, 1), stroke 0.4s ease;
+}
+
+[data-stale] .cloudConsoleLiveValue,
+[data-stale] .cloudConsoleSpark,
+[data-stale] .cloudConsoleGauge {
+  opacity: 0.45;
+  transition: opacity 0.3s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cloudConsoleSparkSlide,
+  .cloudConsoleConnection[data-connection='live'] .cloudConsoleConnectionDot::after {
+    animation: none;
+  }
+
+  .cloudConsoleGaugeValue {
+    transition: none;
+  }
+}
+
+@container (max-width: 999px) {
+  .cloudConsoleHeader {
+    padding-inline: var(--spacing-8) var(--spacing-6);
+  }
+
+  .cloudConsolePage {
+    padding: var(--spacing-8);
+  }
+
+  .cloudConsoleSearch {
+    min-inline-size: 0;
+    inline-size: var(--control-sm-size);
+    justify-content: center;
+    padding: 0;
+  }
+
+  .cloudConsoleSearchKeys,
+  .cloudConsoleSearchLabel,
+  .cloudConsoleConnectionTime {
+    display: none;
+  }
+}
+
+@container (max-width: 480px) {
+  .cloudConsoleShell[data-sidebar] {
+    grid-template-columns: minmax(0, 1fr);
+    transition: none;
+  }
+
+  .cloudConsoleFrame {
+    padding-block-end: calc(92px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .cloudConsoleNotices {
+    inset-block-end: calc(92px + var(--spacing-6) + env(safe-area-inset-bottom, 0px));
+  }
+
+  .cloudConsoleHeader {
+    block-size: 48px;
+    padding-inline: var(--spacing-6);
+  }
+
+  .cloudConsoleHideMobile,
+  .cloudConsoleCrumbParent {
+    display: none;
+  }
+
+  .cloudConsoleBack {
+    display: inline-flex;
+    flex-shrink: 0;
+    max-inline-size: 60%;
+    padding-inline: 0 var(--spacing-2);
+  }
+
+  .cloudConsoleConnection {
+    padding-inline: var(--spacing-4);
+  }
+
+  .cloudConsolePage {
+    gap: var(--spacing-10);
+    padding: var(--spacing-8);
+  }
+}
+
+.cloudConsoleOverview {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--spacing-8);
+}
+
+.cloudConsoleMetrics {
+  display: grid;
+  grid-column: 1 / -1;
+  gap: var(--spacing-8);
+}
+
+.cloudConsoleMetrics {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.cloudConsoleKpiValue {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cloudConsoleWrap {
+  flex-wrap: wrap;
+}
+
+.cloudConsoleLegend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-2) var(--spacing-6);
+}
+
+.cloudConsoleLegendItem {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-2);
+  color: var(--label-secondary);
+}
+
+.cloudConsoleMeterSkeleton {
+  display: block;
+  inline-size: 100%;
+  block-size: 6px;
+}
+
+.cloudConsoleSparkSkeleton {
+  display: block;
+  inline-size: 100%;
+  block-size: 56px;
+}
+
+.cloudConsoleDotSkeleton {
+  display: block;
+  inline-size: 8px;
+  block-size: 8px;
+  --skeleton-radius: 50%;
+}
+
+.cloudConsoleEvents,
+.cloudConsoleRegions {
+  grid-column: span 6;
+}
+
+.cloudConsoleCardEmpty {
+  display: block;
+  padding-block: var(--spacing-8);
+}
+
+.cloudConsoleEventList {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cloudConsoleEvent {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--spacing-5);
+  min-block-size: 32px;
+  border-block-end: 1px solid var(--separator-non-opaque);
+  animation: cloudConsoleEventIn 0.5s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.cloudConsoleEvent:last-child {
+  border-block-end: 0;
+}
+
+.cloudConsoleEventCluster {
+  font-weight: 500;
+}
+
+@keyframes cloudConsoleEventIn {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+
+.cloudConsoleRegionList {
+  display: grid;
+  gap: var(--spacing-8);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cloudConsoleRegion {
+  display: grid;
+  gap: var(--spacing-3);
+}
+
+.cloudConsoleRegions {
+  container-type: inline-size;
+}
+
+.cloudConsoleRegionsMap,
+.cloudConsoleGroupedSection .cloudConsoleMap {
+  background: none;
+}
+
+.cloudConsoleRegionsMapSkeleton {
+  display: block;
+  aspect-ratio: 120 / 46;
+  --skeleton-radius: var(--radius-5);
+}
+
+.cloudConsoleRegionSpare {
+  position: absolute;
+  inline-size: 6px;
+  block-size: 6px;
+  border-radius: 50%;
+  background: var(--label-tertiary);
+  opacity: 0.5;
+  translate: -50% -50%;
+}
+
+.cloudConsoleRegionPin {
+  --hue: var(--health-healthy);
+
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-3);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--label-primary);
+  font: inherit;
+  translate: -7px -50%;
+  cursor: pointer;
+  animation: cloudConsolePinIn 0.4s cubic-bezier(0.25, 1, 0.5, 1) backwards;
+  animation-delay: calc(var(--index) * 40ms);
+}
+
+.cloudConsoleRegionPin[data-health='warning'] {
+  --hue: var(--health-warning);
+}
+
+.cloudConsoleRegionPin[data-health='critical'] {
+  --hue: var(--health-critical);
+}
+
+.cloudConsoleRegionPin[data-health='draining'] {
+  --hue: var(--health-draining);
+}
+
+.cloudConsoleRegionPin[data-health='offline'] {
+  --hue: var(--health-offline);
+}
+
+.cloudConsoleRegionPin[data-side='left'] {
+  flex-direction: row-reverse;
+  translate: calc(-100% + 7px) -50%;
+}
+
+.cloudConsoleRegionPin:focus-visible {
+  outline: none;
+}
+
+.cloudConsoleRegionPin:focus-visible .cloudConsoleRegionPinDot {
+  outline: 2px solid var(--focus-color);
+  outline-offset: 6px;
+}
+
+.cloudConsoleRegionPinDot {
+  position: relative;
+  flex-shrink: 0;
+  inline-size: 14px;
+  block-size: 14px;
+  border-radius: 50%;
+  background: var(--hue);
+  box-shadow: 0 0 0 5px oklch(from var(--hue) l calc(c + 0.03) h / 0.1);
+  transition: background-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.cloudConsoleRegionZone {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-start: 50%;
+  inline-size: 4px;
+  block-size: 4px;
+  margin: -2px;
+  border-radius: 50%;
+  background: var(--hue);
+  opacity: 0.7;
+  transform: rotate(var(--angle)) translateY(-14px);
+}
+
+.cloudConsoleRegionPinLabel {
+  padding: var(--spacing-1) var(--spacing-3);
+  border-radius: var(--radius-2);
+  background: var(--surface-primary);
+  font-size: var(--text-caption-font-size);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+
+.cloudConsoleRegionPinShort {
+  display: none;
+}
+
+.cloudConsoleRegionsStart {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: var(--color-primary-500);
+  font-size: var(--text-label-sm-font-size);
+  text-decoration: none;
+}
+
+.cloudConsoleRegionTip {
+  display: grid;
+  gap: var(--spacing-3);
+  max-inline-size: 320px;
+}
+
+.cloudConsoleRegionTipList {
+  display: grid;
+  gap: var(--spacing-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cloudConsoleRegionTipList > li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--spacing-3);
+}
+
+@container (max-width: 420px) {
+  .cloudConsoleRegionPinFull {
+    display: none;
+  }
+
+  .cloudConsoleRegionPinShort {
+    display: inline;
+  }
+}
+
+.cloudConsoleOnboarding {
+  gap: var(--spacing-12);
+}
+
+.cloudConsoleOnboardingSteps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--spacing-8);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cloudConsoleOnboardingStep {
+  display: grid;
+  gap: var(--spacing-2);
+  align-content: start;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cloudConsoleEvent {
+    animation: none;
+  }
+}
+
+@container (max-width: 999px) {
+
+  .cloudConsoleMetrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .cloudConsoleMetrics > :last-child {
+    grid-column: 1 / -1;
+  }
+
+  .cloudConsoleEvents,
+  .cloudConsoleRegions {
+    grid-column: 1 / -1;
+  }
+}
+
+@container (max-width: 480px) {
+  .cloudConsoleMetrics,
+  .cloudConsoleOnboardingSteps {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.cloudConsoleVisuallyHidden {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.cloudConsoleDanger {
+  --button-background-color: var(--color-red-accent-500);
+  --button-background-color-hover: var(--color-red-accent-600);
+  --button-background-color-active: var(--color-red-accent-700);
+}
+
+:is(.cloudConsole, .cloudConsoleLayer) .cloudConsoleDangerText,
+.cloudConsoleDangerText {
+  --button-color: var(--color-error);
+  --button-color-hover: var(--color-error);
+
+  color: var(--color-error);
+}
+
+.cloudConsoleToolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--spacing-4);
+}
+
+.cloudConsoleTypeNav {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-6);
+  min-inline-size: 0;
+}
+
+.cloudConsoleToolbarSearch {
+  flex: 1 1 220px;
+  min-inline-size: 0;
+}
+
+.cloudConsoleToolbarSearch input::-webkit-search-cancel-button {
+  appearance: none;
+}
+
+.cloudConsoleFilterSelect {
+  inline-size: 180px;
+}
+
+.cloudConsolePanel {
+  display: grid;
+  flex: 1;
+  place-content: center;
+}
+
+.cloudConsoleTableScroll {
+  flex-shrink: 0;
+  overflow-x: auto;
+}
+
+.cloudConsoleTableScroll:focus-visible {
+  outline: 2px solid var(--focus-color);
+  outline-offset: 2px;
+}
+
+.cloudConsoleTable {
+  inline-size: 100%;
+  border-collapse: collapse;
+  font-size: var(--text-body-sm-font-size);
+  line-height: var(--text-body-sm-line-height);
+}
+
+.cloudConsoleTable th,
+.cloudConsoleTable td {
+  padding: var(--spacing-4) var(--spacing-6);
+  vertical-align: middle;
+  border-block-end: 1px solid var(--separator-non-opaque);
+}
+
+.cloudConsoleTable tbody tr:last-child td {
+  border-block-end: 0;
+}
+
+.cloudConsoleTable th {
+  color: var(--label-secondary);
+  font-weight: 500;
+  text-align: start;
+  white-space: nowrap;
+}
+
+.cloudConsoleTable th:first-child,
+.cloudConsoleTable td:first-child {
+  padding-inline-start: var(--spacing-8);
+}
+
+.cloudConsoleTable th:last-child,
+.cloudConsoleTable td:last-child {
+  padding-inline-end: var(--spacing-6);
+}
+
+.cloudConsoleTable .cloudConsoleEnd {
+  text-align: end;
+}
+
+.cloudConsoleSortButton {
+  gap: var(--spacing-2);
+  margin-inline: calc(var(--spacing-5) * -1);
+  color: var(--label-secondary);
+  font-weight: 500;
+}
+
+.cloudConsoleEnd .cloudConsoleSortButton {
+  margin-inline: auto calc(var(--spacing-5) * -1);
+}
+
+.cloudConsoleSortButton:not([data-sorted]) svg {
+  opacity: 0.4;
+}
+
+.cloudConsoleMenuColumn {
+  inline-size: var(--control-sm-size);
+}
+
+.cloudConsoleNameColumn {
+  inline-size: 30%;
+  min-inline-size: 140px;
+  max-inline-size: 0;
+}
+
+.cloudConsoleRowLink {
+  max-inline-size: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--label-primary);
+  font: inherit;
+  font-weight: 500;
+  text-align: start;
+  cursor: pointer;
+}
+
+.cloudConsoleRowLink:hover {
+  color: var(--color-primary-500);
+}
+
+.cloudConsoleRowLink:focus-visible {
+  border-radius: var(--radius-1);
+  outline: 2px solid var(--focus-color);
+  outline-offset: 2px;
+}
+
+.cloudConsoleUpdateDot {
+  inline-size: 6px;
+  block-size: 6px;
+  border-radius: 50%;
+  background: var(--color-primary-500);
+}
+
+.cloudConsolePager {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-6);
+}
+
+.cloudConsoleDeleteList {
+  display: grid;
+  gap: var(--spacing-2);
+  margin: 0;
+  padding: var(--spacing-6) var(--spacing-8);
+  border-radius: var(--radius-4);
+  background: var(--fills-quaternary);
+  list-style: none;
+}
+
+.cloudConsoleSuccessIcon {
+  color: var(--health-healthy);
+}
+
+@container (max-width: 999px) {
+  .cloudConsoleHideTablet {
+    display: none;
+  }
+}
+
+@container (max-width: 480px) {
+  .cloudConsoleFilterSelect {
+    inline-size: 100%;
+  }
+
+  .cloudConsoleToolbar > * {
+    flex: 1 1 100%;
+  }
+}
+
+@property --load {
+  syntax: '<number>';
+  inherits: false;
+  initial-value: 0;
+}
+
+.cloudConsoleMono {
+  font-family: var(--code-font-family);
+}
+
+.cloudConsoleWarnText {
+  color: var(--health-warning-text);
+}
+
+.cloudConsoleCenter {
+  text-align: center;
+}
+
+.cloudConsoleGrow {
+  flex: 1;
+  min-inline-size: 0;
+}
+
+.cloudConsoleNoShrink {
+  flex-shrink: 0;
+}
+
+.cloudConsoleSelfStart {
+  justify-self: start;
+}
+
+.cloudConsoleInline {
+  display: flex;
+  gap: var(--spacing-4);
+}
+
+.cloudConsoleEndActions {
+  justify-content: flex-end;
+}
+
+.cloudConsoleFieldSkeleton {
+  inline-size: 100%;
+  block-size: var(--control-sm-size);
+  border-radius: var(--radius-4);
+}
+
+.cloudConsoleMark {
+  border-radius: 2px;
+  background: color-mix(in oklch, var(--color-amber-accent-500) 32%, transparent);
+  color: inherit;
+}
+
+@keyframes cloudConsoleSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.cloudConsoleSpin {
+  animation: cloudConsoleSpin 0.9s linear infinite;
+}
+
+.cloudConsoleClusterFill {
+  overflow: hidden;
+}
+
+.cloudConsoleClusterHeader {
+  display: grid;
+  gap: var(--spacing-10);
+}
+
+.cloudConsoleMeta {
+  gap: var(--spacing-3) var(--spacing-6);
+}
+
+.cloudConsoleSwitcher {
+  min-inline-size: 220px;
+  max-inline-size: 320px;
+}
+
+.cloudConsoleMenuHeading {
+  display: block;
+  padding: var(--spacing-3) var(--spacing-5) var(--spacing-1);
+  color: var(--label-secondary);
+}
+
+.cloudConsoleStats {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  margin: 0;
+}
+
+.cloudConsoleStat {
+  display: grid;
+  gap: var(--spacing-1);
+  min-inline-size: 0;
+  padding: var(--spacing-6) var(--spacing-8);
+}
+
+.cloudConsoleStat + .cloudConsoleStat {
+  border-inline-start: 1px solid var(--separator-non-opaque);
+}
+
+.cloudConsoleStat dd {
+  margin: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cloudConsoleClusterTabs {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-8);
+  min-block-size: 0;
+}
+
+.cloudConsoleClusterFill .cloudConsoleClusterTabs {
+  flex: 1;
+}
+
+.cloudConsoleTabsScroll {
+  flex-shrink: 0;
+  margin-inline: calc(var(--spacing-2) * -1);
+  padding: var(--spacing-2);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.cloudConsoleTabPanel {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-block-size: 0;
+}
+
+.cloudConsoleTabBody {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--spacing-8);
+  min-block-size: 0;
+}
+
+.cloudConsoleTopology {
+  display: grid;
+  grid-template-columns: 200px minmax(0, 1fr);
+  gap: var(--spacing-10);
+  align-items: start;
+}
+
+.cloudConsoleTopologySide {
+  position: sticky;
+  inset-block-start: 0;
+  display: grid;
+  gap: var(--spacing-4);
+  padding: var(--spacing-4);
+}
+
+.cloudConsoleTree {
+  max-block-size: 480px;
+  overflow-y: auto;
+}
+
+.cloudConsoleTreeLabel {
+  flex: 1;
+  min-inline-size: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cloudConsoleTopologyMain {
+  display: grid;
+  gap: var(--spacing-6);
+  min-inline-size: 0;
+}
+
+.cloudConsoleMapSkeleton {
+  block-size: 360px;
+  border-radius: var(--radius-5);
+}
+
+.cloudConsoleTopologyBar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-4) var(--spacing-8);
+}
+
+.cloudConsoleTopologyBar .cloudConsoleLegend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-3) var(--spacing-8);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cloudConsoleLegendTile {
+  inline-size: 10px;
+  block-size: 10px;
+  border-radius: 3px;
+  background: var(--health);
+}
+
+.cloudConsoleInspector {
+  min-block-size: 28px;
+  padding: var(--spacing-2) var(--spacing-6);
+  border-radius: var(--radius-4);
+  background: var(--fills-quaternary);
+  align-content: center;
+}
+
+p.cloudConsoleInspector {
+  display: flex;
+  align-items: center;
+}
+
+.cloudConsoleMapFrame {
+  min-inline-size: 0;
+}
+
+.cloudConsoleZones {
+  display: grid;
+  gap: var(--spacing-8);
+}
+
+.cloudConsoleZone {
+  display: grid;
+  gap: var(--spacing-5);
+  padding: var(--spacing-8);
+}
+
+.cloudConsoleZones[data-density='large'] {
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+}
+
+.cloudConsoleZones[data-density='large'] .cloudConsoleTile {
+  inline-size: 24px;
+  block-size: 24px;
+  border-radius: 5px;
+}
+
+.cloudConsoleZones[data-density='large'] .cloudConsoleRack {
+  gap: 4px;
+}
+
+.cloudConsoleZones[data-density='small'] .cloudConsoleTile {
+  inline-size: 12px;
+  block-size: 12px;
+  border-radius: 2px;
+}
+
+.cloudConsoleZones[data-density='small'] .cloudConsoleRack {
+  gap: 2px;
+}
+
+.cloudConsoleRackGrid {
+  display: grid;
+  gap: var(--spacing-3);
+  outline: none;
+}
+
+.cloudConsoleRack {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 3px;
+}
+
+.cloudConsoleRackLabel {
+  inline-size: 36px;
+  flex-shrink: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.cloudConsoleTile {
+  --load: 0;
+
+  inline-size: 16px;
+  block-size: 16px;
+  padding: 0;
+  border: 0;
+  min-inline-size: 0;
+  border-radius: 3px;
+  background: linear-gradient(to top, var(--health) calc(var(--load) * 100%), oklch(from var(--hue) l calc(c + 0.03) h / 0.16) 0);
+  cursor: pointer;
+  transition: --load 1s linear;
+}
+
+.cloudConsoleTile[data-health='offline'] {
+  background: var(--fills-secondary);
+}
+
+.cloudConsoleTile[data-cordoned] {
+  outline: 1.5px dashed var(--health);
+  outline-offset: 1px;
+}
+
+.cloudConsoleTile:hover {
+  box-shadow: 0 0 0 1.5px var(--label-primary);
+}
+
+.cloudConsoleTile[aria-selected='true'] {
+  box-shadow: 0 0 0 2px var(--surface-primary), 0 0 0 3.5px var(--color-primary-500);
+}
+
+.cloudConsoleTile:focus-visible {
+  outline: 2px solid var(--focus-color);
+  outline-offset: 2px;
+}
+
+.cloudConsoleTileTip {
+  display: grid;
+  gap: var(--spacing-1);
+}
+
+.cloudConsoleNodes,
+.cloudConsoleLogs,
+.cloudConsoleTerminalTab {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--spacing-6);
+  min-block-size: 0;
+}
+
+.cloudConsoleGridFrame {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-block-size: 240px;
+  overflow: hidden;
+}
+
+.cloudConsoleNodeGrid {
+  flex: 1;
+  min-block-size: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  font-size: var(--text-body-sm-font-size);
+  line-height: var(--text-body-sm-line-height);
+}
+
+.cloudConsoleNodeGrid:focus-visible {
+  outline: 2px solid var(--focus-color);
+  outline-offset: -2px;
+}
+
+.cloudConsoleNodeRow {
+  display: grid;
+  grid-template-columns: minmax(110px, 1.2fr) 72px 104px 132px 132px 52px 116px 80px;
+  align-items: center;
+  gap: var(--spacing-6);
+  min-inline-size: 860px;
+  block-size: var(--row-height, 40px);
+  padding-inline: var(--spacing-8);
+  box-sizing: border-box;
+}
+
+.cloudConsoleNodeSkeletonRow {
+  grid-template-columns: 140px 80px 100px 160px;
+  min-inline-size: 0;
+}
+
+.cloudConsoleNodeHead {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 1;
+  border-block-end: 1px solid var(--separator-opaque);
+  background: var(--surface-primary);
+  color: var(--label-secondary);
+  font-weight: 500;
+}
+
+.cloudConsoleNodeGrid .cloudConsoleNodeBody {
+  position: relative;
+}
+
+.cloudConsoleNodeBody > .cloudConsoleNodeRow {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline: 0;
+  border-block-end: 1px solid var(--separator-non-opaque);
+  cursor: default;
+}
+
+.cloudConsoleNodeBody > .cloudConsoleNodeRow:hover {
+  background: var(--fills-quaternary);
+}
+
+.cloudConsoleNodeBody > .cloudConsoleNodeRow[aria-selected='true'] {
+  background: color-mix(in oklch, var(--color-primary-500) 8%, transparent);
+}
+
+.cloudConsoleNodeRow > [role='gridcell'],
+.cloudConsoleNodeRow > [role='rowheader'] {
+  --grid-item-background-color-hover: transparent;
+  --grid-item-background-color-active: transparent;
+
+  display: block;
+  block-size: auto;
+  min-inline-size: 0;
+  padding: 0;
+  font-size: inherit;
+  line-height: inherit;
+  text-align: start;
+  cursor: default;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  border-radius: var(--radius-2);
+}
+
+.cloudConsoleNodeRow > .cloudConsoleEnd {
+  text-align: end;
+}
+
+.cloudConsoleNodeRow .cloudConsoleMono {
+  font-size: 0.92em;
+}
+
+.cloudConsoleNodeRow > [role='gridcell']:focus-visible,
+.cloudConsoleNodeRow > [role='rowheader']:focus-visible {
+  outline: 2px solid var(--focus-color);
+  outline-offset: 2px;
+}
+
+.cloudConsoleGridEmpty {
+  position: absolute;
+  inset-block-start: 96px;
+  inset-inline: 0;
+  text-align: center;
+}
+
+.cloudConsoleStatusBar {
+  display: flex;
+  flex-shrink: 0;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-2) var(--spacing-8);
+  padding: var(--spacing-3) var(--spacing-8);
+  border-block-start: 1px solid var(--separator-non-opaque);
+}
+
+.cloudConsoleLogs > .cloudConsoleStatusBar {
+  padding: 0 var(--spacing-2);
+  border: 0;
+}
+
+.cloudConsoleReplicaColumn {
+  inline-size: 160px;
+}
+
+.cloudConsoleImageColumn {
+  max-inline-size: 220px;
+}
+
+.cloudConsoleImage {
+  display: inline-block;
+  max-inline-size: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  vertical-align: middle;
+}
+
+.cloudConsoleRowActions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--spacing-1);
+}
+
+.cloudConsolePopoverForm {
+  inline-size: min(300px, calc(100cqi - 32px));
+  padding: var(--spacing-10);
+}
+
+.cloudConsoleScaleForm {
+  display: grid;
+  gap: var(--spacing-8);
+}
+
+.cloudConsoleHistory {
+  min-inline-size: 0;
+}
+
+.cloudConsoleRevision {
+  display: grid;
+  gap: var(--spacing-3);
+  padding-block-end: var(--spacing-4);
+}
+
+.cloudConsoleNodeDrawer {
+  inline-size: min(420px, calc(100cqi - 24px));
+  block-size: calc(100% - var(--outer-space) * 2);
+  padding: var(--spacing-10);
+  overflow-y: auto;
+}
+
+.cloudConsoleNodeSheet {
+  --sheet-padding-inline: var(--spacing-8);
+}
+
+.cloudConsoleNodeDrawer .cloudConsoleNodeBody,
+.cloudConsoleNodeSheet .cloudConsoleNodeBody {
+  display: grid;
+  gap: var(--spacing-10);
+  align-content: start;
+}
+
+.cloudConsoleNodeHeader {
+  margin: 0;
+}
+
+.cloudConsoleNodeCharts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--spacing-6);
+}
+
+.cloudConsoleNodeChart {
+  display: grid;
+  gap: var(--spacing-3);
+  padding: var(--spacing-6);
+  border-radius: var(--radius-4);
+  background: var(--fills-quaternary);
+}
+
+.cloudConsoleNodeSpark {
+  block-size: 44px;
+}
+
+.cloudConsoleNodeActions {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--spacing-3);
+}
+
+.cloudConsoleNodeActions > button {
+  padding-inline: var(--spacing-3);
+}
+
+.cloudConsoleFacts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--spacing-6) var(--spacing-8);
+  margin: 0;
+}
+
+.cloudConsoleFact {
+  display: grid;
+  gap: var(--spacing-1);
+  min-inline-size: 0;
+}
+
+.cloudConsoleFact dd {
+  margin: 0;
+}
+
+.cloudConsoleLabelChip {
+  max-inline-size: 100%;
+  overflow-wrap: anywhere;
+}
+
+.cloudConsolePodList {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cloudConsolePod {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-6);
+  padding-block: var(--spacing-3);
+  border-block-end: 1px solid var(--separator-non-opaque);
+}
+
+.cloudConsolePod:last-child {
+  border-block-end: 0;
+}
+
+.cloudConsoleRollout {
+  display: grid;
+  gap: var(--spacing-8);
+}
+
+.cloudConsoleRolloutBar[data-status='halted'] {
+  --progress-indicator-color: var(--health-critical);
+}
+
+.cloudConsoleRolloutBar[data-status='paused'] {
+  --progress-indicator-color: var(--health-warning);
+}
+
+.cloudConsoleHalt .cloudConsoleHaltActions {
+  margin-block-start: var(--spacing-5);
+}
+
+.cloudConsoleBatches {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(176px, 1fr));
+  gap: var(--spacing-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cloudConsoleBatch {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: var(--spacing-3) var(--spacing-5);
+  padding: var(--spacing-5) var(--spacing-6);
+  border: 1px solid transparent;
+  border-radius: var(--radius-4);
+  background: var(--fills-quaternary);
+}
+
+.cloudConsoleBatch[data-current] {
+  border-color: var(--color-primary-500);
+}
+
+.cloudConsoleBatch[data-status='failed'] {
+  border-color: var(--health-critical);
+  background: color-mix(in oklch, var(--health-critical) 6%, transparent);
+}
+
+.cloudConsoleBatchSpinner {
+  inline-size: 20px;
+  block-size: 20px;
+}
+
+.cloudConsoleBatchProgress {
+  grid-column: 1 / -1;
+}
+
+.cloudConsoleCollapsibleTrigger {
+  align-self: flex-start;
+  justify-self: start;
+  gap: var(--spacing-3);
+  margin-inline-start: calc(var(--spacing-5) * -1);
+}
+
+.cloudConsoleChevron {
+  transition: transform var(--duration-fast, 150ms) ease;
+}
+
+.cloudConsoleCollapsibleTrigger[aria-expanded='false'] .cloudConsoleChevron {
+  transform: rotate(-90deg);
+}
+
+.cloudConsoleActivityList {
+  max-block-size: 280px;
+  overflow-y: auto;
+}
+
+.cloudConsoleStartUpgrade,
+.cloudConsoleSettings {
+  max-inline-size: 760px;
+}
+
+.cloudConsoleUpgradeGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 220px) repeat(2, minmax(0, 1fr));
+  gap: var(--spacing-8);
+  align-items: end;
+}
+
+.cloudConsoleChecks {
+  display: grid;
+  gap: var(--spacing-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cloudConsole .cloudConsoleUpToDate {
+  flex-direction: row;
+  align-items: flex-start;
+  max-inline-size: 760px;
+}
+
+.cloudConsoleLogToolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--spacing-4);
+}
+
+.cloudConsoleLogActions {
+  gap: var(--spacing-2);
+  margin-inline-start: auto;
+}
+
+.cloudConsoleLevelGroup {
+  flex-shrink: 0;
+}
+
+.cloudConsoleLevelToggle {
+  gap: var(--spacing-3);
+}
+
+.cloudConsoleLevelDot {
+  inline-size: 6px;
+  block-size: 6px;
+  border-radius: 50%;
+  background: var(--level-color);
+}
+
+:is(.cloudConsole, .cloudConsoleLayer) [data-level='error'] {
+  --level-color: var(--health-critical);
+  --level-text: var(--health-critical-text);
+}
+
+:is(.cloudConsole, .cloudConsoleLayer) [data-level='warn'] {
+  --level-color: var(--health-warning);
+  --level-text: var(--health-warning-text);
+}
+
+:is(.cloudConsole, .cloudConsoleLayer) [data-level='info'] {
+  --level-color: var(--color-primary-500);
+  --level-text: var(--label-secondary);
+}
+
+:is(.cloudConsole, .cloudConsoleLayer) [data-level='debug'] {
+  --level-color: var(--health-offline);
+  --level-text: var(--label-tertiary);
+}
+
+.cloudConsoleLogFrame {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-block-size: 240px;
+  overflow: hidden;
+}
+
+.cloudConsoleLogs[aria-busy] .cloudConsoleLogFrame {
+  gap: var(--spacing-2);
+  padding: var(--spacing-6) var(--spacing-8);
+}
+
+.cloudConsoleLogScroll {
+  flex: 1;
+  min-block-size: 0;
+  padding-block: var(--spacing-4);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  font-family: var(--code-font-family);
+  font-size: var(--text-caption-font-size);
+  line-height: 20px;
+}
+
+.cloudConsoleLogScroll:focus-visible {
+  outline: 2px solid var(--focus-color);
+  outline-offset: -2px;
+  border-radius: var(--radius-5);
+}
+
+.cloudConsoleLogSpace {
+  position: relative;
+}
+
+.cloudConsoleLogLine {
+  display: grid;
+  grid-template-columns: 64px 44px 136px minmax(0, 1fr);
+  gap: var(--spacing-5);
+  padding-inline: var(--spacing-8);
+  white-space: nowrap;
+}
+
+.cloudConsoleLogSpace > .cloudConsoleLogLine {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline: 0;
+  block-size: 20px;
+}
+
+.cloudConsoleLogLine:hover {
+  background: var(--fills-quaternary);
+}
+
+.cloudConsoleLogLine[data-level='error'] {
+  background: color-mix(in oklch, var(--health-critical) 6%, transparent);
+}
+
+.cloudConsoleLogTime {
+  color: var(--label-tertiary);
+  font-variant-numeric: tabular-nums;
+}
+
+.cloudConsoleLogLevel {
+  color: var(--level-text);
+  font-weight: 600;
+}
+
+.cloudConsoleLogSource {
+  overflow: hidden;
+  color: var(--label-secondary);
+  text-overflow: ellipsis;
+}
+
+.cloudConsoleLogMessage {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cloudConsoleLogFrame[data-wrap] .cloudConsoleLogLine {
+  white-space: pre-wrap;
+}
+
+.cloudConsoleLogFrame[data-wrap] .cloudConsoleLogMessage {
+  overflow-wrap: anywhere;
+}
+
+.cloudConsoleLogEmpty {
+  display: block;
+  padding: var(--spacing-16) var(--spacing-8);
+  font-family: var(--font-family, inherit);
+  text-align: center;
+}
+
+.cloudConsoleJump {
+  position: absolute;
+  inset-block-end: var(--spacing-8);
+  inset-inline-start: 50%;
+  translate: -50% 0;
+  box-shadow: var(--shadow-md, none);
+}
+
+.cloudConsoleJump:dir(rtl) {
+  translate: 50% 0;
+}
+
+.cloudConsoleStreamDot {
+  inline-size: 6px;
+  block-size: 6px;
+  border-radius: 50%;
+  background: var(--health-offline);
+}
+
+.cloudConsoleStreamDot[data-streaming] {
+  background: var(--health-healthy);
+  animation: cloudConsolePulse 2s ease-in-out infinite;
+}
+
+@keyframes cloudConsolePulse {
+  50% {
+    opacity: 0.35;
+  }
+}
+
+.cloudConsoleShellBar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-4) var(--spacing-8);
+}
+
+.cloudConsoleNodeSelect {
+  inline-size: 200px;
+}
+
+.cloudConsoleSuggestions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-1);
+}
+
+.cloudConsoleTerminal {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-block-size: 240px;
+  overflow: hidden;
+  border: 1px solid var(--separator-opaque);
+  border-radius: var(--radius-5);
+  background: var(--fills-quaternary);
+  font-family: var(--code-font-family);
+  font-size: var(--text-caption-font-size);
+  line-height: 20px;
+  cursor: text;
+}
+
+.cloudConsoleTerminal:focus-within {
+  border-color: var(--color-primary-500);
+}
+
+.cloudConsoleTerminalTab[aria-busy] .cloudConsoleTerminal {
+  gap: var(--spacing-2);
+  padding: var(--spacing-8);
+}
+
+.cloudConsoleTerminalScroll {
+  flex: 1;
+  min-block-size: 0;
+  padding: var(--spacing-8) var(--spacing-8) 0;
+  overflow-y: auto;
+}
+
+.cloudConsoleTerminalLine {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.cloudConsoleTerminalLine[data-kind='system'] {
+  color: var(--label-secondary);
+}
+
+.cloudConsolePrompt {
+  flex-shrink: 0;
+  color: var(--health-healthy-text);
+  font-weight: 600;
+}
+
+.cloudConsoleTerminalForm {
+  display: flex;
+  align-items: center;
+  gap: 1ch;
+  padding: var(--spacing-2) var(--spacing-8) var(--spacing-8);
+}
+
+.cloudConsoleTerminalInput {
+  flex: 1;
+  min-inline-size: 0;
+  padding: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: var(--label-primary);
+  font: inherit;
+  caret-color: var(--color-primary-500);
+}
+
+.cloudConsoleTerminalInput::placeholder {
+  color: var(--label-tertiary);
+}
+
+.cloudConsoleSettingsForm {
+  display: grid;
+  gap: var(--spacing-8);
+}
+
+.cloudConsoleSettings {
+  display: grid;
+  gap: var(--spacing-12);
+}
+
+.cloudConsoleFieldGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--spacing-8);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-inline-size: 0;
+}
+
+.cloudConsoleFieldGridThree {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.cloudConsoleFieldWide {
+  grid-column: 1 / -1;
+}
+
+.cloudConsoleTokenList {
+  flex-wrap: wrap;
+}
+
+.cloudConsoleToken {
+  max-inline-size: 100%;
+}
+
+.cloudConsoleSaveBar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-6);
+}
+
+.cloudConsoleWheelPopover {
+  padding: var(--spacing-6);
+}
+
+.cloudConsoleWheelColon {
+  align-self: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cloudConsoleTile,
+  .cloudConsoleChevron {
+    transition: none;
+  }
+
+  .cloudConsoleSpin,
+  .cloudConsoleStreamDot[data-streaming] {
+    animation: none;
+  }
+}
+
+@container (max-width: 999px) {
+  .cloudConsoleTopology {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .cloudConsoleTopologySide {
+    display: none;
+  }
+
+  .cloudConsoleStats {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .cloudConsoleStat:nth-child(4) {
+    border-inline-start: 0;
+  }
+
+  .cloudConsoleStat:nth-child(n + 4) {
+    border-block-start: 1px solid var(--separator-non-opaque);
+  }
+}
+
+@container (max-width: 480px) {
+  .cloudConsoleHideMobile {
+    display: none;
+  }
+
+  .cloudConsoleClusterFill {
+    overflow-y: auto;
+  }
+
+  .cloudConsoleGridFrame,
+  .cloudConsoleLogFrame,
+  .cloudConsoleTerminal {
+    flex: none;
+    block-size: 460px;
+  }
+
+  .cloudConsoleStats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .cloudConsoleStat:nth-child(n) {
+    border-inline-start: 0;
+    border-block-start: 0;
+  }
+
+  .cloudConsoleStat:nth-child(even) {
+    border-inline-start: 1px solid var(--separator-non-opaque);
+  }
+
+  .cloudConsoleStat:nth-child(n + 3) {
+    border-block-start: 1px solid var(--separator-non-opaque);
+  }
+
+  .cloudConsoleStat:last-child {
+    grid-column: 1 / -1;
+  }
+
+  .cloudConsoleZone {
+    padding: var(--spacing-6);
+  }
+
+  .cloudConsoleRackLabel {
+    inline-size: 24px;
+  }
+
+  .cloudConsoleTile {
+    inline-size: 14px;
+    block-size: 14px;
+  }
+
+  .cloudConsoleUpgradeGrid,
+  .cloudConsoleFieldGrid,
+  .cloudConsoleFieldGridThree {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .cloudConsoleLogLine {
+    grid-template-columns: 58px 36px minmax(0, 1fr);
+    gap: var(--spacing-3);
+    padding-inline: var(--spacing-6);
+  }
+
+  .cloudConsoleLogSource {
+    display: none;
+  }
+
+  .cloudConsoleLogActions {
+    margin-inline-start: 0;
+  }
+
+  .cloudConsoleNodeSelect {
+    inline-size: 100%;
+  }
+
+  .cloudConsoleShellBar > .cloudConsoleRow {
+    flex: 1 1 100%;
+  }
+}
+
+.cloudConsoleBlockSkeleton {
+  min-block-size: 220px;
+  border-radius: var(--radius-5);
+}
+
+.cloudConsoleAvatarSkeleton {
+  inline-size: 28px;
+  block-size: 28px;
+  border-radius: 50%;
+}
+
+.cloudConsoleSegmented {
+  flex-shrink: 0;
+}
+
+.cloudConsoleSearchWide {
+  flex: none;
+  inline-size: min(100%, 360px);
+}
+
+.cloudConsoleSwitchColumn {
+  inline-size: 56px;
+}
+
+.cloudConsoleRoleColumn {
+  inline-size: 180px;
+}
+
+.cloudConsoleRoleSelect {
+  inline-size: 160px;
+}
+
+.cloudConsoleRuleRow[data-disabled] .cloudConsoleNameColumn {
+  opacity: 0.6;
+}
+
+.cloudConsolePageTabs {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-6);
+}
+
+.cloudConsoleRuleRow .cloudConsoleNameColumn {
+  inline-size: 55%;
+}
+
+.cloudConsoleFieldset {
+  display: grid;
+  gap: var(--spacing-4);
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.cloudConsoleLegendText {
+  padding: 0;
+  font-size: var(--text-label-sm-font-size);
+  line-height: var(--text-label-sm-line-height);
+  font-weight: 500;
+}
+
+.cloudConsoleZonePicks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-4) var(--spacing-10);
+}
+
+.cloudConsoleChoiceList {
+  display: grid;
+  gap: var(--spacing-3);
+}
+
+.cloudConsoleChoice {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--spacing-6);
+  padding: var(--spacing-6) var(--spacing-8);
+  border: 1px solid var(--separator-opaque);
+  border-radius: var(--radius-4);
+  cursor: pointer;
+}
+
+.cloudConsoleChoice:hover {
+  background: var(--fills-quaternary);
+}
+
+.cloudConsoleChoice[data-checked] {
+  border-color: var(--color-primary-500);
+  background: color-mix(in oklch, var(--color-primary-500) 6%, transparent);
+}
+
+.cloudConsoleLatency {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-3);
+  color: var(--label-secondary);
+}
+
+.cloudConsoleLatencyBars {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2px;
+  block-size: 12px;
+}
+
+.cloudConsoleLatencyBars > span {
+  inline-size: 3px;
+  border-radius: 1px;
+  background: var(--fills-secondary);
+}
+
+.cloudConsoleLatencyBars > span:nth-child(1) {
+  block-size: 5px;
+  background: var(--health);
+}
+
+.cloudConsoleLatencyBars > span:nth-child(2) {
+  block-size: 8px;
+}
+
+.cloudConsoleLatencyBars > span:nth-child(3) {
+  block-size: 12px;
+}
+
+.cloudConsoleLatency[data-health='healthy'] .cloudConsoleLatencyBars > span,
+.cloudConsoleLatency[data-health='warning'] .cloudConsoleLatencyBars > span:nth-child(2) {
+  background: var(--health);
+}
+
+.cloudConsolePools {
+  display: grid;
+  gap: var(--spacing-6);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cloudConsolePool {
+  display: grid;
+  gap: var(--spacing-5);
+  padding: var(--spacing-8);
+}
+
+.cloudConsolePoolFields {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr) minmax(0, 0.8fr);
+  gap: var(--spacing-6);
+}
+
+.cloudConsoleMachineOption {
+  justify-content: space-between;
+  gap: var(--spacing-8);
+  min-block-size: 44px;
+}
+
+.cloudConsoleAddOns {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: var(--spacing-5);
+}
+
+.cloudConsoleAddOn {
+  inline-size: auto;
+}
+
+.cloudConsoleAddOnPrice {
+  display: block;
+  margin-block-start: var(--spacing-2);
+  color: var(--label-primary);
+}
+
+.cloudConsoleIncidentLayout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  gap: var(--spacing-10);
+  align-items: start;
+}
+
+.cloudConsoleIncidentSide {
+  display: grid;
+  gap: var(--spacing-8);
+  min-inline-size: 0;
+}
+
+.cloudConsoleNoteForm {
+  display: grid;
+  gap: var(--spacing-3);
+}
+
+.cloudConsoleTimeline {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cloudConsoleTimelineEntry {
+  position: relative;
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr);
+  gap: var(--spacing-6);
+  padding-block-end: var(--spacing-8);
+}
+
+.cloudConsoleTimelineEntry::before {
+  content: '';
+  position: absolute;
+  inset-block: 28px 4px;
+  inset-inline-start: 11.5px;
+  inline-size: 1px;
+  background: var(--separator-opaque);
+}
+
+.cloudConsoleTimelineEntry:last-child::before,
+.cloudConsoleTimelineEntry:has(+ .cloudConsoleTimelineDay)::before {
+  display: none;
+}
+
+.cloudConsoleTimelineDay {
+  margin-block-end: var(--spacing-4);
+  color: var(--label-secondary);
+  font-weight: 500;
+}
+
+.cloudConsoleTimelineEntry > .cloudConsoleStack > :first-child {
+  min-block-size: 24px;
+  align-content: center;
+}
+
+.cloudConsoleTimelineAuthor {
+  font-weight: 600;
+}
+
+.cloudConsoleComboList {
+  max-block-size: 280px;
+}
+
+.cloudConsoleServiceList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cloudConsoleServiceList > li {
+  max-inline-size: 100%;
+}
+
+.cloudConsoleLinkedAlerts {
+  display: grid;
+  gap: var(--spacing-5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cloudConsoleLinkedAlert {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: baseline;
+  gap: var(--spacing-5);
+}
+
+.cloudConsoleRuleCondition {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--spacing-6);
+}
+
+.cloudConsoleSilences {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--spacing-10);
+  align-items: start;
+}
+
+.cloudConsoleSilenceForm {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--spacing-6);
+}
+
+.cloudConsoleSilenceList {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cloudConsoleSilence {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--spacing-6);
+  padding-block: var(--spacing-5);
+  border-block-end: 1px solid var(--separator-non-opaque);
+}
+
+.cloudConsoleSilence:last-child {
+  border-block-end: 0;
+}
+
+.cloudConsoleSecret {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-6);
+  padding: var(--spacing-6) var(--spacing-8);
+  border-radius: var(--radius-4);
+  background: var(--fills-quaternary);
+}
+
+.cloudConsoleSecret > code {
+  flex: 1;
+  min-inline-size: 0;
+  background: none;
+}
+
+.cloudConsoleSecret > button {
+  flex-shrink: 0;
+}
+
+.cloudConsoleBilling {
+  display: grid;
+  gap: var(--spacing-10);
+}
+
+.cloudConsoleBillingKpis {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--spacing-8);
+}
+
+.cloudConsoleBillingKpis .cloudConsoleCard {
+  gap: var(--spacing-2);
+}
+
+.cloudConsoleKpiOf {
+  color: var(--label-secondary);
+  font-size: var(--text-body-sm-font-size);
+  font-weight: 400;
+}
+
+.cloudConsoleBudgetMeter {
+  position: relative;
+  margin-block-start: var(--spacing-4);
+}
+
+.cloudConsoleThresholdMark {
+  position: absolute;
+  inset-block: -3px;
+  inset-inline-start: var(--threshold);
+  inline-size: 2px;
+  border-radius: 1px;
+  background: var(--label-primary);
+}
+
+.cloudConsoleBillingGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--spacing-8);
+  align-items: start;
+}
+
+.cloudConsoleTrendCard {
+  grid-column: 1 / -1;
+}
+
+.cloudConsoleTrend {
+  position: relative;
+  block-size: 180px;
+}
+
+.cloudConsoleBudgetLine {
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: calc(var(--budget) * 0.84 + 24px);
+  border-block-start: 1px dashed var(--label-tertiary);
+  color: var(--label-secondary);
+  text-align: end;
+  pointer-events: none;
+}
+
+.cloudConsoleBudgetLine > * {
+  position: relative;
+  inset-block-start: -1.4em;
+}
+
+.cloudConsoleBars {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--spacing-4);
+  block-size: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cloudConsoleBar {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) 24px;
+  justify-items: center;
+  align-items: end;
+  min-inline-size: 0;
+}
+
+.cloudConsoleBarTrack {
+  position: relative;
+  display: block;
+  inline-size: min(100%, 32px);
+  block-size: 84%;
+  align-self: end;
+}
+
+.cloudConsoleBarFill,
+.cloudConsoleBarForecast {
+  position: absolute;
+  inset-block-end: 0;
+  inset-inline: 0;
+  border-radius: var(--radius-2) var(--radius-2) 0 0;
+}
+
+.cloudConsoleBarFill {
+  background: color-mix(in oklch, var(--color-primary-500) 45%, transparent);
+}
+
+.cloudConsoleBar[data-current] .cloudConsoleBarFill {
+  background: var(--color-primary-500);
+}
+
+.cloudConsoleBarForecast {
+  border: 1px dashed var(--color-primary-500);
+  border-block-end: 0;
+  box-sizing: border-box;
+}
+
+.cloudConsoleCostList {
+  display: grid;
+  gap: var(--spacing-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cloudConsoleCostRow {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto 88px;
+  align-items: center;
+  gap: var(--spacing-5);
+}
+
+.cloudConsoleCostSwatch {
+  inline-size: 10px;
+  block-size: 10px;
+  border-radius: 3px;
+  background: var(--swatch);
+}
+
+.cloudConsoleClusterCost {
+  display: grid;
+  grid-template-columns: minmax(0, 140px) minmax(0, 1fr) 88px;
+  align-items: center;
+  gap: var(--spacing-6);
+  font-size: var(--text-body-sm-font-size);
+  line-height: var(--text-body-sm-line-height);
+}
+
+.cloudConsoleCostBar {
+  display: block;
+  block-size: 6px;
+  border-radius: 3px;
+  background: var(--fills-quaternary);
+  overflow: hidden;
+}
+
+.cloudConsoleCostBar > span {
+  display: block;
+  block-size: 100%;
+  border-radius: 3px;
+  background: var(--color-primary-500);
+}
+
+.cloudConsoleBudgetForm {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--spacing-8);
+}
+
+@container (max-width: 999px) {
+  .cloudConsoleIncidentLayout,
+  .cloudConsoleSilences {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .cloudConsoleRuleCondition {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .cloudConsoleBillingGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@container (max-width: 480px) {
+
+  .cloudConsoleChoice {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  .cloudConsoleLatency {
+    grid-column: 2;
+  }
+
+  .cloudConsolePoolFields,
+  .cloudConsoleRuleCondition,
+  .cloudConsoleSilenceForm,
+  .cloudConsoleBudgetForm,
+  .cloudConsoleBillingKpis {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .cloudConsoleSearchWide {
+    inline-size: 100%;
+  }
+
+  .cloudConsoleSegmented {
+    flex: 1 1 100%;
+  }
+
+  .cloudConsoleClusterCost {
+    grid-template-columns: minmax(0, 1fr) 88px;
+  }
+
+  .cloudConsoleClusterCost > .cloudConsoleCostBar {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+
+  .cloudConsoleRoleSelect {
+    inline-size: 120px;
+  }
+}
+
+.cloudConsoleRegionPicker {
+  display: grid;
+  gap: var(--spacing-6);
+}
+
+.cloudConsoleMap {
+  position: relative;
+  aspect-ratio: 120 / 46;
+  direction: ltr;
+  overflow: hidden;
+  border-radius: var(--radius-5);
+  background: var(--fills-quaternary);
+}
+
+.cloudConsoleMapSvg {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+.cloudConsoleMapLand {
+  fill: var(--label-quaternary);
+}
+
+.cloudConsoleMapArc {
+  fill: none;
+  stroke: var(--color-primary-500);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  vector-effect: non-scaling-stroke;
+  animation: cloudConsoleArc 0.9s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+}
+
+@keyframes cloudConsoleArc {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.cloudConsoleMapUser,
+.cloudConsolePin,
+.cloudConsolePinGroup,
+.cloudConsolePinSkeleton {
+  position: absolute;
+  translate: -50% -50%;
+}
+
+.cloudConsoleMapUser {
+  inline-size: 8px;
+  block-size: 8px;
+  border: 2px solid var(--background-color);
+  border-radius: 50%;
+  background: var(--label-primary);
+}
+
+.cloudConsolePin {
+  --hue: var(--color-green-500);
+
+  inline-size: 12px;
+  block-size: 12px;
+  border: 2px solid var(--background-color);
+  border-radius: 50%;
+  background: var(--hue);
+  cursor: pointer;
+  animation: cloudConsolePinIn 0.4s cubic-bezier(0.25, 1, 0.5, 1) backwards;
+  animation-delay: calc(var(--index) * 40ms);
+}
+
+.cloudConsolePin[data-availability='limited'] {
+  --hue: var(--color-amber-500);
+}
+
+.cloudConsolePin[data-availability='unavailable'] {
+  --hue: var(--color-gray-500);
+
+  inline-size: 10px;
+  block-size: 10px;
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.cloudConsolePin[data-selected] {
+  --hue: var(--color-primary-500);
+
+  z-index: 1;
+  inline-size: 14px;
+  block-size: 14px;
+}
+
+.cloudConsolePin[data-selected]::after {
+  content: '';
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  background: oklch(from var(--hue) l calc(c + 0.03) h / 0.2);
+  animation: cloudConsolePinPulse 1.8s ease-out infinite;
+}
+
+.cloudConsolePinZone {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-start: 50%;
+  inline-size: 4px;
+  block-size: 4px;
+  margin: -2px;
+  border-radius: 50%;
+  background: var(--hue);
+  transform: rotate(var(--angle)) translateY(-13px);
+}
+
+.cloudConsolePinGroup {
+  display: grid;
+  place-items: center;
+  min-inline-size: 22px;
+  block-size: 22px;
+  padding-inline: var(--spacing-2);
+  border: 2px solid var(--background-color);
+  border-radius: 11px;
+  background: var(--label-primary);
+  color: var(--background-color);
+  font-size: var(--text-caption-font-size);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  box-sizing: border-box;
+  cursor: pointer;
+  animation: cloudConsolePinIn 0.4s cubic-bezier(0.25, 1, 0.5, 1) backwards;
+  animation-delay: calc(var(--index) * 40ms);
+}
+
+.cloudConsolePinGroup[data-selected] {
+  background: var(--color-primary-500);
+  color: var(--color-white);
+}
+
+.cloudConsoleMap .cloudConsolePinSkeleton {
+  inline-size: 12px;
+  block-size: 12px;
+  border-radius: 50%;
+}
+
+.cloudConsoleMapCallout {
+  position: absolute;
+  z-index: 1;
+  display: grid;
+  padding: var(--spacing-2) var(--spacing-4);
+  border-radius: var(--radius-3);
+  background: var(--background-color);
+  border: 1px solid var(--separator-non-opaque);
+  translate: 14px -50%;
+  pointer-events: none;
+  animation: cloudConsoleFadeIn 0.3s ease-out 0.5s backwards;
+}
+
+.cloudConsoleMapCallout[data-side='left'] {
+  translate: calc(-100% - 14px) -50%;
+}
+
+@keyframes cloudConsolePinIn {
+  from {
+    opacity: 0;
+    scale: 0.2;
+  }
+}
+
+@keyframes cloudConsolePinPulse {
+  from {
+    opacity: 1;
+    scale: 0.6;
+  }
+
+  to {
+    opacity: 0;
+    scale: 1.6;
+  }
+}
+
+@keyframes cloudConsoleFadeIn {
+  from {
+    opacity: 0;
+  }
+}
+
+.cloudConsoleRegionChoices[data-long] {
+  max-block-size: 340px;
+  overflow-y: auto;
+  padding-inline-end: var(--spacing-2);
+}
+
+.cloudConsoleChoice[data-disabled] {
+  cursor: not-allowed;
+  opacity: var(--disabled-opacity, 0.6);
+}
+
+.cloudConsoleChoice[data-disabled]:hover {
+  background: none;
+}
+
+.cloudConsoleAvailability::before {
+  content: '';
+  display: inline-block;
+  inline-size: 6px;
+  block-size: 6px;
+  margin-inline-end: var(--spacing-2);
+  border-radius: 50%;
+  background: var(--color-green-500);
+  vertical-align: middle;
+}
+
+.cloudConsoleAvailability[data-availability='limited']::before {
+  background: var(--color-amber-500);
+}
+
+.cloudConsoleAvailability[data-availability='unavailable']::before {
+  background: var(--color-gray-500);
+}
+
+.cloudConsoleChoice .cloudConsoleRadioSkeleton {
+  inline-size: 16px;
+  block-size: 16px;
+  border-radius: 50%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cloudConsolePin,
+  .cloudConsolePinGroup,
+  .cloudConsoleMapCallout,
+  .cloudConsoleMapArc,
+  .cloudConsolePin[data-selected]::after {
+    animation: none;
+  }
+
+  .cloudConsoleMapArc {
+    stroke-dashoffset: 0;
+  }
+}
+
+.cloudConsoleSwitchRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-8);
+}
+
+.cloudConsoleSegmentedFit {
+  align-self: flex-start;
+  max-inline-size: 100%;
+  overflow-x: auto;
+}
+
+.cloudConsoleStartButton {
+  align-self: flex-start;
+}
+
+.cloudConsoleNarrowField {
+  max-inline-size: 240px;
+}
+
+.cloudConsoleCheckRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-4) var(--spacing-10);
+}
+
+.cloudConsoleCheckStack {
+  display: grid;
+  gap: var(--spacing-4);
+}
+
+.cloudConsoleInlineIcon {
+  vertical-align: -0.125em;
+  color: var(--label-secondary);
+}
+
+.cloudConsole .cloudConsoleTileSpark {
+  block-size: 40px;
+}
+
+.cloudConsoleTableBare {
+  margin-inline: calc(var(--spacing-8) * -1);
+  border: 0;
+  border-radius: 0;
+}
+
+.cloudConsoleCompactTable td,
+.cloudConsoleCompactTable th {
+  padding-block: var(--spacing-4);
+}
+
+.cloudConsoleDeployCell {
+  gap: var(--spacing-2);
+  min-inline-size: 120px;
+}
+
+.cloudConsoleWizardDialog {
+  display: grid;
+  gap: var(--spacing-8);
+}
+
+.cloudConsoleMiniSteps {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: var(--spacing-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--label-tertiary);
+  font-size: var(--text-caption-font-size);
+}
+
+.cloudConsoleMiniSteps > li {
+  padding-block-start: var(--spacing-3);
+  border-block-start: 2px solid var(--fills-secondary);
+}
+
+.cloudConsoleMiniSteps > li[data-state='done'] {
+  border-color: var(--color-primary-500);
+  color: var(--label-secondary);
+}
+
+.cloudConsoleMiniSteps > li[data-state='current'] {
+  border-color: var(--color-primary-500);
+  color: var(--label-primary);
+  font-weight: 500;
+}
+
+.cloudConsoleChoiceGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--spacing-4);
+}
+
+.cloudConsoleChoiceCard {
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+}
+
+.cloudConsoleDistribution {
+  padding-block-end: 0;
+}
+
+.cloudConsoleDistribution > .cloudConsoleClusterTabs {
+  flex-shrink: 0;
+}
+
+.cloudConsoleCdnColumns {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--spacing-8);
+  align-items: start;
+}
+
+.cloudConsoleCaching {
+  display: grid;
+  gap: var(--spacing-8);
+}
+
+.cloudConsoleCdnOverview {
+  display: grid;
+  gap: var(--spacing-8);
+}
+
+.cloudConsoleCdnTiles {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: var(--spacing-6);
+}
+
+:is(.cloudConsole, .cloudConsoleLayer) .cloudConsoleCdnTile {
+  gap: var(--spacing-2);
+}
+
+.cloudConsoleCdnTile[data-tone='critical'] .cloudConsoleSpark {
+  --spark-color: var(--color-red-500);
+}
+
+.cloudConsoleCdnTile[data-tone='critical'] .cloudConsoleSparkLine {
+  stroke: var(--color-red-500);
+}
+
+.cloudConsoleCdnLists {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  gap: var(--spacing-8);
+  align-items: start;
+}
+
+.cloudConsolePop {
+  --load: 0;
+
+  position: absolute;
+  inline-size: calc(8px + var(--load) * 10px);
+  block-size: calc(8px + var(--load) * 10px);
+  border-radius: 50%;
+  background: oklch(from var(--health) l calc(c + 0.03) h / 0.25);
+  box-shadow: inset 0 0 0 2px var(--health);
+  translate: -50% -50%;
+  transition: inline-size 1s linear, block-size 1s linear;
+  animation: cloudConsolePinIn 0.4s cubic-bezier(0.25, 1, 0.5, 1) backwards;
+  animation-delay: calc(var(--index) * 25ms);
+}
+
+.cloudConsoleShareList {
+  display: grid;
+  gap: var(--spacing-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cloudConsoleShareList > li {
+  display: grid;
+  grid-template-columns: minmax(0, 120px) minmax(0, 1fr) 40px;
+  align-items: center;
+  gap: var(--spacing-6);
+}
+
+.cloudConsoleShareList > li > :last-child {
+  text-align: end;
+}
+
+.cloudConsoleShareBar {
+  block-size: 6px;
+  overflow: hidden;
+  border-radius: 3px;
+  background: var(--fills-tertiary);
+}
+
+.cloudConsoleShareBar > span {
+  display: block;
+  block-size: 100%;
+  border-radius: inherit;
+  background: var(--color-primary-500);
+  transition: inline-size 1s linear;
+}
+
+.cloudConsoleReorderList {
+  display: grid;
+  gap: var(--spacing-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cloudConsoleReorderRow {
+  display: grid;
+  grid-template-columns: auto 20px minmax(0, 1fr);
+  align-items: center;
+  gap: var(--spacing-3);
+  padding: var(--spacing-2) var(--spacing-4) var(--spacing-2) var(--spacing-1);
+  border-radius: var(--radius-4);
+}
+
+.cloudConsoleReorderRow[data-selected] {
+  background: oklch(from var(--color-primary-500) l calc(c + 0.03) h / 0.10);
+}
+
+.cloudConsoleReorderRow[data-dragging] {
+  opacity: 0.5;
+}
+
+.cloudConsoleReorderRow[data-invalid] code {
+  color: var(--color-red-500);
+}
+
+.cloudConsoleHandle {
+  cursor: grab;
+}
+
+.cloudConsoleRuleListCard {
+  max-block-size: 640px;
+}
+
+.cloudConsoleRuleList {
+  min-block-size: 0;
+  overflow-y: auto;
+}
+
+.cloudConsoleRuleButton {
+  display: grid;
+  gap: var(--spacing-1);
+  min-inline-size: 0;
+  padding: var(--spacing-2) 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+.cloudConsoleRuleButton:focus-visible {
+  outline: 2px solid var(--color-primary-500);
+  outline-offset: 2px;
+  border-radius: var(--radius-2);
+}
+
+.cloudConsoleTesterResult {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+}
+
+.cloudConsoleTesterResult dt {
+  color: var(--label-secondary);
+  font-size: var(--text-caption-font-size);
+}
+
+.cloudConsoleTesterResult dd {
+  margin: 0;
+  font-size: var(--text-body-sm-font-size);
+}
+
+.cloudConsoleFactsWide {
+  grid-column: 1 / -1;
+}
+
+.cloudConsolePurgeList,
+.cloudConsoleDomainList,
+.cloudConsoleKeyList,
+.cloudConsoleLimitList,
+.cloudConsoleWafList,
+.cloudConsoleEdgeList,
+.cloudConsoleErrorPages,
+.cloudConsoleDestinationList,
+.cloudConsoleCapacityList,
+.cloudConsoleSpendLegend {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cloudConsolePurgeRow,
+.cloudConsoleDomainRow,
+.cloudConsoleWafRow,
+.cloudConsoleEdgeRule {
+  padding-block: var(--spacing-6);
+  border-block-end: 1px solid var(--separator-non-opaque);
+}
+
+.cloudConsolePurgeRow:last-child,
+.cloudConsoleDomainRow:last-child,
+.cloudConsoleWafRow:last-child,
+.cloudConsoleEdgeRule:last-child {
+  border-block-end: 0;
+}
+
+.cloudConsolePurgeRow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--spacing-6);
+}
+
+.cloudConsoleDomainRow {
+  display: grid;
+  gap: var(--spacing-3);
+}
+
+.cloudConsoleRecord {
+  display: grid;
+  gap: var(--spacing-2);
+  padding: var(--spacing-4) var(--spacing-6);
+  border-radius: var(--radius-4);
+  background: var(--fills-quaternary);
+}
+
+.cloudConsoleRecordValue {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-6);
+}
+
+.cloudConsoleKeyList {
+  gap: var(--spacing-4);
+}
+
+.cloudConsoleKeyList > li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--spacing-4);
+}
+
+.cloudConsoleWafList {
+  gap: 0;
+}
+
+.cloudConsoleWafRow {
+  display: grid;
+  gap: var(--spacing-4);
+}
+
+.cloudConsoleLimitList {
+  gap: var(--spacing-6);
+}
+
+.cloudConsoleLimitRow {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr) auto;
+  align-items: end;
+  gap: var(--spacing-4);
+}
+
+.cloudConsoleRowEndButton {
+  align-self: end;
+}
+
+.cloudConsoleEdgeRule {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr) auto;
+  align-items: start;
+  gap: var(--spacing-2) var(--spacing-4);
+}
+
+.cloudConsoleEdgeRule[data-invalid] .cloudConsoleEdgeIndex {
+  color: var(--color-red-500);
+}
+
+.cloudConsoleEdgeIndex {
+  padding-block-start: var(--spacing-12);
+}
+
+.cloudConsoleEdgeFields {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) auto minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr);
+  align-items: end;
+  gap: var(--spacing-4);
+}
+
+.cloudConsoleEdgeArrow {
+  margin-block-end: var(--spacing-4);
+  color: var(--label-tertiary);
+}
+
+.cloudConsoleEdgeHint {
+  grid-column: 2 / -1;
+}
+
+.cloudConsoleRowEndButton,
+.cloudConsoleEdgeRule > .cloudConsoleRowEndButton {
+  margin-block-start: auto;
+}
+
+.cloudConsoleErrorPages {
+  gap: var(--spacing-4);
+}
+
+.cloudConsoleErrorPage {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--spacing-4);
+}
+
+.cloudConsoleCdnLogs {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  gap: var(--spacing-8);
+  align-items: start;
+}
+
+.cloudConsoleCdnLogs .cloudConsoleLogFrame {
+  block-size: 520px;
+  flex: none;
+}
+
+.cloudConsoleDestinationList {
+  gap: var(--spacing-6);
+}
+
+.cloudConsoleDestination {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: var(--spacing-5);
+}
+
+.cloudConsoleDeployBar {
+  position: sticky;
+  z-index: 2;
+  inset-block-end: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--spacing-6) var(--spacing-8);
+  margin-inline: calc(var(--spacing-12) * -1);
+  margin-block-start: auto;
+  padding: var(--spacing-6) var(--spacing-12);
+  border-block-start: 1px solid var(--separator-opaque);
+  background: var(--background-color);
+}
+
+.cloudConsolePage:has(> .cloudConsoleDeployBar) {
+  padding-block-end: 0;
+  scroll-padding-block-end: 96px;
+}
+
+.cloudConsoleDeployFailure {
+  flex-basis: 100%;
+}
+
+.cloudConsoleStatsSkeleton {
+  block-size: 66px;
+  border-radius: var(--radius-6);
+}
+
+.cloudConsolePanelSkeleton {
+  block-size: 320px;
+  border-radius: var(--radius-6);
+}
+
+.cloudConsolePanelDrawer {
+  inline-size: min(480px, calc(100cqi - 24px));
+  padding: 0;
+  overflow: hidden;
+}
+
+.cloudConsolePanelForm {
+  display: flex;
+  flex-direction: column;
+  block-size: 100%;
+  min-block-size: 0;
+}
+
+.cloudConsolePanelDrawer .cloudConsolePanelForm > .cloudConsoleDialogHeader {
+  padding: var(--spacing-10) var(--spacing-10) var(--spacing-6);
+}
+
+.cloudConsolePanelScroll {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  flex: 1;
+  align-content: start;
+  gap: var(--spacing-8);
+  min-block-size: 0;
+  padding: var(--spacing-2) var(--spacing-10) var(--spacing-10);
+  overflow-y: auto;
+}
+
+.cloudConsolePanelSheet .cloudConsolePanelScroll {
+  padding-inline: 0;
+}
+
+.cloudConsolePanelFooter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-6);
+  padding: var(--spacing-6) var(--spacing-10);
+  border-block-start: 1px solid var(--separator-opaque);
+}
+
+.cloudConsolePanelSheet .cloudConsolePanelFooter {
+  padding-inline: 0;
+}
+
+.cloudConsoleGpuStrip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--spacing-8);
+}
+
+:is(.cloudConsole, .cloudConsoleLayer) .cloudConsoleGpuCard {
+  gap: var(--spacing-4);
+}
+
+.cloudConsoleGpuSkeleton {
+  block-size: 178px;
+  border-radius: var(--radius-6);
+}
+
+.cloudConsoleCapacityList {
+  gap: var(--spacing-3);
+}
+
+.cloudConsoleCapacityList > li {
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr) 80px;
+  align-items: center;
+  gap: var(--spacing-5);
+}
+
+.cloudConsoleCapacityList > li > :last-child {
+  text-align: end;
+}
+
+.cloudConsoleCapacityMeter {
+  --meter-indicator-color: var(--health);
+}
+
+.cloudConsoleAiUsage {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--spacing-8);
+}
+
+.cloudConsoleSpendLegend {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--spacing-3) var(--spacing-8);
+}
+
+.cloudConsoleSpendLegend > li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--spacing-3);
+}
+
+.cloudConsoleSplitBar {
+  display: flex;
+  overflow: hidden;
+  border-radius: var(--radius-3);
+  font-size: var(--text-caption-font-size);
+}
+
+.cloudConsoleSplitBar > span {
+  padding: var(--spacing-1) var(--spacing-3);
+  overflow: hidden;
+  white-space: nowrap;
+  transition: inline-size 0.3s ease;
+}
+
+.cloudConsoleSplitBar > span:first-child {
+  --hue: var(--color-primary-500);
+
+  background: oklch(from var(--hue) l calc(c + 0.03) h / 0.10);
+  color: var(--hue);
+}
+
+.cloudConsoleSplitBar > span:last-child {
+  --hue: var(--color-purple-500);
+
+  background: oklch(from var(--hue) l calc(c + 0.03) h / 0.10);
+  color: var(--hue);
+  text-align: end;
+}
+
+.cloudConsoleTryIt {
+  display: grid;
+  gap: var(--spacing-4);
+}
+
+.cloudConsoleAnswer {
+  display: grid;
+  gap: var(--spacing-2);
+  padding: var(--spacing-5) var(--spacing-6);
+  border-radius: var(--radius-4);
+  background: var(--fills-quaternary);
+}
+
+.cloudConsoleCaret {
+  display: inline-block;
+  inline-size: 0.5em;
+  block-size: 1em;
+  margin-inline-start: 2px;
+  background: currentColor;
+  vertical-align: text-bottom;
+  animation: cloudConsoleBlink 1s steps(2) infinite;
+}
+
+@keyframes cloudConsoleBlink {
+  50% {
+    opacity: 0;
+  }
+}
+
+.cloudConsoleSnippet {
+  position: relative;
+  border-radius: var(--radius-4);
+  background: var(--fills-quaternary);
+}
+
+.cloudConsoleSnippet pre {
+  margin: 0;
+  padding: var(--spacing-6);
+  padding-inline-end: 88px;
+  overflow-x: auto;
+  font-size: var(--text-caption-font-size);
+  line-height: 1.6;
+  direction: ltr;
+  text-align: left;
+}
+
+.cloudConsoleSnippetCopy {
+  position: absolute;
+  inset-block-start: var(--spacing-3);
+  inset-inline-end: var(--spacing-3);
+}
+
+.cloudConsoleSyntaxCommand {
+  color: var(--color-purple-500);
+  font-weight: 600;
+}
+
+.cloudConsoleSyntaxFlag {
+  color: var(--color-primary-500);
+}
+
+.cloudConsoleSyntaxString {
+  color: var(--color-green-500);
+}
+
+.cloudConsoleSyntaxVariable {
+  color: var(--color-orange-500);
+}
+
+.cloudConsoleModelGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--spacing-4);
+  max-block-size: 320px;
+  overflow-y: auto;
+}
+
+.cloudConsoleModelCard {
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+}
+
+@container (max-width: 999px) {
+  .cloudConsoleCdnColumns,
+  .cloudConsoleCdnLists,
+  .cloudConsoleCdnLogs {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .cloudConsoleCdnTiles,
+  .cloudConsoleGpuStrip,
+  .cloudConsoleAiUsage {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .cloudConsoleEdgeFields {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .cloudConsoleEdgeArrow {
+    display: none;
+  }
+
+  .cloudConsoleLimitRow {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
+  }
+}
+
+@container (max-width: 480px) {
+  .cloudConsoleCdnTiles,
+  .cloudConsoleGpuStrip,
+  .cloudConsoleAiUsage,
+  .cloudConsoleChoiceGrid,
+  .cloudConsoleModelGrid,
+  .cloudConsoleEdgeFields,
+  .cloudConsoleTesterResult,
+  .cloudConsoleSpendLegend {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .cloudConsoleLimitRow {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .cloudConsoleDeployBar {
+    margin-inline: calc(var(--spacing-8) * -1);
+    padding-inline: var(--spacing-8);
+  }
+
+  .cloudConsoleCreatePage {
+    --create-gutter: var(--spacing-8);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cloudConsolePop,
+  .cloudConsoleCaret {
+    animation: none;
+  }
+
+  .cloudConsolePop,
+  .cloudConsoleShareBar > span,
+  .cloudConsoleSplitBar > span {
+    transition: none;
+  }
+}
+
+.cloudConsoleSidebarTop {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-6);
+  flex-shrink: 0;
+  block-size: var(--sidebar-row);
+  padding-inline: 8px;
+}
+
+.cloudConsoleSidebarTop .cloudConsoleLogo {
+  transition: opacity calc(var(--sidebar-width-duration) / 2) ease-out calc(var(--sidebar-width-duration) / 2);
+}
+
+.cloudConsoleSidebar[data-collapsed] .cloudConsoleSidebarTop .cloudConsoleLogo {
+  opacity: 0;
+  transition-delay: 0ms;
+}
+
+.cloudConsoleSidebarToggle {
+  position: absolute;
+  inset-block-start: 4px;
+  inset-inline-end: 4px;
+  inline-size: 36px;
+  block-size: 36px;
+  border-radius: var(--radius-3);
+}
+
+.cloudConsoleSidebarChevron {
+  transition: rotate var(--sidebar-toggle-duration) var(--sidebar-toggle-easing);
+}
+
+.cloudConsoleSidebar[data-collapsed] .cloudConsoleSidebarChevron {
+  rotate: 180deg;
+}
+
+.cloudConsoleSidebarChevron:dir(rtl) {
+  scale: -1 1;
+}
+
+.cloudConsoleSidebarLabel {
+  white-space: nowrap;
+  transition:
+    opacity var(--sidebar-label-duration) var(--sidebar-label-easing),
+    translate var(--sidebar-label-duration) var(--sidebar-label-easing);
+  transition-delay: calc(60ms + 40ms * var(--index, 0));
+}
+
+.cloudConsoleSidebar[data-collapsed] .cloudConsoleSidebarLabel {
+  opacity: 0;
+  translate: -10px 0;
+  transition-delay: 0ms;
+}
+
+.cloudConsoleSidebar[data-collapsed] .cloudConsoleSidebarLabel:dir(rtl) {
+  translate: 10px 0;
+}
+
+.cloudConsoleSidebarNav {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sidebar-gap);
+}
+
+.cloudConsoleSidebarHighlight {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline: 0;
+  block-size: var(--sidebar-row);
+  border-radius: var(--radius-3);
+  background: var(--fills-tertiary);
+  translate: 0 calc(var(--rows) * (var(--sidebar-row) + var(--sidebar-gap)) + var(--headings) * (var(--sidebar-heading) + var(--sidebar-gap)));
+  transition: translate var(--sidebar-highlight-duration) var(--sidebar-highlight-easing);
+}
+
+.cloudConsoleSidebarRow {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-6);
+  flex-shrink: 0;
+  block-size: var(--sidebar-row);
+  padding-inline: 11px;
+  border-radius: var(--radius-3);
+  color: var(--label-secondary);
+  font-size: var(--text-label-font-size);
+  font-weight: var(--text-label-font-weight);
+  line-height: var(--text-label-line-height);
+  text-decoration: none;
+  transition: color 0.25s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.cloudConsoleSidebarRow:hover,
+.cloudConsoleSidebarRow[aria-current='page'] {
+  color: var(--label-primary);
+}
+
+.cloudConsoleSidebarRow:focus-visible {
+  outline: 2px solid var(--focus-color);
+  outline-offset: -2px;
+}
+
+.cloudConsoleSidebarRow .cloudConsoleNavCount {
+  margin-inline-start: auto;
+}
+
+.cloudConsoleNavCount {
+  min-inline-size: 20px;
+  padding-inline: var(--spacing-2);
+  color: var(--label-secondary);
+  font-size: var(--text-caption-font-size);
+  line-height: var(--text-caption-line-height);
+  text-align: center;
+}
+
+.cloudConsoleNavCount[data-attention] {
+  color: var(--health-critical-text);
+  font-weight: 600;
+}
+
+.cloudConsoleSidebarHeading {
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  block-size: var(--sidebar-heading);
+  padding-inline: 11px;
+  color: var(--label-secondary);
+}
+
+.cloudConsoleSidebarHeading::before {
+  content: '';
+  position: absolute;
+  inset-inline: 11px;
+  inset-block-start: 50%;
+  block-size: 1px;
+  background: var(--separator-opaque);
+  opacity: 0;
+  transition: opacity var(--sidebar-label-duration) var(--sidebar-label-easing);
+}
+
+.cloudConsoleSidebar[data-collapsed] .cloudConsoleSidebarHeading::before {
+  opacity: 1;
+}
+
+.cloudConsoleUpgrade {
+  position: relative;
+  flex-shrink: 0;
+  margin-block-start: auto;
+  border-radius: var(--radius-4);
+  background-color: var(--fills-quaternary);
+  transition: background-color var(--sidebar-label-duration) var(--sidebar-label-easing) calc(60ms + 40ms * var(--index, 0));
+}
+
+.cloudConsoleSidebar[data-collapsed] .cloudConsoleUpgrade {
+  background-color: transparent;
+  transition-delay: 0ms;
+}
+
+.cloudConsoleUpgradeText {
+  display: grid;
+  gap: var(--spacing-2);
+  inline-size: calc(var(--sidebar-expanded) - 20px);
+  box-sizing: border-box;
+  padding: var(--spacing-6);
+  white-space: normal;
+}
+
+.cloudConsoleUpgradeIcon {
+  position: absolute;
+  inset-block-end: 0;
+  inset-inline-start: 0;
+  display: grid;
+  place-items: center;
+  inline-size: var(--sidebar-row);
+  block-size: var(--sidebar-row);
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-3);
+  background: none;
+  color: var(--label-secondary);
+  opacity: 0;
+  cursor: pointer;
+  transition: opacity calc(var(--sidebar-width-duration) / 2) ease-out;
+}
+
+.cloudConsoleSidebar[data-collapsed] .cloudConsoleUpgradeIcon {
+  opacity: 1;
+  transition-delay: calc(var(--sidebar-width-duration) / 3);
+}
+
+.cloudConsoleUpgradeIcon:hover {
+  background: var(--fills-quaternary);
+  color: var(--label-primary);
+}
+
+.cloudConsoleUpgradeIcon:focus-visible {
+  outline: 2px solid var(--focus-color);
+  outline-offset: -2px;
+}
+
+.cloudConsoleUpgradeDot {
+  position: absolute;
+  inset-block-start: 10px;
+  inset-inline-end: 10px;
+  inline-size: 8px;
+  block-size: 8px;
+  border-radius: 50%;
+  background: var(--color-primary-500);
+  box-shadow: 0 0 0 2px var(--surface-secondary);
+}
+
+.cloudConsoleLargeTitle {
+  font-size: var(--text-title-lg-font-size);
+  font-weight: var(--text-title-lg-font-weight);
+  line-height: var(--text-title-lg-line-height);
+  letter-spacing: var(--text-title-lg-letter-spacing);
+}
+
+.cloudConsoleGroupTitle {
+  padding-inline: var(--spacing-6);
+  color: var(--label-secondary);
+}
+
+.cloudConsoleServiceGroup {
+  display: grid;
+  gap: var(--spacing-4);
+}
+
+.cloudConsoleOverview > .cloudConsoleServiceGroup {
+  grid-column: 1 / -1;
+}
+
+.cloudConsoleServiceList,
+.cloudConsoleFeed {
+  display: grid;
+  gap: var(--spacing-1);
+  margin: 0;
+  padding: 6px;
+  list-style: none;
+  border-radius: var(--radius-5);
+  background: var(--fills-quaternary);
+}
+
+.cloudConsoleServiceRow,
+.cloudConsoleFeedRow {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: var(--spacing-6);
+  inline-size: 100%;
+  min-block-size: var(--sidebar-row);
+  box-sizing: border-box;
+  padding: var(--spacing-4) var(--spacing-6);
+  border: 0;
+  border-radius: var(--radius-3);
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+}
+
+button.cloudConsoleServiceRow,
+button.cloudConsoleFeedRow {
+  cursor: pointer;
+}
+
+button:is(.cloudConsoleServiceRow, .cloudConsoleFeedRow):hover {
+  background: var(--fills-quaternary);
+}
+
+.cloudConsoleServiceRow[aria-current] {
+  background: var(--fills-tertiary);
+}
+
+:is(.cloudConsoleServiceRow, .cloudConsoleFeedRow):focus-visible {
+  outline: 2px solid var(--focus-color);
+  outline-offset: -2px;
+}
+
+.cloudConsoleServiceRow > .cloudConsoleDot {
+  margin-inline: var(--spacing-2);
+}
+
+.cloudConsoleServiceStatus {
+  color: var(--label-secondary);
+}
+
+.cloudConsoleServiceRow:has(.cloudConsoleDot:is([data-health='critical'], [data-health='warning'])) .cloudConsoleServiceStatus {
+  color: var(--health-text);
+}
+
+.cloudConsoleServiceRow:has(.cloudConsoleDot[data-health='critical']) {
+  --health-text: var(--health-critical-text);
+}
+
+.cloudConsoleServiceRow:has(.cloudConsoleDot[data-health='warning']) {
+  --health-text: var(--health-warning-text);
+}
+
+.cloudConsoleServiceSpark {
+  inline-size: 88px;
+  block-size: 24px;
+}
+
+.cloudConsoleFeedRow > :last-child {
+  grid-column: -2 / -1;
+}
+
+.cloudConsoleUpdateHint {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-3);
+  color: var(--color-primary-500);
+}
+
+.cloudConsoleUpdateDot {
+  inline-size: 6px;
+  block-size: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.cloudConsoleStartCards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--spacing-8);
+}
+
+.cloudConsoleTypeCards {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--spacing-8);
+}
+
+.cloudConsoleTypeCard {
+  position: relative;
+  transition: background-color 0.2s ease;
+}
+
+.cloudConsoleTypeCard:has(.cloudConsoleTypeLink:hover) {
+  background: var(--fills-tertiary);
+}
+
+.cloudConsoleTypeCard:has(.cloudConsoleTypeLink:focus-visible) {
+  outline: 2px solid var(--focus-color);
+  outline-offset: 2px;
+}
+
+.cloudConsoleTypeLink {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-1);
+  align-self: flex-start;
+  margin-block-start: auto;
+  color: var(--color-primary-500);
+  font: inherit;
+  font-size: var(--text-label-sm-font-size);
+  text-decoration: none;
+  outline: none;
+}
+
+.cloudConsoleTypeLink::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+
+.cloudConsoleTypeAction {
+  position: relative;
+  z-index: 1;
+}
+
+.cloudConsoleTypeBreakdown {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-2) var(--spacing-6);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cloudConsoleTypeBreakdown > li {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-2);
+}
+
+.cloudConsoleTypeMetric {
+  color: var(--label-primary);
+  font-weight: 500;
+}
+
+.cloudConsoleUsageCharts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--spacing-8);
+}
+
+.cloudConsoleInspectorDrawer {
+  --outer-space: var(--sidebar-inset);
+
+  inline-size: min(380px, calc(100cqi - 24px));
+  block-size: calc(100% - 52px - var(--outer-space) * 2);
+  max-block-size: none;
+  margin-block-start: calc(52px + var(--outer-space));
+  padding: var(--spacing-10);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: var(--surface-secondary);
+}
+
+.cloudConsoleServiceInspector {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: var(--spacing-8);
+}
+
+.cloudConsoleInspectorHeader {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--spacing-6);
+}
+
+.cloudConsoleInspectorSummary {
+  color: var(--label-primary);
+}
+
+.cloudConsoleInspectorActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-4);
+}
+
+.cloudConsoleInspectorForm {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--spacing-4);
+}
+
+.cloudConsoleInspectorOpen {
+  justify-self: start;
+}
+
+.cloudConsoleNodesInput {
+  inline-size: 5ch;
+  padding-inline: 0;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.cloudConsoleInfoList {
+  display: grid;
+  margin: 0;
+  padding-inline: var(--spacing-6);
+  border-radius: var(--radius-4);
+  background: var(--fills-quaternary);
+}
+
+.cloudConsoleInfoRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-8);
+  min-block-size: 40px;
+  padding-block: var(--spacing-3);
+}
+
+.cloudConsoleInfoRow + .cloudConsoleInfoRow {
+  border-block-start: 1px solid var(--separator-non-opaque);
+}
+
+.cloudConsoleInfoRow > dt {
+  color: var(--label-secondary);
+}
+
+.cloudConsoleInfoRow > dd {
+  margin: 0;
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+  text-align: end;
+}
+
+.cloudConsoleGroupedSections,
+.cloudConsoleJobOverview {
+  display: grid;
+  gap: var(--spacing-8);
+}
+
+.cloudConsoleJobOverview {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.cloudConsoleGroupedSection {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: var(--spacing-6);
+  padding: var(--spacing-8);
+}
+
+.cloudConsoleGroupedSection .cloudConsoleInfoList {
+  padding-inline: 0;
+  background: none;
+}
+
+.cloudConsoleLineChart {
+  --area-color: var(--hue, var(--color-primary-500));
+
+  display: grid;
+  gap: var(--spacing-4);
+}
+
+.cloudConsoleLineChartHead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--spacing-6);
+  min-inline-size: 0;
+}
+
+.cloudConsoleLineChartSummary {
+  min-inline-size: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cloudConsoleLineChartPlot {
+  position: relative;
+  block-size: 88px;
+  direction: ltr;
+  border-radius: var(--radius-4);
+  cursor: crosshair;
+  touch-action: pan-y;
+}
+
+.cloudConsoleLineChartGrid {
+  stroke: var(--separator-non-opaque);
+  stroke-width: 1;
+  opacity: 0.6;
+}
+
+.cloudConsoleLineChartCursor {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: var(--x);
+  inline-size: 1px;
+  background: var(--separator-opaque);
+  pointer-events: none;
+}
+
+.cloudConsoleLineChartPlot:focus-visible {
+  outline: 2px solid var(--focus-color);
+  outline-offset: 4px;
+}
+
+.cloudConsoleLineChartPlot > svg {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  overflow: visible;
+}
+
+.cloudConsoleLineChartLine {
+  fill: none;
+  stroke: var(--hue, var(--color-primary-500));
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.cloudConsoleLineChartMarker {
+  position: absolute;
+  inset-inline-start: var(--x);
+  inset-block-start: var(--y);
+  inline-size: 10px;
+  block-size: 10px;
+  margin: -5px;
+  border-radius: 50%;
+  background: var(--hue, var(--color-primary-500));
+  box-shadow: 0 0 0 2px var(--surface-secondary);
+  pointer-events: none;
+}
+
+.cloudConsoleHeroIncident {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--spacing-8);
+  padding: var(--spacing-8);
+  border-radius: var(--radius-6);
+  background: var(--fills-quaternary);
+}
+
+.cloudConsoleHeroEyebrow {
+  color: var(--health-critical-text);
+  font-weight: 500;
+}
+
+.cloudConsoleMessage {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr);
+  gap: var(--spacing-6);
+  padding-block-end: var(--spacing-8);
+}
+
+.cloudConsoleMessage > :first-child {
+  inline-size: 24px;
+  block-size: 24px;
+}
+
+.cloudConsoleMessageBubble {
+  justify-self: start;
+  max-inline-size: 60ch;
+  padding: var(--spacing-4) var(--spacing-6);
+  border-radius: var(--radius-4);
+  border-start-start-radius: var(--radius-1);
+  background: var(--fills-tertiary);
+}
+
+.cloudConsoleMessage[data-own] .cloudConsoleMessageBubble {
+  background: oklch(from var(--color-primary-500) l c h / 0.12);
+}
+
+.cloudConsoleTimelineEntry:has(+ .cloudConsoleMessage)::before {
+  display: none;
+}
+
+.cloudConsoleTimelineEntry > .cloudConsoleBreak {
+  align-self: center;
+}
+
+.cloudConsoleAiSummary {
+  display: grid;
+  gap: var(--spacing-8);
+}
+
+.cloudConsoleHeadline {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-8) var(--spacing-20);
+}
+
+.cloudConsoleHeadlineItem {
+  display: grid;
+}
+
+.cloudConsoleAdvancedTrigger {
+  justify-self: start;
+  max-inline-size: 100%;
+  padding-inline: 0;
+}
+
+.cloudConsoleAdvanced {
+  display: grid;
+  gap: var(--spacing-10);
+  padding-block: var(--spacing-4) var(--spacing-2);
+}
+
+.cloudConsoleCreatePage {
+  --create-width: 720px;
+  --create-gutter: var(--spacing-12);
+}
+
+.cloudConsoleCreatePage > .cloudConsolePageHeader,
+.cloudConsoleCreateBody {
+  inline-size: 100%;
+  max-inline-size: var(--create-width);
+}
+
+.cloudConsoleCreateBody {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--spacing-12);
+}
+
+.cloudConsoleCreateSection {
+  display: grid;
+  gap: var(--spacing-4);
+}
+
+.cloudConsoleCreateBar {
+  justify-content: space-between;
+  margin-inline: calc(var(--create-gutter) * -1);
+  padding-inline: var(--create-gutter) max(var(--create-gutter), calc(100% + var(--create-gutter) - var(--create-width)));
+}
+
+.cloudConsoleRecommended {
+  display: inline-flex;
+  align-items: center;
+  padding-inline: var(--spacing-3);
+  border-radius: 999px;
+  background: oklch(from var(--color-primary-500) l c h / 0.12);
+  color: var(--color-primary-500);
+  font-weight: 500;
+}
+
+.cloudConsoleLayer.cloudConsolePanelDrawer.cloudConsoleCreatePanel {
+  inline-size: min(560px, calc(100cqi - 24px));
+}
+
+.cloudConsoleModelGrid {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  max-block-size: none;
+  overflow: visible;
+}
+
+.cloudConsoleModelCard {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--spacing-6);
+  padding: var(--spacing-6);
+  border-radius: var(--radius-4);
+  background: var(--fills-quaternary);
+}
+
+.cloudConsoleModelIcon {
+  display: grid;
+  place-items: center;
+  inline-size: 40px;
+  block-size: 40px;
+  border-radius: var(--radius-3);
+  background: oklch(from var(--color-primary-500) l c h / 0.12);
+  color: var(--color-primary-500);
+  font-weight: 600;
+}
+
+.cloudConsoleLaunchSteps {
+  display: grid;
+  gap: var(--spacing-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cloudConsoleLaunchSteps > li {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-5);
+}
+
+.cloudConsoleLaunchSteps > li[data-state='next'] {
+  color: var(--label-secondary);
+}
+
+.cloudConsoleFrame {
+  timeline-scope: --cloud-console-page;
+}
+
+.cloudConsolePage:has(.cloudConsoleLargeTitle) {
+  scroll-timeline: --cloud-console-page block;
+}
+
+@supports (animation-timeline: scroll()) {
+  .cloudConsoleFrame:has(.cloudConsoleLargeTitle) .cloudConsoleHeader:not(:has(.cloudConsoleCrumbParent)) .cloudConsoleCrumbCurrent {
+    opacity: 0;
+    animation: cloudConsoleTitleIn linear both;
+    animation-timeline: --cloud-console-page;
+    animation-range: 40px 80px;
+  }
+
+  .cloudConsoleLargeTitle {
+    animation: cloudConsoleTitleOut linear both;
+    animation-timeline: --cloud-console-page;
+    animation-range: 0 64px;
+  }
+}
+
+@keyframes cloudConsoleTitleIn {
+  from {
+    opacity: 0;
+    translate: 0 6px;
+  }
+
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+@keyframes cloudConsoleTitleOut {
+  to {
+    opacity: 0;
+    translate: 0 -6px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cloudConsoleShell,
+  .cloudConsoleSidebarChevron,
+  .cloudConsoleSidebarHighlight,
+  .cloudConsoleSidebarTop .cloudConsoleLogo,
+  .cloudConsoleUpgradeIcon {
+    transition: none;
+  }
+
+  .cloudConsoleSidebarLabel,
+  .cloudConsoleSidebar[data-collapsed] .cloudConsoleSidebarLabel,
+  .cloudConsoleSidebar[data-collapsed] .cloudConsoleSidebarLabel:dir(rtl) {
+    translate: none;
+    transition: opacity 150ms ease;
+  }
+
+  .cloudConsoleLargeTitle,
+  .cloudConsoleFrame:has(.cloudConsoleLargeTitle) .cloudConsoleHeader:not(:has(.cloudConsoleCrumbParent)) .cloudConsoleCrumbCurrent {
+    opacity: 1;
+    animation: none;
+  }
+}
+
+@container (max-width: 999px) {
+  .cloudConsoleJobOverview,
+  .cloudConsoleStartCards {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .cloudConsoleTypeCards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@container (max-width: 480px) {
+  .cloudConsoleTypeCards,
+  .cloudConsoleUsageCharts {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .cloudConsoleServiceRow,
+  .cloudConsoleFeedRow {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+  }
+
+  .cloudConsoleServiceSpark,
+  .cloudConsoleFeedRow > :nth-child(3):not(:last-child) {
+    display: none;
+  }
+
+  .cloudConsoleHeroIncident {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  .cloudConsoleHeroIncident > .cloudConsoleActions {
+    grid-column: 1 / -1;
+  }
+
+  .cloudConsoleModelCard {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  .cloudConsoleModelCard > button {
+    grid-column: 2;
+    justify-self: start;
+  }
+}

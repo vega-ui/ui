@@ -58,7 +58,7 @@ export default function BasicUsage() {
 
 - Размер: стиль `label`, не крупнее текста вокруг, высотой со строку; см. стилизацию
 - Внешний вид: `fill`, `outline`, `ghost`, `surface`
-- Варианты: `success`, `error`, `warning`, `info`
+- Варианты: `success`, `error`, `warning`, `info`, `neutral`
 
 ## Связанные документы
 
