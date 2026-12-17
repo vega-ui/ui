@@ -1,18 +1,15 @@
 import { useId } from 'react';
-import { Button, Heading, Icon, Link, Popover, PopoverContent, PopoverTrigger, Text } from '@vega-ui/react';
-import { ExternalLinkIcon } from '@vega-ui/icons';
-import type { Source } from '../data';
+import { Button, Collapsible, CollapsibleContent, CollapsibleTrigger, Heading, Icon, Link, Popover, PopoverContent, PopoverTrigger, Text } from '@vega-ui/react';
+import { ChevronDownIcon, ExternalLinkIcon } from '@vega-ui/icons';
+import { formatCount, type Source } from '../data';
 
-function SourceChip({ source, index }: { source: Source, index: number }) {
+export function Footnote({ source, index }: { source: Source, index: number }) {
   const titleId = useId();
 
   return (
-    <Popover placement='top-start'>
+    <Popover placement='top'>
       <PopoverTrigger asChild>
-        <Button size='sm' variant='secondary' appearance='ghost' className='aiChatSource' aria-label={`Source ${index + 1}: ${source.title}`}>
-          <span className='aiChatSourceIndex' aria-hidden='true'>{index + 1}</span>
-          <span className='aiChatSourceSite'>{source.site}</span>
-        </Button>
+        <button type='button' className='aiChatFootnote' aria-label={`Source ${index + 1}: ${source.title}`}>{index + 1}</button>
       </PopoverTrigger>
       <PopoverContent role='dialog' aria-labelledby={titleId} className='aiChatSourcePopover'>
         <Text textStyle='caption' className='aiChatMuted aiChatTruncate'>{source.site}</Text>
@@ -28,18 +25,31 @@ function SourceChip({ source, index }: { source: Source, index: number }) {
 }
 
 export function Sources({ sources }: { sources: Source[] }) {
-  const labelId = useId();
-
   return (
-    <div className='aiChatSources' role='group' aria-labelledby={labelId}>
-      <Text id={labelId} textStyle='caption' className='aiChatMuted'>Sources</Text>
-      <ul className='aiChatSourceList'>
-        {sources.map((source, index) => (
-          <li key={source.id}>
-            <SourceChip source={source} index={index} />
-          </li>
-        ))}
-      </ul>
+    <div className='aiChatSources'>
+      <Collapsible>
+        <CollapsibleTrigger asChild>
+          <Button size='sm' variant='secondary' appearance='transparent' className='aiChatReasoningTrigger'>
+            {`Sources · ${formatCount.format(sources.length)}`}
+            <Icon size='xs' className='aiChatReasoningChevron'><ChevronDownIcon /></Icon>
+          </Button>
+        </CollapsibleTrigger>
+        <CollapsibleContent>
+          <ol className='aiChatSourceList'>
+            {sources.map((source, index) => (
+              <li key={source.id} className='aiChatSourceItem'>
+                <Text textStyle='caption' className='aiChatSourceIndex aiChatNumber' aria-hidden='true'>{index + 1}</Text>
+                <span className='aiChatSourceText'>
+                  <Link href={source.url} target='_blank' rel='noreferrer' className='aiChatBreak'>
+                    <Text textStyle='body-sm'>{source.title}</Text>
+                  </Link>
+                  <Text textStyle='caption' className='aiChatMuted aiChatTruncate'>{source.site}</Text>
+                </span>
+              </li>
+            ))}
+          </ol>
+        </CollapsibleContent>
+      </Collapsible>
     </div>
   );
 }

@@ -10,8 +10,8 @@
 | --- | --- | --- |
 | `--input-size` | stepper buttons | keeps controls square with the field |
 | `--text-color` | stepper buttons | icon color |
-| `--fills-quaternary-hover` | stepper buttons | hover state |
-| `--fills-quaternary-active` | stepper buttons | active state |
+| `--fills-quaternary-strong` | stepper buttons | hover state |
+| `--fills-quaternary-stronger` | stepper buttons | active state |
 | `--button-color` | `NumberFieldIncrementButton`, `NumberFieldDecrementButton` | Button icon color. |
 | `--button-color-hover` | `NumberFieldIncrementButton`, `NumberFieldDecrementButton` | Button icon color on hover. |
 | `--button-color-active` | `NumberFieldIncrementButton`, `NumberFieldDecrementButton` | Button icon color while pressed. |

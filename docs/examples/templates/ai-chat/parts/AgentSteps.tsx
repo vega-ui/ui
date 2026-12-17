@@ -1,8 +1,7 @@
 import { useId, useState, type ReactNode } from 'react';
 import { Button, Card, Collapsible, CollapsibleContent, CollapsibleTrigger, Heading, Icon, Spinner, Text, VisuallyHidden } from '@vega-ui/react';
 import { ChevronDownIcon, FilePenLineIcon, FileSearchIcon, GlobeIcon, MailIcon, ShieldAlertIcon, SquareTerminalIcon } from '@vega-ui/icons';
-import { formatCount, type ApprovalRequest, type Decision, type Step, type StepKind } from '../data';
-import { stepHues } from '../hues';
+import { formatCount, type ApprovalRequest, type Decision, type Step, type StepKind, type StepStatus } from '../data';
 
 const stepIcons: Record<StepKind, ReactNode> = {
   search: <GlobeIcon />,
@@ -33,20 +32,30 @@ const stepLabel = (step: Step) => {
   return step.label;
 };
 
-function StepStatus({ step }: { step: Step }) {
+const stepStates: Partial<Record<StepStatus, { label: string, tone: string }>> = {
+  failed: { label: 'Failed', tone: 'error' },
+  denied: { label: 'Denied', tone: 'error' },
+  waiting: { label: 'Needs approval', tone: 'warning' },
+  stopped: { label: 'Stopped', tone: 'neutral' },
+};
+
+function StepState({ step }: { step: Step }) {
   if (step.status === 'running') return <Spinner size={1} variant='secondary' aria-label='In progress' />;
   if (step.status === 'done') return <Text textStyle='caption' className='aiChatMuted aiChatNumber'>{formatSeconds(step.seconds)}</Text>;
-  if (step.status === 'failed') return <Text textStyle='caption' className='aiChatStepTag' data-tone='error'>Failed</Text>;
-  if (step.status === 'denied') return <Text textStyle='caption' className='aiChatStepTag' data-tone='error'>Denied</Text>;
-  if (step.status === 'waiting') return <Text textStyle='caption' className='aiChatStepTag' data-tone='warning'>Needs approval</Text>;
 
-  return <Text textStyle='caption' className='aiChatMuted'>Stopped</Text>;
+  const state = stepStates[step.status];
+  return (
+    <span className='aiChatStatus' data-tone={state?.tone}>
+      <span className='aiChatDot' aria-hidden='true' />
+      <Text textStyle='caption'>{state?.label}</Text>
+    </span>
+  );
 }
 
 function StepRow({ step }: { step: Step }) {
   return (
     <li className='aiChatStep' data-status={step.status}>
-      <span className='aiChatStepIcon' data-hue={stepHues[step.kind]} aria-hidden='true'>
+      <span className='aiChatStepIcon' aria-hidden='true'>
         <Icon size='xs'>{stepIcons[step.kind]}</Icon>
       </span>
       <span className='aiChatStepText'>
@@ -56,7 +65,7 @@ function StepRow({ step }: { step: Step }) {
         {step.decision && step.status !== 'waiting' && <Text textStyle='caption' className='aiChatMuted'>{decisionNotes[step.decision]}</Text>}
       </span>
       <span className='aiChatStepStatus'>
-        <StepStatus step={step} />
+        <StepState step={step} />
       </span>
     </li>
   );

@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type Dispatch, type SetStateAction } from 'react';
 import { editBranch, switchBranch } from './branches';
 import {
+  snippetOf,
   titleFromPrompt,
   type Account,
   type Api,
@@ -272,6 +273,7 @@ export const useChat = (api: Api) => {
 
         pending.current = null;
         const working = reply.run !== undefined;
+        setConversations((current) => current.map((item) => (item.id === conversationId ? { ...item, snippet: snippetOf(reply.blocks) ?? item.snippet } : item)));
         updateThread(conversationId, (thread) => ({
           ...thread,
           artifacts: reply.artifact ? upsertArtifact(thread.artifacts, reply.artifact) : thread.artifacts,
@@ -453,6 +455,10 @@ export const useChat = (api: Api) => {
     if (activeId === id) setActiveId(null);
   };
 
+  const restore = (conversation: Conversation, index: number) => {
+    setConversations((current) => [...current.slice(0, index), conversation, ...current.slice(index)]);
+  };
+
   const createProject = () => {
     const project: Project = { id: nextId('project'), name: 'Untitled project', chats: 0 };
     setProjects((current) => [...current, project]);
@@ -496,6 +502,7 @@ export const useChat = (api: Api) => {
     rename,
     togglePin,
     remove,
+    restore,
     removeAll,
     createProject,
   };

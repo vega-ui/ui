@@ -11,7 +11,7 @@ export function ChannelsCard({ channels }: { channels: ChannelShare[] | null }) 
 
   if (channels === null) {
     return (
-      <Card size='sm' appearance='outline' aria-labelledby={titleId} aria-busy='true' className='dataConsoleCard dataConsoleChannels'>
+      <Card size='sm' aria-labelledby={titleId} aria-busy='true' className='dataConsoleCard dataConsoleChannels'>
         <CardHeader id={titleId} title='Revenue by channel' description={<Skeleton>$000,000 across 4 channels</Skeleton>} />
         <Skeleton className='dataConsoleMeterSkeleton' />
         <ul className='dataConsoleLegendList'>
@@ -30,7 +30,7 @@ export function ChannelsCard({ channels }: { channels: ChannelShare[] | null }) 
   const share = (value: number) => (total === 0 ? 0 : value / total);
 
   return (
-    <Card size='sm' appearance='outline' aria-labelledby={titleId} className='dataConsoleCard dataConsoleChannels'>
+    <Card size='sm' aria-labelledby={titleId} className='dataConsoleCard dataConsoleChannels'>
       <CardHeader
         id={titleId}
         title='Revenue by channel'

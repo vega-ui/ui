@@ -218,6 +218,8 @@ const stressCounterparties = [
   '🚚 Express Freight & Warehousing Cooperative of the Northern Territories 📦',
 ];
 
+const PENDING_TRANSACTIONS = 6;
+
 const createTransactionSource = (scenario: Scenario): TransactionSource => {
   const today = startOfToday();
   const stress = scenario === 'stress';
@@ -244,7 +246,7 @@ const createTransactionSource = (scenario: Scenario): TransactionSource => {
       counterparty: getCounterparty(index, kind),
       category: kind.category,
       type: kind.type,
-      pending: index < 6,
+      pending: index < PENDING_TRANSACTIONS,
       amount: round(size) * direction,
     };
   };
@@ -667,8 +669,15 @@ export function createApi(scenario: Scenario) {
     });
   };
 
+  const counts: Partial<Record<PageId, number>> = scenario === 'loading' ? {} : {
+    transactions: Math.min(transactions.count, PENDING_TRANSACTIONS),
+    orders: createOrders(scenario).filter((order) => order.status === 'pending').length,
+    reports: reports.history.filter((run) => run.status === 'failed').length,
+  };
+
   return {
     scenario,
+    counts,
     loadDashboard: (range: string, attempt: number) => {
       const [start, end] = range.split('/');
       return respond('dashboard', attempt, () => createDashboard(scenario, [start, end]), 'The metrics service did not respond in time.');

@@ -106,8 +106,8 @@ Do not call a theme finished until it has intentional values for:
 - `--border-color-hover`
 - `--focus-color`
 - `--fills-primary`
-- `--fills-primary-hover`
-- `--fills-primary-active`
+- `--fills-primary-strong`
+- `--fills-primary-stronger`
 - `--fills-secondary`
 - `--fills-tertiary`
 - `--label-primary`

@@ -20,7 +20,7 @@
 
 - `ColorField`: наследует вид поля от `TextField`.
 - `ColorFieldInput`: использует ту же поверхность и оформление текста, что и другие текстовые поля.
-- `ColorFieldTrigger`: прозрачная вторичная `Button`, чьи локальные переменные ссылаются на токены темы, такие как `--text-color` и `--fills-quaternary-hover`. Её размер следует за `size` поля.
+- `ColorFieldTrigger`: прозрачная вторичная `Button`, чьи локальные переменные ссылаются на токены темы, такие как `--text-color` и `--fills-quaternary-strong`. Её размер следует за `size` поля.
 - Цветовые части в поповере следуют своим контрактам; см. [стилизацию ColorArea](../color-area/styling.md) и [ColorSwatch](../color-swatch/index.md).
 
 ## Взаимодействие состояний и вариантов

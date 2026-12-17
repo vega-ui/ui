@@ -8,8 +8,8 @@
     --checkbox-br-ratio: var(--br-ratio);
 
     --checkbox-border-color: var(--fills-primary);
-    --checkbox-border-color-hover: var(--fills-primary-hover);
-    --checkbox-border-color-active: var(--fills-primary-active);
+    --checkbox-border-color-hover: var(--fills-primary-strong);
+    --checkbox-border-color-active: var(--fills-primary-stronger);
 
     --checkbox-background-color: transparent;
     --checkbox-color: inherit;

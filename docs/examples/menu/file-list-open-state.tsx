@@ -23,7 +23,7 @@ export default function FileListOpenState() {
   return (
     <ul style={{ display: 'grid', gap: 'var(--spacing-3)', margin: 0, padding: 0, listStyle: 'none', width: '100%', maxWidth: 420 }}>
       {files.map((file) => (
-        <Attachment key={file.id} asChild style={openFile === file.id ? { background: 'var(--fills-tertiary-active)' } : undefined}>
+        <Attachment key={file.id} asChild style={openFile === file.id ? { background: 'var(--fills-tertiary-stronger)' } : undefined}>
           <li>
             <AttachmentThumbnail><Icon><FileIcon /></Icon></AttachmentThumbnail>
             <div style={{ display: 'grid', flex: 1, minWidth: 0 }}>

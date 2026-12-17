@@ -1,8 +1,8 @@
 .token {
     --token-color: var(--label-primary);
     --token-background-color: var(--fills-secondary);
-    --token-background-color-hover: var(--fills-secondary-hover);
-    --token-background-color-active: var(--fills-secondary-active);
+    --token-background-color-hover: var(--fills-secondary-strong);
+    --token-background-color-active: var(--fills-secondary-stronger);
 
     display: inline-flex;
     align-items: center;

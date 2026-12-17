@@ -29,6 +29,7 @@ import {
 } from '@vega-ui/react';
 import {
   CheckIcon,
+  ChevronLeftIcon,
   ChevronRightIcon,
   ChevronsUpDownIcon,
   CircleAlertIcon,
@@ -59,6 +60,7 @@ interface SidebarProps {
   onOpenFind: () => void
   onRetry: () => void
   onClose?: () => void
+  onCollapse?: () => void
 }
 
 const skeletonRows = [
@@ -196,7 +198,7 @@ function TreeSkeleton() {
 }
 
 export function Sidebar(props: SidebarProps) {
-  const { load, data, pages, currentId, expanded, onChangeExpanded, actions, container, compact, onOpenFind, onRetry, onClose } = props;
+  const { load, data, pages, currentId, expanded, onChangeExpanded, actions, container, compact, onOpenFind, onRetry, onClose, onCollapse } = props;
   const ready = load === 'ready';
 
   return (
@@ -212,6 +214,16 @@ export function Sidebar(props: SidebarProps) {
                 </Button>
               </TooltipTrigger>
               <TooltipContent><Text textStyle='body-sm'>New page</Text></TooltipContent>
+            </Tooltip>
+          )}
+          {onCollapse && (
+            <Tooltip>
+              <TooltipTrigger asChild>
+                <Button square size='sm' variant='secondary' appearance='transparent' className='docsSidebarToggle' aria-label='Hide sidebar' onClick={onCollapse}>
+                  <Icon className='docsDirectional'><ChevronLeftIcon /></Icon>
+                </Button>
+              </TooltipTrigger>
+              <TooltipContent><Text textStyle='body-sm'>Hide sidebar</Text></TooltipContent>
             </Tooltip>
           )}
           {onClose && <CloseButton onClick={onClose} />}

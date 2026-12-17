@@ -119,7 +119,7 @@ function Preview({ settings }: { settings: AppearanceSettings }) {
     <div className='workspacePreviewColumn'>
       <Text textStyle='caption' className='workspaceMuted'>Preview</Text>
       <div className={themeClass ? `workspacePreview ${themeClass}` : 'workspacePreview'} style={style} data-density={settings.density} aria-label='Preview of the chosen appearance' role='img'>
-        <Card size='sm' className='workspacePreviewCard'>
+        <Card size='sm' appearance='transparent' className='workspacePreviewCard'>
           <div className='workspacePerson'>
             <Avatar size='sm' aria-hidden='true'><AvatarFallback>HL</AvatarFallback></Avatar>
             <div className='workspacePersonText'>

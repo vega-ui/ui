@@ -67,7 +67,7 @@ function ShareForm({ api, conversation, titleId, onCopy }: ShareFormProps) {
   );
   if (state.status === 'error') {
     field = (
-      <Alert variant='error' appearance='surface' textStyle='label'>
+      <Alert variant='error' textStyle='label'>
         <AlertIcon><CircleAlertIcon /></AlertIcon>
         <AlertContent>
           <Text>Couldn’t create a link</Text>

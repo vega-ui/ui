@@ -1,6 +1,5 @@
 import { useId, useState } from 'react';
 import {
-  Badge,
   Button,
   Card,
   Heading,
@@ -16,7 +15,6 @@ import { CalendarPlusIcon, ChevronDownIcon, CircleCheckIcon, CircleXIcon, Downlo
 import { STUDIO_ZONE, addOns, type Booking, type Service } from '../data';
 import { formatDuration, formatLongDay, formatMoney, formatTime, formatZoneOffset, shiftTime, toMinutes, fromMinutes } from '../dates';
 import { useApp } from '../parts/app';
-import { CancelDialog } from '../parts/CancelDialog';
 import { PersonAvatar } from '../parts/PersonAvatar';
 import { RescheduleDialog } from '../parts/RescheduleDialog';
 
@@ -53,9 +51,15 @@ export function ConfirmationStep({ booking, service, timeZone, onChangeBooking, 
   };
 
   const cancel = async () => {
-    await api.cancel(booking);
+    setCancelling(true);
+    try {
+      await api.cancel(booking);
+      setCancelled(true);
+      notices.add({ title: 'Booking cancelled', description: summary, tone: 'success', action: { label: 'Undo', onAction: () => setCancelled(false) } }, { timeout: 6000 });
+    } catch (reason) {
+      notices.add({ title: reason instanceof Error ? reason.message : 'Something went wrong.', tone: 'error', action: { label: 'Retry', onAction: cancel } }, { timeout: 8000 });
+    }
     setCancelling(false);
-    setCancelled(true);
   };
 
   return (
@@ -70,13 +74,16 @@ export function ConfirmationStep({ booking, service, timeZone, onChangeBooking, 
         </Text>
       </div>
 
-      <Card appearance='outline' size='sm' className='appointmentsConfirmationCard' aria-labelledby={`${id}-service`}>
+      <Card appearance='transparent' size='sm' className='appointmentsCard appointmentsConfirmationCard' aria-labelledby={`${id}-service`}>
         <div className='appointmentsConfirmationTop'>
           <div className='appointmentsStack'>
             <Text id={`${id}-service`} textStyle='title-sm' className='appointmentsWrap'>{service.name}</Text>
             <Text textStyle='body-sm' className='appointmentsMuted appointmentsNumeric'>Booking {booking.code}</Text>
           </div>
-          <Badge variant={cancelled ? 'error' : 'success'} appearance='ghost'>{cancelled ? 'Cancelled' : 'Confirmed'}</Badge>
+          <Text textStyle='body-sm' className='appointmentsStatus' data-status={cancelled ? 'cancelled' : 'confirmed'}>
+            <span className='appointmentsDot' aria-hidden='true' />
+            {cancelled ? 'Cancelled' : 'Confirmed'}
+          </Text>
         </div>
         <Separator />
         <dl className='appointmentsFacts'>
@@ -143,7 +150,7 @@ export function ConfirmationStep({ booking, service, timeZone, onChangeBooking, 
                 </MenuContent>
               </Menu>
               <Button size='sm' variant='secondary' appearance='ghost' onClick={() => setRescheduling(true)}>Reschedule</Button>
-              <Button size='sm' variant='secondary' appearance='transparent' className='appointmentsDanger' onClick={() => setCancelling(true)}>Cancel booking</Button>
+              <Button size='sm' variant='secondary' appearance='transparent' className='appointmentsDanger' disabled={cancelling} onClick={cancel}>{cancelling ? 'Cancelling…' : 'Cancel booking'}</Button>
             </div>
           </>
         )}
@@ -155,11 +162,6 @@ export function ConfirmationStep({ booking, service, timeZone, onChangeBooking, 
         target={rescheduling ? { serviceId: booking.serviceId, specialistId: booking.specialist?.id ?? booking.specialistId, date: booking.date, time: booking.time, summary } : null}
         onClose={() => setRescheduling(false)}
         onConfirm={reschedule}
-      />
-      <CancelDialog
-        target={cancelling ? { summary: `${summary}, ${formatLongDay(booking.date)}`, audience: 'client' } : null}
-        onClose={() => setCancelling(false)}
-        onConfirm={cancel}
       />
     </section>
   );

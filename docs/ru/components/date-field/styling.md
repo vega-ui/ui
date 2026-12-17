@@ -19,7 +19,7 @@
 
 - `DateField`: наследует большую часть визуала поля от `TextField`.
 - `DateFieldInput`: использует ту же поверхность поля и оформление текста, что и другие поля ввода.
-- `DateFieldTrigger`: задаёт локальные переменные кнопки, ссылающиеся на токены темы, например `--text-color` и `--fills-quaternary-hover`.
+- `DateFieldTrigger`: задаёт локальные переменные кнопки, ссылающиеся на токены темы, например `--text-color` и `--fills-quaternary-strong`.
 - `DateFieldCalendar`: в основном следует контрактам стилизации `Calendar` и `Popover`, а не отдельному набору локальных переменных поля.
 
 ## Взаимодействие состояний и вариантов
@@ -44,7 +44,7 @@
 ```css
 .billingDateFieldTrigger {
   --button-color: var(--label-secondary);
-  --button-background-color-hover: var(--fills-secondary-hover);
+  --button-background-color-hover: var(--fills-secondary-strong);
 }
 ```
 <!-- /example -->

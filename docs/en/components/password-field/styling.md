@@ -10,8 +10,8 @@
 | --- | --- | --- |
 | `--input-size` | toggle button | keeps the toggle square with the field height |
 | `--text-color` | toggle button | color of the icons inside |
-| `--fills-quaternary-hover` | toggle button | hover surface |
-| `--fills-quaternary-active` | toggle button | active surface |
+| `--fills-quaternary-strong` | toggle button | hover surface |
+| `--fills-quaternary-stronger` | toggle button | active surface |
 | `--button-color` | `PasswordFieldToggle` | Button icon color. |
 | `--button-color-hover` | `PasswordFieldToggle` | Button icon color on hover. |
 | `--button-color-active` | `PasswordFieldToggle` | Button icon color while pressed. |

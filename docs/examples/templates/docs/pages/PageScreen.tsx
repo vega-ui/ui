@@ -171,7 +171,8 @@ export function PageScreen({ api, cache, pageId, pages, people, meId, actions, n
               people={people}
               editedAt={savedAt ?? doc.editedAt}
               editedBy={savedAt === null ? doc.editedBy : meId}
-              onChange={(patch) => change((current) => ({ ...current, ...patch }))}
+              notify={notify}
+              onChange={(update) => change((current) => ({ ...current, ...update(current) }))}
             />
             <Separator className='docsPropsSeparator' />
             <Editor

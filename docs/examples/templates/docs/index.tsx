@@ -1,4 +1,4 @@
-import { useEffect, useState, type KeyboardEvent } from 'react';
+import { useEffect, useRef, useState, type KeyboardEvent } from 'react';
 import { Sheet, SheetContent, ToastRegion, createToastQueue } from '@vega-ui/react';
 import {
   ancestorsOf,
@@ -22,6 +22,8 @@ import type { Notice, PageActions } from './parts/types';
 import './docs.css';
 
 type Load = 'loading' | 'error' | 'ready';
+
+const SIDEBAR_MIN_WIDTH = 720;
 
 export default function DocsTemplate({ scenario = 'default' }: { scenario?: Scenario }) {
   return <DocsApp key={scenario} scenario={scenario} />;
@@ -54,8 +56,16 @@ function DocsApp({ scenario }: { scenario: Scenario }) {
   const [recent, setRecent] = useState<string[]>([]);
   const [findOpen, setFindOpen] = useState(false);
   const [navOpen, setNavOpen] = useState(false);
+  const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
+  const sidebarToggled = useRef(false);
   const [root, setRoot] = useState<HTMLDivElement | null>(null);
   const compact = useCompact(root);
+
+  useEffect(() => {
+    if (!sidebarToggled.current) return;
+    sidebarToggled.current = false;
+    root?.querySelector<HTMLElement>(sidebarCollapsed ? '.docsNavButton' : '.docsSidebarToggle')?.focus();
+  }, [root, sidebarCollapsed]);
 
   useEffect(() => {
     let active = true;
@@ -86,6 +96,19 @@ function DocsApp({ scenario }: { scenario: Scenario }) {
 
   const notify = (notice: Notice) => {
     toasts.add(notice, { timeout: notice.action ? 6000 : 3000 });
+  };
+
+  const changeSidebar = (collapsed: boolean) => {
+    sidebarToggled.current = true;
+    setSidebarCollapsed(collapsed);
+  };
+
+  const showNav = () => {
+    if (root !== null && root.clientWidth >= SIDEBAR_MIN_WIDTH) {
+      changeSidebar(false);
+      return;
+    }
+    setNavOpen(true);
   };
 
   const retry = () => {
@@ -176,7 +199,10 @@ function DocsApp({ scenario }: { scenario: Scenario }) {
     },
     toggleFavorite: (id) => {
       const source = pages.find((item) => item.id === id);
-      if (source) patchPage(id, { favorite: !source.favorite });
+      if (!source) return;
+      patchPage(id, { favorite: !source.favorite });
+      if (!source.favorite) return;
+      notify({ text: `Removed “${pageTitle(source)}” from favorites`, actionLabel: 'Undo', action: () => patchPage(id, { favorite: true }) });
     },
   };
 
@@ -208,13 +234,14 @@ function DocsApp({ scenario }: { scenario: Scenario }) {
       }}
       onRetry={retry}
       onClose={inSheet ? () => setNavOpen(false) : undefined}
+      onCollapse={inSheet ? undefined : () => changeSidebar(true)}
     />
   );
 
   return (
     <div ref={setRoot} className='docs' onKeyDown={onKeyDown}>
-      <div className='docsShell'>
-        <div className='docsAside'>{sidebar(false)}</div>
+      <div className='docsShell' data-sidebar={sidebarCollapsed ? 'collapsed' : 'expanded'}>
+        <div className='docsAside' inert={sidebarCollapsed}>{sidebar(false)}</div>
         <PageScreen
           key={currentId}
           api={api}
@@ -227,7 +254,7 @@ function DocsApp({ scenario }: { scenario: Scenario }) {
           notify={notify}
           container={root}
           compact={compact}
-          onOpenNav={() => setNavOpen(true)}
+          onOpenNav={showNav}
         />
       </div>
       <Sheet open={navOpen} onChangeOpen={setNavOpen}>

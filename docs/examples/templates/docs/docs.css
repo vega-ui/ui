@@ -1,4 +1,9 @@
 .docs {
+  --sidebar-expanded: 16.5rem;
+  --sidebar-inset: var(--spacing-8);
+  --sidebar-width-duration: 553ms;
+  --sidebar-width-easing: linear(0, 0.027 2.7%, 0.093 5.4%, 0.184 8.1%, 0.288 10.8%, 0.394 13.6%, 0.499 16.3%, 0.596 19.0%, 0.683 21.7%, 0.760 24.4%, 0.825 27.1%, 0.879 29.8%, 0.922 32.5%, 0.956 35.3%, 0.982 38.0%, 1.001 40.7%, 1.014 43.4%, 1.023 46.1%, 1.027 48.8%, 1.029 51.5%, 1.029 54.2%, 1.028 57.0%, 1.025 59.7%, 1.022 62.4%, 1.019 65.1%, 1.016 67.8%, 1.013 70.5%, 1.010 73.2%, 1.008 75.9%, 1.006 78.7%, 1.004 81.4%, 1.003 84.1%, 1.002 86.8%, 1.001 89.5%, 1);
+
   block-size: 100%;
   container-type: inline-size;
   overflow: hidden;
@@ -9,9 +14,14 @@
 
 .docsShell {
   display: grid;
-  grid-template-columns: 252px minmax(0, 1fr);
+  grid-template-columns: calc(var(--sidebar-expanded) + var(--sidebar-inset)) minmax(0, 1fr);
   grid-template-rows: minmax(0, 1fr);
   block-size: 100%;
+  transition: grid-template-columns var(--sidebar-width-duration) var(--sidebar-width-easing);
+}
+
+.docsShell[data-sidebar='collapsed'] {
+  grid-template-columns: 0 minmax(0, 1fr);
 }
 
 .docsMuted {
@@ -39,6 +49,10 @@
 }
 
 .docsDanger {
+  --button-color: var(--color-error);
+  --button-color-hover: var(--color-error);
+  --button-color-active: var(--color-error);
+
   color: var(--color-error);
 }
 
@@ -53,6 +67,7 @@
 
 .docsCount {
   flex: none;
+  color: var(--label-secondary);
   font-variant-numeric: tabular-nums;
 }
 
@@ -76,9 +91,31 @@
 /* Sidebar */
 
 .docsAside {
+  position: relative;
   min-block-size: 0;
-  border-inline-end: 1px solid var(--separator-opaque);
-  background: var(--fills-quaternary);
+}
+
+.docsAside > .docsSidebar {
+  position: absolute;
+  inset-block: var(--sidebar-inset);
+  inset-inline-end: 0;
+  box-sizing: border-box;
+  inline-size: var(--sidebar-expanded);
+  block-size: auto;
+  overflow: hidden;
+  border-radius: var(--radius-6);
+  background: var(--surface-secondary);
+  box-shadow: var(--surface-shadow);
+  transition: visibility 0s linear;
+}
+
+.docsAside > .docsSidebar :is(.docsSearch, .docsLink, .docsTreeRow) {
+  border-radius: calc(var(--radius-6) - var(--spacing-5));
+}
+
+.docsShell[data-sidebar='collapsed'] .docsAside > .docsSidebar {
+  visibility: hidden;
+  transition-delay: var(--sidebar-width-duration);
 }
 
 .docsSidebar {
@@ -155,7 +192,7 @@
 
 .docsSidebarBottom {
   padding: var(--spacing-3) var(--spacing-5) var(--spacing-5);
-  border-block-start: 1px solid var(--separator-non-opaque);
+  border-block-start: 1px solid var(--separator-opaque);
 }
 
 .docsSidebarError {
@@ -187,6 +224,7 @@
   border: 0;
   border-radius: var(--radius-2);
   color: var(--label-tertiary);
+  font-weight: 500;
   transition: none;
 }
 
@@ -261,7 +299,7 @@
 
 .docsTree .docsTreeRow[data-selected] {
   --tree-item-background-color: var(--fills-secondary);
-  --tree-item-background-color-hover: var(--fills-secondary-hover);
+  --tree-item-background-color-hover: var(--fills-secondary-strong);
 
   font-weight: 500;
 }
@@ -418,6 +456,12 @@
   outline-offset: 2px;
 }
 
+.docsStar[aria-pressed='true'] {
+  --button-background-color: transparent;
+  --button-background-color-hover: var(--fills-tertiary);
+  --button-background-color-active: var(--fills-secondary);
+}
+
 .docsStar[aria-pressed='true'] svg {
   fill: currentColor;
 }
@@ -561,13 +605,23 @@
   max-inline-size: 320px;
 }
 
+.docsStatus {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-3);
+  min-inline-size: 0;
+}
+
 .docsStatusDot {
   flex: none;
   inline-size: var(--spacing-4);
   block-size: var(--spacing-4);
-  margin-inline-end: var(--spacing-4);
   border-radius: 50%;
-  background: var(--label-tertiary);
+  background: var(--color-gray-accent-400);
+}
+
+.docsStatusOption {
+  gap: var(--spacing-4);
 }
 
 .docsStatusDot + span {
@@ -576,7 +630,11 @@
 }
 
 .docsStatusDot[data-status='review'] {
-  background: var(--color-orange-accent-500);
+  background: var(--color-amber-accent-500);
+}
+
+.docsStatusDot[data-status='overdue'] {
+  background: var(--color-red-accent-500);
 }
 
 .docsStatusDot[data-status='published'] {
@@ -857,7 +915,10 @@
   border-inline-start: var(--spacing-1) solid var(--label-primary);
 }
 
-.docsCallout {
+.docsBlock .docsCallout {
+  --alert-background-color: var(--fills-tertiary);
+  --alert-color: var(--label-primary);
+
   align-items: flex-start;
 }
 
@@ -992,7 +1053,6 @@
   gap: var(--spacing-5);
   min-inline-size: 0;
   padding: var(--spacing-5) var(--spacing-6);
-  border: 1px solid var(--separator-opaque);
   border-radius: var(--radius-4);
   text-align: start;
   transition: none;
@@ -1435,6 +1495,13 @@
   padding-block: var(--spacing-3);
 }
 
+.docsVersions .docsVersion[aria-selected='true'] {
+  --option-color: var(--label-primary);
+  --option-background-color: var(--fills-secondary);
+  --option-background-color-hover: var(--fills-secondary-strong);
+  --option-background-color-active: var(--fills-secondary-stronger);
+}
+
 .docsHistorySkeleton {
   display: grid;
   gap: var(--spacing-2);
@@ -1455,7 +1522,6 @@
   min-block-size: 0;
   border-radius: var(--radius-5);
   background: var(--fills-quaternary);
-  box-shadow: inset 0 0 0 1px var(--separator-non-opaque);
 }
 
 .docsHistoryBar {
@@ -1543,7 +1609,7 @@
 }
 
 @container (min-width: 720px) {
-  .docsNavButton {
+  .docsShell[data-sidebar='expanded'] .docsNavButton {
     display: none;
   }
 }
@@ -1611,6 +1677,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .docsShell,
   .docsSectionChevron,
   .docsToggleTrigger svg,
   .docsFormatBar,

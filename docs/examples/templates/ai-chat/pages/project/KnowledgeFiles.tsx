@@ -34,7 +34,7 @@ function KnowledgeRow({ file, onRetry, onRemove }: { file: KnowledgeFile, onRetr
   const retryable = failed && file.error?.startsWith('Upload failed') === true;
 
   return (
-    <Attachment asChild aria-busy={busy || undefined} aria-invalid={failed || undefined} className='aiChatKnowledge'>
+    <Attachment asChild aria-busy={busy || undefined} aria-invalid={failed || undefined} className='aiChatGroupItem aiChatKnowledge'>
       <li>
         <AttachmentThumbnail className='aiChatFileThumb' data-hue={fileHue(file.name, file.type)}>
           {file.file && file.type.startsWith('image/') && <AttachmentImage file={file.file} alt='' />}
@@ -84,14 +84,16 @@ export function KnowledgeFiles({ files, onAdd, onRetry, onRemove }: KnowledgeFil
   };
 
   return (
-    <section className='aiChatProjectCard' aria-labelledby={`${id}-title`}>
-      <div className='aiChatProjectCardHeader'>
-        <div className='aiChatSettingRow'>
-          <Heading id={`${id}-title`} as='h2' textStyle='label'>Knowledge</Heading>
-          {files.length > 0 && <Text textStyle='caption' className='aiChatMuted aiChatNumber'>{`${formatCount.format(files.length)} ${files.length === 1 ? 'file' : 'files'}`}</Text>}
-        </div>
-        <Text textStyle='caption' className='aiChatMuted'>Vega reads these files in every chat of the project.</Text>
+    <section className='aiChatGroup' aria-labelledby={`${id}-title`} aria-describedby={`${id}-note`}>
+      <div className='aiChatGroupTitle aiChatSettingRow'>
+        <Heading id={`${id}-title`} as='h2' textStyle='label'>Knowledge</Heading>
+        {files.length > 0 && <Text textStyle='caption' className='aiChatNumber'>{`${formatCount.format(files.length)} ${files.length === 1 ? 'file' : 'files'}`}</Text>}
       </div>
+      {files.length > 0 && (
+        <ul className='aiChatGroupBody' aria-label='Knowledge files'>
+          {files.map((file) => <KnowledgeRow key={file.id} file={file} onRetry={() => onRetry(file.id)} onRemove={() => onRemove(file.id)} />)}
+        </ul>
+      )}
       <FileTarget multiple onAcceptFiles={add} className='aiChatDropZone'>
         <Icon size='md' className='aiChatMuted'><UploadIcon /></Icon>
         <Text textStyle='body-sm'>{files.length === 0 ? 'No files yet. Drop or paste them here, or' : 'Drop or paste files here, or'}</Text>
@@ -103,11 +105,7 @@ export function KnowledgeFiles({ files, onAdd, onRetry, onRemove }: KnowledgeFil
         </FileField>
         <Text textStyle='caption' className='aiChatMuted'>PDF, Markdown, text or CSV, up to 20 MB each</Text>
       </FileTarget>
-      {files.length > 0 && (
-        <ul className='aiChatKnowledgeList' aria-label='Knowledge files'>
-          {files.map((file) => <KnowledgeRow key={file.id} file={file} onRetry={() => onRetry(file.id)} onRemove={() => onRemove(file.id)} />)}
-        </ul>
-      )}
+      <Text id={`${id}-note`} textStyle='caption' className='aiChatGroupNote'>Vega reads these files in every chat of the project.</Text>
     </section>
   );
 }

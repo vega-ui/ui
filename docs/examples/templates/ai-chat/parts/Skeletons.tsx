@@ -15,6 +15,7 @@ export function HistorySkeleton() {
           {group.rows.map((row) => (
             <div key={row} className='aiChatSkeletonRow'>
               <Text textStyle='body-sm'><Skeleton>{row}</Skeleton></Text>
+              <Text textStyle='body-sm'><Skeleton>{`${row} and the reply`}</Skeleton></Text>
             </div>
           ))}
         </div>

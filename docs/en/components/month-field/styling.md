@@ -19,7 +19,7 @@
 
 - `MonthField`: inherits the field visuals from `TextField`.
 - `MonthFieldInput`: uses the same field surface and text treatment as other text-entry controls.
-- `MonthFieldTrigger`: a transparent secondary `Button` whose local variables reference theme tokens such as `--text-color` and `--fills-quaternary-hover`.
+- `MonthFieldTrigger`: a transparent secondary `Button` whose local variables reference theme tokens such as `--text-color` and `--fills-quaternary-strong`.
 - `MonthFieldCalendar`: follows the `Calendar` and `Popover` styling contracts. In month granularity `CalendarMonths` sits in the flow instead of over the days.
 
 ## State And Variant Interaction

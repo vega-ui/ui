@@ -54,7 +54,7 @@ const en = {
     scenarios: { default: 'Sample data', empty: 'Empty', loading: 'Loading', error: 'Error', stress: 'Worst case' } as Record<string, string>,
     source: 'View source on GitHub',
     items: {
-      'ai-chat': { title: 'AI chat', description: 'Conversations with streamed answers, model and tool choice, attachments, reasoning, sources and an artifact panel for code and documents.' },
+      'ai-chat': { title: 'AI chat', description: 'Conversations with streamed answers, model and tool choice, attachments, reasoning, cited sources, undoable actions and an artifact inspector for code and documents.' },
       workspace: { title: 'Workspace', description: 'Sign-in with a second factor, onboarding, profile, team and invites, plans and billing, security, notifications and an accent color.' },
       store: { title: 'Store', description: 'A premium electronics store: an editorial home, product lineups with comparison by category, a step-by-step buy page, a bag, checkout and order tracking.' },
       appointments: { title: 'Appointments', description: 'Booking a specialist by service, date and time slot, and the specialist cabinet with a week, working hours and time off.' },
@@ -821,7 +821,7 @@ const ru: Dictionary = {
     scenarios: { default: 'Пример', empty: 'Пусто', loading: 'Загрузка', error: 'Ошибка', stress: 'Худший случай' },
     source: 'Исходный код на GitHub',
     items: {
-      'ai-chat': { title: 'ИИ-чат', description: 'Диалоги с потоковыми ответами, выбор модели и инструментов, вложения, рассуждения, источники и панель артефактов для кода и документов.' },
+      'ai-chat': { title: 'ИИ-чат', description: 'Диалоги с потоковыми ответами, выбор модели и инструментов, вложения, рассуждения, сноски на источники, отменяемые действия и инспектор артефактов для кода и документов.' },
       workspace: { title: 'Рабочее пространство', description: 'Вход со вторым фактором, онбординг, профиль, команда и приглашения, тарифы и оплата, безопасность, уведомления и основной цвет.' },
       store: { title: 'Магазин', description: 'Премиальный магазин электроники: главная с витриной, линейки товаров со сравнением по категориям, пошаговая покупка, корзина, оформление и отслеживание заказа.' },
       appointments: { title: 'Запись', description: 'Запись к специалисту по услуге, дате и времени, и кабинет специалиста с неделей, рабочими часами и отпуском.' },

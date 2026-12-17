@@ -30,7 +30,7 @@
 /* textField/hover */
 
 .field:has(input:enabled:hover) {
-    background-color: var(--fills-tertiary-hover);
+    background-color: var(--fills-tertiary-strong);
 }
 
 /* textField/active */

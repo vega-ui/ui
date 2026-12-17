@@ -1,5 +1,5 @@
-import { Badge, Button, Icon, Menu, MenuContent, MenuTrigger, Skeleton, Text, Toggle } from '@vega-ui/react';
-import { EllipsisIcon, MenuIcon, MessageCircleDashedIcon, Share2Icon, SquarePenIcon } from '@vega-ui/icons';
+import { Button, Icon, Menu, MenuContent, MenuTrigger, Skeleton, Text, Toggle } from '@vega-ui/react';
+import { ChevronDownIcon, MenuIcon, MessageCircleDashedIcon, Share2Icon, SquarePenIcon } from '@vega-ui/icons';
 import type { Conversation } from '../data';
 import { ConversationActions, type ConversationAction } from './ConversationActions';
 import { Hint } from './Controls';
@@ -16,7 +16,8 @@ interface ChatHeaderProps {
 }
 
 export function ChatHeader({ title, loading, conversation, temporaryDraft, onOpenChats, onNewChat, onAction, onTemporary }: ChatHeaderProps) {
-  const temporary = conversation?.temporary ?? temporaryDraft ?? false;
+  let heading = <Text textStyle='label' className='aiChatTruncate' dir='auto'>{title}</Text>;
+  if (loading) heading = <Text textStyle='label'><Skeleton>Usage meter component</Skeleton></Text>;
 
   return (
     <header className='aiChatHeader'>
@@ -25,19 +26,22 @@ export function ChatHeader({ title, loading, conversation, temporaryDraft, onOpe
           <Icon size='sm'><MenuIcon /></Icon>
         </Button>
       </div>
-      <div className='aiChatHeaderTitle'>
-        {loading ? (
-          <Text textStyle='label'><Skeleton>Usage meter component</Skeleton></Text>
-        ) : (
-          <Text textStyle='label' className='aiChatTruncate' dir='auto'>{title}</Text>
-        )}
-        {temporary && (
-          <Badge variant='info' appearance='ghost' className='aiChatTemporaryBadge'>
-            <Icon size='xs'><MessageCircleDashedIcon /></Icon>
-            Temporary
-          </Badge>
-        )}
-      </div>
+      {conversation && !loading ? (
+        <Menu placement='bottom' size='sm'>
+          <MenuTrigger asChild>
+            <button type='button' className='aiChatHeaderTitle aiChatTitleButton' aria-label={`${title}, chat actions`}>
+              {conversation.temporary && <Icon size='xs' className='aiChatMuted'><MessageCircleDashedIcon /></Icon>}
+              {heading}
+              <Icon size='xs' className='aiChatMuted'><ChevronDownIcon /></Icon>
+            </button>
+          </MenuTrigger>
+          <MenuContent>
+            <ConversationActions conversation={conversation} extended onAction={(action) => onAction(action, conversation.id)} />
+          </MenuContent>
+        </Menu>
+      ) : (
+        <div className='aiChatHeaderTitle'>{heading}</div>
+      )}
       <div className='aiChatHeaderSide aiChatHeaderEnd'>
         {conversation && !conversation.temporary && (
           <Hint label='Share chat' placement='bottom'>
@@ -45,20 +49,6 @@ export function ChatHeader({ title, loading, conversation, temporaryDraft, onOpe
               <Icon size='sm'><Share2Icon /></Icon>
             </Button>
           </Hint>
-        )}
-        {conversation && (
-          <Menu placement='bottom-end' size='sm'>
-            <Hint label='Chat actions' placement='bottom'>
-              <MenuTrigger asChild>
-                <Button square size='sm' variant='secondary' appearance='transparent' aria-label='Chat actions'>
-                  <Icon size='sm'><EllipsisIcon /></Icon>
-                </Button>
-              </MenuTrigger>
-            </Hint>
-            <MenuContent>
-              <ConversationActions conversation={conversation} extended onAction={(action) => onAction(action, conversation.id)} />
-            </MenuContent>
-          </Menu>
         )}
         {temporaryDraft !== null && (
           <Hint label={temporaryDraft ? 'Turn off temporary chat' : 'Temporary chat'} placement='bottom'>

@@ -11,7 +11,7 @@
 | `--textarea-size` | root | min-height baseline |
 | `--textarea-br-ratio` | root | border-radius ratio |
 | `--fills-tertiary` | root | default surface |
-| `--fills-tertiary-hover` | root | hover surface |
+| `--fills-tertiary-strong` | root | hover surface |
 | `--color-primary-500` | root | focus outline |
 | `--color-error` | root | error outline |
 

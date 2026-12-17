@@ -20,7 +20,7 @@
 
 - `ColorField`: inherits the field visuals from `TextField`.
 - `ColorFieldInput`: uses the same field surface and text treatment as other text-entry controls.
-- `ColorFieldTrigger`: a transparent secondary `Button` whose local variables reference theme tokens such as `--text-color` and `--fills-quaternary-hover`. Its size follows the `size` of the field.
+- `ColorFieldTrigger`: a transparent secondary `Button` whose local variables reference theme tokens such as `--text-color` and `--fills-quaternary-strong`. Its size follows the `size` of the field.
 - Color parts in the popover follow their own contracts; see [ColorArea Styling](../color-area/styling.md) and [ColorSwatch](../color-swatch/index.md).
 
 ## State And Variant Interaction

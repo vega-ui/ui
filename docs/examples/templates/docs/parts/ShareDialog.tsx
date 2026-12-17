@@ -133,6 +133,22 @@ function ShareBody({ api, pageId, people, meId, notify }: Omit<ShareDialogProps,
     };
   }, [api, pageId, attempt]);
 
+  const removeAccess = (entry: Access) => {
+    const index = (access ?? []).indexOf(entry);
+    const name = people.find((person) => person.id === entry.personId)?.name ?? entry.personId.replace('email:', '');
+    setAccess((current) => (current ?? []).filter((item) => item.personId !== entry.personId));
+    notify({
+      text: `Removed access for ${name}`,
+      actionLabel: 'Undo',
+      action: () => setAccess((current) => {
+        const list = current ?? [];
+        if (list.some((item) => item.personId === entry.personId)) return list;
+
+        return [...list.slice(0, index), entry, ...list.slice(index)];
+      }),
+    });
+  };
+
   const addDraft = () => {
     const email = draft.trim().replace(/,$/, '');
     if (email === '') return true;
@@ -273,7 +289,7 @@ function ShareBody({ api, pageId, people, meId, notify }: Omit<ShareDialogProps,
               person={people.find((person) => person.id === item.personId)}
               me={item.personId === meId}
               onRole={(next) => setAccess((current) => (current ?? []).map((entry) => (entry.personId === item.personId ? { ...entry, role: next } : entry)))}
-              onRemove={() => setAccess((current) => (current ?? []).filter((entry) => entry.personId !== item.personId))}
+              onRemove={() => removeAccess(item)}
             />
           ))}
         </ul>

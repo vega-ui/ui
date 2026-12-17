@@ -1,4 +1,4 @@
-import { Badge, Card, Icon, Skeleton, Text } from '@vega-ui/react';
+import { Card, Icon, Skeleton, Text } from '@vega-ui/react';
 import { TrendingDownIcon, TrendingUpIcon } from '@vega-ui/icons';
 import type { Kpi } from '../../data';
 import { compactCount, compactMoney, count, getChange, money, percent, signedPercent } from '../../format';
@@ -25,10 +25,10 @@ function Delta({ kpi, comparison }: { kpi: Kpi, comparison: string }) {
 
   return (
     <div className='dataConsoleKpiDelta'>
-      <Badge variant={better ? 'success' : 'error'} className='dataConsoleNumeric'>
+      <Text textStyle='label-sm' className='dataConsoleNumeric dataConsoleTrend' data-better={better || undefined}>
         <Icon size='xs'>{change >= 0 ? <TrendingUpIcon /> : <TrendingDownIcon />}</Icon>
         {signedPercent.format(change)}
-      </Badge>
+      </Text>
       <Text textStyle='caption' className='dataConsoleMuted dataConsoleTruncate'>{comparison}</Text>
     </div>
   );
@@ -46,7 +46,7 @@ export function KpiCards({ kpis, comparison }: KpiCardsProps) {
     return (
       <section aria-label='Key metrics' aria-busy='true' className='dataConsoleKpis'>
         {placeholders.map((label) => (
-          <Card key={label} size='sm' appearance='outline' className='dataConsoleCard dataConsoleKpi'>
+          <Card key={label} size='sm' className='dataConsoleCard dataConsoleKpi'>
             <Text textStyle='label' className='dataConsoleMuted'>{label}</Text>
             <Text textStyle='title-lg'><Skeleton>$000,000</Skeleton></Text>
             <Text textStyle='caption'><Skeleton>+00% vs previous period</Skeleton></Text>
@@ -59,7 +59,7 @@ export function KpiCards({ kpis, comparison }: KpiCardsProps) {
   return (
     <section aria-label='Key metrics' className='dataConsoleKpis'>
       {kpis.map((kpi) => (
-        <Card key={kpi.id} size='sm' appearance='outline' className='dataConsoleCard dataConsoleKpi'>
+        <Card key={kpi.id} size='sm' className='dataConsoleCard dataConsoleKpi'>
           <Text textStyle='label' className='dataConsoleMuted'>{kpi.label}</Text>
           <Text textStyle='title-lg' className='dataConsoleNumeric dataConsoleKpiValue' title={kpi.format === 'money' ? money.format(kpi.value) : undefined}>
             {formatKpi(kpi)}

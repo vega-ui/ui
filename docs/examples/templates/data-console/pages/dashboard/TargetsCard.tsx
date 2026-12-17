@@ -39,7 +39,7 @@ export function TargetsCard({ targets }: { targets: Target[] | null }) {
   const titleId = useId();
 
   return (
-    <Card size='sm' appearance='outline' aria-labelledby={titleId} aria-busy={targets === null || undefined} className='dataConsoleCard dataConsoleTargets'>
+    <Card size='sm' aria-labelledby={titleId} aria-busy={targets === null || undefined} className='dataConsoleCard dataConsoleTargets'>
       <CardHeader id={titleId} title='Targets' description='This month, against the plan' />
       {targets === null && placeholders.map((label) => (
         <div key={label} className='dataConsoleTarget'>

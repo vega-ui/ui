@@ -1,5 +1,5 @@
 import { useId, useState, type FormEvent, type KeyboardEvent } from 'react';
-import { Button, Icon, Text, TextArea, VisuallyHidden } from '@vega-ui/react';
+import { Button, ContextMenu, ContextMenuTrigger, Icon, MenuContent, MenuItem, Text, TextArea, VisuallyHidden } from '@vega-ui/react';
 import { ChevronLeftIcon, ChevronRightIcon, CircleAlertIcon, CopyIcon, PencilIcon, RotateCcwIcon } from '@vega-ui/icons';
 import { formatCount, type Branch, type UserMessage as Message } from '../data';
 import { ContextTokens } from './ContextTokens';
@@ -84,23 +84,26 @@ function EditForm({ text, onCancel, onSave }: EditFormProps) {
 interface UserMessageProps {
   message: Message
   busy: boolean
+  sent: boolean
+  touch: boolean
   onCopy: (text: string) => void
   onEdit: (text: string) => void
   onRetry: () => void
   onShowBranch: (index: number) => void
 }
 
-export function UserMessage({ message, busy, onCopy, onEdit, onRetry, onShowBranch }: UserMessageProps) {
+export function UserMessage({ message, busy, sent, touch, onCopy, onEdit, onRetry, onShowBranch }: UserMessageProps) {
   const headingId = useId();
   const [editing, setEditing] = useState(false);
+  const [rising] = useState(sent);
 
   const save = (text: string) => {
     setEditing(false);
     onEdit(text);
   };
 
-  return (
-    <article className='aiChatUser' aria-labelledby={headingId}>
+  const article = (
+    <article className='aiChatUser' aria-labelledby={headingId} data-sent={rising || undefined}>
       <VisuallyHidden asChild>
         <h2 id={headingId}>You said</h2>
       </VisuallyHidden>
@@ -129,18 +132,40 @@ export function UserMessage({ message, busy, onCopy, onEdit, onRetry, onShowBran
       {!editing && message.text !== '' && (
         <div className='aiChatUserActions' data-branched={message.branch ? true : undefined}>
           {message.branch && message.branch.versions.length > 1 && <BranchSwitcher branch={message.branch} disabled={busy} onShow={onShowBranch} />}
-          <Hint label='Copy'>
-            <Button square size='sm' variant='secondary' appearance='transparent' aria-label='Copy message' onClick={() => onCopy(message.text)}>
-              <Icon size='sm'><CopyIcon /></Icon>
-            </Button>
-          </Hint>
-          <Hint label='Edit'>
-            <Button square size='sm' variant='secondary' appearance='transparent' aria-label='Edit message' disabled={busy} onClick={() => setEditing(true)}>
-              <Icon size='sm'><PencilIcon /></Icon>
-            </Button>
-          </Hint>
+          {!touch && (
+            <>
+              <Hint label='Copy'>
+                <Button square size='sm' variant='secondary' appearance='transparent' aria-label='Copy message' onClick={() => onCopy(message.text)}>
+                  <Icon size='sm'><CopyIcon /></Icon>
+                </Button>
+              </Hint>
+              <Hint label='Edit'>
+                <Button square size='sm' variant='secondary' appearance='transparent' aria-label='Edit message' disabled={busy} onClick={() => setEditing(true)}>
+                  <Icon size='sm'><PencilIcon /></Icon>
+                </Button>
+              </Hint>
+            </>
+          )}
         </div>
       )}
     </article>
+  );
+
+  if (!touch || editing || message.text === '') return article;
+
+  return (
+    <ContextMenu size='sm'>
+      <ContextMenuTrigger asChild>{article}</ContextMenuTrigger>
+      <MenuContent aria-label='Message actions'>
+        <MenuItem onClick={() => onCopy(message.text)}>
+          <Icon size='sm'><CopyIcon /></Icon>
+          Copy
+        </MenuItem>
+        <MenuItem disabled={busy} onClick={() => setEditing(true)}>
+          <Icon size='sm'><PencilIcon /></Icon>
+          Edit
+        </MenuItem>
+      </MenuContent>
+    </ContextMenu>
   );
 }

@@ -16,20 +16,20 @@
     ============================================ */
 
     --fills-primary: oklch(0.45 0.125 252 / 0.24);
-    --fills-primary-hover: oklch(0.45 0.125 252 / 0.28);
-    --fills-primary-active: oklch(0.45 0.125 252 / 0.32);
+    --fills-primary-strong: oklch(0.45 0.125 252 / 0.28);
+    --fills-primary-stronger: oklch(0.45 0.125 252 / 0.32);
 
     --fills-secondary: oklch(0.45 0.125 252 / 0.10);
-    --fills-secondary-hover: oklch(0.45 0.125 252 / 0.14);
-    --fills-secondary-active: oklch(0.45 0.125 252 / 0.18);
+    --fills-secondary-strong: oklch(0.45 0.125 252 / 0.14);
+    --fills-secondary-stronger: oklch(0.45 0.125 252 / 0.18);
 
-    --fills-tertiary: oklch(0.45 0.125 252 / 0.04);
-    --fills-tertiary-hover: oklch(0.45 0.125 252 / 0.08);
-    --fills-tertiary-active: oklch(0.45 0.125 252 / 0.12);
+    --fills-tertiary: oklch(0.45 0.125 252 / 0.07);
+    --fills-tertiary-strong: oklch(0.45 0.125 252 / 0.10);
+    --fills-tertiary-stronger: oklch(0.45 0.125 252 / 0.13);
 
     --fills-quaternary: oklch(0.45 0.125 252 / 0.04);
-    --fills-quaternary-hover: oklch(0.45 0.125 252 / 0.06);
-    --fills-quaternary-active: oklch(0.45 0.125 252 / 0.08);
+    --fills-quaternary-strong: oklch(0.45 0.125 252 / 0.06);
+    --fills-quaternary-stronger: oklch(0.45 0.125 252 / 0.08);
 
     /* ============================================
                            LABELS

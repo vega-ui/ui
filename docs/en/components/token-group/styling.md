@@ -46,8 +46,8 @@ Pass `className='outlinedTokens'` to the group for outlined tokens and a neutral
 .outlinedTokens [role='gridcell'][data-selected] {
   --token-color: var(--label-primary);
   --token-background-color: var(--fills-secondary);
-  --token-background-color-hover: var(--fills-secondary-hover);
-  --token-background-color-active: var(--fills-secondary-active);
+  --token-background-color-hover: var(--fills-secondary-strong);
+  --token-background-color-active: var(--fills-secondary-stronger);
 
   box-shadow: inset 0 0 0 2px var(--label-primary);
 }

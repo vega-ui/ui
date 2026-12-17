@@ -11,7 +11,7 @@
 | `--input-size` | wrapper and children | shared field height |
 | `--input-br-ratio` | wrapper | border-radius ratio |
 | `--fills-tertiary` | wrapper | default field surface |
-| `--fills-tertiary-hover` | wrapper | hover surface |
+| `--fills-tertiary-strong` | wrapper | hover surface |
 | `--color-primary-500` | wrapper | focus outline |
 | `--color-error` | wrapper | error outline |
 | `--disabled-opacity` | wrapper | opacity of a disabled field; the wrapper sets it to `1` inside, so a disabled part such as a toggle button is not dimmed twice |

@@ -32,6 +32,17 @@ interface Visit {
   count: number
 }
 
+const SIDEBAR_KEY = 'data-console-sidebar';
+
+const readSidebar = () => {
+  try {
+    const stored = typeof window === 'undefined' ? null : window.localStorage.getItem(SIDEBAR_KEY);
+    return stored === null ? null : stored === 'collapsed';
+  } catch {
+    return null;
+  }
+};
+
 const getClosedThrough = (scenario: Scenario) => {
   if (scenario === 'empty') return null;
 
@@ -54,6 +65,8 @@ function DataConsole({ scenario }: { scenario: Scenario }) {
   const [notices] = useState(createNotices);
   const [visit, setVisit] = useState<Visit>({ page: 'dashboard', intent: null, orderId: null, count: 0 });
   const [searching, setSearching] = useState(false);
+  const [sidebarChoice, setSidebarChoice] = useState(readSidebar);
+  const collapsed = sidebarChoice ?? layout === 'tablet';
   const current = navigation.find((item) => item.id === visit.page) ?? navigation[0];
 
   const navigate = (page: PageId, intent: Intent = null) => {
@@ -94,6 +107,15 @@ function DataConsole({ scenario }: { scenario: Scenario }) {
     navigate(item.id);
   };
 
+  const toggleSidebar = () => {
+    setSidebarChoice(!collapsed);
+    try {
+      window.localStorage.setItem(SIDEBAR_KEY, collapsed ? 'expanded' : 'collapsed');
+    } catch {
+      return;
+    }
+  };
+
   const goHome = (event: MouseEvent<HTMLAnchorElement>) => {
     event.preventDefault();
     navigate('dashboard');
@@ -101,8 +123,16 @@ function DataConsole({ scenario }: { scenario: Scenario }) {
 
   return (
     <div ref={setRoot} className='dataConsole' onKeyDown={onKeyDown}>
-      <div className='dataConsoleShell'>
-        <Sidebar page={visit.page} layout={layout} closedThrough={getClosedThrough(scenario)} onNavigate={navigate} />
+      <div className='dataConsoleShell' data-sidebar={collapsed ? 'collapsed' : 'expanded'}>
+        <Sidebar
+          page={visit.page}
+          layout={layout}
+          collapsed={collapsed}
+          counts={api.counts}
+          closedThrough={getClosedThrough(scenario)}
+          onToggle={toggleSidebar}
+          onNavigate={navigate}
+        />
         <div className='dataConsoleFrame'>
           <header className='dataConsoleHeader'>
             <Breadcrumb aria-label='Breadcrumb' size='sm' className='dataConsoleBreadcrumb'>

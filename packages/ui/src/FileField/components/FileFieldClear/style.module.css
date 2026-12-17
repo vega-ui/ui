@@ -4,8 +4,8 @@
     --button-color-active: var(--text-color);
 
     --button-background-color: transparent;
-    --button-background-color-hover: var(--fills-quaternary-hover);
-    --button-background-color-active: var(--fills-quaternary-active);
+    --button-background-color-hover: var(--fills-quaternary-strong);
+    --button-background-color-active: var(--fills-quaternary-stronger);
 }
 .button[hidden] {
     display: none;

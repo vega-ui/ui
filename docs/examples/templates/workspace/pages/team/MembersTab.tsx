@@ -66,7 +66,7 @@ function MemberActions({ member, onChangeRole, onRemove, onCopy }: MemberActions
         </MenuRadioGroup>
         <Separator />
         <MenuItem onClick={() => onCopy(member)}>Copy email</MenuItem>
-        <MenuItem className='workspaceDangerText' onClick={() => onRemove(member)}>Remove from workspace…</MenuItem>
+        <MenuItem className='workspaceDangerText' onClick={() => onRemove(member)}>Remove from workspace</MenuItem>
       </MenuContent>
     </Menu>
   );
@@ -81,7 +81,7 @@ function MemberCell({ member }: { member: Member }) {
       <div className='workspacePersonText'>
         <span className='workspacePersonName'>
           <Text textStyle='label-sm' className='workspaceClamp'>{member.name}</Text>
-          {member.you && <Badge appearance='ghost' variant='info' className='workspaceBadgeSm'>You</Badge>}
+          {member.you && <Badge appearance='ghost' variant='neutral' className='workspaceBadgeSm'>You</Badge>}
         </span>
         <Text textStyle='caption' className='workspaceMuted workspaceBreak'>{member.email}</Text>
       </div>

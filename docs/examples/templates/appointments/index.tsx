@@ -14,7 +14,7 @@ import { useHashRoute } from './hooks/useHashRoute';
 import { AppContext } from './parts/app';
 import { Notices, type Notice } from './parts/Notices';
 import { BookPage } from './pages/BookPage';
-import { CabinetPage, cabinetTabs } from './pages/CabinetPage';
+import { CabinetPage, cabinetSections } from './pages/CabinetPage';
 import './appointments.css';
 
 type Side = 'book' | 'cabinet';
@@ -42,22 +42,22 @@ function App({ scenario }: { scenario: Scenario }) {
   const [api] = useState(() => createApi(scenario));
   const [notices] = useState(() => createToastQueue<Notice>());
   const [side, setSide] = useState<Side>('book');
-  const [tab, setTab] = useState('schedule');
+  const [section, setSection] = useState('schedule');
   const [root, setRoot] = useState<HTMLDivElement | null>(null);
   const compact = useCompact(root);
   const id = useId();
 
-  useHashRoute(side === 'book' ? 'book' : `cabinet/${tab}`, (path) => {
-    const [section, sectionTab = 'schedule'] = path.split('/');
-    if (section !== 'cabinet') {
+  useHashRoute(side === 'book' ? 'book' : `cabinet/${section}`, (path) => {
+    const [pathSide, pathSection = 'schedule'] = path.split('/');
+    if (pathSide !== 'cabinet') {
       setSide('book');
       return 'book';
     }
 
-    const nextTab = cabinetTabs.includes(sectionTab) ? sectionTab : 'schedule';
+    const nextSection = cabinetSections.includes(pathSection) ? pathSection : 'schedule';
     setSide('cabinet');
-    setTab(nextTab);
-    return `cabinet/${nextTab}`;
+    setSection(nextSection);
+    return `cabinet/${nextSection}`;
   });
 
   return (
@@ -84,7 +84,7 @@ function App({ scenario }: { scenario: Scenario }) {
           <BookPage />
         </div>
         <div className='appointmentsSideView' hidden={side !== 'cabinet'}>
-          <CabinetPage tab={tab} onChangeTab={setTab} />
+          <CabinetPage section={section} onChangeSection={setSection} />
         </div>
         <Notices queue={notices} container={root} />
       </div>

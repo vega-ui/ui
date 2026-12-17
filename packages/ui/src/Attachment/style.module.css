@@ -14,11 +14,11 @@
 }
 
 .attachment:where(:any-link, button):hover {
-    background-color: var(--fills-tertiary-hover);
+    background-color: var(--fills-tertiary-strong);
 }
 
 .attachment:where(:any-link, button):active {
-    background-color: var(--fills-tertiary-active);
+    background-color: var(--fills-tertiary-stronger);
 }
 
 .attachment:focus-visible {

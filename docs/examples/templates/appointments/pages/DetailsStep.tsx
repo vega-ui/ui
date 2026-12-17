@@ -56,8 +56,8 @@ const validate = (details: Details, startsAt: string): Errors => {
   if (details.name.trim() === '') errors.name = 'Enter your name so the specialist knows who to expect.';
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(details.email.trim())) errors.email = 'Enter an email like name@example.com. The confirmation goes there.';
   if (details.phone !== '' && details.phone.length < 9) errors.phone = 'Finish the number or leave the field empty.';
-  if (details.reminder !== '' && details.reminder >= startsAt) errors.reminder = 'Pick a time before the session starts.';
-  if (details.reminder !== '' && details.reminder <= nowStamp()) errors.reminder = 'Pick a time in the future.';
+  if (details.reminder !== '' && details.reminder > startsAt) errors.reminder = 'Pick a time before the session starts.';
+  if (details.reminder !== '' && details.reminder < nowStamp()) errors.reminder = 'Pick a time in the future.';
   if (!details.consent) errors.consent = 'Agree to the cancellation policy to book.';
   return errors;
 };

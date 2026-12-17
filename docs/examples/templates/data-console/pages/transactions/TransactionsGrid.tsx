@@ -1,6 +1,5 @@
 import { useLayoutEffect, useRef, useState, type CSSProperties, type UIEvent } from 'react';
 import {
-  Badge,
   Button,
   Grid,
   GridCell,
@@ -12,6 +11,7 @@ import {
 } from '@vega-ui/react';
 import type { TransactionSource } from '../../data';
 import { count, mediumDate, money, plural } from '../../format';
+import { Status } from '../../parts/Status';
 
 const COLS = 6;
 const AMOUNT_COL = 5;
@@ -199,7 +199,7 @@ export function TransactionsGrid({ labelId, source, rows, rowHeight }: Transacti
                   <span className='dataConsoleTruncate'>{transaction.category}</span>
                 </GridCell>
                 <GridCell col={4} value={toKey(row, 4)}>
-                  {transaction.pending ? <Badge variant='warning'>Pending</Badge> : <span className='dataConsoleMuted'>Posted</span>}
+                  {transaction.pending ? <Status tone='warning'>Pending</Status> : <Status tone='neutral'>Posted</Status>}
                 </GridCell>
                 <GridCell
                   col={AMOUNT_COL}

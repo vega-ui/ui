@@ -1,4 +1,19 @@
 .dataConsole {
+  --sidebar-expanded: 224px;
+  --sidebar-collapsed: 64px;
+  --sidebar-inset: var(--spacing-8);
+  --sidebar-row: 44px;
+  --sidebar-heading: 28px;
+  --sidebar-gap: 2px;
+  --sidebar-width-duration: 553ms;
+  --sidebar-width-easing: linear(0, 0.027 2.7%, 0.093 5.4%, 0.184 8.1%, 0.288 10.8%, 0.394 13.6%, 0.499 16.3%, 0.596 19.0%, 0.683 21.7%, 0.760 24.4%, 0.825 27.1%, 0.879 29.8%, 0.922 32.5%, 0.956 35.3%, 0.982 38.0%, 1.001 40.7%, 1.014 43.4%, 1.023 46.1%, 1.027 48.8%, 1.029 51.5%, 1.029 54.2%, 1.028 57.0%, 1.025 59.7%, 1.022 62.4%, 1.019 65.1%, 1.016 67.8%, 1.013 70.5%, 1.010 73.2%, 1.008 75.9%, 1.006 78.7%, 1.004 81.4%, 1.003 84.1%, 1.002 86.8%, 1.001 89.5%, 1);
+  --sidebar-label-duration: 519ms;
+  --sidebar-label-easing: linear(0, 0.027 2.7%, 0.094 5.4%, 0.185 8.1%, 0.288 10.8%, 0.395 13.5%, 0.498 16.2%, 0.595 18.9%, 0.682 21.6%, 0.758 24.3%, 0.823 26.9%, 0.876 29.6%, 0.919 32.3%, 0.953 35.0%, 0.979 37.7%, 0.998 40.4%, 1.011 43.1%, 1.020 45.8%, 1.025 48.5%, 1.027 51.2%, 1.027 53.9%, 1.026 56.6%, 1.024 59.3%, 1.021 62.0%, 1.018 64.7%, 1.016 67.4%, 1.013 70.1%, 1.010 72.8%, 1.008 75.5%, 1.006 78.2%, 1.004 80.8%, 1.003 83.5%, 1.002 86.2%, 1.001 88.9%, 1);
+  --sidebar-toggle-duration: 654ms;
+  --sidebar-toggle-easing: linear(0, 0.044 2.8%, 0.150 5.5%, 0.289 8.3%, 0.439 11.0%, 0.585 13.8%, 0.716 16.5%, 0.827 19.3%, 0.915 22.0%, 0.981 24.8%, 1.027 27.5%, 1.056 30.3%, 1.070 33.0%, 1.075 35.8%, 1.072 38.5%, 1.064 41.3%, 1.053 44.0%, 1.042 46.8%, 1.031 49.5%, 1.022 52.3%, 1.013 55.0%, 1.007 57.8%, 1.002 60.5%, 0.998 63.3%, 0.996 66.0%, 0.995 68.8%, 0.994 71.5%, 0.995 74.3%, 0.995 77.0%, 0.996 79.8%, 0.997 82.5%, 0.998 85.3%, 0.998 88.0%, 0.999 90.8%, 1);
+  --sidebar-highlight-duration: 561ms;
+  --sidebar-highlight-easing: linear(0, 0.041 2.8%, 0.138 5.5%, 0.265 8.3%, 0.401 11.0%, 0.533 13.8%, 0.653 16.6%, 0.756 19.3%, 0.841 22.1%, 0.907 24.8%, 0.957 27.6%, 0.992 30.4%, 1.016 33.1%, 1.030 35.9%, 1.036 38.6%, 1.038 41.4%, 1.036 44.2%, 1.033 46.9%, 1.028 49.7%, 1.023 52.4%, 1.018 55.2%, 1.013 58.0%, 1.009 60.7%, 1.006 63.5%, 1.003 66.3%, 1.002 69.0%, 1);
+
   block-size: 100%;
   container-type: inline-size;
   overflow: hidden;
@@ -8,9 +23,14 @@
 
 .dataConsoleShell {
   display: grid;
-  grid-template-columns: 224px minmax(0, 1fr);
+  grid-template-columns: calc(var(--sidebar-expanded) + var(--sidebar-inset)) minmax(0, 1fr);
   block-size: 100%;
   min-block-size: 0;
+  transition: grid-template-columns var(--sidebar-width-duration) var(--sidebar-width-easing);
+}
+
+.dataConsoleShell[data-sidebar='collapsed'] {
+  grid-template-columns: calc(var(--sidebar-collapsed) + var(--sidebar-inset)) minmax(0, 1fr);
 }
 
 .dataConsoleMuted {
@@ -58,30 +78,78 @@
   text-align: end;
 }
 
-.dataConsole .dataConsoleCard {
-  --card-background-color: var(--surface-primary);
-  --card-border-color: var(--separator-opaque);
+.dataConsole :is(.dataConsoleCard, .dataConsolePanel, .dataConsoleGridFrame, .dataConsoleAccounts) {
+  --card-background-color: var(--fills-quaternary);
+  --card-border-color: transparent;
 
+  border: 0;
+  border-radius: var(--radius-5);
+  background: var(--fills-quaternary);
+}
+
+.dataConsole .dataConsoleCard {
   gap: var(--spacing-8);
   min-inline-size: 0;
+}
+
+.dataConsoleStatus {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-3);
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  vertical-align: middle;
+}
+
+.dataConsoleStatus > .dataConsoleDot {
+  background: var(--status);
+}
+
+.dataConsoleStatus[data-tone='positive'] {
+  --status: var(--color-green-accent-500);
+}
+
+.dataConsoleStatus[data-tone='active'] {
+  --status: var(--color-primary-500);
+}
+
+.dataConsoleStatus[data-tone='warning'] {
+  --status: var(--color-amber-accent-500);
+
+  color: var(--color-amber-accent-700);
+}
+
+.dataConsoleStatus[data-tone='critical'] {
+  --status: var(--color-red-accent-500);
+
+  color: var(--color-red-accent-700);
+}
+
+.dataConsoleStatus[data-tone='neutral'] {
+  --status: var(--color-gray-accent-400);
+
+  color: var(--label-secondary);
+}
+
+.dataConsoleDangerText {
+  --button-color: var(--color-error);
+  --button-color-hover: var(--color-error);
+
+  color: var(--color-error);
 }
 
 .dataConsoleSidebar {
   display: flex;
   flex-direction: column;
-  gap: var(--spacing-12);
+  gap: var(--spacing-10);
   min-block-size: 0;
-  padding: var(--spacing-8) var(--spacing-6);
-  overflow-y: auto;
-  border-inline-end: 1px solid var(--separator-opaque);
-  background: var(--fills-quaternary);
-}
-
-.dataConsoleBrand {
-  display: flex;
-  align-items: center;
-  gap: var(--spacing-5);
-  padding-inline: var(--spacing-3);
+  margin-block: var(--sidebar-inset);
+  margin-inline-start: var(--sidebar-inset);
+  padding: 10px;
+  overflow: hidden;
+  border-radius: var(--radius-6);
+  background: var(--surface-secondary);
+  box-shadow: var(--surface-shadow);
 }
 
 .dataConsoleLogo {
@@ -94,16 +162,6 @@
   background: var(--color-primary-500);
   color: var(--text-color-inverse);
   font-weight: 600;
-}
-
-.dataConsoleBrandText {
-  display: grid;
-  min-inline-size: 0;
-}
-
-.dataConsoleNav {
-  display: grid;
-  gap: var(--spacing-1);
 }
 
 .dataConsoleNavItem {
@@ -122,24 +180,228 @@
   --button-color: var(--label-secondary);
 }
 
-.dataConsoleSidebarFooter {
-  display: grid;
-  gap: var(--spacing-2);
-  margin-block-start: auto;
-  padding: var(--spacing-6);
-  border-radius: var(--radius-4);
-  background: var(--fills-quaternary);
-}
-
-.dataConsoleSidebarStatus {
+.dataConsoleSidebarTop {
+  position: relative;
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: var(--spacing-4);
+  gap: var(--spacing-6);
+  flex-shrink: 0;
+  block-size: var(--sidebar-row);
+  padding-inline: 8px;
 }
 
-.dataConsoleTabs {
-  display: none;
+.dataConsoleSidebarTop .dataConsoleLogo {
+  transition: opacity calc(var(--sidebar-width-duration) / 2) ease-out calc(var(--sidebar-width-duration) / 2);
+}
+
+.dataConsoleSidebar[data-collapsed] .dataConsoleSidebarTop .dataConsoleLogo {
+  opacity: 0;
+  transition-delay: 0ms;
+}
+
+.dataConsoleSidebarBrand {
+  display: grid;
+  flex: 1;
+  min-inline-size: 0;
+  margin-inline-end: 32px;
+}
+
+.dataConsoleSidebarToggle {
+  position: absolute;
+  inset-block-start: 4px;
+  inset-inline-end: 4px;
+  inline-size: 36px;
+  block-size: 36px;
+  border-radius: var(--radius-3);
+}
+
+.dataConsoleSidebarChevron {
+  transition: rotate var(--sidebar-toggle-duration) var(--sidebar-toggle-easing);
+}
+
+.dataConsoleSidebar[data-collapsed] .dataConsoleSidebarChevron {
+  rotate: 180deg;
+}
+
+.dataConsoleSidebarChevron:dir(rtl) {
+  scale: -1 1;
+}
+
+.dataConsoleSidebarLabel {
+  white-space: nowrap;
+  transition:
+    opacity var(--sidebar-label-duration) var(--sidebar-label-easing),
+    translate var(--sidebar-label-duration) var(--sidebar-label-easing);
+  transition-delay: calc(60ms + 40ms * var(--index, 0));
+}
+
+.dataConsoleSidebar[data-collapsed] .dataConsoleSidebarLabel {
+  opacity: 0;
+  translate: -10px 0;
+  transition-delay: 0ms;
+}
+
+.dataConsoleSidebar[data-collapsed] .dataConsoleSidebarLabel:dir(rtl) {
+  translate: 10px 0;
+}
+
+.dataConsoleSidebarNav {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sidebar-gap);
+}
+
+.dataConsoleSidebarHighlight {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline: 0;
+  block-size: var(--sidebar-row);
+  border-radius: var(--radius-3);
+  background: var(--fills-tertiary);
+  translate: 0 calc(var(--rows) * (var(--sidebar-row) + var(--sidebar-gap)) + var(--headings) * (var(--sidebar-heading) + var(--sidebar-gap)));
+  transition: translate var(--sidebar-highlight-duration) var(--sidebar-highlight-easing);
+}
+
+.dataConsoleSidebarRow {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-6);
+  flex-shrink: 0;
+  block-size: var(--sidebar-row);
+  padding-inline: 11px;
+  border-radius: var(--radius-3);
+  color: var(--label-secondary);
+  font-size: var(--text-label-font-size);
+  font-weight: var(--text-label-font-weight);
+  line-height: var(--text-label-line-height);
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.dataConsoleSidebarRow:hover,
+.dataConsoleSidebarRow[aria-current='page'] {
+  color: var(--label-primary);
+}
+
+.dataConsoleSidebarRow:focus-visible {
+  outline: 2px solid var(--focus-color);
+  outline-offset: -2px;
+}
+
+.dataConsoleNavCount {
+  min-inline-size: 20px;
+  margin-inline-start: auto;
+  padding-inline: var(--spacing-2);
+  color: var(--label-secondary);
+  font-size: var(--text-caption-font-size);
+  line-height: var(--text-caption-line-height);
+  text-align: center;
+}
+
+.dataConsoleNavCount[data-attention] {
+  color: var(--color-red-accent-700);
+  font-weight: 600;
+}
+
+.dataConsoleSidebarHeading {
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  block-size: var(--sidebar-heading);
+  padding-inline: 11px;
+  color: var(--label-secondary);
+}
+
+.dataConsoleSidebarHeading::before {
+  content: '';
+  position: absolute;
+  inset-inline: 11px;
+  inset-block-start: 50%;
+  block-size: 1px;
+  background: var(--separator-opaque);
+  opacity: 0;
+  transition: opacity var(--sidebar-label-duration) var(--sidebar-label-easing);
+}
+
+.dataConsoleSidebar[data-collapsed] .dataConsoleSidebarHeading::before {
+  opacity: 1;
+}
+
+.dataConsoleBooks {
+  position: relative;
+  flex-shrink: 0;
+  margin-block-start: auto;
+  border-radius: var(--radius-4);
+  background-color: var(--fills-quaternary);
+  transition: background-color var(--sidebar-label-duration) var(--sidebar-label-easing) calc(60ms + 40ms * var(--index, 0));
+}
+
+.dataConsoleSidebar[data-collapsed] .dataConsoleBooks {
+  background-color: transparent;
+  transition-delay: 0ms;
+}
+
+.dataConsoleBooksText {
+  display: grid;
+  justify-items: start;
+  gap: var(--spacing-2);
+  inline-size: calc(var(--sidebar-expanded) - 20px);
+  box-sizing: border-box;
+  padding: var(--spacing-6);
+  white-space: normal;
+}
+
+.dataConsoleBooksIcon {
+  position: absolute;
+  inset-block-end: 0;
+  inset-inline-start: 0;
+  display: grid;
+  place-items: center;
+  inline-size: var(--sidebar-row);
+  block-size: var(--sidebar-row);
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-3);
+  background: none;
+  color: var(--label-secondary);
+  opacity: 0;
+  cursor: pointer;
+  transition: opacity calc(var(--sidebar-width-duration) / 2) ease-out;
+}
+
+.dataConsoleSidebar[data-collapsed] .dataConsoleBooksIcon {
+  opacity: 1;
+  transition-delay: calc(var(--sidebar-width-duration) / 3);
+}
+
+.dataConsoleBooksIcon:hover {
+  background: var(--fills-quaternary);
+  color: var(--label-primary);
+}
+
+.dataConsoleBooksIcon:focus-visible {
+  outline: 2px solid var(--focus-color);
+  outline-offset: -2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dataConsoleShell,
+  .dataConsoleSidebarChevron,
+  .dataConsoleSidebarHighlight,
+  .dataConsoleSidebarTop .dataConsoleLogo,
+  .dataConsoleBooksIcon {
+    transition: none;
+  }
+
+  .dataConsoleSidebarLabel,
+  .dataConsoleSidebar[data-collapsed] .dataConsoleSidebarLabel,
+  .dataConsoleSidebar[data-collapsed] .dataConsoleSidebarLabel:dir(rtl) {
+    translate: none;
+    transition: opacity 150ms ease;
+  }
 }
 
 .dataConsoleFrame {
@@ -436,11 +698,16 @@
   min-inline-size: 0;
 }
 
-.dataConsoleKpiDelta > :first-child {
+.dataConsoleTrend {
   display: inline-flex;
   align-items: center;
   gap: var(--spacing-1);
   flex-shrink: 0;
+  color: var(--color-red-accent-700);
+}
+
+.dataConsoleTrend[data-better] {
+  color: var(--color-green-accent-700);
 }
 
 .dataConsoleChartCard {
@@ -797,31 +1064,6 @@
 }
 
 @container (max-width: 999px) {
-  .dataConsoleShell {
-    grid-template-columns: 60px minmax(0, 1fr);
-  }
-
-  .dataConsoleSidebar {
-    align-items: center;
-    padding-inline: var(--spacing-4);
-  }
-
-  .dataConsoleBrand {
-    padding: 0;
-  }
-
-  .dataConsoleBrandText,
-  .dataConsoleSidebarFooter,
-  .dataConsoleNavLabel {
-    display: none;
-  }
-
-  .dataConsoleNavItem {
-    justify-content: center;
-    inline-size: var(--control-sm-size);
-    padding: 0;
-  }
-
   .dataConsoleHeader {
     padding-inline: var(--spacing-8);
   }
@@ -848,9 +1090,10 @@
 }
 
 @container (max-width: 480px) {
-  .dataConsoleShell {
+  .dataConsoleShell[data-sidebar] {
     grid-template-columns: minmax(0, 1fr);
     grid-template-rows: minmax(0, 1fr) auto;
+    transition: none;
   }
 
   .dataConsoleFrame {
@@ -937,9 +1180,6 @@
   display: grid;
   flex: 1;
   place-content: center;
-  border: 1px solid var(--separator-opaque);
-  border-radius: var(--radius-5);
-  background: var(--surface-primary);
 }
 
 .dataConsoleToolbar {
@@ -976,9 +1216,6 @@
   flex: 1;
   min-block-size: 0;
   overflow: hidden;
-  border: 1px solid var(--separator-opaque);
-  border-radius: var(--radius-5);
-  background: var(--surface-primary);
 }
 
 .dataConsoleGrid {
@@ -1006,7 +1243,7 @@
   position: sticky;
   inset-block-start: 0;
   z-index: 1;
-  background: var(--surface-primary);
+  background: linear-gradient(var(--fills-quaternary), var(--fills-quaternary)), var(--background-color);
 }
 
 .dataConsoleGridHead .dataConsoleGridRow {
@@ -1253,7 +1490,7 @@
 }
 
 .dataConsolePageSize {
-  inline-size: 72px;
+  inline-size: 88px;
 }
 
 .dataConsoleDrawer {
@@ -1450,9 +1687,6 @@
   flex: 1;
   min-block-size: 0;
   overflow: hidden;
-  border: 1px solid var(--separator-opaque);
-  border-radius: var(--radius-5);
-  background: var(--surface-primary);
 }
 
 .dataConsoleTreePane {
@@ -1480,10 +1714,6 @@
   min-inline-size: 0;
   overflow: hidden;
   text-overflow: ellipsis;
-}
-
-.dataConsoleTreeBadge {
-  flex-shrink: 0;
 }
 
 .dataConsoleTreeBalance {
@@ -1558,10 +1788,15 @@
   min-inline-size: 0;
 }
 
+.dataConsoleTableScroll:has(.dataConsoleInlineLink) {
+  margin-inline: calc(var(--spacing-5) * -1);
+  padding-inline: var(--spacing-5);
+}
+
 .dataConsoleInlineLink {
   min-inline-size: 0;
   max-inline-size: 100%;
-  margin-inline: calc(var(--spacing-5) * -1);
+  margin-inline-start: calc(var(--spacing-5) * -1);
 }
 
 .dataConsoleBack {
@@ -1607,8 +1842,8 @@
   inline-size: 32px;
   block-size: 32px;
   border-radius: var(--radius-3);
-  background: color-mix(in oklch, var(--color-primary-500) 12%, transparent);
-  color: var(--color-primary-500);
+  background: var(--fills-tertiary);
+  color: var(--label-secondary);
 }
 
 .dataConsoleReportFooter {

@@ -24,11 +24,8 @@ export function ProjectInstructions({ instructions, saving, failed, onSave }: Pr
   };
 
   return (
-    <form className='aiChatProjectCard' aria-labelledby={`${id}-title`} onSubmit={submit}>
-      <div className='aiChatProjectCardHeader'>
-        <Heading id={`${id}-title`} as='h2' textStyle='label'>Instructions</Heading>
-        <Text textStyle='caption' className='aiChatMuted'>Every chat in this project follows them.</Text>
-      </div>
+    <form className='aiChatGroup' aria-labelledby={`${id}-title`} onSubmit={submit}>
+      <Heading id={`${id}-title`} as='h2' textStyle='label' className='aiChatGroupTitle'>Instructions</Heading>
       <TextArea
         size='sm'
         rows={4}
@@ -36,18 +33,18 @@ export function ProjectInstructions({ instructions, saving, failed, onSave }: Pr
         aria-describedby={`${id}-hint`}
         aria-invalid={over || undefined}
         placeholder='For example: answer in British English, keep code under 40 lines, cite the files below.'
-        className='aiChatProjectInstructions'
+        className='aiChatGroupBody aiChatGroupInput aiChatProjectInstructions'
         value={draft}
         onChange={(event) => setDraft(event.currentTarget.value)}
       />
-      <div className='aiChatSettingLabelRow'>
-        <HelperText id={`${id}-hint`} invalid={over}>{over ? 'Shorten the instructions to save them.' : 'Only people in this project see them.'}</HelperText>
+      <div className='aiChatSettingLabelRow aiChatGroupNote'>
+        <HelperText id={`${id}-hint`} invalid={over}>{over ? 'Shorten the instructions to save them.' : 'Every chat in this project follows them. Only people in the project see them.'}</HelperText>
         <HelperText invalid={over} className='aiChatNumber' aria-hidden='true'>
           {`${formatCount.format(draft.length)} / ${formatCount.format(projectInstructionsLimit)}`}
         </HelperText>
       </div>
       {failed && (
-        <Alert variant='error' appearance='surface' textStyle='label'>
+        <Alert variant='error' textStyle='label'>
           <AlertIcon><CircleAlertIcon /></AlertIcon>
           <AlertContent>
             <Text>Couldn’t save instructions</Text>

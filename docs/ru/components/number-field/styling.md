@@ -10,8 +10,8 @@
 | --- | --- | --- |
 | `--input-size` | кнопки шага | сохраняет кнопки квадратными относительно поля |
 | `--text-color` | кнопки шага | цвет иконки |
-| `--fills-quaternary-hover` | кнопки шага | состояние наведения |
-| `--fills-quaternary-active` | кнопки шага | активное состояние |
+| `--fills-quaternary-strong` | кнопки шага | состояние наведения |
+| `--fills-quaternary-stronger` | кнопки шага | активное состояние |
 | `--button-color` | `NumberFieldIncrementButton`, `NumberFieldDecrementButton` | Цвет иконки кнопки. |
 | `--button-color-hover` | `NumberFieldIncrementButton`, `NumberFieldDecrementButton` | Цвет иконки кнопки при наведении. |
 | `--button-color-active` | `NumberFieldIncrementButton`, `NumberFieldDecrementButton` | Цвет иконки кнопки при нажатии. |

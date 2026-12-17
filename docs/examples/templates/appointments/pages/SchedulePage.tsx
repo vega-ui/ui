@@ -16,7 +16,6 @@ import type { Appointment } from '../data';
 import { addDays, formatLongDay, formatTime, formatWeekRange, getToday, startOfWeek } from '../dates';
 import type { RequestState } from '../hooks/useRequest';
 import { useApp } from '../parts/app';
-import { CancelDialog } from '../parts/CancelDialog';
 import { LoadError } from '../parts/LoadError';
 import { RescheduleDialog } from '../parts/RescheduleDialog';
 import { MonthJump } from './MonthJump';
@@ -28,7 +27,7 @@ type View = 'week' | 'day';
 interface SchedulePageProps {
   request: RequestState<Appointment[]>
   appointments: Appointment[]
-  onCommit: (appointment: Appointment, next: Appointment | null, success: string) => Promise<void>
+  onCommit: (appointment: Appointment, next: Appointment | null, title: string, description?: string) => Promise<void>
   onOpenHours: () => void
 }
 
@@ -56,7 +55,6 @@ export function SchedulePage({ request, appointments, onCommit, onOpenHours }: S
   const [view, setView] = useState<View>('week');
   const [anchor, setAnchor] = useState(today);
   const [rescheduling, setRescheduling] = useState<Appointment | null>(null);
-  const [cancelling, setCancelling] = useState<Appointment | null>(null);
   const opener = useRef<Appointment | null>(null);
   const weekStart = startOfWeek(anchor);
   const days = view === 'week' ? Array.from({ length: 7 }, (_, index) => addDays(weekStart, index)) : [anchor];
@@ -69,12 +67,14 @@ export function SchedulePage({ request, appointments, onCommit, onOpenHours }: S
     setRescheduling(appointment);
   };
 
-  const startCancel = (appointment: Appointment) => {
-    opener.current = appointment;
-    setCancelling(appointment);
-  };
-
   const findBlock = (appointmentId: string) => root?.querySelector<HTMLElement>(`[data-appointment-id="${appointmentId}"]`) ?? null;
+
+  const focusNearest = (appointment: Appointment) => {
+    const others = visible.filter((item) => item.id !== appointment.id);
+    const sorted = others.sort((first, second) => timeKey(first).localeCompare(timeKey(second)));
+    const nearest = sorted.find((item) => timeKey(item) >= timeKey(appointment)) ?? sorted.at(-1);
+    if (nearest !== undefined) findBlock(nearest.id)?.focus();
+  };
 
   const returnFocus = () => {
     const appointment = opener.current;
@@ -87,20 +87,32 @@ export function SchedulePage({ request, appointments, onCommit, onOpenHours }: S
       return;
     }
 
-    const sorted = [...visible].sort((first, second) => timeKey(first).localeCompare(timeKey(second)));
-    const nearest = sorted.find((item) => timeKey(item) >= timeKey(appointment)) ?? sorted.at(-1);
-    if (nearest !== undefined) findBlock(nearest.id)?.focus();
+    focusNearest(appointment);
+  };
+
+  const showError = (reason: unknown, retry: () => void) => {
+    notices.add({
+      title: reason instanceof Error ? reason.message : 'Something went wrong.',
+      tone: 'error',
+      action: { label: 'Retry', onAction: retry },
+    }, { timeout: 8000 });
   };
 
   const markDone = async (appointment: Appointment) => {
     try {
       await onCommit(appointment, { ...appointment, status: 'done' }, `${appointment.client.name} marked as done`);
     } catch (reason) {
-      notices.add({
-        title: reason instanceof Error ? reason.message : 'Something went wrong.',
-        tone: 'error',
-        action: { label: 'Retry', onAction: () => markDone(appointment) },
-      }, { timeout: 8000 });
+      showError(reason, () => markDone(appointment));
+    }
+  };
+
+  const cancel = async (appointment: Appointment) => {
+    try {
+      await onCommit(appointment, null, 'Appointment cancelled', `${appointment.client.name}, ${formatLongDay(appointment.date)} at ${formatTime(appointment.start)}`);
+      const focusLost = document.activeElement === document.body || document.activeElement === findBlock(appointment.id);
+      if (focusLost) focusNearest(appointment);
+    } catch (reason) {
+      showError(reason, () => cancel(appointment));
     }
   };
 
@@ -108,12 +120,6 @@ export function SchedulePage({ request, appointments, onCommit, onOpenHours }: S
     if (rescheduling === null) return;
     await onCommit(rescheduling, { ...rescheduling, date, start: time }, `Moved to ${formatLongDay(date)}, ${formatTime(time)}`);
     setRescheduling(null);
-  };
-
-  const cancel = async () => {
-    if (cancelling === null) return;
-    await onCommit(cancelling, null, `${cancelling.client.name} was notified`);
-    setCancelling(null);
   };
 
   return (
@@ -161,7 +167,7 @@ export function SchedulePage({ request, appointments, onCommit, onOpenHours }: S
           onOpenHours={onOpenHours}
           onMarkDone={markDone}
           onReschedule={startReschedule}
-          onCancel={startCancel}
+          onCancel={cancel}
         />
       </div>
       <RescheduleDialog
@@ -175,15 +181,6 @@ export function SchedulePage({ request, appointments, onCommit, onOpenHours }: S
         onClose={() => setRescheduling(null)}
         onClosed={returnFocus}
         onConfirm={reschedule}
-      />
-      <CancelDialog
-        target={cancelling === null ? null : {
-          summary: `${cancelling.serviceName} with ${cancelling.client.name}, ${formatLongDay(cancelling.date)} at ${formatTime(cancelling.start)}`,
-          audience: 'specialist',
-        }}
-        onClose={() => setCancelling(null)}
-        onClosed={returnFocus}
-        onConfirm={cancel}
       />
     </div>
   );

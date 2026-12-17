@@ -14,7 +14,7 @@
 | `--tree-level` | `TreeItem` | Уровень элемента, 1 у верхних элементов; задаётся деревом инлайн и читается строкой для отступа. |
 | `--tree-item-color` | `TreeItemLabel` | Цвет текста строки. |
 | `--tree-item-background-color` | `TreeItemLabel` | Фон строки; прозрачный, `--fills-secondary` при выборе. |
-| `--tree-item-background-color-hover` | `TreeItemLabel` | Фон строки под указателем; `--fills-tertiary`, `--fills-secondary-hover` при выборе. |
+| `--tree-item-background-color-hover` | `TreeItemLabel` | Фон строки под указателем; `--fills-tertiary`, `--fills-secondary-strong` при выборе. |
 | `--focus-color` | `TreeItemLabel` | Цвет контура фокуса. |
 | `--transition-state-delay` | `TreeGroup`, `TreeItemTrigger` | Длительность анимации высоты и прозрачности группы и поворота триггера. |
 
@@ -31,7 +31,7 @@
 ## Взаимодействие состояний и вариантов
 
 - `size` задаёт `data-size` на `Tree`: `sm`, `md` (по умолчанию) или `lg` меняют высоту строки и размер шрифта всех строк. Собственный размер, например `size='dense'`, сохраняет значения `md`, пока вы не зададите `--tree-item-size`, `--tree-indent` и `font-size` для `[data-size='dense']`.
-- `[data-selected]` на строке: нейтральный фон `--fills-secondary`, под указателем — `--fills-secondary-hover`. Цвет текста не меняется.
+- `[data-selected]` на строке: нейтральный фон `--fills-secondary`, под указателем — `--fills-secondary-strong`. Цвет текста не меняется.
 - `[data-expanded]` на строке отмечает открытый элемент с детьми; на группе это открытое состояние, за которым следует анимация высоты и прозрачности.
 - `[data-expanded]` на триггере поворачивает его на 90°, при письме справа налево — на −90°. При письме справа налево триггер ещё и отражает `<svg>` внутри себя, поэтому шеврону, направленному к концу строки, своё отражение не нужно.
 - `[data-disabled]` на строке: `opacity: var(--disabled-opacity)`, без фона при наведении и с курсором `not-allowed`.

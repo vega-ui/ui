@@ -44,7 +44,7 @@
 ```css
 .scheduleTrigger {
   --button-color: var(--label-secondary);
-  --button-background-color-hover: var(--fills-secondary-hover);
+  --button-background-color-hover: var(--fills-secondary-strong);
 }
 ```
 <!-- /example -->

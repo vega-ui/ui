@@ -50,16 +50,16 @@ These are the main variables application code and component styles should rely o
 | Token | Semantic Type | Meaning In UI |
 | --- | --- | --- |
 | `--fills-primary` | `accent-soft-fill` | primary accent fill for selected or active UI |
-| `--fills-primary-hover` | `accent-soft-fill-hover` | hover state for the primary accent fill |
-| `--fills-primary-active` | `accent-soft-fill-active` | active state for the primary accent fill |
+| `--fills-primary-strong` | `accent-soft-fill-strong` | one step stronger than the primary accent fill, for example for hover |
+| `--fills-primary-stronger` | `accent-soft-fill-stronger` | two steps stronger than the primary accent fill, for example for press |
 | `--fills-secondary` | `neutral-track-fill` | neutral fill for tracks, rails, and subdued containers |
-| `--fills-secondary-hover` | `neutral-track-fill-hover` | hover state for neutral track-like surfaces |
-| `--fills-secondary-active` | `neutral-track-fill-active` | active state for neutral track-like surfaces |
-| `--fills-tertiary` | `field-surface` | default background for text-entry and field-like controls |
-| `--fills-tertiary-hover` | `field-surface-hover` | hover state for field surfaces |
-| `--fills-tertiary-active` | `field-surface-active` | active state for field surfaces |
-| `--fills-quaternary-hover` | `micro-surface-hover` | lightweight hover fill for icon actions and micro-interactions |
-| `--fills-quaternary-active` | `micro-surface-active` | active state for micro-interactions |
+| `--fills-secondary-strong` | `neutral-track-fill-strong` | one step stronger than the neutral track fill, for example for hover |
+| `--fills-secondary-stronger` | `neutral-track-fill-stronger` | two steps stronger than the neutral track fill, for example for press |
+| `--fills-tertiary` | `field-surface` | default background for text fields and secondary buttons |
+| `--fills-tertiary-strong` | `field-surface-strong` | one step stronger than the field fill, for example for hover |
+| `--fills-tertiary-stronger` | `field-surface-stronger` | two steps stronger than the field fill, for example for press |
+| `--fills-quaternary-strong` | `micro-surface-strong` | one step stronger than the light fill, for example for hover |
+| `--fills-quaternary-stronger` | `micro-surface-stronger` | two steps stronger than the light fill, for example for press |
 | `--surface-primary` | `container-surface` | main elevated surface for containers such as dialogs or sheets |
 | `--surface-secondary` | `floating-surface` | floating surface for listboxes, popovers, and tooltips |
 | `--surface-shadow` | `elevation-shadow` | shadow for elevated surfaces |
@@ -164,7 +164,7 @@ The safest customization path is to define your own theme class and override sem
   --border-color: #e7d7c2;
   --focus-color: var(--color-orange-accent-400);
   --fills-primary: color-mix(in oklab, var(--color-orange-accent-500) 16%, transparent);
-  --fills-primary-hover: color-mix(in oklab, var(--color-orange-accent-500) 22%, transparent);
+  --fills-primary-strong: color-mix(in oklab, var(--color-orange-accent-500) 22%, transparent);
   --label-secondary: #7a6653;
 }
 ```

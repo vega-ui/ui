@@ -61,7 +61,7 @@ function ServiceChoice({ service, name, checked, onCheck }: { service: Service, 
       <span className='appointmentsChoiceBody'>
         <span className='appointmentsChoiceTitle'>
           <Text textStyle='label' className='appointmentsWrap'>{service.name}</Text>
-          {service.popular && <Badge variant='info' appearance='ghost'>Popular</Badge>}
+          {service.popular && <Badge variant='neutral' appearance='ghost'>Popular</Badge>}
         </span>
         {service.description && <Text textStyle='body-sm' className='appointmentsMuted appointmentsWrap'>{service.description}</Text>}
         <Text id={`${id}-meta`} textStyle='body-sm' className='appointmentsMuted appointmentsMeta'>
@@ -133,7 +133,7 @@ export function ServiceStep({ request, serviceId, onChangeService, addOnIds, onC
               <FieldsetLegend>Add-ons</FieldsetLegend>
               <div className='appointmentsAddOns'>
                 {addOns.map((addOn) => (
-                  <CheckboxCard key={addOn.id} size='sm'>
+                  <CheckboxCard key={addOn.id} size='sm' className='appointmentsAddOn'>
                     <CheckboxCardContent>
                       <CheckboxCardTitle>{addOn.name} · {formatMoney(addOn.price)}</CheckboxCardTitle>
                       <CheckboxCardDescription>{addOn.description}</CheckboxCardDescription>

@@ -598,6 +598,12 @@ export const createApi = (scenario: Scenario) => {
       return clone(database.team);
     },
 
+    async restoreInvite(invite: Invite) {
+      await wait(300);
+      database.team.invites = [...database.team.invites, invite].sort((first, second) => second.sentAt.getTime() - first.sentAt.getTime());
+      return clone(database.team);
+    },
+
     async changeRole(id: string, role: Role) {
       await wait(300);
       database.team.members = database.team.members.map((member) => (member.id === id ? { ...member, role } : member));
@@ -607,6 +613,13 @@ export const createApi = (scenario: Scenario) => {
     async removeMember(id: string) {
       await wait(400);
       database.team.members = database.team.members.filter((member) => member.id !== id);
+      database.billing.usedSeats = database.team.members.length;
+      return clone(database.team);
+    },
+
+    async restoreMember(member: Member, index: number) {
+      await wait(300);
+      database.team.members.splice(index, 0, member);
       database.billing.usedSeats = database.team.members.length;
       return clone(database.team);
     },
@@ -662,9 +675,21 @@ export const createApi = (scenario: Scenario) => {
       return clone(database.security);
     },
 
+    async restoreApiKey(key: ApiKey) {
+      await wait(300);
+      database.security.apiKeys = [...database.security.apiKeys, key].sort((first, second) => second.createdAt.getTime() - first.createdAt.getTime());
+      return clone(database.security);
+    },
+
     async revokeSessions(ids: string[]) {
       await wait(400);
       database.security.sessions = database.security.sessions.filter((session) => !ids.includes(session.id));
+      return clone(database.security);
+    },
+
+    async restoreSessions(sessions: Session[]) {
+      await wait(300);
+      database.security.sessions = [...database.security.sessions, ...sessions].sort((first, second) => second.lastSeen.getTime() - first.lastSeen.getTime());
       return clone(database.security);
     },
 

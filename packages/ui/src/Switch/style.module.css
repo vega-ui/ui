@@ -5,14 +5,15 @@
     --switch-indicator-size: calc(var(--switch-size) - var(--switch-padding) * 2);
 
     --switch-background-color: var(--fills-secondary);
-    --switch-background-color-hover: var(--fills-secondary-hover);
-    --switch-background-color-active: var(--fills-secondary-active);
+    --switch-background-color-hover: var(--fills-secondary-strong);
+    --switch-background-color-active: var(--fills-secondary-stronger);
 
     display: flex;
     align-items: center;
     border-radius: var(--switch-size);
     block-size: var(--switch-size);
     inline-size: calc(var(--switch-size) * 2 - var(--switch-padding) * 2);
+    flex-shrink: 0;
     padding: var(--switch-padding);
     outline: 2px solid transparent;
     cursor: pointer;

@@ -10,8 +10,8 @@
 | --- | --- | --- |
 | `--input-size` | кнопка-переключатель | сохраняет переключатель квадратным по высоте поля |
 | `--text-color` | кнопка-переключатель | цвет иконок внутри |
-| `--fills-quaternary-hover` | кнопка-переключатель | подложка при наведении |
-| `--fills-quaternary-active` | кнопка-переключатель | подложка при нажатии |
+| `--fills-quaternary-strong` | кнопка-переключатель | подложка при наведении |
+| `--fills-quaternary-stronger` | кнопка-переключатель | подложка при нажатии |
 | `--button-color` | `PasswordFieldToggle` | Цвет иконки кнопки. |
 | `--button-color-hover` | `PasswordFieldToggle` | Цвет иконки кнопки при наведении. |
 | `--button-color-active` | `PasswordFieldToggle` | Цвет иконки кнопки при нажатии. |

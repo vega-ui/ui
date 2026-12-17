@@ -11,7 +11,7 @@
 | `--input-size` | slot | slot size baseline |
 | `--input-br-ratio` | slot | slot radius ratio |
 | `--fills-tertiary` | slot | default slot surface |
-| `--fills-tertiary-hover` | slot | hover slot surface |
+| `--fills-tertiary-strong` | slot | hover slot surface |
 | `--color-primary-500` | slot active | active outline |
 | `--color-error` | slot error | error outline |
 | `--separator-opaque` | separator | group divider color |
