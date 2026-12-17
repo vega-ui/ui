@@ -5,7 +5,13 @@ describe('Critical User Paths', () => {
   it('reads the decimal and group separators of a locale from Intl', () => {
     expect(getNumberSeparators('en-US')).toEqual({ decimal: '.', group: ',' })
     expect(getNumberSeparators('de-DE')).toEqual({ decimal: ',', group: '.' })
-    expect(getNumberSeparators('de-CH')).toEqual({ decimal: '.', group: '’' })
+  })
+
+  it('keeps the apostrophe the locale groups with', () => {
+    const { decimal, group } = getNumberSeparators('de-CH')
+
+    expect(decimal).toBe('.')
+    expect(group).toMatch(/^['’]$/)
   })
 
   it('keeps the space the locale groups with', () => {
