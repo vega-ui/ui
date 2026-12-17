@@ -19,7 +19,7 @@
 
     background-color: var(--badge-background-color);
     color: var(--badge-color);
-    font-size: var(--badge-font-size, min(var(--text-label-font-size), 1em));
+    font-size: var(--badge-font-size, min(var(--text-label-font-size), 1em, calc(1lh - var(--spacing-3))));
 
     block-size: var(--badge-size);
     min-inline-size: var(--badge-size);
