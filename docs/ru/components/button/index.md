@@ -54,7 +54,7 @@ export default function BasicUsage() {
 ## Варианты
 
 - Размеры: `sm`, `md`, `lg`
-- Варианты: `primary`, `secondary`, `neutral`. `neutral` берёт заливки текстовых полей, поэтому кнопка `ghost` neutral рядом с полем одного с ним цвета
+- Варианты: `primary`, `secondary`
 - Оформление: `fill`, `outline`, `ghost`, `transparent`
 - Раскладка: по ширине содержимого, любая ширина через `style` или класс, или `square` для одной иконки
 - Композиция: обычная кнопка или `asChild`
