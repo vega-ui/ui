@@ -31,7 +31,7 @@ When `asChild` is used, the slotted element receives the same classes and data a
 
 ## State And Variant Interaction
 
-- `data-variant='primary' | 'secondary'` switches the color family.
+- `data-variant='primary' | 'secondary' | 'neutral'` switches the color family.
 - `data-appearance='fill' | 'outline' | 'ghost' | 'transparent'` switches the structural treatment.
 - Disabled keeps the look of its variant and appearance and is dimmed with `opacity: var(--disabled-opacity)`; hover and active colors do not apply.
 - Focus uses `--focus-color`.

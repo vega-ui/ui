@@ -21,7 +21,7 @@ const meta = {
     },
     variant: {
       control: 'radio',
-      options: ['primary', 'secondary'],
+      options: ['primary', 'secondary', 'neutral'],
     },
     appearance: {
       control: 'radio',
@@ -42,7 +42,7 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-const variants: ButtonProps['variant'][] = ['primary', 'secondary'];
+const variants: ButtonProps['variant'][] = ['primary', 'secondary', 'neutral'];
 const appearances: ButtonProps['appearance'][] = ['fill', 'outline', 'ghost', 'transparent'];
 const sizes: ButtonProps['size'][] = ['sm', 'md', 'lg'];
 const rows = variants.flatMap((variant) => appearances.flatMap((appearance) => [false, true].map((disabled) => ({ variant, appearance, disabled }))));

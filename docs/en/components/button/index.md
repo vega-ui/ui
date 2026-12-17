@@ -54,7 +54,7 @@ export default function BasicUsage() {
 ## Variants
 
 - Sizes: `sm`, `md`, `lg`
-- Variants: `primary`, `secondary`
+- Variants: `primary`, `secondary`, `neutral`. `neutral` takes the fills of text fields, so a `ghost` neutral button sits next to a field in one color
 - Appearances: `fill`, `outline`, `ghost`, `transparent`
 - Layout: as wide as its content, any width you set with `style` or a class, or `square` for a single icon
 - Composition: default button or `asChild`
