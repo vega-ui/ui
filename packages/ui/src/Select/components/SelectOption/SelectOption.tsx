@@ -3,7 +3,7 @@ import { selectedOptionPart } from '@vega-ui/widgets/select';
 import { useSelectInternalContext } from '../../contexts';
 import { useOutput } from '../../../internals/widget';
 import { ListboxOption, ListboxOptionProps } from '../../../Listbox';
-import { SelectOptionCopy } from './SelectOptionCopy';
+import { SelectOptionPortal } from '../SelectOptionPortal';
 
 export type SelectOptionProps<Value> = Omit<ListboxOptionProps<Value>, 'autoFocus'>
 
@@ -15,7 +15,7 @@ export const SelectOption = <Value extends string | number>({ children, ...props
   return (
     <>
       <ListboxOption {...props}>{children}</ListboxOption>
-      {selected === true ? <SelectOptionCopy>{children}</SelectOptionCopy> : null}
+      {selected === true ? <SelectOptionPortal>{children}</SelectOptionPortal> : null}
     </>
   )
 }
